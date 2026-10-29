@@ -1809,12 +1809,6 @@ $(C_BUILDDIR)/trainer_hill.o: src/trainer_hill.c src/data/battle_frontier/traine
 	@awk '/^\.Lfe[0-9]:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/trainer_hill.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/trainer_hill.gen.s
 
-$(C_BUILDDIR)/data/trainer_hill_templates.o: src/data/trainer_hill_templates.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_hill_templates.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainer_hill_templates.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainer_hill_templates.gen.s
-
 $(C_BUILDDIR)/trade.d: src/trade.c src/data/trade.h Makefile | tools
 	@mkdir -p $(dir $@)
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
@@ -7311,3 +7305,23 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/map.bin.lz: graphics/birch_speech/m
 $(JP_GRAPHICS_GFX_ROOT)graphics/bag/hm_icon.png.4bpp: graphics/bag/hm_icon.png $(GFX) | tools
 	@mkdir -p $(dir $@)
 	@$(GFX) $< $@
+
+$(C_BUILDDIR)/ereader_helpers.o: src/ereader_helpers.c Makefile charmap.txt include/trainer_hill.h \
+	include/global.h \
+	include/constants/easy_chat.h \
+	include/constants/items.h \
+	include/constants/moves.h \
+	include/constants/pokemon.h \
+	include/constants/species.h \
+	include/constants/trainer_hill.h \
+	include/constants/trainers.h
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/ereader_helpers.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/ereader_helpers.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/ereader_helpers.gen.s
+
+$(C_BUILDDIR)/ereader_helpers.d: src/ereader_helpers.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/ereader_helpers.d

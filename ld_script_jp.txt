@@ -10656,7 +10656,7 @@ SECTIONS {
         src/menu_specialized.o(.rodata.pokenav_interface.sConditionSparkle_Gfx);
         src/graphics.o(.rodata.unused_jp_menu_specialized_middle);
         src/menu_specialized.o(.rodata.menu_specialized_condition_data);
-        src/data/trainer_hill_templates.o(.rodata);
+        src/ereader_helpers.o(.rodata.ereader_hill_templates);
         src/ereader_helpers.o(.rodata.ereader_assert_strings);
         src/faraway_island.o(.rodata.faraway_island_rock_coords);
         src/trainer_hill.o(.rodata.trainer_hill_jp_default_data);
