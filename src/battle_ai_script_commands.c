@@ -260,15 +260,6 @@ static const u16 sIgnoredPowerfulMoveEffects[] BATTLE_AI_TABLE_DATA =
 #define AI_ACTION_WATCH         0x04
 #define AI_ACTION_DO_NOT_ATTACK 0x08
 
-struct TrainerJp
-{
-    u8 filler0[10];
-    u16 items[MAX_TRAINER_ITEMS];
-    u8 filler1[14];
-};
-
-extern const struct TrainerJp gTrainersJp[] __asm__("gTrainers");
-
 void BattleAI_HandleItemUseBeforeAISetup(u8 defaultScoreMoves)
 {
     s32 i;
@@ -284,9 +275,9 @@ void BattleAI_HandleItemUseBeforeAISetup(u8 defaultScoreMoves)
     {
         for (i = 0; i < MAX_TRAINER_ITEMS; i++)
         {
-            if (gTrainersJp[gTrainerBattleOpponent_A].items[i] != ITEM_NONE)
+            if (gTrainers[gTrainerBattleOpponent_A].items[i] != ITEM_NONE)
             {
-                gBattleResources->battleHistory->trainerItems[gBattleResources->battleHistory->itemsNo] = gTrainersJp[gTrainerBattleOpponent_A].items[i];
+                gBattleResources->battleHistory->trainerItems[gBattleResources->battleHistory->itemsNo] = gTrainers[gTrainerBattleOpponent_A].items[i];
                 gBattleResources->battleHistory->itemsNo++;
             }
         }

@@ -9266,12 +9266,6 @@ SECTIONS {
         src/data/rtc_data.o(.rodata);
         src/data/main_menu_data.o(.rodata);
         src/data.o(.rodata);
-        src/data/trainer_parties.o(.rodata);
-        src/data/text/trainer_class_names.o(.rodata);
-        . = ALIGN(4);
-        src/data/trainers.o(.rodata);
-        src/data/text/species_names.o(.rodata);
-        src/data/text/move_names.o(.rodata);
         src/battle_bg.o(.rodata.battle_bg_interface_data);
         sBattleEnvironmentTable = .;
         src/battle_bg.o(.rodata.battle_bg_environment_data);

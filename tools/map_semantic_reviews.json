@@ -990,7 +990,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -13517,7 +13517,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -16695,7 +16695,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -17562,7 +17562,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -19638,7 +19638,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -20763,7 +20763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -22841,7 +22841,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -23354,14 +23354,14 @@
           "sha256": "2145fa892f9a20633b494b4813a61a510ddde4d47c7312ea2575e904ebeef56c"
         },
         {
-          "path": "src/data/trainer_parties.c",
+          "path": "src/data/trainer_parties.h",
           "selector": "file",
-          "sha256": "71af343979ded2ecea396195c96300d7b16a422285941f375c970fd4bb1c9934"
+          "sha256": "0b7f9495a632ecc7135ac1090a5a97470847d791754a7d249c358762c13c40a0"
         },
         {
-          "path": "src/data/trainers.c",
+          "path": "src/data/trainers.h",
           "selector": "file",
-          "sha256": "1e78b8a0676b8c9242795a3199cb7b90ba95b395f8319cf647586b49ab1c9077"
+          "sha256": "7bb3eb2a9ba9c03b0a21ba10a689765e03ff85d76ffcca13091084596d5f94be"
         },
         {
           "path": "src/event_object_movement.c",
@@ -23979,7 +23979,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -25355,7 +25355,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -26081,7 +26081,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -28164,7 +28164,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -28717,14 +28717,14 @@
           "sha256": "c1a399f9dd52537641055916dc67cd40c4e30cf81a3203f6b86167e13cdb1d07"
         },
         {
-          "path": "src/data/trainer_parties.c",
+          "path": "src/data/trainer_parties.h",
           "selector": "file",
-          "sha256": "71af343979ded2ecea396195c96300d7b16a422285941f375c970fd4bb1c9934"
+          "sha256": "0b7f9495a632ecc7135ac1090a5a97470847d791754a7d249c358762c13c40a0"
         },
         {
-          "path": "src/data/trainers.c",
+          "path": "src/data/trainers.h",
           "selector": "file",
-          "sha256": "1e78b8a0676b8c9242795a3199cb7b90ba95b395f8319cf647586b49ab1c9077"
+          "sha256": "7bb3eb2a9ba9c03b0a21ba10a689765e03ff85d76ffcca13091084596d5f94be"
         },
         {
           "path": "src/event_data.c",
@@ -29378,7 +29378,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -31306,7 +31306,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -32368,7 +32368,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34154,7 +34154,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -35221,7 +35221,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -36491,7 +36491,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -37162,7 +37162,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -38599,7 +38599,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -39409,7 +39409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -40965,7 +40965,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -41858,7 +41858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -43467,7 +43467,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -44417,7 +44417,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45139,7 +45139,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "a3339a832545df6c927da3f8c2878833ea25befe988c242e0dd14b9600302df7"
+            "makefile_sha256": "0ea432b520fb59db193b2adb4ba9b2cc49a891658b2be66ae23182469be71b1c"
           }
         },
         {
@@ -45574,7 +45574,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "a3339a832545df6c927da3f8c2878833ea25befe988c242e0dd14b9600302df7"
+          "sha256": "0ea432b520fb59db193b2adb4ba9b2cc49a891658b2be66ae23182469be71b1c"
         },
         {
           "path": "asm/macros.inc",
@@ -46319,7 +46319,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -47399,7 +47399,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -48733,7 +48733,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -49622,7 +49622,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -53119,7 +53119,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -54032,7 +54032,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -61084,7 +61084,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -63206,7 +63206,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -73712,7 +73712,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -76053,7 +76053,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -89216,7 +89216,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -91617,7 +91617,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -104285,7 +104285,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -107318,7 +107318,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -116118,7 +116118,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -117981,7 +117981,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -124267,7 +124267,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -125558,7 +125558,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -131630,7 +131630,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -133457,7 +133457,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -139208,7 +139208,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -140030,7 +140030,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -146478,7 +146478,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -147621,7 +147621,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -151642,7 +151642,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -152608,7 +152608,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -161229,7 +161229,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -162208,7 +162208,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -171015,7 +171015,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -172262,7 +172262,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -180563,7 +180563,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -181855,7 +181855,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -189631,7 +189631,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -190630,7 +190630,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -199887,7 +199887,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -200843,7 +200843,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -211897,7 +211897,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -213180,7 +213180,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -223017,7 +223017,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -223952,7 +223952,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -233889,7 +233889,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -234837,7 +234837,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -246315,7 +246315,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -247225,7 +247225,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -264200,7 +264200,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -265487,7 +265487,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -275461,7 +275461,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -276686,7 +276686,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -285703,7 +285703,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -286664,7 +286664,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -294420,7 +294420,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -295333,7 +295333,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -300699,7 +300699,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -301808,7 +301808,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -307052,7 +307052,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -308467,7 +308467,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -312859,7 +312859,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -313799,7 +313799,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -319186,7 +319186,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -320428,7 +320428,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -325108,7 +325108,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -325944,7 +325944,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -330567,7 +330567,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -331507,7 +331507,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -337186,7 +337186,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -338409,7 +338409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -345365,7 +345365,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -346344,7 +346344,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -352477,7 +352477,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -353364,7 +353364,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -356599,7 +356599,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -357823,7 +357823,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -360463,7 +360463,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -361544,7 +361544,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -365012,7 +365012,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -366079,7 +366079,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -369852,7 +369852,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -370824,7 +370824,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -373571,7 +373571,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -374482,7 +374482,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -377561,7 +377561,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -378534,7 +378534,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -381294,7 +381294,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -382353,7 +382353,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -384836,7 +384836,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -385874,7 +385874,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -388481,7 +388481,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -389500,7 +389500,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -392378,7 +392378,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -393421,7 +393421,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -395819,7 +395819,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -396859,7 +396859,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -399407,7 +399407,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -400402,7 +400402,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -405221,7 +405221,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -406202,7 +406202,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -413637,7 +413637,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -414671,7 +414671,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -418008,7 +418008,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -418944,7 +418944,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -421527,7 +421527,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -422758,7 +422758,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425552,7 +425552,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -426368,7 +426368,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -430976,7 +430976,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -431846,7 +431846,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -432988,7 +432988,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -433834,7 +433834,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -435720,7 +435720,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -436798,7 +436798,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439133,7 +439133,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -440307,7 +440307,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -443999,7 +443999,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -444886,7 +444886,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -446312,7 +446312,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -447407,7 +447407,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -448928,7 +448928,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -450023,7 +450023,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -451747,7 +451747,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -452738,7 +452738,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -454396,7 +454396,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -455291,7 +455291,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -456560,7 +456560,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -457575,7 +457575,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -462677,7 +462677,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -463177,7 +463177,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "59d26398229857b9e36a04aad8e6f42584d4028b09be55f1d890d92a78c365fc"
+          "sha256": "49eb9704b4ca95826f77defaad5f890938de86f79d611767a0df514faf0e9421"
         },
         {
           "path": "src/battle_tower.c",
@@ -470343,7 +470343,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",
@@ -476555,7 +476555,7 @@
         {
           "path": "include/data.h",
           "selector": "file",
-          "sha256": "5d102ebcc1c3bc695370eb37d02bc0b847a8c6423c6e6f02b1917db624c5c8ec"
+          "sha256": "442d06387ca83a335703db5ad2547d31dacb86f7961334c10d21e32f1a2a976e"
         },
         {
           "path": "include/daycare.h",

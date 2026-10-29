@@ -83,14 +83,11 @@ struct Trainer
     /*0x01*/ u8 trainerClass;
     /*0x02*/ u8 encounterMusic_gender; // last bit is gender
     /*0x03*/ u8 trainerPic;
-    /*0x04*/ u8 trainerName[12];
-    /*0x10*/ u8 items[2];
-    /*0x12*/ u8 doubleBattle;
-    /*0x13*/ u8 unk13;
+    /*0x04*/ u8 trainerName[6]; // JP names occupy six bytes; US uses twelve.
+    /*0x0A*/ u16 items[MAX_TRAINER_ITEMS];
+    /*0x12*/ bool8 doubleBattle;
     /*0x14*/ u32 aiFlags;
     /*0x18*/ u8 partySize;
-    /*0x19*/ u8 unk19;
-    /*0x1A*/ u16 unk1A;
     /*0x1C*/ union TrainerMonPtr party;
 };
 

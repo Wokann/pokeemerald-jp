@@ -1018,6 +1018,7 @@ $(C_BUILDDIR)/field_player_avatar_tail.o: src/field_player_avatar.c src/data/fie
 $(C_BUILDDIR)/berry.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/field_weather_effect.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_ai_script_commands.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
+$(C_BUILDDIR)/battle_ai_script_commands.o: src/battle_ai_script_commands.c include/data.h
 $(C_BUILDDIR)/contest_ai.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_controller_recorded_opponent.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/mauville_old_man.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
@@ -2181,19 +2182,6 @@ $(C_BUILDDIR)/data/main_menu_data.o: src/data/main_menu_data.c src/data/main_men
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/main_menu_data.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/main_menu_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/data/main_menu_data.gen.s
-
-$(C_BUILDDIR)/data/trainer_parties.o: src/data/trainer_parties.c src/data/trainer_parties.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_parties.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainer_parties.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainer_parties.gen.s
-
-$(C_BUILDDIR)/data/trainers.o: src/data/trainers.c src/data/trainers.h src/data/trainer_parties.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainers.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainers.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainers.gen.s
-
 
 $(OBJ_DIR)/data/map_events.o: data/map_events.s baserom_jp.gba data/maps/events.inc $(JP_STRUCTURED_MAP_EVENTS)
 	@mkdir -p $(dir $@)
@@ -5706,13 +5694,13 @@ $(C_BUILDDIR)/pokemon_jump.d: src/pokemon_jump.c Makefile | tools
 
 -include $(C_BUILDDIR)/pokemon_jump.d
 
-$(C_BUILDDIR)/data.o: src/data.c src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h
+$(C_BUILDDIR)/data.o: src/data.c src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h src/data/trainer_parties.h src/data/text/trainer_class_names.h src/data/trainers.h src/data/text/species_names.h src/data/text/move_names.h charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/data.gen.s
 
-$(C_BUILDDIR)/data.d: src/data.c Makefile | tools
+$(C_BUILDDIR)/data.d: src/data.c Makefile charmap.txt | tools
 	@mkdir -p $(dir $@)
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
