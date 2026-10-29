@@ -9250,14 +9250,15 @@ SECTIONS {
         src/data/union_room8x.o(.rodata);
         src/data/union_room8y.o(.rodata);
         src/data/union_room8z.o(.rodata);
-        src/data/berry_crush1.o(.rodata);
+        src/berry_crush.o(.rodata.berry_crush_tables);
         src/graphics.o(.rodata.berry_crush_palette);
         src/berry_crush.o(.rodata.berry_crush_sprite_palettes);
         src/graphics.o(.rodata.berry_crush_graphics);
         src/berry_crush.o(.rodata.berry_crush_resources);
         src/graphics.o(.rodata.berry_crush_text_windows);
         src/berry_crush.o(.rodata.berry_crush_sprite_data);
-        src/data/berry_crush3.o(.rodata);
+        src/berry_crush.o(.rodata.berry_crush_results);
+        src/dodrio_berry_picking.o(.rodata.dodrio_unused_interface);
         src/dodrio_berry_picking.o(.rodata.dodrio_lookup_data);
         src/dodrio_berry_picking.o(.rodata.dodrio_duplicate_graphics);
         src/dodrio_berry_picking.o(.rodata.dodrio_game_data);

@@ -255,7 +255,7 @@ extern EWRAM_DATA struct BerryCrushGame *sGame;
 void RunOrScheduleCommand(u16, u8, u8 *);
 extern void SetPaletteFadeArgs(u8 *, bool8, u32, s8, u8, u8, u16);
 extern void GetBerryFromBag(void);
-extern const struct BgTemplate sBgTemplates[4];
+static const struct BgTemplate sBgTemplates[4];
 
 #define BERRY_CRUSH_PALETTE_DATA __attribute__((section(".rodata.berry_crush_sprite_palettes")))
 #define BERRY_CRUSH_RESOURCE_DATA __attribute__((section(".rodata.berry_crush_resources")))
@@ -277,11 +277,11 @@ static const u16 sPlayerBerrySpriteTags[6];
 static const struct SpriteTemplate sSpriteTemplate_PlayerBerry;
 static const s8 sImpactCoords[3][2];
 static const s8 sSparkleCoords[][2];
-extern const u32 sPressingSpeedConversionTable[];
-extern const u8 sTextColorTable[][3];
+static const u32 sPressingSpeedConversionTable[];
+static const u8 sTextColorTable[][3];
 static const struct BerryCrushPlayerCoords sPlayerCoords[];
 static const u8 sPlayerIdToPosId[][MAX_RFU_PLAYERS];
-extern const struct WindowTemplate sWindowTemplates_PlayerNames[];
+static const struct WindowTemplate sWindowTemplates_PlayerNames[];
 
 static const struct CompressedSpriteSheet sSpriteSheets[];
 static const struct SpritePalette sSpritePals[];
@@ -290,27 +290,23 @@ static const struct SpriteTemplate sSpriteTemplate_Impact;
 static const struct SpriteTemplate sSpriteTemplate_Sparkle;
 static const struct SpriteTemplate sSpriteTemplate_Timer;
 static const struct DigitObjUtilTemplate sDigitObjTemplates[];
-extern u32 (*const sBerryCrushCommands[26])(struct BerryCrushGame *, u8 *);
-extern const u8 *const sMessages[];
-extern const u8 sReceivedPlayerBitmasks[];
-extern const u8 sBitTable[8];
-extern const u8 sSyncPressBonus[8];
-extern const u8 sVibrationData[MAX_RFU_PLAYERS][4];
-extern const s8 sIntroOutroVibrationData[][7];
-extern const u8 sSparkleThresholds[MAX_RFU_PLAYERS - 1][4];
-extern const u8 sBigSparkleThresholds[MAX_RFU_PLAYERS - 1];
+static u32 (*const sBerryCrushCommands[26])(struct BerryCrushGame *, u8 *);
+static const u8 *const sMessages[];
+static const u8 sReceivedPlayerBitmasks[];
+static const u8 sBitTable[8];
+static const u8 sSyncPressBonus[5];
+static const u8 sVibrationData[MAX_RFU_PLAYERS][4];
+static const s8 sIntroOutroVibrationData[][7];
+static const u8 sSparkleThresholds[MAX_RFU_PLAYERS - 1][4];
+static const u8 sBigSparkleThresholds[MAX_RFU_PLAYERS - 1];
 extern void ResetGame(struct BerryCrushGame *);
 extern void SetPrintMessageArgs(u8 *, u8, u8, u16, u8);
 extern void PrintResultsText(struct BerryCrushGame *, u8, u8, u8);
 extern void PrintCrushingResults(struct BerryCrushGame *);
-// JP layout: the results window templates are embedded in
-// sWindowTemplates_PlayerNames at indices 6..8, and the ROM code reaches
-// them through an overlapping symbol at sBgTemplates + 4
-// (STATE_RESULTS_* = 11..13).  Express that overlap as a constant offset so
-// the compiled address computation stays byte-identical.
-#define sWindowTemplates_Results ((const struct WindowTemplate *)((const u8 *)sWindowTemplates_PlayerNames - 40))
-extern const u8 sResultsWindowHeights[2][MAX_RFU_PLAYERS - 1];
-extern const u8 *const sResultsTexts[];
+static const struct WindowTemplate sWindowTemplates_Results[];
+static const struct WindowTemplate sWindowTemplate_Rankings;
+static const u8 sResultsWindowHeights[2][MAX_RFU_PLAYERS - 1];
+static const u8 *const sResultsTexts[];
 void PrintTextCentered(u8 windowId, u8 left, u8 colorId, const u8 *string);
 void CreatePlayerNameWindows(struct BerryCrushGame *);
 void DrawPlayerNameWindows(struct BerryCrushGame *);
@@ -2324,7 +2320,7 @@ bool32 OpenResultsWindow(struct BerryCrushGame *game, struct BerryCrushGame_Gfx 
     case 0:
         playerCountIdx = game->playerCount - 2;
         HideTimer(gfx);
-        memcpy(&template, &sWindowTemplates_Results[game->gameState], sizeof(struct WindowTemplate));
+        memcpy(&template, &sWindowTemplates_Results[game->gameState - RESULTS_STATE_START], sizeof(struct WindowTemplate));
         if (game->gameState == STATE_RESULTS_CRUSHING)
             template.height = sResultsWindowHeights[1][playerCountIdx];
         else
@@ -2461,7 +2457,7 @@ __attribute__((naked)) void sub_08021FC0(void)
         "	bl DrawStdFrameWithCustomTileAndPalette\n\t"
         "	b _0802221A\n\t"
         "	.align 2, 0\n\t"
-        "_08022038: .4byte 0x082C5F04\n\t"
+        "_08022038: .4byte sWindowTemplate_Rankings\n\t"
         "_0802203C: .4byte 0x0000021D\n\t"
         "_08022040:\n\t"
         "	ldr r0, _080221B0\n\t"
@@ -4340,3 +4336,268 @@ static const struct DigitObjUtilTemplate sDigitObjTemplates[] BERRY_CRUSH_SPRITE
 };
 
 #undef BERRY_CRUSH_SPRITE_DATA
+
+#define BERRY_CRUSH_TABLE_DATA __attribute__((section(".rodata.berry_crush_tables"), aligned(4)))
+
+static const u8 sBitTable[] BERRY_CRUSH_TABLE_DATA = {
+    1 << 0,
+    1 << 1,
+    1 << 2,
+    1 << 3,
+    1 << 4,
+    1 << 5,
+    1 << 6,
+    1 << 7
+};
+
+static const u8 sSyncPressBonus[MAX_RFU_PLAYERS] BERRY_CRUSH_TABLE_DATA = { 0, 1, 2, 3, 5 };
+
+static const s8 sIntroOutroVibrationData[][7] BERRY_CRUSH_TABLE_DATA =
+{
+    { 4, 1, 0, -1,  0,  0, 0},
+    { 4, 2, 0, -1,  0,  0, 0},
+    { 4, 2, 0, -2,  0,  0, 0},
+    { 6, 3, 1, -1, -3, -1, 0},
+    { 6, 4, 1, -2, -4, -2, 0},
+};
+
+static const u8 sVibrationData[MAX_RFU_PLAYERS][4] BERRY_CRUSH_TABLE_DATA =
+{
+    {3, 2, 1, 0},
+    {3, 3, 1, 0},
+    {3, 3, 2, 0},
+    {3, 4, 2, 0},
+    {3, 5, 3, 0},
+};
+
+static const u8 *const sMessages[] BERRY_CRUSH_TABLE_DATA =
+{
+    gText_ReadyPickBerry,               // MSG_PICK_BERRY
+    gText_WaitForAllChooseBerry,        // MSG_WAIT_PICK
+    gText_EndedWithXUnitsPowder,        // MSG_POWDER
+    gText_RecordingGameResults,         // MSG_SAVING
+    gText_PlayBerryCrushAgain,          // MSG_PLAY_AGAIN
+    gText_YouHaveNoBerries,             // MSG_NO_BERRIES
+    gText_MemberDroppedOut,             // MSG_DROPPED
+    gText_TimesUpNoGoodPowder,          // MSG_TIMES_UP
+    gText_CommunicationStandby2,        // MSG_COMM_STANDBY
+};
+
+static const struct BgTemplate sBgTemplates[4] BERRY_CRUSH_TABLE_DATA =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 15,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 13,
+        .screenSize = 2,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0,
+    },
+    {
+        .bg = 2,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 12,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0,
+    },
+    {
+        .bg = 3,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 11,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0,
+    },
+};
+
+static const u8 sTextColorTable[][3] BERRY_CRUSH_TABLE_DATA =
+{
+    [COLORID_GRAY]       = {TEXT_COLOR_WHITE,       TEXT_COLOR_DARK_GRAY,  TEXT_COLOR_LIGHT_GRAY},
+    [COLORID_BLACK]      = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_DARK_GRAY},
+    [COLORID_LIGHT_GRAY] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_RED},
+    [COLORID_BLUE]       = {TEXT_COLOR_WHITE,       TEXT_COLOR_BLUE,       TEXT_COLOR_LIGHT_BLUE},
+    [COLORID_GREEN]      = {TEXT_COLOR_WHITE,       TEXT_COLOR_GREEN,      TEXT_COLOR_LIGHT_GREEN},
+    [COLORID_RED]        = {TEXT_COLOR_WHITE,       TEXT_COLOR_RED,        TEXT_COLOR_LIGHT_RED},
+};
+
+static const struct WindowTemplate sWindowTemplate_Rankings BERRY_CRUSH_TABLE_DATA =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 4,
+    .width = 24,
+    .height = 13,
+    .paletteNum = 15,
+    .baseBlock = 1
+};
+
+static const struct WindowTemplate sWindowTemplates_PlayerNames[MAX_RFU_PLAYERS + 1] BERRY_CRUSH_TABLE_DATA =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 0,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 8,
+        .baseBlock = 1005
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 3,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 8,
+        .baseBlock = 987
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 6,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 8,
+        .baseBlock = 969
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 21,
+        .tilemapTop = 3,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 8,
+        .baseBlock = 951
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 21,
+        .tilemapTop = 6,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 8,
+        .baseBlock = 933
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const struct WindowTemplate sWindowTemplates_Results[] BERRY_CRUSH_TABLE_DATA =
+{
+    [STATE_RESULTS_PRESSES - RESULTS_STATE_START] = {
+        .bg = 0,
+        .tilemapLeft = 5,
+        .tilemapTop = 2,
+        .width = 20,
+        .height = 16,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    [STATE_RESULTS_RANDOM - RESULTS_STATE_START] = {
+        .bg = 0,
+        .tilemapLeft = 5,
+        .tilemapTop = 2,
+        .width = 20,
+        .height = 16,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    [STATE_RESULTS_CRUSHING - RESULTS_STATE_START] = {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 2,
+        .width = 22,
+        .height = 16,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const u8 sResultsWindowHeights[][MAX_RFU_PLAYERS - 1] BERRY_CRUSH_TABLE_DATA =
+{
+    {6, 8, 9, 11},    // "Presses" and "Neatness/Cooperative/Power" pages
+    {12, 14, 15, 16}, // "Crushing" page
+};
+
+static const u32 sPressingSpeedConversionTable[] BERRY_CRUSH_TABLE_DATA =
+{
+    50000000, // 50
+    25000000, // 25
+    12500000, // 12.5
+     6250000, //  6.25
+     3125000, //  3.125
+     1562500, //  1.5625
+      781250, //  0.78125
+      390625  //  0.390625
+};
+
+#undef BERRY_CRUSH_TABLE_DATA
+
+#define BERRY_CRUSH_RESULT_DATA __attribute__((section(".rodata.berry_crush_results"), aligned(4)))
+
+static const u8 *const sResultsTexts[] BERRY_CRUSH_RESULT_DATA =
+{
+    gText_SpaceTimes2,
+    gText_XDotY,
+    gText_Var1Berry,
+    gText_NeatnessRankings,
+    gText_CoopRankings,
+    gText_PressingPowerRankings,
+};
+
+static u32 (*const sBerryCrushCommands[CMD_QUIT + 1])(struct BerryCrushGame *, u8 *) BERRY_CRUSH_RESULT_DATA =
+{
+    [CMD_NONE]             = NULL,
+    [CMD_FADE]             = Cmd_BeginNormalPaletteFade,
+    [CMD_WAIT_FADE]        = Cmd_WaitPaletteFade,
+    [CMD_PRINT_MSG]        = Cmd_PrintMessage,
+    [CMD_SHOW_GAME]        = Cmd_ShowGameDisplay,
+    [CMD_HIDE_GAME]        = Cmd_HideGameDisplay,
+    [CMD_READY_BEGIN]      = Cmd_SignalReadyToBegin,
+    [CMD_ASK_PICK_BERRY]   = Cmd_AskPickBerry,
+    [CMD_PICK_BERRY]       = Cmd_GoToBerryPouch,
+    [CMD_WAIT_BERRIES]     = Cmd_WaitForOthersToPickBerries,
+    [CMD_DROP_BERRIES]     = Cmd_DropBerriesIntoCrusher,
+    [CMD_DROP_LID]         = Cmd_DropLid,
+    [CMD_COUNTDOWN]        = Cmd_Countdown,
+    [CMD_PLAY_GAME_LEADER] = Cmd_PlayGame_Leader,
+    [CMD_PLAY_GAME_MEMBER] = Cmd_PlayGame_Member,
+    [CMD_FINISH_GAME]      = Cmd_FinishGame,
+    [CMD_TIMES_UP]         = Cmd_HandleTimeUp,
+    [CMD_CALC_RESULTS]     = Cmd_TabulateResults,
+    [CMD_SHOW_RESULTS]     = Cmd_ShowResults,
+    [CMD_SAVE]             = Cmd_SaveGame,
+    [CMD_ASK_PLAY_AGAIN]   = Cmd_AskPlayAgain,
+    [CMD_COMM_PLAY_AGAIN]  = Cmd_CommunicatePlayAgainResponses,
+    [CMD_PLAY_AGAIN_YES]   = Cmd_PlayAgain,
+    [CMD_PLAY_AGAIN_NO]    = Cmd_StopGame,
+    [CMD_CLOSE_LINK]       = Cmd_CloseLink,
+    [CMD_QUIT]             = Cmd_Quit,
+};
+
+static const u8 sSparkleThresholds[MAX_RFU_PLAYERS - 1][4] BERRY_CRUSH_RESULT_DATA =
+{
+    { 2,  4,  6,  7 },
+    { 3,  5,  8, 11 },
+    { 3,  7, 11, 15 },
+    { 4,  8, 12, 17 },
+};
+
+static const u8 sBigSparkleThresholds[MAX_RFU_PLAYERS - 1] BERRY_CRUSH_RESULT_DATA = { 5, 7, 9, 12 };
+
+static const u8 sReceivedPlayerBitmasks[] BERRY_CRUSH_RESULT_DATA = { 0x03, 0x07, 0x0F, 0x1F };
+
+#undef BERRY_CRUSH_RESULT_DATA

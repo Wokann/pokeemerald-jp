@@ -5699,3 +5699,95 @@ static const struct GfxFunc sGfxFuncs[] DODRIO_SPRITE_DATA =
 static const u8 sRankingOrder[] DODRIO_SPRITE_DATA = { 0, 1, 2, 3, 4, 0, 0, 0 };
 
 #undef DODRIO_SPRITE_DATA
+
+#define DODRIO_UNUSED_INTERFACE_DATA __attribute__((section(".rodata.dodrio_unused_interface"), aligned(4)))
+
+// JP retains an unused copy of the Dodrio background and window templates.
+static const struct BgTemplate sBgTemplates_Duplicate[] DODRIO_UNUSED_INTERFACE_DATA =
+{
+    { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 30, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0 },
+    { .bg = 1, .charBaseIndex = 2, .mapBaseIndex = 12, .screenSize = 1, .paletteMode = 0, .priority = 1, .baseTile = 0 },
+    { .bg = 2, .charBaseIndex = 2, .mapBaseIndex = 14, .screenSize = 1, .paletteMode = 0, .priority = 1, .baseTile = 0 },
+    { .bg = 3, .charBaseIndex = 3, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0 },
+};
+
+static const struct WindowTemplate sWindowTemplate_Dummy_Duplicate DODRIO_UNUSED_INTERFACE_DATA = DUMMY_WIN_TEMPLATE;
+
+static const struct WindowTemplate sWindowTemplates_Results_Duplicate[] DODRIO_UNUSED_INTERFACE_DATA =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 28,
+        .height = 3,
+        .paletteNum = 13,
+        .baseBlock = 0x13,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 6,
+        .width = 28,
+        .height = 13,
+        .paletteNum = 13,
+        .baseBlock = 0x67,
+    },
+};
+
+static const struct WindowTemplate sWindowTemplate_Prize_Duplicate DODRIO_UNUSED_INTERFACE_DATA =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 6,
+    .width = 28,
+    .height = 7,
+    .paletteNum = 13,
+    .baseBlock = 0x67,
+};
+
+static const struct WindowTemplate sWindowTemplates_PlayAgain_Duplicate[] DODRIO_UNUSED_INTERFACE_DATA =
+{
+    { // WIN_PLAY_AGAIN
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 8,
+        .width = 19,
+        .height = 3,
+        .paletteNum = 13,
+        .baseBlock = 0x13,
+    },
+    { // WIN_YES_NO
+        .bg = 0,
+        .tilemapLeft = 22,
+        .tilemapTop = 7,
+        .width = 6,
+        .height = 4,
+        .paletteNum = 13,
+        .baseBlock = 0x4C,
+    },
+};
+
+static const struct WindowTemplate sWindowTemplate_DroppedOut_Duplicate DODRIO_UNUSED_INTERFACE_DATA =
+{
+    .bg = 0,
+    .tilemapLeft = 4,
+    .tilemapTop = 6,
+    .width = 22,
+    .height = 5,
+    .paletteNum = 13,
+    .baseBlock = 0x13,
+};
+
+static const struct WindowTemplate sWindowTemplate_CommStandby_Duplicate DODRIO_UNUSED_INTERFACE_DATA =
+{
+    .bg = 0,
+    .tilemapLeft = 5,
+    .tilemapTop = 8,
+    .width = 19,
+    .height = 3,
+    .paletteNum = 13,
+    .baseBlock = 0x13,
+};
+
+#undef DODRIO_UNUSED_INTERFACE_DATA
