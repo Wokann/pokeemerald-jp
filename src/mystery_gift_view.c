@@ -16,7 +16,7 @@
 
 #define TAG_STAMP_SHADOW 0x8000
 
-struct WonderGfx
+struct WonderGraphics
 {
     u8 titleTextPal:4;
     u8 bodyTextPal:4;
@@ -46,7 +46,7 @@ struct WonderCardData
 {
     struct WonderCard card; // 0x000
     struct WonderCardMetadata cardMetadata; // 0x0A4
-    const struct WonderGfx *gfx; // 0x0C8
+    const struct WonderGraphics *gfx; // 0x0C8
     u8 enterExitState; // 0x0CC
     u8 statDisplayIndex; // 0x0CD
     u16 windowIds[CARD_WIN_COUNT]; // 0x0CE
@@ -66,7 +66,7 @@ struct WonderCardData
 struct WonderNewsData
 {
     struct WonderNews news; // 0x000
-    const struct WonderGfx *gfx; // 0x0E0
+    const struct WonderGraphics *gfx; // 0x0E0
     u8 arrowsRemoved:1; // 0x0E4 bit 0
     u8 enterExitState:7; // 0x0E4 bits 1-7
     u8 arrowTaskId; // 0x0E5
@@ -89,17 +89,19 @@ struct WonderNewsData
 
 extern EWRAM_DATA struct WonderCardData *gWonderCardData; // 0x02022928
 extern EWRAM_DATA struct WonderNewsData *gWonderNewsData; // 0x0202292C
-extern const struct WonderGfx sCardGraphics[];
-extern const struct WonderGfx sNewsGraphics[];
-extern const struct ScrollArrowsTemplate sNews_ArrowsTemplate;
-extern const u8 gUnknown_82C333C[]; // card text color table (3-byte entries)
-extern const u8 gUnknown_82C3344[]; // card footer text offsets
-extern const struct WindowTemplate sCard_WindowTemplates[];
-extern const struct CompressedSpriteSheet sSpriteSheet_StampShadow;
-extern const struct SpritePalette sSpritePalettes_StampShadow[];
-extern const struct SpriteTemplate sSpriteTemplate_StampShadow;
-extern const u8 sTextColors_News[];
-extern const struct WindowTemplate sNews_WindowTemplates[];
+extern const struct OamData gOamData_AffineOff_ObjNormal_32x16;
+
+static const struct WonderGraphics sCardGraphics[];
+static const struct WonderGraphics sNewsGraphics[];
+static const struct ScrollArrowsTemplate sNews_ArrowsTemplate;
+static const u8 sCard_TextColorTable[][3]; // card text color table (3-byte entries)
+static const u8 sCard_FooterTextOffsets[]; // card footer text offsets
+static const struct WindowTemplate sCard_WindowTemplates[];
+static const struct CompressedSpriteSheet sSpriteSheet_StampShadow;
+static const struct SpritePalette sSpritePalettes_StampShadow[];
+static const struct SpriteTemplate sSpriteTemplate_StampShadow;
+static const u8 sNews_TextColorTable[][3];
+static const struct WindowTemplate sNews_WindowTemplates[];
 bool32 InitWonderCardResources(struct WonderCard *card, struct WonderCardMetadata *metadata)
 {
     if (card == NULL || metadata == NULL)
@@ -222,27 +224,27 @@ static void DrawCardWindow(u8 whichWindow)
     {
         u8 x;
 
-        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 0, 1, &gUnknown_82C333C[gWonderCardData->gfx->titleTextPal * 3], i, gWonderCardData->titleText);
+        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 0, 1, sCard_TextColorTable[gWonderCardData->gfx->titleTextPal], i, gWonderCardData->titleText);
         x = (u8)(WONDER_CARD_SUBTITLE_LENGTH * ((u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_LETTER_SPACING) + (u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_MAX_LETTER_WIDTH))
                - StringLength(gWonderCardData->subtitleText) * ((u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_LETTER_SPACING) + (u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_MAX_LETTER_WIDTH)));
-        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, x, 0x11, &gUnknown_82C333C[gWonderCardData->gfx->titleTextPal * 3], i, gWonderCardData->subtitleText);
+        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, x, 0x11, sCard_TextColorTable[gWonderCardData->gfx->titleTextPal], i, gWonderCardData->subtitleText);
 
         if (gWonderCardData->card.idNumber != 0)
         {
             x = (u8)(((u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_LETTER_SPACING) + (u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_MAX_LETTER_WIDTH)) * WONDER_CARD_SUBTITLE_LENGTH + 6);
-            AddTextPrinterParameterized3(windowId, FONT_SMALL, x, 0x11, &gUnknown_82C333C[gWonderCardData->gfx->titleTextPal * 3], i, gWonderCardData->idNumberText);
+            AddTextPrinterParameterized3(windowId, FONT_SMALL, x, 0x11, sCard_TextColorTable[gWonderCardData->gfx->titleTextPal], i, gWonderCardData->idNumberText);
         }
         break;
     }
     case CARD_WIN_BODY:
         for (; i < WONDER_CARD_BODY_TEXT_LINES; i++)
-            AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, (u8)(i * 16 + 2), &gUnknown_82C333C[gWonderCardData->gfx->bodyTextPal * 3], 0, gWonderCardData->bodyText[i]);
+            AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, (u8)(i * 16 + 2), sCard_TextColorTable[gWonderCardData->gfx->bodyTextPal], 0, gWonderCardData->bodyText[i]);
         break;
     case CARD_WIN_FOOTER:
-        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, gUnknown_82C3344[gWonderCardData->card.type], &gUnknown_82C333C[gWonderCardData->gfx->footerTextPal * 3], i, gWonderCardData->footerLine1Text);
+        AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, sCard_FooterTextOffsets[gWonderCardData->card.type], sCard_TextColorTable[gWonderCardData->gfx->footerTextPal], i, gWonderCardData->footerLine1Text);
         if (gWonderCardData->card.type != CARD_TYPE_LINK_STAT)
         {
-            AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, gUnknown_82C3344[gWonderCardData->card.type] + 0x10, &gUnknown_82C333C[gWonderCardData->gfx->footerTextPal * 3], i, gWonderCardData->footerLine2Text);
+            AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, 2, sCard_FooterTextOffsets[gWonderCardData->card.type] + 0x10, sCard_TextColorTable[gWonderCardData->gfx->footerTextPal], i, gWonderCardData->footerLine2Text);
         }
         else
         {
@@ -255,10 +257,10 @@ static void DrawCardWindow(u8 whichWindow)
                 {
                     xMinusGap = x - 0x18;
                     x = xMinusGap - gWonderCardData->statTextData[i].width;
-                    AddTextPrinterParameterized3(windowId, FONT_SMALL, (u8)x, gUnknown_82C3344[gWonderCardData->card.type] + 0x10, &gUnknown_82C333C[gWonderCardData->gfx->footerTextPal * 3], 0, gWonderCardData->statTextData[i].statText);
+                    AddTextPrinterParameterized3(windowId, FONT_SMALL, (u8)x, sCard_FooterTextOffsets[gWonderCardData->card.type] + 0x10, sCard_TextColorTable[gWonderCardData->gfx->footerTextPal], 0, gWonderCardData->statTextData[i].statText);
                 }
                 x = x - (StringLength(gWonderCardData->statTextData[i].nameText) * ((u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_LETTER_SPACING) + (u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_MAX_LETTER_WIDTH)));
-                AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, (u8)x, gUnknown_82C3344[gWonderCardData->card.type] + 0x10, &gUnknown_82C333C[gWonderCardData->gfx->footerTextPal * 3], 0, gWonderCardData->statTextData[i].nameText);
+                AddTextPrinterParameterized3(windowId, FONT_SHORT_COPY_1, (u8)x, sCard_FooterTextOffsets[gWonderCardData->card.type] + 0x10, sCard_TextColorTable[gWonderCardData->gfx->footerTextPal], 0, gWonderCardData->statTextData[i].nameText);
             }
         }
         break;
@@ -382,10 +384,10 @@ static void DrawNewsWindows(void)
     FillWindowPixelBuffer(gWonderNewsData->windowIds[1], 0);
 
     x = (u8)(0x71 - (StringLength(gWonderNewsData->titleText) * ((u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_LETTER_SPACING) + (u8)GetFontAttribute(FONT_SHORT_COPY_1, FONTATTR_MAX_LETTER_WIDTH)) >> 1));
-    AddTextPrinterParameterized3(gWonderNewsData->windowIds[0], FONT_SHORT_COPY_1, x, 6, &sTextColors_News[gWonderNewsData->gfx->titleTextPal * 3], i, gWonderNewsData->titleText);
+    AddTextPrinterParameterized3(gWonderNewsData->windowIds[0], FONT_SHORT_COPY_1, x, 6, sNews_TextColorTable[gWonderNewsData->gfx->titleTextPal], i, gWonderNewsData->titleText);
 
     for (; i < WONDER_NEWS_BODY_TEXT_LINES; i++)
-        AddTextPrinterParameterized3(gWonderNewsData->windowIds[1], FONT_SHORT_COPY_1, 3, (u8)(i * 16 + 4), &sTextColors_News[gWonderNewsData->gfx->bodyTextPal * 3], 0, gWonderNewsData->bodyText[i]);
+        AddTextPrinterParameterized3(gWonderNewsData->windowIds[1], FONT_SHORT_COPY_1, 3, (u8)(i * 16 + 4), sNews_TextColorTable[gWonderNewsData->gfx->bodyTextPal], 0, gWonderNewsData->bodyText[i]);
 
     CopyWindowToVram(gWonderNewsData->windowIds[0], COPYWIN_FULL);
     CopyWindowToVram(gWonderNewsData->windowIds[1], COPYWIN_FULL);
@@ -739,3 +741,178 @@ s32 FadeOutFromWonderCard(bool32 useCancel)
     gWonderCardData->enterExitState++;
     return 0;
 }
+
+#define MYSTERY_GIFT_VIEW_DATA __attribute__((section(".rodata.mystery_gift_view"), aligned(4)))
+
+static const u8 sCard_TextColorTable[][3] MYSTERY_GIFT_VIEW_DATA = {
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY},
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY}
+};
+
+static const u8  sCard_FooterTextOffsets[CARD_TYPE_COUNT] MYSTERY_GIFT_VIEW_DATA =
+{
+    [CARD_TYPE_GIFT] = 7,
+    [CARD_TYPE_STAMP] = 4,
+    [CARD_TYPE_LINK_STAT] = 7
+};
+
+static const struct WindowTemplate sCard_WindowTemplates[] MYSTERY_GIFT_VIEW_DATA = {
+    { .bg = 1, .tilemapLeft = 1, .tilemapTop = 1, .width = 25, .height = 4, .paletteNum = 2, .baseBlock = 0x029C },
+    { .bg = 1, .tilemapLeft = 1, .tilemapTop = 6, .width = 28, .height = 8, .paletteNum = 2, .baseBlock = 0x01BC },
+    { .bg = 1, .tilemapLeft = 1, .tilemapTop = 14, .width = 28, .height = 5, .paletteNum = 2, .baseBlock = 0x0130 },
+};
+
+static const u16 sWonderCardBgPal1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg1.png", ".gbapal");
+
+static const u16 sWonderCardBgPal2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg2.png", ".gbapal");
+
+static const u16 sWonderCardBgPal3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg3.png", ".gbapal");
+
+static const u16 sWonderCardBgPal4[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg4.png", ".gbapal");
+
+static const u16 sWonderCardBgPal5[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg5.png", ".gbapal");
+
+static const u16 sWonderCardBgPal6[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg6.png", ".gbapal");
+
+static const u16 sWonderCardBgPal7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg7.png", ".gbapal");
+
+static const u16 sWonderCardBgPal8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/bg8.png", ".gbapal");
+
+static const u32 sWonderCardBgGfx1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg1.png", ".4bpp.lz");
+
+static const u32 sWonderCardBgTilemap1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg1.bin", ".lz");
+
+static const u32 sWonderCardBgGfx2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg2.png", ".4bpp.lz");
+
+static const u32 sWonderCardBgTilemap2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg2.bin", ".lz");
+
+static const u32 sWonderCardBgGfx3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg3.png", ".4bpp.lz");
+
+static const u32 sWonderCardBgTilemap3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg3.bin", ".lz");
+
+static const u32 sWonderCardBgGfx7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg7.png", ".4bpp.lz");
+
+static const u32 sWonderCardBgTilemap7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg7.bin", ".lz");
+
+static const u32 sWonderCardBgGfx8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg8.png", ".4bpp.lz");
+
+static const u32 sWonderCardBgTilemap8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/bg8.bin", ".lz");
+
+static const u16 sStampShadowPal1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_1.pal", ".gbapal");
+
+static const u16 sStampShadowPal2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_2.pal", ".gbapal");
+
+static const u16 sStampShadowPal3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_3.pal", ".gbapal");
+
+static const u16 sStampShadowPal4[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_4.pal", ".gbapal");
+
+static const u16 sStampShadowPal5[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_5.pal", ".gbapal");
+
+static const u16 sStampShadowPal6[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_6.pal", ".gbapal");
+
+static const u16 sStampShadowPal7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_7.pal", ".gbapal");
+
+static const u16 sStampShadowPal8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_card/stamp_shadow_8.pal", ".gbapal");
+
+static const u32 sStampShadowGfx[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_card/stamp_shadow.png", ".4bpp.lz");
+
+static const struct CompressedSpriteSheet sSpriteSheet_StampShadow MYSTERY_GIFT_VIEW_DATA = {
+    .data = sStampShadowGfx,
+    .size = 0x0100,
+    .tag = TAG_STAMP_SHADOW,
+};
+
+static const struct SpritePalette sSpritePalettes_StampShadow[] MYSTERY_GIFT_VIEW_DATA = {
+    { sStampShadowPal1, TAG_STAMP_SHADOW },
+    { sStampShadowPal2, TAG_STAMP_SHADOW },
+    { sStampShadowPal3, TAG_STAMP_SHADOW },
+    { sStampShadowPal4, TAG_STAMP_SHADOW },
+    { sStampShadowPal5, TAG_STAMP_SHADOW },
+    { sStampShadowPal6, TAG_STAMP_SHADOW },
+    { sStampShadowPal7, TAG_STAMP_SHADOW },
+    { sStampShadowPal8, TAG_STAMP_SHADOW },
+};
+
+static const struct SpriteTemplate sSpriteTemplate_StampShadow MYSTERY_GIFT_VIEW_DATA = {
+    .tileTag = TAG_STAMP_SHADOW,
+    .paletteTag = TAG_STAMP_SHADOW,
+    .oam = &gOamData_AffineOff_ObjNormal_32x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct WonderGraphics sCardGraphics[NUM_WONDER_BGS] MYSTERY_GIFT_VIEW_DATA = {
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 0, .tiles = sWonderCardBgGfx1, .map = sWonderCardBgTilemap1, .pal = sWonderCardBgPal1 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 1, .tiles = sWonderCardBgGfx2, .map = sWonderCardBgTilemap2, .pal = sWonderCardBgPal2 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 2, .tiles = sWonderCardBgGfx3, .map = sWonderCardBgTilemap3, .pal = sWonderCardBgPal3 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 3, .tiles = sWonderCardBgGfx3, .map = sWonderCardBgTilemap3, .pal = sWonderCardBgPal4 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 4, .tiles = sWonderCardBgGfx3, .map = sWonderCardBgTilemap3, .pal = sWonderCardBgPal5 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 5, .tiles = sWonderCardBgGfx3, .map = sWonderCardBgTilemap3, .pal = sWonderCardBgPal6 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 6, .tiles = sWonderCardBgGfx7, .map = sWonderCardBgTilemap7, .pal = sWonderCardBgPal7 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .footerTextPal = 0, .stampShadowPal = 7, .tiles = sWonderCardBgGfx8, .map = sWonderCardBgTilemap8, .pal = sWonderCardBgPal8 },
+};
+
+static const u8 sNews_TextColorTable[][3] MYSTERY_GIFT_VIEW_DATA = {
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY},
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,     TEXT_COLOR_DARK_GRAY}
+};
+
+static const struct WindowTemplate sNews_WindowTemplates[] MYSTERY_GIFT_VIEW_DATA = {
+    { .bg = 0, .tilemapLeft = 1, .tilemapTop = 0, .width = 28, .height = 3, .paletteNum = 2, .baseBlock = 0x02AC },
+    { .bg = 2, .tilemapLeft = 1, .tilemapTop = 3, .width = 28, .height = 20, .paletteNum = 2, .baseBlock = 0x007C },
+};
+
+static const struct ScrollArrowsTemplate sNews_ArrowsTemplate MYSTERY_GIFT_VIEW_DATA = {
+    .firstArrowType = SCROLL_ARROW_UP,
+    .firstX = 232,
+    .firstY = 24,
+    .secondArrowType = SCROLL_ARROW_DOWN,
+    .secondX = 232,
+    .secondY = 152,
+    .fullyUpThreshold = 0,
+    .fullyDownThreshold = 2,
+    .tileTag = 0x1000,
+    .palTag = 0x1000,
+    .palNum = 0,
+};
+
+static const u16 sWonderNewsPal1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_news/bg1.png", ".gbapal");
+
+static const u16 sWonderNewsPal7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_news/bg7.png", ".gbapal");
+
+static const u16 sWonderNewsPal8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U16("graphics/wonder_news/bg8.png", ".gbapal");
+
+static const u32 sWonderNewsGfx1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg1.png", ".4bpp.lz");
+
+static const u32 sWonderNewsTilemap1[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg1.bin", ".lz");
+
+static const u32 sWonderNewsGfx2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg2.png", ".4bpp.lz");
+
+static const u32 sWonderNewsTilemap2[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg2.bin", ".lz");
+
+static const u32 sWonderNewsGfx3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg3.png", ".4bpp.lz");
+
+static const u32 sWonderNewsTilemap3[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg3.bin", ".lz");
+
+static const u32 sWonderNewsGfx7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg7.png", ".4bpp.lz");
+
+static const u32 sWonderNewsTilemap7[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg7.bin", ".lz");
+
+static const u32 sWonderNewsGfx8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg8.png", ".4bpp.lz");
+
+static const u32 sWonderNewsTilemap8[] MYSTERY_GIFT_VIEW_DATA = INCGFX_U32("graphics/wonder_news/bg8.bin", ".lz");
+
+static const struct WonderGraphics sNewsGraphics[NUM_WONDER_BGS] MYSTERY_GIFT_VIEW_DATA = {
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx1, .map = sWonderNewsTilemap1, .pal = sWonderNewsPal1 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx2, .map = sWonderNewsTilemap2, .pal = sWonderCardBgPal2 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx3, .map = sWonderNewsTilemap3, .pal = sWonderCardBgPal3 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx3, .map = sWonderNewsTilemap3, .pal = sWonderCardBgPal4 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx3, .map = sWonderNewsTilemap3, .pal = sWonderCardBgPal5 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx3, .map = sWonderNewsTilemap3, .pal = sWonderCardBgPal6 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx7, .map = sWonderNewsTilemap7, .pal = sWonderNewsPal7 },
+    { .titleTextPal = 1, .bodyTextPal = 0, .tiles = sWonderNewsGfx8, .map = sWonderNewsTilemap8, .pal = sWonderNewsPal8 },
+};
+
+#undef MYSTERY_GIFT_VIEW_DATA

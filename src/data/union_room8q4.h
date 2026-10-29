@@ -1,6 +1,6 @@
 #include "global.h"
 
-// Mystery-gift mevent data (0x82C3304..0x82C3348)
+// Mystery-gift mevent data (0x82C3304..0x82C333C)
 
 // 0x82C3304
 const u16 sReceivedGiftFlags[] = {
@@ -13,9 +13,3 @@ const char sMeventAssertFile[12] = {"mevent.c"};
 
 // 0x82C3338
 const u8 sMeventAssertExpr0[] = {0x30, 0x00, 0x00, 0x00};
-
-// 0x82C333C
-const u8 gUnknown_82C333C[] = {0x00, 0x02, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00};
-
-// 0x82C3344
-const u8 gUnknown_82C3344[] = {0x07, 0x04, 0x07, 0x00};
