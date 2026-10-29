@@ -2177,12 +2177,6 @@ $(C_BUILDDIR)/data/rtc_data.o: src/data/rtc_data.c src/data/rtc_data.h
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/rtc_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/data/rtc_data.gen.s
 
-$(C_BUILDDIR)/data/main_menu_data.o: src/data/main_menu_data.c src/data/main_menu_data.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/main_menu_data.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/main_menu_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/main_menu_data.gen.s
-
 $(OBJ_DIR)/data/map_events.o: data/map_events.s baserom_jp.gba data/maps/events.inc $(JP_STRUCTURED_MAP_EVENTS)
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) -I include - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
@@ -7205,3 +7199,119 @@ $(C_BUILDDIR)/pokemon.d: src/pokemon.c Makefile charmap.txt | tools
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/pokemon.d
+
+$(C_BUILDDIR)/digit_obj_util.o: src/digit_obj_util.c charmap.txt $(PREPROC) | tools
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/digit_obj_util.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/digit_obj_util.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/digit_obj_util.gen.s
+
+$(C_BUILDDIR)/digit_obj_util.d: src/digit_obj_util.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/digit_obj_util.d
+
+$(C_BUILDDIR)/item_menu.o: src/item_menu.c charmap.txt $(PREPROC) | tools
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/item_menu.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/item_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/item_menu.gen.s
+
+$(C_BUILDDIR)/item_menu.d: src/item_menu.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/item_menu.d
+
+$(C_BUILDDIR)/list_menu.o: src/list_menu.c charmap.txt $(PREPROC) | tools
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/list_menu.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/list_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/list_menu.gen.s
+
+$(C_BUILDDIR)/list_menu.d: src/list_menu.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/list_menu.d
+
+$(C_BUILDDIR)/main_menu.o: src/main_menu.c charmap.txt $(PREPROC) | tools
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/main_menu.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/main_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/main_menu.gen.s
+
+$(C_BUILDDIR)/main_menu.d: src/main_menu.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/main_menu.d
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/bag/select_button.png.4bpp: graphics/bag/select_button.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/red.pal.gbapal: graphics/interface/red.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp: graphics/interface/scroll_indicator.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp: graphics/interface/outline_cursor.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@ -num_tiles 8 -Wnum_tiles
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp: graphics/interface/arrow_cursor.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/main_menu_bg.pal.gbapal: graphics/interface/main_menu_bg.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/interface/main_menu_text.pal.gbapal: graphics/interface/main_menu_text.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg0.pal.gbapal: graphics/birch_speech/bg0.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg1.pal.gbapal: graphics/birch_speech/bg1.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg2.pal.gbapal: graphics/birch_speech/bg2.pal $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp: graphics/birch_speech/shadow.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/map.bin.lz: graphics/birch_speech/map.bin $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/bag/hm_icon.png.4bpp: graphics/bag/hm_icon.png $(GFX) | tools
+	@mkdir -p $(dir $@)
+	@$(GFX) $< $@

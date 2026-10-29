@@ -9263,7 +9263,8 @@ SECTIONS {
         src/minigame_countdown.o(.rodata.minigame_countdown_static);
         src/minigame_countdown.o(.rodata.minigame_countdown_data);
         src/data/rtc_data.o(.rodata);
-        src/data/main_menu_data.o(.rodata);
+        src/main_menu.o(.rodata.main_menu_data);
+        src/digit_obj_util.o(.rodata.digit_obj_util_tiles);
         src/data.o(.rodata);
         src/battle_bg.o(.rodata.battle_bg_interface_data);
         sBattleEnvironmentTable = .;
@@ -10582,9 +10583,9 @@ SECTIONS {
         src/battle_pike.o(.rodata.battle_pike_data);
         src/rotating_tile_puzzle.o(.rodata.rotating_tile_data);
         src/battle_pyramid.o(.rodata.battle_pyramid_data);
-        src/data/item_menu_data.o(.rodata.item_menu_data.*);
-        src/data/list_menu_data.o(.rodata);
-        src/data/list_menu_data.o(.rodata.list_menu_extra);
+        src/item_menu.o(.rodata.item_menu_data.*);
+        src/list_menu.o(.rodata.list_menu_data);
+        src/list_menu.o(.rodata.list_menu_graphics);
         src/save_location.o(.rodata.save_location_data.*);
         src/item_icon.o(.rodata.item_icon_data.*);
         src/party_menu.o(.rodata.party_menu_tutor.*);

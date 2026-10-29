@@ -44,9 +44,7 @@ static bool32 SharesPalWithAnyActive(u32 id);
 // JP: EWRAM @ 0x02022AC4 (defined in sym_ewram_jp.txt)
 extern struct DigitPrinterAlloc *sOamWork;
 
-// JP: the tiles-per-image table lives in data/data_b.s @ 0x082D2A58
-// (static const u8 sTilesPerImage[4][4] in the US source).
-extern const u8 sTilesPerImage[4][4];
+static const u8 sTilesPerImage[4][4];
 
 // JP: IWRAM statics used by DrawNumObjsMinusInFront
 // (US source declares them as function-local `static int`s).
@@ -433,3 +431,25 @@ u8 GetTilesPerImage(u32 shape, u32 size)
 {
     return sTilesPerImage[shape][size];
 }
+
+static const u8 sTilesPerImage[4][4] __attribute__((section(".rodata.digit_obj_util_tiles"))) =
+{
+    [ST_OAM_SQUARE]      = {
+        [ST_OAM_SIZE_0] = 0x01,
+        [ST_OAM_SIZE_1] = 0x04,
+        [ST_OAM_SIZE_2] = 0x10,
+        [ST_OAM_SIZE_3] = 0x40
+    },
+    [ST_OAM_H_RECTANGLE] = {
+        [ST_OAM_SIZE_0] = 0x02,
+        [ST_OAM_SIZE_1] = 0x04,
+        [ST_OAM_SIZE_2] = 0x08,
+        [ST_OAM_SIZE_3] = 0x20
+    },
+    [ST_OAM_V_RECTANGLE] = {
+        [ST_OAM_SIZE_0] = 0x02,
+        [ST_OAM_SIZE_1] = 0x04,
+        [ST_OAM_SIZE_2] = 0x08,
+        [ST_OAM_SIZE_3] = 0x20
+    },
+};

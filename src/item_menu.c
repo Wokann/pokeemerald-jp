@@ -1,5 +1,14 @@
 #include "global.h"
 #include "item_menu.h"
+#include "bg.h"
+#include "list_menu.h"
+#include "menu.h"
+#include "menu_helpers.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "window.h"
+#include "constants/characters.h"
 
 __attribute__((naked)) void ResetBagScrollPositions()
 {
@@ -712,7 +721,7 @@ __attribute__((naked)) void BagMenu_InitBGs(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081AAE24: .4byte gUnknown_203CB20\n\t"
-        "_081AAE28: .4byte gUnknown_85DF7C8\n\t"
+        "_081AAE28: .4byte sBgTemplates_ItemMenu\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1084,7 +1093,7 @@ __attribute__((naked)) void LoadBagItemListBuffers(void)
         "_081AB0F8: .4byte gUnknown_203CB40\n\t"
         "_081AB0FC: .4byte gUnknown_203CB20\n\t"
         "_081AB100: .4byte gMultiuseListMenuTemplate\n\t"
-        "_081AB104: .4byte gUnknown_85DF7D4\n\t"
+        "_081AB104: .4byte sItemListMenu\n\t"
         "_081AB108: .4byte 0x0000082E\n\t"
         ".syntax divided\n\t"
     );
@@ -1388,7 +1397,7 @@ __attribute__((naked)) void PrintItemQuantityPlusGFX(void)
         "	.align 2, 0\n\t"
         "_081AB368: .4byte gBagPosition\n\t"
         "_081AB36C: .4byte 0xFFFFFEAD\n\t"
-        "_081AB370: .4byte gUnknown_85DF99C\n\t"
+        "_081AB370: .4byte sHmIcon_Gfx\n\t"
         "_081AB374: .4byte gStringVar1\n\t"
         "_081AB378: .4byte gStringVar4\n\t"
         "_081AB37C: .4byte gText_xVar1\n\t"
@@ -1458,7 +1467,7 @@ __attribute__((naked)) void PrintItemQuantityPlusGFX(void)
         "	.align 2, 0\n\t"
         "_081AB408: .4byte gSaveBlock1Ptr\n\t"
         "_081AB40C: .4byte 0x00000496\n\t"
-        "_081AB410: .4byte gUnknown_85DF8DC\n\t"
+        "_081AB410: .4byte sRegisteredSelect_Gfx\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1768,7 +1777,7 @@ __attribute__((naked)) void bag_menu_add_list_scroll_arrow_indicators_maybe(void
         "_081AB634: .4byte gUnknown_203CB20\n\t"
         "_081AB638: .4byte 0x0000081B\n\t"
         "_081AB63C: .4byte 0x0000081F\n\t"
-        "_081AB640: .4byte gUnknown_85DF8CC\n\t"
+        "_081AB640: .4byte sBagScrollArrowsTemplate\n\t"
         "_081AB644: .4byte gUnknown_203CB2A\n\t"
         ".syntax divided\n\t"
     );
@@ -2602,7 +2611,7 @@ __attribute__((naked)) void Task_BagMenu(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081ABC50: .4byte gSpecialVar_ItemId\n\t"
-        "_081ABC54: .4byte gUnknown_85DF88C\n\t"
+        "_081ABC54: .4byte sContextMenuFuncs\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3641,7 +3650,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	.align 2, 0\n\t"
         "_081AC478: .4byte gSpecialVar_ItemId\n\t"
         "_081AC47C: .4byte gUnknown_203CB20\n\t"
-        "_081AC480: .4byte gUnknown_85DF87A\n\t"
+        "_081AC480: .4byte sContextMenuItems_BattleUse\n\t"
         "_081AC484: .4byte 0x00000828\n\t"
         "_081AC488:\n\t"
         "	ldr r0, _081AC4A0\n\t"
@@ -3657,7 +3666,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC4A0: .4byte gUnknown_203CB20\n\t"
-        "_081AC4A4: .4byte gUnknown_85DF87E\n\t"
+        "_081AC4A4: .4byte sContextMenuItems_Cancel\n\t"
         "_081AC4A8: .4byte 0x00000828\n\t"
         "_081AC4AC:\n\t"
         "	ldr r0, _081AC4C4\n\t"
@@ -3673,7 +3682,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC4C4: .4byte gUnknown_203CB20\n\t"
-        "_081AC4C8: .4byte gUnknown_85DF87F\n\t"
+        "_081AC4C8: .4byte sContextMenuItems_BerryBlenderCrush\n\t"
         "_081AC4CC: .4byte 0x00000828\n\t"
         "_081AC4D0:\n\t"
         "	ldr r4, _081AC4FC\n\t"
@@ -3699,7 +3708,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	.align 2, 0\n\t"
         "_081AC4FC: .4byte gSpecialVar_ItemId\n\t"
         "_081AC500: .4byte gUnknown_203CB20\n\t"
-        "_081AC504: .4byte gUnknown_85DF883\n\t"
+        "_081AC504: .4byte sContextMenuItems_Apprentice\n\t"
         "_081AC508: .4byte 0x00000828\n\t"
         "_081AC50C:\n\t"
         "	ldr r0, _081AC524\n\t"
@@ -3715,7 +3724,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC524: .4byte gUnknown_203CB20\n\t"
-        "_081AC528: .4byte gUnknown_85DF87E\n\t"
+        "_081AC528: .4byte sContextMenuItems_Cancel\n\t"
         "_081AC52C: .4byte 0x00000828\n\t"
         "_081AC530:\n\t"
         "	ldr r4, _081AC55C\n\t"
@@ -3741,7 +3750,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	.align 2, 0\n\t"
         "_081AC55C: .4byte gSpecialVar_ItemId\n\t"
         "_081AC560: .4byte gUnknown_203CB20\n\t"
-        "_081AC564: .4byte gUnknown_85DF885\n\t"
+        "_081AC564: .4byte sContextMenuItems_FavorLady\n\t"
         "_081AC568: .4byte 0x00000828\n\t"
         "_081AC56C:\n\t"
         "	ldr r0, _081AC584\n\t"
@@ -3757,7 +3766,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC584: .4byte gUnknown_203CB20\n\t"
-        "_081AC588: .4byte gUnknown_85DF87E\n\t"
+        "_081AC588: .4byte sContextMenuItems_Cancel\n\t"
         "_081AC58C: .4byte 0x00000828\n\t"
         "_081AC590:\n\t"
         "	ldr r4, _081AC5BC\n\t"
@@ -3783,7 +3792,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	.align 2, 0\n\t"
         "_081AC5BC: .4byte gSpecialVar_ItemId\n\t"
         "_081AC5C0: .4byte gUnknown_203CB20\n\t"
-        "_081AC5C4: .4byte gUnknown_85DF887\n\t"
+        "_081AC5C4: .4byte sContextMenuItems_QuizLady\n\t"
         "_081AC5C8: .4byte 0x00000828\n\t"
         "_081AC5CC:\n\t"
         "	ldr r0, _081AC5E4\n\t"
@@ -3799,7 +3808,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC5E4: .4byte gUnknown_203CB20\n\t"
-        "_081AC5E8: .4byte gUnknown_85DF87E\n\t"
+        "_081AC5E8: .4byte sContextMenuItems_Cancel\n\t"
         "_081AC5EC: .4byte 0x00000828\n\t"
         "_081AC5F0:\n\t"
         "	bl sub_081221B8\n\t"
@@ -3837,7 +3846,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "_081AC630: .4byte gBagPosition\n\t"
         "_081AC634: .4byte gSpecialVar_ItemId\n\t"
         "_081AC638: .4byte gUnknown_203CB20\n\t"
-        "_081AC63C: .4byte gUnknown_85DF87E\n\t"
+        "_081AC63C: .4byte sContextMenuItems_Cancel\n\t"
         "_081AC640: .4byte 0x00000828\n\t"
         "_081AC644:\n\t"
         "	ldr r0, _081AC65C\n\t"
@@ -3853,7 +3862,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC65C: .4byte gUnknown_203CB20\n\t"
-        "_081AC660: .4byte gUnknown_85DF87C\n\t"
+        "_081AC660: .4byte sContextMenuItems_Give\n\t"
         "_081AC664: .4byte 0x00000828\n\t"
         "_081AC668:\n\t"
         "	ldr r0, _081AC67C\n\t"
@@ -3913,7 +3922,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "_081AC6DC: .4byte gUnknown_203CB20\n\t"
         "_081AC6E0: .4byte 0x00000824\n\t"
         "_081AC6E4: .4byte 0x00000828\n\t"
-        "_081AC6E8: .4byte gUnknown_85DF864\n\t"
+        "_081AC6E8: .4byte sContextMenuItems_ItemsPocket\n\t"
         "_081AC6EC: .4byte gSpecialVar_ItemId\n\t"
         "_081AC6F0:\n\t"
         "	ldr r4, _081AC754\n\t"
@@ -3970,7 +3979,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "_081AC754: .4byte gUnknown_203CB20\n\t"
         "_081AC758: .4byte 0x00000824\n\t"
         "_081AC75C: .4byte 0x00000828\n\t"
-        "_081AC760: .4byte gUnknown_85DF868\n\t"
+        "_081AC760: .4byte sContextMenuItems_KeyItemsPocket\n\t"
         "_081AC764: .4byte gSaveBlock1Ptr\n\t"
         "_081AC768: .4byte 0x00000496\n\t"
         "_081AC76C: .4byte gSpecialVar_ItemId\n\t"
@@ -3990,7 +3999,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC790: .4byte gUnknown_203CB20\n\t"
-        "_081AC794: .4byte gUnknown_85DF86C\n\t"
+        "_081AC794: .4byte sContextMenuItems_BallsPocket\n\t"
         "_081AC798: .4byte 0x00000828\n\t"
         "_081AC79C:\n\t"
         "	ldr r0, _081AC7B4\n\t"
@@ -4006,7 +4015,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC7D4\n\t"
         "	.align 2, 0\n\t"
         "_081AC7B4: .4byte gUnknown_203CB20\n\t"
-        "_081AC7B8: .4byte gUnknown_85DF870\n\t"
+        "_081AC7B8: .4byte sContextMenuItems_TmHmPocket\n\t"
         "_081AC7BC: .4byte 0x00000828\n\t"
         "_081AC7C0:\n\t"
         "	ldr r0, _081AC800\n\t"
@@ -4040,7 +4049,7 @@ __attribute__((naked)) void sub_081AC408(void)
         "	b _081AC84A\n\t"
         "	.align 2, 0\n\t"
         "_081AC800: .4byte gUnknown_203CB20\n\t"
-        "_081AC804: .4byte gUnknown_85DF874\n\t"
+        "_081AC804: .4byte sContextMenuItems_BerriesPocket\n\t"
         "_081AC808: .4byte 0x00000828\n\t"
         "_081AC80C: .4byte gBagPosition\n\t"
         "_081AC810: .4byte gSpecialVar_ItemId\n\t"
@@ -4184,7 +4193,7 @@ __attribute__((naked)) void sub_081AC8BC(void)
         "	.align 2, 0\n\t"
         "_081AC92C: .4byte gUnknown_203CB20\n\t"
         "_081AC930: .4byte 0x00000828\n\t"
-        "_081AC934: .4byte gUnknown_85DF7EC\n\t"
+        "_081AC934: .4byte sItemMenuActions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4243,7 +4252,7 @@ __attribute__((naked)) void sub_081AC938(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081AC9A0: .4byte gUnknown_85DF7EC\n\t"
+        "_081AC9A0: .4byte sItemMenuActions\n\t"
         "_081AC9A4: .4byte gUnknown_203CB20\n\t"
         ".syntax divided\n\t"
     );
@@ -4327,7 +4336,7 @@ __attribute__((naked)) void Task_HandleInBattleItemMenuInput(void)
         "	bl _call_via_r1\n\t"
         "	b _081ACA62\n\t"
         "	.align 2, 0\n\t"
-        "_081ACA38: .4byte gUnknown_85DF7EC\n\t"
+        "_081ACA38: .4byte sItemMenuActions\n\t"
         "_081ACA3C:\n\t"
         "	movs r0, #5\n\t"
         "	bl PlaySE\n\t"
@@ -4351,7 +4360,7 @@ __attribute__((naked)) void Task_HandleInBattleItemMenuInput(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081ACA68: .4byte gUnknown_85DF7EC\n\t"
+        "_081ACA68: .4byte sItemMenuActions\n\t"
         "_081ACA6C: .4byte gUnknown_203CB20\n\t"
         ".syntax divided\n\t"
     );
@@ -4525,7 +4534,7 @@ __attribute__((naked)) void Task_HandleOutOfBattleItemMenuInput(void)
         "	bl _call_via_r1\n\t"
         "	b _081ACBE8\n\t"
         "	.align 2, 0\n\t"
-        "_081ACBC8: .4byte gUnknown_85DF7EC\n\t"
+        "_081ACBC8: .4byte sItemMenuActions\n\t"
         "_081ACBCC: .4byte gUnknown_203CB20\n\t"
         "_081ACBD0:\n\t"
         "	movs r0, #2\n\t"
@@ -4543,7 +4552,7 @@ __attribute__((naked)) void Task_HandleOutOfBattleItemMenuInput(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081ACBF0: .4byte gUnknown_85DF7EC\n\t"
+        "_081ACBF0: .4byte sItemMenuActions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4816,7 +4825,7 @@ __attribute__((naked)) void BagMenu_TossItems(void)
         "_081ACDF8: .4byte gStringVar2\n\t"
         "_081ACDFC: .4byte gStringVar4\n\t"
         "_081ACE00: .4byte gText_ConfirmTossItems\n\t"
-        "_081ACE04: .4byte gUnknown_85DF8BC\n\t"
+        "_081ACE04: .4byte sYesNoTossFunctions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5723,7 +5732,7 @@ __attribute__((naked)) void sub_081AD4DC(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081AD4F0: .4byte gUnknown_85DF8C4\n\t"
+        "_081AD4F0: .4byte sYesNoSellItemFunctions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6856,7 +6865,7 @@ __attribute__((naked)) void SetupBagMenu_Textboxes(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081ADD8C: .4byte gUnknown_85DFA2C\n\t"
+        "_081ADD8C: .4byte sDefaultBagWindows\n\t"
         "_081ADD90: .4byte gStandardMenuPalette\n\t"
         ".syntax divided\n\t"
     );
@@ -6916,7 +6925,7 @@ __attribute__((naked)) void BagMenu_Print(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081ADDF8: .4byte gUnknown_85DFA1C\n\t"
+        "_081ADDF8: .4byte sFontColorTable\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6976,7 +6985,7 @@ __attribute__((naked)) void BagMenu_AddWindow(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081ADE54: .4byte gUnknown_203CB20\n\t"
-        "_081ADE58: .4byte gUnknown_85DFA64\n\t"
+        "_081ADE58: .4byte sContextMenuWindowTemplates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7045,7 +7054,7 @@ __attribute__((naked)) void AddItemMessageWindow(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081ADEC8: .4byte gUnknown_203CB20\n\t"
-        "_081ADECC: .4byte gUnknown_85DFA64\n\t"
+        "_081ADECC: .4byte sContextMenuWindowTemplates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7112,7 +7121,7 @@ __attribute__((naked)) void BagMenu_YesNo(u8 taskId, u8 windowType, const struct
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081ADF3C: .4byte gUnknown_85DFA64\n\t"
+        "_081ADF3C: .4byte sContextMenuWindowTemplates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7372,3 +7381,371 @@ __attribute__((naked)) void PrintTMHMMoveData(void)
         ".syntax divided\n\t"
     );
 }
+
+// JP retains the native callback declarations and data layout.
+enum {
+    SWITCH_POCKET_NONE,
+    SWITCH_POCKET_LEFT,
+    SWITCH_POCKET_RIGHT
+};
+
+enum {
+    ACTION_USE,
+    ACTION_TOSS,
+    ACTION_REGISTER,
+    ACTION_GIVE,
+    ACTION_CANCEL,
+    ACTION_BATTLE_USE,
+    ACTION_CHECK,
+    ACTION_WALK,
+    ACTION_DESELECT,
+    ACTION_CHECK_TAG,
+    ACTION_CONFIRM,
+    ACTION_SHOW,
+    ACTION_GIVE_FAVOR_LADY,
+    ACTION_CONFIRM_QUIZ_LADY,
+    ACTION_DUMMY,
+};
+
+enum {
+    WIN_ITEM_LIST,
+    WIN_DESCRIPTION,
+    WIN_POCKET_NAME,
+    WIN_TMHM_INFO_ICONS,
+    WIN_TMHM_INFO,
+    WIN_MESSAGE, // Identical to ITEMWIN_MESSAGE. Unused?
+};
+
+enum {
+    COLORID_NORMAL,
+    COLORID_POCKET_NAME,
+    COLORID_GRAY_CURSOR,
+    COLORID_UNUSED,
+    COLORID_TMHM_INFO,
+    COLORID_NONE = 0xFF
+};
+
+static const struct BgTemplate sBgTemplates_ItemMenu[] __attribute__((section(".rodata.item_menu_data.sBgTemplates_ItemMenu"))) =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0,
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+    {
+        .bg = 2,
+        .charBaseIndex = 3,
+        .mapBaseIndex = 29,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0,
+    },
+};
+
+static const struct ListMenuTemplate sItemListMenu __attribute__((section(".rodata.item_menu_data.sItemListMenu"))) =
+{
+    .items = NULL,
+    .moveCursorFunc = (void (*)(s32, bool8, struct ListMenu *))BagMenu_MoveCursorCallback,
+    .itemPrintFunc = (void (*)(u8, u32, u8))PrintItemQuantityPlusGFX,
+    .totalItems = 0,
+    .maxShowed = 0,
+    .windowId = WIN_ITEM_LIST,
+    .header_X = 0,
+    .item_X = 8,
+    .cursor_X = 0,
+    .upText_Y = 2,
+    .cursorPal = 1,
+    .fillValue = 0,
+    .cursorShadowPal = 3,
+    .lettersSpacing = 0,
+    .itemVerticalPadding = 0,
+    .scrollMultiple = LIST_NO_MULTIPLE_SCROLL,
+    .fontId = FONT_NORMAL,
+    .cursorKind = CURSOR_BLACK_ARROW
+};
+
+static const struct MenuAction sItemMenuActions[] __attribute__((section(".rodata.item_menu_data.sItemMenuActions"))) = {
+    [ACTION_USE]               = {gMenuText_Use,      {(TaskFunc)ItemMenu_UseOutOfBattle}},
+    [ACTION_TOSS]              = {gMenuText_Toss,     {(TaskFunc)ItemMenu_Toss}},
+    [ACTION_REGISTER]          = {gMenuText_Register, {(TaskFunc)ItemMenu_Register}},
+    [ACTION_GIVE]              = {gMenuText_Give,     {(TaskFunc)ItemMenu_Give}},
+    [ACTION_CANCEL]            = {gText_Cancel2,      {(TaskFunc)ItemMenu_Cancel}},
+    [ACTION_BATTLE_USE]        = {gMenuText_Use,      {(TaskFunc)ItemMenu_UseInBattle}},
+    [ACTION_CHECK]             = {gMenuText_Check,    {(TaskFunc)ItemMenu_UseOutOfBattle}},
+    [ACTION_WALK]              = {gMenuText_Walk,     {(TaskFunc)ItemMenu_UseOutOfBattle}},
+    [ACTION_DESELECT]          = {gMenuText_Deselect, {(TaskFunc)ItemMenu_Register}},
+    [ACTION_CHECK_TAG]         = {gMenuText_CheckTag, {(TaskFunc)ItemMenu_CheckTag}},
+    [ACTION_CONFIRM]           = {gMenuText_Confirm,  {(TaskFunc)unknown_ItemMenu_Confirm}},
+    [ACTION_SHOW]              = {gMenuText_Show,     {(TaskFunc)sub_081ADC44}},
+    [ACTION_GIVE_FAVOR_LADY]   = {gMenuText_Give2,    {(TaskFunc)unknown_ItemMenu_Give2}},
+    [ACTION_CONFIRM_QUIZ_LADY] = {gMenuText_Confirm,  {(TaskFunc)unknown_ItemMenu_Confirm2}},
+    [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}}
+};
+
+static const u8 sContextMenuItems_ItemsPocket[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_ItemsPocket"))) = {
+    ACTION_USE,         ACTION_GIVE,
+    ACTION_TOSS,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_KeyItemsPocket[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_KeyItemsPocket"))) = {
+    ACTION_USE,         ACTION_REGISTER,
+    ACTION_DUMMY,       ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_BallsPocket[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_BallsPocket"))) = {
+    ACTION_GIVE,        ACTION_DUMMY,
+    ACTION_TOSS,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_TmHmPocket[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_TmHmPocket"))) = {
+    ACTION_USE,         ACTION_GIVE,
+    ACTION_DUMMY,       ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_BerriesPocket[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_BerriesPocket"))) = {
+    ACTION_CHECK_TAG,   ACTION_DUMMY,
+    ACTION_USE,         ACTION_GIVE,
+    ACTION_TOSS,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_BattleUse[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_BattleUse"))) = {
+    ACTION_BATTLE_USE,  ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_Give[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_Give"))) = {
+    ACTION_GIVE,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_Cancel[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_Cancel"))) = {
+    ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_BerryBlenderCrush[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_BerryBlenderCrush"))) = {
+    ACTION_CONFIRM,     ACTION_CHECK_TAG,
+    ACTION_DUMMY,       ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_Apprentice[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_Apprentice"))) = {
+    ACTION_SHOW,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_FavorLady[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_FavorLady"))) = {
+    ACTION_GIVE_FAVOR_LADY, ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_QuizLady[] __attribute__((section(".rodata.item_menu_data.sContextMenuItems_QuizLady"))) = {
+    ACTION_CONFIRM_QUIZ_LADY, ACTION_CANCEL
+};
+
+static const TaskFunc sContextMenuFuncs[] __attribute__((section(".rodata.item_menu_data.sContextMenuFuncs"))) = {
+    [ITEMMENULOCATION_FIELD] =                  (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_BATTLE] =                 (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_PARTY] =                  (TaskFunc)item_menu_type_2,
+    [ITEMMENULOCATION_SHOP] =                   (TaskFunc)DisplaySellItemAskString,
+    [ITEMMENULOCATION_BERRY_TREE] =             (TaskFunc)unknown_ItemMenu_Confirm,
+    [ITEMMENULOCATION_BERRY_BLENDER_CRUSH] =    (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_ITEMPC] =                 (TaskFunc)DisplayDepositItemAskString,
+    [ITEMMENULOCATION_FAVOR_LADY] =             (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_QUIZ_LADY] =              (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_APPRENTICE] =             (TaskFunc)unknown_item_menu_type,
+    [ITEMMENULOCATION_WALLY] =                  NULL,
+    [ITEMMENULOCATION_PCBOX] =                  (TaskFunc)item_menu_type_b
+};
+
+static const struct YesNoFuncTable sYesNoTossFunctions __attribute__((section(".rodata.item_menu_data.sYesNoTossFunctions"))) = {(TaskFunc)BagMenu_ConfirmToss, (TaskFunc)BagMenu_CancelToss};
+
+static const struct YesNoFuncTable sYesNoSellItemFunctions __attribute__((section(".rodata.item_menu_data.sYesNoSellItemFunctions"))) = {(TaskFunc)BagMenu_ConfirmSell, (TaskFunc)BagMenu_CancelSell};
+
+static const struct ScrollArrowsTemplate sBagScrollArrowsTemplate __attribute__((section(".rodata.item_menu_data.sBagScrollArrowsTemplate"))) = {
+    .firstArrowType = SCROLL_ARROW_LEFT,
+    .firstX = 28,
+    .firstY = 16,
+    .secondArrowType = SCROLL_ARROW_RIGHT,
+    .secondX = 100,
+    .secondY = 16,
+    .fullyUpThreshold = -1,
+    .fullyDownThreshold = -1,
+    .tileTag = 0x6F,
+    .palTag = 0x6F,
+    .palNum = 0,
+};
+
+static const u8 sRegisteredSelect_Gfx[] __attribute__((section(".rodata.item_menu_data.sRegisteredSelect_Gfx"))) = INCGFX_U8("graphics/bag/select_button.png", ".4bpp");
+
+static const u8 sHmIcon_Gfx[] __attribute__((section(".rodata.item_menu_data.sHmIcon_Gfx"))) = INCGFX_U8("graphics/bag/hm_icon.png", ".4bpp");
+
+static const u8 sFontColorTable[][3] __attribute__((section(".rodata.item_menu_data.sFontColorTable"))) = {
+                            // bgColor, textColor, shadowColor
+    [COLORID_NORMAL]      = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
+    [COLORID_POCKET_NAME] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_RED},
+    [COLORID_GRAY_CURSOR] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_GREEN},
+    [COLORID_UNUSED]      = {TEXT_COLOR_DARK_GRAY,   TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
+    [COLORID_TMHM_INFO]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_5,  TEXT_DYNAMIC_COLOR_1}
+};
+
+static const struct WindowTemplate sDefaultBagWindows[] __attribute__((section(".rodata.item_menu_data.sDefaultBagWindows"))) =
+{
+    [WIN_ITEM_LIST] = {
+        .bg = 0,
+        .tilemapLeft = 14,
+        .tilemapTop = 2,
+        .width = 15,
+        .height = 16,
+        .paletteNum = 1,
+        .baseBlock = 39,
+    },
+    [WIN_DESCRIPTION] = {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 13,
+        .width = 12,
+        .height = 6,
+        .paletteNum = 1,
+        .baseBlock = 279,
+    },
+    [WIN_POCKET_NAME] = {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 1,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 1,
+        .baseBlock = 399,
+    },
+    [WIN_TMHM_INFO_ICONS] = {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 13,
+        .width = 4,
+        .height = 6,
+        .paletteNum = 12,
+        .baseBlock = 351,
+    },
+    [WIN_TMHM_INFO] = {
+        .bg = 0,
+        .tilemapLeft = 7,
+        .tilemapTop = 13,
+        .width = 4,
+        .height = 6,
+        .paletteNum = 12,
+        .baseBlock = 375,
+    },
+    [WIN_MESSAGE] = {
+        .bg = 1,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 415,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const struct WindowTemplate sContextMenuWindowTemplates[] __attribute__((section(".rodata.item_menu_data.sContextMenuWindowTemplates"))) =
+{
+    [ITEMWIN_1x1] = {
+        .bg = 1,
+        .tilemapLeft = 24,
+        .tilemapTop = 17,
+        .width = 5,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_1x2] = {
+        .bg = 1,
+        .tilemapLeft = 24,
+        .tilemapTop = 15,
+        .width = 5,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_2x2] = {
+        .bg = 1,
+        .tilemapLeft = 17,
+        .tilemapTop = 15,
+        .width = 12,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_2x3] = {
+        .bg = 1,
+        .tilemapLeft = 17,
+        .tilemapTop = 13,
+        .width = 12,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_MESSAGE] = {
+        .bg = 1,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 415,
+    },
+    [ITEMWIN_YESNO_LOW] = {
+        .bg = 1,
+        .tilemapLeft = 24,
+        .tilemapTop = 15,
+        .width = 5,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_YESNO_HIGH] = {
+        .bg = 1,
+        .tilemapLeft = 21,
+        .tilemapTop = 9,
+        .width = 5,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_QUANTITY] = {
+        .bg = 1,
+        .tilemapLeft = 24,
+        .tilemapTop = 17,
+        .width = 5,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 503,
+    },
+    [ITEMWIN_QUANTITY_WIDE] = {
+        .bg = 1,
+        .tilemapLeft = 16,
+        .tilemapTop = 11,
+        .width = 12,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 547,
+    },
+    [ITEMWIN_MONEY] = {
+        .bg = 1,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 12,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 523,
+    },
+};

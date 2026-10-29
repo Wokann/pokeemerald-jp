@@ -10,27 +10,28 @@
 #include "trig.h"
 #include "window.h"
 
-extern const struct SpriteTemplate sSpriteTemplate_ScrollArrowIndicator;
-extern const struct SpriteTemplate sSpriteTemplate_RedArrowCursor;
-extern const u32 gUnknown_85DFC30[];
-extern const u32 gUnknown_85DFBF0[];
-extern const u32 gUnknown_85DFB80[];
-extern const u16 gUnknown_85DFB60[];
+static const struct SpriteTemplate sSpriteTemplate_ScrollArrowIndicator;
+static const struct SpriteTemplate sSpriteTemplate_RedArrowCursor;
+static const u32 sArrowCursor_Gfx[];
+static const u32 sOutlineCursor_Gfx[];
+static const u32 sScrollIndicator_Gfx[];
+static const u16 sRedInterface_Pal[];
 extern void Task_ScrollIndicatorArrowPair(u8 taskId);
-extern const struct {
+struct ScrollIndicatorTemplate {
     u8 animNum:4;
     u8 bounceDir:4;
     u8 multiplier;
     u16 frequency;
-} sScrollIndicatorTemplates[];
-extern const struct Subsprite sSubsprite_RedOutline1;
-extern const struct Subsprite sSubsprite_RedOutline2;
-extern const struct Subsprite sSubsprite_RedOutline3;
-extern const struct Subsprite sSubsprite_RedOutline4;
-extern const struct Subsprite sSubsprite_RedOutline5;
-extern const struct Subsprite sSubsprite_RedOutline6;
-extern const struct Subsprite sSubsprite_RedOutline7;
-extern const struct Subsprite sSubsprite_RedOutline8;
+};
+static const struct ScrollIndicatorTemplate sScrollIndicatorTemplates[4];
+static const struct Subsprite sSubsprite_RedOutline1;
+static const struct Subsprite sSubsprite_RedOutline2;
+static const struct Subsprite sSubsprite_RedOutline3;
+static const struct Subsprite sSubsprite_RedOutline4;
+static const struct Subsprite sSubsprite_RedOutline5;
+static const struct Subsprite sSubsprite_RedOutline6;
+static const struct Subsprite sSubsprite_RedOutline7;
+static const struct Subsprite sSubsprite_RedOutline8;
 // Cursors after this point are created using a sprite with their own task.
 // This allows them to have idle animations. Cursors prior to this are simply printed text.
 #define CURSOR_OBJECT_START CURSOR_RED_OUTLINE
@@ -862,18 +863,18 @@ u8 AddScrollIndicatorArrowPair(const struct ScrollArrowsTemplate *arrowInfo, u16
     struct ScrollIndicatorPair *data;
     u8 taskId;
 
-    spriteSheet.data = gUnknown_85DFB80;
+    spriteSheet.data = sScrollIndicator_Gfx;
     spriteSheet.size = 0x100;
     spriteSheet.tag = arrowInfo->tileTag;
     LoadCompressedSpriteSheet(&spriteSheet);
 
     if (arrowInfo->palTag == TAG_NONE)
     {
-        LoadPalette(gUnknown_85DFB60, OBJ_PLTT_ID(arrowInfo->palNum), PLTT_SIZE_4BPP);
+        LoadPalette(sRedInterface_Pal, OBJ_PLTT_ID(arrowInfo->palNum), PLTT_SIZE_4BPP);
     }
     else
     {
-        spritePal.data = gUnknown_85DFB60;
+        spritePal.data = sRedInterface_Pal;
         spritePal.tag = arrowInfo->palTag;
         LoadSpritePalette(&spritePal);
     }
@@ -1104,18 +1105,18 @@ u8 ListMenuAddRedOutlineCursorObject(struct CursorStruct *cursor)
     struct SpriteTemplate spriteTemplate;
     u8 taskId;
 
-    spriteSheet.data = gUnknown_85DFBF0;
+    spriteSheet.data = sOutlineCursor_Gfx;
     spriteSheet.size = 0x100;
     spriteSheet.tag = cursor->tileTag;
     LoadCompressedSpriteSheet(&spriteSheet);
 
     if (cursor->palTag == TAG_NONE)
     {
-        LoadPalette(gUnknown_85DFB60, OBJ_PLTT_ID(cursor->palNum), PLTT_SIZE_4BPP);
+        LoadPalette(sRedInterface_Pal, OBJ_PLTT_ID(cursor->palNum), PLTT_SIZE_4BPP);
     }
     else
     {
-        spritePal.data = gUnknown_85DFB60;
+        spritePal.data = sRedInterface_Pal;
         spritePal.tag = cursor->palTag;
         LoadSpritePalette(&spritePal);
     }
@@ -1186,18 +1187,18 @@ u8 ListMenuAddRedArrowCursorObject(struct CursorStruct *cursor)
     struct SpriteTemplate spriteTemplate;
     u8 taskId;
 
-    spriteSheet.data = gUnknown_85DFC30;
+    spriteSheet.data = sArrowCursor_Gfx;
     spriteSheet.size = 0x80;
     spriteSheet.tag = cursor->tileTag;
     LoadCompressedSpriteSheet(&spriteSheet);
 
     if (cursor->palTag == TAG_NONE)
     {
-        LoadPalette(gUnknown_85DFB60, OBJ_PLTT_ID(cursor->palNum), PLTT_SIZE_4BPP);
+        LoadPalette(sRedInterface_Pal, OBJ_PLTT_ID(cursor->palNum), PLTT_SIZE_4BPP);
     }
     else
     {
-        spritePal.data = gUnknown_85DFB60;
+        spritePal.data = sRedInterface_Pal;
         spritePal.tag = cursor->palTag;
         LoadSpritePalette(&spritePal);
     }
@@ -1245,3 +1246,200 @@ void ListMenuRemoveRedArrowCursorObject(u8 taskId)
     DestroySprite(&gSprites[data->spriteId]);
     DestroyTask(taskId);
 }
+
+static const struct ScrollIndicatorTemplate sScrollIndicatorTemplates[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    {0, 0, 2, 8},
+    {1, 0, 2, -8},
+    {2, 1, 2, 8},
+    {3, 1, 2, -8},
+};
+
+static const struct OamData sOamData_ScrollArrowIndicator __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+static const union AnimCmd sSpriteAnim_ScrollArrowIndicator0[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sSpriteAnim_ScrollArrowIndicator1[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    ANIMCMD_FRAME(0, 30, 1, 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sSpriteAnim_ScrollArrowIndicator2[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    ANIMCMD_FRAME(4, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sSpriteAnim_ScrollArrowIndicator3[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    ANIMCMD_FRAME(4, 30, 0, 1),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sSpriteAnimTable_ScrollArrowIndicator[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    sSpriteAnim_ScrollArrowIndicator0,
+    sSpriteAnim_ScrollArrowIndicator1,
+    sSpriteAnim_ScrollArrowIndicator2,
+    sSpriteAnim_ScrollArrowIndicator3
+};
+
+static const struct SpriteTemplate sSpriteTemplate_ScrollArrowIndicator __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .tileTag = 0,
+    .paletteTag = 0,
+    .oam = &sOamData_ScrollArrowIndicator,
+    .anims = sSpriteAnimTable_ScrollArrowIndicator,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallback_ScrollIndicatorArrow,
+};
+
+
+static const struct Subsprite sSubsprite_RedOutline1 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 0,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline2 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 1,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline3 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 2,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline4 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 3,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline5 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 4,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline6 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 5,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline7 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 6,
+    .priority = 0,
+};
+
+static const struct Subsprite sSubsprite_RedOutline8 __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .x = 0,
+    .y = 0,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .tileOffset = 7,
+    .priority = 0,
+};
+
+static const struct OamData sOamData_RedArrowCursor __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+static const union AnimCmd sSpriteAnim_RedArrowCursor[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sSpriteAnimTable_RedArrowCursor[] __attribute__((section(".rodata.list_menu_data"))) =
+{
+    sSpriteAnim_RedArrowCursor
+};
+
+static const struct SpriteTemplate sSpriteTemplate_RedArrowCursor __attribute__((section(".rodata.list_menu_data"))) =
+{
+    .tileTag = 0,
+    .paletteTag = 0,
+    .oam = &sOamData_RedArrowCursor,
+    .anims = sSpriteAnimTable_RedArrowCursor,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallback_RedArrowCursor,
+};
+
+
+static const u16 sRedInterface_Pal[] __attribute__((section(".rodata.list_menu_graphics"))) = INCGFX_U16("graphics/interface/red.pal", ".gbapal");
+
+static const u32 sScrollIndicator_Gfx[] __attribute__((section(".rodata.list_menu_graphics"))) = INCGFX_U32("graphics/interface/scroll_indicator.png", ".4bpp.lz");
+
+static const u32 sOutlineCursor_Gfx[] __attribute__((section(".rodata.list_menu_graphics"))) = INCGFX_U32("graphics/interface/outline_cursor.png", ".4bpp.lz", "-num_tiles 8 -Wnum_tiles");
+
+static const u32 sArrowCursor_Gfx[] __attribute__((section(".rodata.list_menu_graphics"))) = INCGFX_U32("graphics/interface/arrow_cursor.png", ".4bpp.lz");

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "constants/rgb.h"
+#include "constants/characters.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
@@ -37,18 +38,17 @@
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
 
-// JP keeps these tables in ROM; US builds them in C.
-extern const u16 sMainMenuBgPal[];
-extern const u16 sMainMenuTextPal[];
-extern const struct BgTemplate sMainMenuBgTemplates[];
-extern const struct WindowTemplate sWindowTemplates_MainMenu[];
+static const u16 sMainMenuBgPal[];
+static const u16 sMainMenuTextPal[];
+static const struct BgTemplate sMainMenuBgTemplates[];
+static const struct WindowTemplate sWindowTemplates_MainMenu[];
 
-extern const struct BgTemplate sBirchBgTemplate;
-extern const u32 sBirchSpeechShadowGfx[];
-extern const u8 sBirchSpeechBgMap[]; // 0x12A bytes (not 4-aligned in JP ROM)
-extern const u16 sBirchSpeechBgPals[][16];
-extern const u16 sBirchSpeechBgGradientPal[];
-extern const struct WindowTemplate sNewGameBirchSpeechTextWindows[];
+static const struct BgTemplate sBirchBgTemplate;
+static const u32 sBirchSpeechShadowGfx[];
+static const u32 sBirchSpeechBgMap[];
+static const u16 sBirchSpeechBgPals[][16];
+static const u16 sBirchSpeechBgGradientPal[];
+static const struct WindowTemplate sNewGameBirchSpeechTextWindows[];
 extern const u8 gText_Birch_Welcome[];
 extern const u8 gText_ThisIsAPokemon[];
 extern const u8 gText_Birch_MainSpeech[];
@@ -58,19 +58,19 @@ extern const u8 gText_Birch_WhatsYourName[];
 extern const u8 gText_Birch_SoItsPlayer[];
 extern const u8 gText_Birch_YourePlayer[];
 extern const u8 gText_Birch_AreYouReady[];
-extern const u8 sTextColor_Savegame[];
-extern const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[];
-extern const struct MenuAction sMenuActions_Gender[];
-extern const u8 *const sMalePresetNames[];
-extern const u8 *const sFemalePresetNames[];
+static const u8 sTextColor_MenuInfo[];
+static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[];
+static const struct MenuAction sMenuActions_Gender[];
+static const u8 *const sMalePresetNames[];
+static const u8 *const sFemalePresetNames[];
 extern void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineHeight, u8 itemCount, const struct MenuAction *texts);
 extern u8 sub_081984B0(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineHeight, u8 itemCount, u8 initialCursorPos);
 extern void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 left, u8 top, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos);
 extern void Task_DisplayMainMenu(u8 taskId);
 void Task_MainMenuCheckSaveFile(u8 taskId);
 extern u16 sCurrItemAndOptionMenuCheck;
-extern const struct TextColor sTextColor_Headers;
-extern const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu;
+static const u8 sTextColor_Headers[3];
+static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu;
 extern void MainMenu_FormatSavegameText(void);
 extern u8 AddScrollIndicatorArrowPair(const struct ScrollArrowsTemplate *template, u16 *ignore);
 extern void Task_ScrollIndicatorArrowPairOnMainMenu(u8 taskId);
@@ -385,8 +385,8 @@ static void Task_DisplayMainMenu(u8 taskId)
             default:
                 FillWindowPixelBuffer(0, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(1, PIXEL_FILL(0xA));
-                AddTextPrinterParameterized3(0, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuNewGame);
-                AddTextPrinterParameterized3(1, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuOption);
+                AddTextPrinterParameterized3(0, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuNewGame);
+                AddTextPrinterParameterized3(1, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuOption);
                 PutWindowTilemap(0);
                 PutWindowTilemap(1);
                 CopyWindowToVram(0, COPYWIN_GFX);
@@ -398,9 +398,9 @@ static void Task_DisplayMainMenu(u8 taskId)
                 FillWindowPixelBuffer(2, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(3, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(4, PIXEL_FILL(0xA));
-                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuContinue);
-                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuNewGame);
-                AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuOption);
+                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuContinue);
+                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuNewGame);
+                AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuOption);
                 MainMenu_FormatSavegameText();
                 PutWindowTilemap(2);
                 PutWindowTilemap(3);
@@ -417,15 +417,15 @@ static void Task_DisplayMainMenu(u8 taskId)
                 FillWindowPixelBuffer(3, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(4, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(5, PIXEL_FILL(0xA));
-                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuContinue);
-                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuNewGame);
+                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuContinue);
+                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuNewGame);
                 if (tWirelessAdapterConnected)
-                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuMysteryGift);
+                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuMysteryGift);
                 else if (IsMysteryEventEnabled())
-                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuMysteryEvents);
+                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuMysteryEvents);
                 else
-                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuMysteryGift2);
-                AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuOption);
+                    AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuMysteryGift2);
+                AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuOption);
                 MainMenu_FormatSavegameText();
                 PutWindowTilemap(2);
                 PutWindowTilemap(3);
@@ -446,11 +446,11 @@ static void Task_DisplayMainMenu(u8 taskId)
                 FillWindowPixelBuffer(4, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(5, PIXEL_FILL(0xA));
                 FillWindowPixelBuffer(6, PIXEL_FILL(0xA));
-                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuContinue);
-                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuNewGame);
-                AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuMysteryGift2);
-                AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuMysteryEvents);
-                AddTextPrinterParameterized3(6, FONT_NORMAL, 0, 2, &sTextColor_Headers, -1, gText_MainMenuOption);
+                AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuContinue);
+                AddTextPrinterParameterized3(3, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuNewGame);
+                AddTextPrinterParameterized3(4, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuMysteryGift2);
+                AddTextPrinterParameterized3(5, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuMysteryEvents);
+                AddTextPrinterParameterized3(6, FONT_NORMAL, 0, 2, sTextColor_Headers, -1, gText_MainMenuOption);
                 MainMenu_FormatSavegameText();
                 PutWindowTilemap(2);
                 PutWindowTilemap(3);
@@ -1731,7 +1731,7 @@ static void MainMenu_FormatSavegamePlayer(void)
 {
     StringCopy(gStringVar1, gSaveBlock2Ptr->playerName);
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuPlayer);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 0x11, sTextColor_Savegame, -1, gStringVar4);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 0x11, sTextColor_MenuInfo, -1, gStringVar4);
 }
 
 static void MainMenu_FormatSavegameTime(void)
@@ -1739,7 +1739,7 @@ static void MainMenu_FormatSavegameTime(void)
     ConvertIntToDecimalStringN(gStringVar1, gSaveBlock2Ptr->playTimeHours, 0, 3);
     ConvertIntToDecimalStringN(gStringVar2, gSaveBlock2Ptr->playTimeMinutes, 2, 2);
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuTime);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, 0x67, 0x11, sTextColor_Savegame, -1, gStringVar4);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, 0x67, 0x11, sTextColor_MenuInfo, -1, gStringVar4);
 }
 
 static void MainMenu_FormatSavegamePokedex(void)
@@ -1754,7 +1754,7 @@ static void MainMenu_FormatSavegamePokedex(void)
             count = GetHoennPokedexCount(1);
         ConvertIntToDecimalStringN(gStringVar1, count, 0, 3);
         StringExpandPlaceholders(gStringVar4, gText_ContinueMenuPokedex);
-        AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 0x21, sTextColor_Savegame, -1, gStringVar4);
+        AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 0x21, sTextColor_MenuInfo, -1, gStringVar4);
     }
 }
 
@@ -1770,7 +1770,7 @@ static void MainMenu_FormatSavegameBadges(void)
     }
     ConvertIntToDecimalStringN(gStringVar1, badgeCount, 2, 1);
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuBadges);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, 0x6F, 0x21, sTextColor_Savegame, -1, gStringVar4);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, 0x6F, 0x21, sTextColor_MenuInfo, -1, gStringVar4);
 }
 
 static void LoadMainMenuWindowFrameTiles(u8 bgId, u16 tileOffset)
@@ -2032,3 +2032,315 @@ void Task_MainMenuCheckSaveFile(u8 taskId)
 #undef tCurrItem
 #undef tItemCount
 #undef tWirelessAdapterConnected
+
+static const u16 sBirchSpeechBgPals[][16] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    INCGFX_U16("graphics/birch_speech/bg0.pal", ".gbapal"),
+    INCGFX_U16("graphics/birch_speech/bg1.pal", ".gbapal"),
+};
+static const u32 sBirchSpeechShadowGfx[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.lz");
+
+static const u32 sBirchSpeechBgMap[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U32("graphics/birch_speech/map.bin", ".lz");
+
+// JP retains two unused bytes outside the compressed map.
+static const u8 sUnusedBirchSpeechBgMap[] __attribute__((section(".rodata.main_menu_data"))) = {0x0A, 0xFF};
+
+static const u16 sBirchSpeechBgGradientPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
+
+
+#define MENU_LEFT 2
+#define MENU_TOP_WIN0 1
+#define MENU_TOP_WIN1 5
+#define MENU_TOP_WIN2 1
+#define MENU_TOP_WIN3 9
+#define MENU_TOP_WIN4 13
+#define MENU_TOP_WIN5 17
+#define MENU_TOP_WIN6 21
+#define MENU_WIDTH 26
+#define MENU_HEIGHT_WIN0 2
+#define MENU_HEIGHT_WIN1 2
+#define MENU_HEIGHT_WIN2 6
+#define MENU_HEIGHT_WIN3 2
+#define MENU_HEIGHT_WIN4 2
+#define MENU_HEIGHT_WIN5 2
+#define MENU_HEIGHT_WIN6 2
+
+#define MENU_LEFT_ERROR 2
+#define MENU_TOP_ERROR 15
+#define MENU_WIDTH_ERROR 26
+#define MENU_HEIGHT_ERROR 4
+
+static const struct WindowTemplate sWindowTemplates_MainMenu[] __attribute__((section(".rodata.main_menu_data"), aligned(4))) =
+{
+    // No saved game
+    // NEW GAME
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN0,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN0,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    // OPTIONS
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN1,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN1,
+        .paletteNum = 15,
+        .baseBlock = 0x35
+    },
+    // Has saved game
+    // CONTINUE
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN2,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN2,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    // NEW GAME
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN3,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN3,
+        .paletteNum = 15,
+        .baseBlock = 0x9D
+    },
+    // OPTION / MYSTERY GIFT
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN4,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN4,
+        .paletteNum = 15,
+        .baseBlock = 0xD1
+    },
+    // OPTION / MYSTERY EVENTS
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN5,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN5,
+        .paletteNum = 15,
+        .baseBlock = 0x105
+    },
+    // OPTION
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT,
+        .tilemapTop = MENU_TOP_WIN6,
+        .width = MENU_WIDTH,
+        .height = MENU_HEIGHT_WIN6,
+        .paletteNum = 15,
+        .baseBlock = 0x139
+    },
+    // Error message window
+    {
+        .bg = 0,
+        .tilemapLeft = MENU_LEFT_ERROR,
+        .tilemapTop = MENU_TOP_ERROR,
+        .width = MENU_WIDTH_ERROR,
+        .height = MENU_HEIGHT_ERROR,
+        .paletteNum = 15,
+        .baseBlock = 0x16D
+    },
+    DUMMY_WIN_TEMPLATE
+};
+static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 1
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 3,
+        .tilemapTop = 5,
+        .width = 5,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x59
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 3,
+        .tilemapTop = 2,
+        .width = 9,
+        .height = 10,
+        .paletteNum = 15,
+        .baseBlock = 0x6D
+    },
+    DUMMY_WIN_TEMPLATE
+};
+
+static const u16 sMainMenuBgPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
+
+static const u16 sMainMenuTextPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/interface/main_menu_text.pal", ".gbapal");
+
+static const u8 sTextColor_Headers[3] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3,
+};
+
+static const u8 sTextColor_MenuInfo[3] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3,
+};
+
+static const struct BgTemplate sMainMenuBgTemplates[] __attribute__((section(".rodata.main_menu_data"), aligned(4))) =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 7,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0
+    },
+};
+
+static const struct BgTemplate sBirchBgTemplate __attribute__((section(".rodata.main_menu_data"))) =
+{
+    .bg = 0,
+    .charBaseIndex = 3,
+    .mapBaseIndex = 30,
+    .screenSize = 0,
+    .paletteMode = 0,
+    .priority = 0,
+    .baseTile = 0
+};
+
+static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu __attribute__((section(".rodata.main_menu_data"))) =
+{
+    2, 0x78, 8, 3, 0x78, 0x98, 3, 4, 1, 1, 0,
+};
+extern const u8 gText_DefaultName_Itsuo[];
+extern const u8 gText_DefaultName_Gyoku[];
+extern const u8 gText_DefaultName_Kei[];
+extern const u8 gText_DefaultName_Shuusaku[];
+extern const u8 gText_DefaultName_Seigo[];
+extern const u8 gText_DefaultName_Daisaku[];
+extern const u8 gText_DefaultName_Takahito[];
+extern const u8 gText_DefaultName_Tatsuya[];
+extern const u8 gText_DefaultName_Daniel[];
+extern const u8 gText_DefaultName_Teruki[];
+extern const u8 gText_DefaultName_Tom[];
+extern const u8 gText_DefaultName_Tomoya[];
+extern const u8 gText_DefaultName_Hitoshi[];
+extern const u8 gText_DefaultName_Hiroaki[];
+extern const u8 gText_DefaultName_Yukihiko[];
+extern const u8 gText_DefaultName_Raldo[];
+extern const u8 gText_DefaultName_Rikuya[];
+extern const u8 gText_DefaultName_Richard[];
+extern const u8 gText_DefaultName_Ryuu[];
+extern const u8 gText_DefaultName_Ryouta[];
+extern const u8 gText_DefaultName_Aiko[];
+extern const u8 gText_DefaultName_Ayana[];
+extern const u8 gText_DefaultName_Ann[];
+extern const u8 gText_DefaultName_Emii[];
+extern const u8 gText_DefaultName_Kaori[];
+extern const u8 gText_DefaultName_Karen[];
+extern const u8 gText_DefaultName_Kyouko[];
+extern const u8 gText_DefaultName_Sae[];
+extern const u8 gText_DefaultName_Sui[];
+extern const u8 gText_DefaultName_Juri[];
+extern const u8 gText_DefaultName_Chiemi[];
+extern const u8 gText_DefaultName_Chiyoko[];
+extern const u8 gText_DefaultName_Teruko[];
+extern const u8 gText_DefaultName_Nanae[];
+extern const u8 gText_DefaultName_Hina[];
+extern const u8 gText_DefaultName_Makiko[];
+extern const u8 gText_DefaultName_Misako[];
+extern const u8 gText_DefaultName_Mutsumi[];
+extern const u8 gText_DefaultName_Monica[];
+extern const u8 gText_DefaultName_Yuume[];
+
+static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    AFFINEANIMCMD_FRAME(-2, -2, 0, 0x30),
+    AFFINEANIMCMD_END
+};
+
+static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    sSpriteAffineAnim_PlayerShrink,
+};
+
+static const struct MenuAction sMenuActions_Gender[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    {gText_BirchBoy, {NULL}},
+    {gText_BirchGirl, {NULL}}
+};
+
+static const u8 *const sMalePresetNames[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    gText_DefaultName_Itsuo,
+    gText_DefaultName_Gyoku,
+    gText_DefaultName_Kei,
+    gText_DefaultName_Shuusaku,
+    gText_DefaultName_Seigo,
+    gText_DefaultName_Daisaku,
+    gText_DefaultName_Takahito,
+    gText_DefaultName_Tatsuya,
+    gText_DefaultName_Daniel,
+    gText_DefaultName_Teruki,
+    gText_DefaultName_Tom,
+    gText_DefaultName_Tomoya,
+    gText_DefaultName_Hitoshi,
+    gText_DefaultName_Hiroaki,
+    gText_DefaultName_Yukihiko,
+    gText_DefaultName_Raldo,
+    gText_DefaultName_Rikuya,
+    gText_DefaultName_Richard,
+    gText_DefaultName_Ryuu,
+    gText_DefaultName_Ryouta,
+};
+
+static const u8 *const sFemalePresetNames[] __attribute__((section(".rodata.main_menu_data"))) =
+{
+    gText_DefaultName_Aiko,
+    gText_DefaultName_Ayana,
+    gText_DefaultName_Ann,
+    gText_DefaultName_Emii,
+    gText_DefaultName_Kaori,
+    gText_DefaultName_Karen,
+    gText_DefaultName_Kyouko,
+    gText_DefaultName_Sae,
+    gText_DefaultName_Sui,
+    gText_DefaultName_Juri,
+    gText_DefaultName_Chiemi,
+    gText_DefaultName_Chiyoko,
+    gText_DefaultName_Teruko,
+    gText_DefaultName_Nanae,
+    gText_DefaultName_Hina,
+    gText_DefaultName_Makiko,
+    gText_DefaultName_Misako,
+    gText_DefaultName_Mutsumi,
+    gText_DefaultName_Monica,
+    gText_DefaultName_Yuume,
+};
