@@ -9235,8 +9235,15 @@ SECTIONS {
         src/data/union_room8l.o(.rodata);
         src/data/union_room8m.o(.rodata);
         src/data/union_room8n.o(.rodata);
-        src/data/union_room8o.o(.rodata);
-        src/data/union_room8p.o(.rodata);
+        src/mystery_gift_menu.o(.rodata.mystery_gift_menu_initial);
+        src/strings.o(.rodata.strings_mystery_gift_menu_items);
+        src/mystery_gift_menu.o(.rodata.mystery_gift_menu_three_options);
+        src/strings.o(.rodata.strings_mystery_gift_menu_actions);
+        src/mystery_gift_menu.o(.rodata.mystery_gift_menu_gift_options);
+        src/strings.o(.rodata.strings_mystery_gift_menu_info);
+        src/mystery_gift_menu.o(.rodata.mystery_gift_menu_info);
+        src/strings.o(.rodata.strings_mystery_gift_menu_messages);
+        src/mystery_gift_menu.o(.rodata.mystery_gift_menu_footer);
         src/data/union_room8q.o(.rodata);
         src/wireless_communication_status_screen.o(.rodata.wireless_status_resources);
         src/strings.o(.rodata.strings_wireless_status);

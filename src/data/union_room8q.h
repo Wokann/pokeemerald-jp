@@ -8,18 +8,8 @@
 #include "constants/map_event_ids.h"
 #include "constants/union_room.h"
 
-// Union-room helper data (0x82C2B64..0x82C2C10)
+// Union-room helper data (0x82C2B7C..0x82C2C10)
 
-// 0x82C2B64
-const u8 sTextColors_Header[8] = {
-    TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, 0,
-    TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, 0,
-};
-
-// 0x82C2B6C: JP packs the test texts "あいうテスト" / "むげんのチケット"
-// here; the first three bytes double as the e-Reader text colors
-// (WHITE, DARK_GRAY, LIGHT_GRAY) used by mystery_gift_menu.c.
-const u8 sMG_Ereader_TextColor_2[] = _("あいうテスト$むげんのチケット");
 
 // 0x82C2B7C
 const u8 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES + 2] = {

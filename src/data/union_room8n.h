@@ -4,7 +4,7 @@
 #include "link_rfu.h"
 #include "constants/union_room.h"
 
-// Union-room activity data and mystery-gift graphics (0x82C2364..0x82C24D4)
+// Union-room activity data (0x82C2364..0x82C2454)
 
 // Same layout as include/union_room.h; included here directly because
 // "union_room.h" would resolve to this directory's data header instead.
@@ -118,82 +118,3 @@ const u8 sLinkGroupToURoomActivity[NUM_LINK_GROUP_TYPES] = {
 
 // JP-only trailing text after sLinkGroupToURoomActivity (0x82C244E)
 const u8 sText_Unused[] = _("{DYNAMIC 0}·{DYNAMIC 1}");
-
-// 0x82C2454
-const u16 sTextboxBorder_Pal[] = {
-    0x4A52, 0x7EF2, 0x7F93, 0x7FF9, 0x79AC, 0x56D4, 0x6338, 0x6F9B,
-    0x7FFF, 0x0000, 0x0000, 0x0000, 0x318C, 0x4A52, 0x6318, 0x0000,
-};
-
-// 0x82C2474 (LZ-compressed 4bpp)
-const u32 sTextboxBorder_Gfx[] = {
-    0x00010010, 0xF0000033, 0x22019001, 0x9001F022, 0x11113301, 0x019001F0,
-    0x01F04444, 0xF0FE0190, 0xF001F071, 0xF001F001, 0xF001F001, 0x00000001,
-};
-
-// 0x82C24A4: JP ships only the first two of the US four BgTemplates
-const struct BgTemplate sBGTemplates[] = {
-    {
-        .bg = 0,
-        .charBaseIndex = 2,
-        .mapBaseIndex = 15,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0x000,
-    }, {
-        .bg = 1,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 14,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 1,
-        .baseTile = 0x000,
-    }, {
-        .bg = 2,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 13,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 2,
-        .baseTile = 0x000,
-    }, {
-        .bg = 3,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 12,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 3,
-        .baseTile = 0x000,
-    },
-};
-
-// 0x82C24B4
-const struct WindowTemplate sMainWindows[] = {
-    {
-        .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 0,
-        .width = 30,
-        .height = 2,
-        .paletteNum = 12,
-        .baseBlock = 0x0013,
-    }, {
-        .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 15,
-        .width = 28,
-        .height = 4,
-        .paletteNum = 12,
-        .baseBlock = 0x004F,
-    }, {
-        .bg = 0,
-        .tilemapLeft = 0,
-        .tilemapTop = 15,
-        .width = 30,
-        .height = 5,
-        .paletteNum = 13,
-        .baseBlock = 0x004F,
-    },
-    DUMMY_WIN_TEMPLATE,
-};
