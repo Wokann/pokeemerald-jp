@@ -2834,3 +2834,49 @@ const u8 gText_MysteryGift[] MYSTERY_GIFT_MENU_MESSAGE_TEXT = _("ふしぎなお
 const u8 gText_PickOKExit[20] MYSTERY_GIFT_MENU_MESSAGE_TEXT = _("{DPAD_UPDOWN}えらぶ　{A_BUTTON}けってい　{B_BUTTON}やめる");
 
 #undef MYSTERY_GIFT_MENU_MESSAGE_TEXT
+
+#define UNION_ROOM_CHAT_KEYBOARD_TEXT __attribute__((section(".rodata.strings_union_room_chat_keyboard"), aligned(1)))
+
+// Union Room Chat keyboard
+const u8 gText_UnionRoomChatKeyboard_Hiragana1[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("あいうえお");
+const u8 gText_UnionRoomChatKeyboard_Hiragana2[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("かきくけこ");
+const u8 gText_UnionRoomChatKeyboard_Hiragana3[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("さしすせそ");
+const u8 gText_UnionRoomChatKeyboard_Hiragana4[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("たちつてと");
+const u8 gText_UnionRoomChatKeyboard_Hiragana5[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("なにぬねの");
+const u8 gText_UnionRoomChatKeyboard_Hiragana6[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("はひふへほ");
+const u8 gText_UnionRoomChatKeyboard_Hiragana7[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("まみむめも");
+const u8 gText_UnionRoomChatKeyboard_Hiragana8[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("やゆよ！？");
+const u8 gText_UnionRoomChatKeyboard_Hiragana9[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("らりるれろ");
+const u8 gText_UnionRoomChatKeyboard_Hiragana10[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("わをんー　");
+const u8 gText_UnionRoomChatKeyboard_Katakana1[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("アイウエオ");
+const u8 gText_UnionRoomChatKeyboard_Katakana2[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("カキクケコ");
+const u8 gText_UnionRoomChatKeyboard_Katakana3[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("サシスセソ");
+const u8 gText_UnionRoomChatKeyboard_Katakana4[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("タチツテト");
+const u8 gText_UnionRoomChatKeyboard_Katakana5[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ナニヌネノ");
+const u8 gText_UnionRoomChatKeyboard_Katakana6[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ハヒフヘホ");
+const u8 gText_UnionRoomChatKeyboard_Katakana7[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("マミムメモ");
+const u8 gText_UnionRoomChatKeyboard_Katakana8[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ヤユヨ！？");
+const u8 gText_UnionRoomChatKeyboard_Katakana9[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ラリルレロ");
+const u8 gText_UnionRoomChatKeyboard_Katakana10[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ワヲンー　");
+const u8 gText_UnionRoomChatKeyboard_ABCDE[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("ABCDE");
+const u8 gText_UnionRoomChatKeyboard_FGHIJ[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("FGHIJ");
+const u8 gText_UnionRoomChatKeyboard_KLMNO[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("KLMNO");
+const u8 gText_UnionRoomChatKeyboard_PQRST[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("PQRST");
+const u8 gText_UnionRoomChatKeyboard_UVWXY[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("UVWXY");
+const u8 gText_UnionRoomChatKeyboard_Z[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("Z·⋯　　");
+const u8 gText_UnionRoomChatKeyboard_01234Upper[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("01234");
+const u8 gText_UnionRoomChatKeyboard_56789Upper[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("56789");
+
+// Union Room Chat keyboard emojis
+const u8 gText_UnionRoomChatKeyboard_Emoji1[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_MISCHIEVOUS}{EMOJI_HAPPY}{EMOJI_ANGRY}{EMOJI_SURPRISED}{EMOJI_BIGANGER}");
+const u8 gText_UnionRoomChatKeyboard_Emoji2[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_BIGSMILE}{EMOJI_EVIL}{EMOJI_NEUTRAL}{EMOJI_TIRED}{EMOJI_SHOCKED}");
+const u8 gText_UnionRoomChatKeyboard_Emoji3[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_LEAF}{EMOJI_FIRE}{EMOJI_WATER}{EMOJI_BOLT}{EMOJI_BALL}");
+const u8 gText_UnionRoomChatKeyboard_Emoji4[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("♂♀{EMOJI_LEFT_PAREN}{EMOJI_RIGHT_PAREN}{EMOJI_TILDE}");
+const u8 gText_UnionRoomChatKeyboard_Emoji5[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_LEFT_EYE}{EMOJI_RIGHT_EYE}{EMOJI_SMALLWHEEL}{EMOJI_SPHERE}{EMOJI_IRRITATED}");
+const u8 gText_UnionRoomChatKeyboard_Emoji6[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_SPIRAL}{EMOJI_BIGWHEEL}{EMOJI_TONGUE}{EMOJI_ACUTE}{EMOJI_GRAVE}");
+const u8 gText_UnionRoomChatKeyboard_Emoji7[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_RIGHT_FIST}{EMOJI_LEFT_FIST}{EMOJI_TRIANGLE_OUTLINE}{EMOJI_UNION}{EMOJI_GREATER_THAN}");
+const u8 gText_UnionRoomChatKeyboard_Emoji8[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_CIRCLE}{EMOJI_TRIANGLE}{EMOJI_SQUARE}{EMOJI_HEART}{EMOJI_MOON}");
+const u8 gText_UnionRoomChatKeyboard_Emoji9[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_NOTE}{EMOJI_PLUS}{EMOJI_MINUS}{EMOJI_EQUALS}{EMOJI_PIPE}");
+const u8 gText_UnionRoomChatKeyboard_Emoji10[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_HIGHBAR}{UNDERSCORE}{EMOJI_SEMICOLON}:　");
+
+#undef UNION_ROOM_CHAT_KEYBOARD_TEXT

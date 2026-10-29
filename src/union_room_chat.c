@@ -93,7 +93,15 @@ enum {
 
 // JP keyboard page indices. The register page is page 4; pages 0-2 are the
 // text keyboards and the swap menu offers up to five choices.
-#define UNION_ROOM_KB_PAGE_REGISTER 4
+enum
+{
+    UNION_ROOM_KB_PAGE_HIRAGANA,
+    UNION_ROOM_KB_PAGE_KATAKANA,
+    UNION_ROOM_KB_PAGE_UPPER,
+    UNION_ROOM_KB_PAGE_EMOJI,
+    UNION_ROOM_KB_PAGE_REGISTER,
+    UNION_ROOM_KB_PAGE_COUNT,
+};
 
 struct UnionRoomChat
 {
@@ -180,17 +188,17 @@ struct UnionRoomChatSprites
 #define PALTAG_INTERFACE 0
 
 // Chat main function table (0x082C5064, in data/data_b.s).
-extern void (*const sChatFuncs[])(void);
+static void (*const sChatFuncs[])(void);
 
 // JP keyboard max row per page (0x082C508C, in data/data_b.s): {9, 9, 7, 9, 9}
-extern const u8 sKeyboardPageMaxRow[];
+static const u8 sKeyboardPageMaxRow[];
 
 // JP kana case-toggle table (0x082C5091, in data/data_b.s, 0xEF bytes).
-extern const u8 sCaseToggleTable[];
+static const u8 sCaseToggleTable[];
 
 // JP keyboard text pointer table (0x082C5180, in data/data_b.s),
 // [page][row] with 4 pages x 10 rows of u8 pointers.
-extern const u8 *const sUnionRoomKeyboardText[][UNION_ROOM_KB_ROW_COUNT];
+static const u8 *const sUnionRoomKeyboardText[][UNION_ROOM_KB_ROW_COUNT];
 
 enum {
     CHAT_MESSAGE_NONE,
@@ -213,31 +221,24 @@ extern const u8 gText_Yes[];
 extern const u8 gText_No[];
 
 // JP standard chat message templates (0x082C57D4, in data/data_b.s).
-extern const struct MessageWindowInfo sDisplayStdMessages[];
+static const struct MessageWindowInfo sDisplayStdMessages[];
 // JP keyboard swap menu title text (0x082C5858).
-extern const struct MenuAction sKeyboardPageTitleTexts[6];
+static const struct MenuAction sKeyboardPageTitleTexts[6];
 
 // JP union room chat graphics data.
-extern const u16 sKeyboardPal1[];
-extern const u32 sKeyboardGfx1[];
-extern const u16 sKeyboardTilemap[];
-extern const u16 sKeyboardPal2[];
-extern const u16 sKeyboardPal3[];
-extern const u32 sKeyboardGfx2[];
-extern const u16 sKeyboardBg2Tilemap[];
-extern const u16 sChatMessagesWindow_Pal[];
-extern const u16 sUnionRoomChatInterfacePal[];
+static const u16 sChatMessagesWindow_Pal[];
+static const u16 sUnusedPalette[];
 extern const u16 gStandardMenuPalette[];
 
 // JP union room chat sprite resources.
-extern const struct CompressedSpriteSheet sChatSpriteSheets[];
-extern const struct SpritePalette sSpritePalette;
-extern const struct SpriteTemplate sSpriteTemplate_KeyboardCursor;
-extern const struct SpriteTemplate sSpriteTemplate_TextEntryCursor;
-extern const struct SpriteTemplate sSpriteTemplate_TextEntryArrow;
-extern const struct SpriteTemplate sSpriteTemplate_RButtonIcon;
-extern const struct SpriteTemplate sSpriteTemplate_RButtonLabels;
-extern const u16 sKeyboardCursorPal[];
+static const struct CompressedSpriteSheet sSpriteSheets[];
+static const struct SpritePalette sSpritePalette;
+static const struct SpriteTemplate sSpriteTemplate_KeyboardCursor;
+static const struct SpriteTemplate sSpriteTemplate_TextEntryCursor;
+static const struct SpriteTemplate sSpriteTemplate_TextEntryArrow;
+static const struct SpriteTemplate sSpriteTemplate_RButtonIcon;
+static const struct SpriteTemplate sSpriteTemplate_RButtonLabels;
+static const u16 sUnionRoomChatInterfacePal[];
 
 u8 *GetRegisteredTextByRow(int row);
 u8 *GetLastCharOfMessagePtr(void);
@@ -266,9 +267,9 @@ void Task_ReceiveChatMessage(u8 taskId);
 
 extern EWRAM_DATA struct UnionRoomChatDisplay *sDisplay;
 extern EWRAM_DATA struct UnionRoomChatSprites *sSprites;
-extern const u16 sChatBgTemplates[];
-extern const struct WindowTemplate sWinTemplates[];
-extern const struct SubtaskInfo sDisplaySubtasks[];
+static const u16 sBgTemplates[];
+static const struct WindowTemplate sWinTemplates[];
+static const struct SubtaskInfo sDisplaySubtasks[];
 extern bool32 Display_Dummy(u8 *state);
 extern bool32 TryAllocSprites(void);
 extern void FreeSprites(void);
@@ -1670,7 +1671,7 @@ bool8 TryAllocDisplay(void)
     if (sDisplay && TryAllocSprites())
     {
         ResetBgsAndClearDma3BusyFlags(0);
-        InitBgsFromTemplates(0, (const struct BgTemplate *)sChatBgTemplates, 4);
+        InitBgsFromTemplates(0, (const struct BgTemplate *)sBgTemplates, 4);
         InitWindows(sWinTemplates);
         ResetTempTileDataBuffers();
         InitScanlineEffect();
@@ -2547,10 +2548,10 @@ void ClearBg0(void)
 
 void LoadKeyboardWindowGfx(void)
 {
-    LoadPalette(sKeyboardPal1, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-    LoadPalette(sKeyboardPal2, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
-    DecompressAndCopyTileDataToVram(1, sKeyboardGfx1, 0, 0, 0);
-    CopyToBgTilemapBuffer(1, sKeyboardTilemap, 0, 0);
+    LoadPalette(gUnionRoomChat_Keyboard_Pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
+    LoadPalette(gUnionRoomChat_InputText_Pal, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
+    DecompressAndCopyTileDataToVram(1, gUnionRoomChat_Keyboard_Gfx, 0, 0, 0);
+    CopyToBgTilemapBuffer(1, gUnionRoomChat_Keyboard_Tilemap, 0, 0);
     CopyBgTilemapBufferToVram(1);
 }
 
@@ -2558,15 +2559,15 @@ void LoadChatWindowGfx(void)
 {
     u8 *ptr;
 
-    LoadPalette(sKeyboardPal3, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-    ptr = DecompressAndCopyTileDataToVram(2, sKeyboardGfx2, 0, 0, 0);
+    LoadPalette(gUnionRoomChat_Background_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    ptr = DecompressAndCopyTileDataToVram(2, gUnionRoomChat_Background_Gfx, 0, 0, 0);
     if (ptr)
     {
         CpuFastCopy(&ptr[0x11 * TILE_SIZE_4BPP], &sDisplay->textEntryTiles[TILE_SIZE_4BPP * 0], TILE_SIZE_4BPP);
         CpuFastCopy(&ptr[0x21 * TILE_SIZE_4BPP], &sDisplay->textEntryTiles[TILE_SIZE_4BPP * 1], TILE_SIZE_4BPP);
     }
 
-    CopyToBgTilemapBuffer(2, (const u8 *)sKeyboardBg2Tilemap, 0, 0);
+    CopyToBgTilemapBuffer(2, (const u8 *)gUnionRoomChat_Background_Tilemap, 0, 0);
     CopyBgTilemapBufferToVram(2);
 }
 
@@ -2578,7 +2579,7 @@ void LoadChatUnkPalette(void)
 
 void LoadChatMessagesWindow(void)
 {
-    LoadPalette(sUnionRoomChatInterfacePal, BG_PLTT_ID(15), 0x20);
+    LoadPalette(sUnusedPalette, BG_PLTT_ID(15), 0x20);
     PutWindowTilemap(WIN_CHAT_HISTORY);
     FillWindowPixelBuffer(WIN_CHAT_HISTORY, PIXEL_FILL(1));
     CopyWindowToVram(WIN_CHAT_HISTORY, COPYWIN_FULL);
@@ -2644,7 +2645,7 @@ bool32 TryAllocSprites(void)
 {
     u32 i;
     for (i = 0; i < 5; i++)
-        LoadCompressedSpriteSheet(&sChatSpriteSheets[i]);
+        LoadCompressedSpriteSheet(&sSpriteSheets[i]);
 
     LoadSpritePalette(&sSpritePalette);
     sSprites = Alloc(sizeof(*sSprites));
@@ -2693,7 +2694,7 @@ void MoveKeyboardCursor(void)
 
 void SetRegisteredTextPalette(bool32 registering)
 {
-    const u16 *palette = &sKeyboardCursorPal[registering * 2 + 1]; // JP registers texts at +1 offset into the cursor palette
+    const u16 *palette = &sUnionRoomChatInterfacePal[registering * 2 + 1]; // JP registers texts at +1 offset into the cursor palette
     u8 index = IndexOfSpritePaletteTag(PALTAG_INTERFACE);
     LoadPalette(palette, OBJ_PLTT_ID(index) + 1, PLTT_SIZEOF(2));
 }
@@ -2810,3 +2811,280 @@ void Chat_SaveAndExit(void) __attribute__((alias("Chat_SaveAndExit_internal")));
 
 void SpriteCB_TextEntryCursor(struct Sprite *sprite) __attribute__((alias("SpriteCB_TextEntryCursor_internal")));
 void SpriteCB_TextEntryArrow(struct Sprite *sprite) __attribute__((alias("SpriteCB_TextEntryArrow_internal")));
+
+#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_keys")))
+
+static void (*const sChatFuncs[])(void) UNION_ROOM_CHAT_DATA = {
+    Chat_Join,
+    Chat_HandleInput,
+    Chat_Switch,
+    Chat_AskQuitChatting,
+    Chat_SendMessage,
+    Chat_Register,
+    Chat_Exit,
+    Chat_Drop,
+    Chat_Disbanded,
+    Chat_SaveAndExit,
+};
+
+static const u8 sKeyboardPageMaxRow[UNION_ROOM_KB_PAGE_COUNT] UNION_ROOM_CHAT_DATA = { 0x09, 0x09, 0x07, 0x09, 0x09 };
+
+static const u8 sCaseToggleTable[239] UNION_ROOM_CHAT_DATA = {
+    0x00, 0x2F, 0x30, 0x31, 0x32, 0x33, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C,
+    0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x50, 0x44, 0x45, 0x15, 0x16, 0x17,
+    0x18, 0x19, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x1F, 0x20, 0x21, 0x22, 0x23,
+    0x34, 0x35, 0x36, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x01,
+    0x02, 0x03, 0x04, 0x05, 0x24, 0x25, 0x26, 0x06, 0x07, 0x08, 0x09, 0x0A,
+    0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x4B, 0x4C,
+    0x4D, 0x4E, 0x4F, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x43, 0x7F, 0x80, 0x81,
+    0x82, 0x83, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90,
+    0x91, 0x92, 0xA0, 0x94, 0x95, 0x65, 0x66, 0x67, 0x68, 0x69, 0x96, 0x97,
+    0x98, 0x99, 0x9A, 0x6F, 0x70, 0x71, 0x72, 0x73, 0x84, 0x85, 0x86, 0x77,
+    0x78, 0x79, 0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x51, 0x52, 0x53, 0x54, 0x55,
+    0x74, 0x75, 0x76, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E,
+    0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0x6A,
+    0x6B, 0x6C, 0x6D, 0x6E, 0x93, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD5, 0xD6, 0xD7, 0xD8, 0xD9,
+    0xDA, 0xDB, 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5,
+    0xE6, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xBB, 0xBC, 0xBD,
+    0xBE, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8, 0xC9,
+    0xCA, 0xCB, 0xCC, 0xCD, 0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4,
+};
+
+static const u8 *const sUnionRoomKeyboardText[UNION_ROOM_KB_PAGE_COUNT - 1][UNION_ROOM_KB_ROW_COUNT] UNION_ROOM_CHAT_DATA =
+{
+    {
+        gText_UnionRoomChatKeyboard_Hiragana1,
+        gText_UnionRoomChatKeyboard_Hiragana2,
+        gText_UnionRoomChatKeyboard_Hiragana3,
+        gText_UnionRoomChatKeyboard_Hiragana4,
+        gText_UnionRoomChatKeyboard_Hiragana5,
+        gText_UnionRoomChatKeyboard_Hiragana6,
+        gText_UnionRoomChatKeyboard_Hiragana7,
+        gText_UnionRoomChatKeyboard_Hiragana8,
+        gText_UnionRoomChatKeyboard_Hiragana9,
+        gText_UnionRoomChatKeyboard_Hiragana10,
+    },
+    {
+        gText_UnionRoomChatKeyboard_Katakana1,
+        gText_UnionRoomChatKeyboard_Katakana2,
+        gText_UnionRoomChatKeyboard_Katakana3,
+        gText_UnionRoomChatKeyboard_Katakana4,
+        gText_UnionRoomChatKeyboard_Katakana5,
+        gText_UnionRoomChatKeyboard_Katakana6,
+        gText_UnionRoomChatKeyboard_Katakana7,
+        gText_UnionRoomChatKeyboard_Katakana8,
+        gText_UnionRoomChatKeyboard_Katakana9,
+        gText_UnionRoomChatKeyboard_Katakana10,
+    },
+    {
+        gText_UnionRoomChatKeyboard_ABCDE,
+        gText_UnionRoomChatKeyboard_FGHIJ,
+        gText_UnionRoomChatKeyboard_KLMNO,
+        gText_UnionRoomChatKeyboard_PQRST,
+        gText_UnionRoomChatKeyboard_UVWXY,
+        gText_UnionRoomChatKeyboard_Z,
+        gText_UnionRoomChatKeyboard_01234Upper,
+        gText_UnionRoomChatKeyboard_56789Upper,
+        NULL,
+        NULL,
+    },
+    {
+        gText_UnionRoomChatKeyboard_Emoji1,
+        gText_UnionRoomChatKeyboard_Emoji2,
+        gText_UnionRoomChatKeyboard_Emoji3,
+        gText_UnionRoomChatKeyboard_Emoji4,
+        gText_UnionRoomChatKeyboard_Emoji5,
+        gText_UnionRoomChatKeyboard_Emoji6,
+        gText_UnionRoomChatKeyboard_Emoji7,
+        gText_UnionRoomChatKeyboard_Emoji8,
+        gText_UnionRoomChatKeyboard_Emoji9,
+        gText_UnionRoomChatKeyboard_Emoji10,
+    },
+};
+
+#undef UNION_ROOM_CHAT_DATA
+
+#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_interface")))
+
+static const u16 sChatMessagesWindow_Pal[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/chat_messages_window.pal", ".gbapal");
+
+static const u16 sUnusedPalette[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/unused.pal", ".gbapal");
+
+// JP retains bit 14 in the fourth BG record.
+static const u16 sBgTemplates[] UNION_ROOM_CHAT_DATA = {
+    0x0070, 0x0000,
+    0x11FD, 0x0000,
+    0x217A, 0x0000,
+    0x70F7, 0x0000,
+};
+
+static const struct WindowTemplate sWinTemplates[] UNION_ROOM_CHAT_DATA = {
+    { .bg = 3, .tilemapLeft = 8, .tilemapTop = 1, .width = 21, .height = 18, .paletteNum = 15, .baseBlock = 0x0001 },
+    { .bg = 1, .tilemapLeft = 9, .tilemapTop = 18, .width = 15, .height = 2, .paletteNum = 12, .baseBlock = 0x0074 },
+    { .bg = 1, .tilemapLeft = 0, .tilemapTop = 2, .width = 6, .height = 14, .paletteNum = 7, .baseBlock = 0x0020 },
+    { .bg = 0, .tilemapLeft = 1, .tilemapTop = 2, .width = 7, .height = 10, .paletteNum = 14, .baseBlock = 0x0013 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const struct SubtaskInfo sDisplaySubtasks[] UNION_ROOM_CHAT_DATA = {
+    { 0, Display_LoadGfx },
+    { 3, Display_ShowKeyboardSwapMenu },
+    { 4, Display_HideKeyboardSwapMenu },
+    { 5, Display_SwitchPages },
+    { 1, Display_MoveKeyboardCursor },
+    { 6, Display_AskQuitChatting },
+    { 7, Display_DestroyYesNoDialog },
+    { 8, Display_UpdateMessageBuffer },
+    { 9, Display_AskRegisterText },
+    { 10, Display_CancelRegister },
+    { 11, Display_ReturnToKeyboard },
+    { 12, Display_ScrollChat },
+    { 2, Display_AnimateKeyboardCursor },
+    { 13, Display_PrintInputText },
+    { 18, Display_PrintExitingChat },
+    { 19, Display_PrintLeaderLeft },
+    { 14, Display_AskSave },
+    { 15, Display_AskOverwriteSave },
+    { 16, Display_PrintSavingDontTurnOff },
+    { 17, Display_PrintSavedTheGame },
+    { 20, Display_AskConfirmLeaderLeave },
+};
+
+static const struct MessageWindowInfo sDisplayStdMessages[] UNION_ROOM_CHAT_DATA = {
+    { gText_QuitChatting, 1, 0, 0, 1, 2, 0, 0 },
+    { gText_RegisterTextWhere, 1, 0, 0, 1, 2, 0, 0 },
+    { gText_RegisterTextHere, 1, 0, 0, 1, 2, 0, 0 },
+    { gText_InputText, 1, 0, 0, 1, 2, 0, 0 },
+    { gText_ExitingChat, 2, 0, 0, 1, 2, 0, 0 },
+    { gText_LeaderLeftEndingChat, 2, 0, 0, 0, 2, 1, 0 },
+    { gText_RegisteredTextChangedOKToSave, 2, 0, 0, 1, 2, 0, 1 },
+    { gText_AlreadySavedFile_Chat, 2, 0, 0, 1, 2, 0, 1 },
+    { gText_SavingDontTurnOff_Chat, 2, 0, 0, 1, 2, 0, 1 },
+    { gText_PlayerSavedGame_Chat, 2, 0, 0, 1, 2, 1, 1 },
+    { gText_IfLeaderLeavesChatEnds, 2, 0, 0, 1, 2, 0, 1 },
+};
+
+static const struct MenuAction sKeyboardPageTitleTexts[6] UNION_ROOM_CHAT_DATA = {
+    { gText_Hiragana, NULL },
+    { gText_Katakana, NULL },
+    { gText_ABC, NULL },
+    { gText_Symbols, NULL },
+    { gText_Register2, NULL },
+    { gText_Exit2, NULL },
+};
+
+static const u16 sUnionRoomChatInterfacePal[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/interface.pal", ".gbapal");
+
+static const u32 sKeyboardCursorTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/keyboard_cursor.png", ".4bpp.lz");
+
+static const u32 sTextEntryCursorTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/text_entry_cursor.png", ".4bpp.lz");
+
+static const u32 sTextEntryArrowTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/text_entry_arrow.png", ".4bpp.lz");
+
+static const u32 sRButtonGfxTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/r_button.png", ".4bpp.lz");
+
+#undef UNION_ROOM_CHAT_DATA
+
+#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_sprites")))
+
+static const struct CompressedSpriteSheet sSpriteSheets[] UNION_ROOM_CHAT_DATA = {
+    { sKeyboardCursorTiles,          0x1000, 0 },
+    { sTextEntryArrowTiles,          0x0040, 1 },
+    { sTextEntryCursorTiles,         0x0040, 2 },
+    { sRButtonGfxTiles,              0x0080, 3 },
+    { gUnionRoomChat_RButtonLabels,  0x0400, 4 },
+};
+
+static const struct SpritePalette sSpritePalette UNION_ROOM_CHAT_DATA = { sUnionRoomChatInterfacePal, 0 };
+
+static const struct OamData sOam_KeyboardCursor UNION_ROOM_CHAT_DATA = { .shape = 1, .size = 3, .priority = 1 };
+
+static const union AnimCmd sAnim_KeyboardCursor_Open[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x00, 30), ANIMCMD_END };
+
+static const union AnimCmd sAnim_KeyboardCursor_Closed[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x20, 30), ANIMCMD_END };
+
+static const union AnimCmd sAnim_KeyboardCursorWide_Open[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x40, 30), ANIMCMD_END };
+
+static const union AnimCmd sAnim_KeyboardCursorWide_Closed[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x60, 30), ANIMCMD_END };
+
+static const union AnimCmd *const sAnims_KeyboardCursor[] UNION_ROOM_CHAT_DATA = {
+    sAnim_KeyboardCursor_Open,
+    sAnim_KeyboardCursor_Closed,
+    sAnim_KeyboardCursorWide_Open,
+    sAnim_KeyboardCursorWide_Closed,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_KeyboardCursor UNION_ROOM_CHAT_DATA = {
+    .tileTag = 0,
+    .paletteTag = 0,
+    .oam = &sOam_KeyboardCursor,
+    .anims = sAnims_KeyboardCursor,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct OamData sOam_TextEntrySprite UNION_ROOM_CHAT_DATA = { .shape = 2, .size = 0, .priority = 2 };
+
+static const struct SpriteTemplate sSpriteTemplate_TextEntryCursor UNION_ROOM_CHAT_DATA = {
+    .tileTag = 2,
+    .paletteTag = 0,
+    .oam = &sOam_TextEntrySprite,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TextEntryCursor,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_TextEntryArrow UNION_ROOM_CHAT_DATA = {
+    .tileTag = 1,
+    .paletteTag = 0,
+    .oam = &sOam_TextEntrySprite,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TextEntryArrow,
+};
+
+static const struct OamData sOam_RButtonIcon UNION_ROOM_CHAT_DATA = { .shape = 0, .size = 1, .priority = 2 };
+
+static const struct OamData sOam_RButtonLabel UNION_ROOM_CHAT_DATA = { .shape = 1, .size = 2, .priority = 2 };
+
+static const union AnimCmd sAnim_ToggleCaseIcon[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x00, 2), ANIMCMD_END };
+
+static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate1[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x08, 2), ANIMCMD_END };
+
+static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate2[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x10, 2), ANIMCMD_END };
+
+static const union AnimCmd sAnim_RegisterIcon[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x18, 2), ANIMCMD_END };
+
+static const union AnimCmd *const sAnims_RButtonLabels[] UNION_ROOM_CHAT_DATA = {
+    sAnim_ToggleCaseIcon,
+    sAnim_ToggleCaseIcon_Duplicate1,
+    sAnim_ToggleCaseIcon_Duplicate2,
+    sAnim_RegisterIcon,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_RButtonIcon UNION_ROOM_CHAT_DATA = {
+    .tileTag = 3,
+    .paletteTag = 0,
+    .oam = &sOam_RButtonIcon,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_RButtonLabels UNION_ROOM_CHAT_DATA = {
+    .tileTag = 4,
+    .paletteTag = 0,
+    .oam = &sOam_RButtonLabel,
+    .anims = sAnims_RButtonLabels,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+#undef UNION_ROOM_CHAT_DATA

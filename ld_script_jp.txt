@@ -9256,11 +9256,11 @@ SECTIONS {
         src/mystery_gift_client.o(.rodata.mystery_gift_client);
         src/mystery_gift_scripts.o(.rodata.mystery_gift_scripts);
         src/wonder_news.o(.rodata.wonder_news_assert);
-        src/data/union_room8v.o(.rodata);
-        src/data/union_room8w.o(.rodata);
-        src/data/union_room8x.o(.rodata);
-        src/data/union_room8y.o(.rodata);
-        src/data/union_room8z.o(.rodata);
+        src/union_room_chat.o(.rodata.union_room_chat_keys);
+        src/graphics.o(.rodata.graphics_union_room_chat_bg);
+        src/union_room_chat.o(.rodata.union_room_chat_interface);
+        src/graphics.o(.rodata.graphics_union_room_chat_labels);
+        src/union_room_chat.o(.rodata.union_room_chat_sprites);
         src/berry_crush.o(.rodata.berry_crush_tables);
         src/graphics.o(.rodata.berry_crush_palette);
         src/berry_crush.o(.rodata.berry_crush_sprite_palettes);
@@ -10554,7 +10554,7 @@ SECTIONS {
         src/strings.o(.rodata.strings_trainer_status_text);
         src/strings.o(.rodata.strings_contest_results);
         src/data/text/region_texts108.o(.rodata);
-        src/text_input_strings.o(.rodata);
+        src/strings.o(.rodata.strings_union_room_chat_keyboard);
         src/strings.o(.rodata.strings_chat_profile_text);
         src/strings.o(.rodata.strings_egg_hatch_text);
         src/strings.o(.rodata.strings_berry_crush_text);
