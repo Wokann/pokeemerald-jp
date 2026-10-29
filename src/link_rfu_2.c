@@ -107,19 +107,19 @@ extern IWRAM_DATA u16 sResendBlock16[];
 extern IWRAM_DATA u8 sHeldKeyCount;
 
 // JP: assert strings bound via ld_script_jp.txt.
-extern const char sAssertFile_rfu[];
-extern const char sAssertExpr_RfuFuncNull[];
-extern const char sAssertExpr_SizeLe252[];
+static const char sAssertFile_rfu[];
+static const char sAssertExpr_RfuFuncNull[];
+static const char sAssertExpr_SizeLe252[];
 
 extern const u8 sPlayerBitsToCount[];
 extern const u8 sSlotToLinkPlayerTableId[];
-extern const char sASCII_PokemonSioInfo[sizeof("PokemonSioInfo")];
-extern const char sASCII_LinkLossDisconnect[];
-extern const char sASCII_LinkLossRecoveryNow[];
-extern const char sASCII_30Spaces[];
-extern const char sASCII_15Spaces[];
-extern const char sASCII_8Spaces[];
-extern const char sASCII_NowSlot[];
+static const char sASCII_PokemonSioInfo[15];
+static const char sASCII_LinkLossDisconnect[];
+static const char sASCII_LinkLossRecoveryNow[];
+static const char sASCII_30Spaces[];
+static const char sASCII_15Spaces[];
+static const char sASCII_8Spaces[];
+static const char sASCII_NowSlot[];
 
 const INIT_PARAM sRfuReqConfigTemplate
     __attribute__((section(".rodata.link_rfu_2_rfu_req_config_template"))) =
@@ -3082,3 +3082,47 @@ u32 GetRfuRecvQueueLength(void)
 {
     return gRfu.recvQueue.count;
 }
+
+#define RFU_DEBUG_DATA __attribute__((section(".rodata.rfu_debug")))
+
+static const char sAssertFile_rfu[8] RFU_DEBUG_DATA = {"rfu.c"};
+
+static const char sAssertExpr_RfuFuncNull[20] RFU_DEBUG_DATA = {"Rfu.RfuFunc == NULL"};
+
+static const char sAssertExpr_SizeLe252[12] RFU_DEBUG_DATA = {"size<=252"};
+
+static const char sASCII_PokemonSioInfo[15] RFU_DEBUG_DATA = {"PokemonSioInfo"};
+
+ALIGNED(4) static const u8 sJPText_Akito[] RFU_DEBUG_DATA = _("あきと");
+
+static const char sASCII_LinkLossDisconnect[] RFU_DEBUG_DATA = {"LINK LOSS DISCONNECT!"};
+
+ALIGNED(4) static const char sASCII_LinkLossRecoveryNow[] RFU_DEBUG_DATA = {"LINK LOSS RECOVERY NOW"};
+
+ALIGNED(4) static const char sASCII_30Spaces[] RFU_DEBUG_DATA = {"                              "};
+
+static const char sASCII_15Spaces[] RFU_DEBUG_DATA = {"               "};
+
+static const char sASCII_8Spaces[] RFU_DEBUG_DATA = {"        "};
+
+static const char sASCII_Space[] RFU_DEBUG_DATA = {" "};
+
+static const char sASCII_Asterisk[] RFU_DEBUG_DATA = {"*"};
+
+static const char sASCII_NowSlot[] RFU_DEBUG_DATA = {"NOWSLOT"};
+
+static const char sASCII_ClockCmds[][12] RFU_DEBUG_DATA = {
+    "           ",
+    "CLOCK DRIFT",
+    "BUSY SEND  ",
+    "CMD REJECT ",
+    "CLOCK SLAVE",
+};
+
+static const char sASCII_ChildParentSearch[][8] RFU_DEBUG_DATA = {
+    "CHILD ",
+    "PARENT",
+    "SEARCH",
+};
+
+#undef RFU_DEBUG_DATA
