@@ -14,6 +14,7 @@
 #include "scanline_effect.h"
 #include "sound.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
@@ -58,15 +59,14 @@ struct WirelessCommunicationStatusScreen
 
 // JP: ROM data bound via ld_script_jp.txt.
 extern struct WirelessCommunicationStatusScreen *sWirelessStatusScreen;
-extern const struct BgTemplate sWirelessScreenBgTemplates[];
-extern const u32 sWirelessScreenBgTiles_Gfx[];
-extern const u32 sWirelessScreenBgTiles_Tilemap[];
-extern const struct WindowTemplate sWirelessScreenWindowTemplates[];
-extern const u16 sWirelessScreenPalettes[][16];
-extern const u8 *const sWirelessScreenHeaderTexts[];
-extern const u8 sWirelessScreenActivityGroupInfo[][3];
-extern const u8 sWirelessScreenActivityCountTexts[][6];
-extern const u8 sWirelessScreenTextColors[];
+static const struct BgTemplate sBgTemplates[];
+static const u32 sBgTiles_Gfx[];
+static const u32 sBgTiles_Tilemap[];
+static const struct WindowTemplate sWindowTemplates[];
+static const u16 sPalettes[][16];
+static const u8 *const sHeaderTexts[];
+static const u8 sActivityGroupInfo[][3];
+static const u8 sActivityCountTexts[][6];
 extern u8 gStringVar4[];
 
 static void CB2_InitWirelessCommunicationScreen(void);
@@ -104,12 +104,12 @@ static void CB2_InitWirelessCommunicationScreen(void)
     sWirelessStatusScreen = AllocZeroed(sizeof(struct WirelessCommunicationStatusScreen));
     SetVBlankCallback(NULL);
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sWirelessScreenBgTemplates, 2);
+    InitBgsFromTemplates(0, sBgTemplates, 2);
     SetBgTilemapBuffer(1, Alloc(BG_SCREEN_SIZE));
     SetBgTilemapBuffer(0, Alloc(BG_SCREEN_SIZE));
-    DecompressAndLoadBgGfxUsingHeap(1, sWirelessScreenBgTiles_Gfx, 0, 0, 0);
-    CopyToBgTilemapBuffer(1, sWirelessScreenBgTiles_Tilemap, 0, 0);
-    InitWindows(sWirelessScreenWindowTemplates);
+    DecompressAndLoadBgGfxUsingHeap(1, sBgTiles_Gfx, 0, 0, 0);
+    CopyToBgTilemapBuffer(1, sBgTiles_Tilemap, 0, 0);
+    InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
     ResetPaletteFade();
     ResetSpriteData();
@@ -124,7 +124,7 @@ static void CB2_InitWirelessCommunicationScreen(void)
     ChangeBgY(0, 0, BG_COORD_SET);
     ChangeBgX(1, 0, BG_COORD_SET);
     ChangeBgY(1, 0, BG_COORD_SET);
-    LoadPalette(sWirelessScreenPalettes[0], BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(sPalettes[0], BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     Menu_LoadStdPalAt(BG_PLTT_ID(15));
     DynamicPlaceholderTextUtil_Reset();
     FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 15);
@@ -161,7 +161,7 @@ static void CyclePalette(s16 *counter, s16 *palIdx)
         *counter = 0;
     }
     idx = *palIdx + 2; // +2 skips over default.pal and the empty black palette after it
-    LoadPalette(sWirelessScreenPalettes[idx], BG_PLTT_ID(0), PLTT_SIZEOF(8));
+    LoadPalette(sPalettes[idx], BG_PLTT_ID(0), PLTT_SIZEOF(8));
 }
 
 static void PrintHeaderTexts(void)
@@ -172,14 +172,14 @@ static void PrintHeaderTexts(void)
     FillWindowPixelBuffer(WIN_GROUP_COUNTS, PIXEL_FILL(0));
 
     // Print title
-    WCSS_AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, sWirelessScreenHeaderTexts[0], 2, 6, COLORMODE_GREEN);
+    WCSS_AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, sHeaderTexts[0], 2, 6, COLORMODE_GREEN);
 
     // Print label for each group (excluding total)
     for (i = 0; i < NUM_GROUPTYPES - 1; i++)
-        WCSS_AddTextPrinterParameterized(WIN_GROUP_NAMES, FONT_NORMAL, sWirelessScreenHeaderTexts[i + 1], 0, (((i * 15) << 25) + (0xA0 << 20)) >> 24, COLORMODE_WHITE_LGRAY);
+        WCSS_AddTextPrinterParameterized(WIN_GROUP_NAMES, FONT_NORMAL, sHeaderTexts[i + 1], 0, (((i * 15) << 25) + (0xA0 << 20)) >> 24, COLORMODE_WHITE_LGRAY);
 
     // Print label for total
-    WCSS_AddTextPrinterParameterized(WIN_GROUP_NAMES, FONT_NORMAL, sWirelessScreenHeaderTexts[i + 1], 0, (((i * 15) << 25) + (0xA0 << 20)) >> 24, COLORMODE_RED);
+    WCSS_AddTextPrinterParameterized(WIN_GROUP_NAMES, FONT_NORMAL, sHeaderTexts[i + 1], 0, (((i * 15) << 25) + (0xA0 << 20)) >> 24, COLORMODE_RED);
 
     PutWindowTilemap(WIN_TITLE);
     CopyWindowToVram(WIN_TITLE, COPYWIN_GFX);
@@ -218,7 +218,7 @@ static void Task_WirelessCommunicationScreen(u8 taskId)
             {
                 ConvertIntToDecimalStringN(countBuffer, sWirelessStatusScreen->groupCounts[i], STR_CONV_MODE_RIGHT_ALIGN, 2);
                 DynamicPlaceholderTextUtil_SetPlaceholderPtr(i, countBuffer);
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sWirelessScreenActivityCountTexts[i]);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sActivityCountTexts[i]);
                 if (i != GROUPTYPE_TOTAL)
                     WCSS_AddTextPrinterParameterized(WIN_GROUP_COUNTS, FONT_NORMAL, gStringVar4, 0, ((0xA0 << 20) + i * (0xF0 << 21)) >> 24, COLORMODE_WHITE_LGRAY);
                 else
@@ -293,9 +293,9 @@ static u32 CountPlayersInGroupAndGetActivity(struct RfuPlayer *player, u32 *grou
     int j, k;
     u32 activity = player->rfu.data.activity;
 
-    #define group_activity(i) (sWirelessScreenActivityGroupInfo[(i)][0])
-    #define group_type(i)     (sWirelessScreenActivityGroupInfo[(i)][1])
-    #define group_players(i)  (sWirelessScreenActivityGroupInfo[(i)][2])
+    #define group_activity(i) (sActivityGroupInfo[(i)][0])
+    #define group_type(i)     (sActivityGroupInfo[(i)][1])
+    #define group_players(i)  (sActivityGroupInfo[(i)][2])
 
     for (i = 0; i < 31; i++)
     {
@@ -369,3 +369,97 @@ static bool32 UpdateCommunicationCounts(u32 *groupCounts, u32 *prevGroupCounts, 
         return TRUE;
     }
 }
+
+#define WIRELESS_STATUS_RESOURCE_DATA __attribute__((section(".rodata.wireless_status_resources")))
+
+static const u16 sPalettes[][16] WIRELESS_STATUS_RESOURCE_DATA = {
+    INCGFX_U16("graphics/wireless_status_screen/default.pal", ".gbapal"),
+    {}, // All black. Never read
+    INCGFX_U16("graphics/wireless_status_screen/anim_00.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_01.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_02.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_03.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_04.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_05.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_06.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_07.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_08.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_09.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_10.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_11.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_12.pal", ".gbapal"),
+    INCGFX_U16("graphics/wireless_status_screen/anim_13.pal", ".gbapal")
+};
+
+static const u32 sBgTiles_Gfx[] WIRELESS_STATUS_RESOURCE_DATA = INCGFX_U32("graphics/wireless_status_screen/bg.png", ".4bpp.lz");
+
+static const u32 sBgTiles_Tilemap[] WIRELESS_STATUS_RESOURCE_DATA = INCGFX_U32("graphics/wireless_status_screen/bg.bin", ".lz");
+
+static const struct BgTemplate sBgTemplates[] WIRELESS_STATUS_RESOURCE_DATA = {
+    { .bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0x000 },
+    { .bg = 1, .charBaseIndex = 0, .mapBaseIndex = 8, .screenSize = 0, .paletteMode = 0, .priority = 1, .baseTile = 0x000 },
+};
+
+static const struct WindowTemplate sWindowTemplates[] WIRELESS_STATUS_RESOURCE_DATA = {
+    { .bg = 0, .tilemapLeft = 6, .tilemapTop = 0, .width = 24, .height = 3, .paletteNum = 15, .baseBlock = 0x0001 },
+    { .bg = 0, .tilemapLeft = 5, .tilemapTop = 4, .width = 18, .height = 15, .paletteNum = 15, .baseBlock = 0x0049 },
+    { .bg = 0, .tilemapLeft = 21, .tilemapTop = 4, .width = 6, .height = 15, .paletteNum = 15, .baseBlock = 0x0157 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+#undef WIRELESS_STATUS_RESOURCE_DATA
+
+#define WIRELESS_STATUS_COUNT_DATA __attribute__((section(".rodata.wireless_status_counts")))
+
+// JP formats each group count as a six-byte text record.
+static const u8 sActivityCountTexts[NUM_GROUPTYPES][6] WIRELESS_STATUS_COUNT_DATA =
+{
+    _("{DYNAMIC 0}にん"),
+    _("{DYNAMIC 1}にん"),
+    _("{DYNAMIC 2}にん"),
+    _("{DYNAMIC 3}にん"),
+};
+
+static const u8 *const sHeaderTexts[5] WIRELESS_STATUS_COUNT_DATA = {
+    gText_WirelessCommStatus,
+    gText_PeopleTrading,
+    gText_PeopleBattling,
+    gText_PeopleInUnionRoom,
+    gText_PeopleCommunicating,
+};
+
+static const u8 sActivityGroupInfo[][3] WIRELESS_STATUS_COUNT_DATA = {
+    {ACTIVITY_BATTLE_SINGLE,                 GROUPTYPE_BATTLE, 2},
+    {ACTIVITY_BATTLE_DOUBLE,                 GROUPTYPE_BATTLE, 2},
+    {ACTIVITY_BATTLE_MULTI,                  GROUPTYPE_BATTLE, 4},
+    {ACTIVITY_TRADE,                         GROUPTYPE_TRADE,  2},
+    {ACTIVITY_WONDER_CARD_DUP,               GROUPTYPE_TOTAL,  2},
+    {ACTIVITY_WONDER_NEWS_DUP,               GROUPTYPE_TOTAL,  2},
+    {ACTIVITY_POKEMON_JUMP,                  GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_BERRY_CRUSH,                   GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_BERRY_PICK,                    GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_SEARCH,                        GROUPTYPE_NONE,   0},
+    {ACTIVITY_SPIN_TRADE,                    GROUPTYPE_TRADE,  0},
+    {ACTIVITY_BERRY_BLENDER,                 GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_RECORD_CORNER,                 GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_NONE | IN_UNION_ROOM,          GROUPTYPE_UNION,  1},
+    {ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM, GROUPTYPE_UNION,  2},
+    {ACTIVITY_TRADE | IN_UNION_ROOM,         GROUPTYPE_UNION,  2},
+    {ACTIVITY_CHAT | IN_UNION_ROOM,          GROUPTYPE_UNION,  0},
+    {ACTIVITY_CARD | IN_UNION_ROOM,          GROUPTYPE_UNION,  2},
+    {ACTIVITY_PLYRTALK | IN_UNION_ROOM,      GROUPTYPE_UNION,  1},
+    {ACTIVITY_NPCTALK | IN_UNION_ROOM,       GROUPTYPE_UNION,  2},
+    {ACTIVITY_ACCEPT | IN_UNION_ROOM,        GROUPTYPE_UNION,  1},
+    {ACTIVITY_DECLINE | IN_UNION_ROOM,       GROUPTYPE_UNION,  1},
+    {ACTIVITY_WONDER_CARD,                   GROUPTYPE_TOTAL,  2},
+    {ACTIVITY_WONDER_NEWS,                   GROUPTYPE_TOTAL,  2},
+    {ACTIVITY_CONTEST_COOL,                  GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_CONTEST_BEAUTY,                GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_CONTEST_CUTE,                  GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_CONTEST_SMART,                 GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_CONTEST_TOUGH,                 GROUPTYPE_TOTAL,  0},
+    {ACTIVITY_BATTLE_TOWER,                  GROUPTYPE_BATTLE, 2},
+    {ACTIVITY_BATTLE_TOWER_OPEN,             GROUPTYPE_BATTLE, 2}
+};
+
+#undef WIRELESS_STATUS_COUNT_DATA

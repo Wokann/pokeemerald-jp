@@ -9238,8 +9238,11 @@ SECTIONS {
         src/data/union_room8o.o(.rodata);
         src/data/union_room8p.o(.rodata);
         src/data/union_room8q.o(.rodata);
-        src/data/union_room8q2.o(.rodata);
-        src/data/union_room8q3.o(.rodata);
+        src/wireless_communication_status_screen.o(.rodata.wireless_status_resources);
+        src/strings.o(.rodata.strings_wireless_status);
+        src/wireless_communication_status_screen.o(.rodata.wireless_status_counts);
+        src/union_room_battle.o(.rodata.union_room_battle_ui);
+        src/strings.o(.rodata.strings_union_room_battle);
         src/data/union_room8q4.o(.rodata);
         src/data/union_room8r.o(.rodata);
         src/data/union_room8s.o(.rodata);

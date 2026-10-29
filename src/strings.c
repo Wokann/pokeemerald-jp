@@ -2599,3 +2599,29 @@ const u8 gText_TakeGoodCareOfX[] TRADE_DATA(gText_TakeGoodCareOfX) = _("{STR_VAR
 #define BB_DATA(name) __attribute__((section(".rodata.blender." #name), aligned(1)))
 const u8 gText_BlenderMaxSpeedRecord[] BB_DATA(gText_BlenderMaxSpeedRecord) = _("きのみブレンダー\nさいこうそくど　ランキング！");
 const u8 gText_234Players[] BB_DATA(gText_234Players) = _("ふたり\nさんにん\nよにん");
+
+#define WIRELESS_STATUS_TEXT_DATA __attribute__((section(".rodata.strings_wireless_status")))
+
+const u8 gText_WirelessCommStatus[] WIRELESS_STATUS_TEXT_DATA = _("ワイヤレス　つうしん　じょうきょう");
+
+const u8 gText_PeopleTrading[] WIRELESS_STATUS_TEXT_DATA = _("こうかん　しているひと");
+
+const u8 gText_PeopleBattling[] WIRELESS_STATUS_TEXT_DATA = _("たいせん　しているひと");
+
+const u8 gText_PeopleInUnionRoom[] WIRELESS_STATUS_TEXT_DATA = _("ユニオンルームに　いるひと");
+
+const u8 gText_PeopleCommunicating[] WIRELESS_STATUS_TEXT_DATA = _("つうしん　しているひと");
+
+#undef WIRELESS_STATUS_TEXT_DATA
+
+#define UNION_ROOM_BATTLE_TEXT_DATA __attribute__((section(".rodata.strings_union_room_battle")))
+
+const u8 gText_CommStandbyAwaitingOtherPlayer[] UNION_ROOM_BATTLE_TEXT_DATA = _(
+    "つうしんたいきちゅう\n"
+    "あいての　せんたくを　まっています…");
+
+const u8 gText_BattleWasRefused[] UNION_ROOM_BATTLE_TEXT_DATA = _("たいせんを　ことわられました{PAUSE 60}");
+
+const u8 gText_RefusedBattle[] UNION_ROOM_BATTLE_TEXT_DATA = _("たいせんを　ことわりました{PAUSE 60}");
+
+#undef UNION_ROOM_BATTLE_TEXT_DATA

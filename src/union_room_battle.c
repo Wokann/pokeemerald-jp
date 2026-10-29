@@ -17,6 +17,7 @@
 #include "pokemon.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
@@ -30,12 +31,9 @@
 #include "constants/rgb.h"
 #include "constants/trainers.h"
 
-extern const struct BgTemplate sUnionRoomBattleBgTemplates[];
-extern const struct WindowTemplate sUnionRoomBattleWindowTemplates[];
-extern const u8 sWirelessScreenTextColors[];
-extern const u8 sURBattleText_CommStandby[];
-extern const u8 sURBattleText_BattleWasRefused[];
-extern const u8 sURBattleText_RefusedBattle[];
+static const struct BgTemplate sBgTemplates[];
+static const struct WindowTemplate sWindowTemplates[];
+static const u8 sTextColors[];
 extern struct UnionRoomBattle *sURoomBattleData;
 
 struct UnionRoomBattle
@@ -63,8 +61,8 @@ void AddTextPrinterForUnionRoomBattle(u8 windowId, const u8 *str, u8 x, u8 y, s3
 {
     s32 letterSpacing = 0;
     s32 lineSpacing = 1;
-    FillWindowPixelBuffer(windowId, (sWirelessScreenTextColors[0] << 4) | sWirelessScreenTextColors[0]);
-    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, letterSpacing, lineSpacing, sWirelessScreenTextColors, speed, str);
+    FillWindowPixelBuffer(windowId, (sTextColors[0] << 4) | sTextColors[0]);
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, letterSpacing, lineSpacing, sTextColors, speed, str);
 }
 
 bool32 PrintUnionRoomBattleMessage(s16 *state, const u8 *str, s32 speed)
@@ -107,9 +105,9 @@ void CB2_UnionRoomBattle(void)
         FreeAllSpritePalettes();
         ResetTasks();
         ResetBgsAndClearDma3BusyFlags(0);
-        InitBgsFromTemplates(0, sUnionRoomBattleBgTemplates, 1);
+        InitBgsFromTemplates(0, sBgTemplates, 1);
         ResetTempTileDataBuffers();
-        if (!InitWindows(sUnionRoomBattleWindowTemplates))
+        if (!InitWindows(sWindowTemplates))
             return;
         DeactivateAllTextPrinters();
         ClearWindowTilemap(0);
@@ -123,7 +121,7 @@ void CB2_UnionRoomBattle(void)
         gMain.state++;
         break;
     case 1:
-        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, sURBattleText_CommStandby, 0))
+        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, gText_CommStandbyAwaitingOtherPlayer, 0))
         {
             gMain.state++;
         }
@@ -193,7 +191,7 @@ void CB2_UnionRoomBattle(void)
         }
         break;
     case 7:
-        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, sURBattleText_RefusedBattle, 1))
+        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, gText_RefusedBattle, 1))
         {
             SetMainCallback2(CB2_ReturnToField);
         }
@@ -205,7 +203,7 @@ void CB2_UnionRoomBattle(void)
         }
         break;
     case 9:
-        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, sURBattleText_BattleWasRefused, 1))
+        if (PrintUnionRoomBattleMessage(&sURoomBattleData->textState, gText_BattleWasRefused, 1))
         {
             SetMainCallback2(CB2_ReturnToField);
         }
@@ -217,3 +215,18 @@ void CB2_UnionRoomBattle(void)
     BuildOamBuffer();
     UpdatePaletteFade();
 }
+
+#define UNION_ROOM_BATTLE_UI_DATA __attribute__((section(".rodata.union_room_battle_ui")))
+
+static const struct BgTemplate sBgTemplates[] UNION_ROOM_BATTLE_UI_DATA = {
+    { .bg = 0, .charBaseIndex = 3, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0x000 },
+};
+
+static const struct WindowTemplate sWindowTemplates[] UNION_ROOM_BATTLE_UI_DATA = {
+    { .bg = 0, .tilemapLeft = 3, .tilemapTop = 15, .width = 24, .height = 4, .paletteNum = 14, .baseBlock = 0x0014 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const u8 sTextColors[] UNION_ROOM_BATTLE_UI_DATA = { 0x01, 0x02, 0x03 };
+
+#undef UNION_ROOM_BATTLE_UI_DATA
