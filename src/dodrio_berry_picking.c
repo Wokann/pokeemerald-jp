@@ -333,7 +333,7 @@ static const struct GfxFunc sGfxFuncs[];
 static const u32 sBg_Tilemap[];
 static const u32 sTreeBorderLeft_Tilemap[];
 static const u32 sTreeBorderRight_Tilemap[];
-static const u8 sDodrioTextColorTable[][3];
+static const u8 sTextColorTable[][3];
 static const struct WinCoords *const sNameWindowCoords[];
 static const u8 *const sRankingTexts[];
 static const u16 sRankingYCoords[];
@@ -344,7 +344,7 @@ static const struct WindowTemplate sWindowTemplate_DroppedOut;
 static const u16 sBg_Pal[];
 static const u32 sBg_Gfx[];
 static const u32 sTreeBorder_Gfx[];
-static const u8 sTreeBorderXPos[8];
+static const u8 sTreeBorderXPos[MAX_RFU_PLAYERS];
 static const u8 sDodrioHeadToColumnMap[MAX_RFU_PLAYERS][MAX_RFU_PLAYERS][3];
 static const u8 sBerryFallDelays[][3];
 extern bool32 IsGfxFuncActive(void);
@@ -382,7 +382,7 @@ extern bool32 SlideTreeBordersOut(void);
 extern void InitStatusBarPos(void);
 extern bool32 DoStatusBarIntro(void);
 static const u8 sActiveColumnMap[MAX_RFU_PLAYERS][MAX_RFU_PLAYERS][11];
-static const u8 sDifficultyThresholds[8];
+static const u8 sDifficultyThresholds[NUM_DIFFICULTIES];
 static const u8 sPrizeBerryIds[3][10];
 static const s16 sBerryScoreMultipliers[];
 static const u8 sPlayerIdAtColumn[MAX_RFU_PLAYERS][11];
@@ -402,7 +402,7 @@ static const struct SpriteTemplate sBerryIconSpriteTemplate;
 static const u32 sCloud_Gfx[];
 static const struct SpritePalette sCloudPalette;
 static const struct SpriteTemplate sCloudSpriteTemplate;
-static const s16 sCloudPositions[NUM_CLOUDS][2];
+static const s16 sCloudStartCoords[NUM_CLOUDS][2];
 extern EWRAM_DATA u16 *sBerrySpriteIds[NUM_BERRY_COLUMNS];
 extern EWRAM_DATA u16 *sBerryIconSpriteIds[NUM_BERRY_TYPES];
 extern EWRAM_DATA u16 *sCloudSpriteIds[NUM_CLOUDS];
@@ -414,15 +414,15 @@ extern EWRAM_DATA u16 *sDodrioSpriteIds[MAX_RFU_PLAYERS];
 extern EWRAM_DATA struct StatusBar *sStatusBar;
 extern void sub_08028268(struct Sprite *sprite); // DoDodrioMissedAnim
 extern void sub_080282D8(struct Sprite *sprite); // DoDodrioIntroAnim
-static const struct WindowTemplate sRecordsWindowTemplate;
-static const u8 sRecordDigitCounts[];
-static const u8 *const sRecordsLabels[];
-static const u16 sRecordLabelYs[];
-static const u16 sRecordValueYs[];
-static const u16 sBerryResultsInit[MAX_RFU_PLAYERS][BERRY_PRIZE];
-static const u8 *const sPlayerNames[MAX_RFU_PLAYERS];
+static const struct WindowTemplate sWindowTemplates_Records;
+static const u8 sRecordNumMaxDigits[];
+static const u8 *const sRecordsTexts[];
+static const u16 sRecordTextYCoords[];
+static const u16 sRecordNumYCoords[];
+static const u16 sDebug_BerryResults[MAX_RFU_PLAYERS][BERRY_PRIZE];
+static const u8 *const sDebug_PlayerNames[MAX_RFU_PLAYERS];
 static const u8 sCloudDurations[];
-static const struct BgTemplate sDodrioBgTemplates[];
+static const struct BgTemplate sBgTemplates[];
 void LoadDodrioGfx(void);
 void SetDodrioInvisibility(bool8 invisible, u8 id);
 void SetAllDodrioInvisibility(bool8 invisible, u8 count);
@@ -1926,7 +1926,7 @@ void CreateCloudSprites_Dodrio(void)
         for (i = 0; i < NUM_CLOUDS; i++)
         {
             sCloudSpriteIds[i] = AllocZeroed(4);
-            *sCloudSpriteIds[i] = CreateSprite(&template, sCloudPositions[i][0], sCloudPositions[i][1], 4);
+            *sCloudSpriteIds[i] = CreateSprite(&template, sCloudStartCoords[i][0], sCloudStartCoords[i][1], 4);
         }
     }
     Free(ptr);
@@ -1939,8 +1939,8 @@ void ResetCloudPos(void)
     {
         struct Sprite *sprite = &gSprites[*sCloudSpriteIds[i]];
         sprite->data[10] = 1;
-        sprite->x = sCloudPositions[i][0];
-        sprite->y = sCloudPositions[i][1];
+        sprite->x = sCloudStartCoords[i][0];
+        sprite->y = sCloudStartCoords[i][1];
     }
 }
 
@@ -2182,7 +2182,7 @@ void ShowNames(void)
             if (playerId == GetMultiplayerId())
                 colorsId = COLORID_BLUE;
             name = GetPlayerName(playerId);
-            AddTextPrinterParameterized3(sGfx->windowIds[i], 0, (u8)left, 1, sDodrioTextColorTable[colorsId], -1, name); // JP uses font id 0 here
+            AddTextPrinterParameterized3(sGfx->windowIds[i], 0, (u8)left, 1, sTextColorTable[colorsId], -1, name); // JP uses font id 0 here
             CopyWindowToVram(sGfx->windowIds[i], COPYWIN_GFX);
             window.baseBlock += 0xE;
             DrawMessageWindow(&window);
@@ -2273,7 +2273,7 @@ void PrintRankedScores(u8 numPlayers_)
         if (playerId == GetMultiplayerId())
             colorsId = COLORID_BLUE;
         name = GetPlayerName(playerId);
-        AddTextPrinterParameterized3(sGfx->windowIds[1], 0, 28, y, sDodrioTextColorTable[colorsId], -1, name); // JP uses font id 0
+        AddTextPrinterParameterized3(sGfx->windowIds[1], 0, 28, y, sTextColorTable[colorsId], -1, name); // JP uses font id 0
         ConvertIntToDecimalStringN(numString, points, STR_CONV_MODE_LEFT_ALIGN, 7);
         numWidth = GetStringWidth(0, numString, -1); // JP uses font id 0
         AddTextPrinterParameterized(sGfx->windowIds[1], 0, numString, (u8)(145 - numWidth), y, TEXT_SKIP_DRAW, NULL); // JP fixed x
@@ -2763,7 +2763,7 @@ static void Task_ShowDodrioBerryPickingRecords(u8 taskId)
     switch (data[0])
     {
     case 0:
-        data[1] = AddWindow(&sRecordsWindowTemplate);
+        data[1] = AddWindow(&sWindowTemplates_Records);
         sub_0802792C(data[1]);
         CopyWindowToVram(data[1], 3);
         data[0]++;
@@ -3965,11 +3965,11 @@ void sub_0802792C(u8 windowId)
     AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_BerryPickingRecords, 0, 2, TEXT_SKIP_DRAW, NULL);
     for (i = 0; i < 3; i++)
     {
-        ConvertIntToDecimalStringN(gStringVar1, recordNums[i], STR_CONV_MODE_LEFT_ALIGN, sRecordDigitCounts[i]);
+        ConvertIntToDecimalStringN(gStringVar1, recordNums[i], STR_CONV_MODE_LEFT_ALIGN, sRecordNumMaxDigits[i]);
         numWidth = GetStringWidth(FONT_NORMAL, gStringVar1, -1);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, sRecordsLabels[i], 0, *(const u8 *)(yp = &sRecordLabelYs[0], yp + i), TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, sRecordsTexts[i], 0, *(const u8 *)(yp = &sRecordTextYCoords[0], yp + i), TEXT_SKIP_DRAW, NULL);
         x = 160 - numWidth;
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar1, x, *(const u8 *)(yp = &sRecordValueYs[0], yp + i), TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar1, x, *(const u8 *)(yp = &sRecordNumYCoords[0], yp + i), TEXT_SKIP_DRAW, NULL);
     }
     PutWindowTilemap(windowId);
 }
@@ -3978,14 +3978,14 @@ void Debug_SetPlayerNamesAndResults(void)
     u8 i;
     u8 playerId;
 
-    for (playerId = sGame->numPlayers; playerId < ARRAY_COUNT(sPlayerNames); playerId++)
-        StringCopy(gLinkPlayers[playerId].name, sPlayerNames[playerId]);
+    for (playerId = sGame->numPlayers; playerId < ARRAY_COUNT(sDebug_PlayerNames); playerId++)
+        StringCopy(gLinkPlayers[playerId].name, sDebug_PlayerNames[playerId]);
 
     sGame->numPlayers = MAX_RFU_PLAYERS;
     for (i = 0; i < BERRY_PRIZE; i++)
     {
         for (playerId = 0; playerId < sGame->numPlayers; playerId++)
-            sGame->berryResults[playerId][i] = sBerryResultsInit[playerId][i];
+            sGame->berryResults[playerId][i] = sDebug_BerryResults[playerId][i];
     }
 }
 void SpriteCB_Cloud(struct Sprite *sprite)
@@ -4013,7 +4013,7 @@ void InitBgs(void)
     DmaClear16(3, (void *)PLTT, PLTT_SIZE);
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sDodrioBgTemplates, 4);
+    InitBgsFromTemplates(0, sBgTemplates, 4);
     ChangeBgX(0, 0, 0);
     ChangeBgY(0, 0, 0);
     ChangeBgX(1, 0, 0);
@@ -4117,7 +4117,7 @@ __attribute__((naked)) void sub_080295A4(void)
         "	bl sub_08028EA0\n\t"
         "	b _08029CA0\n\t"
         "	.align 2, 0\n\t"
-        "_08029674: .4byte sDodrioWindowTemplates_Results\n\t"
+        "_08029674: .4byte sWindowTemplates_Results\n\t"
         "_08029678: .4byte sGfx\n\t"
         "_0802967C: .4byte 0x00003008\n\t"
         "_08029680: .4byte 0x00003009\n\t"
@@ -4283,7 +4283,7 @@ __attribute__((naked)) void sub_080295A4(void)
         "_080297DC: .4byte gText_BerryPickingResults\n\t"
         "_080297E0: .4byte gText_10P30P50P50P\n\t"
         "_080297E4: .4byte sResultsYCoords\n\t"
-        "_080297E8: .4byte sDodrioTextColorTable\n\t"
+        "_080297E8: .4byte sTextColorTable\n\t"
         "_080297EC: .4byte gStringVar4\n\t"
         "_080297F0: .4byte 0x0000270F\n\t"
         "_080297F4: .4byte sResultsXCoords\n\t"
@@ -5029,22 +5029,25 @@ void InitResults_Member(void);
 void WaitEndGame_Member(void);
 
 // 0x82CB314 - JP adds a {0, 0, 0} terminator row to the US 3-row table.
+ALIGNED(4)
 static const u8 sBerryFallDelays[][3] DODRIO_GAME_DATA =
 {
-    { 40, 24, 13 },
-    { 32, 19, 10 },
-    { 22, 13,  7 },
-    {  0,  0,  0 },
+    { [BERRY_BLUE] = 40, [BERRY_GREEN] = 24, [BERRY_GOLD] = 13 },
+    { [BERRY_BLUE] = 32, [BERRY_GREEN] = 19, [BERRY_GOLD] = 10 },
+    { [BERRY_BLUE] = 22, [BERRY_GREEN] = 13, [BERRY_GOLD] =  7 },
 };
 
 // 0x82CB320 - US 5-entry table padded to 8 bytes.
-static const u8 sTreeBorderXPos[8] DODRIO_GAME_DATA = { 8, 5, 8, 11, 15, 0, 0, 0 };
+ALIGNED(4)
+static const u8 sTreeBorderXPos[MAX_RFU_PLAYERS] DODRIO_GAME_DATA = {8, 5, 8, 11, 15};
 
 // 0x82CB328 - US 7-entry table padded to 8 bytes.
-static const u8 sDifficultyThresholds[8] DODRIO_GAME_DATA = { 5, 10, 20, 30, 50, 70, 100, 0 };
+ALIGNED(4)
+static const u8 sDifficultyThresholds[NUM_DIFFICULTIES] DODRIO_GAME_DATA = {5, 10, 20, 30, 50, 70, 100};
 
 // 0x82CB330 - 3 x 10 berry ids (30 bytes), 2 pad bytes before the pointer
 // table below.
+ALIGNED(4)
 static const u8 sPrizeBerryIds[3][10] DODRIO_GAME_DATA =
 {
     { 15, 16, 17, 18, 19, 19, 18, 17, 16, 15 },
@@ -5089,7 +5092,7 @@ static void (*const sMemberFuncs[12])(void) DODRIO_GAME_DATA =
 static const s16 sBerryScoreMultipliers[] DODRIO_GAME_DATA = { 10, 30, 50, 50 };
 
 // 0x82CB3B8
-static const struct WindowTemplate sRecordsWindowTemplate DODRIO_GAME_DATA =
+static const struct WindowTemplate sWindowTemplates_Records DODRIO_GAME_DATA =
 {
     .bg = 0,
     .tilemapLeft = 5,
@@ -5101,7 +5104,7 @@ static const struct WindowTemplate sRecordsWindowTemplate DODRIO_GAME_DATA =
 };
 
 // 0x82CB3C0 - Records labels.
-static const u8 *const sRecordsLabels[] DODRIO_GAME_DATA =
+static const u8 *const sRecordsTexts[] DODRIO_GAME_DATA =
 {
     gText_BerriesPicked,
     gText_BestScore,
@@ -5109,16 +5112,16 @@ static const u8 *const sRecordsLabels[] DODRIO_GAME_DATA =
 };
 
 // 0x82CB3CC
-static const u8 sRecordDigitCounts[] DODRIO_GAME_DATA = { 4, 7, 4, 0 };
+static const u8 sRecordNumMaxDigits[3] DODRIO_GAME_DATA = { 4, 7, 4 };
 
 // 0x82CB3D0
-static const u16 sRecordLabelYs[] DODRIO_GAME_DATA = { 26, 42, 58 };
+ALIGNED(4)
+static const u16 sRecordTextYCoords[] DODRIO_GAME_DATA = { 26, 42, 58 };
 
 // 0x82CB3D6
-static const u16 sRecordValueYs[] DODRIO_GAME_DATA = { 26, 42, 72 };
+static const u16 sRecordNumYCoords[] DODRIO_GAME_DATA = { 26, 42, 72 };
 
-// 0x82CB3DC - JP-only initial berry results (twenty u16s).
-static const u16 sBerryResultsInit[MAX_RFU_PLAYERS][BERRY_PRIZE] DODRIO_GAME_DATA =
+static const u16 sDebug_BerryResults[MAX_RFU_PLAYERS][BERRY_PRIZE] DODRIO_GAME_DATA =
 {
     { 9999, 0, 90, 9999 },
     { 9999, 9999, 70, 9999 },
@@ -5128,33 +5131,32 @@ static const u16 sBerryResultsInit[MAX_RFU_PLAYERS][BERRY_PRIZE] DODRIO_GAME_DAT
 };
 
 // 0x82CB404 - JP default player names (hiragana / letters / digits).
-static const u8 sDefaultPlayerName1[] DODRIO_GAME_DATA = _("あいうえおかき");
-static const u8 sDefaultPlayerName2[] DODRIO_GAME_DATA = _("ABCDEFG");
-static const u8 sDefaultPlayerName3[] DODRIO_GAME_DATA = _("0123456");
+static const u8 sJPText_Vowels[] DODRIO_GAME_DATA = _("あいうえおかき");
+static const u8 sText_Letters[] DODRIO_GAME_DATA = _("ABCDEFG");
+static const u8 sText_Digits[] DODRIO_GAME_DATA = _("0123456");
 
 // 0x82CB41C
-static const u8 *const sPlayerNames[MAX_RFU_PLAYERS] DODRIO_GAME_DATA =
+static const u8 *const sDebug_PlayerNames[MAX_RFU_PLAYERS] DODRIO_GAME_DATA =
 {
-    sDefaultPlayerName1,
-    sDefaultPlayerName1,
-    sDefaultPlayerName1,
-    sDefaultPlayerName2,
-    sDefaultPlayerName3,
+    sJPText_Vowels,
+    sJPText_Vowels,
+    sJPText_Vowels,
+    sText_Letters,
+    sText_Digits,
 };
 
-// 0x82CB430 - US sBgTemplates plus two filler entries.
-static const struct BgTemplate sDodrioBgTemplates[] DODRIO_GAME_DATA =
+static const struct BgTemplate sBgTemplates[] DODRIO_GAME_DATA =
 {
     { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 30, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0 },
     { .bg = 1, .charBaseIndex = 2, .mapBaseIndex = 12, .screenSize = 1, .paletteMode = 0, .priority = 1, .baseTile = 0 },
     { .bg = 2, .charBaseIndex = 2, .mapBaseIndex = 14, .screenSize = 1, .paletteMode = 0, .priority = 1, .baseTile = 0 },
     { .bg = 3, .charBaseIndex = 3, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0 },
-    { .bg = 3, .charBaseIndex = 3, .mapBaseIndex = 15, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0 },
-    { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 0,  .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0 },
 };
 
+static const struct WindowTemplate sWindowTemplate_Dummy DODRIO_GAME_DATA = DUMMY_WIN_TEMPLATE;
+
 // 0x82CB448 - JP results window layouts (differ from US).
-static const struct WindowTemplate sDodrioWindowTemplates_Results[] DODRIO_GAME_DATA =
+static const struct WindowTemplate sWindowTemplates_Results[] DODRIO_GAME_DATA =
 {
     {
         .bg = 0,
@@ -5505,28 +5507,28 @@ static const union AnimCmd *const sAnims_StatusBar[] DODRIO_SPRITE_DATA =
 };
 
 // 0x82CEAEC - nine berry animations (JP game has nine berry tiles).
-static const union AnimCmd sAnim_Berry_0[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(0, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_1[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(4, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_2[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(8, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_3[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(12, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_4[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(16, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_5[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(20, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_6[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(24, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_7[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(28, 20), ANIMCMD_JUMP(0) };
-static const union AnimCmd sAnim_Berry_8[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(32, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Blue[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(0, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Green[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(4, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Gold[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(8, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_BlueSquished[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(12, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_GreenSquished[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(16, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_GoldSquished[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(20, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Eaten[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(24, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Empty1[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(28, 20), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_Berry_Empty2[] DODRIO_SPRITE_DATA = { ANIMCMD_FRAME(32, 20), ANIMCMD_JUMP(0) };
 
 // 0x82CEB34
 static const union AnimCmd *const sAnims_Berry[] DODRIO_SPRITE_DATA =
 {
-    sAnim_Berry_0,
-    sAnim_Berry_1,
-    sAnim_Berry_2,
-    sAnim_Berry_3,
-    sAnim_Berry_4,
-    sAnim_Berry_5,
-    sAnim_Berry_6,
-    sAnim_Berry_7,
-    sAnim_Berry_8,
+    sAnim_Berry_Blue,
+    sAnim_Berry_Green,
+    sAnim_Berry_Gold,
+    sAnim_Berry_BlueSquished,
+    sAnim_Berry_GreenSquished,
+    sAnim_Berry_GoldSquished,
+    sAnim_Berry_Eaten,
+    sAnim_Berry_Empty1,
+    sAnim_Berry_Empty2,
 };
 
 // 0x82CEB58
@@ -5566,13 +5568,19 @@ static const struct SpriteTemplate sStatusSpriteTemplate DODRIO_SPRITE_DATA =
     .callback = nullsub_15,
 };
 
-// 0x82CEB94 - unlabeled 12 bytes between the status template and sBerryPalette.
-static const u8 gUnknown_82CEB94[] DODRIO_SPRITE_DATA =
-{
-    0xD4, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0xFB, 0x00, 0x00
+static const u8 sUnusedSounds[] DODRIO_SPRITE_DATA = {
+    SE_M_CHARM,
+    SE_NOTE_C,
+    SE_NOTE_D,
+    SE_NOTE_E,
+    SE_NOTE_F,
+    SE_NOTE_G,
+    SE_NOTE_A,
+    SE_NOTE_B,
+    SE_NOTE_C_HIGH,
+    SE_RG_CARD_OPEN
 };
 
-// 0x82CEBA0 - berry palette data is the second half of the former aggregate.
 static const struct SpritePalette sBerryPalette DODRIO_SPRITE_DATA =
 {
     .data = sBerries_Pal,
@@ -5610,22 +5618,20 @@ static const struct SpriteTemplate sBerryIconSpriteTemplate DODRIO_SPRITE_DATA =
 static const u8 sCloudDurations[] DODRIO_SPRITE_DATA = { 0x1E, 0x14 };
 
 // 0x82CEBE2
-static const s16 sCloudPositions[NUM_CLOUDS][2] DODRIO_SPRITE_DATA =
+static const s16 sCloudStartCoords[NUM_CLOUDS][2] DODRIO_SPRITE_DATA =
 {
     { 230, 55 },
     { 30, 74 },
 };
 
 // 0x82CEBEA
-static const u8 gUnknown_82CEBEA[] DODRIO_SPRITE_DATA = { 0x00, 0x00 };
 
-// 0x82CEBEC - cloud palette data is the last 0x20 bytes of sBerries_Gfx.
+
 static const struct SpritePalette sCloudPalette DODRIO_SPRITE_DATA =
 {
     .data = sCloud_Pal,
     .tag = 6,
 };
-#undef sCloud_Pal
 
 // 0x82CEBF4
 static const struct SpriteTemplate sCloudSpriteTemplate DODRIO_SPRITE_DATA =
@@ -5640,7 +5646,7 @@ static const struct SpriteTemplate sCloudSpriteTemplate DODRIO_SPRITE_DATA =
 };
 
 // 0x82CEC0C
-static const u8 sDodrioTextColorTable[][3] DODRIO_SPRITE_DATA =
+static const u8 sTextColorTable[][3] DODRIO_SPRITE_DATA =
 {
     { 1, 2, 3 },
     { 1, 4, 5 },

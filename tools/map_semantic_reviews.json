@@ -268677,7 +268677,7 @@
         {
           "path": "src/dodrio_berry_picking.c",
           "selector": "file",
-          "sha256": "ef8def8cd1f46c32b8a48d5d4a64461d4adaa218e8472855e2c96199eb659a15"
+          "sha256": "992de673568ce825ed37274e9cd2e806cf01288b5cf0e9ef1acf4bae0011c002"
         },
         {
           "path": "src/pokemon_jump.c",
