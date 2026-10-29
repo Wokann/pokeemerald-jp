@@ -2182,97 +2182,6 @@ $(C_BUILDDIR)/data/main_menu_data.o: src/data/main_menu_data.c src/data/main_men
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/main_menu_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/data/main_menu_data.gen.s
 
-$(C_BUILDDIR)/data/battle_affine.o: src/data/battle_affine.c src/data/battle_affine.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/battle_affine.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/battle_affine.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/battle_affine.gen.s
-
-$(C_BUILDDIR)/data/unused_anims.o: src/data/unused_anims.c src/data/unused_anims.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/unused_anims.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/unused_anims.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/unused_anims.gen.s
-
-$(C_BUILDDIR)/data/front_pic_coordinates.o: src/data/front_pic_coordinates.c src/data/front_pic_coordinates.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/front_pic_coordinates.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/front_pic_coordinates.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/front_pic_coordinates.gen.s
-
-$(C_BUILDDIR)/data/back_pic_coordinates.o: src/data/back_pic_coordinates.c src/data/back_pic_coordinates.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/back_pic_coordinates.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/back_pic_coordinates.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/back_pic_coordinates.gen.s
-
-$(C_BUILDDIR)/data/trainer_front_anims.o: src/data/trainer_front_anims.c src/data/trainer_front_anims.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_front_anims.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainer_front_anims.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainer_front_anims.gen.s
-
-$(C_BUILDDIR)/data/trainer_front_pic_coords.o: src/data/trainer_front_pic_coords.c src/data/trainer_front_pic_coords.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_front_pic_coords.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainer_front_pic_coords.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainer_front_pic_coords.gen.s
-
-$(C_BUILDDIR)/data/trainer_back_pic_coords.o: src/data/trainer_back_pic_coords.c src/data/trainer_back_pic_coords.h src/data/trainer_graphics/back_pic_tables.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_back_pic_coords.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/trainer_back_pic_coords.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/trainer_back_pic_coords.gen.s
-
-$(C_BUILDDIR)/data/enemy_mon_elevation.o: src/data/enemy_mon_elevation.c src/data/enemy_mon_elevation.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/enemy_mon_elevation.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/enemy_mon_elevation.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/enemy_mon_elevation.gen.s
-
-$(C_BUILDDIR)/data/front_pic_anims.o: src/data/front_pic_anims.c src/data/front_pic_anims.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/front_pic_anims.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/front_pic_anims.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/front_pic_anims.gen.s
-
-$(C_BUILDDIR)/data/front_pic_table.o: src/data/front_pic_table.c src/data/front_pic_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/front_pic_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/front_pic_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/front_pic_table.gen.s
-
-
-$(C_BUILDDIR)/data/still_front_pic_table.o: src/data/still_front_pic_table.c src/data/still_front_pic_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/still_front_pic_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/still_front_pic_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/still_front_pic_table.gen.s
-
-$(C_BUILDDIR)/data/back_pic_table.o: src/data/back_pic_table.c src/data/back_pic_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/back_pic_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/back_pic_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/back_pic_table.gen.s
-
-$(C_BUILDDIR)/data/palette_table.o: src/data/palette_table.c src/data/palette_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/palette_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/palette_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/palette_table.gen.s
-
-$(C_BUILDDIR)/data/shiny_palette_table.o: src/data/shiny_palette_table.c src/data/shiny_palette_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/shiny_palette_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/shiny_palette_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/shiny_palette_table.gen.s
-$(C_BUILDDIR)/data/unknown_table.o: src/data/unknown_table.c src/data/unknown_table.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/unknown_table.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data/unknown_table.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data/unknown_table.gen.s
-
-
 $(C_BUILDDIR)/data/trainer_parties.o: src/data/trainer_parties.c src/data/trainer_parties.h
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data/trainer_parties.gen.s
@@ -5797,7 +5706,7 @@ $(C_BUILDDIR)/pokemon_jump.d: src/pokemon_jump.c Makefile | tools
 
 -include $(C_BUILDDIR)/pokemon_jump.d
 
-$(C_BUILDDIR)/data.o: src/data.c
+$(C_BUILDDIR)/data.o: src/data.c src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data.gen.s | $(AS) $(ASFLAGS) -o $@ -

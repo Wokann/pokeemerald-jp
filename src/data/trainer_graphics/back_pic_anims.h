@@ -1,6 +1,3 @@
-#ifndef POKEEMERALD_JP_TRAINER_BACK_PIC_ANIMS_H
-#define POKEEMERALD_JP_TRAINER_BACK_PIC_ANIMS_H
-
 static const union AnimCmd sAnimCmd_Brendan_1[] =
 {
     ANIMCMD_FRAME(0, 24),
@@ -130,5 +127,3 @@ const union AnimCmd *const *const gTrainerBackAnimsPtrTable[] =
     [TRAINER_BACK_PIC_WALLY] = sBackAnims_Wally,
     [TRAINER_BACK_PIC_STEVEN] = sBackAnims_Steven,
 };
-
-#endif // POKEEMERALD_JP_TRAINER_BACK_PIC_ANIMS_H

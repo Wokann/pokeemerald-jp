@@ -1,11 +1,3 @@
-#ifndef POKEEMERALD_JP_BACK_PIC_COORDINATES_H
-#define POKEEMERALD_JP_BACK_PIC_COORDINATES_H
-
-#include "global.h"
-#include "data.h"
-
-// 0x82D5A68 - back pic coordinates (values match pokeemerald
-// back_pic_coordinates.h; agbcc pads struct MonCoords to 4 bytes).
 // All Pokémon pics are 64x64, but this data table defines where in this 64x64 frame
 // the sprite's non-transparent pixels actually are.
 // .size is the dimensions of this drawn pixel area.
@@ -454,5 +446,3 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_UNOWN_QMARK] = { .size = MON_COORDS_SIZE(32, 56), .y_offset =  6 },
 };
 
-
-#endif // POKEEMERALD_JP_BACK_PIC_COORDINATES_H
