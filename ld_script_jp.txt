@@ -9250,10 +9250,12 @@ SECTIONS {
         src/wireless_communication_status_screen.o(.rodata.wireless_status_counts);
         src/union_room_battle.o(.rodata.union_room_battle_ui);
         src/strings.o(.rodata.strings_union_room_battle);
-        src/data/union_room8q4.o(.rodata);
+        src/mystery_gift.o(.rodata.mystery_gift_core);
         src/mystery_gift_view.o(.rodata.mystery_gift_view);
-        src/data/union_room8t.o(.rodata);
-        src/data/union_room8u.o(.rodata);
+        src/mystery_gift_server.o(.rodata.mystery_gift_server);
+        src/mystery_gift_client.o(.rodata.mystery_gift_client);
+        src/mystery_gift_scripts.o(.rodata.mystery_gift_scripts);
+        src/wonder_news.o(.rodata.wonder_news_assert);
         src/data/union_room8v.o(.rodata);
         src/data/union_room8w.o(.rodata);
         src/data/union_room8x.o(.rodata);

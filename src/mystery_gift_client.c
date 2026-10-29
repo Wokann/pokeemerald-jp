@@ -36,8 +36,9 @@ struct MeventClientData
 };
 
 extern EWRAM_DATA struct MeventClientData *gUnknown_2022934;
-extern u32 (*const gMeventServerClientFuncs[])(void *);
-extern const u8 gMeventServerClientInitData[];
+extern const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[];
+
+static u32 (*const sClientFuncs[])(void *);
 
 void mevent_srv_sub_init(struct MysteryGiftLink *sub, s32 a, s32 b);
 u32 mevent_srv_sub_recv(struct MysteryGiftLink *sub);
@@ -131,7 +132,7 @@ u32 mainseq_0(void *data)
 {
     struct MeventClientData *cli = data;
 
-    memcpy(cli->unk1C, gMeventServerClientInitData, 0x400);
+    memcpy(cli->unk1C, gMysteryGiftClientScript_Init, 0x400);
     cli->unk10 = 0;
     cli->unk8 = 4;
     cli->unkC = 0;
@@ -325,6 +326,21 @@ u32 mevent_client_exec(void *data)
     struct MeventClientData *cli = data;
     u32 (*funcs[8])(void *);
 
-    memcpy(funcs, gMeventServerClientFuncs, sizeof(funcs));
+    memcpy(funcs, sClientFuncs, sizeof(funcs));
     return funcs[cli->unk8](data);
 }
+
+#define MYSTERY_GIFT_CLIENT_DATA __attribute__((section(".rodata.mystery_gift_client"), aligned(4)))
+
+static u32 (*const sClientFuncs[])(void *) MYSTERY_GIFT_CLIENT_DATA = {
+    mainseq_0,
+    Client_Done,
+    Client_Recv,
+    Client_Send,
+    mainseq_4,
+    (u32 (*)(void *))Client_Wait,
+    mainseq_6,
+    mainseq_7,
+};
+
+#undef MYSTERY_GIFT_CLIENT_DATA

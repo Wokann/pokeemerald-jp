@@ -11,18 +11,7 @@
 // (svr->mainseqno, cmd->parameter/cmd->flag, ME_SEND_BUF_SIZE,
 // func_tbl).
 
-extern const char gMeventServerAssertFile[];
-extern const char gMeventServerAssertExpr0[];
-extern const char gMeventServerAssertExpr1[];
-extern const char gMeventServerAssertExpr2[];
-extern const char gMeventServerAssertExpr3[];
-extern const char gMeventServerAssertExpr4[];
-extern const u8 gMeventServerCmdTable1[];
-extern const u8 gMeventServerCmdTable2[];
-extern u32 (*const gMeventServerFuncs[])(void *);
 extern u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2];
-extern u32 (*const gMeventServerClientFuncs[])(void *);
-extern const u8 gMeventServerClientInitData[];
 
 #define ME_SEND_BUF_SIZE 0x400
 

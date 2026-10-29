@@ -11,18 +11,17 @@
 // (svr->mainseqno, cmd->parameter/cmd->flag, ME_SEND_BUF_SIZE,
 // func_tbl).
 
-extern const char gMeventServerAssertFile[];
-extern const char gMeventServerAssertExpr0[];
-extern const char gMeventServerAssertExpr1[];
-extern const char gMeventServerAssertExpr2[];
-extern const char gMeventServerAssertExpr3[];
-extern const char gMeventServerAssertExpr4[];
-extern const u8 gMeventServerCmdTable1[];
-extern const u8 gMeventServerCmdTable2[];
-extern u32 (*const gMeventServerFuncs[])(void *);
+extern const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderNews[];
+extern const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderCard[];
+
+static const char sAssertFile[];
+static const char sAssertExprSize[];
+static const char sAssertExprParameter[];
+static const char sAssertExprFlag[];
+static const char sAssertExprFlagAndParameter[];
+static const char sAssertExprMainseq[];
+static u32 (*const sServerFuncs[])(void *);
 extern u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2];
-extern u32 (*const gMeventServerClientFuncs[])(void *);
-extern const u8 gMeventServerClientInitData[];
 
 #define ME_SEND_BUF_SIZE 0x400
 
@@ -88,13 +87,13 @@ void MysteryGiftLink_InitRecv(struct MeventServerSub *sub, u32 a, void *buffer);
 void mevent_srv_init_wnews(void)
 {
     gUnknown_2022930 = AllocZeroed(0x60);
-    mevent_srv_init_common(gUnknown_2022930, gMeventServerCmdTable1, 0, 1);
+    mevent_srv_init_common(gUnknown_2022930, gMysteryGiftServerScript_SendWonderNews, 0, 1);
 }
 
 void mevent_srv_new_wcard(void)
 {
     gUnknown_2022930 = AllocZeroed(0x60);
-    mevent_srv_init_common(gUnknown_2022930, gMeventServerCmdTable2, 0, 1);
+    mevent_srv_init_common(gUnknown_2022930, gMysteryGiftServerScript_SendWonderCard, 0, 1);
 }
 
 u32 mevent_srv_common_do_exec(u16 *result)
@@ -142,7 +141,7 @@ void mevent_srv_free_resources(void *data)
 void mevent_srv_common_init_send(void *data, u32 size, void *buffer, u32 size2)
 {
     if (size2 > ME_SEND_BUF_SIZE)
-        AGBAssert(gMeventServerAssertFile, 0x101, gMeventServerAssertExpr0, TRUE);
+        AGBAssert(sAssertFile, 0x101, sAssertExprSize, TRUE);
     MysteryGiftLink_InitSend(&((struct MeventServerData *)data)->sub, size, buffer, size2);
 }
 
@@ -197,10 +196,10 @@ u32 mevent_srv_exec_common(void *data)
     u32 status;
 
     if (svr->mainseqno > 4)
-        AGBAssert(gMeventServerAssertFile, 0x228, gMeventServerAssertExpr4, TRUE);
-    status = gMeventServerFuncs[svr->mainseqno](svr);
+        AGBAssert(sAssertFile, 0x228, sAssertExprMainseq, TRUE);
+    status = sServerFuncs[svr->mainseqno](svr);
     if (svr->mainseqno > 4)
-        AGBAssert(gMeventServerAssertFile, 0x22A, gMeventServerAssertExpr4, TRUE);
+        AGBAssert(sAssertFile, 0x22A, sAssertExprMainseq, TRUE);
     return status;
 }
 
@@ -215,7 +214,7 @@ u32 common_mainseq_4(void *data)
     {
     case 0:
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x162, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x162, sAssertExprParameter, TRUE);
         svr->mainseqno = 1;
         svr->result = cmd->flag;
         break;
@@ -224,35 +223,35 @@ u32 common_mainseq_4(void *data)
         break;
     case 2:
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x16C, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x16C, sAssertExprParameter, TRUE);
         MysteryGiftLink_InitRecv(&svr->sub, cmd->flag, svr->unk14);
         svr->mainseqno = 2;
         break;
     case 3:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x172, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x172, sAssertExprFlag, TRUE);
         svr->cmdIndex = 0;
         svr->script = cmd->parameter;
         break;
     case 5:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x178, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x178, sAssertExprFlag, TRUE);
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x179, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x179, sAssertExprParameter, TRUE);
         memcpy(svr->unk20, svr->unk14, 0x64);
         break;
     case 6:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x17E, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x17E, sAssertExprFlag, TRUE);
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x17F, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x17F, sAssertExprParameter, TRUE);
         svr->result = MysteryGift_ValidateLinkGameData(svr->unk20, FALSE);
         break;
     case 30:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x184, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x184, sAssertExprFlag, TRUE);
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x185, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x185, sAssertExprParameter, TRUE);
         svr->result = MysteryGift_ValidateLinkGameData(svr->unk20, TRUE);
         break;
     case 4:
@@ -264,53 +263,53 @@ u32 common_mainseq_4(void *data)
         break;
     case 7:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x192, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x192, sAssertExprFlag, TRUE);
         buf = MysteryGiftServer_GetSendData(cmd->parameter, svr->unk18);
         svr->result = MysteryGift_CompareCardFlags(buf, svr->unk20, buf);
         break;
     case 8:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x198, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x198, sAssertExprFlag, TRUE);
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x199, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x199, sAssertExprParameter, TRUE);
         svr->result = *(u32 *)svr->unk14;
         break;
     case 9:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x19E, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x19E, sAssertExprFlag, TRUE);
         buf = MysteryGiftServer_GetSendData(cmd->parameter, &svr->unk34);
         svr->result = MysteryGift_CheckStamps(buf, svr->unk20, buf);
         break;
     case 10:
         if (cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x1A5, gMeventServerAssertExpr1, TRUE);
+            AGBAssert(sAssertFile, 0x1A5, sAssertExprParameter, TRUE);
         svr->result = MysteryGift_GetCardStatFromLinkData(svr->unk20, cmd->flag);
         break;
     case 11:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1AA, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1AA, sAssertExprFlag, TRUE);
         svr->result = MysteryGift_DoesQuestionnaireMatch(svr->unk20, cmd->parameter);
         break;
     case 12:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1B0, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1B0, sAssertExprFlag, TRUE);
         svr->result = MysteryGiftServer_Compare(cmd->parameter, *(u32 *)svr->unk14);
         break;
     case 14:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1B6, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1B6, sAssertExprFlag, TRUE);
         buf = MysteryGiftServer_GetSendData(cmd->parameter, svr->unk1C);
         mevent_srv_common_init_send(svr, 0x17, buf, 0xE0);
         break;
     case 13:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1BC, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1BC, sAssertExprFlag, TRUE);
         buf = MysteryGiftServer_GetSendData(cmd->parameter, svr->unk18);
         mevent_srv_common_init_send(svr, 0x16, buf, 0xA4);
         break;
     case 16:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1C2, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1C2, sAssertExprFlag, TRUE);
         buf = MysteryGiftServer_GetSendData(cmd->parameter, &svr->unk34);
         mevent_srv_common_init_send(svr, 0x18, buf, 4);
         break;
@@ -330,7 +329,7 @@ u32 common_mainseq_4(void *data)
         break;
     case 19:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1D8, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1D8, sAssertExprFlag, TRUE);
         mevent_srv_common_init_send(svr, 0x1A, cmd->parameter, 0xBC);
         break;
     case 20:
@@ -341,17 +340,17 @@ u32 common_mainseq_4(void *data)
         break;
     case 22:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1E7, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1E7, sAssertExprFlag, TRUE);
         memcpy(svr->unk18, cmd->parameter, 0xA4);
         break;
     case 23:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1EC, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1EC, sAssertExprFlag, TRUE);
         memcpy(svr->unk1C, cmd->parameter, 0xE0);
         break;
     case 21:
         if (cmd->flag != FALSE)
-            AGBAssert(gMeventServerAssertFile, 0x1F1, gMeventServerAssertExpr2, TRUE);
+            AGBAssert(sAssertFile, 0x1F1, sAssertExprFlag, TRUE);
         svr->unk34 = *(u32 *)cmd->parameter;
         break;
     case 24:
@@ -364,18 +363,18 @@ u32 common_mainseq_4(void *data)
         break;
     case 26:
         if (cmd->flag != FALSE || cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x200, gMeventServerAssertExpr3, TRUE);
+            AGBAssert(sAssertFile, 0x200, sAssertExprFlagAndParameter, TRUE);
         memcpy(svr->unk18, GetSavedWonderCard(), 0xA4);
         DisableWonderCardSending(svr->unk18);
         break;
     case 27:
         if (cmd->flag != FALSE || cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x206, gMeventServerAssertExpr3, TRUE);
+            AGBAssert(sAssertFile, 0x206, sAssertExprFlagAndParameter, TRUE);
         memcpy(svr->unk1C, GetSavedWonderNews(), 0xE0);
         break;
     case 28:
         if (cmd->flag != FALSE || cmd->parameter != NULL)
-            AGBAssert(gMeventServerAssertFile, 0x20B, gMeventServerAssertExpr3, TRUE);
+            AGBAssert(sAssertFile, 0x20B, sAssertExprFlagAndParameter, TRUE);
         svr->unk24 = (u32)GetSavedRamScriptIfValid();
         break;
     case 29:
@@ -386,3 +385,27 @@ u32 common_mainseq_4(void *data)
     }
     return 1;
 }
+
+#define MYSTERY_GIFT_SERVER_DATA __attribute__((section(".rodata.mystery_gift_server"), aligned(4)))
+
+static const char sAssertFile[] MYSTERY_GIFT_SERVER_DATA = "mevent_server.c";
+
+static const char sAssertExprSize[] MYSTERY_GIFT_SERVER_DATA = "size <= ME_SEND_BUF_SIZE";
+
+static const char sAssertExprParameter[] MYSTERY_GIFT_SERVER_DATA = "cmd->parameter == NULL";
+
+static const char sAssertExprFlag[] MYSTERY_GIFT_SERVER_DATA = "cmd->flag == FALSE";
+
+static const char sAssertExprFlagAndParameter[] MYSTERY_GIFT_SERVER_DATA = "cmd->flag == FALSE && cmd->parameter == NULL";
+
+static u32 (*const sServerFuncs[])(void *) MYSTERY_GIFT_SERVER_DATA = {
+    Server_Init,
+    Server_Done,
+    common_mainseq_2,
+    common_mainseq_3,
+    common_mainseq_4,
+};
+
+static const char sAssertExprMainseq[] MYSTERY_GIFT_SERVER_DATA = "svr->mainseqno < NELEMS(func_tbl)";
+
+#undef MYSTERY_GIFT_SERVER_DATA

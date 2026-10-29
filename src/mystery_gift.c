@@ -16,15 +16,15 @@
 #define GAME_DATA_VALID_GIFT_TYPE_2 (1 << 9)
 
 extern EWRAM_DATA bool32 sStatsEnabled; // 0x02022924
-extern const u16 sReceivedGiftFlags[]; // 0x082C3304
+static const u16 sReceivedGiftFlags[]; // 0x082C3304
 extern void WonderNews_Reset(void);
 extern bool32 ValidateSavedRamScript(void);
 extern void ClearRamScript(void);
 extern void ClearMysteryGiftFlags(void);
 extern void ClearMysteryGiftVars(void);
 extern void InitQuestionnaireWords(void);
-extern const char sMeventAssertFile[]; // "mevent.c"
-extern const char sMeventAssertExpr0[]; // "0"
+static const char sMeventAssertFile[]; // "mevent.c"
+static const char sMeventAssertExpr0[]; // "0"
 
 static bool32 ValidateWonderNews(const struct WonderNews *news);
 static bool32 ValidateWonderCard(const struct WonderCard *card);
@@ -614,3 +614,35 @@ static void IncrementCardStatForNewTrainer(u32 stat, u32 trainerId, u32 *trainer
     if (RecordTrainerId(trainerId, trainerIds, size))
         IncrementCardStat(stat);
 }
+
+#define MYSTERY_GIFT_CORE_DATA __attribute__((section(".rodata.mystery_gift_core"), aligned(4)))
+
+static const u16 sReceivedGiftFlags[] MYSTERY_GIFT_CORE_DATA =
+{
+    FLAG_RECEIVED_AURORA_TICKET,
+    FLAG_RECEIVED_MYSTIC_TICKET,
+    FLAG_RECEIVED_OLD_SEA_MAP,
+    FLAG_WONDER_CARD_UNUSED_1,
+    FLAG_WONDER_CARD_UNUSED_2,
+    FLAG_WONDER_CARD_UNUSED_3,
+    FLAG_WONDER_CARD_UNUSED_4,
+    FLAG_WONDER_CARD_UNUSED_5,
+    FLAG_WONDER_CARD_UNUSED_6,
+    FLAG_WONDER_CARD_UNUSED_7,
+    FLAG_WONDER_CARD_UNUSED_8,
+    FLAG_WONDER_CARD_UNUSED_9,
+    FLAG_WONDER_CARD_UNUSED_10,
+    FLAG_WONDER_CARD_UNUSED_11,
+    FLAG_WONDER_CARD_UNUSED_12,
+    FLAG_WONDER_CARD_UNUSED_13,
+    FLAG_WONDER_CARD_UNUSED_14,
+    FLAG_WONDER_CARD_UNUSED_15,
+    FLAG_WONDER_CARD_UNUSED_16,
+    FLAG_WONDER_CARD_UNUSED_17,
+};
+
+static const char sMeventAssertFile[] MYSTERY_GIFT_CORE_DATA = "mevent.c";
+
+static const char sMeventAssertExpr0[] MYSTERY_GIFT_CORE_DATA = "0";
+
+#undef MYSTERY_GIFT_CORE_DATA

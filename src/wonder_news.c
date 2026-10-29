@@ -12,8 +12,8 @@
 // must take 500 steps before any more rewards can be received.
 #define MAX_REWARD 5
 
-extern const char gMeventNewsAssertFile[];
-extern const char gMeventNewsAssertExpr0[];
+static const char sAssertFile[];
+static const char sAssertExpr[];
 
 static u32 GetRewardItem(struct WonderNewsMetadata *);
 static u32 GetRewardType(struct WonderNewsMetadata *);
@@ -153,7 +153,15 @@ static u32 GetRewardType(struct WonderNewsMetadata *data)
             return NEWS_REWARD_SENT_SMALL;
         return NEWS_REWARD_SENT_BIG;
     default:
-        AGBAssert(gMeventNewsAssertFile, 0x180, gMeventNewsAssertExpr0, TRUE);
+        AGBAssert(sAssertFile, 0x180, sAssertExpr, TRUE);
         return NEWS_REWARD_NONE;
     }
 }
+
+#define WONDER_NEWS_ASSERT_DATA __attribute__((section(".rodata.wonder_news_assert"), aligned(4)))
+
+static const char sAssertFile[] WONDER_NEWS_ASSERT_DATA = "menews_jisan.c";
+
+static const char sAssertExpr[] WONDER_NEWS_ASSERT_DATA = "0";
+
+#undef WONDER_NEWS_ASSERT_DATA
