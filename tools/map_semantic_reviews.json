@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17562,7 +17562,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20763,7 +20763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -23171,7 +23171,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -23979,7 +23979,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26081,7 +26081,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -28514,7 +28514,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -29378,7 +29378,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32368,7 +32368,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34484,7 +34484,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -35221,7 +35221,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37162,7 +37162,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39409,7 +39409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41255,7 +41255,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -41858,7 +41858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44417,7 +44417,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45139,7 +45139,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "992e2b8dbecfe1a6cc57e00641a1c37a203eb85a6dd3c2372e97313cc3f0d0c9"
+            "makefile_sha256": "d16916d78b1ea2092a0f1d8722e9b2e7b7069623366d0ccc55522d190d0c0ef7"
           }
         },
         {
@@ -45574,7 +45574,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "992e2b8dbecfe1a6cc57e00641a1c37a203eb85a6dd3c2372e97313cc3f0d0c9"
+          "sha256": "d16916d78b1ea2092a0f1d8722e9b2e7b7069623366d0ccc55522d190d0c0ef7"
         },
         {
           "path": "asm/macros.inc",
@@ -46644,7 +46644,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -47399,7 +47399,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49028,7 +49028,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -49622,7 +49622,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -53439,7 +53439,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -54032,7 +54032,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -61424,7 +61424,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -63206,7 +63206,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76053,7 +76053,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76498,7 +76498,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/roamer.h",
@@ -91617,7 +91617,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -92708,7 +92708,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -104640,7 +104640,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -107323,7 +107323,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -116463,7 +116463,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -117986,7 +117986,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -125563,7 +125563,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -125978,7 +125978,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "src/script_pokemon_util.c",
@@ -131995,7 +131995,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -133462,7 +133462,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -134388,7 +134388,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "49e94544bc74f266bd23dc2526d7bb25047c5d03fee1067b3c247f5aaa4e7cc1"
+          "sha256": "048f666a3b9f4542d2d4bff50b9a9e9760e7fda83b3aaf5462ea3d4182f51bbb"
         },
         {
           "path": "src/save_location.c",
@@ -139573,7 +139573,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -140035,7 +140035,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -146838,7 +146838,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -147631,7 +147631,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -152002,7 +152002,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -152618,7 +152618,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -161609,7 +161609,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -162223,7 +162223,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -171400,7 +171400,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -172282,7 +172282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -180973,7 +180973,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -181880,7 +181880,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -190026,7 +190026,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -190660,7 +190660,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -200292,7 +200292,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -200878,7 +200878,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -212322,7 +212322,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -213220,7 +213220,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -223437,7 +223437,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -223997,7 +223997,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -234304,7 +234304,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -234887,7 +234887,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -246725,7 +246725,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -247280,7 +247280,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -247915,7 +247915,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "49e94544bc74f266bd23dc2526d7bb25047c5d03fee1067b3c247f5aaa4e7cc1"
+          "sha256": "048f666a3b9f4542d2d4bff50b9a9e9760e7fda83b3aaf5462ea3d4182f51bbb"
         },
         {
           "path": "data/event_scripts.s",
@@ -264645,7 +264645,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -265547,7 +265547,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -275876,7 +275876,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -276751,7 +276751,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -286123,7 +286123,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -286734,7 +286734,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -294855,7 +294855,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -295408,7 +295408,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -301119,7 +301119,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -301888,7 +301888,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -307477,7 +307477,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -308547,7 +308547,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -313279,7 +313279,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -313879,7 +313879,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -319616,7 +319616,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -320508,7 +320508,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -325528,7 +325528,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -326024,7 +326024,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -330997,7 +330997,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -331587,7 +331587,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -337621,7 +337621,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -338489,7 +338489,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -345805,7 +345805,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -346424,7 +346424,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -352907,7 +352907,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -353444,7 +353444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -357054,7 +357054,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -357903,7 +357903,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -360898,7 +360898,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -361624,7 +361624,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -365452,7 +365452,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -366159,7 +366159,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -370282,7 +370282,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -370904,7 +370904,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -374006,7 +374006,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -374567,7 +374567,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -378006,7 +378006,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -378619,7 +378619,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -381744,7 +381744,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -382438,7 +382438,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -385286,7 +385286,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -385959,7 +385959,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -388931,7 +388931,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -389585,7 +389585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -392828,7 +392828,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -393506,7 +393506,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -396269,7 +396269,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -396944,7 +396944,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -399857,7 +399857,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -400487,7 +400487,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -405676,7 +405676,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -406287,7 +406287,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -414087,7 +414087,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -414761,7 +414761,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -418463,7 +418463,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -419039,7 +419039,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -422002,7 +422002,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -422858,7 +422858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -426002,7 +426002,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -426468,7 +426468,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -431431,7 +431431,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -431951,7 +431951,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433443,7 +433443,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -433939,7 +433939,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436175,7 +436175,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -436903,7 +436903,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439588,7 +439588,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -440412,7 +440412,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -444464,7 +444464,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -444991,7 +444991,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -446777,7 +446777,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -447512,7 +447512,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449393,7 +449393,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -450128,7 +450128,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452212,7 +452212,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -452843,7 +452843,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -454861,7 +454861,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -455396,7 +455396,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457025,7 +457025,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -457680,7 +457680,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -463107,7 +463107,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -463282,7 +463282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "23d36c3cb85f25fae873a874efea9d63209ad8ef7c6c61afc3b5ba76329a7380"
+          "sha256": "51347af8520df78bc7d024a9f0caf35faf5379f20b0f884d5b98d561f1841fc4"
         },
         {
           "path": "src/battle_tower.c",
@@ -470808,7 +470808,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",
@@ -477035,7 +477035,7 @@
         {
           "path": "include/pokedex.h",
           "selector": "file",
-          "sha256": "4818ff2c95ce038fed7a4b1d1a888cac32dc65881792caa8e903c79942dea178"
+          "sha256": "9d66c1bd4b790b96b0b0a3f1288353d6cd3daab7a1b619d478ccd60913f1ed58"
         },
         {
           "path": "include/pokemon.h",

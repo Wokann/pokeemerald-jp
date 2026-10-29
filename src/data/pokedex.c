@@ -1,5 +1,0 @@
-#include "global.h"
-#include "pokedex.h"
-#include "pokemon/pokedex_orders.h"
-#include "pokemon/pokedex_text.h"
-#include "pokemon/pokedex_entries.h"

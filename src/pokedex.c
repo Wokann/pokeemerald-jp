@@ -15904,3 +15904,7 @@ static const struct WindowTemplate sSearchMenu_WindowTemplate[] POKEDEX_SEARCH_O
 
 #undef POKEDEX_SEARCH_OPTIONS
 #undef POKEDEX_NUMBER_TEXT
+
+#include "data/pokemon/pokedex_orders.h"
+#include "data/pokemon/pokedex_text.h"
+#include "data/pokemon/pokedex_entries.h"

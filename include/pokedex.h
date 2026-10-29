@@ -20,8 +20,8 @@ enum
 
 struct PokedexEntry
 {
-    // The JP ROM uses a compact six-byte category field and keeps the
-    // description pointer before the display-scale fields.
+    // JP category names occupy six bytes without EOS and use zero padding.
+    // The description pointer precedes the display-scale fields.
     /*0x00*/ u8 categoryName[6];
     /*0x06*/ u16 height; // in decimeters
     /*0x08*/ u16 weight; // in hectograms

@@ -9808,12 +9808,12 @@ SECTIONS {
         src/graphics.o(.rodata.pokedex_graphics_screen_tilemaps);
         src/graphics.o(.rodata.pokedex_graphics_unused_noball);
         src/graphics.o(.rodata.pokedex_graphics_menu_interface);
-        src/data/pokedex.o(.rodata.pokedex_orders);
+        src/pokedex.o(.rodata.pokedex_orders);
         src/pokedex.o(.rodata.pokedex_static_data);
         src/pokedex.o(.rodata.pokedex_number_text);
         src/pokedex.o(.rodata.pokedex_prefix);
-        src/data/pokedex.o(.rodata.pokedex_text);
-        src/data/pokedex.o(.rodata.pokedex_entries);
+        src/pokedex.o(.rodata.pokedex_text);
+        src/pokedex.o(.rodata.pokedex_entries);
         src/pokedex.o(.rodata.pokedex_info_screen_data);
         src/pokedex.o(.rodata.pokedex_footprint_table);
         src/graphics.o(.rodata.pokedex_search_menu_graphics);
