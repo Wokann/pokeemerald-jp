@@ -3,15 +3,14 @@
 #include "string_util.h"
 #include "text.h"
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt).
+// JP state is bound in sym_iwram_jp.txt.
 extern IWRAM_DATA u16 sErrorStatus;
 extern IWRAM_DATA struct SiiRtcInfo sRtc;
 extern IWRAM_DATA u8 sProbeResult;
 extern IWRAM_DATA u16 sRtcSavedIme;
 
-// JP const data lives in src/data/rtc_data.
-extern const struct SiiRtcInfo sRtcDummy;
-extern const s32 sNumDaysInMonths[MONTH_COUNT];
+static const struct SiiRtcInfo sRtcDummy;
+static const s32 sNumDaysInMonths[MONTH_COUNT];
 
 void RtcDisableInterrupts(void)
 {
@@ -325,3 +324,23 @@ u32 RtcGetLocalDayCount(void)
 {
     return RtcGetDayCount(&sRtc);
 }
+
+STATIC_ASSERT(sizeof(struct SiiRtcInfo) == 12, RtcCalendarJpLayout);
+
+static const struct SiiRtcInfo sRtcDummy __attribute__((section(".rodata.rtc_calendar_data"))) = {0, MONTH_JAN, 1}; // 2000 Jan 1
+
+static const s32 sNumDaysInMonths[MONTH_COUNT] __attribute__((section(".rodata.rtc_calendar_data"))) =
+{
+    [MONTH_JAN - 1] = 31,
+    [MONTH_FEB - 1] = 28,
+    [MONTH_MAR - 1] = 31,
+    [MONTH_APR - 1] = 30,
+    [MONTH_MAY - 1] = 31,
+    [MONTH_JUN - 1] = 30,
+    [MONTH_JUL - 1] = 31,
+    [MONTH_AUG - 1] = 31,
+    [MONTH_SEP - 1] = 30,
+    [MONTH_OCT - 1] = 31,
+    [MONTH_NOV - 1] = 30,
+    [MONTH_DEC - 1] = 31,
+};

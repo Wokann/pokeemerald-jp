@@ -9262,7 +9262,7 @@ SECTIONS {
         src/pokemon_jump.o(.rodata.pokemon_jump_records);
         src/minigame_countdown.o(.rodata.minigame_countdown_static);
         src/minigame_countdown.o(.rodata.minigame_countdown_data);
-        src/data/rtc_data.o(.rodata);
+        src/rtc.o(.rodata.rtc_calendar_data);
         src/main_menu.o(.rodata.main_menu_data);
         src/digit_obj_util.o(.rodata.digit_obj_util_tiles);
         src/data.o(.rodata);
