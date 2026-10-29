@@ -90,7 +90,7 @@ extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const u8 gTypeEffectiveness[336];
 extern const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];
-extern const u8 gAbilityNames[][ABILITY_NAME_LENGTH + 1];
+extern const u8 gAbilityNames[][8]; // JP names occupy eight bytes including EOS.
 extern const u8 gAbilityDescriptions[ABILITIES_COUNT][19];
 
 

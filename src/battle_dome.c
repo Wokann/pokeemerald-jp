@@ -8643,7 +8643,7 @@ __attribute__((naked)) void DisplayTrainerInfoOnCard(void)
         "_081923D0: .4byte sInfoTrainerMonY\n\t"
         "_081923D4: .4byte SpriteCb_MonIcon + 1\n\t"
         "_081923D8: .4byte 0x000003FF\n\t"
-        "_081923DC: .4byte gUnknown_82EFF52\n\t"
+        "_081923DC: .4byte gFacilityClassToTrainerClass\n\t"
         "_081923E0:\n\t"
         "	ldr r0, _081923F0\n\t"
         "	ldr r1, [sp, #0x24]\n\t"

@@ -2329,7 +2329,7 @@ __attribute__((naked)) void GetBattlePyramindTrainerEncounterMusicId(void)
         "	ldrb r0, [r1, #1]\n\t"
         "	b _081A9CF2\n\t"
         "	.align 2, 0\n\t"
-        "_081A9CDC: .4byte gUnknown_82EFF52\n\t"
+        "_081A9CDC: .4byte gFacilityClassToTrainerClass\n\t"
         "_081A9CE0: .4byte gFacilityTrainers\n\t"
         "_081A9CE4: .4byte gUnknown_85DF37C\n\t"
         "_081A9CE8:\n\t"

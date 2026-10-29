@@ -525,7 +525,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -13092,7 +13092,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -13862,7 +13862,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -16270,7 +16270,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -17562,7 +17562,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -19168,7 +19168,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -20123,7 +20123,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -20763,7 +20763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -22376,7 +22376,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -23346,7 +23346,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -23979,7 +23979,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24915,7 +24915,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -26081,7 +26081,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -27689,7 +27689,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -28699,7 +28699,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -29378,7 +29378,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -30841,7 +30841,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -31771,7 +31771,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/event_object_movement.c",
@@ -32368,7 +32368,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -33694,7 +33694,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -35221,7 +35221,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37162,7 +37162,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -38139,7 +38139,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -39409,7 +39409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41858,7 +41858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44417,7 +44417,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45139,7 +45139,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "75cff8047ff8a72ef75c122d76e373d6742323026d619b7d025431f07e674c94"
+            "makefile_sha256": "ad7ac370894d7e667a709cac411f6b371e6546e5a6cac1384afc15b3a02ded6c"
           }
         },
         {
@@ -45574,7 +45574,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "75cff8047ff8a72ef75c122d76e373d6742323026d619b7d025431f07e674c94"
+          "sha256": "ad7ac370894d7e667a709cac411f6b371e6546e5a6cac1384afc15b3a02ded6c"
         },
         {
           "path": "asm/macros.inc",
@@ -45854,7 +45854,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -46839,7 +46839,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -47399,7 +47399,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -48283,7 +48283,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -49622,7 +49622,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -52644,7 +52644,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -54032,7 +54032,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -54457,7 +54457,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/field_screen_effect.c",
@@ -60594,7 +60594,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -61599,7 +61599,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -63206,7 +63206,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -73222,7 +73222,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -74222,7 +74222,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -76053,7 +76053,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -88726,7 +88726,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -89736,7 +89736,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -91617,7 +91617,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -92723,7 +92723,7 @@
         {
           "path": "src/daycare.c",
           "selector": "file",
-          "sha256": "71f230a05777f8c9789562e179e0333bc5459b1ede9e393837716f6e60d89be7"
+          "sha256": "2c0451af94d71bf4ede62c257d68cf9877302d2db61124b2a97f795384523f90"
         },
         {
           "path": "src/egg_hatch.c",
@@ -92733,7 +92733,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/script_pokemon_util.c",
@@ -95324,6 +95324,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -103795,7 +103800,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -104820,7 +104825,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -107318,7 +107323,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -115628,7 +115633,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -116633,7 +116638,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -117981,7 +117986,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -123782,7 +123787,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -125558,7 +125563,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -126455,7 +126460,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/field_specials.c",
@@ -131155,7 +131160,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -132210,7 +132215,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -133457,7 +133462,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -138728,7 +138733,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -139788,7 +139793,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -140030,7 +140035,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -142746,6 +142751,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -145993,7 +146003,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -147053,7 +147063,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -147621,7 +147631,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -151162,7 +151172,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -152222,7 +152232,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -152608,7 +152618,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -155786,6 +155796,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -160719,7 +160734,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -161784,7 +161799,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -161849,7 +161864,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -162208,7 +162223,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -165419,6 +165434,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -170505,7 +170525,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -171575,7 +171595,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -171650,7 +171670,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -172262,7 +172282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -175154,6 +175174,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -180048,7 +180073,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -181168,7 +181193,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -181238,7 +181263,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -181855,7 +181880,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -184212,6 +184237,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -189116,7 +189146,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -190196,7 +190226,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -190266,7 +190296,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -190630,7 +190660,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -193878,6 +193908,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -199367,7 +199402,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -200477,7 +200512,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -200552,7 +200587,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -200843,7 +200878,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -204857,6 +204892,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -211402,7 +211442,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -212572,7 +212612,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/roulette.c",
@@ -213180,7 +213220,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -216725,6 +216765,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -222522,7 +222567,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -223677,7 +223722,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -223952,7 +223997,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -227693,6 +227738,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -233394,7 +233444,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -234549,7 +234599,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -234837,7 +234887,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -238042,6 +238092,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -245830,7 +245885,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -246915,7 +246970,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -247225,7 +247280,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -254170,6 +254225,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -263685,7 +263745,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -264780,7 +264840,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -264865,7 +264925,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/post_battle_event_funcs.c",
@@ -265487,7 +265547,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -268200,7 +268260,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/tv.c",
@@ -269026,6 +269086,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -274956,7 +275021,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -276001,7 +276066,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -276096,7 +276161,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/pokemon_size_record.c",
@@ -276686,7 +276751,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -279810,6 +279875,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -285208,7 +285278,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -286333,7 +286403,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/post_battle_event_funcs.c",
@@ -286664,7 +286734,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -289898,6 +289968,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -293940,7 +294015,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -294990,7 +295065,7 @@
         {
           "path": "src/daycare.c",
           "selector": "file",
-          "sha256": "71f230a05777f8c9789562e179e0333bc5459b1ede9e393837716f6e60d89be7"
+          "sha256": "2c0451af94d71bf4ede62c257d68cf9877302d2db61124b2a97f795384523f90"
         },
         {
           "path": "src/decoration_inventory.c",
@@ -295055,7 +295130,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/safari_zone.c",
@@ -295333,7 +295408,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -297308,6 +297383,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -300209,7 +300289,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -301224,7 +301304,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -301299,7 +301379,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -301808,7 +301888,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -306552,7 +306632,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -307592,7 +307672,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -307692,7 +307772,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -308467,7 +308547,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -312364,7 +312444,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -313474,7 +313554,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -313799,7 +313879,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -314319,7 +314399,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -318691,7 +318771,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -319736,7 +319816,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -319821,7 +319901,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -320428,7 +320508,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -324613,7 +324693,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -325723,7 +325803,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -325944,7 +326024,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -326699,7 +326779,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -330072,7 +330152,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -331202,7 +331282,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -331507,7 +331587,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -332605,7 +332685,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -336696,7 +336776,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -337736,7 +337816,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -337821,7 +337901,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -338409,7 +338489,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -344860,7 +344940,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -346050,7 +346130,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/record_mixing.c",
@@ -346344,7 +346424,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -351987,7 +352067,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -353117,7 +353197,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -353364,7 +353444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -356104,7 +356184,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -357199,7 +357279,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_pyramid_bag.c",
@@ -357289,7 +357369,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -357823,7 +357903,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -359968,7 +360048,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -361018,7 +361098,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -361103,7 +361183,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/safari_zone.c",
@@ -361544,7 +361624,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -364507,7 +364587,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -365567,7 +365647,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_setup.c",
@@ -365577,7 +365657,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -365662,7 +365742,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -366079,7 +366159,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -369362,7 +369442,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -370492,7 +370572,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -370824,7 +370904,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372053,6 +372133,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -373081,7 +373166,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -374211,7 +374296,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -374482,7 +374567,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -375222,7 +375307,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/tv.c",
@@ -377056,7 +377141,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -378116,12 +378201,12 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_setup.c",
@@ -378131,7 +378216,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -378221,7 +378306,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -378534,7 +378619,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -380784,7 +380869,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -381864,17 +381949,17 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_dome.c",
           "selector": "file",
-          "sha256": "2ea213f61e5431731b589f2e7f3407b7b0ab8a55a195a7b3c5a7eb6d82655c1d"
+          "sha256": "83bc630e06163a879f048633a431093ec734021a8a659e285120b8d16a466ae7"
         },
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_records.c",
@@ -381889,7 +381974,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -381979,7 +382064,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -382353,7 +382438,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -384326,7 +384411,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -385406,7 +385491,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_palace.c",
@@ -385426,7 +385511,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -385516,7 +385601,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -385874,7 +385959,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -387971,7 +388056,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -389051,12 +389136,12 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_pyramid_bag.c",
@@ -389076,7 +389161,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -389166,7 +389251,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -389500,7 +389585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -391863,7 +391948,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -392948,7 +393033,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_arena.c",
@@ -392973,7 +393058,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -393063,7 +393148,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -393421,7 +393506,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -395304,7 +395389,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -396389,7 +396474,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_factory.c",
@@ -396419,7 +396504,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -396509,7 +396594,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -396859,7 +396944,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -398897,7 +398982,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -399977,7 +400062,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_palace.c",
@@ -400002,7 +400087,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -400092,7 +400177,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -400402,7 +400487,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -404701,7 +404786,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -405801,7 +405886,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_palace.c",
@@ -405821,7 +405906,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -405911,7 +405996,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -406202,7 +406287,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -409543,6 +409628,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -413132,7 +413222,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -414192,7 +414282,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_palace.c",
@@ -414207,7 +414297,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -414302,7 +414392,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -414671,7 +414761,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -416156,6 +416246,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -417503,7 +417598,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -418563,7 +418658,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "aa243e79c6fb819dafb3c858755411562ce71f5421db93fda48db47b9fa222f7"
+          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
         },
         {
           "path": "src/battle_palace.c",
@@ -418578,7 +418673,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/berry.c",
@@ -418663,7 +418758,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -418944,7 +419039,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -419902,6 +419997,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -421027,7 +421127,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -422237,7 +422337,7 @@
         {
           "path": "src/trainer_hill.c",
           "selector": "file",
-          "sha256": "2c9eceed407cadae379a50030855700dcd326e8db7e8ebc376cd49465ebf2421"
+          "sha256": "6cbda51e26122b5fd41e9660e28880757821c7478c74859d3689a219d676a0c0"
         },
         {
           "path": "src/trainer_see.c",
@@ -422758,7 +422858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425062,7 +425162,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -426142,7 +426242,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",
@@ -426368,7 +426468,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -428397,6 +428497,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/constants/battle_move_effects.h",
+          "selector": "file",
+          "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
         }
       ],
       "native_spans": [
@@ -430486,7 +430591,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -431581,7 +431686,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -431846,7 +431951,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -432498,7 +432603,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -433593,7 +433698,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -433834,7 +433939,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -435230,7 +435335,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -436325,7 +436430,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -436798,7 +436903,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -438643,7 +438748,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -439738,7 +439843,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -440307,7 +440412,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -440773,7 +440878,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "data/scripts/field_move_scripts.inc",
@@ -443509,7 +443614,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -444624,7 +444729,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -444886,7 +444991,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -445822,7 +445927,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -446937,7 +447042,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -447407,7 +447512,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -448438,7 +448543,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -449553,7 +449658,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -450023,7 +450128,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -451257,7 +451362,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -452372,7 +452477,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -452738,7 +452843,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -453906,7 +454011,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -455021,7 +455126,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -455291,7 +455396,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -456070,7 +456175,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -457185,7 +457290,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/rotating_gate.c",
@@ -457575,7 +457680,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -462197,7 +462302,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -463177,12 +463282,12 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "cedb45e69d00110abee6ed9931ce2e67f1904700d95387a092e37a0cb69feae9"
+          "sha256": "09e2cc2395be32fe6eb0f7453d4c247f2ddbaec46b2b9d7540960ec7631afd8f"
         },
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "ea058e7d2df9ac38240460e3c6c01518446ae659bb6050eb8f87ee489a0ade74"
+          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
         },
         {
           "path": "src/data/script_menu.h",
@@ -469838,7 +469943,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -471058,7 +471163,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/record_mixing.c",
@@ -476060,7 +476165,7 @@
         {
           "path": "include/battle_main.h",
           "selector": "file",
-          "sha256": "2194bc1b386b713ff1c4fdee293cd6200f08f1b4c50a7c30d5c9ee4c8cde055e"
+          "sha256": "b8b4963a5ce8d01e5214ada33df02d9c7ea12a2f6731fb87c0f386958a3e0f46"
         },
         {
           "path": "include/battle_message.h",
@@ -477165,7 +477270,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "df42dba7ed92d604ec62e314b83aef690e1e4bc71f624f09bab358989c0c6c82"
+          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
         },
         {
           "path": "src/battle_pyramid_bag.c",
@@ -477275,7 +477380,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "028762c8405d944c07bf5849f75ae43f6945a45f2d0a9c731a8e079eaac96880"
+          "sha256": "42c7d7d072fc4a0bef7b887d05e42609d6b496e83c804b561c54a816be9aeaa8"
         },
         {
           "path": "src/scrcmd.c",

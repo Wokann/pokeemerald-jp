@@ -7426,7 +7426,7 @@ __attribute__((naked)) void PrintMonAbilityDescription(void)
         "	.align 2, 0\n\t"
         "_081C28D4: .4byte gUnknown_203CBE8\n\t"
         "_081C28D8: .4byte sPageInfoTemplate\n\t"
-        "_081C28DC: .4byte 0x082EBDC4\n\t"
+        "_081C28DC: .4byte gAbilityNames\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7471,7 +7471,7 @@ __attribute__((naked)) void PrintMonAbilityName(void)
         "	.align 2, 0\n\t"
         "_081C2928: .4byte gUnknown_203CBE8\n\t"
         "_081C292C: .4byte sPageInfoTemplate\n\t"
-        "_081C2930: .4byte 0x082EC034\n\t"
+        "_081C2930: .4byte gAbilityDescriptions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -11283,3 +11283,10 @@ __attribute__((naked)) void sub_081C4520(void)
         ".syntax divided\n\t"
     );
 }
+
+// Keep the native JP data order while retaining the existing code layout.
+#include "constants/pokemon.h"
+
+#define NATURE_NAME_DATA __attribute__((section(".rodata.pokemon_nature_names")))
+#include "data/text/nature_names.h"
+#undef NATURE_NAME_DATA

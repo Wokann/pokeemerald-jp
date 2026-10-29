@@ -942,7 +942,7 @@ __attribute__((naked)) void GetEggSpecies(void)
         "	lsrs r2, r4, #0x10\n\t"
         "	b _0806FAB8\n\t"
         "	.align 2, 0\n\t"
-        "_0806FA88: .4byte gUnknown_82F5CA4\n\t"
+        "_0806FA88: .4byte gEvolutionTable\n\t"
         "_0806FA8C:\n\t"
         "	adds r1, #1\n\t"
         "	cmp r1, #4\n\t"
@@ -1471,7 +1471,7 @@ __attribute__((naked)) void GetEggMoves(void)
         "	movs r4, #1\n\t"
         "	b _0806FE72\n\t"
         "	.align 2, 0\n\t"
-        "_0806FE48: .4byte gUnknown_82FB764\n\t"
+        "_0806FE48: .4byte gEggMoves\n\t"
         "_0806FE4C: .4byte 0x00004E20\n\t"
         "_0806FE50:\n\t"
         "	adds r0, r2, #1\n\t"
@@ -1533,7 +1533,7 @@ __attribute__((naked)) void GetEggMoves(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_0806FEBC: .4byte 0x00000471\n\t"
-        "_0806FEC0: .4byte gUnknown_82FB764\n\t"
+        "_0806FEC0: .4byte gEggMoves\n\t"
         "_0806FEC4: .4byte 0x00004E20\n\t"
         ".syntax divided\n\t"
     );
@@ -2267,7 +2267,7 @@ __attribute__((naked)) void CreateEgg(struct Pokemon *mon, u16 species, bool8 se
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08070444: .4byte gText_EggNickname\n\t"
-        "_08070448: .4byte gUnknown_82F0D65\n\t"
+        "_08070448: .4byte gSpeciesInfo + 0x11\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2334,7 +2334,7 @@ __attribute__((naked)) void SetInitialEggData(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080704C8: .4byte gText_EggNickname\n\t"
-        "_080704CC: .4byte gUnknown_82F0D65\n\t"
+        "_080704CC: .4byte gSpeciesInfo + 0x11\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3567,3 +3567,13 @@ __attribute__((naked)) void ChooseSendDaycareMon()
         ".syntax divided\n\t"
     );
 }
+
+// Keep the native JP data order while retaining the existing code layout.
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
+#include "pokemon.h"
+
+#define EGG_MOVE_DATA __attribute__((section(".rodata.pokemon_egg_moves")))
+#include "data/pokemon/egg_moves.h"
+#undef EGG_MOVE_DATA

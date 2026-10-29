@@ -7692,7 +7692,7 @@ __attribute__((naked)) u8 CreateNPCTrainerParty(struct Pokemon *party, u16 train
         "	b _08038670\n\t"
         "	.align 2, 0\n\t"
         "_08038508: .4byte gSpeciesNames\n\t"
-        "_0803850C: .4byte gUnknown_82ED224\n\t"
+        "_0803850C: .4byte gBattleMoves + 0x4\n\t"
         "_08038510:\n\t"
         "	adds r0, r4, #0\n\t"
         "	adds r0, #0x1c\n\t"
@@ -7901,7 +7901,7 @@ __attribute__((naked)) u8 CreateNPCTrainerParty(struct Pokemon *party, u16 train
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080386A8: .4byte gSpeciesNames\n\t"
-        "_080386AC: .4byte gUnknown_82ED224\n\t"
+        "_080386AC: .4byte gBattleMoves + 0x4\n\t"
         "_080386B0: .4byte gTrainers\n\t"
         "_080386B4: .4byte gBattleTypeFlags\n\t"
         ".syntax divided\n\t"
@@ -10881,3 +10881,32 @@ void (*const sEndTurnFuncsTable[])(void) BATTLE_MAIN_TURN_ACTION_DATA =
     [B_OUTCOME_FORFEITED]         = HandleEndTurn_FinishBattle,
     [B_OUTCOME_MON_TELEPORTED]    = HandleEndTurn_FinishBattle,
 };
+
+// Keep the native JP data order while retaining the existing code layout.
+
+#define TYPE_NAME_DATA __attribute__((section(".rodata.pokemon_type_names")))
+const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] TYPE_NAME_DATA = {
+    [TYPE_NORMAL] = __("ノーマル$"),
+    [TYPE_FIGHTING] = __("かくとう$"),
+    [TYPE_FLYING] = __("ひこう$$"),
+    [TYPE_POISON] = __("どく$$$"),
+    [TYPE_GROUND] = __("じめん$$"),
+    [TYPE_ROCK] = __("いわ$$$"),
+    [TYPE_BUG] = __("むし$$$"),
+    [TYPE_GHOST] = __("ゴースト$"),
+    [TYPE_STEEL] = __("はがね$$"),
+    [TYPE_MYSTERY] = __("???$$"),
+    [TYPE_FIRE] = __("ほのお$$"),
+    [TYPE_WATER] = __("みず$$$"),
+    [TYPE_GRASS] = __("くさ$$$"),
+    [TYPE_ELECTRIC] = __("でんき$$"),
+    [TYPE_PSYCHIC] = __("エスパー$"),
+    [TYPE_ICE] = __("こおり$$"),
+    [TYPE_DRAGON] = __("ドラゴン$"),
+    [TYPE_DARK] = __("あく$$$"),
+};
+#undef TYPE_NAME_DATA
+
+#define ABILITY_TEXT_DATA __attribute__((section(".rodata.pokemon_ability_text")))
+#include "data/text/abilities.h"
+#undef ABILITY_TEXT_DATA

@@ -1589,7 +1589,7 @@ $(C_BUILDDIR)/mystery_event_msg.o: src/mystery_event_msg.c charmap.txt
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/mystery_event_msg.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mystery_event_msg.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/mystery_event_msg.gen.s
-$(C_BUILDDIR)/pokemon_summary_screen.o: src/pokemon_summary_screen.c Makefile charmap.txt \
+$(C_BUILDDIR)/pokemon_summary_screen.o: src/pokemon_summary_screen.c Makefile charmap.txt include/constants/pokemon.h include/global.h src/data/text/nature_names.h \
 	src/data/text/move_descriptions.h include/pokemon_summary_screen.h \
 	include/constants/moves.h include/graphics.h
 	@mkdir -p $(dir $@)
@@ -3404,7 +3404,7 @@ $(C_BUILDDIR)/evolution_scene.o: src/evolution_scene.c charmap.txt $(JP_EVOLUTIO
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/evolution_scene.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/evolution_scene.gen.s
 
-$(C_BUILDDIR)/pokemon.o: src/pokemon.c charmap.txt
+$(C_BUILDDIR)/pokemon.o: src/pokemon.c charmap.txt include/battle.h include/constants/abilities.h include/constants/battle_frontier.h include/constants/battle_move_effects.h include/constants/item_effects.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/tms_hms.h include/constants/trainers.h include/global.h include/pokemon.h src/data/battle_moves.h src/data/pokemon/cry_ids.h src/data/pokemon/evolution.h src/data/pokemon/experience_tables.h src/data/pokemon/item_effects.h src/data/pokemon/level_up_learnset_pointers.h src/data/pokemon/level_up_learnsets.h src/data/pokemon/species_info.h src/data/pokemon/tmhm_learnsets.h src/data/pokemon/trainer_class_lookups.h Makefile
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokemon.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon.gen.s | $(AS) $(ASFLAGS) -o $@ -
@@ -7175,3 +7175,33 @@ $(C_BUILDDIR)/union_room.d: src/union_room.c Makefile | tools
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/union_room.d
+
+$(C_BUILDDIR)/battle_main.o: src/battle_main.c include/constants/abilities.h include/constants/battle.h include/global.h src/data/text/abilities.h Makefile charmap.txt
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_main.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_main.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/battle_main.gen.s
+
+$(C_BUILDDIR)/battle_main.d: src/battle_main.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_main.d
+
+$(C_BUILDDIR)/daycare.o: src/daycare.c include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/global.h include/pokemon.h src/data/pokemon/egg_moves.h Makefile charmap.txt
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/daycare.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/daycare.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/daycare.gen.s
+
+$(C_BUILDDIR)/daycare.d: src/daycare.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/daycare.d
+
+$(C_BUILDDIR)/pokemon.d: src/pokemon.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/pokemon.d

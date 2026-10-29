@@ -4295,7 +4295,7 @@ __attribute__((naked)) void sub_080686F0(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_0806874C: .4byte gLinkPlayers\n\t"
-        "_08068750: .4byte gUnknown_82EFF52\n\t"
+        "_08068750: .4byte gFacilityClassToTrainerClass\n\t"
         "_08068754: .4byte gUnionRoomFacilityClasses\n\t"
         ".syntax divided\n\t"
     );
@@ -5000,7 +5000,7 @@ __attribute__((naked)) u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
         "	ldrh r0, [r6]\n\t"
         "	b _08068CE4\n\t"
         "	.align 2, 0\n\t"
-        "_08068CC8: .4byte gUnknown_82ED224\n\t"
+        "_08068CC8: .4byte gBattleMoves + 0x4\n\t"
         "_08068CCC:\n\t"
         "	ldrh r1, [r6]\n\t"
         "	cmp r0, r1\n\t"
@@ -5103,7 +5103,7 @@ __attribute__((naked)) void SetMonMoveSlot(struct Pokemon *mon, u16 move, u8 slo
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08068D70: .4byte gUnknown_82ED224\n\t"
+        "_08068D70: .4byte gBattleMoves + 0x4\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5249,7 +5249,7 @@ __attribute__((naked)) u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firs
         "	b _08068F44\n\t"
         "	.align 2, 0\n\t"
         "_08068EDC: .4byte gUnknown_202418C\n\t"
-        "_08068EE0: .4byte gUnknown_82F9D04\n\t"
+        "_08068EE0: .4byte gLevelUpLearnsets\n\t"
         "_08068EE4: .4byte 0x0000FFFF\n\t"
         "_08068EE8:\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5310,7 +5310,7 @@ __attribute__((naked)) u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firs
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08068F54: .4byte gUnknown_82F9D04\n\t"
+        "_08068F54: .4byte gLevelUpLearnsets\n\t"
         "_08068F58: .4byte gUnknown_202418C\n\t"
         "_08068F5C: .4byte gMoveToLearn\n\t"
         "_08068F60: .4byte SPECIAL_TryGetWallpaperWithWaldaPhrase\n\t"
@@ -10061,7 +10061,7 @@ __attribute__((naked)) void CreateSecretBaseEnemyParty(struct SecretBase *secret
         "	.align 2, 0\n\t"
         "_0806B2EC: .4byte gBattleResources\n\t"
         "_0806B2F0: .4byte gEnemyParty\n\t"
-        "_0806B2F4: .4byte gUnknown_82ED224\n\t"
+        "_0806B2F4: .4byte gBattleMoves + 0x4\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10133,7 +10133,7 @@ __attribute__((naked)) u8 GetSecretBaseTrainerPicIndex()
         "	.align 2, 0\n\t"
         "_0806B36C: .4byte sSecretBaseFacilityClasses\n\t"
         "_0806B370: .4byte gBattleResources\n\t"
-        "_0806B374: .4byte gUnknown_82EFF52\n\t"
+        "_0806B374: .4byte gFacilityClassToTrainerClass\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -13306,7 +13306,7 @@ __attribute__((naked)) u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mod
         "	lsls r6, r7, #2\n\t"
         "	b _0806CE52\n\t"
         "	.align 2, 0\n\t"
-        "_0806CC04: .4byte gUnknown_82F5CA4\n\t"
+        "_0806CC04: .4byte gEvolutionTable\n\t"
         "_0806CC08:\n\t"
         "	mov r0, r8\n\t"
         "	movs r1, #0x38\n\t"
@@ -13347,7 +13347,7 @@ __attribute__((naked)) u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mod
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0806CC54: .4byte gUnknown_82F5CA4\n\t"
+        "_0806CC54: .4byte gEvolutionTable\n\t"
         "_0806CC58: .4byte _0806CC5C\n\t"
         "_0806CC5C:\n\t"
         "	.4byte _0806CC98\n\t"
@@ -13419,7 +13419,7 @@ __attribute__((naked)) u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mod
         "	b _0806CDF6\n\t"
         "	.align 2, 0\n\t"
         "_0806CCF4: .4byte gLocalTime\n\t"
-        "_0806CCF8: .4byte gUnknown_82F5CA4\n\t"
+        "_0806CCF8: .4byte gEvolutionTable\n\t"
         "_0806CCFC:\n\t"
         "	adds r0, r6, r7\n\t"
         "	lsls r0, r0, #3\n\t"
@@ -13594,7 +13594,7 @@ __attribute__((naked)) u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mod
         "	bge _0806CE14\n\t"
         "	b _0806CE72\n\t"
         "	.align 2, 0\n\t"
-        "_0806CE48: .4byte gUnknown_82F5CA4\n\t"
+        "_0806CE48: .4byte gEvolutionTable\n\t"
         "_0806CE4C:\n\t"
         "	ldrh r1, [r1, #4]\n\t"
         "	mov sl, r1\n\t"
@@ -13879,7 +13879,7 @@ __attribute__((naked)) u16 SpeciesToCryId(u16 species)
         "	b _0806D002\n\t"
         "	.align 2, 0\n\t"
         "_0806CFF4: .4byte SPECIAL_SpawnCameraObject\n\t"
-        "_0806CFF8: .4byte gUnknown_82EFFA4\n\t"
+        "_0806CFF8: .4byte gSpeciesIdToCryId\n\t"
         "_0806CFFC: .4byte 0xFFFFFEEC\n\t"
         "_0806D000:\n\t"
         "	movs r0, #0xc8\n\t"
@@ -15438,7 +15438,7 @@ __attribute__((naked)) u32 CanMonLearnTMHM(struct Pokemon *mon, u8 tm)
         "	ands r0, r2\n\t"
         "	b _0806DAEE\n\t"
         "	.align 2, 0\n\t"
-        "_0806DADC: .4byte gUnknown_82EF220\n\t"
+        "_0806DADC: .4byte gTMHMLearnsets\n\t"
         "_0806DAE0:\n\t"
         "	movs r1, #1\n\t"
         "	lsls r1, r5\n\t"
@@ -15452,7 +15452,7 @@ __attribute__((naked)) u32 CanMonLearnTMHM(struct Pokemon *mon, u8 tm)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806DAF4: .4byte gUnknown_82EF220\n\t"
+        "_0806DAF4: .4byte gTMHMLearnsets\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -15489,7 +15489,7 @@ __attribute__((naked)) u32 CanSpeciesLearnTMHM(u16 species, u8 tm)
         "	ands r0, r2\n\t"
         "	b _0806DB3E\n\t"
         "	.align 2, 0\n\t"
-        "_0806DB2C: .4byte gUnknown_82EF220\n\t"
+        "_0806DB2C: .4byte gTMHMLearnsets\n\t"
         "_0806DB30:\n\t"
         "	movs r1, #1\n\t"
         "	lsls r1, r2\n\t"
@@ -15503,7 +15503,7 @@ __attribute__((naked)) u32 CanSpeciesLearnTMHM(u16 species, u8 tm)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806DB44: .4byte gUnknown_82EF220\n\t"
+        "_0806DB44: .4byte gTMHMLearnsets\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -15679,7 +15679,7 @@ __attribute__((naked)) u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806DC8C: .4byte gUnknown_82F9D04\n\t"
+        "_0806DC8C: .4byte gLevelUpLearnsets\n\t"
         "_0806DC90: .4byte 0x0000FFFF\n\t"
         "_0806DC94: .4byte SPECIAL_TryGetWallpaperWithWaldaPhrase\n\t"
         ".syntax divided\n\t"
@@ -15731,7 +15731,7 @@ __attribute__((naked)) u8 GetLevelUpMovesBySpecies(u16 species, u16 *moves)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806DCE4: .4byte gUnknown_82F9D04\n\t"
+        "_0806DCE4: .4byte gLevelUpLearnsets\n\t"
         "_0806DCE8: .4byte 0x0000FFFF\n\t"
         "_0806DCEC: .4byte SPECIAL_TryGetWallpaperWithWaldaPhrase\n\t"
         ".syntax divided\n\t"
@@ -15921,7 +15921,7 @@ __attribute__((naked)) u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806DE48: .4byte gUnknown_82F9D04\n\t"
+        "_0806DE48: .4byte gLevelUpLearnsets\n\t"
         "_0806DE4C: .4byte 0x0000FFFF\n\t"
         "_0806DE50: .4byte SPECIAL_TryGetWallpaperWithWaldaPhrase\n\t"
         ".syntax divided\n\t"
@@ -16919,7 +16919,7 @@ __attribute__((naked)) void SetWildMonHeldItem()
         "	b _0806E5F8\n\t"
         "	.align 2, 0\n\t"
         "_0806E5B0: .4byte gEnemyParty\n\t"
-        "_0806E5B4: .4byte gUnknown_82F0D62\n\t"
+        "_0806E5B4: .4byte gSpeciesInfo + 0xe\n\t"
         "_0806E5B8:\n\t"
         "	ldr r0, _0806E5E0\n\t"
         "	mov ip, r0\n\t"
@@ -16961,7 +16961,7 @@ __attribute__((naked)) void SetWildMonHeldItem()
         "	b _0806E61C\n\t"
         "	.align 2, 0\n\t"
         "_0806E604: .4byte gEnemyParty\n\t"
-        "_0806E608: .4byte gUnknown_82F0D60\n\t"
+        "_0806E608: .4byte gSpeciesInfo + 0xc\n\t"
         "_0806E60C:\n\t"
         "	ldr r0, _0806E628\n\t"
         "	subs r2, r2, r4\n\t"
@@ -16978,7 +16978,7 @@ __attribute__((naked)) void SetWildMonHeldItem()
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0806E628: .4byte gEnemyParty\n\t"
-        "_0806E62C: .4byte gUnknown_82F0D62\n\t"
+        "_0806E62C: .4byte gSpeciesInfo + 0xe\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -18371,3 +18371,52 @@ __attribute__((naked)) void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpeci
         ".syntax divided\n\t"
     );
 }
+
+// Keep the native JP data order while retaining the existing code layout.
+#include "constants/abilities.h"
+#include "constants/battle_frontier.h"
+#include "constants/battle_move_effects.h"
+#include "constants/item_effects.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
+#include "constants/tms_hms.h"
+
+#define BATTLE_MOVE_DATA __attribute__((section(".rodata.pokemon_battle_moves")))
+#include "data/battle_moves.h"
+#undef BATTLE_MOVE_DATA
+
+#define ITEM_EFFECT_DATA __attribute__((section(".rodata.pokemon_item_effects")))
+#include "data/pokemon/item_effects.h"
+#undef ITEM_EFFECT_DATA
+
+#define TMHM_LEARNSET_DATA __attribute__((section(".rodata.pokemon_tmhm_learnsets")))
+#include "data/pokemon/tmhm_learnsets.h"
+#undef TMHM_LEARNSET_DATA
+
+#define TRAINER_CLASS_LOOKUP_DATA __attribute__((section(".rodata.pokemon_trainer_class_lookups")))
+#include "data/pokemon/trainer_class_lookups.h"
+#undef TRAINER_CLASS_LOOKUP_DATA
+
+#define CRY_ID_DATA __attribute__((section(".rodata.pokemon_cry_ids")))
+#include "data/pokemon/cry_ids.h"
+#undef CRY_ID_DATA
+
+#define EXPERIENCE_TABLE_DATA __attribute__((section(".rodata.pokemon_experience_tables")))
+#include "data/pokemon/experience_tables.h"
+#undef EXPERIENCE_TABLE_DATA
+
+#define SPECIES_INFO_DATA __attribute__((section(".rodata.pokemon_species_info")))
+#include "data/pokemon/species_info.h"
+#undef SPECIES_INFO_DATA
+
+#define LEVEL_UP_LEARNSET_DATA __attribute__((section(".rodata.pokemon_level_up_learnsets")))
+#include "data/pokemon/level_up_learnsets.h"
+#undef LEVEL_UP_LEARNSET_DATA
+
+#define EVOLUTION_DATA __attribute__((section(".rodata.pokemon_evolution")))
+#include "data/pokemon/evolution.h"
+#undef EVOLUTION_DATA
+
+#define LEVEL_UP_POINTER_DATA __attribute__((section(".rodata.level_up_learnset_pointers")))
+#include "data/pokemon/level_up_learnset_pointers.h"
+#undef LEVEL_UP_POINTER_DATA
