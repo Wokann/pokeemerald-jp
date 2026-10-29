@@ -10781,7 +10781,17 @@ SECTIONS {
         src/graphics.o(.rodata.cable_car_cable_gfx);
         src/graphics.o(.rodata.roulette_graphics);
         src/graphics.o(.rodata.mail_graphics);
-        data/data_rest2c.o(.rodata.data_rest2c_after_mail_graphics);
+        FILL(0xFFFFFFFF);
+        . += 0x3f644;
+        FILL(0x00000000);
+        src/graphics.o(.rodata.rom_tail_unused);
+        data/rom_tail.o(.rodata.rom_tail_first);
+        FILL(0xFFFFFFFF);
+        . += 0xc2c88;
+        FILL(0x00000000);
+        data/rom_tail.o(.rodata.rom_tail_second);
+        FILL(0xFFFFFFFF);
+        . += 0xc0838;
     } =0
     /* DWARF debug sections.
     Symbols in the DWARF debugging sections are relative to the beginning
