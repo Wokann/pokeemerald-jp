@@ -1095,7 +1095,7 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
                   0x20);
         ConvertIntToDecimalStringN(text + 6, lvl, STR_CONV_MODE_LEFT_ALIGN, 2);
         if (lvl <= 9)
-            StringCopy(text + 7, gText_HealthboxNickname + 4); // blank tile + EOS
+            StringCopy(text + 7, gText_EmptySpace2); // blank tile + EOS
         count = 2;
         xPos++;
     }

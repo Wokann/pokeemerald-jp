@@ -1486,14 +1486,6 @@ $(SONG_OBJS): $(OBJ_DIR)/sound/songs/midi/%.o: sound/songs/midi/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-# Text data tables are written as _("...") charmap strings (US style);
-# run them through preproc so the kana/control bytes are encoded.
-$(C_BUILDDIR)/data/text/%.o: src/data/text/%.c src/data/text/%.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/$*.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/$*.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/$*.gen.s
-
 $(C_BUILDDIR)/item.o: src/item.c src/data/items.h src/data/text/item_descriptions.h
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/item.gen.s
@@ -1841,7 +1833,7 @@ $(C_BUILDDIR)/berry.o: src/berry.c charmap.txt
 	@rm -f $(C_BUILDDIR)/berry.gen.s
 
 # JP fixed-width default names in strings.c use _()/__() charmap literals.
-$(C_BUILDDIR)/strings.o: src/strings.c charmap.txt
+$(C_BUILDDIR)/strings.o: src/strings.c charmap.txt Makefile include/strings.h
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/strings.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/strings.gen.s | $(AS) $(ASFLAGS) -o $@ -
@@ -7329,3 +7321,11 @@ $(C_BUILDDIR)/rtc.d: src/rtc.c Makefile charmap.txt | tools
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/rtc.d
+
+$(C_BUILDDIR)/strings.d: src/strings.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/strings.d
+
+$(C_BUILDDIR)/battle_interface.o: src/battle_interface.c include/strings.h

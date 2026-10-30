@@ -2880,3 +2880,13 @@ const u8 gText_UnionRoomChatKeyboard_Emoji9[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _(
 const u8 gText_UnionRoomChatKeyboard_Emoji10[] UNION_ROOM_CHAT_KEYBOARD_TEXT = _("{EMOJI_HIGHBAR}{UNDERSCORE}{EMOJI_SEMICOLON}:　");
 
 #undef UNION_ROOM_CHAT_KEYBOARD_TEXT
+
+#define STRINGS_HEALTHBOX_TEXT __attribute__((section(".rodata.strings_healthbox_text"), aligned(1)))
+
+const u8 gText_HealthboxNickname[] STRINGS_HEALTHBOX_TEXT = _("{HIGHLIGHT DARK_GRAY}");
+const u8 gText_EmptySpace2[] STRINGS_HEALTHBOX_TEXT = _("　");
+const u8 gText_HealthboxGender_Male[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAMIC_COLOR2}♂");
+const u8 gText_HealthboxGender_Female[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAMIC_COLOR1}♀");
+const u8 gText_HealthboxGender_None[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAMIC_COLOR2}");
+
+#undef STRINGS_HEALTHBOX_TEXT

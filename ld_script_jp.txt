@@ -10502,7 +10502,7 @@ SECTIONS {
         src/strings.o(.rodata.strings_shared_misc_text);
         src/strings.o(.rodata.strings_trainer_status_text);
         src/strings.o(.rodata.strings_contest_results);
-        src/data/text/region_texts108.o(.rodata);
+        src/strings.o(.rodata.strings_healthbox_text);
         src/strings.o(.rodata.strings_union_room_chat_keyboard);
         src/strings.o(.rodata.strings_chat_profile_text);
         src/strings.o(.rodata.strings_egg_hatch_text);
