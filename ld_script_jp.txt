@@ -9860,9 +9860,9 @@ SECTIONS {
         src/fldeff_escalator.o(.rodata.fldeff_escalator_mid57b);
         src/berry.o(.rodata.berry_mid57b_descriptions);
         src/berry.o(.rodata.berry_mid58_data);
-        src/script_menu.o(.rodata.script_menu_mid58_multichoice);
-        src/script_menu.o(.rodata.script_menu_mid58_std_strings);
-        src/script_menu.o(.rodata.script_menu_mid58_link_services);
+        src/script_menu.o(.rodata.script_menu_multichoice);
+        src/script_menu.o(.rodata.script_menu_std_strings);
+        src/script_menu.o(.rodata.script_menu_link_services);
         src/graphics.o(.rodata.graphics_naming_screen_jp_sprite_resources);
         src/graphics.o(.rodata.graphics_naming_screen_jp_sprite_padding);
         src/naming_screen.o(.rodata.graphics_naming_screen_jp_pc_icons);

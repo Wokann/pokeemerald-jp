@@ -1,5 +1,5 @@
 // Multichoice lists. JP omits the later Tag Match list absent from this ROM.
-#define SCRIPT_MENU_MULTICHOICE __attribute__((section(".rodata.script_menu_mid58_multichoice")))
+#define SCRIPT_MENU_MULTICHOICE __attribute__((section(".rodata.script_menu_multichoice")))
 
 SCRIPT_MENU_MULTICHOICE static const struct MenuAction MultichoiceList_BrineyOnDewford[] =
 {
@@ -896,7 +896,7 @@ SCRIPT_MENU_MULTICHOICE static const struct MultichoiceListStruct sMultichoiceLi
 #undef SCRIPT_MENU_MULTICHOICE
 
 // Standard strings used by script commands and TV reports.
-#define SCRIPT_MENU_STD_STRINGS __attribute__((section(".rodata.script_menu_mid58_std_strings")))
+#define SCRIPT_MENU_STD_STRINGS __attribute__((section(".rodata.script_menu_std_strings")))
 
 SCRIPT_MENU_STD_STRINGS const u8 *const gStdStrings[] = {
     [STDSTRING_COOL] = gText_Cool,
@@ -934,7 +934,7 @@ SCRIPT_MENU_STD_STRINGS const u8 *const gStdStrings[] = {
 #undef SCRIPT_MENU_STD_STRINGS
 
 // Link-service menus used by cable, wireless, and S.S. Tidal script commands.
-#define SCRIPT_MENU_LINK_SERVICES __attribute__((section(".rodata.script_menu_mid58_link_services")))
+#define SCRIPT_MENU_LINK_SERVICES __attribute__((section(".rodata.script_menu_link_services")))
 
 SCRIPT_MENU_LINK_SERVICES static const u8 sLinkServicesMultichoiceIds[] =
 {

@@ -20,11 +20,13 @@
 
 #include "data/script_menu.h"
 
-// Keep the existing JP RAM owners rather than defining new state here.
-extern u8 gUnknown_2039C30;
-extern u8 gUnknown_3001124[SSTIDAL_SELECTION_COUNT];
-#define sProcessInputDelay gUnknown_2039C30
-#define sLilycoveSSTidalSelections gUnknown_3001124
+// JP keeps the menu states in separate fixed RAM slots.
+#define SCRIPT_MENU_STATE(name) __attribute__((section(".bss." #name)))
+
+static SCRIPT_MENU_STATE(sProcessInputDelay) u8 sProcessInputDelay = 0;
+static SCRIPT_MENU_STATE(sLilycoveSSTidalSelections) u8 sLilycoveSSTidalSelections[SSTIDAL_SELECTION_COUNT] = {0};
+
+#undef SCRIPT_MENU_STATE
 
 // The JP menu APIs retain explicit spacing parameters.
 void sub_08197650(u8 windowId, bool8 copyToVram);
