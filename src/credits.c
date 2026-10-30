@@ -20,10 +20,10 @@ struct CreditsEntry
 void SpriteCB_CreditsMonBg(struct Sprite *sprite);
 
 CREDITS_STATIC_DATA
-static const u16 sCredits_Pal[] = INCBIN_U16("graphics/credits/credits.gbapal");
+static const u16 sCredits_Pal[] = INCGFX_U16("graphics/credits/credits.pal", ".gbapal");
 
 CREDITS_STATIC_DATA
-static const u32 sCreditsCopyrightEnd_Gfx[] = INCBIN_U32("graphics/credits/the_end_copyright.4bpp.lz");
+static const u32 sCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/the_end_copyright.png", ".4bpp.lz");
 
 CREDITS_STATIC_DATA
 static const u8 sTheEnd_LetterMap_T[] =
