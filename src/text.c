@@ -23,16 +23,16 @@ static u16 FontFunc_ShortCopy2(struct TextPrinter *);
 static u16 FontFunc_ShortCopy3(struct TextPrinter *);
 
 // JP-specific glyph decompressors (defined in text module / JP asm)
-extern struct TextPrinter sTempTextPrinter;
-extern struct TextPrinter sTextPrinters[WINDOWS_MAX];
-extern u16 sFontHalfRowLookupTable[0x51];
-extern u16 sLastTextBgColor;
-extern u16 sLastTextFgColor;
-extern u16 sLastTextShadowColor;
-extern const struct FontInfo *gFonts;
-extern bool8 gDisableTextPrinters;
-extern struct TextGlyph gCurGlyph;
-extern TextFlags gTextFlags;
+static struct TextPrinter sTempTextPrinter __attribute__((section(".bss.sTempTextPrinter"), used)) = {0};
+static struct TextPrinter sTextPrinters[WINDOWS_MAX] __attribute__((section(".bss.sTextPrinters"), used)) = {0};
+static u16 sFontHalfRowLookupTable[0x51] __attribute__((section(".bss.sFontHalfRowLookupTable"), used)) = {0};
+static u16 sLastTextBgColor __attribute__((section(".bss.sLastTextBgColor"), used)) = 0;
+static u16 sLastTextFgColor __attribute__((section(".bss.sLastTextFgColor"), used)) = 0;
+static u16 sLastTextShadowColor __attribute__((section(".bss.sLastTextShadowColor"), used)) = 0;
+const struct FontInfo *gFonts __attribute__((section(".bss.gFonts"), used)) = NULL;
+bool8 gDisableTextPrinters __attribute__((section(".bss.gDisableTextPrinters"), used)) = 0;
+struct TextGlyph gCurGlyph __attribute__((section(".bss.gCurGlyph"), used)) = {0};
+TextFlags gTextFlags __attribute__((section(".bss.gTextFlags"), used)) = {0};
 struct KeypadIcon
 {
     u16 tileOffset;
