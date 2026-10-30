@@ -20,7 +20,7 @@ struct RedbootReent
     struct RedbootStream *stderr;
 };
 
-extern struct RedbootReent *gUnknown_203CF1C;
+extern struct RedbootReent *_impure_ptr;
 extern void *gUnknown_3001AA4;
 extern void *gUnknown_3001AA8;
 extern void *gUnknown_3001AAC;
@@ -44,11 +44,11 @@ int sub_0829B7CC(void *fd)
 
 void *sub_0829B7EC(int fd)
 {
-    if (fd == gUnknown_203CF1C->stdin->fd)
+    if (fd == _impure_ptr->stdin->fd)
         return gUnknown_3001AA4;
-    if (fd == gUnknown_203CF1C->stdout->fd)
+    if (fd == _impure_ptr->stdout->fd)
         return gUnknown_3001AA8;
-    if (fd == gUnknown_203CF1C->stderr->fd)
+    if (fd == _impure_ptr->stderr->fd)
         return gUnknown_3001AAC;
     return (void *)(long)(fd - 0x20);
 }
@@ -751,7 +751,7 @@ int _close_r(void *ptr, int fd)
 
 int *__errno(void)
 {
-    return (int *)gUnknown_203CF1C;
+    return (int *)_impure_ptr;
 }
 
 int _fstat_r(void *ptr, int fd, void *st)

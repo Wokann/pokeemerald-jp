@@ -1185,7 +1185,7 @@ $(C_BUILDDIR)/field_player_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -
 # Match the official agbcc newlib build: each libc function is compiled
 # from its own newlib source with old_agbcc -O2 -fno-builtin.
 $(C_BUILDDIR)/libc/%.o: src/libc/%.c
-	@mkdir -p $(C_BUILDDIR)/libc
+	@mkdir -p $(dir $@)
 	@set -o pipefail; { cpp -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -P -x c $< | tools/agbcc/bin/old_agbcc -O2 -fno-builtin -ffunction-sections -o - -; } > $(C_BUILDDIR)/libc/$*.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/libc/$*.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/libc/$*.gen.s
@@ -7556,3 +7556,43 @@ $(C_BUILDDIR)/field_door.d: src/field_door.c Makefile charmap.txt | tools
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/field_door.d
+
+$(C_BUILDDIR)/libc/reent/impure.o: src/libc/reent/impure.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
+
+$(C_BUILDDIR)/libc/reent/impure.d: src/libc/reent/impure.c Makefile
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(C_BUILDDIR)/libc/reent/impure.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+-include $(C_BUILDDIR)/libc/reent/impure.d
+
+$(C_BUILDDIR)/libc/locale/locale.o: src/libc/locale/locale.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
+
+$(C_BUILDDIR)/libc/locale/locale.d: src/libc/locale/locale.c Makefile
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(C_BUILDDIR)/libc/locale/locale.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+-include $(C_BUILDDIR)/libc/locale/locale.d
+
+$(C_BUILDDIR)/libc/stdlib/mallocr.o: src/libc/stdlib/mallocr.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
+
+$(C_BUILDDIR)/libc/stdlib/mallocr.d: src/libc/stdlib/mallocr.c Makefile
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(C_BUILDDIR)/libc/stdlib/mallocr.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+-include $(C_BUILDDIR)/libc/stdlib/mallocr.d
+
+$(C_BUILDDIR)/libc/libc_rest_0.o: src/libc/libc_rest_0.c Makefile tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
+
+$(C_BUILDDIR)/libc/libc_rest_0.d: src/libc/libc_rest_0.c Makefile
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(C_BUILDDIR)/libc/libc_rest_0.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+-include $(C_BUILDDIR)/libc/libc_rest_0.d
+
+$(C_BUILDDIR)/libc/libc_rest_2.o: src/libc/libc_rest_2.c Makefile tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
+
+$(C_BUILDDIR)/libc/libc_rest_2.d: src/libc/libc_rest_2.c Makefile
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(C_BUILDDIR)/libc/libc_rest_2.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+-include $(C_BUILDDIR)/libc/libc_rest_2.d
