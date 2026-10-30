@@ -10327,6 +10327,9 @@ SECTIONS {
         src/field_specials.o(.rodata.sBattleFrontierTutor_WindowTemplate);
         src/field_specials.o(.rodata.sBattleFrontier_TutorMoveDescriptions1);
         src/field_specials.o(.rodata.sBattleFrontier_TutorMoveDescriptions2);
+        src/field_specials.o(.rodata.sDeoxysRockPalettes);
+        src/field_specials.o(.rodata.sDeoxysRockCoords);
+        src/field_specials.o(.rodata.sStoneMaxStepCounts);
         src/field_specials.o(.rodata.field_specials_data);
         src/field_specials.o(.rodata.field_specials_pokemon_centers_current_map);
         src/field_specials.o(.rodata.field_specials_fan_club_data);
