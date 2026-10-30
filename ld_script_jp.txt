@@ -9848,8 +9848,8 @@ SECTIONS {
         src/battle_anim_mon_movement.o(.rodata.battle_anim_mon_movement_templates);
         src/item.o(.rodata);
         src/contest.o(.rodata.contest_mid57b_graphics);
-        src/contest.o(.rodata.contest_mid57b_text_tables);
-        src/contest.o(.rodata.contest_mid57b_pre_ui);
+        src/contest.o(.rodata.contest_text_tables);
+        src/contest.o(.rodata.contest_result_text_tables);
         src/contest.o(.rodata.contest_mid57b_ui);
         src/contest.o(.rodata.contest_mid57b_default_winners);
         src/contest.o(.rodata.contest_mid57b_opponents);
