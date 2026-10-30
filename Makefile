@@ -1080,7 +1080,6 @@ $(C_BUILDDIR)/pokemon_summary_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-as
 $(C_BUILDDIR)/graphics.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_factory_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/menu.o: graphics/interface/std_menu.pal.gbapal
 $(C_BUILDDIR)/naming_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/pokedex.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/field_specials.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
@@ -1174,7 +1173,7 @@ $(C_BUILDDIR)/battle_message.o: CC1 = $(PREPROC) -i src/battle_message.c charmap
 $(C_BUILDDIR)/diploma.o: CC1 = $(PREPROC) -i src/diploma.c charmap.txt | $(CC)
 $(C_BUILDDIR)/landmark.o: CC1 = $(PREPROC) -i src/landmark.c charmap.txt | $(CC)
 $(C_BUILDDIR)/pokedex_area_region_map.o: CC1 = $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/pokedex_area_region_map.c charmap.txt | $(CC)
-$(C_BUILDDIR)/move_relearner.o: CC1 = $(PREPROC) -i src/move_relearner.c charmap.txt | $(CC)
+$(C_BUILDDIR)/move_relearner.o: CC1 = $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/move_relearner.c charmap.txt | $(CC)
 $(C_BUILDDIR)/pokeblock.o: CC1 = $(PREPROC) -i src/pokeblock.c charmap.txt | $(CC)
 $(C_BUILDDIR)/lilycove_lady.o: CC1 = $(PREPROC) -i src/lilycove_lady.c charmap.txt | $(CC)
 $(C_BUILDDIR)/apprentice.o: CC1 = $(PREPROC) -i src/apprentice.c charmap.txt | $(CC)
@@ -1629,7 +1628,6 @@ $(C_BUILDDIR)/pokemon_summary_screen.o: src/pokemon_summary_screen.c Makefile ch
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon_summary_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/pokemon_summary_screen.gen.s
 $(C_BUILDDIR)/graphics.o: src/graphics.c src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h \
-	graphics/interface/menu_info1.gbapal graphics/interface/menu_info2.gbapal graphics/interface/menu_info3.gbapal graphics/interface/menu_info.4bpp \
 	graphics/summary_screen/effect_battle.bin graphics/summary_screen/effect_contest.bin graphics/summary_screen/effect_cancel.bin \
 	graphics/battle_anims/sprites/flying_dirt.png.4bpp.lz graphics/battle_anims/sprites/flying_dirt.png.gbapal.lz \
 	graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz graphics/battle_anims/backgrounds/sandstorm_brew.png.4bpp.lz \
@@ -1937,9 +1935,13 @@ $(C_BUILDDIR)/pokemon_storage_system.o: src/pokemon_storage_system.c Makefile gr
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon_storage_system.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/pokemon_storage_system.gen.s
 
-$(C_BUILDDIR)/move_relearner.o: \
-	graphics/interface/ui_learn_move.4bpp \
-	graphics/interface/ui_learn_move.gbapal
+$(C_BUILDDIR)/move_relearner.d: src/move_relearner.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/move_relearner.d
+
+$(C_BUILDDIR)/move_relearner.o: Makefile charmap.txt
 
 $(C_BUILDDIR)/cable_car.o: src/cable_car.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
@@ -1959,11 +1961,9 @@ $(C_BUILDDIR)/field_region_map.o: src/field_region_map.c charmap.txt
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_region_map.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/field_region_map.gen.s
 
-$(C_BUILDDIR)/option_menu.o: src/option_menu.c charmap.txt \
-	graphics/interface/option_menu_text.gbapal \
-	graphics/interface/option_menu_equals_sign.4bpp
+$(C_BUILDDIR)/option_menu.o: src/option_menu.c charmap.txt Makefile
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/option_menu.gen.s
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/option_menu.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/option_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/option_menu.gen.s
 
@@ -7940,7 +7940,7 @@ $(C_BUILDDIR)/lilycove_lady.o: Makefile charmap.txt
 
 $(C_BUILDDIR)/option_menu.d: src/option_menu.c Makefile | tools
 	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/option_menu.d
 

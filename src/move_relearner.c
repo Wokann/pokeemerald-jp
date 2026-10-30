@@ -77,10 +77,8 @@ enum {
 #define MOVE_RELEARNER_STATIC_DATA __attribute__((section(".rodata.move_relearner_static_data")))
 
 // The UI art is byte-identical to pokeemerald's graphics/interface asset.
-// These remain global while the later JP ROM-resident SpriteSheet and
-// SpritePalette records refer to them from data_b2d_mid70.s.
-const u16 sUI_Pal[16] MOVE_RELEARNER_UI_DATA = INCBIN_U16("graphics/interface/ui_learn_move.gbapal");
-const u8 sUI_Tiles[0x180] MOVE_RELEARNER_UI_DATA = INCBIN_U8("graphics/interface/ui_learn_move.4bpp");
+const u16 sUI_Pal[16] MOVE_RELEARNER_UI_DATA = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
+const u8 sUI_Tiles[0x180] MOVE_RELEARNER_UI_DATA = INCGFX_U8("graphics/interface/ui_learn_move.png", ".4bpp");
 
 static const struct OamData sHeartSpriteOamData MOVE_RELEARNER_OAM_DATA =
 {

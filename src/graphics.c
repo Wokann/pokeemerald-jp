@@ -712,10 +712,10 @@ POKEDEX_SEARCH_MENU_GRAPHICS const u32 gPokedexSearchMenuHoenn_Tilemap[] = INCGF
 #define MENU_INFO_GRAPHICS __attribute__((section(".rodata.graphics_menu_info_resources"), aligned(1)))
 
 // JP menu-info graphics retain their localized icon widths and palette data.
-MENU_INFO_GRAPHICS const u16 gMenuInfoElements1_Pal[] = INCBIN_U16("graphics/interface/menu_info1.gbapal");
-MENU_INFO_GRAPHICS const u16 gMenuInfoElements2_Pal[] = INCBIN_U16("graphics/interface/menu_info2.gbapal");
-MENU_INFO_GRAPHICS const u16 gMenuInfoElements3_Pal[] = INCBIN_U16("graphics/interface/menu_info3.gbapal");
-MENU_INFO_GRAPHICS const u8 gMenuInfoElements_Gfx[] = INCBIN_U8("graphics/interface/menu_info.4bpp");
+MENU_INFO_GRAPHICS const u16 gMenuInfoElements1_Pal[] = INCGFX_U16("graphics/interface/menu_info1.pal", ".gbapal");
+MENU_INFO_GRAPHICS const u16 gMenuInfoElements2_Pal[] = INCGFX_U16("graphics/interface/menu_info2.pal", ".gbapal");
+MENU_INFO_GRAPHICS const u16 gMenuInfoElements3_Pal[] = INCGFX_U16("graphics/interface/menu_info3.pal", ".gbapal");
+MENU_INFO_GRAPHICS const u8 gMenuInfoElements_Gfx[] = INCGFX_U8("graphics/interface/menu_info.png", ".4bpp");
 
 #undef MENU_INFO_GRAPHICS
 
@@ -1134,8 +1134,8 @@ EASY_CHAT_BUTTON_WINDOW_GFX const u32 gEasyChatButtonWindow_Gfx[] = INCGFX_U32("
 
 #define SWAP_LINE_GRAPHICS __attribute__((section(".rodata.swap_line_graphics"), aligned(1)))
 
-SWAP_LINE_GRAPHICS const u32 gSwapLineGfx[] = INCBIN_U32("graphics/interface/swap_line.4bpp.lz");
-SWAP_LINE_GRAPHICS const u32 gSwapLinePal[] = INCBIN_U32("graphics/interface/swap_line.gbapal.lz");
+SWAP_LINE_GRAPHICS const u32 gSwapLineGfx[] = INCGFX_U32("graphics/interface/swap_line.png", ".4bpp.lz");
+SWAP_LINE_GRAPHICS const u32 gSwapLinePal[] = INCGFX_U32("graphics/interface/swap_line.png", ".gbapal.lz");
 
 #undef SWAP_LINE_GRAPHICS
 

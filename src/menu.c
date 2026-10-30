@@ -3,7 +3,7 @@
 
 #define MENU_STANDARD_PALETTE __attribute__((section(".rodata.menu_standard_palette")))
 
-MENU_STANDARD_PALETTE const u16 gStandardMenuPalette[] = INCBIN_U16("graphics/interface/std_menu.pal.gbapal");
+MENU_STANDARD_PALETTE const u16 gStandardMenuPalette[] = INCGFX_U16("graphics/interface/std_menu.pal", ".gbapal");
 
 #undef MENU_STANDARD_PALETTE
 
