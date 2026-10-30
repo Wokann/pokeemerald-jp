@@ -10,6 +10,8 @@
 #include "constants/field_weather.h"
 #include "decompress.h"
 #include "field_effect.h"
+#include "fldeff.h"
+#include "fldeff_misc.h"
 #include "field_weather.h"
 #include "malloc.h"
 #include "palette.h"
@@ -84,11 +86,6 @@ extern void SetWindowTemplateFields(struct WindowTemplate *template, u8 bg, u8 l
 extern void AddTextPrinterParameterized4(u8 windowId, u8 fontId, u8 left, u8 top, u8 letterSpacing, u8 lineSpacing, const u8 *color, s8 speed, const u8 *str);
 // JP: 0x0819844C = US static InitMenu (name kept to avoid clash with storage InitMenu)
 void sub_0819844C(u8 windowId, u8 fontId, u8 left, u8 top, u8 cursorHeight, u8 numChoices, u8 initialCursorPos, bool8 muteAPress);
-extern const struct
-{
-    const u8 *text;
-    TaskFunc func;
-} sCursorOptions[];
 #include "constants/items.h"
 #include "constants/item_effects.h"
 #include "constants/contest.h"
@@ -124,7 +121,6 @@ extern void AddTextPrinterParameterized3(u8 windowId, u8 fontId, u8 left, u8 top
 #define PARTY_LAYOUT_DATA(name) __attribute__((section(".rodata.party_menu_layouts." #name)))
 #define PARTY_ACTION_DATA(name) __attribute__((section(".rodata.party_menu_actions." #name)))
 #define PARTY_TMHM_DATA __attribute__((section(".rodata.party_menu_tmhm")))
-#include "data/party_menu.h"
 
 
 static void Task_ExitPartyMenu(u8 taskId);
@@ -149,9 +145,9 @@ extern const struct WindowTemplate sSinglePartyMenuWindowTemplate[];
 extern const struct WindowTemplate sDoublePartyMenuWindowTemplate[];
 extern const struct WindowTemplate sMultiPartyMenuWindowTemplate[];
 extern const struct WindowTemplate sShowcaseMultiPartyMenuWindowTemplate[];
-extern const struct WindowTemplate sCancelButtonWindowTemplate[];
-extern const struct WindowTemplate sMultiCancelButtonWindowTemplate[];
-extern const struct WindowTemplate sConfirmButtonWindowTemplate[];
+extern const struct WindowTemplate sCancelButtonWindowTemplate;
+extern const struct WindowTemplate sMultiCancelButtonWindowTemplate;
+extern const struct WindowTemplate sConfirmButtonWindowTemplate;
 extern const u8 gMenuText_Confirm[];
 extern const u16 gStandardMenuPalette[];
 static void Task_PrintAndWaitForText(u8 taskId);
@@ -172,8 +168,8 @@ u8 TrySetDiveWarp(void);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *xPtr, s16 *yPtr);
 s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
 extern const struct SpriteTemplate sSpriteTemplate_HeldItem;
-extern const struct CompressedSpriteSheet sSpriteSheet_HeldItem;
-extern const struct CompressedSpritePalette sSpritePalette_HeldItem;
+extern const struct SpriteSheet sSpriteSheet_HeldItem;
+extern const struct SpritePalette sSpritePalette_HeldItem;
 extern const u8 sMultiBattlePartnersPartyMask[];
 static void MoveCursorToConfirm(void);
 u8 GetMaxBattleEntries(void);
@@ -203,11 +199,6 @@ void sub_081245E8(u8 *dest, u8 regionMapSectionId); // GetMapNameGeneric
 struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
 void CB2_ReturnToField(void);
 int GetUnionRoomTradeMessageId(struct RfuGameCompatibilityData player, struct RfuGameCompatibilityData partner, u16 playerSpecies2, u16 partnerSpecies, u8 requestedType, u16 playerSpecies, bool8 isModernFatefulEncounter); // GetUnionRoomTradeMessageId
-extern const struct
-{
-    bool8 (*fieldMoveFunc)(void);
-    u8 msgId;
-} sFieldMoveCursorCallbacks[];
 extern const u8 *const sUnionRoomTradeMessages[];
 #define POCKETS_COUNT       5
 #define PYRAMIDBAG_LOC_PARTY 2 // JP enum order differs from US
@@ -341,8 +332,6 @@ static u8 GetPartySlotEntryStatus(s8 slotId);
 static void DisplayPartyPokemonDataToTeachMove(u8 slot, u16 item, u8 tutor);
 static void ShowOrHideHeldItemSprite(u16 item, struct PartyMenuBox *menuBox);
 
-extern const struct PartyMenuBoxInfoRects gUnknown_85E0F9C[];
-extern const u8 gUnknown_85E0FBC[][48];
 
 static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr);
 static bool8 IsSelectedMonNotEgg(u8 *slotPtr);
@@ -575,6 +564,43 @@ extern const u8 sSlotTilemap_MainNoHP[];
 extern const u8 sSlotTilemap_Wide[];
 extern const u8 sSlotTilemap_WideNoHP[];
 
+enum {
+    PARTY_BOX_LEFT_COLUMN,
+    PARTY_BOX_RIGHT_COLUMN,
+};
+
+enum {
+    TAG_POKEBALL = 1200,
+    TAG_POKEBALL_SMALL,
+    TAG_STATUS_ICONS,
+};
+
+#define TAG_HELD_ITEM 55120
+
+static void BlitBitmapToPartyWindow_LeftColumn(u8 windowId, u8 x, u8 y, u8 width, u8 height, bool8 hideHP);
+static void BlitBitmapToPartyWindow_RightColumn(u8 windowId, u8 x, u8 y, u8 width, u8 height, bool8 hideHP);
+static void CursorCb_Summary(u8 taskId);
+static void CursorCb_Switch(u8 taskId);
+static void CursorCb_Cancel1(u8 taskId);
+static void CursorCb_Item(u8 taskId);
+static void CursorCb_Give(u8 taskId);
+static void CursorCb_Mail(u8 taskId);
+static void CursorCb_Read(u8 taskId);
+static void CursorCb_TakeMail(u8 taskId);
+static void CursorCb_SendMon(u8 taskId);
+static void CursorCb_Enter(u8 taskId);
+static void CursorCb_NoEntry(u8 taskId);
+static void CursorCb_Store(u8 taskId);
+static void CursorCb_Register(u8 taskId);
+static void CursorCb_Trade1(u8 taskId);
+static void CursorCb_Trade2(u8 taskId);
+static bool8 SetUpFieldMove_Surf(void);
+static bool8 SetUpFieldMove_Fly(void);
+static bool8 SetUpFieldMove_Waterfall(void);
+static bool8 SetUpFieldMove_Dive(void);
+
+#include "data/party_menu.h"
+
 static void InitPartyMenu(u8 menuType, u8 layout, u8 partyAction, bool8 keepCursorPos, u8 messageId, TaskFunc task, MainCallback callback)
 {
     u16 i;
@@ -802,7 +828,6 @@ void reset_brm(void)
     sPartyBgGfxTilemap = NULL;
 }
 
-extern const struct BgTemplate gUnknown_85E0F70[];
 
 static bool8 AllocPartyMenuBg(void)
 {
@@ -813,7 +838,7 @@ static bool8 AllocPartyMenuBg(void)
 
     memset(*buf, 0, 0x800);
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, gUnknown_85E0F70, 3);
+    InitBgsFromTemplates(0, sPartyMenuBgTemplates, 3);
     SetBgTilemapBuffer(1, *buf);
     ResetAllBgsCoordinates();
     ScheduleBgCopyTilemapToVram(1);
@@ -902,8 +927,8 @@ static void InitPartyMenuBoxes(u8 layout)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        sPartyMenuBoxes[i].infoRects = &gUnknown_85E0F9C[0];
-        sPartyMenuBoxes[i].spriteCoords = &gUnknown_85E0FBC[layout][i * 8];
+        sPartyMenuBoxes[i].infoRects = &sPartyBoxInfoRects[PARTY_BOX_RIGHT_COLUMN];
+        sPartyMenuBoxes[i].spriteCoords = sPartyMenuSpriteCoords[layout][i];
         sPartyMenuBoxes[i].windowId = i;
         sPartyMenuBoxes[i].monSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].itemSpriteId = SPRITE_NONE;
@@ -911,12 +936,12 @@ static void InitPartyMenuBoxes(u8 layout)
         sPartyMenuBoxes[i].statusSpriteId = SPRITE_NONE;
     }
     // The first party mon goes in the left column
-    sPartyMenuBoxes[0].infoRects = &gUnknown_85E0F9C[-1];
+    sPartyMenuBoxes[0].infoRects = &sPartyBoxInfoRects[PARTY_BOX_LEFT_COLUMN];
 
     if (layout == PARTY_LAYOUT_MULTI_SHOWCASE)
-        sPartyMenuBoxes[3].infoRects = &gUnknown_85E0F9C[-1];
+        sPartyMenuBoxes[3].infoRects = &sPartyBoxInfoRects[PARTY_BOX_LEFT_COLUMN];
     else if (layout != PARTY_LAYOUT_SINGLE)
-        sPartyMenuBoxes[1].infoRects = &gUnknown_85E0F9C[-1];
+        sPartyMenuBoxes[1].infoRects = &sPartyBoxInfoRects[PARTY_BOX_LEFT_COLUMN];
 }
 
 static void RenderPartyMenuBox(u8 slot)

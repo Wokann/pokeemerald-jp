@@ -1,411 +1,1142 @@
-PARTY_LAYOUT_DATA(gUnknown_85E0F70) const u8 sPartyLayoutRaw_gUnknown_85E0F70[] = {
-    0xF0, 0x11, 0x00, 0x00, 0xE1, 0x21, 0x00, 0x00, 0xC2, 0x03, 0x00, 0x00, 0xF5, 0x22, 0x1B, 0x08,
-    0x20, 0x0B, 0x28, 0x0C, 0x20, 0x14, 0x20, 0x08, 0x40, 0x14, 0x08, 0x08, 0x10, 0x24, 0x18, 0x08,
-    0x28, 0x24, 0x18, 0x08, 0x18, 0x23, 0x30, 0x03, 0x10, 0x22, 0x40, 0x10,
+static PARTY_LAYOUT_DATA(sPartyMenuBgTemplates) const struct BgTemplate sPartyMenuBgTemplates[] =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0
+    },
+    {
+        .bg = 2,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 28,
+        .screenSize = 1,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    },
 };
-__asm__(".global gUnknown_85E0F70\n.set gUnknown_85E0F70, sPartyLayoutRaw_gUnknown_85E0F70");
-PARTY_LAYOUT_DATA(gUnknown_85E0F9C) const u8 sPartyLayoutRaw_gUnknown_85E0F9C[] = {
-    0x59, 0x23, 0x1B, 0x08, 0x20, 0x03, 0x28, 0x0C, 0x20, 0x0B, 0x20, 0x08, 0x40, 0x0B, 0x08, 0x08,
-    0x50, 0x0B, 0x18, 0x08, 0x68, 0x0B, 0x18, 0x08, 0x58, 0x0A, 0x30, 0x03, 0x50, 0x04, 0x40, 0x10,
-};
-__asm__(".global gUnknown_85E0F9C\n.set gUnknown_85E0F9C, sPartyLayoutRaw_gUnknown_85E0F9C");
-PARTY_LAYOUT_DATA(gUnknown_85E0FBC) const u8 sPartyLayoutRaw_gUnknown_85E0FBC[] = {
-    0x18, 0x28, 0x1C, 0x32, 0x38, 0x34, 0x10, 0x22, 0x70, 0x12, 0x74, 0x1C, 0x90, 0x1B, 0x66, 0x19,
-    0x70, 0x2A, 0x74, 0x34, 0x90, 0x33, 0x66, 0x31, 0x70, 0x42, 0x74, 0x4C, 0x90, 0x4B, 0x66, 0x49,
-    0x70, 0x5A, 0x74, 0x64, 0x90, 0x63, 0x66, 0x61, 0x70, 0x72, 0x74, 0x7C, 0x90, 0x7B, 0x66, 0x79,
-    0x18, 0x18, 0x1C, 0x22, 0x38, 0x24, 0x10, 0x12, 0x18, 0x50, 0x1C, 0x5A, 0x38, 0x5C, 0x10, 0x4A,
-    0x70, 0x12, 0x74, 0x1C, 0x90, 0x1B, 0x66, 0x19, 0x70, 0x32, 0x74, 0x3C, 0x90, 0x3B, 0x66, 0x39,
-    0x70, 0x52, 0x74, 0x5C, 0x90, 0x5B, 0x66, 0x59, 0x70, 0x72, 0x74, 0x7C, 0x90, 0x7B, 0x66, 0x79,
-    0x18, 0x18, 0x1C, 0x22, 0x38, 0x24, 0x10, 0x12, 0x18, 0x50, 0x1C, 0x5A, 0x38, 0x5C, 0x10, 0x4A,
-    0x70, 0x1A, 0x72, 0x24, 0x90, 0x23, 0x66, 0x21, 0x70, 0x32, 0x72, 0x3C, 0x90, 0x3B, 0x66, 0x39,
-    0x70, 0x52, 0x72, 0x5C, 0x90, 0x5B, 0x66, 0x59, 0x70, 0x6A, 0x72, 0x74, 0x90, 0x73, 0x66, 0x71,
-    0x18, 0x20, 0x1C, 0x2A, 0x38, 0x2C, 0x10, 0x1A, 0x70, 0x22, 0x72, 0x2C, 0x90, 0x2B, 0x66, 0x29,
-    0x70, 0x3A, 0x72, 0x44, 0x90, 0x43, 0x66, 0x41, 0x18, 0x68, 0x1C, 0x72, 0x38, 0x74, 0x10, 0x62,
-    0x70, 0x6A, 0x72, 0x74, 0x90, 0x73, 0x66, 0x71, 0x70, 0x82, 0x72, 0x8C, 0x90, 0x8B, 0x66, 0x89,
-};
-__asm__(".global gUnknown_85E0FBC\n.set gUnknown_85E0FBC, sPartyLayoutRaw_gUnknown_85E0FBC");
-PARTY_LAYOUT_DATA(sConfirmButton_Tilemap) const u8 sPartyLayoutRaw_sConfirmButton_Tilemap[] = {
-    0x1B, 0x10, 0x1C, 0x10, 0x1C, 0x10, 0x1C, 0x10, 0x1C, 0x10, 0x1C, 0x10, 0x1D, 0x10, 0x23, 0x10,
-    0x1C, 0x18, 0x1C, 0x18, 0x1C, 0x18, 0x1C, 0x18, 0x1C, 0x18, 0x24, 0x10,
-};
-__asm__(".global sConfirmButton_Tilemap\n.set sConfirmButton_Tilemap, sPartyLayoutRaw_sConfirmButton_Tilemap");
-PARTY_LAYOUT_DATA(sCancelButton_Tilemap) const u8 sPartyLayoutRaw_sCancelButton_Tilemap[] = {
-    0x0A, 0x10, 0x0B, 0x10, 0x0B, 0x10, 0x0B, 0x10, 0x0B, 0x10, 0x0B, 0x10, 0x0C, 0x10, 0x12, 0x10,
-    0x0B, 0x18, 0x0B, 0x18, 0x0B, 0x18, 0x0B, 0x18, 0x0B, 0x18, 0x13, 0x10,
-};
-__asm__(".global sCancelButton_Tilemap\n.set sCancelButton_Tilemap, sPartyLayoutRaw_sCancelButton_Tilemap");
-PARTY_LAYOUT_DATA(sFontColorTable) const u8 sPartyLayoutRaw_sFontColorTable[] = {
-    0x00, 0x03, 0x02, 0x00, 0x01, 0x06, 0x00, 0x0B, 0x0C, 0x01, 0x02, 0x03, 0x01, 0x08, 0x09, 0x00,
-    0x01, 0x02, 0x00, 0x00,
-};
-__asm__(".global sFontColorTable\n.set sFontColorTable, sPartyLayoutRaw_sFontColorTable");
-PARTY_LAYOUT_DATA(sSinglePartyMenuWindowTemplate) const u8 sPartyLayoutRaw_sSinglePartyMenuWindowTemplate[] = {
-    0x00, 0x01, 0x03, 0x0A, 0x07, 0x03, 0x63, 0x00, 0x00, 0x0C, 0x01, 0x12, 0x03, 0x04, 0xA9, 0x00,
-    0x00, 0x0C, 0x04, 0x12, 0x03, 0x05, 0xDF, 0x00, 0x00, 0x0C, 0x07, 0x12, 0x03, 0x06, 0x15, 0x01,
-    0x00, 0x0C, 0x0A, 0x12, 0x03, 0x07, 0x4B, 0x01, 0x00, 0x0C, 0x0D, 0x12, 0x03, 0x08, 0x81, 0x01,
-    0x02, 0x04, 0x0F, 0x16, 0x04, 0x0E, 0xDD, 0x01, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-__asm__(".global sSinglePartyMenuWindowTemplate\n.set sSinglePartyMenuWindowTemplate, sPartyLayoutRaw_sSinglePartyMenuWindowTemplate");
-PARTY_LAYOUT_DATA(sDoublePartyMenuWindowTemplate) const u8 sPartyLayoutRaw_sDoublePartyMenuWindowTemplate[] = {
-    0x00, 0x01, 0x01, 0x0A, 0x07, 0x03, 0x63, 0x00, 0x00, 0x01, 0x08, 0x0A, 0x07, 0x04, 0xA9, 0x00,
-    0x00, 0x0C, 0x01, 0x12, 0x03, 0x05, 0xEF, 0x00, 0x00, 0x0C, 0x05, 0x12, 0x03, 0x06, 0x25, 0x01,
-    0x00, 0x0C, 0x09, 0x12, 0x03, 0x07, 0x5B, 0x01, 0x00, 0x0C, 0x0D, 0x12, 0x03, 0x08, 0x91, 0x01,
-    0x02, 0x04, 0x0F, 0x16, 0x04, 0x0E, 0xDD, 0x01, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-__asm__(".global sDoublePartyMenuWindowTemplate\n.set sDoublePartyMenuWindowTemplate, sPartyLayoutRaw_sDoublePartyMenuWindowTemplate");
-PARTY_LAYOUT_DATA(sMultiPartyMenuWindowTemplate) const u8 sPartyLayoutRaw_sMultiPartyMenuWindowTemplate[] = {
-    0x00, 0x01, 0x01, 0x0A, 0x07, 0x03, 0x63, 0x00, 0x00, 0x01, 0x08, 0x0A, 0x07, 0x04, 0xA9, 0x00,
-    0x00, 0x0C, 0x02, 0x12, 0x03, 0x05, 0xEF, 0x00, 0x00, 0x0C, 0x05, 0x12, 0x03, 0x06, 0x25, 0x01,
-    0x00, 0x0C, 0x09, 0x12, 0x03, 0x07, 0x5B, 0x01, 0x00, 0x0C, 0x0C, 0x12, 0x03, 0x08, 0x91, 0x01,
-    0x02, 0x04, 0x0F, 0x16, 0x04, 0x0E, 0xDD, 0x01, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-__asm__(".global sMultiPartyMenuWindowTemplate\n.set sMultiPartyMenuWindowTemplate, sPartyLayoutRaw_sMultiPartyMenuWindowTemplate");
-PARTY_LAYOUT_DATA(sShowcaseMultiPartyMenuWindowTemplate) const u8 sPartyLayoutRaw_sShowcaseMultiPartyMenuWindowTemplate[] = {
-    0x00, 0x01, 0x02, 0x0A, 0x07, 0x03, 0x63, 0x00, 0x00, 0x0C, 0x03, 0x12, 0x03, 0x05, 0xA9, 0x00,
-    0x00, 0x0C, 0x06, 0x12, 0x03, 0x06, 0xDF, 0x00, 0x02, 0x01, 0x0B, 0x0A, 0x07, 0x04, 0x15, 0x01,
-    0x02, 0x0C, 0x0C, 0x12, 0x03, 0x07, 0x6B, 0x01, 0x02, 0x0C, 0x0F, 0x12, 0x03, 0x08, 0xA1, 0x01,
-    0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-__asm__(".global sShowcaseMultiPartyMenuWindowTemplate\n.set sShowcaseMultiPartyMenuWindowTemplate, sPartyLayoutRaw_sShowcaseMultiPartyMenuWindowTemplate");
-PARTY_LAYOUT_DATA(sCancelButtonWindowTemplate) const u8 sPartyLayoutRaw_sCancelButtonWindowTemplate[] = {
-    0x00, 0x18, 0x11, 0x06, 0x02, 0x03, 0xC7, 0x01,
-};
-__asm__(".global sCancelButtonWindowTemplate\n.set sCancelButtonWindowTemplate, sPartyLayoutRaw_sCancelButtonWindowTemplate");
-PARTY_LAYOUT_DATA(sMultiCancelButtonWindowTemplate) const u8 sPartyLayoutRaw_sMultiCancelButtonWindowTemplate[] = {
-    0x00, 0x18, 0x12, 0x05, 0x02, 0x03, 0xC7, 0x01,
-};
-__asm__(".global sMultiCancelButtonWindowTemplate\n.set sMultiCancelButtonWindowTemplate, sPartyLayoutRaw_sMultiCancelButtonWindowTemplate");
-PARTY_LAYOUT_DATA(sConfirmButtonWindowTemplate) const u8 sPartyLayoutRaw_sConfirmButtonWindowTemplate[] = {
-    0x00, 0x18, 0x10, 0x06, 0x02, 0x03, 0xD1, 0x01,
-};
-__asm__(".global sConfirmButtonWindowTemplate\n.set sConfirmButtonWindowTemplate, sPartyLayoutRaw_sConfirmButtonWindowTemplate");
-PARTY_LAYOUT_DATA(sDefaultPartyMsgWindowTemplate) const u8 sPartyLayoutRaw_sDefaultPartyMsgWindowTemplate[] = {
-    0x02, 0x01, 0x11, 0x15, 0x02, 0x0F, 0x35, 0x02,
-};
-__asm__(".global sDefaultPartyMsgWindowTemplate\n.set sDefaultPartyMsgWindowTemplate, sPartyLayoutRaw_sDefaultPartyMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sDoWhatWithMonMsgWindowTemplate) const u8 sPartyLayoutRaw_sDoWhatWithMonMsgWindowTemplate[] = {
-    0x02, 0x01, 0x11, 0x12, 0x02, 0x0F, 0x5F, 0x02,
-};
-__asm__(".global sDoWhatWithMonMsgWindowTemplate\n.set sDoWhatWithMonMsgWindowTemplate, sPartyLayoutRaw_sDoWhatWithMonMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sDoWhatWithItemMsgWindowTemplate) const u8 sPartyLayoutRaw_sDoWhatWithItemMsgWindowTemplate[] = {
-    0x02, 0x01, 0x11, 0x14, 0x02, 0x0F, 0x83, 0x02,
-};
-__asm__(".global sDoWhatWithItemMsgWindowTemplate\n.set sDoWhatWithItemMsgWindowTemplate, sPartyLayoutRaw_sDoWhatWithItemMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sDoWhatWithMailMsgWindowTemplate) const u8 sPartyLayoutRaw_sDoWhatWithMailMsgWindowTemplate[] = {
-    0x02, 0x01, 0x11, 0x12, 0x02, 0x0F, 0x83, 0x02,
-};
-__asm__(".global sDoWhatWithMailMsgWindowTemplate\n.set sDoWhatWithMailMsgWindowTemplate, sPartyLayoutRaw_sDoWhatWithMailMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sWhichMoveMsgWindowTemplate) const u8 sPartyLayoutRaw_sWhichMoveMsgWindowTemplate[] = {
-    0x02, 0x01, 0x11, 0x12, 0x02, 0x0F, 0x83, 0x02,
-};
-__asm__(".global sWhichMoveMsgWindowTemplate\n.set sWhichMoveMsgWindowTemplate, sPartyLayoutRaw_sWhichMoveMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sAlreadyHoldingOneMsgWindowTemplate) const u8 sPartyLayoutRaw_sAlreadyHoldingOneMsgWindowTemplate[] = {
-    0x02, 0x01, 0x0F, 0x14, 0x04, 0x0F, 0x83, 0x02,
-};
-__asm__(".global sAlreadyHoldingOneMsgWindowTemplate\n.set sAlreadyHoldingOneMsgWindowTemplate, sPartyLayoutRaw_sAlreadyHoldingOneMsgWindowTemplate");
-PARTY_LAYOUT_DATA(sItemGiveTakeWindowTemplate) const u8 sPartyLayoutRaw_sItemGiveTakeWindowTemplate[] = {
-    0x02, 0x17, 0x0D, 0x06, 0x06, 0x0E, 0x63, 0x03,
-};
-__asm__(".global sItemGiveTakeWindowTemplate\n.set sItemGiveTakeWindowTemplate, sPartyLayoutRaw_sItemGiveTakeWindowTemplate");
-PARTY_LAYOUT_DATA(sMailReadTakeWindowTemplate) const u8 sPartyLayoutRaw_sMailReadTakeWindowTemplate[] = {
-    0x02, 0x15, 0x0D, 0x08, 0x06, 0x0E, 0x63, 0x03,
-};
-__asm__(".global sMailReadTakeWindowTemplate\n.set sMailReadTakeWindowTemplate, sPartyLayoutRaw_sMailReadTakeWindowTemplate");
-PARTY_LAYOUT_DATA(sMoveSelectWindowTemplate) const u8 sPartyLayoutRaw_sMoveSelectWindowTemplate[] = {
-    0x02, 0x15, 0x0B, 0x08, 0x08, 0x0E, 0xD3, 0x02,
-};
-__asm__(".global sMoveSelectWindowTemplate\n.set sMoveSelectWindowTemplate, sPartyLayoutRaw_sMoveSelectWindowTemplate");
-PARTY_LAYOUT_DATA(sPartyMenuYesNoWindowTemplate) const u8 sPartyLayoutRaw_sPartyMenuYesNoWindowTemplate[] = {
-    0x02, 0x15, 0x09, 0x05, 0x04, 0x0E, 0xD3, 0x02,
-};
-__asm__(".global sPartyMenuYesNoWindowTemplate\n.set sPartyMenuYesNoWindowTemplate, sPartyLayoutRaw_sPartyMenuYesNoWindowTemplate");
-PARTY_LAYOUT_DATA(sLevelUpStatsWindowTemplate) const u8 sPartyLayoutRaw_sLevelUpStatsWindowTemplate[] = {
-    0x02, 0x13, 0x01, 0x0A, 0x0B, 0x0E, 0xD3, 0x02, 0x02, 0x04, 0x0F, 0x16, 0x04, 0x0E, 0xDD, 0x01,
-    0x02, 0x00, 0x0D, 0x13, 0x03, 0x0C, 0x63, 0x03,
-};
-__asm__(".global sLevelUpStatsWindowTemplate\n.set sLevelUpStatsWindowTemplate, sPartyLayoutRaw_sLevelUpStatsWindowTemplate");
-PARTY_LAYOUT_DATA(sSlotTilemap_Main) const u8 sPartyLayoutRaw_sSlotTilemap_Main[] = {
-    0x18, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x1A, 0x20, 0x21, 0x21, 0x21, 0x21, 0x21,
-    0x21, 0x21, 0x21, 0x22, 0x20, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x22, 0x20, 0x21,
-    0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x22, 0x28, 0x3B, 0x3C, 0x3A, 0x3A, 0x3A, 0x3A, 0x3A,
-    0x3A, 0x3D, 0x0F, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x11, 0x2E, 0x2F, 0x2F, 0x2F,
-    0x2F, 0x2F, 0x2F, 0x2F, 0x2F, 0x30,
-};
-__asm__(".global sSlotTilemap_Main\n.set sSlotTilemap_Main, sPartyLayoutRaw_sSlotTilemap_Main");
-PARTY_LAYOUT_DATA(sSlotTilemap_MainNoHP) const u8 sPartyLayoutRaw_sSlotTilemap_MainNoHP[] = {
-    0x18, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x1A, 0x20, 0x21, 0x21, 0x21, 0x21, 0x21,
-    0x21, 0x21, 0x21, 0x22, 0x20, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x22, 0x20, 0x21,
-    0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x22, 0x28, 0x29, 0x29, 0x29, 0x29, 0x29, 0x29, 0x29,
-    0x29, 0x2A, 0x0F, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x11, 0x2E, 0x2F, 0x2F, 0x2F,
-    0x2F, 0x2F, 0x2F, 0x2F, 0x2F, 0x30,
-};
-__asm__(".global sSlotTilemap_MainNoHP\n.set sSlotTilemap_MainNoHP, sPartyLayoutRaw_sSlotTilemap_MainNoHP");
-PARTY_LAYOUT_DATA(sSlotTilemap_Wide) const u8 sPartyLayoutRaw_sSlotTilemap_Wide[] = {
-    0x2B, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C,
-    0x2C, 0x2D, 0x31, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x34, 0x35, 0x33, 0x33, 0x33,
-    0x33, 0x33, 0x33, 0x36, 0x37, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38,
-    0x38, 0x38, 0x38, 0x38, 0x38, 0x39,
-};
-__asm__(".global sSlotTilemap_Wide\n.set sSlotTilemap_Wide, sPartyLayoutRaw_sSlotTilemap_Wide");
-PARTY_LAYOUT_DATA(sSlotTilemap_WideNoHP) const u8 sPartyLayoutRaw_sSlotTilemap_WideNoHP[] = {
-    0x2B, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C, 0x2C,
-    0x2C, 0x2D, 0x31, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21,
-    0x21, 0x21, 0x21, 0x32, 0x37, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38,
-    0x38, 0x38, 0x38, 0x38, 0x38, 0x39,
-};
-__asm__(".global sSlotTilemap_WideNoHP\n.set sSlotTilemap_WideNoHP, sPartyLayoutRaw_sSlotTilemap_WideNoHP");
-PARTY_LAYOUT_DATA(sSlotTilemap_WideEmpty) const u8 sPartyLayoutRaw_sSlotTilemap_WideEmpty[] = {
-    0x15, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16,
-    0x16, 0x17, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x1F, 0x25, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26, 0x26,
-    0x26, 0x26, 0x26, 0x26, 0x26, 0x27,
-};
-__asm__(".global sSlotTilemap_WideEmpty\n.set sSlotTilemap_WideEmpty, sPartyLayoutRaw_sSlotTilemap_WideEmpty");
-PARTY_LAYOUT_DATA(sGenderPalOffsets) const u8 sPartyLayoutRaw_sGenderPalOffsets[] = {
-    0x0B, 0x0C,
-};
-__asm__(".global sGenderPalOffsets\n.set sGenderPalOffsets, sPartyLayoutRaw_sGenderPalOffsets");
-PARTY_LAYOUT_DATA(sHPBarPalOffsets) const u8 sPartyLayoutRaw_sHPBarPalOffsets[] = {
-    0x09, 0x0A,
-};
-__asm__(".global sHPBarPalOffsets\n.set sHPBarPalOffsets, sPartyLayoutRaw_sHPBarPalOffsets");
-PARTY_LAYOUT_DATA(sPartyBoxPalOffsets1) const u8 sPartyLayoutRaw_sPartyBoxPalOffsets1[] = {
-    0x04, 0x05, 0x06,
-};
-__asm__(".global sPartyBoxPalOffsets1\n.set sPartyBoxPalOffsets1, sPartyLayoutRaw_sPartyBoxPalOffsets1");
-PARTY_LAYOUT_DATA(sPartyBoxPalOffsets2) const u8 sPartyLayoutRaw_sPartyBoxPalOffsets2[] = {
-    0x01, 0x07, 0x08,
-};
-__asm__(".global sPartyBoxPalOffsets2\n.set sPartyBoxPalOffsets2, sPartyLayoutRaw_sPartyBoxPalOffsets2");
-PARTY_LAYOUT_DATA(sPartyBoxNoMonPalOffsets) const u8 sPartyLayoutRaw_sPartyBoxNoMonPalOffsets[] = {
-    0x01, 0x0B, 0x0C,
-};
-__asm__(".global sPartyBoxNoMonPalOffsets\n.set sPartyBoxNoMonPalOffsets, sPartyLayoutRaw_sPartyBoxNoMonPalOffsets");
-PARTY_LAYOUT_DATA(sGenderMalePalIds) const u8 sPartyLayoutRaw_sGenderMalePalIds[] = {
-    0x3B, 0x3C,
-};
-__asm__(".global sGenderMalePalIds\n.set sGenderMalePalIds, sPartyLayoutRaw_sGenderMalePalIds");
-PARTY_LAYOUT_DATA(sGenderFemalePalIds) const u8 sPartyLayoutRaw_sGenderFemalePalIds[] = {
-    0x4B, 0x4C,
-};
-__asm__(".global sGenderFemalePalIds\n.set sGenderFemalePalIds, sPartyLayoutRaw_sGenderFemalePalIds");
-PARTY_LAYOUT_DATA(sHPBarGreenPalIds) const u8 sPartyLayoutRaw_sHPBarGreenPalIds[] = {
-    0x39, 0x3A,
-};
-__asm__(".global sHPBarGreenPalIds\n.set sHPBarGreenPalIds, sPartyLayoutRaw_sHPBarGreenPalIds");
-PARTY_LAYOUT_DATA(sHPBarYellowPalIds) const u8 sPartyLayoutRaw_sHPBarYellowPalIds[] = {
-    0x49, 0x4A,
-};
-__asm__(".global sHPBarYellowPalIds\n.set sHPBarYellowPalIds, sPartyLayoutRaw_sHPBarYellowPalIds");
-PARTY_LAYOUT_DATA(sHPBarRedPalIds) const u8 sPartyLayoutRaw_sHPBarRedPalIds[] = {
-    0x59, 0x5A,
-};
-__asm__(".global sHPBarRedPalIds\n.set sHPBarRedPalIds, sPartyLayoutRaw_sHPBarRedPalIds");
-PARTY_LAYOUT_DATA(sPartyBoxEmptySlotPalIds1) const u8 sPartyLayoutRaw_sPartyBoxEmptySlotPalIds1[] = {
-    0x34, 0x35, 0x36,
-};
-__asm__(".global sPartyBoxEmptySlotPalIds1\n.set sPartyBoxEmptySlotPalIds1, sPartyLayoutRaw_sPartyBoxEmptySlotPalIds1");
-PARTY_LAYOUT_DATA(sPartyBoxMultiPalIds1) const u8 sPartyLayoutRaw_sPartyBoxMultiPalIds1[] = {
-    0x44, 0x45, 0x46,
-};
-__asm__(".global sPartyBoxMultiPalIds1\n.set sPartyBoxMultiPalIds1, sPartyLayoutRaw_sPartyBoxMultiPalIds1");
-PARTY_LAYOUT_DATA(sPartyBoxFaintedPalIds1) const u8 sPartyLayoutRaw_sPartyBoxFaintedPalIds1[] = {
-    0x54, 0x55, 0x56,
-};
-__asm__(".global sPartyBoxFaintedPalIds1\n.set sPartyBoxFaintedPalIds1, sPartyLayoutRaw_sPartyBoxFaintedPalIds1");
-PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionPalIds1) const u8 sPartyLayoutRaw_sPartyBoxCurrSelectionPalIds1[] = {
-    0x74, 0x75, 0x76,
-};
-__asm__(".global sPartyBoxCurrSelectionPalIds1\n.set sPartyBoxCurrSelectionPalIds1, sPartyLayoutRaw_sPartyBoxCurrSelectionPalIds1");
-PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionMultiPalIds) const u8 sPartyLayoutRaw_sPartyBoxCurrSelectionMultiPalIds[] = {
-    0x84, 0x85, 0x86,
-};
-__asm__(".global sPartyBoxCurrSelectionMultiPalIds\n.set sPartyBoxCurrSelectionMultiPalIds, sPartyLayoutRaw_sPartyBoxCurrSelectionMultiPalIds");
-PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionFaintedPalIds) const u8 sPartyLayoutRaw_sPartyBoxCurrSelectionFaintedPalIds[] = {
-    0x94, 0x95, 0x96,
-};
-__asm__(".global sPartyBoxCurrSelectionFaintedPalIds\n.set sPartyBoxCurrSelectionFaintedPalIds, sPartyLayoutRaw_sPartyBoxCurrSelectionFaintedPalIds");
-PARTY_LAYOUT_DATA(sPartyBoxSelectedForActionPalIds1) const u8 sPartyLayoutRaw_sPartyBoxSelectedForActionPalIds1[] = {
-    0x64, 0x65, 0x66,
-};
-__asm__(".global sPartyBoxSelectedForActionPalIds1\n.set sPartyBoxSelectedForActionPalIds1, sPartyLayoutRaw_sPartyBoxSelectedForActionPalIds1");
-PARTY_LAYOUT_DATA(sPartyBoxEmptySlotPalIds2) const u8 sPartyLayoutRaw_sPartyBoxEmptySlotPalIds2[] = {
-    0x31, 0x37, 0x38,
-};
-__asm__(".global sPartyBoxEmptySlotPalIds2\n.set sPartyBoxEmptySlotPalIds2, sPartyLayoutRaw_sPartyBoxEmptySlotPalIds2");
-PARTY_LAYOUT_DATA(sPartyBoxMultiPalIds2) const u8 sPartyLayoutRaw_sPartyBoxMultiPalIds2[] = {
-    0x41, 0x47, 0x48,
-};
-__asm__(".global sPartyBoxMultiPalIds2\n.set sPartyBoxMultiPalIds2, sPartyLayoutRaw_sPartyBoxMultiPalIds2");
-PARTY_LAYOUT_DATA(sPartyBoxFaintedPalIds2) const u8 sPartyLayoutRaw_sPartyBoxFaintedPalIds2[] = {
-    0x51, 0x57, 0x58,
-};
-__asm__(".global sPartyBoxFaintedPalIds2\n.set sPartyBoxFaintedPalIds2, sPartyLayoutRaw_sPartyBoxFaintedPalIds2");
-PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionPalIds2) const u8 sPartyLayoutRaw_sPartyBoxCurrSelectionPalIds2[] = {
-    0x61, 0x67, 0x68,
-};
-__asm__(".global sPartyBoxCurrSelectionPalIds2\n.set sPartyBoxCurrSelectionPalIds2, sPartyLayoutRaw_sPartyBoxCurrSelectionPalIds2");
-PARTY_LAYOUT_DATA(sPartyBoxSelectedForActionPalIds2) const u8 sPartyLayoutRaw_sPartyBoxSelectedForActionPalIds2[] = {
-    0xA1, 0xA7, 0xA8,
-};
-__asm__(".global sPartyBoxSelectedForActionPalIds2\n.set sPartyBoxSelectedForActionPalIds2, sPartyLayoutRaw_sPartyBoxSelectedForActionPalIds2");
-PARTY_LAYOUT_DATA(sPartyBoxNoMonPalIds) const u8 sPartyLayoutRaw_sPartyBoxNoMonPalIds[] = {
-    0x11, 0x1B, 0x1C,
-};
-__asm__(".global sPartyBoxNoMonPalIds\n.set sPartyBoxNoMonPalIds, sPartyLayoutRaw_sPartyBoxNoMonPalIds");
 
-PARTY_ACTION_DATA(sActionStringTable) const u8 sPartyActionRaw_sActionStringTable[] = {
-    0x36, 0xA0, 0x5C, 0x08, 0x59, 0xA1, 0x5C, 0x08, 0x69, 0xA1, 0x5C, 0x08, 0x46, 0xA0, 0x5C, 0x08,
-    0x53, 0xA0, 0x5C, 0x08, 0x63, 0xA0, 0x5C, 0x08, 0x73, 0xA0, 0x5C, 0x08, 0x8D, 0xA0, 0x5C, 0x08,
-    0x9B, 0xA0, 0x5C, 0x08, 0xA6, 0xA0, 0x5C, 0x08, 0x3D, 0xA1, 0x5C, 0x08, 0x79, 0xA1, 0x5C, 0x08,
-    0x88, 0xA1, 0x5C, 0x08, 0xB5, 0xA0, 0x5C, 0x08, 0xE4, 0xA0, 0x5C, 0x08, 0xF2, 0xA0, 0x5C, 0x08,
-    0x02, 0xA1, 0x5C, 0x08, 0x11, 0xA1, 0x5C, 0x08, 0x1F, 0xA1, 0x5C, 0x08, 0x2E, 0xA1, 0x5C, 0x08,
-    0xD0, 0x93, 0x5C, 0x08, 0x83, 0xA0, 0x5C, 0x08, 0xC1, 0xA0, 0x5C, 0x08, 0xCD, 0xA0, 0x5C, 0x08,
-    0xD6, 0xA0, 0x5C, 0x08, 0x4C, 0xA1, 0x5C, 0x08, 0x95, 0xA1, 0x5C, 0x08,
+static PARTY_LAYOUT_DATA(sPartyBoxInfoRects) const struct PartyMenuBoxInfoRects sPartyBoxInfoRects[] =
+{
+    [PARTY_BOX_LEFT_COLUMN] =
+    {
+        BlitBitmapToPartyWindow_LeftColumn,
+        {
+            32, 11, 40, 12, // Nickname
+            32, 20, 32,  8, // Level
+            64, 20,  8,  8, // Gender
+            16, 36, 24,  8, // HP
+            40, 36, 24,  8, // Max HP
+            24, 35, 48,  3, // HP bar
+        },
+        16, 34, 64, 16, // Description text
+    },
+    [PARTY_BOX_RIGHT_COLUMN] =
+    {
+        BlitBitmapToPartyWindow_RightColumn,
+        {
+            32,  3, 40, 12, // Nickname
+            32, 11, 32,  8, // Level
+            64, 11,  8,  8, // Gender
+            80, 11, 24,  8, // HP
+            104, 11, 24,  8, // Max HP
+            88, 10, 48,  3, // HP bar
+        },
+        80, 4, 64, 16, // Description text
+    },
 };
-__asm__(".global sActionStringTable\n.set sActionStringTable, sPartyActionRaw_sActionStringTable");
-PARTY_ACTION_DATA(sDescriptionStringTable) const u8 sPartyActionRaw_sDescriptionStringTable[] = {
-    0xA4, 0xA1, 0x5C, 0x08, 0xAB, 0xA1, 0x5C, 0x08, 0xB2, 0xA1, 0x5C, 0x08, 0xB8, 0xA1, 0x5C, 0x08,
-    0xBD, 0xA1, 0x5C, 0x08, 0xF5, 0xA1, 0x5C, 0x08, 0xC3, 0xA1, 0x5C, 0x08, 0xC9, 0xA1, 0x5C, 0x08,
-    0xD0, 0xA1, 0x5C, 0x08, 0xD8, 0xA1, 0x5C, 0x08, 0xE0, 0xA1, 0x5C, 0x08, 0xE8, 0xA1, 0x5C, 0x08,
-    0xEE, 0xA1, 0x5C, 0x08, 0x08, 0x01, 0x51, 0x01, 0x60, 0x01, 0x5B, 0x01, 0x2E, 0x00, 0x5C, 0x00,
-    0x02, 0x01, 0x53, 0x01, 0x4B, 0x01, 0xED, 0x00, 0xF1, 0x00, 0x0D, 0x01, 0x3A, 0x00, 0x3B, 0x00,
-    0x3F, 0x00, 0x71, 0x00, 0xB6, 0x00, 0xF0, 0x00, 0xCA, 0x00, 0xDB, 0x00, 0xDA, 0x00, 0x4C, 0x00,
-    0xE7, 0x00, 0x55, 0x00, 0x57, 0x00, 0x59, 0x00, 0xD8, 0x00, 0x5B, 0x00, 0x5E, 0x00, 0xF7, 0x00,
-    0x18, 0x01, 0x68, 0x00, 0x73, 0x00, 0x5F, 0x01, 0x35, 0x00, 0xBC, 0x00, 0xC9, 0x00, 0x7E, 0x00,
-    0x3D, 0x01, 0x4C, 0x01, 0x03, 0x01, 0x07, 0x01, 0x22, 0x01, 0x9C, 0x00, 0xD5, 0x00, 0xA8, 0x00,
-    0xD3, 0x00, 0x1D, 0x01, 0x21, 0x01, 0x3B, 0x01, 0x0F, 0x00, 0x13, 0x00, 0x39, 0x00, 0x46, 0x00,
-    0x94, 0x00, 0xF9, 0x00, 0x7F, 0x00, 0x23, 0x01,
+
+static PARTY_LAYOUT_DATA(sPartyMenuSpriteCoords) const u8 sPartyMenuSpriteCoords[PARTY_LAYOUT_COUNT][PARTY_SIZE][4 * 2] =
+{
+    [PARTY_LAYOUT_SINGLE] =
+    {
+        { 24,  40,  28,  50,  56,  52,  16,  34},
+        {112,  18, 116,  28, 144,  27, 102,  25},
+        {112,  42, 116,  52, 144,  51, 102,  49},
+        {112,  66, 116,  76, 144,  75, 102,  73},
+        {112,  90, 116, 100, 144,  99, 102,  97},
+        {112, 114, 116, 124, 144, 123, 102, 121},
+    },
+    [PARTY_LAYOUT_DOUBLE] =
+    {
+        { 24,  24,  28,  34,  56,  36,  16,  18},
+        { 24,  80,  28,  90,  56,  92,  16,  74},
+        {112,  18, 116,  28, 144,  27, 102,  25},
+        {112,  50, 116,  60, 144,  59, 102,  57},
+        {112,  82, 116,  92, 144,  91, 102,  89},
+        {112, 114, 116, 124, 144, 123, 102, 121},
+    },
+    [PARTY_LAYOUT_MULTI] =
+    {
+        { 24,  24,  28,  34,  56,  36,  16,  18},
+        { 24,  80,  28,  90,  56,  92,  16,  74},
+        {112,  26, 114,  36, 144,  35, 102,  33},
+        {112,  50, 114,  60, 144,  59, 102,  57},
+        {112,  82, 114,  92, 144,  91, 102,  89},
+        {112, 106, 114, 116, 144, 115, 102, 113},
+    },
+    [PARTY_LAYOUT_MULTI_SHOWCASE] =
+    {
+        { 24,  32,  28,  42,  56,  44,  16,  26},
+        {112,  34, 114,  44, 144,  43, 102,  41},
+        {112,  58, 114,  68, 144,  67, 102,  65},
+        { 24, 104,  28, 114,  56, 116,  16,  98},
+        {112, 106, 114, 116, 144, 115, 102, 113},
+        {112, 130, 114, 140, 144, 139, 102, 137},
+    },
 };
-__asm__(".global sDescriptionStringTable\n.set sDescriptionStringTable, sPartyActionRaw_sDescriptionStringTable");
-PARTY_ACTION_DATA(sCursorOptions) const u8 sPartyActionRaw_sCursorOptions[] = {
-    0xB5, 0x9A, 0x5C, 0x08, 0x9D, 0x34, 0x1B, 0x08, 0xAF, 0x9A, 0x5C, 0x08, 0x7D, 0x35, 0x1B, 0x08,
-    0xC8, 0x93, 0x5C, 0x08, 0x75, 0x3D, 0x1B, 0x08, 0xD7, 0x93, 0x5C, 0x08, 0xD5, 0x3D, 0x1B, 0x08,
-    0xB0, 0x93, 0x5C, 0x08, 0x39, 0x3E, 0x1B, 0x08, 0xE0, 0x93, 0x5C, 0x08, 0xC5, 0x43, 0x1B, 0x08,
-    0xDC, 0x93, 0x5C, 0x08, 0xA9, 0x46, 0x1B, 0x08, 0xD0, 0x9A, 0x5C, 0x08, 0xC1, 0x47, 0x1B, 0x08,
-    0xD8, 0x9A, 0x5C, 0x08, 0x0D, 0x47, 0x1B, 0x08, 0xC8, 0x93, 0x5C, 0x08, 0x19, 0x4A, 0x1B, 0x08,
-    0xA1, 0x9A, 0x5C, 0x08, 0xCD, 0x4A, 0x1B, 0x08, 0xA7, 0x9A, 0x5C, 0x08, 0xCD, 0x4A, 0x1B, 0x08,
-    0xC3, 0x9A, 0x5C, 0x08, 0x2D, 0x4B, 0x1B, 0x08, 0xC9, 0x9A, 0x5C, 0x08, 0x49, 0x4C, 0x1B, 0x08,
-    0xE5, 0x93, 0x5C, 0x08, 0x4D, 0x4D, 0x1B, 0x08, 0x68, 0xA3, 0x5C, 0x08, 0x69, 0x4D, 0x1B, 0x08,
-    0xE0, 0x9A, 0x5C, 0x08, 0x75, 0x4E, 0x1B, 0x08, 0xE0, 0x9A, 0x5C, 0x08, 0x85, 0x4F, 0x1B, 0x08,
-    0xA7, 0x93, 0x5C, 0x08, 0x81, 0x44, 0x1B, 0x08, 0x3C, 0xAD, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0x64, 0xB1, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0x8C, 0xB4, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0xF4, 0xAE, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0x8C, 0xAE, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0x5C, 0xAD, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0xDC, 0xB5, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0xBC, 0xB0, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0xE4, 0xAF, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0x9C, 0xAF, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0xD4, 0xB5, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0x44, 0xB3, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0xFC, 0xB0, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08,
-    0xF4, 0xB3, 0x2E, 0x08, 0x11, 0x51, 0x1B, 0x08, 0x00, 0x01, 0x02, 0x0A, 0x00, 0x02, 0x0B, 0x00,
-    0x02, 0x00, 0x02, 0x0C, 0x00, 0x02, 0x0D, 0x00, 0x02, 0x0E, 0x00, 0x02, 0x04, 0x05, 0x09, 0x08,
-    0x07, 0x09, 0x0F, 0x00, 0x02, 0x10, 0x00, 0x02, 0x11, 0x00, 0x02, 0x05, 0x12, 0x02, 0x00, 0x00,
+
+PARTY_LAYOUT_DATA(sConfirmButton_Tilemap) const u32 sConfirmButton_Tilemap[] = INCBIN_U32("graphics/party_menu/confirm_button.bin");
+
+PARTY_LAYOUT_DATA(sCancelButton_Tilemap) const u32 sCancelButton_Tilemap[] = INCBIN_U32("graphics/party_menu/cancel_button.bin");
+
+PARTY_LAYOUT_DATA(sFontColorTable) const u8 sFontColorTable[][3] =
+{
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_DARK_GRAY},  // Default
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_GREEN},      // Unused
+    {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_2,  TEXT_DYNAMIC_COLOR_3},  // Gender symbol
+    {TEXT_COLOR_WHITE,       TEXT_COLOR_DARK_GRAY,  TEXT_COLOR_LIGHT_GRAY}, // Selection actions
+    {TEXT_COLOR_WHITE,       TEXT_COLOR_BLUE,       TEXT_COLOR_LIGHT_BLUE}, // Field moves
+    {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_DARK_GRAY},  // Unused
 };
-__asm__(".global sCursorOptions\n.set sCursorOptions, sPartyActionRaw_sCursorOptions");
-PARTY_ACTION_DATA(sPartyMenuActions) const u8 sPartyActionRaw_sPartyMenuActions[] = {
-    0x00, 0x00, 0x00, 0x00, 0xC8, 0x15, 0x5E, 0x08, 0xCB, 0x15, 0x5E, 0x08, 0xCE, 0x15, 0x5E, 0x08,
-    0xD3, 0x15, 0x5E, 0x08, 0xD6, 0x15, 0x5E, 0x08, 0xD9, 0x15, 0x5E, 0x08, 0xD1, 0x15, 0x5E, 0x08,
-    0xDC, 0x15, 0x5E, 0x08, 0xDF, 0x15, 0x5E, 0x08, 0xE2, 0x15, 0x5E, 0x08, 0xE5, 0x15, 0x5E, 0x08,
-    0xE8, 0x15, 0x5E, 0x08, 0xEB, 0x15, 0x5E, 0x08,
+
+PARTY_LAYOUT_DATA(sSinglePartyMenuWindowTemplate) const struct WindowTemplate sSinglePartyMenuWindowTemplate[] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 3,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 3,
+        .baseBlock = 0x63,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 1,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 4,
+        .baseBlock = 0xa9,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 4,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 5,
+        .baseBlock = 0xdf,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 7,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 6,
+        .baseBlock = 0x115,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 10,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 7,
+        .baseBlock = 0x14b,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 13,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 8,
+        .baseBlock = 0x181,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 14,
+        .baseBlock = 0x1dd,
+    },
+    DUMMY_WIN_TEMPLATE,
 };
-__asm__(".global sPartyMenuActions\n.set sPartyMenuActions, sPartyActionRaw_sPartyMenuActions");
-PARTY_ACTION_DATA(sPartyMenuActionCounts) const u8 sPartyActionRaw_sPartyMenuActionCounts[] = {
-    0x00, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+
+PARTY_LAYOUT_DATA(sDoublePartyMenuWindowTemplate) const struct WindowTemplate sDoublePartyMenuWindowTemplate[] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 3,
+        .baseBlock = 0x63,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 8,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 4,
+        .baseBlock = 0xa9,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 1,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 5,
+        .baseBlock = 0xef,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 5,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 6,
+        .baseBlock = 0x125,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 9,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 7,
+        .baseBlock = 0x15b,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 13,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 8,
+        .baseBlock = 0x191,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 14,
+        .baseBlock = 0x1dd,
+    },
+    DUMMY_WIN_TEMPLATE,
 };
-__asm__(".global sPartyMenuActionCounts\n.set sPartyMenuActionCounts, sPartyActionRaw_sPartyMenuActionCounts");
-PARTY_ACTION_DATA(sFieldMoves) const u8 sPartyActionRaw_sFieldMoves[] = {
-    0x0F, 0x00, 0x94, 0x00, 0xF9, 0x00, 0x46, 0x00, 0x39, 0x00, 0x13, 0x00, 0x23, 0x01, 0x7F, 0x00,
-    0x64, 0x00, 0x5B, 0x00, 0x22, 0x01, 0xD0, 0x00, 0x87, 0x00, 0xE6, 0x00, 0x0E, 0x00,
+
+PARTY_LAYOUT_DATA(sMultiPartyMenuWindowTemplate) const struct WindowTemplate sMultiPartyMenuWindowTemplate[] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 3,
+        .baseBlock = 0x63,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 8,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 4,
+        .baseBlock = 0xa9,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 2,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 5,
+        .baseBlock = 0xef,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 5,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 6,
+        .baseBlock = 0x125,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 9,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 7,
+        .baseBlock = 0x15b,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 12,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 8,
+        .baseBlock = 0x191,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 14,
+        .baseBlock = 0x1dd,
+    },
+    DUMMY_WIN_TEMPLATE,
 };
-__asm__(".global sFieldMoves\n.set sFieldMoves, sPartyActionRaw_sFieldMoves");
-PARTY_ACTION_DATA(sFieldMoveCursorCallbacks) const u8 sPartyActionRaw_sFieldMoveCursorCallbacks[] = {
-    0xB9, 0x2F, 0x0D, 0x08, 0x07, 0x00, 0x00, 0x00, 0x6D, 0x71, 0x13, 0x08, 0x0D, 0x00, 0x00, 0x00,
-    0xA9, 0x56, 0x13, 0x08, 0x0D, 0x00, 0x00, 0x00, 0x85, 0x5E, 0x14, 0x08, 0x0D, 0x00, 0x00, 0x00,
-    0xC1, 0x54, 0x1B, 0x08, 0x08, 0x00, 0x00, 0x00, 0x25, 0x55, 0x1B, 0x08, 0x0D, 0x00, 0x00, 0x00,
-    0x15, 0x56, 0x1B, 0x08, 0x0D, 0x00, 0x00, 0x00, 0x91, 0x55, 0x1B, 0x08, 0x0D, 0x00, 0x00, 0x00,
-    0x69, 0xC7, 0x17, 0x08, 0x0D, 0x00, 0x00, 0x00, 0x81, 0x57, 0x13, 0x08, 0x0D, 0x00, 0x00, 0x00,
-    0x75, 0xA8, 0x0F, 0x08, 0x0D, 0x00, 0x00, 0x00, 0x0D, 0x14, 0x16, 0x08, 0x10, 0x00, 0x00, 0x00,
-    0x0D, 0x14, 0x16, 0x08, 0x10, 0x00, 0x00, 0x00, 0x2D, 0x9E, 0x15, 0x08, 0x0D, 0x00, 0x00, 0x00,
+
+PARTY_LAYOUT_DATA(sShowcaseMultiPartyMenuWindowTemplate) const struct WindowTemplate sShowcaseMultiPartyMenuWindowTemplate[] =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 2,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 3,
+        .baseBlock = 0x63,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 3,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 5,
+        .baseBlock = 0xa9,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 6,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 6,
+        .baseBlock = 0xdf,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 1,
+        .tilemapTop = 11,
+        .width = 10,
+        .height = 7,
+        .paletteNum = 4,
+        .baseBlock = 0x115,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 12,
+        .tilemapTop = 12,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 7,
+        .baseBlock = 0x16b,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 12,
+        .tilemapTop = 15,
+        .width = 18,
+        .height = 3,
+        .paletteNum = 8,
+        .baseBlock = 0x1a1,
+    },
+    DUMMY_WIN_TEMPLATE,
 };
-__asm__(".global sFieldMoveCursorCallbacks\n.set sFieldMoveCursorCallbacks, sPartyActionRaw_sFieldMoveCursorCallbacks");
-PARTY_ACTION_DATA(sUnionRoomTradeMessages) const u8 sPartyActionRaw_sUnionRoomTradeMessages[] = {
-    0x38, 0xA3, 0x5C, 0x08, 0x58, 0xA3, 0x5C, 0x08, 0xB4, 0xA2, 0x5C, 0x08, 0xB4, 0xA2, 0x5C, 0x08,
-    0xE0, 0xA2, 0x5C, 0x08, 0xCC, 0xA2, 0x5C, 0x08, 0xFC, 0xA2, 0x5C, 0x08, 0x1C, 0xA3, 0x5C, 0x08,
-    0x1C, 0xA3, 0x5C, 0x08, 0x00, 0x00, 0x00, 0x00, 0x50, 0x44, 0x44, 0x05, 0x50, 0x44, 0x44, 0xF5,
-    0x50, 0x44, 0x44, 0xF5, 0x70, 0x66, 0x66, 0xF7, 0x70, 0x66, 0x66, 0xF7, 0x50, 0x44, 0x44, 0xF5,
-    0x00, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x11, 0x01, 0x30, 0x11, 0x11, 0xF3,
-    0x10, 0x13, 0x31, 0xF1, 0x20, 0x32, 0x23, 0xF2, 0x20, 0x22, 0x22, 0xF2, 0x00, 0xFF, 0xFF, 0xFF,
-    0x00, 0x00, 0x00, 0x00, 0x27, 0x37, 0xFF, 0x7F, 0x5A, 0x7F, 0x52, 0x5A, 0xDF, 0x4F, 0x7B, 0x3B,
-    0x5E, 0x15, 0x74, 0x29, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x8C, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
-    0xFF, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x50, 0x17, 0x5E, 0x08,
-    0x58, 0x17, 0x5E, 0x08,
+
+PARTY_LAYOUT_DATA(sCancelButtonWindowTemplate) const struct WindowTemplate sCancelButtonWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 24,
+    .tilemapTop = 17,
+    .width = 6,
+    .height = 2,
+    .paletteNum = 3,
+    .baseBlock = 0x1c7,
 };
-__asm__(".global sUnionRoomTradeMessages\n.set sUnionRoomTradeMessages, sPartyActionRaw_sUnionRoomTradeMessages");
-PARTY_ACTION_DATA(sSpriteSheet_HeldItem) const u8 sPartyActionRaw_sSpriteSheet_HeldItem[] = {
-    0xE8, 0x16, 0x5E, 0x08, 0x40, 0x00, 0x50, 0xD7,
+
+PARTY_LAYOUT_DATA(sMultiCancelButtonWindowTemplate) const struct WindowTemplate sMultiCancelButtonWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 24,
+    .tilemapTop = 18,
+    .width = 5,
+    .height = 2,
+    .paletteNum = 3,
+    .baseBlock = 0x1c7,
 };
-__asm__(".global sSpriteSheet_HeldItem\n.set sSpriteSheet_HeldItem, sPartyActionRaw_sSpriteSheet_HeldItem");
-PARTY_ACTION_DATA(sSpritePalette_HeldItem) const u8 sPartyActionRaw_sSpritePalette_HeldItem[] = {
-    0x28, 0x17, 0x5E, 0x08, 0x50, 0xD7, 0x00, 0x00,
+
+PARTY_LAYOUT_DATA(sConfirmButtonWindowTemplate) const struct WindowTemplate sConfirmButtonWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 24,
+    .tilemapTop = 16,
+    .width = 6,
+    .height = 2,
+    .paletteNum = 3,
+    .baseBlock = 0x1d1,
 };
-__asm__(".global sSpritePalette_HeldItem\n.set sSpritePalette_HeldItem, sPartyActionRaw_sSpritePalette_HeldItem");
-PARTY_ACTION_DATA(sSpriteTemplate_HeldItem) const u8 sPartyActionRaw_sSpriteTemplate_HeldItem[] = {
-    0x50, 0xD7, 0x50, 0xD7, 0x48, 0x17, 0x5E, 0x08, 0x60, 0x17, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00,
-    0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08, 0x00, 0x00, 0x00, 0x80, 0x00, 0x04, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x98, 0x17, 0x5E, 0x08, 0xA0, 0x17, 0x5E, 0x08,
+
+PARTY_LAYOUT_DATA(sDefaultPartyMsgWindowTemplate) const struct WindowTemplate sDefaultPartyMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 17,
+    .width = 21,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x235,
 };
-__asm__(".global sSpriteTemplate_HeldItem\n.set sSpriteTemplate_HeldItem, sPartyActionRaw_sSpriteTemplate_HeldItem");
-PARTY_ACTION_DATA(sSpriteSheet_MenuPokeball) const u8 sPartyActionRaw_sSpriteSheet_MenuPokeball[] = {
-    0x8C, 0x6C, 0xD9, 0x08, 0x00, 0x04, 0xB0, 0x04,
+
+PARTY_LAYOUT_DATA(sDoWhatWithMonMsgWindowTemplate) const struct WindowTemplate sDoWhatWithMonMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 17,
+    .width = 18,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x25f,
 };
-__asm__(".global sSpriteSheet_MenuPokeball\n.set sSpriteSheet_MenuPokeball, sPartyActionRaw_sSpriteSheet_MenuPokeball");
-PARTY_ACTION_DATA(sSpritePalette_MenuPokeball) const u8 sPartyActionRaw_sSpritePalette_MenuPokeball[] = {
-    0x20, 0x6F, 0xD9, 0x08, 0xB0, 0x04, 0x00, 0x00,
+
+PARTY_LAYOUT_DATA(sDoWhatWithItemMsgWindowTemplate) const struct WindowTemplate sDoWhatWithItemMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 17,
+    .width = 20,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x283,
 };
-__asm__(".global sSpritePalette_MenuPokeball\n.set sSpritePalette_MenuPokeball, sPartyActionRaw_sSpritePalette_MenuPokeball");
-PARTY_ACTION_DATA(sSpriteTemplate_MenuPokeball) const u8 sPartyActionRaw_sSpriteTemplate_MenuPokeball[] = {
-    0xB0, 0x04, 0xB0, 0x04, 0x90, 0x17, 0x5E, 0x08, 0xA8, 0x17, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00,
-    0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x08, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x08, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x10, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0xE0, 0x17, 0x5E, 0x08, 0xE8, 0x17, 0x5E, 0x08, 0xF0, 0x17, 0x5E, 0x08, 0xF8, 0x17, 0x5E, 0x08,
-    0x00, 0x18, 0x5E, 0x08, 0x08, 0x18, 0x5E, 0x08,
+
+PARTY_LAYOUT_DATA(sDoWhatWithMailMsgWindowTemplate) const struct WindowTemplate sDoWhatWithMailMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 17,
+    .width = 18,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x283,
 };
-__asm__(".global sSpriteTemplate_MenuPokeball\n.set sSpriteTemplate_MenuPokeball, sPartyActionRaw_sSpriteTemplate_MenuPokeball");
-PARTY_ACTION_DATA(sSpriteSheet_MenuPokeballSmall) const u8 sPartyActionRaw_sSpriteSheet_MenuPokeballSmall[] = {
-    0x0C, 0x6E, 0xD9, 0x08, 0x00, 0x03, 0xB1, 0x04,
+
+PARTY_LAYOUT_DATA(sWhichMoveMsgWindowTemplate) const struct WindowTemplate sWhichMoveMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 17,
+    .width = 18,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x283,
 };
-__asm__(".global sSpriteSheet_MenuPokeballSmall\n.set sSpriteSheet_MenuPokeballSmall, sPartyActionRaw_sSpriteSheet_MenuPokeballSmall");
-PARTY_ACTION_DATA(sSpriteTemplate_MenuPokeballSmall) const u8 sPartyActionRaw_sSpriteTemplate_MenuPokeballSmall[] = {
-    0xB1, 0x04, 0xB0, 0x04, 0xD8, 0x17, 0x5E, 0x08, 0x10, 0x18, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00,
-    0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08, 0x00, 0x40, 0x00, 0x40, 0x00, 0x04, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x08, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x10, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x18, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x1C, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00,
-    0x50, 0x18, 0x5E, 0x08, 0x58, 0x18, 0x5E, 0x08, 0x60, 0x18, 0x5E, 0x08, 0x68, 0x18, 0x5E, 0x08,
-    0x70, 0x18, 0x5E, 0x08, 0x78, 0x18, 0x5E, 0x08, 0x80, 0x18, 0x5E, 0x08, 0x88, 0x18, 0x5E, 0x08,
+
+PARTY_LAYOUT_DATA(sAlreadyHoldingOneMsgWindowTemplate) const struct WindowTemplate sAlreadyHoldingOneMsgWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 1,
+    .tilemapTop = 15,
+    .width = 20,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x283,
 };
-__asm__(".global sSpriteTemplate_MenuPokeballSmall\n.set sSpriteTemplate_MenuPokeballSmall, sPartyActionRaw_sSpriteTemplate_MenuPokeballSmall");
-PARTY_ACTION_DATA(sSpriteSheet_StatusIcons) const u8 sPartyActionRaw_sSpriteSheet_StatusIcons[] = {
-    0x44, 0x6F, 0xD9, 0x08, 0x00, 0x04, 0xB2, 0x04,
+
+PARTY_LAYOUT_DATA(sItemGiveTakeWindowTemplate) const struct WindowTemplate sItemGiveTakeWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 23,
+    .tilemapTop = 13,
+    .width = 6,
+    .height = 6,
+    .paletteNum = 14,
+    .baseBlock = 0x363,
 };
-__asm__(".global sSpriteSheet_StatusIcons\n.set sSpriteSheet_StatusIcons, sPartyActionRaw_sSpriteSheet_StatusIcons");
-PARTY_ACTION_DATA(sSpritePalette_StatusIcons) const u8 sPartyActionRaw_sSpritePalette_StatusIcons[] = {
-    0xA4, 0x71, 0xD9, 0x08, 0xB2, 0x04, 0x00, 0x00,
+
+PARTY_LAYOUT_DATA(sMailReadTakeWindowTemplate) const struct WindowTemplate sMailReadTakeWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 21,
+    .tilemapTop = 13,
+    .width = 8,
+    .height = 6,
+    .paletteNum = 14,
+    .baseBlock = 0x363,
 };
-__asm__(".global sSpritePalette_StatusIcons\n.set sSpritePalette_StatusIcons, sPartyActionRaw_sSpritePalette_StatusIcons");
-PARTY_ACTION_DATA(sSpriteTemplate_StatusIcons) const u8 sPartyActionRaw_sSpriteTemplate_StatusIcons[] = {
-    0xB2, 0x04, 0xB2, 0x04, 0x48, 0x18, 0x5E, 0x08, 0x90, 0x18, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00,
-    0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08,
+
+PARTY_LAYOUT_DATA(sMoveSelectWindowTemplate) const struct WindowTemplate sMoveSelectWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 21,
+    .tilemapTop = 11,
+    .width = 8,
+    .height = 8,
+    .paletteNum = 14,
+    .baseBlock = 0x2d3,
 };
-__asm__(".global sSpriteTemplate_StatusIcons\n.set sSpriteTemplate_StatusIcons, sPartyActionRaw_sSpriteTemplate_StatusIcons");
-PARTY_ACTION_DATA(sMultiBattlePartnersPartyMask) const u8 sPartyActionRaw_sMultiBattlePartnersPartyMask[] = {
-    0x00, 0x01, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x88, 0xA3, 0x5C, 0x08, 0x6F, 0xA3, 0x5C, 0x08,
-    0x74, 0xA3, 0x5C, 0x08, 0x79, 0xA3, 0x5C, 0x08, 0x7E, 0xA3, 0x5C, 0x08, 0x83, 0xA3, 0x5C, 0x08,
+
+PARTY_LAYOUT_DATA(sPartyMenuYesNoWindowTemplate) const struct WindowTemplate sPartyMenuYesNoWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 21,
+    .tilemapTop = 9,
+    .width = 5,
+    .height = 4,
+    .paletteNum = 14,
+    .baseBlock = 0x2d3,
 };
-__asm__(".global sMultiBattlePartnersPartyMask\n.set sMultiBattlePartnersPartyMask, sPartyActionRaw_sMultiBattlePartnersPartyMask");
+
+PARTY_LAYOUT_DATA(sLevelUpStatsWindowTemplate) const struct WindowTemplate sLevelUpStatsWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 19,
+    .tilemapTop = 1,
+    .width = 10,
+    .height = 11,
+    .paletteNum = 14,
+    .baseBlock = 0x2d3,
+};
+
+static PARTY_LAYOUT_DATA(sUnusedWindowTemplate1) const struct WindowTemplate sUnusedWindowTemplate1 =
+{
+    .bg = 2,
+    .tilemapLeft = 4,
+    .tilemapTop = 15,
+    .width = 22,
+    .height = 4,
+    .paletteNum = 14,
+    .baseBlock = 0x1dd,
+};
+
+static PARTY_LAYOUT_DATA(sUnusedWindowTemplate2) const struct WindowTemplate sUnusedWindowTemplate2 =
+{
+    .bg = 2,
+    .tilemapLeft = 0,
+    .tilemapTop = 13,
+    .width = 19,
+    .height = 3,
+    .paletteNum = 12,
+    .baseBlock = 0x363,
+};
+
+PARTY_LAYOUT_DATA(sSlotTilemap_Main) const u8 sSlotTilemap_Main[]      = INCBIN_U8("graphics/party_menu/slot_main.bin");
+
+PARTY_LAYOUT_DATA(sSlotTilemap_MainNoHP) const u8 sSlotTilemap_MainNoHP[]  = INCBIN_U8("graphics/party_menu/slot_main_no_hp.bin");
+
+PARTY_LAYOUT_DATA(sSlotTilemap_Wide) const u8 sSlotTilemap_Wide[]      = INCBIN_U8("graphics/party_menu/slot_wide.bin");
+
+PARTY_LAYOUT_DATA(sSlotTilemap_WideNoHP) const u8 sSlotTilemap_WideNoHP[]  = INCBIN_U8("graphics/party_menu/slot_wide_no_hp.bin");
+
+PARTY_LAYOUT_DATA(sSlotTilemap_WideEmpty) const u8 sSlotTilemap_WideEmpty[] = INCBIN_U8("graphics/party_menu/slot_wide_empty.bin");
+
+PARTY_LAYOUT_DATA(sGenderPalOffsets) const u8 sGenderPalOffsets[] = {11, 12};
+
+PARTY_LAYOUT_DATA(sHPBarPalOffsets) const u8 sHPBarPalOffsets[] = {9, 10};
+
+PARTY_LAYOUT_DATA(sPartyBoxPalOffsets1) const u8 sPartyBoxPalOffsets1[] = {4, 5, 6};
+
+PARTY_LAYOUT_DATA(sPartyBoxPalOffsets2) const u8 sPartyBoxPalOffsets2[] = {1, 7, 8};
+
+PARTY_LAYOUT_DATA(sPartyBoxNoMonPalOffsets) const u8 sPartyBoxNoMonPalOffsets[] = {1, 11, 12};
+
+PARTY_LAYOUT_DATA(sGenderMalePalIds) const u8 sGenderMalePalIds[] = {59, 60};
+
+PARTY_LAYOUT_DATA(sGenderFemalePalIds) const u8 sGenderFemalePalIds[] = {75, 76};
+
+PARTY_LAYOUT_DATA(sHPBarGreenPalIds) const u8 sHPBarGreenPalIds[] = {57, 58};
+
+PARTY_LAYOUT_DATA(sHPBarYellowPalIds) const u8 sHPBarYellowPalIds[] = {73, 74};
+
+PARTY_LAYOUT_DATA(sHPBarRedPalIds) const u8 sHPBarRedPalIds[] = {89, 90};
+
+PARTY_LAYOUT_DATA(sPartyBoxEmptySlotPalIds1) const u8 sPartyBoxEmptySlotPalIds1[] = {52, 53, 54};
+
+PARTY_LAYOUT_DATA(sPartyBoxMultiPalIds1) const u8 sPartyBoxMultiPalIds1[] = {68, 69, 70};
+
+PARTY_LAYOUT_DATA(sPartyBoxFaintedPalIds1) const u8 sPartyBoxFaintedPalIds1[] = {84, 85, 86};
+
+PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionPalIds1) const u8 sPartyBoxCurrSelectionPalIds1[] = {116, 117, 118};
+
+PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionMultiPalIds) const u8 sPartyBoxCurrSelectionMultiPalIds[] = {132, 133, 134};
+
+PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionFaintedPalIds) const u8 sPartyBoxCurrSelectionFaintedPalIds[] = {148, 149, 150};
+
+PARTY_LAYOUT_DATA(sPartyBoxSelectedForActionPalIds1) const u8 sPartyBoxSelectedForActionPalIds1[] = {100, 101, 102};
+
+PARTY_LAYOUT_DATA(sPartyBoxEmptySlotPalIds2) const u8 sPartyBoxEmptySlotPalIds2[] = {49, 55, 56};
+
+PARTY_LAYOUT_DATA(sPartyBoxMultiPalIds2) const u8 sPartyBoxMultiPalIds2[] = {65, 71, 72};
+
+PARTY_LAYOUT_DATA(sPartyBoxFaintedPalIds2) const u8 sPartyBoxFaintedPalIds2[] = {81, 87, 88};
+
+PARTY_LAYOUT_DATA(sPartyBoxCurrSelectionPalIds2) const u8 sPartyBoxCurrSelectionPalIds2[] = {97, 103, 104};
+
+PARTY_LAYOUT_DATA(sPartyBoxSelectedForActionPalIds2) const u8 sPartyBoxSelectedForActionPalIds2[] = {161, 167, 168};
+
+PARTY_LAYOUT_DATA(sPartyBoxNoMonPalIds) const u8 sPartyBoxNoMonPalIds[] = {17, 27, 28};
+
+PARTY_ACTION_DATA(sActionStringTable) const u8 *const sActionStringTable[] =
+{
+    [PARTY_MSG_CHOOSE_MON]             = gText_ChoosePokemon,
+    [PARTY_MSG_CHOOSE_MON_OR_CANCEL]   = gText_ChoosePokemonCancel,
+    [PARTY_MSG_CHOOSE_MON_AND_CONFIRM] = gText_ChoosePokemonConfirm,
+    [PARTY_MSG_MOVE_TO_WHERE]          = gText_MoveToWhere,
+    [PARTY_MSG_TEACH_WHICH_MON]        = gText_TeachWhichPokemon,
+    [PARTY_MSG_USE_ON_WHICH_MON]       = gText_UseOnWhichPokemon,
+    [PARTY_MSG_GIVE_TO_WHICH_MON]      = gText_GiveToWhichPokemon,
+    [PARTY_MSG_NOTHING_TO_CUT]         = gText_NothingToCut,
+    [PARTY_MSG_CANT_SURF_HERE]         = gText_CantSurfHere,
+    [PARTY_MSG_ALREADY_SURFING]        = gText_AlreadySurfing,
+    [PARTY_MSG_CURRENT_TOO_FAST]       = gText_CurrentIsTooFast,
+    [PARTY_MSG_ENJOY_CYCLING]          = gText_EnjoyCycling,
+    [PARTY_MSG_ALREADY_IN_USE]         = gText_InUseAlready_PM,
+    [PARTY_MSG_CANT_USE_HERE]          = gText_CantUseHere,
+    [PARTY_MSG_NO_MON_FOR_BATTLE]      = gText_NoPokemonForBattle,
+    [PARTY_MSG_CHOOSE_MON_2]           = gText_ChoosePokemon2,
+    [PARTY_MSG_NOT_ENOUGH_HP]          = gText_NotEnoughHp,
+    [PARTY_MSG_X_MONS_ARE_NEEDED]      = gText_PokemonAreNeeded,
+    [PARTY_MSG_MONS_CANT_BE_SAME]      = gText_PokemonCantBeSame,
+    [PARTY_MSG_NO_SAME_HOLD_ITEMS]     = gText_NoIdenticalHoldItems,
+    [PARTY_MSG_UNUSED]                 = gText_EmptyString2,
+    [PARTY_MSG_DO_WHAT_WITH_MON]       = gText_DoWhatWithPokemon,
+    [PARTY_MSG_RESTORE_WHICH_MOVE]     = gText_RestoreWhichMove,
+    [PARTY_MSG_BOOST_PP_WHICH_MOVE]    = gText_BoostPP,
+    [PARTY_MSG_DO_WHAT_WITH_ITEM]      = gText_DoWhatWithItem,
+    [PARTY_MSG_DO_WHAT_WITH_MAIL]      = gText_DoWhatWithMail,
+    [PARTY_MSG_ALREADY_HOLDING_ONE]    = gText_AlreadyHoldingOne,
+};
+
+PARTY_ACTION_DATA(sDescriptionStringTable) const u8 *const sDescriptionStringTable[] =
+{
+    [PARTYBOX_DESC_NO_USE]     = gText_NoUse,
+    [PARTYBOX_DESC_ABLE_3]     = gText_NotParticipating, // JP nonparticipating description
+    [PARTYBOX_DESC_FIRST]      = gText_First_PM,
+    [PARTYBOX_DESC_SECOND]     = gText_Second_PM,
+    [PARTYBOX_DESC_THIRD]      = gText_Third_PM,
+    [PARTYBOX_DESC_FOURTH]     = gText_Fourth,
+    [PARTYBOX_DESC_ABLE]       = gText_Able2,
+    [PARTYBOX_DESC_NOT_ABLE]   = gText_NotAble,
+    [PARTYBOX_DESC_ABLE_2]     = gText_Able3,
+    [PARTYBOX_DESC_NOT_ABLE_2] = gText_NotAble2,
+    [PARTYBOX_DESC_LEARNED]    = gText_Learned,
+    [PARTYBOX_DESC_HAVE]       = gText_Have,
+    [PARTYBOX_DESC_DONT_HAVE]  = gText_DontHave,
+};
+
+static PARTY_ACTION_DATA(sUnusedData) const u16 sUnusedData[] =
+{
+    0x0108, 0x0151, 0x0160, 0x015b, 0x002e, 0x005c, 0x0102, 0x0153, 0x014b, 0x00ed, 0x00f1, 0x010d, 0x003a, 0x003b, 0x003f, 0x0071,
+    0x00b6, 0x00f0, 0x00ca, 0x00db, 0x00da, 0x004c, 0x00e7, 0x0055, 0x0057, 0x0059, 0x00d8, 0x005b, 0x005e, 0x00f7, 0x0118, 0x0068,
+    0x0073, 0x015f, 0x0035, 0x00bc, 0x00c9, 0x007e, 0x013d, 0x014c, 0x0103, 0x0107, 0x0122, 0x009c, 0x00d5, 0x00a8, 0x00d3, 0x011d,
+    0x0121, 0x013b, 0x000f, 0x0013, 0x0039, 0x0046, 0x0094, 0x00f9, 0x007f, 0x0123,
+};
+
+struct
+{
+    const u8 *text;
+    TaskFunc func;
+} const sCursorOptions[] PARTY_ACTION_DATA(sCursorOptions) =
+{
+    [MENU_SUMMARY] = {gText_Summary5, CursorCb_Summary},
+    [MENU_SWITCH] = {gText_Switch2, CursorCb_Switch},
+    [MENU_CANCEL1] = {gText_Cancel2, CursorCb_Cancel1},
+    [MENU_ITEM] = {gText_Item, CursorCb_Item},
+    [MENU_GIVE] = {gMenuText_Give, CursorCb_Give},
+    [MENU_TAKE_ITEM] = {gText_Take, CursorCb_TakeItem},
+    [MENU_MAIL] = {gText_Mail, CursorCb_Mail},
+    [MENU_TAKE_MAIL] = {gText_Take2, CursorCb_TakeMail},
+    [MENU_READ] = {gText_Read2, CursorCb_Read},
+    [MENU_CANCEL2] = {gText_Cancel2, CursorCb_Cancel2},
+    [MENU_SHIFT] = {gText_Shift, CursorCb_SendMon},
+    [MENU_SEND_OUT] = {gText_SendOut, CursorCb_SendMon},
+    [MENU_ENTER] = {gText_Enter, CursorCb_Enter},
+    [MENU_NO_ENTRY] = {gText_NoEntry, CursorCb_NoEntry},
+    [MENU_STORE] = {gText_Store, CursorCb_Store},
+    [MENU_REGISTER] = {gText_Register, CursorCb_Register},
+    [MENU_TRADE1] = {gText_Trade4, CursorCb_Trade1},
+    [MENU_TRADE2] = {gText_Trade4, CursorCb_Trade2},
+    [MENU_TOSS] = {gMenuText_Toss, CursorCb_Toss},
+    [MENU_FIELD_MOVES + FIELD_MOVE_CUT] = {gMoveNames[MOVE_CUT], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_FLASH] = {gMoveNames[MOVE_FLASH], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_ROCK_SMASH] = {gMoveNames[MOVE_ROCK_SMASH], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_STRENGTH] = {gMoveNames[MOVE_STRENGTH], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SURF] = {gMoveNames[MOVE_SURF], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_FLY] = {gMoveNames[MOVE_FLY], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_DIVE] = {gMoveNames[MOVE_DIVE], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_WATERFALL] = {gMoveNames[MOVE_WATERFALL], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_TELEPORT] = {gMoveNames[MOVE_TELEPORT], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_DIG] = {gMoveNames[MOVE_DIG], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SECRET_POWER] = {gMoveNames[MOVE_SECRET_POWER], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_MILK_DRINK] = {gMoveNames[MOVE_MILK_DRINK], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SOFT_BOILED] = {gMoveNames[MOVE_SOFT_BOILED], CursorCb_FieldMove},
+    [MENU_FIELD_MOVES + FIELD_MOVE_SWEET_SCENT] = {gMoveNames[MOVE_SWEET_SCENT], CursorCb_FieldMove},
+};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_SummarySwitchCancel) const u8 sPartyMenuAction_SummarySwitchCancel[] = {MENU_SUMMARY, MENU_SWITCH, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_ShiftSummaryCancel) const u8 sPartyMenuAction_ShiftSummaryCancel[] = {MENU_SHIFT, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_SendOutSummaryCancel) const u8 sPartyMenuAction_SendOutSummaryCancel[] = {MENU_SEND_OUT, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_SummaryCancel) const u8 sPartyMenuAction_SummaryCancel[] = {MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_EnterSummaryCancel) const u8 sPartyMenuAction_EnterSummaryCancel[] = {MENU_ENTER, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_NoEntrySummaryCancel) const u8 sPartyMenuAction_NoEntrySummaryCancel[] = {MENU_NO_ENTRY, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_StoreSummaryCancel) const u8 sPartyMenuAction_StoreSummaryCancel[] = {MENU_STORE, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_GiveTakeItemCancel) const u8 sPartyMenuAction_GiveTakeItemCancel[] = {MENU_GIVE, MENU_TAKE_ITEM, MENU_CANCEL2};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_ReadTakeMailCancel) const u8 sPartyMenuAction_ReadTakeMailCancel[] = {MENU_READ, MENU_TAKE_MAIL, MENU_CANCEL2};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_RegisterSummaryCancel) const u8 sPartyMenuAction_RegisterSummaryCancel[] = {MENU_REGISTER, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_TradeSummaryCancel1) const u8 sPartyMenuAction_TradeSummaryCancel1[] = {MENU_TRADE1, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_TradeSummaryCancel2) const u8 sPartyMenuAction_TradeSummaryCancel2[] = {MENU_TRADE2, MENU_SUMMARY, MENU_CANCEL1};
+
+static PARTY_ACTION_DATA(sPartyMenuAction_TakeItemTossCancel) const u8 sPartyMenuAction_TakeItemTossCancel[] = {MENU_TAKE_ITEM, MENU_TOSS, MENU_CANCEL1};
+
+PARTY_ACTION_DATA(sPartyMenuActions) const u8 *const sPartyMenuActions[] =
+{
+    [ACTIONS_NONE]          = NULL,
+    [ACTIONS_SWITCH]        = sPartyMenuAction_SummarySwitchCancel,
+    [ACTIONS_SHIFT]         = sPartyMenuAction_ShiftSummaryCancel,
+    [ACTIONS_SEND_OUT]      = sPartyMenuAction_SendOutSummaryCancel,
+    [ACTIONS_ENTER]         = sPartyMenuAction_EnterSummaryCancel,
+    [ACTIONS_NO_ENTRY]      = sPartyMenuAction_NoEntrySummaryCancel,
+    [ACTIONS_STORE]         = sPartyMenuAction_StoreSummaryCancel,
+    [ACTIONS_SUMMARY_ONLY]  = sPartyMenuAction_SummaryCancel,
+    [ACTIONS_ITEM]          = sPartyMenuAction_GiveTakeItemCancel,
+    [ACTIONS_MAIL]          = sPartyMenuAction_ReadTakeMailCancel,
+    [ACTIONS_REGISTER]      = sPartyMenuAction_RegisterSummaryCancel,
+    [ACTIONS_TRADE]         = sPartyMenuAction_TradeSummaryCancel1,
+    [ACTIONS_SPIN_TRADE]    = sPartyMenuAction_TradeSummaryCancel2,
+    [ACTIONS_TAKEITEM_TOSS] = sPartyMenuAction_TakeItemTossCancel,
+};
+
+PARTY_ACTION_DATA(sPartyMenuActionCounts) const u8 sPartyMenuActionCounts[] =
+{
+    [ACTIONS_NONE]          = 0,
+    [ACTIONS_SWITCH]        = ARRAY_COUNT(sPartyMenuAction_SummarySwitchCancel),
+    [ACTIONS_SHIFT]         = ARRAY_COUNT(sPartyMenuAction_ShiftSummaryCancel),
+    [ACTIONS_SEND_OUT]      = ARRAY_COUNT(sPartyMenuAction_SendOutSummaryCancel),
+    [ACTIONS_ENTER]         = ARRAY_COUNT(sPartyMenuAction_EnterSummaryCancel),
+    [ACTIONS_NO_ENTRY]      = ARRAY_COUNT(sPartyMenuAction_NoEntrySummaryCancel),
+    [ACTIONS_STORE]         = ARRAY_COUNT(sPartyMenuAction_StoreSummaryCancel),
+    [ACTIONS_SUMMARY_ONLY]  = ARRAY_COUNT(sPartyMenuAction_SummaryCancel),
+    [ACTIONS_ITEM]          = ARRAY_COUNT(sPartyMenuAction_GiveTakeItemCancel),
+    [ACTIONS_MAIL]          = ARRAY_COUNT(sPartyMenuAction_ReadTakeMailCancel),
+    [ACTIONS_REGISTER]      = ARRAY_COUNT(sPartyMenuAction_RegisterSummaryCancel),
+    [ACTIONS_TRADE]         = ARRAY_COUNT(sPartyMenuAction_TradeSummaryCancel1),
+    [ACTIONS_SPIN_TRADE]    = ARRAY_COUNT(sPartyMenuAction_TradeSummaryCancel2),
+    [ACTIONS_TAKEITEM_TOSS] = ARRAY_COUNT(sPartyMenuAction_TakeItemTossCancel)
+};
+
+PARTY_ACTION_DATA(sFieldMoves) const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
+{
+    [FIELD_MOVE_CUT]          = MOVE_CUT,
+    [FIELD_MOVE_FLASH]        = MOVE_FLASH,
+    [FIELD_MOVE_ROCK_SMASH]   = MOVE_ROCK_SMASH,
+    [FIELD_MOVE_STRENGTH]     = MOVE_STRENGTH,
+    [FIELD_MOVE_SURF]         = MOVE_SURF,
+    [FIELD_MOVE_FLY]          = MOVE_FLY,
+    [FIELD_MOVE_DIVE]         = MOVE_DIVE,
+    [FIELD_MOVE_WATERFALL]    = MOVE_WATERFALL,
+    [FIELD_MOVE_TELEPORT]     = MOVE_TELEPORT,
+    [FIELD_MOVE_DIG]          = MOVE_DIG,
+    [FIELD_MOVE_SECRET_POWER] = MOVE_SECRET_POWER,
+    [FIELD_MOVE_MILK_DRINK]   = MOVE_MILK_DRINK,
+    [FIELD_MOVE_SOFT_BOILED]  = MOVE_SOFT_BOILED,
+    [FIELD_MOVE_SWEET_SCENT]  = MOVE_SWEET_SCENT,
+    // NOTE: This value is used as the terminal value for the table. There's no reason to do this, as the size of the table is known.
+    //       Whichever move shares this value (MOVE_SWORDS_DANCE by default) if present will be treated as the end of the array rather than a field move.
+    [FIELD_MOVES_COUNT]       = FIELD_MOVES_COUNT
+};
+
+struct
+{
+    bool8 (*fieldMoveFunc)(void);
+    u8 msgId;
+} const sFieldMoveCursorCallbacks[FIELD_MOVES_COUNT] PARTY_ACTION_DATA(sFieldMoveCursorCallbacks) =
+{
+    [FIELD_MOVE_CUT]          = {SetUpFieldMove_Cut,         PARTY_MSG_NOTHING_TO_CUT},
+    [FIELD_MOVE_FLASH]        = {SetUpFieldMove_Flash,       PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_ROCK_SMASH]   = {SetUpFieldMove_RockSmash,   PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_STRENGTH]     = {SetUpFieldMove_Strength,    PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_SURF]         = {SetUpFieldMove_Surf,        PARTY_MSG_CANT_SURF_HERE},
+    [FIELD_MOVE_FLY]          = {SetUpFieldMove_Fly,         PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_DIVE]         = {SetUpFieldMove_Dive,        PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_WATERFALL]    = {SetUpFieldMove_Waterfall,   PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_TELEPORT]     = {SetUpFieldMove_Teleport,    PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_DIG]          = {SetUpFieldMove_Dig,         PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_SECRET_POWER] = {SetUpFieldMove_SecretPower, PARTY_MSG_CANT_USE_HERE},
+    [FIELD_MOVE_MILK_DRINK]   = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
+    [FIELD_MOVE_SOFT_BOILED]  = {SetUpFieldMove_SoftBoiled,  PARTY_MSG_NOT_ENOUGH_HP},
+    [FIELD_MOVE_SWEET_SCENT]  = {SetUpFieldMove_SweetScent,  PARTY_MSG_CANT_USE_HERE},
+};
+
+// JP starts these three messages after the leading spaces in the shared strings.
+PARTY_ACTION_DATA(sUnionRoomTradeMessages) const u8 *const sUnionRoomTradeMessages[] =
+{
+    [UR_TRADE_MSG_NOT_MON_PARTNER_WANTS - 1]       = gText_NotPkmnOtherTrainerWants + 3,
+    [UR_TRADE_MSG_NOT_EGG - 1]                     = gText_ThatIsntAnEgg + 1,
+    [UR_TRADE_MSG_MON_CANT_BE_TRADED_1 - 1]        = gText_PkmnCantBeTradedNow,
+    [UR_TRADE_MSG_MON_CANT_BE_TRADED_2 - 1]        = gText_PkmnCantBeTradedNow,
+    [UR_TRADE_MSG_PARTNERS_MON_CANT_BE_TRADED - 1] = gText_OtherTrainersPkmnCantBeTraded,
+    [UR_TRADE_MSG_EGG_CANT_BE_TRADED -1]           = gText_EggCantBeTradedNow,
+    [UR_TRADE_MSG_PARTNER_CANT_ACCEPT_MON - 1]     = gText_OtherTrainerCantAcceptPkmn + 1,
+    [UR_TRADE_MSG_CANT_TRADE_WITH_PARTNER_1 - 1]   = gText_CantTradeWithTrainer,
+    [UR_TRADE_MSG_CANT_TRADE_WITH_PARTNER_2 - 1]   = gText_CantTradeWithTrainer,
+};
+
+static PARTY_ACTION_DATA(sHeldItemGfx) const u32 sHeldItemGfx[] = INCGFX_U32("graphics/party_menu/hold_icons.png", ".4bpp");
+
+static PARTY_ACTION_DATA(sHeldItemPalette) const u16 sHeldItemPalette[] = INCGFX_U16("graphics/party_menu/hold_icons.png", ".gbapal");
+
+static PARTY_ACTION_DATA(sOamData_HeldItem) const struct OamData sOamData_HeldItem =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x8),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_HeldItem) const union AnimCmd sSpriteAnim_HeldItem[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_HeldMail) const union AnimCmd sSpriteAnim_HeldMail[] =
+{
+    ANIMCMD_FRAME(1, 1),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnimTable_HeldItem) const union AnimCmd *const sSpriteAnimTable_HeldItem[] =
+{
+    sSpriteAnim_HeldItem,
+    sSpriteAnim_HeldMail,
+};
+
+PARTY_ACTION_DATA(sSpriteSheet_HeldItem) const struct SpriteSheet sSpriteSheet_HeldItem =
+{
+    .data = sHeldItemGfx, .size = sizeof(sHeldItemGfx), .tag = TAG_HELD_ITEM
+};
+
+PARTY_ACTION_DATA(sSpritePalette_HeldItem) const struct SpritePalette sSpritePalette_HeldItem =
+{
+    .data = sHeldItemPalette, .tag = TAG_HELD_ITEM
+};
+
+PARTY_ACTION_DATA(sSpriteTemplate_HeldItem) const struct SpriteTemplate sSpriteTemplate_HeldItem =
+{
+    .tileTag = TAG_HELD_ITEM,
+    .paletteTag = TAG_HELD_ITEM,
+    .oam = &sOamData_HeldItem,
+    .anims = sSpriteAnimTable_HeldItem,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static PARTY_ACTION_DATA(sOamData_MenuPokeball) const struct OamData sOamData_MenuPokeball =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+static PARTY_ACTION_DATA(sPokeballAnim_Closed) const union AnimCmd sPokeballAnim_Closed[] =
+{
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sPokeballAnim_Open) const union AnimCmd sPokeballAnim_Open[] =
+{
+    ANIMCMD_FRAME(16, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnimTable_MenuPokeball) const union AnimCmd *const sSpriteAnimTable_MenuPokeball[] =
+{
+    sPokeballAnim_Closed,
+    sPokeballAnim_Open
+};
+
+PARTY_ACTION_DATA(sSpriteSheet_MenuPokeball) const struct CompressedSpriteSheet sSpriteSheet_MenuPokeball =
+{
+    gPartyMenuPokeball_Gfx, 0x400, TAG_POKEBALL
+};
+
+PARTY_ACTION_DATA(sSpritePalette_MenuPokeball) const struct CompressedSpritePalette sSpritePalette_MenuPokeball =
+{
+    gPartyMenuPokeball_Pal, TAG_POKEBALL
+};
+
+PARTY_ACTION_DATA(sSpriteTemplate_MenuPokeball) const struct SpriteTemplate sSpriteTemplate_MenuPokeball =
+{
+    .tileTag = TAG_POKEBALL,
+    .paletteTag = TAG_POKEBALL,
+    .oam = &sOamData_MenuPokeball,
+    .anims = sSpriteAnimTable_MenuPokeball,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static PARTY_ACTION_DATA(sOamData_MenuPokeballSmall) const struct OamData sOamData_MenuPokeballSmall =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Closed) const union AnimCmd sSmallPokeballAnim_Closed[] =
+{
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Open) const union AnimCmd sSmallPokeballAnim_Open[] =
+{
+    ANIMCMD_FRAME(4, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Blank1) const union AnimCmd sSmallPokeballAnim_Blank1[] =
+{
+    ANIMCMD_FRAME(8, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Blank2) const union AnimCmd sSmallPokeballAnim_Blank2[] =
+{
+    ANIMCMD_FRAME(12, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Blank3) const union AnimCmd sSmallPokeballAnim_Blank3[] =
+{
+    ANIMCMD_FRAME(16, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSmallPokeballAnim_Blank4) const union AnimCmd sSmallPokeballAnim_Blank4[] =
+{
+    ANIMCMD_FRAME(20, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnimTable_MenuPokeballSmall) const union AnimCmd *const sSpriteAnimTable_MenuPokeballSmall[] =
+{
+    sSmallPokeballAnim_Closed,
+    sSmallPokeballAnim_Open,
+    sSmallPokeballAnim_Blank1,
+    sSmallPokeballAnim_Blank2,
+    sSmallPokeballAnim_Blank3,
+    sSmallPokeballAnim_Blank4
+};
+
+PARTY_ACTION_DATA(sSpriteSheet_MenuPokeballSmall) const struct CompressedSpriteSheet sSpriteSheet_MenuPokeballSmall =
+{
+    gPartyMenuPokeballSmall_Gfx, 0x0300, TAG_POKEBALL_SMALL
+};
+
+PARTY_ACTION_DATA(sSpriteTemplate_MenuPokeballSmall) const struct SpriteTemplate sSpriteTemplate_MenuPokeballSmall =
+{
+    .tileTag = TAG_POKEBALL_SMALL,
+    .paletteTag = TAG_POKEBALL,
+    .oam = &sOamData_MenuPokeballSmall,
+    .anims = sSpriteAnimTable_MenuPokeballSmall,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static PARTY_ACTION_DATA(sOamData_StatusCondition) const struct OamData sOamData_StatusCondition =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x8),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusPoison) const union AnimCmd sSpriteAnim_StatusPoison[] =
+{
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusParalyzed) const union AnimCmd sSpriteAnim_StatusParalyzed[] =
+{
+    ANIMCMD_FRAME(4, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusSleep) const union AnimCmd sSpriteAnim_StatusSleep[] =
+{
+    ANIMCMD_FRAME(8, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusFrozen) const union AnimCmd sSpriteAnim_StatusFrozen[] =
+{
+    ANIMCMD_FRAME(12, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusBurn) const union AnimCmd sSpriteAnim_StatusBurn[] =
+{
+    ANIMCMD_FRAME(16, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusPokerus) const union AnimCmd sSpriteAnim_StatusPokerus[] =
+{
+    ANIMCMD_FRAME(20, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_StatusFaint) const union AnimCmd sSpriteAnim_StatusFaint[] =
+{
+    ANIMCMD_FRAME(24, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteAnim_Blank) const union AnimCmd sSpriteAnim_Blank[] =
+{
+    ANIMCMD_FRAME(28, 0),
+    ANIMCMD_END
+};
+
+static PARTY_ACTION_DATA(sSpriteTemplate_StatusCondition) const union AnimCmd *const sSpriteTemplate_StatusCondition[] =
+{
+    sSpriteAnim_StatusPoison,
+    sSpriteAnim_StatusParalyzed,
+    sSpriteAnim_StatusSleep,
+    sSpriteAnim_StatusFrozen,
+    sSpriteAnim_StatusBurn,
+    sSpriteAnim_StatusPokerus,
+    sSpriteAnim_StatusFaint,
+    sSpriteAnim_Blank
+};
+
+PARTY_ACTION_DATA(sSpriteSheet_StatusIcons) const struct CompressedSpriteSheet sSpriteSheet_StatusIcons =
+{
+    gStatusGfx_Icons, 0x400, TAG_STATUS_ICONS
+};
+
+PARTY_ACTION_DATA(sSpritePalette_StatusIcons) const struct CompressedSpritePalette sSpritePalette_StatusIcons =
+{
+    gStatusPal_Icons, TAG_STATUS_ICONS
+};
+
+PARTY_ACTION_DATA(sSpriteTemplate_StatusIcons) const struct SpriteTemplate sSpriteTemplate_StatusIcons =
+{
+    .tileTag = TAG_STATUS_ICONS,
+    .paletteTag = TAG_STATUS_ICONS,
+    .oam = &sOamData_StatusCondition,
+    .anims = sSpriteTemplate_StatusCondition,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+PARTY_ACTION_DATA(sMultiBattlePartnersPartyMask) const bool8 sMultiBattlePartnersPartyMask[PARTY_SIZE + 2] =
+{
+    FALSE,
+    TRUE,
+    FALSE,
+    FALSE,
+    TRUE,
+    TRUE,
+    FALSE
+};
+
+static PARTY_ACTION_DATA(sUnused_StatStrings) const u8 *const sUnused_StatStrings[] =
+{
+    gText_HP4,
+    gText_Attack3,
+    gText_Defense3,
+    gText_SpAtk4,
+    gText_SpDef4,
+    gText_Speed2
+};
 
 #define TMHM_MOVE(id) CAT(MOVE_, id),
 PARTY_TMHM_DATA static const u16 sTMHMMoves[] =
@@ -413,4 +1144,3 @@ PARTY_TMHM_DATA static const u16 sTMHMMoves[] =
     FOREACH_TMHM(TMHM_MOVE)
 };
 #undef TMHM_MOVE
-__asm__(".global gUnknown_85E18F8\n.set gUnknown_85E18F8, sTMHMMoves");

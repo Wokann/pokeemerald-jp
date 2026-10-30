@@ -10559,6 +10559,13 @@ SECTIONS {
         src/save_location.o(.rodata.save_location_data.*);
         src/item_icon.o(.rodata.item_icon_data.*);
         src/party_menu.o(.rodata.party_menu_tutor.*);
+        src/party_menu.o(.rodata.party_menu_layouts.sPartyMenuBgTemplates);
+        src/party_menu.o(.rodata.party_menu_layouts.sPartyBoxInfoRects);
+        src/party_menu.o(.rodata.party_menu_layouts.sPartyMenuSpriteCoords);
+        src/party_menu.o(.rodata.party_menu_layouts.sConfirmButton_Tilemap);
+        src/party_menu.o(.rodata.party_menu_layouts.sCancelButton_Tilemap);
+        src/party_menu.o(.rodata.party_menu_layouts.sFontColorTable);
+        . = ALIGN(4);
         src/party_menu.o(.rodata.party_menu_layouts.*);
         src/party_menu.o(.rodata.party_menu_actions.*);
         src/party_menu.o(.rodata.party_menu_tmhm);
