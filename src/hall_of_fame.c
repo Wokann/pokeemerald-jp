@@ -216,10 +216,10 @@ static const struct SpriteTemplate sSpriteTemplate_HofConfetti =
 };
 
 HALL_OF_FAME_STATIC_DATA
-static const u16 sHallOfFame_Pal[] = INCBIN_U16("graphics/misc/japanese_hof.gbapal");
+static const u16 sHallOfFame_Pal[] = INCGFX_U16("graphics/misc/japanese_hof.png", ".gbapal");
 
 HALL_OF_FAME_STATIC_DATA
-static const u32 sHallOfFame_Gfx[] = INCBIN_U32("graphics/misc/japanese_hof.4bpp.lz");
+static const u32 sHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/japanese_hof.png", ".4bpp.lz", "-num_tiles 29 -Wnum_tiles");
 
 HALL_OF_FAME_STATIC_DATA
 static const struct HallofFameMon sDummyFameMon =

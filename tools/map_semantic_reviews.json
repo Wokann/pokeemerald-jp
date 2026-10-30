@@ -1891,7 +1891,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -4720,7 +4720,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "src/tilesets.c",
@@ -14511,7 +14511,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -17597,7 +17597,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -20803,7 +20803,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -24024,7 +24024,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -26126,7 +26126,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -29423,7 +29423,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -32413,7 +32413,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -35271,7 +35271,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -37212,7 +37212,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -39459,7 +39459,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -41908,7 +41908,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -44467,7 +44467,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "a6aa4f8d847ff4921b9335c3e59d5bf08373a323e1cf8369354f8b2caf08b979"
+            "makefile_sha256": "21be7d2732250033e42f3f924f3b5a214a8db23a721e19bcd68dec779953fe9b"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "a6aa4f8d847ff4921b9335c3e59d5bf08373a323e1cf8369354f8b2caf08b979"
+          "sha256": "21be7d2732250033e42f3f924f3b5a214a8db23a721e19bcd68dec779953fe9b"
         },
         {
           "path": "asm/macros.inc",
@@ -47449,7 +47449,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -49672,7 +49672,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -54082,7 +54082,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -63256,7 +63256,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -76103,7 +76103,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -91667,7 +91667,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -107373,7 +107373,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -118036,7 +118036,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -125613,7 +125613,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -133512,7 +133512,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -140085,7 +140085,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -147681,7 +147681,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -152668,7 +152668,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -162273,7 +162273,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -172332,7 +172332,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -181930,7 +181930,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -190710,7 +190710,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -200928,7 +200928,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -213270,7 +213270,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -224047,7 +224047,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -234937,7 +234937,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -247322,7 +247322,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -265589,7 +265589,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -276793,7 +276793,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -286385,7 +286385,7 @@
         {
           "path": "src/hall_of_fame.c",
           "selector": "file",
-          "sha256": "a8c4cfd74208551c39c29a8abdf37cdb78da006e9b98a40d93189bfef4077462"
+          "sha256": "217fab9ac6997eb963b2e40d2e53c6b409ccb8795ee45aa2e3c296baf5a10a0e"
         },
         {
           "path": "src/heal_location.c",
@@ -286776,7 +286776,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -295450,7 +295450,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -301930,7 +301930,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/secondary/meteor_falls/metatile_attributes.bin",
@@ -308589,7 +308589,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -313921,7 +313921,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -320550,7 +320550,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -326066,7 +326066,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -331629,7 +331629,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -338531,7 +338531,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -346466,7 +346466,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -353486,7 +353486,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -357945,7 +357945,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -361666,7 +361666,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -366201,7 +366201,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -370946,7 +370946,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -374609,7 +374609,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -378661,7 +378661,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -382480,7 +382480,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -383411,7 +383411,7 @@
         {
           "path": "src/hall_of_fame.c",
           "selector": "file",
-          "sha256": "a8c4cfd74208551c39c29a8abdf37cdb78da006e9b98a40d93189bfef4077462"
+          "sha256": "217fab9ac6997eb963b2e40d2e53c6b409ccb8795ee45aa2e3c296baf5a10a0e"
         },
         {
           "path": "data/maps/BattleFrontier_BattleTowerBattleRoom/scripts.inc",
@@ -386001,7 +386001,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -389627,7 +389627,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -393548,7 +393548,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -396986,7 +396986,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -400529,7 +400529,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -406329,7 +406329,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -414803,7 +414803,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -419081,7 +419081,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -422900,7 +422900,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -426510,7 +426510,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -431993,7 +431993,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -433981,7 +433981,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -436945,7 +436945,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -440454,7 +440454,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -445033,7 +445033,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -447554,7 +447554,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -450170,7 +450170,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -452885,7 +452885,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -455438,7 +455438,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -457722,7 +457722,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -463364,7 +463364,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "src/metatile_behavior.c",
@@ -471155,7 +471155,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "src/item.c",
@@ -477377,7 +477377,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "5b6e490c3931334957515dcea4927401346c7f16950f8170e62887b5dc30c5a5"
+          "sha256": "17caeb17073efc1383066bf6ed15d5a31f94b03aee3a4091b15d7fa1e5df257e"
         },
         {
           "path": "src/item.c",
