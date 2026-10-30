@@ -20,9 +20,8 @@ extern IWRAM_DATA u8 sSequenceArrayValOffset;
 #define TAG_GFX_STATUS_INDICATOR 0xD431
 #define TAG_PAL_STATUS_INDICATOR 0xD432
 
-// JP uses a distinct icon encoding from the US PNG-derived assets.
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DATA static const u16 sWirelessLinkIconPalette[] = INCBIN_U16("graphics/link/jp/wireless_icon.gbapal");
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_GRAPHICS_DATA static const u32 sWirelessLinkIconPic[] = INCBIN_U32("graphics/link/jp/wireless_icon.4bpp.lz");
+LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DATA static const u16 sWirelessLinkIconPalette[] = INCGFX_U16("graphics/link/wireless_icon.png", ".gbapal");
+LINK_RFU_3_WIRELESS_STATUS_INDICATOR_GRAPHICS_DATA static const u32 sWirelessLinkIconPic[] = INCGFX_U32("graphics/link/wireless_icon.png", ".4bpp.lz");
 
 const u8 sWireless_ASCIItoRSETable[256]
     __attribute__((section(".rodata.link_rfu_3_ascii_to_rse"))) =
