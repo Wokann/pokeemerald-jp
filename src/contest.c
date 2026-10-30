@@ -1133,7 +1133,7 @@ __attribute__((naked)) void CB2_StartContest(void)
         "	bl InitContestResources\n\t"
         "	b _080D7422\n\t"
         "	.align 2, 0\n\t"
-        "_080D73EC: .4byte gUnknown_2039BD8\n\t"
+        "_080D73EC: .4byte sContestBgCopyFlags\n\t"
         "_080D73F0: .4byte gMonSpritesGfxPtr\n\t"
         "_080D73F4: .4byte gPaletteFade\n\t"
         "_080D73F8: .4byte gReservedSpritePaletteCount\n\t"
@@ -1969,7 +1969,7 @@ __attribute__((naked)) void CB2_ContestMain(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080D7AA4: .4byte gUnknown_2039BD8\n\t"
+        "_080D7AA4: .4byte sContestBgCopyFlags\n\t"
         ".syntax divided\n\t"
     );
 }

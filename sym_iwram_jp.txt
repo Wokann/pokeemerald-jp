@@ -276,7 +276,6 @@ gUnknown_3001240 = .;
 . += 0x30;
 gUnknown_3001270 = .;
 . += 0x4;
-gUnknown_3001274 = .;
 sIsSummaryAnim = .;
 . += 0x4;
 gUnknown_3001278 = .;

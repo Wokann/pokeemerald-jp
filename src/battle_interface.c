@@ -550,14 +550,11 @@ const struct StatusSummaryTextData gStatusSummaryTextData BATTLE_INTERFACE_SUBSP
     },
 };
 
-extern const u8 gUnknown_82FCDBC[0x1E];
-extern const u8 gUnknown_82FCDDA[0x14];
-extern const u8 gUnknown_82FCDEE[0x14];
-extern const u16 gUnknown_82FCE02[5];
-#define sLvTextTemplate gUnknown_82FCDBC
-#define sEmptyWhiteText_GrayHighlight gUnknown_82FCDDA
-#define sEmptyWhiteText_TransparentHighlight gUnknown_82FCDEE
-#define sStatusIconColors gUnknown_82FCE02
+// Keep a separate compiler view of this packed field for the JP halfword load.
+extern const u16 sStatusIconColors[5] __asm__("gStatusSummaryTextData + 0x46");
+#define sLvTextTemplate gStatusSummaryTextData.lv
+#define sEmptyWhiteText_GrayHighlight gStatusSummaryTextData.emptyWhiteGray
+#define sEmptyWhiteText_TransparentHighlight gStatusSummaryTextData.emptyWhiteTransparent
 
 static s32 DummiedOutFunction(s16 unused1, s16 unused2, s32 unused3)
 {

@@ -10861,7 +10861,7 @@ __attribute__((naked)) void CreateCaughtBallSprite(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081C427C: .4byte gUnknown_82FCF94\n\t"
+        "_081C427C: .4byte gBallSpriteTemplates\n\t"
         "_081C4280: .4byte gUnknown_203CBE8\n\t"
         "_081C4284: .4byte 0x000040D4\n\t"
         "_081C4288: .4byte gSprites\n\t"

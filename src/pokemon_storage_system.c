@@ -779,11 +779,7 @@ extern struct UnkUtil *sUnkUtil;
 extern struct Pokemon sSavedMovingMon;
 extern s8 sCursorArea;
 extern s8 sCursorPosition;
-extern s8 gUnknown_2039A18;
-extern s8 gUnknown_2039A19;
 extern bool8 gUnknown_2039A1D;
-extern bool8 gUnknown_2039A1A;
-extern u8 gUnknown_2039A1B;
 extern u8 gUnknown_2039A1C;
 extern u8 gUnknown_20399AF;
 extern bool8 sIsMonBeingMoved;
@@ -5133,13 +5129,13 @@ struct Sprite *sub_080CCB64(u16 x, u16 y, u8 animId, u8 priority, u8 subpriority
 void sub_080CCBE8(void)
 {
     if (sStorage->boxOption != OPTION_DEPOSIT)
-        gUnknown_2039A18 = CURSOR_AREA_IN_BOX;
+        sCursorArea = CURSOR_AREA_IN_BOX;
     else
-        gUnknown_2039A18 = CURSOR_AREA_IN_PARTY;
+        sCursorArea = CURSOR_AREA_IN_PARTY;
 
-    gUnknown_2039A19 = 0;
-    gUnknown_2039A1A = FALSE;
-    gUnknown_2039A1B = 0;
+    sCursorPosition = 0;
+    sIsMonBeingMoved = FALSE;
+    sMovingMonOrigBoxId = 0;
     gUnknown_2039A1C = 0;
     gUnknown_2039A1D = FALSE;
     ClearSavedCursorPos();
@@ -5155,7 +5151,7 @@ void sub_080CCC68(void)
     ReshowDisplayMon();
     sStorage->cursorPrevHorizPos = 1;
     sStorage->inBoxMovingMode = 0;
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         sStorage->movingMon = sSavedMovingMon;
         CreateMovingMonIcon();
@@ -5192,7 +5188,7 @@ void sub_080CCCC0(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *y)
         *y = 12;
         break;
     case CURSOR_AREA_BUTTONS:
-        *y = gUnknown_2039A1A ? 8 : 14;
+        *y = sIsMonBeingMoved ? 8 : 14;
         *x = cursorPosition * 88 + 120;
         break;
     case 4:
@@ -5204,12 +5200,12 @@ void sub_080CCCC0(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *y)
 
 u16 sub_080CCD80(void)
 {
-    switch (gUnknown_2039A18)
+    switch (sCursorArea)
     {
     case CURSOR_AREA_IN_PARTY:
-        return GetMonData3(&gPlayerParty[gUnknown_2039A19], MON_DATA_SPECIES);
+        return GetMonData3(&gPlayerParty[sCursorPosition], MON_DATA_SPECIES);
     case CURSOR_AREA_IN_BOX:
-        return GetCurrentBoxMonData(gUnknown_2039A19, MON_DATA_SPECIES);
+        return GetCurrentBoxMonData(sCursorPosition, MON_DATA_SPECIES);
     default:
         return SPECIES_NONE;
     }
@@ -5333,7 +5329,7 @@ void sub_080CD110(u8 newCursorArea, u8 newCursorPosition)
     sub_080CCF88();
     if (sStorage->boxOption != OPTION_MOVE_ITEMS)
     {
-        if (sStorage->inBoxMovingMode == 0 && !gUnknown_2039A1A)
+        if (sStorage->inBoxMovingMode == 0 && !sIsMonBeingMoved)
             StartSpriteAnim(sStorage->cursorSprite, 1);
     }
     else
@@ -5344,10 +5340,10 @@ void sub_080CD110(u8 newCursorArea, u8 newCursorPosition)
 
     if (sStorage->boxOption == OPTION_MOVE_ITEMS)
     {
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_BOX)
-            sub_080D06F0(CURSOR_AREA_IN_BOX, gUnknown_2039A19);
-        else if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY)
-            sub_080D06F0(CURSOR_AREA_IN_PARTY, gUnknown_2039A19);
+        if (sCursorArea == CURSOR_AREA_IN_BOX)
+            sub_080D06F0(CURSOR_AREA_IN_BOX, sCursorPosition);
+        else if (sCursorArea == CURSOR_AREA_IN_PARTY)
+            sub_080D06F0(CURSOR_AREA_IN_PARTY, sCursorPosition);
 
         if (newCursorArea == CURSOR_AREA_IN_BOX)
             sub_080D062C(newCursorArea, newCursorPosition);
@@ -5355,7 +5351,7 @@ void sub_080CD110(u8 newCursorArea, u8 newCursorPosition)
             sub_080D062C(newCursorArea, newCursorPosition);
     }
 
-    if (newCursorArea == CURSOR_AREA_IN_PARTY && gUnknown_2039A18 != CURSOR_AREA_IN_PARTY)
+    if (newCursorArea == CURSOR_AREA_IN_PARTY && sCursorArea != CURSOR_AREA_IN_PARTY)
     {
         sStorage->cursorPrevHorizPos = 1;
         sStorage->cursorShadowSprite->invisible = TRUE;
@@ -5379,7 +5375,7 @@ void sub_080CD110(u8 newCursorArea, u8 newCursorPosition)
         else
         {
             sStorage->cursorSprite->oam.priority = 2;
-            if (gUnknown_2039A18 == CURSOR_AREA_IN_BOX && gUnknown_2039A1A)
+            if (sCursorArea == CURSOR_AREA_IN_BOX && sIsMonBeingMoved)
                 SetMovingMonPriority(2);
         }
         break;
@@ -5388,11 +5384,11 @@ void sub_080CD110(u8 newCursorArea, u8 newCursorPosition)
 
 void sub_080CD2E4(void)
 {
-    gUnknown_2039A18 = sStorage->newCursorArea;
-    gUnknown_2039A19 = sStorage->newCursorPosition;
+    sCursorArea = sStorage->newCursorArea;
+    sCursorPosition = sStorage->newCursorPosition;
     if (sStorage->boxOption != OPTION_MOVE_ITEMS)
     {
-        if (sStorage->inBoxMovingMode == 0 && !gUnknown_2039A1A)
+        if (sStorage->inBoxMovingMode == 0 && !sIsMonBeingMoved)
             StartSpriteAnim(sStorage->cursorSprite, 0);
     }
     else
@@ -5402,7 +5398,7 @@ void sub_080CD2E4(void)
     }
 
     TryRefreshDisplayMon();
-    switch (gUnknown_2039A18)
+    switch (sCursorArea)
     {
     case CURSOR_AREA_BUTTONS:
         SetMovingMonPriority(1);
@@ -5431,7 +5427,7 @@ void sub_080CD41C(void)
 {
     u8 partyCount;
 
-    if (!gUnknown_2039A1A)
+    if (!sIsMonBeingMoved)
     {
         partyCount = 0;
     }
@@ -5500,7 +5496,7 @@ bool8 MonPlaceChange_Grab(void)
     switch (sStorage->monPlaceChangeState)
     {
     case 0:
-        if (gUnknown_2039A1A)
+        if (sIsMonBeingMoved)
             return FALSE;
         StartSpriteAnim(sStorage->cursorSprite, 2);
         sStorage->monPlaceChangeState++;
@@ -5555,7 +5551,7 @@ bool8 MonPlaceChange_Shift(void)
     switch (sStorage->monPlaceChangeState)
     {
     case 0:
-        switch (gUnknown_2039A18)
+        switch (sCursorArea)
         {
         case CURSOR_AREA_IN_PARTY:
             sStorage->shiftBoxId = TOTAL_BOXES_COUNT;
@@ -5567,14 +5563,14 @@ bool8 MonPlaceChange_Shift(void)
             return FALSE;
         }
         StartSpriteAnim(sStorage->cursorSprite, 2);
-        sub_080CB5D0(sStorage->shiftBoxId, gUnknown_2039A19);
+        sub_080CB5D0(sStorage->shiftBoxId, sCursorPosition);
         sStorage->monPlaceChangeState++;
         break;
     case 1:
         if (!sub_080CB638())
         {
             StartSpriteAnim(sStorage->cursorSprite, 3);
-            SetShiftedMonData(sStorage->shiftBoxId, gUnknown_2039A19);
+            SetShiftedMonData(sStorage->shiftBoxId, sCursorPosition);
             sStorage->monPlaceChangeState++;
         }
         break;
@@ -5628,46 +5624,46 @@ bool8 MonPlaceChange_CursorUp(void)
 
 void MoveMon(void)
 {
-    switch (gUnknown_2039A18)
+    switch (sCursorArea)
     {
     case CURSOR_AREA_IN_PARTY:
-        SetMovedMonData(TOTAL_BOXES_COUNT, gUnknown_2039A19);
-        sub_080CB488(0, gUnknown_2039A19);
+        SetMovedMonData(TOTAL_BOXES_COUNT, sCursorPosition);
+        sub_080CB488(0, sCursorPosition);
         break;
     case CURSOR_AREA_IN_BOX:
         if (sStorage->inBoxMovingMode == 0)
         {
-            SetMovedMonData(StorageGetCurrentBox(), gUnknown_2039A19);
-            sub_080CB488(1, gUnknown_2039A19);
+            SetMovedMonData(StorageGetCurrentBox(), sCursorPosition);
+            sub_080CB488(1, sCursorPosition);
         }
         break;
     default:
         return;
     }
 
-    gUnknown_2039A1A = TRUE;
+    sIsMonBeingMoved = TRUE;
 }
 
 void PlaceMon(void)
 {
     u8 boxId;
 
-    switch (gUnknown_2039A18)
+    switch (sCursorArea)
     {
     case CURSOR_AREA_IN_PARTY:
-        SetPlacedMonData(TOTAL_BOXES_COUNT, gUnknown_2039A19);
-        sub_080CB520(TOTAL_BOXES_COUNT, gUnknown_2039A19);
+        SetPlacedMonData(TOTAL_BOXES_COUNT, sCursorPosition);
+        sub_080CB520(TOTAL_BOXES_COUNT, sCursorPosition);
         break;
     case CURSOR_AREA_IN_BOX:
         boxId = StorageGetCurrentBox();
-        SetPlacedMonData(boxId, gUnknown_2039A19);
-        sub_080CB520(boxId, gUnknown_2039A19);
+        SetPlacedMonData(boxId, sCursorPosition);
+        sub_080CB520(boxId, sCursorPosition);
         break;
     default:
         return;
     }
 
-    gUnknown_2039A1A = FALSE;
+    sIsMonBeingMoved = FALSE;
 }
 
 void sub_080CD888(void)
@@ -5685,7 +5681,7 @@ void SetMovedMonData(u8 boxId, u8 position)
         BoxMonAtToMon(boxId, position, &sStorage->movingMon);
 
     PurgeMonOrBoxMon(boxId, position);
-    gUnknown_2039A1B = boxId;
+    sMovingMonOrigBoxId = boxId;
     gUnknown_2039A1C = position;
 }
 
@@ -5720,7 +5716,7 @@ void SetShiftedMonData(u8 boxId, u8 position)
     SetPlacedMonData(boxId, position);
     sStorage->movingMon = sStorage->tempMon;
     SetCursorMonData(&sStorage->movingMon, MODE_PARTY);
-    gUnknown_2039A1B = boxId;
+    sMovingMonOrigBoxId = boxId;
     gUnknown_2039A1C = position;
 }
 
@@ -5731,11 +5727,11 @@ bool8 TryStorePartyMonInBox(u8 boxId)
     if (boxPosition == -1)
         return FALSE;
 
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         SetPlacedMonData(boxId, boxPosition);
         DestroyMovingMonIcon();
-        gUnknown_2039A1A = FALSE;
+        sIsMonBeingMoved = FALSE;
     }
     else
     {
@@ -5762,7 +5758,7 @@ void sub_080CDACC(void)
 {
     u8 mode;
 
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
         mode = MODE_MOVE;
     else if (sCursorArea == CURSOR_AREA_IN_PARTY)
         mode = MODE_PARTY;
@@ -5791,9 +5787,9 @@ void ReleaseMon(void)
     u8 boxId;
 
     sub_080CB894();
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
-        gUnknown_2039A1A = FALSE;
+        sIsMonBeingMoved = FALSE;
     }
     else
     {
@@ -5809,7 +5805,7 @@ void ReleaseMon(void)
 
 void sub_080CDBA0(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
         StartSpriteAnim(sStorage->cursorSprite, 3);
 }
 
@@ -5839,7 +5835,7 @@ void InitCanRelaseMonVars(void)
         return;
     }
 
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         memcpy(&sStorage->tempMon, &sStorage->movingMon, sizeof(sStorage->tempMon));
         sStorage->releaseBoxId = -1;
@@ -5847,17 +5843,17 @@ void InitCanRelaseMonVars(void)
     }
     else
     {
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY)
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
         {
-            sStorage->tempMon = gPlayerParty[gUnknown_2039A19];
+            sStorage->tempMon = gPlayerParty[sCursorPosition];
             sStorage->releaseBoxId = TOTAL_BOXES_COUNT;
         }
         else
         {
-            BoxMonAtToMon(StorageGetCurrentBox(), gUnknown_2039A19, &sStorage->tempMon);
+            BoxMonAtToMon(StorageGetCurrentBox(), sCursorPosition, &sStorage->tempMon);
             sStorage->releaseBoxId = StorageGetCurrentBox();
         }
-        sStorage->releaseBoxPos = gUnknown_2039A19;
+        sStorage->releaseBoxPos = sCursorPosition;
     }
 
     sub_080CDBCC(sStorage->restrictedMoveList);
@@ -5878,7 +5874,7 @@ void InitCanRelaseMonVars(void)
 bool32 AtLeastThreeUsableMons(void)
 {
     s32 i, j;
-    s32 count = (gUnknown_2039A1A != FALSE);
+    s32 count = (sIsMonBeingMoved != FALSE);
 
     for (j = 0; j < PARTY_SIZE; j++)
     {
@@ -5969,13 +5965,13 @@ s8 RunCanReleaseMon(void)
 
 void sub_080CDFDC(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
         sSavedMovingMon = sStorage->movingMon;
 }
 
 void sub_080CE00C(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         if (sMovingMonOrigBoxId == TOTAL_BOXES_COUNT)
             sStorage->movingMon = sSavedMovingMon;
@@ -5986,7 +5982,7 @@ void sub_080CE00C(void)
 
 void sub_080CE064(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         sub_080CDFDC();
         sStorage->summaryMon.mon = &sSavedMovingMon;
@@ -5994,17 +5990,17 @@ void sub_080CE064(void)
         sStorage->summaryMaxPos = 0;
         sStorage->summaryScreenMode = 0;
     }
-    else if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY)
+    else if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
         sStorage->summaryMon.mon = gPlayerParty;
-        sStorage->summaryStartPos = gUnknown_2039A19;
+        sStorage->summaryStartPos = sCursorPosition;
         sStorage->summaryMaxPos = CountPartyMons() - 1;
         sStorage->summaryScreenMode = 0;
     }
     else
     {
         sStorage->summaryMon.box = GetBoxedMonPtr(StorageGetCurrentBox(), 0);
-        sStorage->summaryStartPos = gUnknown_2039A19;
+        sStorage->summaryStartPos = sCursorPosition;
         sStorage->summaryMaxPos = IN_BOX_COUNT - 1;
         sStorage->summaryScreenMode = 2;
     }
@@ -6012,10 +6008,10 @@ void sub_080CE064(void)
 
 void sub_080CE160(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
         sub_080CE00C();
     else
-        gUnknown_2039A19 = gLastViewedMonIndex;
+        sCursorPosition = gLastViewedMonIndex;
 }
 
 s16 CompactPartySlots(void)
@@ -6048,24 +6044,24 @@ s16 CompactPartySlots(void)
 void SetMonMarkings(u8 markings)
 {
     sStorage->displayMonMarkings = markings;
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
         SetMonData(&sStorage->movingMon, MON_DATA_MARKINGS, &markings);
     }
     else
     {
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY)
-            SetMonData(&gPlayerParty[gUnknown_2039A19], MON_DATA_MARKINGS, &markings);
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_BOX)
-            SetCurrentBoxMonData(gUnknown_2039A19, MON_DATA_MARKINGS, &markings);
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
+            SetMonData(&gPlayerParty[sCursorPosition], MON_DATA_MARKINGS, &markings);
+        if (sCursorArea == CURSOR_AREA_IN_BOX)
+            SetCurrentBoxMonData(sCursorPosition, MON_DATA_MARKINGS, &markings);
     }
 }
 
 bool8 CanMovePartyMon(void)
 {
-    if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY
-     && !gUnknown_2039A1A
-     && CountPartyAliveNonEggMonsExcept(gUnknown_2039A19) == 0)
+    if (sCursorArea == CURSOR_AREA_IN_PARTY
+     && !sIsMonBeingMoved
+     && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
         return TRUE;
     else
         return FALSE;
@@ -6073,10 +6069,10 @@ bool8 CanMovePartyMon(void)
 
 bool8 CanShiftMon(void)
 {
-    if (gUnknown_2039A1A)
+    if (sIsMonBeingMoved)
     {
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY
-         && CountPartyAliveNonEggMonsExcept(gUnknown_2039A19) == 0)
+        if (sCursorArea == CURSOR_AREA_IN_PARTY
+         && CountPartyAliveNonEggMonsExcept(sCursorPosition) == 0)
         {
             if (sStorage->displayMonIsEgg
              || GetMonData3(&sStorage->movingMon, MON_DATA_HP) == 0)
@@ -6306,8 +6302,8 @@ bool8 InBoxInput_Normal(void)
 
     do
     {
-        cursorArea = gUnknown_2039A18;
-        cursorPosition = gUnknown_2039A19;
+        cursorArea = sCursorArea;
+        cursorPosition = sCursorPosition;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -6315,7 +6311,7 @@ bool8 InBoxInput_Normal(void)
         if (JOY_REPEAT(DPAD_UP))
         {
             retVal = INPUT_MOVE_CURSOR;
-            if (gUnknown_2039A19 >= IN_BOX_COLUMNS)
+            if (sCursorPosition >= IN_BOX_COLUMNS)
             {
                 cursorPosition -= IN_BOX_COLUMNS;
             }
@@ -6343,7 +6339,7 @@ bool8 InBoxInput_Normal(void)
         else if (JOY_REPEAT(DPAD_LEFT))
         {
             retVal = INPUT_MOVE_CURSOR;
-            if (gUnknown_2039A19 % IN_BOX_COLUMNS != 0)
+            if (sCursorPosition % IN_BOX_COLUMNS != 0)
             {
                 cursorPosition--;
             }
@@ -6357,7 +6353,7 @@ bool8 InBoxInput_Normal(void)
         else if (JOY_REPEAT(DPAD_RIGHT))
         {
             retVal = INPUT_MOVE_CURSOR;
-            if ((gUnknown_2039A19 + 1) % IN_BOX_COLUMNS != 0)
+            if ((sCursorPosition + 1) % IN_BOX_COLUMNS != 0)
             {
                 cursorPosition++;
             }
@@ -6381,7 +6377,7 @@ bool8 InBoxInput_Normal(void)
             if (!gUnknown_2039A1D)
                 return INPUT_IN_MENU;
 
-            if (sStorage->boxOption != OPTION_MOVE_MONS || gUnknown_2039A1A == TRUE)
+            if (sStorage->boxOption != OPTION_MOVE_MONS || sIsMonBeingMoved == TRUE)
             {
                 switch (sub_080CF814(0))
                 {
@@ -6445,9 +6441,9 @@ bool8 InBoxInput_GrabbingMultiple(void)
     {
         if (JOY_REPEAT(DPAD_UP))
         {
-            if (gUnknown_2039A19 / IN_BOX_COLUMNS != 0)
+            if (sCursorPosition / IN_BOX_COLUMNS != 0)
             {
-                sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 - IN_BOX_COLUMNS);
+                sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition - IN_BOX_COLUMNS);
                 return INPUT_MULTIMOVE_CHANGE_SELECTION;
             }
             else
@@ -6457,9 +6453,9 @@ bool8 InBoxInput_GrabbingMultiple(void)
         }
         else if (JOY_REPEAT(DPAD_DOWN))
         {
-            if (gUnknown_2039A19 + IN_BOX_COLUMNS < IN_BOX_COUNT)
+            if (sCursorPosition + IN_BOX_COLUMNS < IN_BOX_COUNT)
             {
-                sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 + IN_BOX_COLUMNS);
+                sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition + IN_BOX_COLUMNS);
                 return INPUT_MULTIMOVE_CHANGE_SELECTION;
             }
             else
@@ -6469,9 +6465,9 @@ bool8 InBoxInput_GrabbingMultiple(void)
         }
         else if (JOY_REPEAT(DPAD_LEFT))
         {
-            if (gUnknown_2039A19 % IN_BOX_COLUMNS != 0)
+            if (sCursorPosition % IN_BOX_COLUMNS != 0)
             {
-                sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 - 1);
+                sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition - 1);
                 return INPUT_MULTIMOVE_CHANGE_SELECTION;
             }
             else
@@ -6481,9 +6477,9 @@ bool8 InBoxInput_GrabbingMultiple(void)
         }
         else if (JOY_REPEAT(DPAD_RIGHT))
         {
-            if ((gUnknown_2039A19 + 1) % IN_BOX_COLUMNS != 0)
+            if ((sCursorPosition + 1) % IN_BOX_COLUMNS != 0)
             {
-                sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 + 1);
+                sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition + 1);
                 return INPUT_MULTIMOVE_CHANGE_SELECTION;
             }
             else
@@ -6498,7 +6494,7 @@ bool8 InBoxInput_GrabbingMultiple(void)
     }
     else
     {
-        if (sub_080D0444() == gUnknown_2039A19)
+        if (sub_080D0444() == sCursorPosition)
         {
             // Doing a multiple mon selection but only chose 1 mon
             sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
@@ -6507,7 +6503,7 @@ bool8 InBoxInput_GrabbingMultiple(void)
         }
         else
         {
-            gUnknown_2039A1A = (sStorage->displayMonSpecies != SPECIES_NONE);
+            sIsMonBeingMoved = (sStorage->displayMonSpecies != SPECIES_NONE);
             sStorage->inBoxMovingMode = MOVE_MODE_MULTIPLE_MOVING;
             sMovingMonOrigBoxId = StorageGetCurrentBox();
             return INPUT_MULTIMOVE_GRAB_SELECTION;
@@ -6522,7 +6518,7 @@ bool8 InBoxInput_MovingMultiple(void)
     {
         if (sub_080CFE20(0))
         {
-            sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 - IN_BOX_COLUMNS);
+            sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition - IN_BOX_COLUMNS);
             return INPUT_MULTIMOVE_MOVE_MONS;
         }
         else
@@ -6534,7 +6530,7 @@ bool8 InBoxInput_MovingMultiple(void)
     {
         if (sub_080CFE20(1))
         {
-            sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 + IN_BOX_COLUMNS);
+            sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition + IN_BOX_COLUMNS);
             return INPUT_MULTIMOVE_MOVE_MONS;
         }
         else
@@ -6546,7 +6542,7 @@ bool8 InBoxInput_MovingMultiple(void)
     {
         if (sub_080CFE20(2))
         {
-            sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 - 1);
+            sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition - 1);
             return INPUT_MULTIMOVE_MOVE_MONS;
         }
         else
@@ -6558,7 +6554,7 @@ bool8 InBoxInput_MovingMultiple(void)
     {
         if (sub_080CFE20(3))
         {
-            sub_080CD110(CURSOR_AREA_IN_BOX, gUnknown_2039A19 + 1);
+            sub_080CD110(CURSOR_AREA_IN_BOX, sCursorPosition + 1);
             return INPUT_MULTIMOVE_MOVE_MONS;
         }
         else
@@ -6570,7 +6566,7 @@ bool8 InBoxInput_MovingMultiple(void)
     {
         if (sub_080D0460())
         {
-            gUnknown_2039A1A = FALSE;
+            sIsMonBeingMoved = FALSE;
             sStorage->inBoxMovingMode = MOVE_MODE_NORMAL;
             return INPUT_MULTIMOVE_PLACE_MONS;
         }
@@ -6608,8 +6604,8 @@ bool8 HandleInput_InParty(void)
 
     do
     {
-        cursorArea = gUnknown_2039A18;
-        cursorPosition = gUnknown_2039A19;
+        cursorArea = sCursorArea;
+        cursorPosition = sCursorPosition;
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -6620,7 +6616,7 @@ bool8 HandleInput_InParty(void)
         {
             if (--cursorPosition < 0)
                 cursorPosition = PARTY_SIZE;
-            if (cursorPosition != gUnknown_2039A19)
+            if (cursorPosition != sCursorPosition)
                 retVal = INPUT_MOVE_CURSOR;
             break;
         }
@@ -6628,20 +6624,20 @@ bool8 HandleInput_InParty(void)
         {
             if (++cursorPosition > PARTY_SIZE)
                 cursorPosition = 0;
-            if (cursorPosition != gUnknown_2039A19)
+            if (cursorPosition != sCursorPosition)
                 retVal = INPUT_MOVE_CURSOR;
             break;
         }
-        else if (JOY_REPEAT(DPAD_LEFT) && gUnknown_2039A19 != 0)
+        else if (JOY_REPEAT(DPAD_LEFT) && sCursorPosition != 0)
         {
             retVal = INPUT_MOVE_CURSOR;
-            sStorage->cursorPrevHorizPos = gUnknown_2039A19;
+            sStorage->cursorPrevHorizPos = sCursorPosition;
             cursorPosition = 0;
             break;
         }
         else if (JOY_REPEAT(DPAD_RIGHT))
         {
-            if (gUnknown_2039A19 == 0)
+            if (sCursorPosition == 0)
             {
                 retVal = INPUT_MOVE_CURSOR;
                 cursorPosition = sStorage->cursorPrevHorizPos;
@@ -6657,7 +6653,7 @@ bool8 HandleInput_InParty(void)
 
         if (JOY_NEW(A_BUTTON))
         {
-            if (gUnknown_2039A19 == PARTY_SIZE)
+            if (sCursorPosition == PARTY_SIZE)
             {
                 if (sStorage->boxOption == OPTION_DEPOSIT)
                     return INPUT_CLOSE_BOX;
@@ -6803,8 +6799,8 @@ bool8 HandleInput_OnButtons(void)
 
     do
     {
-        cursorArea = gUnknown_2039A18;
-        cursorPosition = gUnknown_2039A19;
+        cursorArea = sCursorArea;
+        cursorPosition = sCursorPosition;
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -6814,7 +6810,7 @@ bool8 HandleInput_OnButtons(void)
             retVal = INPUT_MOVE_CURSOR;
             cursorArea = CURSOR_AREA_IN_BOX;
             sStorage->cursorVerticalWrap = -1;
-            if (gUnknown_2039A19 == 0)
+            if (sCursorPosition == 0)
                 cursorPosition = IN_BOX_COUNT - 1 - 5;
             else
                 cursorPosition = IN_BOX_COUNT - 1;
@@ -6885,7 +6881,7 @@ u8 sub_080CF268(void)
 
     while (inputFuncs[i].func != NULL)
     {
-        if (inputFuncs[i].area == gUnknown_2039A18)
+        if (inputFuncs[i].area == sCursorArea)
             return inputFuncs[i].func();
         i++;
     }
@@ -6930,7 +6926,7 @@ u8 SetMenuTexts_Mon(void)
             return FALSE;
         break;
     case OPTION_MOVE_MONS:
-        if (gUnknown_2039A1A)
+        if (sIsMonBeingMoved)
         {
             if (species != SPECIES_NONE)
                 SetMenuText(MENU_SHIFT);
@@ -6953,7 +6949,7 @@ u8 SetMenuTexts_Mon(void)
     SetMenuText(MENU_SUMMARY);
     if (sStorage->boxOption == OPTION_MOVE_MONS)
     {
-        if (gUnknown_2039A18 == CURSOR_AREA_IN_BOX)
+        if (sCursorArea == CURSOR_AREA_IN_BOX)
             SetMenuText(MENU_WITHDRAW);
         else
             SetMenuText(MENU_STORE);
@@ -7108,14 +7104,14 @@ void sub_080CF490(void)
     sStorage->cursorPalNums[0] = IndexOfSpritePaletteTag(0xDACA);
     sStorage->cursorPalNums[1] = IndexOfSpritePaletteTag(0xDAC7);
 
-    sub_080CCCC0(gUnknown_2039A18, gUnknown_2039A19, &x, &y);
+    sub_080CCCC0(sCursorArea, sCursorPosition, &x, &y);
     spriteId = CreateSprite(&sSpriteTemplate_Cursor, x, y, 6);
     if (spriteId != MAX_SPRITES)
     {
         sStorage->cursorSprite = &gSprites[spriteId];
         sStorage->cursorSprite->oam.paletteNum = sStorage->cursorPalNums[gUnknown_2039A1D];
         sStorage->cursorSprite->oam.priority = 1;
-        if (gUnknown_2039A1A)
+        if (sIsMonBeingMoved)
             StartSpriteAnim(sStorage->cursorSprite, 3);
     }
     else
@@ -7123,7 +7119,7 @@ void sub_080CF490(void)
         sStorage->cursorSprite = NULL;
     }
 
-    if (gUnknown_2039A18 == CURSOR_AREA_IN_PARTY)
+    if (sCursorArea == CURSOR_AREA_IN_PARTY)
     {
         subpriority = 13;
         priority = 1;
@@ -7139,7 +7135,7 @@ void sub_080CF490(void)
     {
         sStorage->cursorShadowSprite = &gSprites[spriteId];
         sStorage->cursorShadowSprite->oam.priority = priority;
-        if (gUnknown_2039A18)
+        if (sCursorArea)
             sStorage->cursorShadowSprite->invisible = TRUE;
     }
     else
@@ -8248,7 +8244,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	ldr r0, _080D0F10\n\t"
         "	b _080D0FCC\n\t"
         "	.align 2, 0\n\t"
-        "_080D0F08: .4byte gUnknown_20399A8\n\t"
+        "_080D0F08: .4byte sStorage\n\t"
         "_080D0F0C: .4byte 0x00002204\n\t"
         "_080D0F10: .4byte sub_080D12E8 + 1\n\t"
         "_080D0F14:\n\t"
@@ -8265,7 +8261,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	ldr r0, _080D0F34\n\t"
         "	b _080D0FCC\n\t"
         "	.align 2, 0\n\t"
-        "_080D0F2C: .4byte gUnknown_20399A8\n\t"
+        "_080D0F2C: .4byte sStorage\n\t"
         "_080D0F30: .4byte 0x00002204\n\t"
         "_080D0F34: .4byte sub_080D1314 + 1\n\t"
         "_080D0F38:\n\t"
@@ -8286,7 +8282,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	ldr r0, _080D0F60\n\t"
         "	b _080D0FCC\n\t"
         "	.align 2, 0\n\t"
-        "_080D0F58: .4byte gUnknown_20399A8\n\t"
+        "_080D0F58: .4byte sStorage\n\t"
         "_080D0F5C: .4byte 0x00002204\n\t"
         "_080D0F60: .4byte sub_080D13B4 + 1\n\t"
         "_080D0F64:\n\t"
@@ -8307,7 +8303,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	strh r3, [r0, #0x3c]\n\t"
         "	b _080D0FCE\n\t"
         "	.align 2, 0\n\t"
-        "_080D0F84: .4byte gUnknown_20399A8\n\t"
+        "_080D0F84: .4byte sStorage\n\t"
         "_080D0F88: .4byte 0x00002204\n\t"
         "_080D0F8C: .4byte sub_080D1434 + 1\n\t"
         "_080D0F90:\n\t"
@@ -8328,7 +8324,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	ldr r0, _080D0FB8\n\t"
         "	b _080D0FCC\n\t"
         "	.align 2, 0\n\t"
-        "_080D0FB0: .4byte gUnknown_20399A8\n\t"
+        "_080D0FB0: .4byte sStorage\n\t"
         "_080D0FB4: .4byte 0x00002204\n\t"
         "_080D0FB8: .4byte sub_080D14D0 + 1\n\t"
         "_080D0FBC:\n\t"
@@ -8347,7 +8343,7 @@ __attribute__((naked)) void sub_080D0EA4(u8 id, u8 callbackId, u8 cursorArea, u8
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080D0FD4: .4byte gUnknown_20399A8\n\t"
+        "_080D0FD4: .4byte sStorage\n\t"
         "_080D0FD8: .4byte 0x00002204\n\t"
         "_080D0FDC: .4byte sub_080D156C + 1\n\t"
         ".syntax divided\n\t"

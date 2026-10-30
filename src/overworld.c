@@ -642,7 +642,7 @@ __attribute__((naked)) struct MapHeader const *const GetDestinationWarpMapHeader
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08084430: .4byte gUnknown_2031F84\n\t"
+        "_08084430: .4byte sWarpDestination\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -846,7 +846,7 @@ __attribute__((naked)) void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808458C: .4byte gUnknown_2031F84\n\t"
+        "_0808458C: .4byte sWarpDestination\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1006,7 +1006,7 @@ __attribute__((naked)) void UpdateEscapeWarp(s16 x, s16 y)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08084734: .4byte gUnknown_2031F84\n\t"
+        "_08084734: .4byte sWarpDestination\n\t"
         "_08084738: .4byte gSaveBlock1Ptr\n\t"
         ".syntax divided\n\t"
     );
@@ -1088,7 +1088,7 @@ __attribute__((naked)) void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, 
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080847CC: .4byte gUnknown_2031F8C\n\t"
+        "_080847CC: .4byte sFixedDiveWarp\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1130,7 +1130,7 @@ __attribute__((naked)) void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, 
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08084820: .4byte gUnknown_2031F94\n\t"
+        "_08084820: .4byte sFixedHoleWarp\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1159,9 +1159,9 @@ __attribute__((naked)) void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y)
         "	str r1, [r2, #4]\n\t"
         "	b _08084872\n\t"
         "	.align 2, 0\n\t"
-        "_0808484C: .4byte gUnknown_2031F94\n\t"
-        "_08084850: .4byte gUnknown_2031F84\n\t"
-        "_08084854: .4byte gUnknown_2031F7C\n\t"
+        "_0808484C: .4byte sFixedHoleWarp\n\t"
+        "_08084850: .4byte sWarpDestination\n\t"
+        "_08084854: .4byte gLastUsedWarp\n\t"
         "_08084858:\n\t"
         "	movs r0, #0\n\t"
         "	ldrsb r0, [r4, r0]\n\t"
@@ -1319,7 +1319,7 @@ __attribute__((naked)) bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
         "	movs r0, #0\n\t"
         "	b _080849B6\n\t"
         "	.align 2, 0\n\t"
-        "_080849AC: .4byte gUnknown_2031F8C\n\t"
+        "_080849AC: .4byte sFixedDiveWarp\n\t"
         "_080849B0:\n\t"
         "	bl SetWarpDestinationToDiveWarp\n\t"
         "_080849B4:\n\t"
@@ -1453,7 +1453,7 @@ __attribute__((naked)) void LoadMapFromWarp(bool32 a1)
         "	bl LoadBattlePyramidEventObjectTemplates\n\t"
         "	b _08084B0A\n\t"
         "	.align 2, 0\n\t"
-        "_08084AEC: .4byte gUnknown_2031F78\n\t"
+        "_08084AEC: .4byte sObjectEventLoadFlag\n\t"
         "_08084AF0: .4byte gMapHeader\n\t"
         "_08084AF4: .4byte 0x169\n\t"
         "_08084AF8:\n\t"
@@ -1570,7 +1570,7 @@ __attribute__((naked)) void StoreInitialPlayerAvatarState(void)
         "	movs r0, #2\n\t"
         "	b _08084C32\n\t"
         "	.align 2, 0\n\t"
-        "_08084BFC: .4byte gUnknown_2031FA0\n\t"
+        "_08084BFC: .4byte sInitialPlayerAvatarState\n\t"
         "_08084C00:\n\t"
         "	movs r0, #4\n\t"
         "	bl TestPlayerAvatarFlags\n\t"
@@ -1646,7 +1646,7 @@ __attribute__((naked)) struct InitialPlayerAvatarState *GetInitialPlayerAvatarSt
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08084C88: .4byte gUnknown_2031FA0\n\t"
+        "_08084C88: .4byte sInitialPlayerAvatarState\n\t"
         "_08084C8C: .4byte 0xFFFFFF00\n\t"
         "_08084C90: .4byte 0xFFFF00FF\n\t"
         ".syntax divided\n\t"
@@ -2464,7 +2464,7 @@ __attribute__((naked)) void TryFadeOutOldMapMusic(void)
         "_080852F4: .4byte 0x000040CA\n\t"
         "_080852F8: .4byte gSaveBlock1Ptr\n\t"
         "_080852FC: .4byte 0x0000FFFF\n\t"
-        "_08085300: .4byte gUnknown_2031F84\n\t"
+        "_08085300: .4byte sWarpDestination\n\t"
         "_08085304: .4byte 0x0035001D\n\t"
         ".syntax divided\n\t"
     );
