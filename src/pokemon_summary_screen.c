@@ -495,10 +495,7 @@ SUMMARY_SPRITE_DATA static const struct SpriteTemplate sSpriteTemplate_StatusCon
     .callback = SpriteCallbackDummy
 };
 SUMMARY_SPRITE_DATA static const u16 sMarkings_Pal[] =
-{
-    0x0000, 0x6E54, 0x7675, 0x7FFF, 0x6739, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-};
+INCGFX_U16("graphics/summary_screen/markings.pal", ".gbapal");
 
 
 

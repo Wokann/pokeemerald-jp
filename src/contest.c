@@ -261,10 +261,7 @@ CONTEST_GRAPHICS_DATA static const struct SpriteTemplate sSpriteTemplate_JudgeSp
     .callback = SpriteCallbackDummy,
 };
 
-CONTEST_GRAPHICS_DATA static const u16 sText_Pal[] = {
-    0x0000, 0x2529, 0x001F, 0x03E0, 0x7C00, 0x03FF, 0x7FE0, 0x7C1F,
-    0x675A, 0x0000, 0x0000, 0x779C, 0x7FFF, 0x7F33, 0x72EF, 0x7FFF,
-};
+CONTEST_GRAPHICS_DATA static const u16 sText_Pal[] = INCGFX_U16("graphics/contest/text.pal", ".gbapal");
 
 #undef CONTEST_GRAPHICS_DATA
 

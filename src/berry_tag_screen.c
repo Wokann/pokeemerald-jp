@@ -53,10 +53,7 @@ static BERRY_TAG_SCREEN_DATA const struct BgTemplate sBackgroundTemplates[] =
 };
 
 static BERRY_TAG_SCREEN_DATA const u16 sFontPalette[] =
-{
-    0x7FFF, 0x7FFF, 0x318C, 0x675A, 0x043C, 0x3AFF, 0x0664, 0x4BD2,
-    0x6546, 0x7B14, 0x0000, 0x0000, 0x0000, 0x2217, 0x0088, 0x577D,
-};
+INCGFX_U16("graphics/bag/berry_tag_screen.pal", ".gbapal");
 
 static BERRY_TAG_SCREEN_DATA const u8 sTextColors[2][3] =
 {

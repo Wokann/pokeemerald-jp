@@ -68,14 +68,17 @@ class BattleAnimationRemainingAssetTests(unittest.TestCase):
 
     def test_new_native_slots_use_true_c_owners(self):
         linker = (ROOT / 'ld_script_jp.txt').read_text()
-        asm = (ROOT / 'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', linker)
         for section in ('battle_anim_orb_and_powder_resources', 'battle_anim_shock_and_feather_resources'):
             self.assertEqual(linker.count('src/graphics.o(.rodata.' + section + ')'), 1)
-        for section in ('data_rest2c_after_contest_next_turn_resources', 'data_rest2c_after_decoration_icons'):
-            self.assertNotIn('.rodata.' + section, asm)
+        for section in ('data_rest2c_after_contest_next_turn_resources',
+                        'data_rest2c_after_decoration_icons',
+                        'data_rest2c_after_cable_car_bg_palette'):
             self.assertNotIn('.rodata.' + section, linker)
-        self.assertIn('.rodata.data_rest2c_after_cable_car_bg_palette', asm)
-        self.assertNotRegex(asm, r'(?m)^gBattleAnim\w+:')
+        asm_sources = {path: path.read_text() for path in (ROOT / 'data').glob('*.s')}
+        self.assertTrue(asm_sources)
+        owned = {name for name, path, extension, flags in resources()}
         header = (ROOT / 'include/graphics.h').read_text()
         declared = set(re.findall(r'extern const u\d+ (\w+)\[\];', header))
         for name in ('gBattleAnimSpriteGfx_GlowyRedOrb', 'gBattleAnimSpritePal_GlowyRedOrb',
@@ -84,7 +87,13 @@ class BattleAnimationRemainingAssetTests(unittest.TestCase):
                      'gBattleAnimSpriteGfx_Shock3', 'gBattleAnimSpritePal_WhiteFeather',
                      'gBattleAnimSpriteGfx_WhiteFeather', 'gBattleAnimSpritePal_Sparkle6',
                      'gBattleAnimSpriteGfx_Sparkle6'):
-            self.assertTrue(name in declared, name)
+            self.assertIn(name, declared)
+            self.assertIn(name, owned)
+            for path, asm in asm_sources.items():
+                self.assertNotRegex(asm, r'(?m)^\s*' + re.escape(name) + r'\s*:',
+                                    str(path))
+                self.assertNotRegex(asm, r'(?m)^\s*\.set\s+' + re.escape(name) + r'\s*,',
+                                    str(path))
 
     def test_old_aliases_and_generated_git_inputs_are_retired(self):
         linker = (ROOT / 'ld_script_jp.txt').read_text()

@@ -87,7 +87,7 @@ const u16 sCrc16Table[] UTIL_MID47_DATA =
 
 #define UTIL_MISC_BLANK_GFX_DATA __attribute__((section(".rodata.util_misc_blank_gfx_data")))
 
-const u8 gMiscBlank_Gfx[0x800] UTIL_MISC_BLANK_GFX_DATA = {0};
+const u8 gMiscBlank_Gfx[0x800] UTIL_MISC_BLANK_GFX_DATA = INCGFX_U8("graphics/interface/blank.png", ".4bpp");
 
 #undef UTIL_MISC_BLANK_GFX_DATA
 

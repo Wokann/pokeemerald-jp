@@ -64,14 +64,20 @@ class BattleTextboxTests(unittest.TestCase):
 
     def test_make_palette_aggregate_has_two_pal_producers_and_clean_removes_only_generated_input(self):
         make = (ROOT / 'Makefile').read_text()
-        self.assertIn('JP_BATTLE_TEXTBOX_PALETTE := ' + DIRECTORY + 'textbox.gbapal', make)
-        self.assertIn('0.pal.gbapal 1.pal.gbapal)', make)
-        self.assertIn('$(JP_BATTLE_TEXTBOX_PALETTE): $(JP_BATTLE_TEXTBOX_PALETTE_BANKS) | tools\n\t@cat $^ >$@', make)
-        self.assertIn('$(JP_GRAPHICS_GFX_ROOT)' + DIRECTORY + 'textbox_%.pal.gbapal: ' + DIRECTORY + 'textbox_%.pal | tools', make)
+        cache = '$(JP_GRAPHICS_GFX_ROOT)' + DIRECTORY
+        for i in range(2):
+            source = DIRECTORY + 'textbox_%d.pal' % i
+            target = cache + 'textbox_%d.pal.gbapal' % i
+            self.assertIn(target + ': ' + source + ' $(GFX)', make)
+        aggregate = cache + 'textbox.gbapal'
+        self.assertIn(aggregate + ': ' + cache + 'textbox_0.pal.gbapal '
+                      + cache + 'textbox_1.pal.gbapal', make)
+        self.assertIn(aggregate + '.lz: ' + aggregate + ' $(GFX)', make)
         clean = re.search(r'(?m)^clean: clean-tools\n((?:\t[^\n]*\n)+)', make)[1]
-        self.assertIn('rm -f $(JP_BATTLE_TEXTBOX_PALETTE)', clean)
-        self.assertNotIn(DIRECTORY + 'textbox.png', clean)
-        self.assertNotIn(DIRECTORY + 'textbox_map.bin', clean)
+        self.assertIn('rm -rf build $(ROM) $(ELF)', clean)
+        for source in ('textbox.png', 'textbox_map.bin', 'textbox_0.pal', 'textbox_1.pal'):
+            self.assertNotIn(DIRECTORY + source, clean)
+        self.assertFalse((ROOT / (DIRECTORY + 'textbox.gbapal')).exists())
 
     def test_five_existing_fixed_address_consumers_are_retained_as_jp_codegen_exceptions(self):
         expected = {'src/battle_bg.c': 2, 'src/egg_hatch.c': 1, 'src/trade.c': 2}

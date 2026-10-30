@@ -53,12 +53,7 @@ MENU_CORE_DATA static const struct WindowTemplate sYesNo_WindowTemplates =
 #define MENU_HOF_PC_TOPBAR_DATA __attribute__((section(".rodata.menu_hof_pc_topbar_pal")))
 
 MENU_HOF_PC_TOPBAR_DATA static const u16 sHofPC_TopBar_Pal[] =
-{
-    0x532E, 0x7FFF, 0x318C, 0x675A,
-    0x043C, 0x3AFF, 0x0664, 0x4BD2,
-    0x6546, 0x7B14, 0x7FFF, 0x7729,
-    0x7686, 0x4160, 0x6183, 0x2E20,
-};
+INCGFX_U16("graphics/interface/hof_pc_topbar.pal", ".gbapal");
 
 #undef MENU_HOF_PC_TOPBAR_DATA
 

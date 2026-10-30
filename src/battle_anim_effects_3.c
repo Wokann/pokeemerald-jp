@@ -715,10 +715,7 @@ BATTLE_ANIM_EFFECTS_3_INITIAL_DATA const struct SpriteTemplate gSweetScentPetalS
 };
 
 BATTLE_ANIM_EFFECTS_3_INITIAL_DATA const u16 sUnusedPalette[] =
-{
-    0x180C, 0x1610, 0x1313, 0x1015, 0x0C17, 0x0716, 0x0413, 0x0110,
-    0x000B, 0x0106, 0x0404, 0x0701, 0x0C00, 0x1102, 0x1304, 0x1608,
-};
+INCGFX_U16("graphics/battle_anims/unused/unknown.pal", ".gbapal");
 
 BATTLE_ANIM_EFFECTS_3_INITIAL_DATA const union AnimCmd gPainSplitAnimCmds[] =
 {
