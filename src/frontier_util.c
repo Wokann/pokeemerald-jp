@@ -1,12 +1,26 @@
 #include "global.h"
 #include "strings.h"
 #include "frontier_util.h"
+#include "window.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/frontier_util.h"
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
 
-#define FRONTIER_UTIL_DATA __attribute__((section(".rodata.frontier_util_data")))
+struct FrontierBrainMon
+{
+    u16 species;
+    u16 heldItem;
+    u8 fixedIV;
+    u8 nature;
+    u8 evs[NUM_STATS];
+    u16 moves[MAX_MON_MOVES];
+};
+
 
 __attribute__((naked)) void CallFrontierUtilFunc()
 {
@@ -31,7 +45,7 @@ __attribute__((naked)) void sub_081A163C(void)
         ".code 16\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A1640: .4byte gUnknown_85DD244\n\t"
+        "_081A1640: .4byte sFrontierUtilFuncs\n\t"
         "_081A1644: .4byte gSpecialVar_0x8004\n\t"
         ".syntax divided\n\t"
     );
@@ -254,7 +268,7 @@ __attribute__((naked)) void sub_081A16D8(void)
         "	.align 2, 0\n\t"
         "_081A1804: .4byte gSpecialVar_Result\n\t"
         "_081A1808: .4byte gSaveBlock2Ptr\n\t"
-        "_081A180C: .4byte gUnknown_85DD228\n\t"
+        "_081A180C: .4byte sBattledBrainBitFlags\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -428,7 +442,7 @@ __attribute__((naked)) void sub_081A1810(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A1974: .4byte gSaveBlock2Ptr\n\t"
-        "_081A1978: .4byte gUnknown_85DD228\n\t"
+        "_081A1978: .4byte sBattledBrainBitFlags\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -916,7 +930,7 @@ __attribute__((naked)) void ShowTowerResultsWindow(void)
         "	b _081A1D14\n\t"
         "	.align 2, 0\n\t"
         "_081A1CCC: .4byte gRecordsWindowId\n\t"
-        "_081A1CD0: .4byte gUnknown_85DD2A0\n\t"
+        "_081A1CD0: .4byte sTowerResultsWindowTemplate\n\t"
         "_081A1CD4: .4byte gStringVar4\n\t"
         "_081A1CD8: .4byte gText_SingleBattleRoomResults\n\t"
         "_081A1CDC:\n\t"
@@ -1250,7 +1264,7 @@ __attribute__((naked)) void ShowDomeResultsWindow(void)
         "	b _081A1F80\n\t"
         "	.align 2, 0\n\t"
         "_081A1F68: .4byte gRecordsWindowId\n\t"
-        "_081A1F6C: .4byte gUnknown_85DD2A8\n\t"
+        "_081A1F6C: .4byte sDomeResultsWindowTemplate\n\t"
         "_081A1F70: .4byte gStringVar4\n\t"
         "_081A1F74: .4byte gText_SingleBattleTourneyResults\n\t"
         "_081A1F78:\n\t"
@@ -1644,7 +1658,7 @@ __attribute__((naked)) void ShowPalaceResultsWindow(void)
         "	b _081A2298\n\t"
         "	.align 2, 0\n\t"
         "_081A2280: .4byte gRecordsWindowId\n\t"
-        "_081A2284: .4byte gUnknown_85DD2B0\n\t"
+        "_081A2284: .4byte sPalaceResultsWindowTemplate\n\t"
         "_081A2288: .4byte gStringVar4\n\t"
         "_081A228C: .4byte gText_SingleBattleHallResults\n\t"
         "_081A2290:\n\t"
@@ -2044,7 +2058,7 @@ __attribute__((naked)) void ShowPikeResultsWindow(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A25BC: .4byte gRecordsWindowId\n\t"
-        "_081A25C0: .4byte gUnknown_85DD2B8\n\t"
+        "_081A25C0: .4byte sPikeResultsWindowTemplate\n\t"
         "_081A25C4: .4byte gStringVar4\n\t"
         "_081A25C8: .4byte gText_BattleChoiceResults\n\t"
         "_081A25CC: .4byte gText_Lv502\n\t"
@@ -2350,7 +2364,7 @@ __attribute__((naked)) void ShowArenaResultsWindow(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A2828: .4byte gRecordsWindowId\n\t"
-        "_081A282C: .4byte gUnknown_85DD2C0\n\t"
+        "_081A282C: .4byte sArenaResultsWindowTemplate\n\t"
         "_081A2830: .4byte gText_3Dashes\n\t"
         "_081A2834: .4byte gStringVar4\n\t"
         "_081A2838: .4byte gText_SetKOTourneyResults\n\t"
@@ -2690,7 +2704,7 @@ __attribute__((naked)) void ShowFactoryResultsWindow(void)
         "	b _081A2AC0\n\t"
         "	.align 2, 0\n\t"
         "_081A2AA8: .4byte gRecordsWindowId\n\t"
-        "_081A2AAC: .4byte gUnknown_85DD2C8\n\t"
+        "_081A2AAC: .4byte sFactoryResultsWindowTemplate\n\t"
         "_081A2AB0: .4byte gStringVar4\n\t"
         "_081A2AB4: .4byte gText_BattleSwapSingleResults\n\t"
         "_081A2AB8:\n\t"
@@ -3084,7 +3098,7 @@ __attribute__((naked)) void ShowPyramidResultsWindow(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A2DC8: .4byte gRecordsWindowId\n\t"
-        "_081A2DCC: .4byte gUnknown_85DD2D0\n\t"
+        "_081A2DCC: .4byte sPyramidResultsWindowTemplate\n\t"
         "_081A2DD0: .4byte gStringVar4\n\t"
         "_081A2DD4: .4byte gText_BattleQuestResults\n\t"
         "_081A2DD8: .4byte gText_Lv502\n\t"
@@ -3267,7 +3281,7 @@ __attribute__((naked)) void PrintHallRecords(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A2F54: .4byte gRecordsWindowId\n\t"
-        "_081A2F58: .4byte gUnknown_85DD2D8\n\t"
+        "_081A2F58: .4byte sLinkContestResultsWindowTemplate\n\t"
         "_081A2F5C: .4byte gStringVar4\n\t"
         "_081A2F60: .4byte gText_LinkContestResults\n\t"
         "_081A2F64: .4byte gText_1st\n\t"
@@ -3828,7 +3842,7 @@ __attribute__((naked)) void sub_081A33A0(void)
         "	.align 2, 0\n\t"
         "_081A33E0: .4byte 0x000040CF\n\t"
         "_081A33E4: .4byte 0x000040CE\n\t"
-        "_081A33E8: .4byte gUnknown_85DCB7C\n\t"
+        "_081A33E8: .4byte sFrontierBrainStreakAppearances\n\t"
         "_081A33EC:\n\t"
         "	lsls r0, r6, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
@@ -3857,7 +3871,7 @@ __attribute__((naked)) void sub_081A33A0(void)
         "	movs r0, #3\n\t"
         "	b _081A344A\n\t"
         "	.align 2, 0\n\t"
-        "_081A3420: .4byte gUnknown_85DCB7C\n\t"
+        "_081A3420: .4byte sFrontierBrainStreakAppearances\n\t"
         "_081A3424:\n\t"
         "	adds r0, r1, #1\n\t"
         "	adds r0, r2, r0\n\t"
@@ -4699,7 +4713,7 @@ __attribute__((naked)) void sub_081A38FC(void)
         "	.align 2, 0\n\t"
         "_081A3AA0: .4byte gSaveBlock2Ptr\n\t"
         "_081A3AA4: .4byte 0x00000E1A\n\t"
-        "_081A3AA8: .4byte gUnknown_85DCEE0\n\t"
+        "_081A3AA8: .4byte sBattlePointAwards\n\t"
         "_081A3AAC: .4byte gTrainerBattleOpponent_A\n\t"
         "_081A3AB0: .4byte 0x000003FE\n\t"
         "_081A3AB4: .4byte 0x00000EB8\n\t"
@@ -6328,7 +6342,7 @@ __attribute__((naked)) void ShowRankingHallRecordsWindow()
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A46D8: .4byte gRecordsWindowId\n\t"
-        "_081A46DC: .4byte gUnknown_85DD2E0\n\t"
+        "_081A46DC: .4byte sRankingHallRecordsWindowTemplate\n\t"
         "_081A46E0: .4byte gSpecialVar_0x8005\n\t"
         ".syntax divided\n\t"
     );
@@ -6994,9 +7008,9 @@ __attribute__((naked)) void CreateFrontierBrainPokemon()
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A4BD0: .4byte 0x0000EF2A\n\t"
-        "_081A4BD4: .4byte gUnknown_85DCB98\n\t"
+        "_081A4BD4: .4byte sFrontierBrainsMons\n\t"
         "_081A4BD8: .4byte gEnemyParty\n\t"
-        "_081A4BDC: .4byte gUnknown_85DCBA4\n\t"
+        "_081A4BDC: .4byte sFrontierBrainsMons + 12\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7033,7 +7047,7 @@ __attribute__((naked)) u16 GetFrontierBrainMonSpecies(u8 monId)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A4C18: .4byte 0x000040CF\n\t"
-        "_081A4C1C: .4byte gUnknown_85DCB98\n\t"
+        "_081A4C1C: .4byte sFrontierBrainsMons\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7105,7 +7119,7 @@ __attribute__((naked)) u16 GetFrontierBrainMonMove(u8 monId, u8 moveSlotId)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A4C98: .4byte 0x000040CF\n\t"
-        "_081A4C9C: .4byte gUnknown_85DCB98\n\t"
+        "_081A4C9C: .4byte sFrontierBrainsMons\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7142,7 +7156,7 @@ __attribute__((naked)) u8 GetFrontierBrainMonNature(u8 monId)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A4CD8: .4byte 0x000040CF\n\t"
-        "_081A4CDC: .4byte gUnknown_85DCB98\n\t"
+        "_081A4CDC: .4byte sFrontierBrainsMons\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7185,7 +7199,7 @@ __attribute__((naked)) u8 GetFrontierBrainMonEvs(u8 monId, u8 evStatId)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A4D24: .4byte 0x000040CF\n\t"
-        "_081A4D28: .4byte gUnknown_85DCB98\n\t"
+        "_081A4D28: .4byte sFrontierBrainsMons\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7223,7 +7237,7 @@ __attribute__((naked)) s32 GetFronterBrainSymbol()
         "	b _081A4D90\n\t"
         "	.align 2, 0\n\t"
         "_081A4D68: .4byte 0x000040CF\n\t"
-        "_081A4D6C: .4byte gUnknown_85DCB7C\n\t"
+        "_081A4D6C: .4byte sFrontierBrainStreakAppearances\n\t"
         "_081A4D70:\n\t"
         "	adds r0, r3, #1\n\t"
         "	adds r0, r2, r0\n\t"
@@ -7325,160 +7339,829 @@ __attribute__((naked)) void CopyFrontierBrainText(void)
 
 
 
-FRONTIER_UTIL_DATA const u8 gUnknown_85DCB7C[] = {
-    0x23, 0x46, 0x23, 0x01, 0x04, 0x09, 0x05, 0x00, 0x15, 0x2A, 0x15, 0x01, 0x1C, 0x38, 0x1C, 0x01,
-    0x15, 0x2A, 0x15, 0x01, 0x1C, 0x8C, 0x38, 0x01, 0x15, 0x46, 0x23, 0x00,
+static const u8 sFrontierBrainStreakAppearances[NUM_FRONTIER_FACILITIES][4] __attribute__((section(".rodata.frontier_brain_core.sFrontierBrainStreakAppearances"), aligned(1), used)) =
+{
+    [FRONTIER_FACILITY_TOWER] = {35, 70, 35, 1},
+    [FRONTIER_FACILITY_DOME] = {4, 9, 5, 0},
+    [FRONTIER_FACILITY_PALACE] = {21, 42, 21, 1},
+    [FRONTIER_FACILITY_ARENA] = {28, 56, 28, 1},
+    [FRONTIER_FACILITY_FACTORY] = {21, 42, 21, 1},
+    [FRONTIER_FACILITY_PIKE] = {28, 140, 56, 1},
+    [FRONTIER_FACILITY_PYRAMID] = {21, 70, 35, 0},
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DCB98[] = {
-    0x41, 0x00, 0xB3, 0x00, 0x18, 0x0F, 0x6A, 0x00, 0x98, 0x98, 0x64, 0x00,
+
+static const struct FrontierBrainMon sFrontierBrainsMons[NUM_FRONTIER_FACILITIES][2][FRONTIER_PARTY_SIZE] __attribute__((section(".rodata.frontier_brain_core.sFrontierBrainsMons"), aligned(2), used)) =
+{
+    [FRONTIER_FACILITY_TOWER] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_ALAKAZAM,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 24,
+                .nature = NATURE_MODEST,
+                .evs = {106, 0, 152, 152, 100, 0},
+                .moves = {MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH, MOVE_ICE_PUNCH, MOVE_DISABLE},
+            },
+            {
+                .species = SPECIES_ENTEI,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 24,
+                .nature = NATURE_LONELY,
+                .evs = {100, 152, 152, 0, 100, 6},
+                .moves = {MOVE_FIRE_BLAST, MOVE_CALM_MIND, MOVE_RETURN, MOVE_ROAR},
+            },
+            {
+                .species = SPECIES_SNORLAX,
+                .heldItem = ITEM_QUICK_CLAW,
+                .fixedIV = 24,
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 152, 0, 0, 106, 100},
+                .moves = {MOVE_BODY_SLAM, MOVE_BELLY_DRUM, MOVE_YAWN, MOVE_SHADOW_BALL},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_RAIKOU,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_MODEST,
+                .evs = {158, 0, 252, 100, 0, 0},
+                .moves = {MOVE_THUNDERBOLT, MOVE_CALM_MIND, MOVE_REFLECT, MOVE_REST},
+            },
+            {
+                .species = SPECIES_LATIOS,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 31,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 252, 6, 0, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_RECOVER, MOVE_DRAGON_CLAW},
+            },
+            {
+                .species = SPECIES_SNORLAX,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 252, 0, 0, 6, 0},
+                .moves = {MOVE_CURSE, MOVE_RETURN, MOVE_REST, MOVE_SHADOW_BALL},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_DOME] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_SWAMPERT,
+                .heldItem = ITEM_FOCUS_BAND,
+                .fixedIV = 20,
+                .nature = NATURE_BRAVE,
+                .evs = {152, 152, 106, 0, 100, 0},
+                .moves = {MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_COUNTER},
+            },
+            {
+                .species = SPECIES_SALAMENCE,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 20,
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 152, 106, 100, 0, 0},
+                .moves = {MOVE_EARTHQUAKE, MOVE_BRICK_BREAK, MOVE_DRAGON_CLAW, MOVE_AERIAL_ACE},
+            },
+            {
+                .species = SPECIES_CHARIZARD,
+                .heldItem = ITEM_WHITE_HERB,
+                .fixedIV = 20,
+                .nature = NATURE_QUIET,
+                .evs = {100, 152, 106, 152, 0, 0},
+                .moves = {MOVE_OVERHEAT, MOVE_ROCK_SLIDE, MOVE_AERIAL_ACE, MOVE_EARTHQUAKE},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_SWAMPERT,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 31,
+                .nature = NATURE_BRAVE,
+                .evs = {252, 252, 6, 0, 0, 0},
+                .moves = {MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_MIRROR_COAT},
+            },
+            {
+                .species = SPECIES_METAGROSS,
+                .heldItem = ITEM_QUICK_CLAW,
+                .fixedIV = 31,
+                .nature = NATURE_BRAVE,
+                .evs = {252, 252, 6, 0, 0, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_PROTECT},
+            },
+            {
+                .species = SPECIES_LATIAS,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 252, 6, 0, 0},
+                .moves = {MOVE_THUNDERBOLT, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_REST},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_PALACE] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_CROBAT,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 16,
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 0, 0, 152, 100, 106},
+                .moves = {MOVE_CONFUSE_RAY, MOVE_DOUBLE_TEAM, MOVE_TOXIC, MOVE_FLY},
+            },
+            {
+                .species = SPECIES_SLAKING,
+                .heldItem = ITEM_SCOPE_LENS,
+                .fixedIV = 16,
+                .nature = NATURE_HARDY,
+                .evs = {152, 152, 0, 106, 100, 0},
+                .moves = {MOVE_EARTHQUAKE, MOVE_SWAGGER, MOVE_SHADOW_BALL, MOVE_BRICK_BREAK},
+            },
+            {
+                .species = SPECIES_LAPRAS,
+                .heldItem = ITEM_QUICK_CLAW,
+                .fixedIV = 16,
+                .nature = NATURE_QUIET,
+                .evs = {0, 0, 252, 0, 106, 152},
+                .moves = {MOVE_ICE_BEAM, MOVE_HORN_DRILL, MOVE_CONFUSE_RAY, MOVE_PROTECT},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_ARCANINE,
+                .heldItem = ITEM_WHITE_HERB,
+                .fixedIV = 31,
+                .nature = NATURE_HASTY,
+                .evs = {6, 252, 252, 0, 0, 0},
+                .moves = {MOVE_OVERHEAT, MOVE_EXTREME_SPEED, MOVE_ROAR, MOVE_PROTECT},
+            },
+            {
+                .species = SPECIES_SLAKING,
+                .heldItem = ITEM_SCOPE_LENS,
+                .fixedIV = 31,
+                .nature = NATURE_HARDY,
+                .evs = {6, 252, 0, 252, 0, 0},
+                .moves = {MOVE_HYPER_BEAM, MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_YAWN},
+            },
+            {
+                .species = SPECIES_SUICUNE,
+                .heldItem = ITEM_KINGS_ROCK,
+                .fixedIV = 31,
+                .nature = NATURE_HASTY,
+                .evs = {252, 0, 252, 6, 0, 0},
+                .moves = {MOVE_BLIZZARD, MOVE_SURF, MOVE_BITE, MOVE_CALM_MIND},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_ARENA] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_HERACROSS,
+                .heldItem = ITEM_SALAC_BERRY,
+                .fixedIV = 20,
+                .nature = NATURE_JOLLY,
+                .evs = {106, 152, 0, 152, 0, 100},
+                .moves = {MOVE_MEGAHORN, MOVE_ROCK_TOMB, MOVE_ENDURE, MOVE_REVERSAL},
+            },
+            {
+                .species = SPECIES_UMBREON,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 20,
+                .nature = NATURE_CALM,
+                .evs = {152, 0, 100, 0, 152, 106},
+                .moves = {MOVE_BODY_SLAM, MOVE_CONFUSE_RAY, MOVE_PSYCHIC, MOVE_FAINT_ATTACK},
+            },
+            {
+                .species = SPECIES_SHEDINJA,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 20,
+                .nature = NATURE_ADAMANT,
+                .evs = {0, 252, 6, 252, 0, 0},
+                .moves = {MOVE_SHADOW_BALL, MOVE_RETURN, MOVE_CONFUSE_RAY, MOVE_AERIAL_ACE},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_UMBREON,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_CALM,
+                .evs = {252, 0, 0, 0, 252, 6},
+                .moves = {MOVE_DOUBLE_EDGE, MOVE_CONFUSE_RAY, MOVE_REST, MOVE_PSYCHIC},
+            },
+            {
+                .species = SPECIES_GENGAR,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 31,
+                .nature = NATURE_MODEST,
+                .evs = {252, 0, 252, 0, 6, 0},
+                .moves = {MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_DREAM_EATER, MOVE_DESTINY_BOND},
+            },
+            {
+                .species = SPECIES_BRELOOM,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_JOLLY,
+                .evs = {6, 252, 0, 252, 0, 0},
+                .moves = {MOVE_SPORE, MOVE_FOCUS_PUNCH, MOVE_GIGA_DRAIN, MOVE_HEADBUTT},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_FACTORY] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_METANG,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_BRAVE,
+                .evs = {0, 252, 252, 0, 6, 0},
+                .moves = {MOVE_LIGHT_SCREEN, MOVE_PSYCHIC, MOVE_REFLECT, MOVE_METAL_CLAW},
+            },
+            {
+                .species = SPECIES_SKARMORY,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_IMPISH,
+                .evs = {252, 0, 0, 0, 6, 252},
+                .moves = {MOVE_TOXIC, MOVE_AERIAL_ACE, MOVE_PROTECT, MOVE_STEEL_WING},
+            },
+            {
+                .species = SPECIES_AGGRON,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_ADAMANT,
+                .evs = {0, 252, 0, 0, 252, 6},
+                .moves = {MOVE_THUNDERBOLT, MOVE_PROTECT, MOVE_SOLAR_BEAM, MOVE_DRAGON_CLAW},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_METANG,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_BRAVE,
+                .evs = {0, 252, 252, 0, 6, 0},
+                .moves = {MOVE_LIGHT_SCREEN, MOVE_PSYCHIC, MOVE_REFLECT, MOVE_METAL_CLAW},
+            },
+            {
+                .species = SPECIES_SKARMORY,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_IMPISH,
+                .evs = {252, 0, 0, 0, 6, 252},
+                .moves = {MOVE_TOXIC, MOVE_AERIAL_ACE, MOVE_PROTECT, MOVE_STEEL_WING},
+            },
+            {
+                .species = SPECIES_AGGRON,
+                .heldItem = ITEM_SITRUS_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_ADAMANT,
+                .evs = {0, 252, 0, 0, 252, 6},
+                .moves = {MOVE_THUNDERBOLT, MOVE_PROTECT, MOVE_SOLAR_BEAM, MOVE_DRAGON_CLAW},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_PIKE] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_SEVIPER,
+                .heldItem = ITEM_QUICK_CLAW,
+                .fixedIV = 16,
+                .nature = NATURE_BRAVE,
+                .evs = {252, 0, 252, 0, 6, 0},
+                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_FANG, MOVE_GIGA_DRAIN},
+            },
+            {
+                .species = SPECIES_SHUCKLE,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 16,
+                .nature = NATURE_BOLD,
+                .evs = {252, 0, 0, 0, 106, 252},
+                .moves = {MOVE_TOXIC, MOVE_SANDSTORM, MOVE_PROTECT, MOVE_REST},
+            },
+            {
+                .species = SPECIES_MILOTIC,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 16,
+                .nature = NATURE_MODEST,
+                .evs = {152, 0, 100, 0, 152, 106},
+                .moves = {MOVE_ICE_BEAM, MOVE_MIRROR_COAT, MOVE_SURF, MOVE_RECOVER},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_SEVIPER,
+                .heldItem = ITEM_FOCUS_BAND,
+                .fixedIV = 31,
+                .nature = NATURE_BOLD,
+                .evs = {252, 0, 0, 0, 252, 6},
+                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_SLUDGE_BOMB, MOVE_GIGA_DRAIN},
+            },
+            {
+                .species = SPECIES_STEELIX,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 31,
+                .nature = NATURE_BRAVE,
+                .evs = {252, 0, 0, 0, 6, 252},
+                .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_EXPLOSION, MOVE_SCREECH},
+            },
+            {
+                .species = SPECIES_GYARADOS,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_ADAMANT,
+                .evs = {252, 6, 0, 0, 0, 252},
+                .moves = {MOVE_DRAGON_DANCE, MOVE_RETURN, MOVE_ROAR, MOVE_REST},
+            },
+        },
+    },
+    [FRONTIER_FACILITY_PYRAMID] =
+    {
+        {
+            // Silver Symbol.
+            {
+                .species = SPECIES_REGIROCK,
+                .heldItem = ITEM_QUICK_CLAW,
+                .fixedIV = 16,
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 152, 0, 0, 106, 100},
+                .moves = {MOVE_EXPLOSION, MOVE_SUPERPOWER, MOVE_EARTHQUAKE, MOVE_ANCIENT_POWER},
+            },
+            {
+                .species = SPECIES_REGISTEEL,
+                .heldItem = ITEM_LEFTOVERS,
+                .fixedIV = 16,
+                .nature = NATURE_ADAMANT,
+                .evs = {152, 152, 0, 0, 6, 200},
+                .moves = {MOVE_EARTHQUAKE, MOVE_METAL_CLAW, MOVE_TOXIC, MOVE_IRON_DEFENSE},
+            },
+            {
+                .species = SPECIES_REGICE,
+                .heldItem = ITEM_CHESTO_BERRY,
+                .fixedIV = 16,
+                .nature = NATURE_MODEST,
+                .evs = {106, 0, 152, 0, 100, 152},
+                .moves = {MOVE_ICE_BEAM, MOVE_AMNESIA, MOVE_THUNDER, MOVE_REST},
+            },
+        },
+        {
+            // Gold Symbol.
+            {
+                .species = SPECIES_ARTICUNO,
+                .heldItem = ITEM_SCOPE_LENS,
+                .fixedIV = 31,
+                .nature = NATURE_MILD,
+                .evs = {6, 0, 252, 252, 0, 0},
+                .moves = {MOVE_BLIZZARD, MOVE_WATER_PULSE, MOVE_AERIAL_ACE, MOVE_REFLECT},
+            },
+            {
+                .species = SPECIES_ZAPDOS,
+                .heldItem = ITEM_LUM_BERRY,
+                .fixedIV = 31,
+                .nature = NATURE_MILD,
+                .evs = {6, 0, 252, 252, 0, 0},
+                .moves = {MOVE_THUNDER, MOVE_DETECT, MOVE_DRILL_PECK, MOVE_LIGHT_SCREEN},
+            },
+            {
+                .species = SPECIES_MOLTRES,
+                .heldItem = ITEM_BRIGHT_POWDER,
+                .fixedIV = 31,
+                .nature = NATURE_MILD,
+                .evs = {6, 0, 252, 252, 0, 0},
+                .moves = {MOVE_FIRE_BLAST, MOVE_HYPER_BEAM, MOVE_AERIAL_ACE, MOVE_SAFEGUARD},
+            },
+        },
+    },
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DCBA4[] = {
-    0x09, 0x00, 0x07, 0x00, 0x08, 0x00, 0x32, 0x00, 0xF4, 0x00, 0x8D, 0x00, 0x18, 0x01, 0x64, 0x98,
-    0x98, 0x00, 0x64, 0x06, 0x7E, 0x00, 0x5B, 0x01, 0xD8, 0x00, 0x2E, 0x00, 0x8F, 0x00, 0xB7, 0x00,
-    0x18, 0x03, 0x98, 0x98, 0x00, 0x00, 0x6A, 0x64, 0x22, 0x00, 0xBB, 0x00, 0x19, 0x01, 0xF7, 0x00,
-    0xF3, 0x00, 0x8D, 0x00, 0x1F, 0x0F, 0x9E, 0x00, 0xFC, 0x64, 0x00, 0x00, 0x55, 0x00, 0x5B, 0x01,
-    0x73, 0x00, 0x9C, 0x00, 0x98, 0x01, 0xB3, 0x00, 0x1F, 0x0F, 0xFC, 0x00, 0xFC, 0x06, 0x00, 0x00,
-    0x5E, 0x00, 0x5B, 0x01, 0x69, 0x00, 0x51, 0x01, 0x8F, 0x00, 0x86, 0x00, 0x1F, 0x03, 0xFC, 0xFC,
-    0x00, 0x00, 0x06, 0x00, 0xAE, 0x00, 0xD8, 0x00, 0x9C, 0x00, 0xF7, 0x00, 0x1D, 0x01, 0xC4, 0x00,
-    0x14, 0x02, 0x98, 0x98, 0x6A, 0x00, 0x64, 0x00, 0x39, 0x00, 0x59, 0x00, 0x3A, 0x00, 0x44, 0x00,
-    0x8D, 0x01, 0x8D, 0x00, 0x14, 0x03, 0x98, 0x98, 0x6A, 0x64, 0x00, 0x00, 0x59, 0x00, 0x18, 0x01,
-    0x51, 0x01, 0x4C, 0x01, 0x06, 0x00, 0xB4, 0x00, 0x14, 0x11, 0x64, 0x98, 0x6A, 0x98, 0x00, 0x00,
-    0x3B, 0x01, 0x9D, 0x00, 0x4C, 0x01, 0x59, 0x00, 0x1D, 0x01, 0xC8, 0x00, 0x1F, 0x02, 0xFC, 0xFC,
-    0x06, 0x00, 0x00, 0x00, 0x39, 0x00, 0x59, 0x00, 0x3A, 0x00, 0xF3, 0x00, 0x90, 0x01, 0xB7, 0x00,
-    0x1F, 0x02, 0xFC, 0xFC, 0x06, 0x00, 0x00, 0x00, 0x5E, 0x00, 0x35, 0x01, 0x59, 0x00, 0xB6, 0x00,
-    0x97, 0x01, 0x86, 0x00, 0x1F, 0x0F, 0xFC, 0x00, 0xFC, 0x06, 0x00, 0x00, 0x55, 0x00, 0x5E, 0x00,
-    0x5B, 0x01, 0x9C, 0x00, 0xA9, 0x00, 0xB3, 0x00, 0x10, 0x03, 0x98, 0x00, 0x00, 0x98, 0x64, 0x6A,
-    0x6D, 0x00, 0x68, 0x00, 0x5C, 0x00, 0x13, 0x00, 0x6E, 0x01, 0xC6, 0x00, 0x10, 0x00, 0x98, 0x98,
-    0x00, 0x6A, 0x64, 0x00, 0x59, 0x00, 0xCF, 0x00, 0xF7, 0x00, 0x18, 0x01, 0x83, 0x00, 0xB7, 0x00,
-    0x10, 0x11, 0x00, 0x00, 0xFC, 0x00, 0x6A, 0x98, 0x3A, 0x00, 0x20, 0x00, 0x6D, 0x00, 0xB6, 0x00,
-    0x3B, 0x00, 0xB4, 0x00, 0x1F, 0x0B, 0x06, 0xFC, 0xFC, 0x00, 0x00, 0x00, 0x3B, 0x01, 0xF5, 0x00,
-    0x2E, 0x00, 0xB6, 0x00, 0x6E, 0x01, 0xC6, 0x00, 0x1F, 0x00, 0x06, 0xFC, 0x00, 0xFC, 0x00, 0x00,
-    0x3F, 0x00, 0x59, 0x00, 0xF7, 0x00, 0x19, 0x01, 0xF5, 0x00, 0xBB, 0x00, 0x1F, 0x0B, 0xFC, 0x00,
-    0xFC, 0x06, 0x00, 0x00, 0x3B, 0x00, 0x39, 0x00, 0x2C, 0x00, 0x5B, 0x01, 0xD6, 0x00, 0xAA, 0x00,
-    0x14, 0x0D, 0x6A, 0x98, 0x00, 0x98, 0x00, 0x64, 0xE0, 0x00, 0x3D, 0x01, 0xCB, 0x00, 0xB3, 0x00,
-    0xC5, 0x00, 0xC8, 0x00, 0x14, 0x14, 0x98, 0x00, 0x64, 0x00, 0x98, 0x6A, 0x22, 0x00, 0x6D, 0x00,
-    0x5E, 0x00, 0xB9, 0x00, 0x2F, 0x01, 0xB3, 0x00, 0x14, 0x03, 0x00, 0xFC, 0x06, 0xFC, 0x00, 0x00,
-    0xF7, 0x00, 0xD8, 0x00, 0x6D, 0x00, 0x4C, 0x01, 0xC5, 0x00, 0x86, 0x00, 0x1F, 0x14, 0xFC, 0x00,
-    0x00, 0x00, 0xFC, 0x06, 0x26, 0x00, 0x6D, 0x00, 0x9C, 0x00, 0x5E, 0x00, 0x5E, 0x00, 0xC8, 0x00,
-    0x1F, 0x0F, 0xFC, 0x00, 0xFC, 0x00, 0x06, 0x00, 0x5E, 0x00, 0x5F, 0x00, 0x8A, 0x00, 0xC2, 0x00,
-    0x33, 0x01, 0x8D, 0x00, 0x1F, 0x0D, 0x06, 0xFC, 0x00, 0xFC, 0x00, 0x00, 0x93, 0x00, 0x08, 0x01,
-    0xCA, 0x00, 0x1D, 0x00, 0x8F, 0x01, 0x8E, 0x00, 0x1F, 0x02, 0x00, 0xFC, 0xFC, 0x00, 0x06, 0x00,
-    0x71, 0x00, 0x5E, 0x00, 0x73, 0x00, 0xE8, 0x00, 0xE3, 0x00, 0x8E, 0x00, 0x1F, 0x08, 0xFC, 0x00,
-    0x00, 0x00, 0x06, 0xFC, 0x5C, 0x00, 0x4C, 0x01, 0xB6, 0x00, 0xD3, 0x00, 0x80, 0x01, 0x8E, 0x00,
-    0x1F, 0x03, 0x00, 0xFC, 0x00, 0x00, 0xFC, 0x06, 0x55, 0x00, 0xB6, 0x00, 0x4C, 0x00, 0x51, 0x01,
-    0x8F, 0x01, 0x8E, 0x00, 0x1F, 0x02, 0x00, 0xFC, 0xFC, 0x00, 0x06, 0x00, 0x71, 0x00, 0x5E, 0x00,
-    0x73, 0x00, 0xE8, 0x00, 0xE3, 0x00, 0x8E, 0x00, 0x1F, 0x08, 0xFC, 0x00, 0x00, 0x00, 0x06, 0xFC,
-    0x5C, 0x00, 0x4C, 0x01, 0xB6, 0x00, 0xD3, 0x00, 0x80, 0x01, 0x8E, 0x00, 0x1F, 0x03, 0x00, 0xFC,
-    0x00, 0x00, 0xFC, 0x06, 0x55, 0x00, 0xB6, 0x00, 0x4C, 0x00, 0x51, 0x01, 0x7B, 0x01, 0xB7, 0x00,
-    0x10, 0x02, 0xFC, 0x00, 0xFC, 0x00, 0x06, 0x00, 0xCF, 0x00, 0xF2, 0x00, 0x31, 0x01, 0xCA, 0x00,
-    0xD5, 0x00, 0x86, 0x00, 0x10, 0x05, 0xFC, 0x00, 0x00, 0x00, 0x6A, 0xFC, 0x5C, 0x00, 0xC9, 0x00,
-    0xB6, 0x00, 0x9C, 0x00, 0x49, 0x01, 0xC8, 0x00, 0x10, 0x0F, 0x98, 0x00, 0x64, 0x00, 0x98, 0x6A,
-    0x3A, 0x00, 0xF3, 0x00, 0x39, 0x00, 0x69, 0x00, 0x7B, 0x01, 0xC4, 0x00, 0x1F, 0x05, 0xFC, 0x00,
-    0x00, 0x00, 0xFC, 0x06, 0xCF, 0x00, 0xF2, 0x00, 0xBC, 0x00, 0xCA, 0x00, 0xD0, 0x00, 0xB3, 0x00,
-    0x1F, 0x02, 0xFC, 0x00, 0x00, 0x00, 0x06, 0xFC, 0x59, 0x00, 0x9D, 0x00, 0x99, 0x00, 0x67, 0x00,
-    0x82, 0x00, 0x86, 0x00, 0x1F, 0x03, 0xFC, 0x06, 0x00, 0x00, 0x00, 0xFC, 0x5D, 0x01, 0xD8, 0x00,
-    0x2E, 0x00, 0x9C, 0x00, 0x91, 0x01, 0xB7, 0x00, 0x10, 0x03, 0x98, 0x98, 0x00, 0x00, 0x6A, 0x64,
-    0x99, 0x00, 0x14, 0x01, 0x59, 0x00, 0xF6, 0x00, 0x93, 0x01, 0xC8, 0x00, 0x10, 0x03, 0x98, 0x98,
-    0x00, 0x00, 0x06, 0xC8, 0x59, 0x00, 0xE8, 0x00, 0x5C, 0x00, 0x4E, 0x01, 0x92, 0x01, 0x86, 0x00,
-    0x10, 0x0F, 0x6A, 0x00, 0x98, 0x00, 0x64, 0x98, 0x3A, 0x00, 0x85, 0x00, 0x57, 0x00, 0x9C, 0x00,
-    0x90, 0x00, 0xC6, 0x00, 0x1F, 0x10, 0x06, 0x00, 0xFC, 0xFC, 0x00, 0x00, 0x3B, 0x00, 0x60, 0x01,
-    0x4C, 0x01, 0x73, 0x00, 0x91, 0x00, 0x8D, 0x00, 0x1F, 0x10, 0x06, 0x00, 0xFC, 0xFC, 0x00, 0x00,
-    0x57, 0x00, 0xC5, 0x00, 0x41, 0x00, 0x71, 0x00, 0x92, 0x00, 0xB3, 0x00, 0x1F, 0x10, 0x06, 0x00,
-    0xFC, 0xFC, 0x00, 0x00, 0x7E, 0x00, 0x3F, 0x00, 0x4C, 0x01, 0xDB, 0x00,
+
+static const u8 sBattlePointAwards[30][NUM_FRONTIER_FACILITIES][FRONTIER_MODE_COUNT] __attribute__((section(".rodata.frontier_brain_core.sBattlePointAwards"), aligned(1), used)) =
+{
+    {
+        [FRONTIER_FACILITY_TOWER] = {1, 2, 3, 3},
+        [FRONTIER_FACILITY_DOME] = {1, 1, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {4, 5, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {1, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {3, 4, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {1, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {5, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {2, 3, 4, 4},
+        [FRONTIER_FACILITY_DOME] = {1, 1, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {4, 5, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {1, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {3, 4, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {1, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {5, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {3, 4, 5, 5},
+        [FRONTIER_FACILITY_DOME] = {2, 2, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {5, 6, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {1, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {4, 5, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {6, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {4, 5, 6, 6},
+        [FRONTIER_FACILITY_DOME] = {2, 2, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {5, 6, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {4, 5, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {6, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {5, 6, 7, 7},
+        [FRONTIER_FACILITY_DOME] = {3, 3, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {6, 7, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {5, 6, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {7, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {6, 7, 8, 8},
+        [FRONTIER_FACILITY_DOME] = {3, 3, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {6, 7, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {2, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {5, 6, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {4, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {7, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {7, 8, 9, 9},
+        [FRONTIER_FACILITY_DOME] = {4, 4, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {7, 8, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {3, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {6, 7, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {4, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {8, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {8, 9, 10, 10},
+        [FRONTIER_FACILITY_DOME] = {4, 4, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {7, 8, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {3, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {6, 7, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {4, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {8, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {9, 10, 11, 11},
+        [FRONTIER_FACILITY_DOME] = {5, 5, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {8, 9, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {4, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {7, 8, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {8, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {9, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {10, 11, 12, 12},
+        [FRONTIER_FACILITY_DOME] = {5, 5, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {8, 9, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {4, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {7, 8, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {8, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {9, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {11, 12, 13, 13},
+        [FRONTIER_FACILITY_DOME] = {6, 6, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {9, 10, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {5, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {8, 9, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {8, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {10, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {12, 13, 14, 14},
+        [FRONTIER_FACILITY_DOME] = {6, 6, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {9, 10, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {6, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {8, 9, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {8, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {10, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {13, 14, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {7, 7, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {10, 11, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {7, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {9, 10, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {10, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {11, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {14, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {7, 7, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {10, 11, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {8, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {9, 10, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {10, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {11, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {8, 8, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {11, 12, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {9, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {10, 11, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {10, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {12, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {8, 8, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {11, 12, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {10, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {10, 11, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {10, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {12, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {9, 9, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {12, 13, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {11, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {11, 12, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {13, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {9, 9, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {12, 13, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {11, 12, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {13, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {10, 10, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {13, 14, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {13, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {12, 13, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {14, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {10, 10, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {13, 14, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {14, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {12, 13, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {14, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {11, 11, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {14, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {13, 14, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {12, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {11, 11, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {14, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {13, 14, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {14, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {12, 12, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {14, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {14, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {12, 12, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {14, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {14, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {13, 13, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {14, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {13, 13, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {14, 14, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {14, 14, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
+    {
+        [FRONTIER_FACILITY_TOWER] = {15, 15, 15, 15},
+        [FRONTIER_FACILITY_DOME] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PALACE] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_ARENA] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_FACTORY] = {15, 15, 0, 0},
+        [FRONTIER_FACILITY_PIKE] = {15, 0, 0, 0},
+        [FRONTIER_FACILITY_PYRAMID] = {15, 0, 0, 0},
+    },
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DCEE0[] = {
-    0x01, 0x02, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x04, 0x05, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
-    0x03, 0x04, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x02, 0x03, 0x04, 0x04,
-    0x01, 0x01, 0x00, 0x00, 0x04, 0x05, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, 0x04, 0x00, 0x00,
-    0x01, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x03, 0x04, 0x05, 0x05, 0x02, 0x02, 0x00, 0x00,
-    0x05, 0x06, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x04, 0x05, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
-    0x06, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06, 0x06, 0x02, 0x02, 0x00, 0x00, 0x05, 0x06, 0x00, 0x00,
-    0x02, 0x00, 0x00, 0x00, 0x04, 0x05, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
-    0x05, 0x06, 0x07, 0x07, 0x03, 0x03, 0x00, 0x00, 0x06, 0x07, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
-    0x05, 0x06, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x06, 0x07, 0x08, 0x08,
-    0x03, 0x03, 0x00, 0x00, 0x06, 0x07, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x06, 0x00, 0x00,
-    0x04, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x07, 0x08, 0x09, 0x09, 0x04, 0x04, 0x00, 0x00,
-    0x07, 0x08, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x06, 0x07, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
-    0x08, 0x00, 0x00, 0x00, 0x08, 0x09, 0x0A, 0x0A, 0x04, 0x04, 0x00, 0x00, 0x07, 0x08, 0x00, 0x00,
-    0x03, 0x00, 0x00, 0x00, 0x06, 0x07, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00,
-    0x09, 0x0A, 0x0B, 0x0B, 0x05, 0x05, 0x00, 0x00, 0x08, 0x09, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
-    0x07, 0x08, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0A, 0x0B, 0x0C, 0x0C,
-    0x05, 0x05, 0x00, 0x00, 0x08, 0x09, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x07, 0x08, 0x00, 0x00,
-    0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0B, 0x0C, 0x0D, 0x0D, 0x06, 0x06, 0x00, 0x00,
-    0x09, 0x0A, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x09, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00,
-    0x0A, 0x00, 0x00, 0x00, 0x0C, 0x0D, 0x0E, 0x0E, 0x06, 0x06, 0x00, 0x00, 0x09, 0x0A, 0x00, 0x00,
-    0x06, 0x00, 0x00, 0x00, 0x08, 0x09, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00,
-    0x0D, 0x0E, 0x0F, 0x0F, 0x07, 0x07, 0x00, 0x00, 0x0A, 0x0B, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00,
-    0x09, 0x0A, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x00, 0x00, 0x0E, 0x0F, 0x0F, 0x0F,
-    0x07, 0x07, 0x00, 0x00, 0x0A, 0x0B, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x0A, 0x00, 0x00,
-    0x0A, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x08, 0x08, 0x00, 0x00,
-    0x0B, 0x0C, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0A, 0x0B, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00,
-    0x0C, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x08, 0x08, 0x00, 0x00, 0x0B, 0x0C, 0x00, 0x00,
-    0x0A, 0x00, 0x00, 0x00, 0x0A, 0x0B, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x0F, 0x0F, 0x09, 0x09, 0x00, 0x00, 0x0C, 0x0D, 0x00, 0x00, 0x0B, 0x00, 0x00, 0x00,
-    0x0B, 0x0C, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F,
-    0x09, 0x09, 0x00, 0x00, 0x0C, 0x0D, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x0B, 0x0C, 0x00, 0x00,
-    0x0C, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0A, 0x0A, 0x00, 0x00,
-    0x0D, 0x0E, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x0C, 0x0D, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00,
-    0x0E, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0A, 0x0A, 0x00, 0x00, 0x0D, 0x0E, 0x00, 0x00,
-    0x0E, 0x00, 0x00, 0x00, 0x0C, 0x0D, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x0F, 0x0F, 0x0B, 0x0B, 0x00, 0x00, 0x0E, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0D, 0x0E, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F,
-    0x0B, 0x0B, 0x00, 0x00, 0x0E, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0D, 0x0E, 0x00, 0x00,
-    0x0E, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0C, 0x0C, 0x00, 0x00,
-    0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0E, 0x0F, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0C, 0x0C, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0E, 0x0F, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x0F, 0x0F, 0x0D, 0x0D, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F,
-    0x0D, 0x0D, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0E, 0x0E, 0x00, 0x00,
-    0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F, 0x0E, 0x0E, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
-    0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x0F, 0x0F,
-    0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x00,
-    0x0F, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00,
+
+static const u16 sBattledBrainBitFlags[NUM_FRONTIER_FACILITIES][2] __attribute__((section(".rodata.frontier_brain_core.sBattledBrainBitFlags"), aligned(2), used)) =
+{
+    [FRONTIER_FACILITY_TOWER] = {1 << 0, 1 << 1},
+    [FRONTIER_FACILITY_DOME] = {1 << 2, 1 << 3},
+    [FRONTIER_FACILITY_PALACE] = {1 << 4, 1 << 5},
+    [FRONTIER_FACILITY_ARENA] = {1 << 6, 1 << 7},
+    [FRONTIER_FACILITY_FACTORY] = {1 << 8, 1 << 9},
+    [FRONTIER_FACILITY_PIKE] = {1 << 10, 1 << 11},
+    [FRONTIER_FACILITY_PYRAMID] = {1 << 12, 1 << 13},
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD228[] = {
-    0x01, 0x00, 0x02, 0x00, 0x04, 0x00, 0x08, 0x00, 0x10, 0x00, 0x20, 0x00, 0x40, 0x00, 0x80, 0x00,
-    0x00, 0x01, 0x00, 0x02, 0x00, 0x04, 0x00, 0x08, 0x00, 0x10, 0x00, 0x20,
+
+static void (*const sFrontierUtilFuncs[])(void) __attribute__((section(".rodata.frontier_brain_core.sFrontierUtilFuncs"), aligned(4), used)) =
+{
+    [FRONTIER_UTIL_FUNC_GET_STATUS] = sub_081A1648,
+    [FRONTIER_UTIL_FUNC_GET_DATA] = sub_081A16D8,
+    [FRONTIER_UTIL_FUNC_SET_DATA] = sub_081A1810,
+    [FRONTIER_UTIL_FUNC_SET_PARTY_ORDER] = sub_081A197C,
+    [FRONTIER_UTIL_FUNC_SOFT_RESET] = DoSoftReset_,
+    [FRONTIER_UTIL_FUNC_SET_TRAINERS] = sub_081A19D0,
+    [FRONTIER_UTIL_FUNC_SAVE_PARTY] = sub_081A19E0,
+    [FRONTIER_UTIL_FUNC_RESULTS_WINDOW] = ShowFacilityResultsWindow,
+    [FRONTIER_UTIL_FUNC_CHECK_AIR_TV_SHOW] = sub_081A2F90,
+    [FRONTIER_UTIL_FUNC_GET_BRAIN_STATUS] = sub_081A337C,
+    [FRONTIER_UTIL_FUNC_IS_BRAIN] = sub_081A3898,
+    [FRONTIER_UTIL_FUNC_GIVE_BATTLE_POINTS] = sub_081A38FC,
+    [FRONTIER_UTIL_FUNC_GET_FACILITY_SYMBOLS] = sub_081A3AC8,
+    [FRONTIER_UTIL_FUNC_GIVE_FACILITY_SYMBOL] = sub_081A3AF0,
+    [FRONTIER_UTIL_FUNC_CHECK_BATTLE_TYPE] = sub_081A3B38,
+    [FRONTIER_UTIL_FUNC_CHECK_INELIGIBLE] = sub_081A3CF0,
+    [FRONTIER_UTIL_FUNC_CHECK_VISIT_TRAINER] = sub_081A3EB0,
+    [FRONTIER_UTIL_FUNC_INCREMENT_STREAK] = sub_081A3EBC,
+    [FRONTIER_UTIL_FUNC_RESTORE_HELD_ITEMS] = sub_081A4034,
+    [FRONTIER_UTIL_FUNC_SAVE_BATTLE] = PrintAligned,
+    [FRONTIER_UTIL_FUNC_BUFFER_TRAINER_NAME] = (void (*)(void))GetFrontierBrainTrainerClass,
+    [FRONTIER_UTIL_FUNC_RESET_SKETCH_MOVES] = sub_081A4108,
+    [FRONTIER_UTIL_FUNC_SET_BRAIN_OBJECT] = (void (*)(void))GetFrontierBrainTrainerPicIndex,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD244[] = {
-    0x49, 0x16, 0x1A, 0x08, 0xD9, 0x16, 0x1A, 0x08, 0x11, 0x18, 0x1A, 0x08, 0x7D, 0x19, 0x1A, 0x08,
-    0xC5, 0x19, 0x1A, 0x08, 0xD1, 0x19, 0x1A, 0x08, 0xE1, 0x19, 0x1A, 0x08, 0x41, 0x1A, 0x1A, 0x08,
-    0x91, 0x2F, 0x1A, 0x08, 0x7D, 0x33, 0x1A, 0x08, 0x99, 0x38, 0x1A, 0x08, 0xFD, 0x38, 0x1A, 0x08,
-    0xC9, 0x3A, 0x1A, 0x08, 0xF1, 0x3A, 0x1A, 0x08, 0x39, 0x3B, 0x1A, 0x08, 0xF1, 0x3C, 0x1A, 0x08,
-    0xB1, 0x3E, 0x1A, 0x08, 0xBD, 0x3E, 0x1A, 0x08, 0x35, 0x40, 0x1A, 0x08, 0x9D, 0x40, 0x1A, 0x08,
-    0xC9, 0x40, 0x1A, 0x08, 0x09, 0x41, 0x1A, 0x08, 0x09, 0x42, 0x1A, 0x08,
+
+static const struct WindowTemplate sTowerResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sTowerResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2A0[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sDomeResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sDomeResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2A8[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sPalaceResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sPalaceResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2B0[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sPikeResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sPikeResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2B8[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sArenaResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sArenaResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2C0[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sFactoryResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sFactoryResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2C8[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sPyramidResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sPyramidResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 28,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2D0[] = {
-    0x00, 0x01, 0x01, 0x1C, 0x12, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sLinkContestResultsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sLinkContestResultsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 2,
+    .width = 27,
+    .height = 16,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2D8[] = {
-    0x00, 0x01, 0x02, 0x1B, 0x10, 0x0F, 0x01, 0x00,
-};
-FRONTIER_UTIL_DATA const u8 gUnknown_85DD2E0[] = {
-    0x00, 0x02, 0x01, 0x1A, 0x11, 0x0F, 0x01, 0x00,
+
+static const struct WindowTemplate sRankingHallRecordsWindowTemplate __attribute__((section(".rodata.frontier_brain_core.sRankingHallRecordsWindowTemplate"), aligned(2), used)) =
+{
+    .bg = 0,
+    .tilemapLeft = 2,
+    .tilemapTop = 1,
+    .width = 26,
+    .height = 17,
+    .paletteNum = 15,
+    .baseBlock = 1,
 };
 
 
