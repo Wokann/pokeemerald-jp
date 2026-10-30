@@ -2016,3 +2016,7 @@ static const u8 sUnused3[1] GRAPHICS_ROM_TAIL_DATA = {0x40};
 static const u8 sEmpty6[0x13] GRAPHICS_ROM_TAIL_DATA = {0};
 
 #undef GRAPHICS_ROM_TAIL_DATA
+
+#define BERRY_FIX_GRAPHICS_DATA __attribute__((section(".rodata.berry_fix_graphics"), aligned(4)))
+#include "data/graphics/berry_fix.h"
+#undef BERRY_FIX_GRAPHICS_DATA

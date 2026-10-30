@@ -11018,6 +11018,7 @@ SECTIONS {
         . = ALIGN(4);
         src/braille.o(.rodata.braille_data.scroll);
         src/braille.o(.rodata);
+        src/graphics.o(.rodata.berry_fix_graphics);
         src/berry_fix_graphics.o(.rodata.berry_fix_graphics_data);
         src/battle_controller_player_partner.o(.rodata.player_partner_data);
         src/mirage_tower.o(.rodata);

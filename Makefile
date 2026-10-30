@@ -1587,9 +1587,9 @@ $(C_BUILDDIR)/pokenav_ribbons_summary.o: src/pokenav_ribbons_summary.c Makefile 
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s
-$(C_BUILDDIR)/braille.o: src/braille.c
+$(C_BUILDDIR)/braille.o: src/braille.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/braille.gen.s
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/braille.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/braille.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/braille.gen.s
 $(C_BUILDDIR)/mirage_tower.d: src/mirage_tower.c Makefile | tools
@@ -8031,3 +8031,18 @@ $(C_BUILDDIR)/util.d: src/util.c Makefile | tools
 -include $(C_BUILDDIR)/util.d
 
 $(C_BUILDDIR)/util.o: Makefile charmap.txt
+
+$(C_BUILDDIR)/braille.d: src/braille.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/braille.d
+
+$(C_BUILDDIR)/berry_fix_graphics.d: src/berry_fix_graphics.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/berry_fix_graphics.d
+
+$(C_BUILDDIR)/graphics.o: src/data/graphics/berry_fix.h
+$(C_BUILDDIR)/berry_fix_graphics.o: src/berry_fix_graphics.c include/graphics.h Makefile

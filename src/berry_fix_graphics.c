@@ -1,4 +1,5 @@
 #include "global.h"
+#include "graphics.h"
 
 // JP byte-exact berry glitch fix graphics loader.
 
@@ -12,12 +13,12 @@ static const struct
     const u16 *pltt;
 } sBerryFixGraphics[] =
 {
-    {(const u32 *)0x085E2A20, (const u32 *)0x085E3610, (const u16 *)0x085E29E0},
-    {(const u32 *)0x085E3990, (const u32 *)0x085E4494, (const u16 *)0x085E3930},
-    {(const u32 *)0x085E47D0, (const u32 *)0x085E50D8, (const u16 *)0x085E4790},
-    {(const u32 *)0x085E539C, (const u32 *)0x085E5BCC, (const u16 *)0x085E535C},
-    {(const u32 *)0x085E5E68, (const u32 *)0x085E674C, (const u16 *)0x085E5E28},
-    {(const u32 *)0x085E69E8, (const u32 *)0x085E707C, (const u16 *)0x085E69A8},
+    {gBerryFixGbaConnect_Gfx, gBerryFixGbaConnect_Tilemap, gBerryFixGbaConnect_Pal},
+    {gBerryFixGameboyLogo_Gfx, gBerryFixGameboyLogo_Tilemap, gBerryFixGameboyLogo_Pal},
+    {gBerryFixGbaTransfer_Gfx, gBerryFixGbaTransfer_Tilemap, gBerryFixGbaTransfer_Pal},
+    {gBerryFixGbaTransferHighlight_Gfx, gBerryFixGbaTransferHighlight_Tilemap, gBerryFixGbaTransferHighlight_Pal},
+    {gBerryFixGbaTransferError_Gfx, gBerryFixGbaTransferError_Tilemap, gBerryFixGbaTransferError_Pal},
+    {gBerryFixWindow_Gfx, gBerryFixWindow_Tilemap, gBerryFixWindow_Pal},
 };
 
 void LoadBerryFixGraphics(u32 idx)
