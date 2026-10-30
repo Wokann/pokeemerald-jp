@@ -76,14 +76,15 @@ struct MusicPlayerInfo
 #define C_V 0x40
 #define MAX_POKEMON_CRIES 2
 
-extern struct PokemonCrySong gPokemonCrySong;
-extern struct PokemonCrySong gPokemonCrySongs[];
-extern struct MusicPlayerInfo gPokemonCryMusicPlayers[];
-extern struct MusicPlayerTrack gPokemonCryTracks[];
-__asm__(".set gPokemonCrySong, 0x03007490\n"
-        ".set gPokemonCrySongs, 0x030070D0\n"
-        ".set gPokemonCryMusicPlayers, 0x03007140\n"
-        ".set gPokemonCryTracks, 0x03007350");
+// JP keeps the cry objects in fixed IWRAM slots.
+#define CRY_DATA(name) __attribute__((section(".bss." #name)))
+
+CRY_DATA(gPokemonCrySongs) struct PokemonCrySong gPokemonCrySongs[MAX_POKEMON_CRIES] = {0};
+CRY_DATA(gPokemonCryMusicPlayers) struct MusicPlayerInfo gPokemonCryMusicPlayers[MAX_POKEMON_CRIES] = {0};
+CRY_DATA(gPokemonCryTracks) struct MusicPlayerTrack gPokemonCryTracks[MAX_POKEMON_CRIES * 2] = {0};
+CRY_DATA(gPokemonCrySong) struct PokemonCrySong gPokemonCrySong = {0};
+
+#undef CRY_DATA
 
 void MPlayStart();
 
