@@ -58,12 +58,12 @@ static bool8 IsSoftwarePaletteFadeFinishing(void);
 static void Task_BlendPalettesGradually(u8 taskId);
 
 // JP ROM-resident RAM (bound in sym_ewram_jp.txt).
-extern EWRAM_DATA u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE];
-extern EWRAM_DATA u16 gPlttBufferFaded[PLTT_BUFFER_SIZE];
-extern EWRAM_DATA struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS];
-extern EWRAM_DATA struct PaletteFadeControl gPaletteFade;
-extern EWRAM_DATA u32 sPlttBufferTransferPending;
-extern EWRAM_DATA u8 gPaletteDecompressionBuffer[PLTT_SIZE];
+u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE] __attribute__((section(".bss.gPlttBufferUnfaded"), aligned(4), used)) = {0};
+u16 gPlttBufferFaded[PLTT_BUFFER_SIZE] __attribute__((section(".bss.gPlttBufferFaded"), aligned(4), used)) = {0};
+static struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS] __attribute__((section(".bss.sPaletteStructs"), used)) = {0};
+struct PaletteFadeControl gPaletteFade __attribute__((section(".bss.gPaletteFade"), used)) = {0};
+static u32 sPlttBufferTransferPending __attribute__((section(".bss.sPlttBufferTransferPending"), used)) = 0;
+u8 gPaletteDecompressionBuffer[PLTT_SIZE] __attribute__((section(".bss.gPaletteDecompressionBuffer"), aligned(2), used)) = {0};
 
 PALETTE_STATIC_DATA static const struct PaletteStructTemplate sDummyPaletteStructTemplate = {
     .id = 0xFFFF,

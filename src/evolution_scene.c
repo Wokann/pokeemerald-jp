@@ -39,7 +39,6 @@ struct EvoInfo
 };
 
 extern struct EvoInfo *gUnknown_203A84C;
-extern u16 gUnknown_20373F4[];
 extern struct Evolution gEvolutionTable[][EVOS_PER_MON];
 extern u8 *StringCopy10(u8 *dest, const u8 *src);
 extern void sub_0813DAB4(void);
@@ -239,7 +238,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gTasks[id].data[9] = FALSE;
     gTasks[id].data[10] = partyId;
 
-    memcpy(sEvoStructPtr->savedPalette, gUnknown_20373F4, sizeof(sEvoStructPtr->savedPalette));
+    memcpy(sEvoStructPtr->savedPalette, &gPlttBufferUnfaded[BG_PLTT_ID(2)], sizeof(sEvoStructPtr->savedPalette));
 
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP);
 
@@ -966,7 +965,7 @@ __attribute__((naked)) void Task_EvolutionScene(u8 taskId)
         "	adds r1, r1, r0\n\t"
         "	b _0813ED1A\n\t"
         "	.align 2, 0\n\t"
-        "_0813EA20: .4byte gUnknown_20373F4\n\t"
+        "_0813EA20: .4byte gPlttBufferUnfaded + 0x40\n\t"
         "_0813EA24: .4byte gUnknown_203A84C\n\t"
         "_0813EA28: .4byte gTasks\n\t"
         "_0813EA2C:\n\t"
@@ -2283,7 +2282,7 @@ __attribute__((naked)) void Task_TradeEvolutionScene(u8 taskId)
         "	.align 2, 0\n\t"
         "_0813F594: .4byte gUnknown_203A84C\n\t"
         "_0813F598: .4byte gTasks\n\t"
-        "_0813F59C: .4byte gUnknown_20373F4\n\t"
+        "_0813F59C: .4byte gPlttBufferUnfaded + 0x40\n\t"
         "_0813F5A0:\n\t"
         "	bl IsCryFinished\n\t"
         "	lsls r0, r0, #0x18\n\t"

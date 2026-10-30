@@ -13862,7 +13862,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -20128,7 +20128,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -23351,7 +23351,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -28704,7 +28704,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -31776,7 +31776,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/event_object_movement.c",
@@ -45149,7 +45149,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "51620d35964d688729ff585c6d11068703776578091f3d67628aa2ac30b05505"
+            "makefile_sha256": "c5cc84b82d598a246967a9aea1f7392df2769c84363532ad4494b1f9426459eb"
           }
         },
         {
@@ -45584,7 +45584,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "51620d35964d688729ff585c6d11068703776578091f3d67628aa2ac30b05505"
+          "sha256": "c5cc84b82d598a246967a9aea1f7392df2769c84363532ad4494b1f9426459eb"
         },
         {
           "path": "asm/macros.inc",
@@ -54467,7 +54467,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/field_screen_effect.c",
@@ -61609,7 +61609,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -74232,7 +74232,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -89746,7 +89746,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -104835,7 +104835,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -116648,7 +116648,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -126470,7 +126470,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/field_specials.c",
@@ -132230,7 +132230,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/roamer.c",
@@ -134398,7 +134398,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "4b89131539662380de093c58173820df7277350beaea5097cbf471cff282a1e1"
+          "sha256": "0eb75c094b82d5cf000f88a2cd3526a22871a85d41e3025573c69db2866d56e1"
         },
         {
           "path": "src/save_location.c",
@@ -139808,7 +139808,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/scrcmd.c",
@@ -154417,7 +154417,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -163749,7 +163749,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -173663,7 +173663,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -182515,7 +182515,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -192465,7 +192465,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -200507,7 +200507,7 @@
         {
           "path": "src/battle_factory_screen.c",
           "selector": "file",
-          "sha256": "2f831baba2b58b915629d8166536b41f884804363c8c2255b741e8c10d855dd9"
+          "sha256": "aa4ed816bb3084fd2ac6cb7989c563b1fd50f46db79eb34db3bc2d33c7caf945"
         },
         {
           "path": "src/battle_setup.c",
@@ -203462,7 +203462,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -215304,7 +215304,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -225841,7 +225841,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -236371,7 +236371,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -247917,7 +247917,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "4b89131539662380de093c58173820df7277350beaea5097cbf471cff282a1e1"
+          "sha256": "0eb75c094b82d5cf000f88a2cd3526a22871a85d41e3025573c69db2866d56e1"
         },
         {
           "path": "data/event_scripts.s",
@@ -251726,7 +251726,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -266752,7 +266752,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -268262,7 +268262,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/tv.c",
@@ -277912,7 +277912,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -288447,7 +288447,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -296881,7 +296881,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "data/scripts/day_care.inc",
@@ -301306,7 +301306,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -307674,7 +307674,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -314401,7 +314401,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -319818,7 +319818,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -326781,7 +326781,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -332687,7 +332687,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -337818,7 +337818,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -346047,7 +346047,7 @@
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "bdca3c7bf0ea42c70b2fd7812cc8a86af6e31af919f889584c8ac303c5e56dc3"
+          "sha256": "049357c3fddc5650a9897014042a1c42c4f304ef03b631b7029e83e652ba8856"
         },
         {
           "path": "src/contest_util.c",
@@ -357281,7 +357281,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_pyramid_bag.c",
@@ -361100,7 +361100,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -375309,7 +375309,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/tv.c",
@@ -378208,7 +378208,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_setup.c",
@@ -381961,7 +381961,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_records.c",
@@ -389143,7 +389143,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_pyramid_bag.c",
@@ -396486,7 +396486,7 @@
         {
           "path": "src/battle_factory_screen.c",
           "selector": "file",
-          "sha256": "2f831baba2b58b915629d8166536b41f884804363c8c2255b741e8c10d855dd9"
+          "sha256": "aa4ed816bb3084fd2ac6cb7989c563b1fd50f46db79eb34db3bc2d33c7caf945"
         },
         {
           "path": "src/battle_palace.c",
@@ -408174,7 +408174,7 @@
         {
           "path": "src/pokemon_storage_system.c",
           "selector": "file",
-          "sha256": "dc13ae2d299ef6f6cfac12bdfc472f90ee9112eb75a5115253902102a7c74d99"
+          "sha256": "08d3dda3eca0ff797d7058300e1991b5f6c00730da77dfc3ad660c1384267dda"
         },
         {
           "path": "src/start_menu.c",
@@ -440880,7 +440880,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "data/scripts/field_move_scripts.inc",
@@ -471060,7 +471060,7 @@
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "bdca3c7bf0ea42c70b2fd7812cc8a86af6e31af919f889584c8ac303c5e56dc3"
+          "sha256": "049357c3fddc5650a9897014042a1c42c4f304ef03b631b7029e83e652ba8856"
         },
         {
           "path": "src/contest_util.c",
@@ -477272,7 +477272,7 @@
         {
           "path": "src/battle_pyramid.c",
           "selector": "file",
-          "sha256": "87c80ceee3433efd0dada08c199bd9b13bd381c8861e39d9c3eb25d403ce7d2b"
+          "sha256": "fa5cfae250e0f937002fb377e06b497701e9b8b23978bd5a3998ec4d8584861a"
         },
         {
           "path": "src/battle_pyramid_bag.c",

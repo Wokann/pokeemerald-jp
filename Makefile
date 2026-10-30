@@ -7777,3 +7777,28 @@ $(C_BUILDDIR)/rayquaza_scene.o \
 $(C_BUILDDIR)/roulette.o \
 $(C_BUILDDIR)/sprite.o \
 $(C_BUILDDIR)/use_pokeblock.o: include/sprite.h Makefile
+
+$(C_BUILDDIR)/battle_pyramid.d: src/battle_pyramid.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_pyramid.d
+
+$(C_BUILDDIR)/palette.d: src/palette.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/palette.d
+
+$(C_BUILDDIR)/battle_anim.o \
+$(C_BUILDDIR)/battle_factory_screen.o \
+$(C_BUILDDIR)/battle_pyramid.o \
+$(C_BUILDDIR)/contest.o \
+$(C_BUILDDIR)/evolution_graphics.o \
+$(C_BUILDDIR)/evolution_scene.o \
+$(C_BUILDDIR)/intro.o \
+$(C_BUILDDIR)/palette.o \
+$(C_BUILDDIR)/pokedex.o \
+$(C_BUILDDIR)/pokedex_area_screen.o \
+$(C_BUILDDIR)/pokemon_storage_system.o \
+$(C_BUILDDIR)/region_map.o: include/palette.h Makefile

@@ -88,7 +88,6 @@ struct PokedexAreaScreen
 };
 
 extern struct PokedexAreaScreen *gUnknown_203A848;
-extern u32 gUnknown_20374F4[];
 extern s16 gUnknown_30011FC;
 extern s16 gUnknown_30011FE;
 extern s16 gUnknown_3001200;
@@ -239,7 +238,7 @@ bool8 DrawAreaGlow(void)
     case 3:
         if (!FreeTempTileDataBuffersIfPossible())
         {
-            CpuSet(sAreaGlow_Pal, gUnknown_20374F4, 0x04000008);
+            CpuSet(sAreaGlow_Pal, &gPlttBufferUnfaded[BG_PLTT_ID(10)], 0x04000008);
             gUnknown_203A848->drawAreaGlowState++;
         }
         return TRUE;

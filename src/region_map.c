@@ -1,4 +1,5 @@
 #include "global.h"
+#include "palette.h"
 #include "region_map.h"
 #include "event_data.h"
 #include "constants/region_map_sections.h"
@@ -888,8 +889,8 @@ __attribute__((naked)) void BlendRegionMap(u16 color, u32 coeff)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08123060: .4byte gUnknown_2037894\n\t"
-        "_08123064: .4byte gUnknown_2037494\n\t"
+        "_08123060: .4byte gPlttBufferFaded + 0xe0\n\t"
+        "_08123064: .4byte gPlttBufferUnfaded + 0xe0\n\t"
         ".syntax divided\n\t"
     );
 }

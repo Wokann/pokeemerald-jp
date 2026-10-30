@@ -85,7 +85,6 @@ static const struct Wallpaper sWallpapers[];
 static const struct Wallpaper sWaldaWallpapers[];
 static const u32 *const sWaldaWallpaperIcons[];
 extern u8 gUnknown_3000F78[];
-extern u16 gUnknown_2037434[];
 static const struct SpriteTemplate sSpriteTemplate_ItemIcon;
 static const u8 *const sMenuTexts[];
 struct UnkUtil;
@@ -4769,7 +4768,7 @@ void LoadWallpaperGfx(u8 boxId, s8 direction)
         if (sStorage->wallpaperLoadDir != 0)
             LoadPalette(wallpaper->palettes, BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2), 2 * PLTT_SIZE_4BPP);
         else
-            CpuCopy16(wallpaper->palettes, gUnknown_2037434 + sStorage->wallpaperOffset * 32, 2 * PLTT_SIZE_4BPP);
+            CpuCopy16(wallpaper->palettes, &gPlttBufferUnfaded[BG_PLTT_ID(4) + sStorage->wallpaperOffset * 32], 2 * PLTT_SIZE_4BPP);
 
         sStorage->wallpaperTiles = malloc_and_decompress(wallpaper->tiles, &tilesSize);
         LoadBgTiles(2, sStorage->wallpaperTiles, tilesSize, sStorage->wallpaperOffset << 8);
@@ -4787,7 +4786,7 @@ void LoadWallpaperGfx(u8 boxId, s8 direction)
         if (sStorage->wallpaperLoadDir != 0)
             LoadPalette(sStorage->wallpaperTilemap, BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2), 2 * PLTT_SIZE_4BPP);
         else
-            CpuCopy16(sStorage->wallpaperTilemap, gUnknown_2037434 + sStorage->wallpaperOffset * 32, 2 * PLTT_SIZE_4BPP);
+            CpuCopy16(sStorage->wallpaperTilemap, &gPlttBufferUnfaded[BG_PLTT_ID(4) + sStorage->wallpaperOffset * 32], 2 * PLTT_SIZE_4BPP);
 
         sStorage->wallpaperTiles = malloc_and_decompress(wallpaper->tiles, &tilesSize);
         iconGfx = malloc_and_decompress(sWaldaWallpaperIcons[GetWaldaWallpaperIconId()], &iconSize);

@@ -10,9 +10,6 @@
 #include "palette.h"
 #include "constants/rgb.h"
 
-extern u16 gUnknown_20373F4[];
-extern u16 gUnknown_20377F4[];
-extern u16 gUnknown_20379B4[];
 
 void EvoTask_BeginPreSet1_FadeAndPlaySE(u8 taskId);
 void EvoTask_CreatePreEvoSparkleSet1(u8 taskId);
@@ -399,7 +396,7 @@ void EvoTask_BeginPostSparklesSet2_AndFlash(u8 taskId)
 {
     SetEvoSparklesMatrices();
     gTasks[taskId].data[15] = 0;
-    CpuSet(gUnknown_20377F4, gUnknown_20373F4, 0x30);
+    CpuSet(&gPlttBufferFaded[BG_PLTT_ID(2)], &gPlttBufferUnfaded[BG_PLTT_ID(2)], 0x30);
     BeginNormalPaletteFade(0xFFF9041C, 0, 0, 0x10, RGB_WHITE); // was 0xFFF9001C in R/S
     gTasks[taskId].func = EvoTask_CreatePostEvoSparklesSet2_AndFlash;
     PlaySE(SE_M_PETAL_DANCE);
@@ -447,7 +444,7 @@ void EvoTask_BeginPostSparklesSet2_AndFlash_Trade(u8 taskId)
 {
     SetEvoSparklesMatrices();
     gTasks[taskId].data[15] = 0;
-    CpuSet(gUnknown_20377F4, gUnknown_20373F4, 0x30);
+    CpuSet(&gPlttBufferFaded[BG_PLTT_ID(2)], &gPlttBufferUnfaded[BG_PLTT_ID(2)], 0x30);
     BeginNormalPaletteFade(0xFFF90400, 0, 0, 0x10, RGB_WHITE); // was 0xFFFF0001 in R/S
     gTasks[taskId].func = EvoTask_CreatePostEvoSparklesSet2_AndFlash_Trade;
     PlaySE(SE_M_PETAL_DANCE);
@@ -503,13 +500,13 @@ u8 sub_0817C260(u8 preEvoSpriteId, u8 postEvoSpriteId)
     gSprites[preEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[preEvoSpriteId].oam.matrixNum = 30;
     gSprites[preEvoSpriteId].invisible = FALSE;
-    CpuSet(monPalette, &gUnknown_20379B4[gSprites[preEvoSpriteId].oam.paletteNum * 16], 16);
+    CpuSet(monPalette, &gPlttBufferFaded[OBJ_PLTT_ID(gSprites[preEvoSpriteId].oam.paletteNum)], 16);
 
     gSprites[postEvoSpriteId].callback = EvoSparkle_DummySpriteCb;
     gSprites[postEvoSpriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[postEvoSpriteId].oam.matrixNum = 31;
     gSprites[postEvoSpriteId].invisible = FALSE;
-    CpuSet(monPalette, &gUnknown_20379B4[gSprites[postEvoSpriteId].oam.paletteNum * 16], 16);
+    CpuSet(monPalette, &gPlttBufferFaded[OBJ_PLTT_ID(gSprites[postEvoSpriteId].oam.paletteNum)], 16);
 
     gTasks[taskId].data[8] = FALSE;
     return taskId;
