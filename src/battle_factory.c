@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle_factory.h"
+#include "constants/battle_factory.h"
+#include "constants/frontier_util.h"
 #include "battle_setup.h"
 #include "battle_tower.h"
 #include "event_data.h"
@@ -16,12 +18,11 @@
 #include "constants/trainers.h"
 #include <stddef.h>
 
-#define BATTLE_FACTORY_DATA __attribute__((section(".rodata.battle_factory_data")))
 
-extern const u8 gUnknown_85DD958[];
-extern const u8 gUnknown_85DD7F8[];
-extern const u8 gUnknown_85DD93C[];
-extern const u8 gUnknown_85DD9BC[];
+static void (*const sBattleFactoryFunctions[17])(void);
+static const u8 sRequiredMoveCounts[FACTORY_NUM_STYLES - 1];
+static const u16 *const sMoveStyles[FACTORY_NUM_STYLES - 1];
+static const u8 sFixedIVTable[8][2];
 extern u16 gSpecialVar_0x8004;
 extern u8 gUnknown_3001284;
 
@@ -37,7 +38,7 @@ void SetMonMoveAvoidReturn(struct Pokemon *mon, u16 moveArg, u8 moveSlot);
 
 void CallBattleFactoryFunction(void)
 {
-    void (*const *funcs)(void) = (void (*const *)(void))gUnknown_85DD958;
+    void (*const *funcs)(void) = (void (*const *)(void))sBattleFactoryFunctions;
 
     funcs[gSpecialVar_0x8004]();
 }
@@ -172,7 +173,7 @@ __attribute__((naked)) void InitFactoryChallenge(void)
         "_081A5D18: .4byte 0x00000CA8\n\t"
         "_081A5D1C: .4byte 0x00000CB2\n\t"
         "_081A5D20: .4byte 0x00000CDC\n\t"
-        "_081A5D24: .4byte gUnknown_85DD99C\n\t"
+        "_081A5D24: .4byte sWinStreakFlags\n\t"
         "_081A5D28: .4byte 0x00000DE2\n\t"
         "_081A5D2C: .4byte gUnknown_3001284\n\t"
         "_081A5D30: .4byte gSaveBlock1Ptr\n\t"
@@ -252,7 +253,7 @@ __attribute__((naked)) void GetBattleFactoryData(void)
         "	.align 2, 0\n\t"
         "_081A5DBC: .4byte gSpecialVar_Result\n\t"
         "_081A5DC0: .4byte 0x00000CDC\n\t"
-        "_081A5DC4: .4byte gUnknown_85DD99C\n\t"
+        "_081A5DC4: .4byte sWinStreakFlags\n\t"
         "_081A5DC8:\n\t"
         "	ldr r3, _081A5DE4\n\t"
         "	ldr r0, [r7]\n\t"
@@ -349,7 +350,7 @@ __attribute__((naked)) void SetBattleFactoryData(void)
         "	.align 2, 0\n\t"
         "_081A5E70: .4byte gSpecialVar_0x8006\n\t"
         "_081A5E74: .4byte 0x00000CDC\n\t"
-        "_081A5E78: .4byte gUnknown_85DD99C\n\t"
+        "_081A5E78: .4byte sWinStreakFlags\n\t"
         "_081A5E7C:\n\t"
         "	ldr r2, [r6]\n\t"
         "	ldr r1, _081A5E98\n\t"
@@ -366,7 +367,7 @@ __attribute__((naked)) void SetBattleFactoryData(void)
         "	b _081A5EC0\n\t"
         "	.align 2, 0\n\t"
         "_081A5E98: .4byte 0x00000CDC\n\t"
-        "_081A5E9C: .4byte gUnknown_85DD9AC\n\t"
+        "_081A5E9C: .4byte sWinStreakMasks\n\t"
         "_081A5EA0:\n\t"
         "	ldr r3, _081A5EC8\n\t"
         "	ldrb r0, [r3]\n\t"
@@ -803,7 +804,7 @@ void GetOpponentBattleStyle(void)
     gSpecialVar_Result = 0;
     for (i = 1; i < 8; i++)
     {
-        if (stylePoints[i] >= gUnknown_85DD7F8[i - 1])
+        if (stylePoints[i] >= sRequiredMoveCounts[i - 1])
         {
             gSpecialVar_Result = i;
             count++;
@@ -822,7 +823,7 @@ u8 GetMoveBattleStyle(u16 move)
 
     for (i = 0; i < 7; i++)
     {
-        for (j = 0, moves = ((const u16 *const *)gUnknown_85DD93C)[i]; moves[j] != MOVE_NONE; j++)
+        for (j = 0, moves = ((const u16 *const *)sMoveStyles)[i]; moves[j] != MOVE_NONE; j++)
         {
             if (moves[j] == move)
                 return i + 1;
@@ -865,7 +866,7 @@ u8 GetFactoryMonFixedIV(u8 challengeNum, bool8 isLastBattle)
     else
         ivSet = challengeNum;
 
-    return gUnknown_85DD9BC[useHigherIV + ivSet * 2];
+    return sFixedIVTable[ivSet][useHigherIV];
 }
 
 void FillFactoryBrainParty(void)
@@ -973,13 +974,13 @@ __attribute__((naked)) u16 GetMonSetId(u8 lvlMode, u8 challengeNum, bool8 useBet
         "	adds r1, #1\n\t"
         "	b _081A6CD0\n\t"
         "	.align 2, 0\n\t"
-        "_081A6CB4: .4byte gUnknown_85DD9CC\n\t"
+        "_081A6CB4: .4byte sInitialRentalMonRanges\n\t"
         "_081A6CB8:\n\t"
         "	ldr r2, _081A6CC0\n\t"
         "	adds r1, r1, r3\n\t"
         "	b _081A6CD0\n\t"
         "	.align 2, 0\n\t"
-        "_081A6CC0: .4byte gUnknown_85DD9CC\n\t"
+        "_081A6CC0: .4byte sInitialRentalMonRanges\n\t"
         "_081A6CC4:\n\t"
         "	adds r1, r3, #0\n\t"
         "	cmp r1, #7\n\t"
@@ -1013,7 +1014,7 @@ __attribute__((naked)) u16 GetMonSetId(u8 lvlMode, u8 challengeNum, bool8 useBet
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_081A6D04: .4byte gUnknown_85DD9CC\n\t"
+        "_081A6D04: .4byte sInitialRentalMonRanges\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1082,52 +1083,148 @@ void SetMonMoveAvoidReturn(struct Pokemon *mon, u16 moveArg, u8 moveSlot)
 
 
 
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD7F8[] = {
-    0x03, 0x03, 0x03, 0x02, 0x02, 0x02, 0x02, 0x00, 0x0E, 0x00, 0x4A, 0x00, 0x60, 0x00, 0x61, 0x00,
-    0x68, 0x00, 0x6A, 0x00, 0x6B, 0x00, 0x6E, 0x00, 0x6F, 0x00, 0x70, 0x00, 0x74, 0x00, 0x85, 0x00,
-    0x97, 0x00, 0x9F, 0x00, 0xA0, 0x00, 0xB0, 0x00, 0xBB, 0x00, 0xF4, 0x00, 0x0C, 0x01, 0x21, 0x01,
-    0x26, 0x01, 0x42, 0x01, 0x4E, 0x01, 0x50, 0x01, 0x53, 0x01, 0x5B, 0x01, 0x5D, 0x01, 0x00, 0x00,
-    0x66, 0x00, 0x76, 0x00, 0x77, 0x00, 0x90, 0x00, 0xA4, 0x00, 0xA6, 0x00, 0xAE, 0x00, 0xD9, 0x00,
-    0x0A, 0x01, 0x0F, 0x01, 0x10, 0x01, 0x12, 0x01, 0x1D, 0x01, 0x25, 0x01, 0x00, 0x00, 0x1C, 0x00,
-    0x27, 0x00, 0x2B, 0x00, 0x2D, 0x00, 0x51, 0x00, 0x67, 0x00, 0x6C, 0x00, 0x86, 0x00, 0x94, 0x00,
-    0xB2, 0x00, 0xB4, 0x00, 0xB8, 0x00, 0xCC, 0x00, 0x1A, 0x01, 0xE6, 0x00, 0x29, 0x01, 0x39, 0x01,
-    0x3F, 0x01, 0x41, 0x01, 0x00, 0x00, 0x0C, 0x00, 0x20, 0x00, 0x26, 0x00, 0x3F, 0x00, 0x44, 0x00,
-    0x5A, 0x00, 0x75, 0x00, 0x78, 0x00, 0x8F, 0x00, 0x99, 0x00, 0xAF, 0x00, 0xB3, 0x00, 0xC2, 0x00,
-    0xC3, 0x00, 0xDC, 0x00, 0xF3, 0x00, 0x06, 0x01, 0x20, 0x01, 0x07, 0x01, 0x08, 0x01, 0x33, 0x01,
-    0x34, 0x01, 0x3B, 0x01, 0x52, 0x01, 0x62, 0x01, 0x58, 0x01, 0x00, 0x00, 0x36, 0x00, 0x69, 0x00,
-    0x71, 0x00, 0x72, 0x00, 0x73, 0x00, 0x87, 0x00, 0x9C, 0x00, 0xB6, 0x00, 0xC5, 0x00, 0xCB, 0x00,
-    0xD0, 0x00, 0xD7, 0x00, 0xDB, 0x00, 0xE2, 0x00, 0xEA, 0x00, 0xEB, 0x00, 0xEC, 0x00, 0x00, 0x01,
-    0x11, 0x01, 0x13, 0x01, 0x15, 0x01, 0x16, 0x01, 0x1F, 0x01, 0x2C, 0x01, 0x2F, 0x01, 0x38, 0x01,
-    0x5A, 0x01, 0x00, 0x00, 0x2F, 0x00, 0x30, 0x00, 0x32, 0x00, 0x49, 0x00, 0x4D, 0x00, 0x4E, 0x00,
-    0x4F, 0x00, 0x56, 0x00, 0x5C, 0x00, 0x5F, 0x00, 0x6D, 0x00, 0x89, 0x00, 0x8B, 0x00, 0x8E, 0x00,
-    0x93, 0x00, 0xA9, 0x00, 0xBA, 0x00, 0xBF, 0x00, 0xCF, 0x00, 0xD4, 0x00, 0xD5, 0x00, 0xE3, 0x00,
-    0x03, 0x01, 0x04, 0x01, 0x05, 0x01, 0x0D, 0x01, 0x19, 0x01, 0x1E, 0x01, 0x21, 0x01, 0x2A, 0x01,
-    0x40, 0x01, 0x4F, 0x01, 0x00, 0x00, 0xC9, 0x00, 0xF0, 0x00, 0xF1, 0x00, 0x02, 0x01, 0x37, 0x01,
-    0x00, 0x00, 0x00, 0x00,
+static const u8 sRequiredMoveCounts[FACTORY_NUM_STYLES - 1] __attribute__((section(".rodata.factory_typed_data.sRequiredMoveCounts"), aligned(1), used)) = {
+    [FACTORY_STYLE_PREPARATION - 1]   = 3,
+    [FACTORY_STYLE_SLOW_STEADY - 1]   = 3,
+    [FACTORY_STYLE_ENDURANCE - 1]     = 3,
+    [FACTORY_STYLE_HIGH_RISK - 1]     = 2,
+    [FACTORY_STYLE_WEAKENING - 1]     = 2,
+    [FACTORY_STYLE_UNPREDICTABLE - 1] = 2,
+    [FACTORY_STYLE_WEATHER - 1]       = 2
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD93C[] = {
-    0x00, 0xD8, 0x5D, 0x08, 0xEC, 0xD8, 0x5D, 0x08, 0xB4, 0xD8, 0x5D, 0x08, 0x7E, 0xD8, 0x5D, 0x08,
-    0x56, 0xD8, 0x5D, 0x08, 0x38, 0xD8, 0x5D, 0x08, 0x2E, 0xD9, 0x5D, 0x08,
+
+static const u16 sMoves_TotalPreparation[] __attribute__((section(".rodata.factory_typed_data.sMoves_TotalPreparation"), aligned(2), used)) =
+{
+    MOVE_SWORDS_DANCE, MOVE_GROWTH, MOVE_MEDITATE, MOVE_AGILITY, MOVE_DOUBLE_TEAM, MOVE_HARDEN,
+    MOVE_MINIMIZE, MOVE_WITHDRAW, MOVE_DEFENSE_CURL, MOVE_BARRIER, MOVE_FOCUS_ENERGY, MOVE_AMNESIA,
+    MOVE_ACID_ARMOR, MOVE_SHARPEN, MOVE_CONVERSION, MOVE_CONVERSION_2, MOVE_BELLY_DRUM, MOVE_PSYCH_UP,
+    MOVE_CHARGE, MOVE_SNATCH, MOVE_TAIL_GLOW, MOVE_COSMIC_POWER, MOVE_IRON_DEFENSE, MOVE_HOWL, MOVE_BULK_UP, MOVE_CALM_MIND, MOVE_DRAGON_DANCE,
+    MOVE_NONE
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD958[] = {
-    0x2D, 0x5C, 0x1A, 0x08, 0x41, 0x5D, 0x1A, 0x08, 0xED, 0x5D, 0x1A, 0x08, 0xD5, 0x5E, 0x1A, 0x08,
-    0x19, 0x5F, 0x1A, 0x08, 0x1D, 0x5F, 0x1A, 0x08, 0x21, 0x5F, 0x1A, 0x08, 0x31, 0x5F, 0x1A, 0x08,
-    0x3D, 0x5F, 0x1A, 0x08, 0x65, 0x61, 0x1A, 0x08, 0x5D, 0x62, 0x1A, 0x08, 0x51, 0x61, 0x1A, 0x08,
-    0x49, 0x5F, 0x1A, 0x08, 0x85, 0x65, 0x1A, 0x08, 0xA1, 0x67, 0x1A, 0x08, 0x85, 0x68, 0x1A, 0x08,
-    0xB5, 0x69, 0x1A, 0x08,
+
+static const u16 sMoves_ImpossibleToPredict[] __attribute__((section(".rodata.factory_typed_data.sMoves_ImpossibleToPredict"), aligned(2), used)) =
+{
+    MOVE_MIMIC, MOVE_METRONOME, MOVE_MIRROR_MOVE, MOVE_TRANSFORM, MOVE_SUBSTITUTE, MOVE_SKETCH, MOVE_CURSE,
+    MOVE_PRESENT, MOVE_FOLLOW_ME, MOVE_TRICK, MOVE_ROLE_PLAY, MOVE_ASSIST, MOVE_SKILL_SWAP, MOVE_CAMOUFLAGE,
+    MOVE_NONE
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD99C[] = {
-    0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02,
+
+static const u16 sMoves_WeakeningTheFoe[] __attribute__((section(".rodata.factory_typed_data.sMoves_WeakeningTheFoe"), aligned(2), used)) =
+{
+    MOVE_SAND_ATTACK, MOVE_TAIL_WHIP, MOVE_LEER, MOVE_GROWL, MOVE_STRING_SHOT, MOVE_SCREECH, MOVE_SMOKESCREEN, MOVE_KINESIS,
+    MOVE_FLASH, MOVE_COTTON_SPORE, MOVE_SPITE, MOVE_SCARY_FACE, MOVE_CHARM, MOVE_KNOCK_OFF, MOVE_SWEET_SCENT, MOVE_FEATHER_DANCE,
+    MOVE_FAKE_TEARS, MOVE_METAL_SOUND, MOVE_TICKLE,
+    MOVE_NONE
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD9AC[] = {
-    0xFF, 0xFE, 0xFF, 0xFF, 0xFF, 0xFD, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE, 0xFF, 0xFF, 0xFF, 0xFD,
+
+static const u16 sMoves_HighRiskHighReturn[] __attribute__((section(".rodata.factory_typed_data.sMoves_HighRiskHighReturn"), aligned(2), used)) =
+{
+    MOVE_GUILLOTINE, MOVE_HORN_DRILL, MOVE_DOUBLE_EDGE, MOVE_HYPER_BEAM, MOVE_COUNTER, MOVE_FISSURE,
+    MOVE_BIDE, MOVE_SELF_DESTRUCT, MOVE_SKY_ATTACK, MOVE_EXPLOSION, MOVE_FLAIL, MOVE_REVERSAL, MOVE_DESTINY_BOND,
+    MOVE_PERISH_SONG, MOVE_PAIN_SPLIT, MOVE_MIRROR_COAT, MOVE_MEMENTO, MOVE_GRUDGE, MOVE_FACADE, MOVE_FOCUS_PUNCH,
+    MOVE_BLAST_BURN, MOVE_HYDRO_CANNON, MOVE_OVERHEAT, MOVE_FRENZY_PLANT, MOVE_PSYCHO_BOOST, MOVE_VOLT_TACKLE,
+    MOVE_NONE
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD9BC[] = {
-    0x03, 0x06, 0x06, 0x09, 0x09, 0x0C, 0x0C, 0x0F, 0x0F, 0x12, 0x15, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F,
+
+static const u16 sMoves_Endurance[] __attribute__((section(".rodata.factory_typed_data.sMoves_Endurance"), aligned(2), used)) =
+{
+    MOVE_MIST, MOVE_RECOVER, MOVE_LIGHT_SCREEN, MOVE_HAZE, MOVE_REFLECT, MOVE_SOFT_BOILED, MOVE_REST, MOVE_PROTECT,
+    MOVE_DETECT, MOVE_ENDURE, MOVE_MILK_DRINK, MOVE_HEAL_BELL, MOVE_SAFEGUARD, MOVE_BATON_PASS, MOVE_MORNING_SUN,
+    MOVE_SYNTHESIS, MOVE_MOONLIGHT, MOVE_SWALLOW, MOVE_WISH, MOVE_INGRAIN, MOVE_MAGIC_COAT, MOVE_RECYCLE, MOVE_REFRESH,
+    MOVE_MUD_SPORT, MOVE_SLACK_OFF, MOVE_AROMATHERAPY, MOVE_WATER_SPORT,
+    MOVE_NONE
 };
-BATTLE_FACTORY_DATA const u8 gUnknown_85DD9CC[] = {
-    0x6E, 0x00, 0xC7, 0x00, 0xA2, 0x00, 0x0A, 0x01, 0x0B, 0x01, 0x73, 0x01, 0x74, 0x01, 0xD3, 0x01,
-    0xD4, 0x01, 0x33, 0x02, 0x34, 0x02, 0x93, 0x02, 0x94, 0x02, 0xF3, 0x02, 0x74, 0x01, 0x51, 0x03,
-    0x74, 0x01, 0xD3, 0x01, 0xD4, 0x01, 0x33, 0x02, 0x34, 0x02, 0x93, 0x02, 0x94, 0x02, 0xF3, 0x02,
-    0x74, 0x01, 0x71, 0x03, 0x74, 0x01, 0x71, 0x03, 0x74, 0x01, 0x71, 0x03, 0x74, 0x01, 0x71, 0x03,
+
+static const u16 sMoves_SlowAndSteady[] __attribute__((section(".rodata.factory_typed_data.sMoves_SlowAndSteady"), aligned(2), used)) =
+{
+    MOVE_SING, MOVE_SUPERSONIC, MOVE_DISABLE, MOVE_LEECH_SEED, MOVE_POISON_POWDER, MOVE_STUN_SPORE, MOVE_SLEEP_POWDER,
+    MOVE_THUNDER_WAVE, MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_CONFUSE_RAY, MOVE_GLARE, MOVE_POISON_GAS, MOVE_LOVELY_KISS, MOVE_SPORE,
+    MOVE_SPIDER_WEB, MOVE_SWEET_KISS, MOVE_SPIKES, MOVE_SWAGGER, MOVE_MEAN_LOOK, MOVE_ATTRACT, MOVE_ENCORE, MOVE_TORMENT,
+    MOVE_FLATTER, MOVE_WILL_O_WISP, MOVE_TAUNT, MOVE_YAWN, MOVE_IMPRISON, MOVE_SNATCH, MOVE_TEETER_DANCE, MOVE_GRASS_WHISTLE, MOVE_BLOCK,
+    MOVE_NONE
+};
+
+static const u16 sMoves_DependsOnTheBattlesFlow[] __attribute__((section(".rodata.factory_typed_data.sMoves_DependsOnTheBattlesFlow"), aligned(2), used)) =
+{
+    MOVE_SANDSTORM, MOVE_RAIN_DANCE, MOVE_SUNNY_DAY, MOVE_HAIL, MOVE_WEATHER_BALL,
+    MOVE_NONE
+};
+
+static const u16 *const sMoveStyles[FACTORY_NUM_STYLES - 1] __attribute__((section(".rodata.factory_typed_data.sMoveStyles"), aligned(4), used)) =
+{
+    [FACTORY_STYLE_PREPARATION - 1]   = sMoves_TotalPreparation,
+    [FACTORY_STYLE_SLOW_STEADY - 1]   = sMoves_SlowAndSteady,
+    [FACTORY_STYLE_ENDURANCE - 1]     = sMoves_Endurance,
+    [FACTORY_STYLE_HIGH_RISK - 1]     = sMoves_HighRiskHighReturn,
+    [FACTORY_STYLE_WEAKENING - 1]     = sMoves_WeakeningTheFoe,
+    [FACTORY_STYLE_UNPREDICTABLE - 1] = sMoves_ImpossibleToPredict,
+    [FACTORY_STYLE_WEATHER - 1]       = sMoves_DependsOnTheBattlesFlow,
+};
+
+static void (*const sBattleFactoryFunctions[])(void) __attribute__((section(".rodata.factory_typed_data.sBattleFactoryFunctions"), aligned(4), used)) =
+{
+    [BATTLE_FACTORY_FUNC_INIT] = InitFactoryChallenge,
+    [BATTLE_FACTORY_FUNC_GET_DATA] = GetBattleFactoryData,
+    [BATTLE_FACTORY_FUNC_SET_DATA] = SetBattleFactoryData,
+    [BATTLE_FACTORY_FUNC_SAVE] = sub_081A5ED4,
+    [BATTLE_FACTORY_FUNC_NULL] = sub_081A5F18,
+    [BATTLE_FACTORY_FUNC_NULL2] = nullsub_123,
+    [BATTLE_FACTORY_FUNC_SELECT_RENT_MONS] = SelectInitialRentalMons,
+    [BATTLE_FACTORY_FUNC_SWAP_RENT_MONS] = sub_081A5F30,
+    [BATTLE_FACTORY_FUNC_SET_SWAPPED] = SetPerformedRentalSwap,
+    [BATTLE_FACTORY_FUNC_SET_OPPONENT_MONS] = SetRentalsToOpponentParty,
+    [BATTLE_FACTORY_FUNC_SET_PARTIES] = SetPlayerAndOpponentParties,
+    [BATTLE_FACTORY_FUNC_SET_OPPONENT_GFX] = SetOpponentGfxVar,
+    [BATTLE_FACTORY_FUNC_GENERATE_OPPONENT_MONS] = sub_081A5F48,
+    [BATTLE_FACTORY_FUNC_GENERATE_RENTAL_MONS] = sub_081A6584,
+    [BATTLE_FACTORY_FUNC_GET_OPPONENT_MON_TYPE] = GetOpponentMostCommonMonType,
+    [BATTLE_FACTORY_FUNC_GET_OPPONENT_STYLE] = GetOpponentBattleStyle,
+    [BATTLE_FACTORY_FUNC_RESET_HELD_ITEMS] = RestorePlayerPartyHeldItems,
+};
+
+static const u32 sWinStreakFlags[][2] __attribute__((section(".rodata.factory_typed_data.sWinStreakFlags"), aligned(4), used)) =
+{
+    {STREAK_FACTORY_SINGLES_50, STREAK_FACTORY_SINGLES_OPEN},
+    {STREAK_FACTORY_DOUBLES_50, STREAK_FACTORY_DOUBLES_OPEN},
+};
+
+static const u32 sWinStreakMasks[][2] __attribute__((section(".rodata.factory_typed_data.sWinStreakMasks"), aligned(4), used)) =
+{
+    {~(STREAK_FACTORY_SINGLES_50), ~(STREAK_FACTORY_SINGLES_OPEN)},
+    {~(STREAK_FACTORY_DOUBLES_50), ~(STREAK_FACTORY_DOUBLES_OPEN)},
+};
+
+static const u8 sFixedIVTable[][2] __attribute__((section(".rodata.factory_typed_data.sFixedIVTable"), aligned(1), used)) =
+{
+    {3, 6},
+    {6, 9},
+    {9, 12},
+    {12, 15},
+    {15, 18},
+    {21, 31},
+    {31, 31},
+    {31, 31},
+};
+
+static const u16 sInitialRentalMonRanges[][2] __attribute__((section(".rodata.factory_typed_data.sInitialRentalMonRanges"), aligned(2), used)) =
+{
+    // Level 50
+    {FRONTIER_MON_GRIMER,     FRONTIER_MON_FURRET_1},   // 110 - 199
+    {FRONTIER_MON_DELCATTY_1, FRONTIER_MON_CLOYSTER_1}, // 162 - 266
+    {FRONTIER_MON_DELCATTY_2, FRONTIER_MON_CLOYSTER_2}, // 267 - 371
+    {FRONTIER_MON_DUGTRIO_1,  FRONTIER_MON_SLAKING_1},  // 372 - 467
+    {FRONTIER_MON_DUGTRIO_2,  FRONTIER_MON_SLAKING_2},  // 468 - 563
+    {FRONTIER_MON_DUGTRIO_3,  FRONTIER_MON_SLAKING_3},  // 564 - 659
+    {FRONTIER_MON_DUGTRIO_4,  FRONTIER_MON_SLAKING_4},  // 660 - 755
+    {FRONTIER_MON_DUGTRIO_1,  FRONTIER_MONS_HIGH_TIER}, // 372 - 849
+
+    // Open level
+    {FRONTIER_MON_DUGTRIO_1, FRONTIER_MON_SLAKING_1}, // 372 - 467
+    {FRONTIER_MON_DUGTRIO_2, FRONTIER_MON_SLAKING_2}, // 468 - 563
+    {FRONTIER_MON_DUGTRIO_3, FRONTIER_MON_SLAKING_3}, // 564 - 659
+    {FRONTIER_MON_DUGTRIO_4, FRONTIER_MON_SLAKING_4}, // 660 - 755
+    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
+    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
+    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
+    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
 };

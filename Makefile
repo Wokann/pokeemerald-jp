@@ -1679,7 +1679,7 @@ $(C_BUILDDIR)/graphics.d: src/graphics.c Makefile | tools
 
 -include $(C_BUILDDIR)/graphics.d
 
-$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c
+$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_factory_screen.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_factory_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
@@ -5701,7 +5701,7 @@ $(C_BUILDDIR)/minigame_countdown.d: src/minigame_countdown.c Makefile | tools
 
 -include $(C_BUILDDIR)/minigame_countdown.d
 
-$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c
+$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_factory_screen.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_factory_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -

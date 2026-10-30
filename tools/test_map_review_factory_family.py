@@ -128,10 +128,10 @@ class FactoryFamilyProfileTests(unittest.TestCase):
     def test_all_seventeen_dispatch_slots_match_source_rom_and_factory_object_owner(self):
         symbols, _ = review.native_elf((ROOT / 'pokeemerald_jp.elf').read_bytes())
         rom = (ROOT / 'baserom_jp.gba').read_bytes()
-        at = next(iter(symbols['gUnknown_85DD958'])) - 0x08000000
+        at = next(iter(symbols['sBattleFactoryFunctions'])) - 0x08000000
         payload = rom[at:at + 68]
-        source = (ROOT / 'src/battle_factory.c').read_text().split('const u8 gUnknown_85DD958[] = {', 1)[1].split('};', 1)[0]
-        self.assertEqual(bytes(int(v, 16) for v in re.findall(r'0x([0-9a-fA-F]{2})', source)), payload)
+        source = (ROOT / 'src/battle_factory.c').read_text()
+        table = source.split('static void (*const sBattleFactoryFunctions[])(void)', 1)[1].split('};', 1)[0]
         targets = ('InitFactoryChallenge', 'GetBattleFactoryData', 'SetBattleFactoryData', 'sub_081A5ED4',
                    'sub_081A5F18', 'nullsub_123', 'SelectInitialRentalMons', 'sub_081A5F30',
                    'SetPerformedRentalSwap', 'SetRentalsToOpponentParty', 'SetPlayerAndOpponentParties',
@@ -142,6 +142,13 @@ class FactoryFamilyProfileTests(unittest.TestCase):
             match = re.match(r'^\s*(?:\S+\s+)?(0x[0-9a-fA-F]+)\s+(0x[0-9a-fA-F]+)\s+(\S+\.o)\s*$', line)
             if match and (match[3] == 'src/battle_factory.o' or match[3].endswith('/src/battle_factory.o')):
                 owners.append((int(match[1], 16), int(match[2], 16)))
+        constants = (ROOT / 'include/constants/battle_factory.h').read_text()
+        selectors = {name: int(value) for name, value in re.findall(
+            r'^#define (BATTLE_FACTORY_FUNC_\w+)\s+(\d+)', constants, re.M)}
+        entries = re.findall(r'\[(BATTLE_FACTORY_FUNC_\w+)\]\s*=\s*(\w+)\s*,', table)
+        self.assertEqual(len(entries), 17)
+        self.assertEqual({selectors[name]: target for name, target in entries},
+                         dict(enumerate(targets)))
         for ptr, target in zip(struct.unpack('<17I', payload), targets):
             self.assertTrue(ptr & 1)
             # SelectInitialRentalMons also names a local party-menu function.

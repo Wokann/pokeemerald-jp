@@ -1,11 +1,28 @@
 #include "global.h"
 #include "palette.h"
 #include "battle_factory_screen.h"
+#include "bg.h"
+#include "graphics.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "window.h"
+#include "constants/rgb.h"
+
+#define PALNUM_FADE_TEXT 14
+#define PALNUM_TEXT 15
+#define SWAPACTION_MON 1
+#define SWAPACTION_PKMN_FOR_SWAP 2
+#define SWAPACTION_CANCEL 3
+
+struct SwapScreenAction
+{
+    u8 id;
+    TaskFunc func;
+};
 #include "sprite.h"
 #include "starter_choose.h"
 
-#define BATTLE_FACTORY_SCREEN_DATA __attribute__((section(".rodata.battle_factory_screen_data")))
-#define BATTLE_FACTORY_SCREEN_DATA_LATE __attribute__((section(".rodata.battle_factory_screen_data_late")))
 #define BATTLE_FACTORY_SCREEN_GRAPHICS __attribute__((section(".rodata.battle_factory_screen_graphics"), aligned(1)))
 
 // Keep the JP Battle Factory screen resources in pokeemerald's final hierarchy.
@@ -293,8 +310,8 @@ __attribute__((naked)) void CB2_InitSelectScreen(void)
         "	.align 2, 0\n\t"
         "_0819A250: .4byte gUnknown_203CB08\n\t"
         "_0819A254: .4byte 0x05006000\n\t"
-        "_0819A258: .4byte gUnknown_85DBC30\n\t"
-        "_0819A25C: .4byte gUnknown_85DBC3C\n\t"
+        "_0819A258: .4byte sSelect_BgTemplates\n\t"
+        "_0819A25C: .4byte sSelect_WindowTemplates\n\t"
         "_0819A260:\n\t"
         "	ldr r5, _0819A328\n\t"
         "	movs r4, #0x88\n\t"
@@ -465,7 +482,7 @@ __attribute__((naked)) void CB2_InitSelectScreen(void)
         "_0819A3FC: .4byte gFrontierFactoryMenu_Tilemap\n\t"
         "_0819A400: .4byte gUnknown_203CB00\n\t"
         "_0819A404: .4byte gFrontierFactoryMenu_Pal\n\t"
-        "_0819A408: .4byte gUnknown_85DBC74\n\t"
+        "_0819A408: .4byte sSelectText_Pal\n\t"
         "_0819A40C: .4byte gUnknown_3001278\n\t"
         "_0819A410: .4byte gPlttBufferUnfaded\n\t"
         "_0819A414: .4byte sMonPicBg_Pal\n\t"
@@ -917,11 +934,11 @@ __attribute__((naked)) void Select_InitAllSprites(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0819A7C8: .4byte gSprites\n\t"
-        "_0819A7CC: .4byte gUnknown_85DBDE0\n\t"
+        "_0819A7CC: .4byte sSpriteTemplate_Select_Pokeball\n\t"
         "_0819A7D0: .4byte gUnknown_3001278\n\t"
-        "_0819A7D4: .4byte gUnknown_85DBDF8\n\t"
-        "_0819A7D8: .4byte gUnknown_85DBE10\n\t"
-        "_0819A7DC: .4byte gUnknown_85DBE28\n\t"
+        "_0819A7D4: .4byte sSpriteTemplate_Select_Arrow\n\t"
+        "_0819A7D8: .4byte sSpriteTemplate_Select_MenuHighlightLeft\n\t"
+        "_0819A7DC: .4byte sSpriteTemplate_Select_MenuHighlightRight\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2905,7 +2922,7 @@ __attribute__((naked)) void Select_PrintMonSpecies(void)
         "_0819B6F8: .4byte gUnknown_3001278\n\t"
         "_0819B6FC: .4byte gStringVar4\n\t"
         "_0819B700: .4byte gSpeciesNames\n\t"
-        "_0819B704: .4byte gUnknown_85DBC81\n\t"
+        "_0819B704: .4byte sSpeciesNameTextColors\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2990,7 +3007,7 @@ __attribute__((naked)) void Select_PrintCantSelectSameMon(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819B79C: .4byte gUnknown_85DBC11\n\t"
+        "_0819B79C: .4byte gText_CantSelectSamePkmn\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3038,7 +3055,7 @@ __attribute__((naked)) void Select_PrintMenuOptions(void)
         "	b _0819B818\n\t"
         "	.align 2, 0\n\t"
         "_0819B7F4: .4byte gUnknown_3001278\n\t"
-        "_0819B7F8: .4byte gUnknown_85DBC7E\n\t"
+        "_0819B7F8: .4byte sMenuOptionTextColors\n\t"
         "_0819B7FC: .4byte gText_Summary\n\t"
         "_0819B800: .4byte gText_Deselect\n\t"
         "_0819B804:\n\t"
@@ -3072,7 +3089,7 @@ __attribute__((naked)) void Select_PrintMenuOptions(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0819B840: .4byte gText_Rent\n\t"
-        "_0819B844: .4byte gUnknown_85DBC7E\n\t"
+        "_0819B844: .4byte sMenuOptionTextColors\n\t"
         "_0819B848: .4byte gText_Others2\n\t"
         ".syntax divided\n\t"
     );
@@ -3117,7 +3134,7 @@ __attribute__((naked)) void Select_PrintYesNoOptions(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819B89C: .4byte gUnknown_85DBC7E\n\t"
+        "_0819B89C: .4byte sMenuOptionTextColors\n\t"
         "_0819B8A0: .4byte gText_Yes2\n\t"
         "_0819B8A4: .4byte gText_No2\n\t"
         ".syntax divided\n\t"
@@ -3594,7 +3611,7 @@ __attribute__((naked)) void Select_ShowSummaryMonSprite(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819BC00: .4byte gUnknown_85DBE40\n\t"
+        "_0819BC00: .4byte sSpriteTemplate_Select_MonPicBgAnim\n\t"
         "_0819BC04: .4byte gUnknown_3001278\n\t"
         "_0819BC08: .4byte 0x00000299\n\t"
         "_0819BC0C: .4byte gSprites\n\t"
@@ -4388,7 +4405,7 @@ __attribute__((naked)) void sub_0819C19C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819C230: .4byte gUnknown_85DBE40\n\t"
+        "_0819C230: .4byte sSpriteTemplate_Select_MonPicBgAnim\n\t"
         "_0819C234: .4byte gUnknown_3001278\n\t"
         "_0819C238: .4byte 0x00000299\n\t"
         "_0819C23C: .4byte 0x00000295\n\t"
@@ -6610,7 +6627,7 @@ __attribute__((naked)) void sub_0819D270(void)
         "	bl PutWindowTilemap\n\t"
         "	b _0819D30A\n\t"
         "	.align 2, 0\n\t"
-        "_0819D2D4: .4byte gUnknown_85DC1C4\n\t"
+        "_0819D2D4: .4byte sSwapText_Pal\n\t"
         "_0819D2D8:\n\t"
         "	movs r0, #3\n\t"
         "	bl sub_0819E76C\n\t"
@@ -7467,8 +7484,8 @@ __attribute__((naked)) void CB2_InitSwapScreen(void)
         "	b _0819DD16\n\t"
         "	.align 2, 0\n\t"
         "_0819D9AC: .4byte 0x05006000\n\t"
-        "_0819D9B0: .4byte gUnknown_85DC164\n\t"
-        "_0819D9B4: .4byte gUnknown_85DC174\n\t"
+        "_0819D9B0: .4byte sSwap_BgTemplates\n\t"
+        "_0819D9B4: .4byte sSwap_WindowTemplates\n\t"
         "_0819D9B8: .4byte gMain\n\t"
         "_0819D9BC:\n\t"
         "	ldr r5, _0819DA80\n\t"
@@ -7623,7 +7640,7 @@ __attribute__((naked)) void CB2_InitSwapScreen(void)
         "_0819DB38: .4byte gFrontierFactoryMenu_Tilemap\n\t"
         "_0819DB3C: .4byte gUnknown_203CB14\n\t"
         "_0819DB40: .4byte gFrontierFactoryMenu_Pal\n\t"
-        "_0819DB44: .4byte gUnknown_85DC1C4\n\t"
+        "_0819DB44: .4byte sSwapText_Pal\n\t"
         "_0819DB48: .4byte sMonPicBg_Pal\n\t"
         "_0819DB4C: .4byte gMain\n\t"
         "_0819DB50:\n\t"
@@ -7660,9 +7677,9 @@ __attribute__((naked)) void CB2_InitSwapScreen(void)
         "	adds r1, r1, r0\n\t"
         "	b _0819DD16\n\t"
         "	.align 2, 0\n\t"
-        "_0819DBA0: .4byte gUnknown_85DBEB8\n\t"
-        "_0819DBA4: .4byte gUnknown_85DBE58\n\t"
-        "_0819DBA8: .4byte gUnknown_85DBEA8\n\t"
+        "_0819DBA0: .4byte sSwap_SpritePalettes\n\t"
+        "_0819DBA4: .4byte sSwap_SpriteSheets\n\t"
+        "_0819DBA8: .4byte sSwap_BallGfx\n\t"
         "_0819DBAC: .4byte Swap_VblankCb + 1\n\t"
         "_0819DBB0: .4byte gMain\n\t"
         "_0819DBB4:\n\t"
@@ -8405,12 +8422,12 @@ __attribute__((naked)) void Swap_InitAllSprites(void)
         "	adds r0, r3, #0\n\t"
         "	b _0819E1D0\n\t"
         "	.align 2, 0\n\t"
-        "_0819E1B8: .4byte gUnknown_85DC03C\n\t"
+        "_0819E1B8: .4byte sSpriteTemplate_Swap_Pokeball\n\t"
         "_0819E1BC: .4byte gUnknown_3001280\n\t"
         "_0819E1C0: .4byte gSprites\n\t"
-        "_0819E1C4: .4byte gUnknown_85DC054\n\t"
-        "_0819E1C8: .4byte gUnknown_85DC06C\n\t"
-        "_0819E1CC: .4byte gUnknown_85DC084\n\t"
+        "_0819E1C4: .4byte sSpriteTemplate_Swap_Arrow\n\t"
+        "_0819E1C8: .4byte sSpriteTemplate_Swap_MenuHighlightLeft\n\t"
+        "_0819E1CC: .4byte sSpriteTemplate_Swap_MenuHighlightRight\n\t"
         "_0819E1D0:\n\t"
         "	ands r0, r2\n\t"
         "	strb r0, [r1]\n\t"
@@ -9459,7 +9476,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies(void)
         "_0819E92C: .4byte gEnemyParty\n\t"
         "_0819E930: .4byte gStringVar4\n\t"
         "_0819E934: .4byte gSpeciesNames\n\t"
-        "_0819E938: .4byte gUnknown_85DC1D1\n\t"
+        "_0819E938: .4byte sSwapSpeciesNameTextColors\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -9543,7 +9560,7 @@ __attribute__((naked)) void Swap_PrintMenuOptions(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819E9D4: .4byte gUnknown_85DC1CE\n\t"
+        "_0819E9D4: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819E9D8: .4byte gText_Summary2\n\t"
         "_0819E9DC: .4byte gText_Swap\n\t"
         "_0819E9E0: .4byte gText_Rechoose\n\t"
@@ -9590,7 +9607,7 @@ __attribute__((naked)) void Swap_PrintYesNoOptions(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819EA34: .4byte gUnknown_85DC1CE\n\t"
+        "_0819EA34: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819EA38: .4byte gText_Yes3\n\t"
         "_0819EA3C: .4byte gText_No3\n\t"
         ".syntax divided\n\t"
@@ -9626,7 +9643,7 @@ __attribute__((naked)) void Swap_PrintActionString(void)
         "	b _0819EA98\n\t"
         "	.align 2, 0\n\t"
         "_0819EA74: .4byte gUnknown_3001280\n\t"
-        "_0819EA78: .4byte gUnknown_85DC1D1\n\t"
+        "_0819EA78: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819EA7C: .4byte gText_Swap2\n\t"
         "_0819EA80:\n\t"
         "	ldr r0, _0819EAA8\n\t"
@@ -9648,7 +9665,7 @@ __attribute__((naked)) void Swap_PrintActionString(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819EAA8: .4byte gUnknown_85DC1D1\n\t"
+        "_0819EAA8: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819EAAC: .4byte gText_Accept\n\t"
         ".syntax divided\n\t"
     );
@@ -9702,7 +9719,7 @@ __attribute__((naked)) void Swap_PrintActionStrings(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0819EB08: .4byte gUnknown_3001280\n\t"
-        "_0819EB0C: .4byte gUnknown_85DC1CE\n\t"
+        "_0819EB0C: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819EB10: .4byte gText_PkmnForSwap\n\t"
         "_0819EB14: .4byte gText_Cancel3\n\t"
         ".syntax divided\n\t"
@@ -9757,7 +9774,7 @@ __attribute__((naked)) void Swap_PrintActionStrings2(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0819EB70: .4byte gUnknown_3001280\n\t"
-        "_0819EB74: .4byte gUnknown_85DC1CE\n\t"
+        "_0819EB74: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819EB78: .4byte gText_PkmnForSwap\n\t"
         "_0819EB7C: .4byte gText_Cancel3\n\t"
         ".syntax divided\n\t"
@@ -9796,7 +9813,7 @@ __attribute__((naked)) void Swap_PrintOneActionString(void)
         "	b _0819EBD8\n\t"
         "	.align 2, 0\n\t"
         "_0819EBB4: .4byte gUnknown_3001280\n\t"
-        "_0819EBB8: .4byte gUnknown_85DC1CE\n\t"
+        "_0819EBB8: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819EBBC: .4byte gText_PkmnForSwap\n\t"
         "_0819EBC0:\n\t"
         "	ldr r0, _0819EBE8\n\t"
@@ -9818,7 +9835,7 @@ __attribute__((naked)) void Swap_PrintOneActionString(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819EBE8: .4byte gUnknown_85DC1CE\n\t"
+        "_0819EBE8: .4byte sSwapMenuOptionsTextColors\n\t"
         "_0819EBEC: .4byte gText_Cancel3\n\t"
         ".syntax divided\n\t"
     );
@@ -9848,7 +9865,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies2(void)
         "	strh r1, [r0, #8]\n\t"
         "	b _0819EC2A\n\t"
         "	.align 2, 0\n\t"
-        "_0819EC18: .4byte gUnknown_85DC1C4\n\t"
+        "_0819EC18: .4byte sSwapText_Pal\n\t"
         "_0819EC1C: .4byte gUnknown_3001280\n\t"
         "_0819EC20: .4byte gPlttBufferFaded\n\t"
         "_0819EC24:\n\t"
@@ -9880,7 +9897,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies2(void)
         "	b _0819EC80\n\t"
         "	.align 2, 0\n\t"
         "_0819EC5C: .4byte gUnknown_3001280\n\t"
-        "_0819EC60: .4byte gUnknown_85DC1D1\n\t"
+        "_0819EC60: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819EC64: .4byte gText_Swap2\n\t"
         "_0819EC68:\n\t"
         "	ldr r0, _0819ECAC\n\t"
@@ -9913,7 +9930,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies2(void)
         "	bl CopyWindowToVram\n\t"
         "	b _0819ED20\n\t"
         "	.align 2, 0\n\t"
-        "_0819ECAC: .4byte gUnknown_85DC1D1\n\t"
+        "_0819ECAC: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819ECB0: .4byte gText_Accept\n\t"
         "_0819ECB4: .4byte gUnknown_3001280\n\t"
         "_0819ECB8:\n\t"
@@ -9975,7 +9992,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies2(void)
         "_0819ED28: .4byte gEnemyParty\n\t"
         "_0819ED2C: .4byte gStringVar4\n\t"
         "_0819ED30: .4byte gSpeciesNames\n\t"
-        "_0819ED34: .4byte gUnknown_85DC1D1\n\t"
+        "_0819ED34: .4byte sSwapSpeciesNameTextColors\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10013,11 +10030,11 @@ __attribute__((naked)) void Swap_PrintMonSpecies3(void)
         "	bl AddTextPrinterParameterized3\n\t"
         "	b _0819EDA8\n\t"
         "	.align 2, 0\n\t"
-        "_0819ED78: .4byte gUnknown_85DC1C4\n\t"
+        "_0819ED78: .4byte sSwapText_Pal\n\t"
         "_0819ED7C: .4byte gPlttBufferUnfaded + 0x1e0\n\t"
         "_0819ED80: .4byte gPlttBufferFaded + 0x1c0\n\t"
         "_0819ED84: .4byte gUnknown_3001280\n\t"
-        "_0819ED88: .4byte gUnknown_85DC1D1\n\t"
+        "_0819ED88: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819ED8C: .4byte gText_Swap2\n\t"
         "_0819ED90:\n\t"
         "	ldr r0, _0819EDC4\n\t"
@@ -10045,7 +10062,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies3(void)
         "	bl CopyWindowToVram\n\t"
         "	b _0819EE38\n\t"
         "	.align 2, 0\n\t"
-        "_0819EDC4: .4byte gUnknown_85DC1D1\n\t"
+        "_0819EDC4: .4byte sSwapSpeciesNameTextColors\n\t"
         "_0819EDC8: .4byte gText_Accept\n\t"
         "_0819EDCC: .4byte gUnknown_3001280\n\t"
         "_0819EDD0:\n\t"
@@ -10107,7 +10124,7 @@ __attribute__((naked)) void Swap_PrintMonSpecies3(void)
         "_0819EE40: .4byte gEnemyParty\n\t"
         "_0819EE44: .4byte gStringVar4\n\t"
         "_0819EE48: .4byte gSpeciesNames\n\t"
-        "_0819EE4C: .4byte gUnknown_85DC1D1\n\t"
+        "_0819EE4C: .4byte sSwapSpeciesNameTextColors\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10258,7 +10275,7 @@ __attribute__((naked)) void Swap_InitActions(void)
         "	ldr r0, _0819EF68\n\t"
         "	b _0819EF7E\n\t"
         "	.align 2, 0\n\t"
-        "_0819EF68: .4byte gUnknown_85DC1D4\n\t"
+        "_0819EF68: .4byte sSwap_PlayerScreenActions\n\t"
         "_0819EF6C:\n\t"
         "	movs r1, #0\n\t"
         "	strb r2, [r3, #0x14]\n\t"
@@ -10276,7 +10293,7 @@ __attribute__((naked)) void Swap_InitActions(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819EF88: .4byte gUnknown_85DC1F4\n\t"
+        "_0819EF88: .4byte sSwap_EnemyScreenActions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10302,7 +10319,7 @@ __attribute__((naked)) void Swap_RunMenuOptionFunc(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0819EFAC: .4byte gUnknown_300127C\n\t"
-        "_0819EFB0: .4byte gUnknown_85DC158\n\t"
+        "_0819EFB0: .4byte sSwap_MenuOptionFuncs\n\t"
         "_0819EFB4: .4byte gUnknown_3001280\n\t"
         ".syntax divided\n\t"
     );
@@ -10622,7 +10639,7 @@ __attribute__((naked)) void sub_0819F1A0(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819F1E4: .4byte gUnknown_85DC09C\n\t"
+        "_0819F1E4: .4byte sSpriteTemplate_Swap_MonPicBgAnim\n\t"
         "_0819F1E8: .4byte gSprites\n\t"
         "_0819F1EC: .4byte sub_0819F4EC + 1\n\t"
         ".syntax divided\n\t"
@@ -10740,7 +10757,7 @@ __attribute__((naked)) void Swap_ShowSummaryMonSprite(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0819F2D0: .4byte gUnknown_85DC09C\n\t"
+        "_0819F2D0: .4byte sSpriteTemplate_Swap_MonPicBgAnim\n\t"
         "_0819F2D4: .4byte gUnknown_3001280\n\t"
         "_0819F2D8: .4byte gSprites\n\t"
         "_0819F2DC: .4byte gPlayerParty\n\t"
@@ -10877,7 +10894,7 @@ __attribute__((naked)) void Task_SwapCantHaveSameMons(void)
         "	strb r1, [r0]\n\t"
         "	b _0819F43A\n\t"
         "	.align 2, 0\n\t"
-        "_0819F3DC: .4byte gUnknown_85DC141\n\t"
+        "_0819F3DC: .4byte gText_SamePkmnInPartyAlready\n\t"
         "_0819F3E0: .4byte gUnknown_3001280\n\t"
         "_0819F3E4:\n\t"
         "	ldr r0, _0819F410\n\t"
@@ -11493,33 +11510,738 @@ __attribute__((naked)) void Swap_ShowMonSprite(void)
     );
 }
 
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC11[] = {0x05, 0x15, 0x3D, 0x9F, 0x59, 0x73, 0x7E, 0x1A, 0x00, 0x04, 0x27, 0x49, 0x1F, 0x0E, 0x2E, 0xFF, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 sSelect_MenuOptionFuncs[] = {0x71, 0xB9, 0x19, 0x08, 0xD5, 0xB8, 0x19, 0x08, 0x75, 0xB9, 0x19, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC30[] = {0x80, 0x01, 0x00, 0x00, 0x95, 0x31, 0x00, 0x00, 0xBB, 0x21, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC3C[] = {0x00, 0x01, 0x02, 0x08, 0x02, 0x0F, 0x01, 0x00, 0x00, 0x18, 0x02, 0x08, 0x02, 0x0E, 0x11, 0x00, 0x00, 0x00, 0x0F, 0x14, 0x03, 0x0F, 0x21, 0x00, 0x00, 0x17, 0x0E, 0x06, 0x06, 0x0F, 0x5D, 0x00, 0x00, 0x17, 0x0E, 0x03, 0x04, 0x0F, 0x81, 0x00, 0x00, 0x14, 0x00, 0x09, 0x02, 0x0F, 0x8D, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC74[] = {0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x1F, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC7E[] = {0x00, 0x02, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBC81[] = {0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x40, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00, 0x00, 0x07, 0x00, 0xC0, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x10, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x20, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x20, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x20, 0x00, 0x10, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x20, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x10, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x20, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xA4, 0xBC, 0x5D, 0x08, 0xAC, 0xBC, 0x5D, 0x08, 0xB4, 0xBC, 0x5D, 0x08, 0xBC, 0xBC, 0x5D, 0x08, 0x05, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x10, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x20, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x80, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x20, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x10, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x14, 0xBD, 0x5D, 0x08, 0x74, 0xBD, 0x5D, 0x08, 0xC4, 0xBD, 0x5D, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBDE0[] = {0x64, 0x00, 0x64, 0x00, 0x84, 0xBC, 0x5D, 0x08, 0x0C, 0xBD, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0xED, 0xA0, 0x19, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBDF8[] = {0x65, 0x00, 0x66, 0x00, 0x8C, 0xBC, 0x5D, 0x08, 0x04, 0xBD, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBE10[] = {0x66, 0x00, 0x66, 0x00, 0x94, 0xBC, 0x5D, 0x08, 0x04, 0xBD, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBE28[] = {0x67, 0x00, 0x66, 0x00, 0x94, 0xBC, 0x5D, 0x08, 0x04, 0xBD, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBE40[] = {0x6D, 0x00, 0x67, 0x00, 0x9C, 0xBC, 0x5D, 0x08, 0x08, 0xBD, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0xD4, 0xBD, 0x5D, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBE58[] = {0xB8, 0x9E, 0x5D, 0x08, 0x80, 0x00, 0x65, 0x00, 0x38, 0x9F, 0x5D, 0x08, 0x00, 0x01, 0x66, 0x00, 0x38, 0xA0, 0x5D, 0x08, 0x00, 0x01, 0x67, 0x00, 0x38, 0xA1, 0x5D, 0x08, 0x80, 0x00, 0x68, 0x00, 0xB8, 0xA1, 0x5D, 0x08, 0x00, 0x01, 0x69, 0x00, 0xB8, 0xA2, 0x5D, 0x08, 0x00, 0x01, 0x6A, 0x00, 0x38, 0xA3, 0x5D, 0x08, 0x00, 0x01, 0x6B, 0x00, 0x38, 0xA4, 0x5D, 0x08, 0x00, 0x01, 0x6C, 0x00, 0x38, 0xA5, 0x5D, 0x08, 0x00, 0x08, 0x6D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBEA8[] = {0xBC, 0x06, 0x59, 0x08, 0x00, 0x08, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DBEB8[] = {0x38, 0x9C, 0x5D, 0x08, 0x64, 0x00, 0x00, 0x00, 0x58, 0x9C, 0x5D, 0x08, 0x65, 0x00, 0x00, 0x00, 0x78, 0x9C, 0x5D, 0x08, 0x66, 0x00, 0x00, 0x00, 0x18, 0xBB, 0x5D, 0x08, 0x67, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x40, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00, 0x00, 0x07, 0x00, 0xC0, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x10, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x20, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x20, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x20, 0x00, 0x10, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x20, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x10, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0x20, 0x00, 0x08, 0x00, 0x00, 0x00, 0x08, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xBF, 0x5D, 0x08, 0x08, 0xBF, 0x5D, 0x08, 0x10, 0xBF, 0x5D, 0x08, 0x18, 0xBF, 0x5D, 0x08, 0x05, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x10, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x20, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x80, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x20, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x10, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0xBF, 0x5D, 0x08, 0xD0, 0xBF, 0x5D, 0x08, 0x20, 0xC0, 0x5D, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DC03C[] = {0x64, 0x00, 0x64, 0x00, 0xE0, 0xBE, 0x5D, 0x08, 0x68, 0xBF, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0xED, 0xA0, 0x19, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DC054[] = {0x65, 0x00, 0x66, 0x00, 0xE8, 0xBE, 0x5D, 0x08, 0x60, 0xBF, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DC06C[] = {0x66, 0x00, 0x66, 0x00, 0xF0, 0xBE, 0x5D, 0x08, 0x60, 0xBF, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DC084[] = {0x67, 0x00, 0x66, 0x00, 0xF0, 0xBE, 0x5D, 0x08, 0x60, 0xBF, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF3, 0x2B, 0x08, 0x41, 0x71, 0x00, 0x08};
-BATTLE_FACTORY_SCREEN_DATA const u8 gUnknown_85DC09C[] = {0x6D, 0x00, 0x67, 0x00, 0xF8, 0xBE, 0x5D, 0x08, 0x64, 0xBF, 0x5D, 0x08, 0x00, 0x00, 0x00, 0x00, 0x30, 0xC0, 0x5D, 0x08, 0x41, 0x71, 0x00, 0x08};
+static u8 (*const sSelect_MenuOptionFuncs[])(void) __attribute__((section(".rodata.factory_screen_typed_data.sSelect_MenuOptionFuncs"), aligned(4), used)) =
+{
+    (u8 (*)(void))Select_OptionSummary,
+    (u8 (*)(void))Select_OptionRentDeselect,
+    (u8 (*)(void))Select_OptionOthers,
+};
 
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC141[] = {0x13, 0x23, 0x11, 0x16, 0x00, 0x05, 0x15, 0x3D, 0x00, 0x9F, 0x59, 0x73, 0x7E, 0x37, 0x00, 0x02, 0x1F, 0x0D, 0xAB, 0xFF, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC158[] = {0x01, 0xF0, 0x19, 0x08, 0xB9, 0xEF, 0x19, 0x08, 0x21, 0xF0, 0x19, 0x08};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC164[] = {0x80, 0x11, 0x00, 0x00, 0x95, 0x31, 0x00, 0x00, 0xAA, 0x01, 0x00, 0x00, 0xBB, 0x21, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC174[] = {0x00, 0x01, 0x02, 0x0D, 0x02, 0x0F, 0x01, 0x00, 0x02, 0x18, 0x02, 0x08, 0x02, 0x0E, 0x1B, 0x00, 0x00, 0x00, 0x0F, 0x14, 0x03, 0x0F, 0x2B, 0x00, 0x00, 0x16, 0x0E, 0x08, 0x06, 0x0F, 0x67, 0x00, 0x00, 0x17, 0x0E, 0x03, 0x04, 0x0F, 0x97, 0x00, 0x02, 0x16, 0x0F, 0x08, 0x05, 0x0E, 0x67, 0x00, 0x02, 0x0A, 0x02, 0x04, 0x02, 0x0E, 0xA3, 0x00, 0x00, 0x18, 0x02, 0x08, 0x02, 0x0F, 0xAB, 0x00, 0x00, 0x14, 0x00, 0x09, 0x02, 0x0F, 0xBB, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC1C4[] = {0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x1F, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC1CE[] = {0x00, 0x02, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC1D1[] = {0x00, 0x04, 0x00};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC1D4[] = {0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x03, 0x00, 0x00, 0x00, 0x99, 0xF0, 0x19, 0x08};
-BATTLE_FACTORY_SCREEN_DATA_LATE const u8 gUnknown_85DC1F4[] = {0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x01, 0x00, 0x00, 0x00, 0xF9, 0xF0, 0x19, 0x08, 0x02, 0x00, 0x00, 0x00, 0xC9, 0xF0, 0x19, 0x08, 0x03, 0x00, 0x00, 0x00, 0x99, 0xF0, 0x19, 0x08};
+static const struct BgTemplate sSelect_BgTemplates[] __attribute__((section(".rodata.factory_screen_typed_data.sSelect_BgTemplates"), aligned(4), used)) =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 24,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 25,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0
+    },
+    {
+        .bg = 3,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 27,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0
+    },
+};
+
+static const struct WindowTemplate sSelect_WindowTemplates[] __attribute__((section(".rodata.factory_screen_typed_data.sSelect_WindowTemplates"), aligned(4), used)) =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 2,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 1,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 24,
+        .tilemapTop = 2,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 14,
+        .baseBlock = 17,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 15,
+        .width = 20,
+        .height = 3,
+        .paletteNum = 15,
+        .baseBlock = 33,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 23,
+        .tilemapTop = 14,
+        .width = 6,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 93,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 23,
+        .tilemapTop = 14,
+        .width = 3,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 129,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 20,
+        .tilemapTop = 0,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 141,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+__attribute__((section(".rodata.factory_screen_typed_data.sSelectText_Pal"), aligned(2), used)) static const u16 sSelectText_Pal[] = INCGFX_U16("graphics/battle_frontier/factory_screen/text.pal", ".gbapal");
+
+static const u8 sMenuOptionTextColors[] __attribute__((section(".rodata.factory_screen_typed_data.sMenuOptionTextColors"), aligned(1), used)) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_TRANSPARENT};
+
+static const u8 sSpeciesNameTextColors[] __attribute__((section(".rodata.factory_screen_typed_data.sSpeciesNameTextColors"), aligned(1), used)) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_RED, TEXT_COLOR_TRANSPARENT};
+
+static const struct OamData sOam_Select_Pokeball __attribute__((section(".rodata.factory_screen_typed_data.sOam_Select_Pokeball"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 3,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Select_Arrow __attribute__((section(".rodata.factory_screen_typed_data.sOam_Select_Arrow"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 3,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Select_MenuHighlight __attribute__((section(".rodata.factory_screen_typed_data.sOam_Select_MenuHighlight"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x16),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Select_MonPicBgAnim __attribute__((section(".rodata.factory_screen_typed_data.sOam_Select_MonPicBgAnim"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_BLEND,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 1,
+};
+
+static const union AnimCmd sAnim_Select_Interface[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Select_Interface"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Select_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Select_MonPicBgAnim"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Select_Pokeball_Still[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Select_Pokeball_Still"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Select_Pokeball_Moving[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Select_Pokeball_Moving"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(32, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(32, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(0, 32),
+    ANIMCMD_FRAME(16, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(32, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(16, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(32, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_Select_Interface[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Select_Interface"), aligned(4), used)) =
+{
+    sAnim_Select_Interface,
+};
+
+static const union AnimCmd *const sAnims_Select_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Select_MonPicBgAnim"), aligned(4), used)) =
+{
+    sAnim_Select_MonPicBgAnim,
+};
+
+static const union AnimCmd *const sAnims_Select_Pokeball[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Select_Pokeball"), aligned(4), used)) =
+{
+    sAnim_Select_Pokeball_Still,
+    sAnim_Select_Pokeball_Moving,
+};
+
+static const union AffineAnimCmd sAffineAnim_Select_MonPicBg_Opening[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Select_MonPicBg_Opening"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(5, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(16, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(32, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(64, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(128, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(256, 5, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_Select_MonPicBg_Closing[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Select_MonPicBg_Closing"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(128, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(64, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(32, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(16, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(5, 5, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_Select_MonPicBg_Open[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Select_MonPicBg_Open"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(256, 256, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_Select_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnims_Select_MonPicBgAnim"), aligned(4), used)) =
+{
+    sAffineAnim_Select_MonPicBg_Opening,
+    sAffineAnim_Select_MonPicBg_Closing,
+    sAffineAnim_Select_MonPicBg_Open,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Select_Pokeball __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Select_Pokeball"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_BALL,
+    .paletteTag = PALTAG_BALL_GRAY,
+    .oam = &sOam_Select_Pokeball,
+    .anims = sAnims_Select_Pokeball,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = (SpriteCallback)sub_0819A0EC
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Select_Arrow __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Select_Arrow"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_ARROW,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Select_Arrow,
+    .anims = sAnims_Select_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Select_MenuHighlightLeft __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Select_MenuHighlightLeft"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MENU_HIGHLIGHT_LEFT,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Select_MenuHighlight,
+    .anims = sAnims_Select_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Select_MenuHighlightRight __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Select_MenuHighlightRight"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MENU_HIGHLIGHT_RIGHT,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Select_MenuHighlight,
+    .anims = sAnims_Select_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Select_MonPicBgAnim __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Select_MonPicBgAnim"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MON_PIC_BG_ANIM,
+    .paletteTag = PALTAG_MON_PIC_BG,
+    .oam = &sOam_Select_MonPicBgAnim,
+    .anims = sAnims_Select_MonPicBgAnim,
+    .images = NULL,
+    .affineAnims = sAffineAnims_Select_MonPicBgAnim,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteSheet sSwap_SpriteSheets[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_SpriteSheets"), aligned(4), used)) =
+{
+    {sArrow_Gfx,                 sizeof(sArrow_Gfx),                 GFXTAG_ARROW},
+    {sMenuHighlightLeft_Gfx,     sizeof(sMenuHighlightLeft_Gfx),     GFXTAG_MENU_HIGHLIGHT_LEFT},
+    {sMenuHighlightRight_Gfx,    sizeof(sMenuHighlightRight_Gfx),    GFXTAG_MENU_HIGHLIGHT_RIGHT},
+    {sActionBoxLeft_Gfx,         sizeof(sActionBoxLeft_Gfx),         GFXTAG_ACTION_BOX_LEFT},
+    {sActionBoxRight_Gfx,        sizeof(sActionBoxRight_Gfx),        GFXTAG_ACTION_BOX_RIGHT},
+#ifdef BUGFIX
+    {sActionHighlightLeft_Gfx,   sizeof(sActionHighlightLeft_Gfx),   GFXTAG_ACTION_HIGHLIGHT_LEFT},
+#else
+    {sActionHighlightLeft_Gfx,   8 * TILE_SIZE_4BPP, /* Incorrect size */ GFXTAG_ACTION_HIGHLIGHT_LEFT},
+#endif
+    {sActionHighlightMiddle_Gfx, sizeof(sActionHighlightMiddle_Gfx), GFXTAG_ACTION_HIGHLIGHT_MIDDLE},
+    {sActionHighlightRight_Gfx,  sizeof(sActionHighlightRight_Gfx),  GFXTAG_ACTION_HIGHLIGHT_RIGHT},
+    {sMonPicBgAnim_Gfx,          sizeof(sMonPicBgAnim_Gfx),          GFXTAG_MON_PIC_BG_ANIM},
+    {},
+};
+
+static const struct CompressedSpriteSheet sSwap_BallGfx[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_BallGfx"), aligned(4), used)) =
+{
+    {gPokeballSelection_Gfx, 0x800, GFXTAG_BALL},
+    {},
+};
+
+static const struct SpritePalette sSwap_SpritePalettes[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_SpritePalettes"), aligned(4), used)) =
+{
+    {sPokeballGray_Pal,     PALTAG_BALL_GRAY},
+    {sPokeballSelected_Pal, PALTAG_BALL_SELECTED},
+    {sInterface_Pal,        PALTAG_INTERFACE},
+    {sMonPicBg_Pal,         PALTAG_MON_PIC_BG},
+    {},
+};
+
+static const struct OamData sOam_Swap_Pokeball __attribute__((section(".rodata.factory_screen_typed_data.sOam_Swap_Pokeball"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 3,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Swap_Arrow __attribute__((section(".rodata.factory_screen_typed_data.sOam_Swap_Arrow"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 3,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Swap_MenuHighlight __attribute__((section(".rodata.factory_screen_typed_data.sOam_Swap_MenuHighlight"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x16),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOam_Swap_MonPicBgAnim __attribute__((section(".rodata.factory_screen_typed_data.sOam_Swap_MonPicBgAnim"), aligned(4), used)) =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+    .objMode = ST_OAM_OBJ_BLEND,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 1,
+};
+
+static const union AnimCmd sAnim_Swap_Interface[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Swap_Interface"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Swap_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Swap_MonPicBgAnim"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Swap_Pokeball_Still[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Swap_Pokeball_Still"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Swap_Pokeball_Moving[] __attribute__((section(".rodata.factory_screen_typed_data.sAnim_Swap_Pokeball_Moving"), aligned(4), used)) =
+{
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(32, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(32, 4),
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(0, 32),
+    ANIMCMD_FRAME(16, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(32, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(16, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(32, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_Swap_Interface[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Swap_Interface"), aligned(4), used)) =
+{
+    sAnim_Swap_Interface,
+};
+
+static const union AnimCmd *const sAnims_Swap_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Swap_MonPicBgAnim"), aligned(4), used)) =
+{
+    sAnim_Swap_MonPicBgAnim,
+};
+
+static const union AnimCmd *const sAnims_Swap_Pokeball[] __attribute__((section(".rodata.factory_screen_typed_data.sAnims_Swap_Pokeball"), aligned(4), used)) =
+{
+    sAnim_Swap_Pokeball_Still,
+    sAnim_Swap_Pokeball_Moving,
+};
+
+static const union AffineAnimCmd sAffineAnim_Swap_MonPicBg_Opening[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Swap_MonPicBg_Opening"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(5, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(16, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(32, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(64, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(128, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(256, 5, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_Swap_MonPicBg_Closing[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Swap_MonPicBg_Closing"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(128, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(64, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(32, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(16, 5, 0, 0),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 1),
+    AFFINEANIMCMD_FRAME(5, 5, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_Swap_MonPicBg_Open[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnim_Swap_MonPicBg_Open"), aligned(4), used)) =
+{
+    AFFINEANIMCMD_FRAME(256, 256, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_Swap_MonPicBgAnim[] __attribute__((section(".rodata.factory_screen_typed_data.sAffineAnims_Swap_MonPicBgAnim"), aligned(4), used)) =
+{
+    sAffineAnim_Swap_MonPicBg_Opening,
+    sAffineAnim_Swap_MonPicBg_Closing,
+    sAffineAnim_Swap_MonPicBg_Open,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Swap_Pokeball __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Swap_Pokeball"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_BALL,
+    .paletteTag = PALTAG_BALL_GRAY,
+    .oam = &sOam_Swap_Pokeball,
+    .anims = sAnims_Swap_Pokeball,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = (SpriteCallback)sub_0819A0EC
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Swap_Arrow __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Swap_Arrow"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_ARROW,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Swap_Arrow,
+    .anims = sAnims_Swap_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Swap_MenuHighlightLeft __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Swap_MenuHighlightLeft"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MENU_HIGHLIGHT_LEFT,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Swap_MenuHighlight,
+    .anims = sAnims_Swap_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Swap_MenuHighlightRight __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Swap_MenuHighlightRight"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MENU_HIGHLIGHT_RIGHT,
+    .paletteTag = PALTAG_INTERFACE,
+    .oam = &sOam_Swap_MenuHighlight,
+    .anims = sAnims_Swap_Interface,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Swap_MonPicBgAnim __attribute__((section(".rodata.factory_screen_typed_data.sSpriteTemplate_Swap_MonPicBgAnim"), aligned(4), used)) =
+{
+    .tileTag = GFXTAG_MON_PIC_BG_ANIM,
+    .paletteTag = PALTAG_MON_PIC_BG,
+    .oam = &sOam_Swap_MonPicBgAnim,
+    .anims = sAnims_Swap_MonPicBgAnim,
+    .images = NULL,
+    .affineAnims = sAffineAnims_Swap_MonPicBgAnim,
+    .callback = SpriteCallbackDummy
+};
+
+static const TaskFunc sSwap_MenuOptionFuncs[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_MenuOptionFuncs"), aligned(4), used)) =
+{
+    (TaskFunc)sub_0819F000,
+    (TaskFunc)sub_0819EFB8,
+    (TaskFunc)sub_0819F020,
+};
+
+static const struct BgTemplate sSwap_BgTemplates[4] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_BgTemplates"), aligned(4), used)) =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 24,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 25,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0
+    },
+    {
+        .bg = 2,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 26,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0
+    },
+    {
+        .bg = 3,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 27,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0
+    },
+};
+
+static const struct WindowTemplate sSwap_WindowTemplates[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_WindowTemplates"), aligned(4), used)) =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 2,
+        .width = 13,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 1,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 24,
+        .tilemapTop = 2,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 14,
+        .baseBlock = 27,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 0,
+        .tilemapTop = 15,
+        .width = 20,
+        .height = 3,
+        .paletteNum = 15,
+        .baseBlock = 43,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 22,
+        .tilemapTop = 14,
+        .width = 8,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 103,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 23,
+        .tilemapTop = 14,
+        .width = 3,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 151,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 22,
+        .tilemapTop = 15,
+        .width = 8,
+        .height = 5,
+        .paletteNum = 14,
+        .baseBlock = 103,
+    },
+    {
+        .bg = 2,
+        .tilemapLeft = 10,
+        .tilemapTop = 2,
+        .width = 4,
+        .height = 2,
+        .paletteNum = 14,
+        .baseBlock = 163,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 24,
+        .tilemapTop = 2,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 171,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 20,
+        .tilemapTop = 0,
+        .width = 9,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 187,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+__attribute__((section(".rodata.factory_screen_typed_data.sSwapText_Pal"), aligned(2), used)) static const u16 sSwapText_Pal[] = INCGFX_U16("graphics/battle_frontier/factory_screen/text.pal", ".gbapal");
+
+static const u8 sSwapMenuOptionsTextColors[] __attribute__((section(".rodata.factory_screen_typed_data.sSwapMenuOptionsTextColors"), aligned(1), used)) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_TRANSPARENT};
+
+static const u8 sSwapSpeciesNameTextColors[] __attribute__((section(".rodata.factory_screen_typed_data.sSwapSpeciesNameTextColors"), aligned(1), used)) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_RED, TEXT_COLOR_TRANSPARENT};
+
+static const struct SwapScreenAction sSwap_PlayerScreenActions[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_PlayerScreenActions"), aligned(4), used)) =
+{
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_CANCEL, (TaskFunc)Swap_ActionCancel},
+};
+
+static const struct SwapScreenAction sSwap_EnemyScreenActions[] __attribute__((section(".rodata.factory_screen_typed_data.sSwap_EnemyScreenActions"), aligned(4), used)) =
+{
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_MON, (TaskFunc)Swap_ActionMon},
+    {SWAPACTION_PKMN_FOR_SWAP, (TaskFunc)Swap_ActionPkmnForSwap},
+    {SWAPACTION_CANCEL, (TaskFunc)Swap_ActionCancel},
+};

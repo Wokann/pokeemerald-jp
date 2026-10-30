@@ -216,7 +216,7 @@ class SlateportNativeTests(unittest.TestCase):
 
     def test_four_used_factory_dispatch_slots_are_real_thumb_function_pointers(self):
         symbols, rom = self.native['symbols'], self.native['rom']
-        table = next(iter(symbols['gUnknown_85DD958']))
+        table = next(iter(symbols['sBattleFactoryFunctions']))
         for selector, name in (('SET_OPPONENT_MONS', 'SetRentalsToOpponentParty'),
                                ('SET_PARTIES', 'SetPlayerAndOpponentParties'),
                                ('SET_OPPONENT_GFX', 'SetOpponentGfxVar'),

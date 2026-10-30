@@ -2921,3 +2921,8 @@ __attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityKOsSt
 __attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityFloorsCleared"), aligned(4), used)) const u8 gText_FrontierFacilityFloorsCleared[] = _("{STR_VAR_2}だん　せいは");
 
 __attribute__((section(".rodata.frontier_record_text.gText_123Dot"), aligned(4), used)) const u8 gText_123Dot[][2] = {_("1"), _("2"), _("3")};
+
+
+const u8 gText_CantSelectSamePkmn[] __attribute__((section(".rodata.factory_screen_text.gText_CantSelectSamePkmn"), aligned(1), used)) = _("おなじポケモンは　えらべません");
+
+const u8 gText_SamePkmnInPartyAlready[] __attribute__((section(".rodata.factory_screen_text.gText_SamePkmnInPartyAlready"), aligned(1), used)) = _("てもちに　おなじ　ポケモンが　います！");
