@@ -46,6 +46,39 @@ enum
     PAGE_MAPPING_COUNT,
 };
 
+struct NamingScreenTemplate;
+
+struct NamingScreenData
+{
+    u8 tilemapBuffer1[0x800];
+    u8 tilemapBuffer2[0x800];
+    u8 tilemapBuffer3[0x800];
+    u8 textBuffer[16];
+    u8 tileBuffer[0x600];
+    u8 state;
+    u8 windows[WIN_COUNT];
+    u16 inputCharBaseXPos;
+    u16 bg1vOffset;
+    u16 bg2vOffset;
+    u16 bg1Priority;
+    u16 bg2Priority;
+    u8 bgToReveal;
+    u8 bgToHide;
+    u8 currentPage;
+    u8 cursorSpriteId;
+    u8 swapBtnFrameSpriteId;
+    u8 keyRepeatStartDelayCopy;
+    const struct NamingScreenTemplate *template;
+    u8 templateNum;
+    u8 *destBuffer;
+    u16 monSpecies;
+    u16 monGender;
+    u32 monPersonality;
+    MainCallback returnCallback;
+};
+
+static struct NamingScreenData *sNamingScreen __attribute__((section(".bss.sNamingScreen"), used)) = NULL;
+
 #define NAMING_SCREEN_PC_TRANSFER_MESSAGES __attribute__((section(".rodata.naming_screen_pc_transfer_messages"), aligned(4), used))
 #define NAMING_SCREEN_ALPHABET_TEXT __attribute__((section(".rodata.naming_screen_alphabet_text"), aligned(1), used))
 
@@ -98,7 +131,7 @@ __attribute__((naked)) void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 m
         "	bl SetMainCallback2\n\t"
         "	b _080E22AE\n\t"
         "	.align 2, 0\n\t"
-        "_080E2270: .4byte gUnknown_2039C34\n\t"
+        "_080E2270: .4byte sNamingScreen\n\t"
         "_080E2274:\n\t"
         "	ldr r1, _080E22B8\n\t"
         "	adds r0, r0, r1\n\t"
@@ -323,7 +356,7 @@ __attribute__((naked)) void NamingScreen_Init(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E2434: .4byte gUnknown_2039C34\n\t"
+        "_080E2434: .4byte sNamingScreen\n\t"
         "_080E2438: .4byte 0x00001E10\n\t"
         "_080E243C: .4byte 0x00001E18\n\t"
         "_080E2440: .4byte 0x00001E1C\n\t"
@@ -570,7 +603,7 @@ __attribute__((naked)) void NamingScreen_InitBGs(void)
         "_080E2644: .4byte 0x81000800\n\t"
         "_080E2648: .4byte sBgTemplates\n\t"
         "_080E264C: .4byte sWindowTemplates\n\t"
-        "_080E2650: .4byte gUnknown_2039C34\n\t"
+        "_080E2650: .4byte sNamingScreen\n\t"
         "_080E2654: .4byte 0x00001E11\n\t"
         "_080E2658: .4byte 0x0000080C\n\t"
         ".syntax divided\n\t"
@@ -614,7 +647,7 @@ __attribute__((naked)) void sub_080E2678(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E2694: .4byte gUnknown_2039C34\n\t"
+        "_080E2694: .4byte sNamingScreen\n\t"
         "_080E2698: .4byte 0x00001E10\n\t"
         "_080E269C: .4byte _080E26A0\n\t"
         "_080E26A0:\n\t"
@@ -683,7 +716,7 @@ __attribute__((naked)) void sub_080E270C(void)
         "	movs r0, #1\n\t"
         "	b _080E272E\n\t"
         "	.align 2, 0\n\t"
-        "_080E2724: .4byte gUnknown_2039C34\n\t"
+        "_080E2724: .4byte sNamingScreen\n\t"
         "_080E2728: .4byte 0x00001E2C\n\t"
         "_080E272C:\n\t"
         "	movs r0, #0\n\t"
@@ -741,7 +774,7 @@ __attribute__((naked)) void sub_080E2758(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E277C: .4byte sPageToNextKeyboardId\n\t"
-        "_080E2780: .4byte gUnknown_2039C34\n\t"
+        "_080E2780: .4byte sNamingScreen\n\t"
         "_080E2784: .4byte 0x00001E22\n\t"
         ".syntax divided\n\t"
     );
@@ -769,7 +802,7 @@ __attribute__((naked)) void sub_080E2788(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E27AC: .4byte sPageToKeyboardId\n\t"
-        "_080E27B0: .4byte gUnknown_2039C34\n\t"
+        "_080E27B0: .4byte sNamingScreen\n\t"
         "_080E27B4: .4byte 0x00001E22\n\t"
         ".syntax divided\n\t"
     );
@@ -821,7 +854,7 @@ __attribute__((naked)) void MainState_BeginFadeIn(void)
         "	b _080E287A\n\t"
         "	.align 2, 0\n\t"
         "_080E2818: .4byte gNamingScreenBackground_Tilemap\n\t"
-        "_080E281C: .4byte gUnknown_2039C34\n\t"
+        "_080E281C: .4byte sNamingScreen\n\t"
         "_080E2820: .4byte 0x00001E22\n\t"
         "_080E2824: .4byte gNamingScreenKeyboardKatakana_Tilemap\n\t"
         "_080E2828: .4byte gNamingScreenKeyboardHiragana_Tilemap\n\t"
@@ -894,7 +927,7 @@ __attribute__((naked)) void MainState_BeginFadeIn(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E28D4: .4byte gUnknown_2039C34\n\t"
+        "_080E28D4: .4byte sNamingScreen\n\t"
         "_080E28D8: .4byte 0x00001E22\n\t"
         "_080E28DC: .4byte gNamingScreenKeyboardKatakana_Tilemap\n\t"
         "_080E28E0: .4byte gNamingScreenKeyboardHiragana_Tilemap\n\t"
@@ -933,7 +966,7 @@ __attribute__((naked)) void MainState_WaitFadeIn(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E2920: .4byte gPaletteFade\n\t"
-        "_080E2924: .4byte gUnknown_2039C34\n\t"
+        "_080E2924: .4byte sNamingScreen\n\t"
         "_080E2928: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -977,7 +1010,7 @@ __attribute__((naked)) void MainState_MoveToOKButton(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2964: .4byte gUnknown_2039C34\n\t"
+        "_080E2964: .4byte sNamingScreen\n\t"
         "_080E2968: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -1018,7 +1051,7 @@ __attribute__((naked)) void MainState_6(void)
         "	movs r0, #0\n\t"
         "	b _080E29CE\n\t"
         "	.align 2, 0\n\t"
-        "_080E29B4: .4byte gUnknown_2039C34\n\t"
+        "_080E29B4: .4byte sNamingScreen\n\t"
         "_080E29B8: .4byte 0x00001E2C\n\t"
         "_080E29BC: .4byte 0x00001E10\n\t"
         "_080E29C0:\n\t"
@@ -1034,7 +1067,7 @@ __attribute__((naked)) void MainState_6(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E29D4: .4byte gUnknown_2039C34\n\t"
+        "_080E29D4: .4byte sNamingScreen\n\t"
         "_080E29D8: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -1065,7 +1098,7 @@ __attribute__((naked)) void MainState_BeginFadeInOut(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2A08: .4byte gUnknown_2039C34\n\t"
+        "_080E2A08: .4byte sNamingScreen\n\t"
         "_080E2A0C: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -1114,7 +1147,7 @@ __attribute__((naked)) void MainState_WaitFadeOutAndExit(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E2A64: .4byte gPaletteFade\n\t"
-        "_080E2A68: .4byte gUnknown_2039C34\n\t"
+        "_080E2A68: .4byte sNamingScreen\n\t"
         "_080E2A6C: .4byte 0x00001E2C\n\t"
         "_080E2A70: .4byte 0x00001E3C\n\t"
         "_080E2A74: .4byte sub_080E2678 + 1\n\t"
@@ -1154,7 +1187,7 @@ __attribute__((naked)) void DisplaySentToPCMessage(void)
         "_080E2AB4: .4byte gStringVar1\n\t"
         "_080E2AB8: .4byte 0x00004036\n\t"
         "_080E2ABC: .4byte gStringVar2\n\t"
-        "_080E2AC0: .4byte gUnknown_2039C34\n\t"
+        "_080E2AC0: .4byte sNamingScreen\n\t"
         "_080E2AC4: .4byte 0x00001E30\n\t"
         "_080E2AC8:\n\t"
         "	ldr r4, _080E2B70\n\t"
@@ -1234,7 +1267,7 @@ __attribute__((naked)) void DisplaySentToPCMessage(void)
         "_080E2B70: .4byte gStringVar1\n\t"
         "_080E2B74: .4byte 0x00004036\n\t"
         "_080E2B78: .4byte gStringVar2\n\t"
-        "_080E2B7C: .4byte gUnknown_2039C34\n\t"
+        "_080E2B7C: .4byte sNamingScreen\n\t"
         "_080E2B80: .4byte 0x00001E30\n\t"
         "_080E2B84: .4byte gStringVar3\n\t"
         "_080E2B88: .4byte 0x000008AB\n\t"
@@ -1274,7 +1307,7 @@ __attribute__((naked)) void sub_080E2B98(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E2BC8: .4byte gMain\n\t"
-        "_080E2BCC: .4byte gUnknown_2039C34\n\t"
+        "_080E2BCC: .4byte sNamingScreen\n\t"
         "_080E2BD0: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -1307,7 +1340,7 @@ __attribute__((naked)) void MainState_StartPageSwap(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2C0C: .4byte gUnknown_2039C34\n\t"
+        "_080E2C0C: .4byte sNamingScreen\n\t"
         "_080E2C10: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -1351,7 +1384,7 @@ __attribute__((naked)) void sub_080E2C14(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2C60: .4byte gUnknown_2039C34\n\t"
+        "_080E2C60: .4byte sNamingScreen\n\t"
         "_080E2C64: .4byte 0x00001E10\n\t"
         "_080E2C68: .4byte 0x00001E22\n\t"
         ".syntax divided\n\t"
@@ -1457,7 +1490,7 @@ __attribute__((naked)) void PageSwapAnimState_Init(void)
         "	movs r0, #0\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080E2D00: .4byte gUnknown_2039C34\n\t"
+        "_080E2D00: .4byte sNamingScreen\n\t"
         "_080E2D04: .4byte 0x00001E18\n\t"
         "_080E2D08: .4byte 0x00001E1A\n\t"
         ".syntax divided\n\t"
@@ -1532,7 +1565,7 @@ __attribute__((naked)) void PageSwapAnimState_1(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2D8C: .4byte gUnknown_2039C34\n\t"
+        "_080E2D8C: .4byte sNamingScreen\n\t"
         "_080E2D90: .4byte 0x00001E1A\n\t"
         "_080E2D94: .4byte 0x00001E18\n\t"
         "_080E2D98: .4byte 0x00001E21\n\t"
@@ -1611,7 +1644,7 @@ __attribute__((naked)) void PageSwapAnimState_2(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E2E24: .4byte gUnknown_2039C34\n\t"
+        "_080E2E24: .4byte sNamingScreen\n\t"
         "_080E2E28: .4byte 0x00001E1A\n\t"
         "_080E2E2C: .4byte 0x00001E18\n\t"
         "_080E2E30: .4byte 0x00001E21\n\t"
@@ -2255,7 +2288,7 @@ __attribute__((naked)) void CursorInit(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E328C: .4byte sSpriteTemplate_Cursor\n\t"
-        "_080E3290: .4byte gUnknown_2039C34\n\t"
+        "_080E3290: .4byte sNamingScreen\n\t"
         "_080E3294: .4byte 0x00001E23\n\t"
         "_080E3298: .4byte gSprites\n\t"
         ".syntax divided\n\t"
@@ -2297,7 +2330,7 @@ __attribute__((naked)) void sub_080E329C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E32D8: .4byte gUnknown_2039C34\n\t"
+        "_080E32D8: .4byte sNamingScreen\n\t"
         "_080E32DC: .4byte 0x00001E23\n\t"
         "_080E32E0: .4byte gSprites\n\t"
         ".syntax divided\n\t"
@@ -2324,7 +2357,7 @@ __attribute__((naked)) void GetCursorPos(void)
         "	strh r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080E3304: .4byte gUnknown_2039C34\n\t"
+        "_080E3304: .4byte sNamingScreen\n\t"
         "_080E3308: .4byte 0x00001E23\n\t"
         "_080E330C: .4byte gSprites\n\t"
         ".syntax divided\n\t"
@@ -2387,7 +2420,7 @@ __attribute__((naked)) void sub_080E3320(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E3368: .4byte gSprites\n\t"
-        "_080E336C: .4byte gUnknown_2039C34\n\t"
+        "_080E336C: .4byte sNamingScreen\n\t"
         "_080E3370: .4byte 0x00001E23\n\t"
         "_080E3374: .4byte 0xFFFFFF00\n\t"
         ".syntax divided\n\t"
@@ -2428,7 +2461,7 @@ __attribute__((naked)) void sub_080E3378(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E33B0: .4byte gSprites\n\t"
-        "_080E33B4: .4byte gUnknown_2039C34\n\t"
+        "_080E33B4: .4byte sNamingScreen\n\t"
         "_080E33B8: .4byte 0x00001E23\n\t"
         ".syntax divided\n\t"
     );
@@ -2454,7 +2487,7 @@ __attribute__((naked)) void sub_080E33BC(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E33DC: .4byte gUnknown_2039C34\n\t"
+        "_080E33DC: .4byte sNamingScreen\n\t"
         "_080E33E0: .4byte 0x00001E23\n\t"
         "_080E33E4: .4byte gSprites\n\t"
         ".syntax divided\n\t"
@@ -2482,7 +2515,7 @@ __attribute__((naked)) void IsCursorAnimFinished(void)
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
         "_080E3408: .4byte gSprites\n\t"
-        "_080E340C: .4byte gUnknown_2039C34\n\t"
+        "_080E340C: .4byte sNamingScreen\n\t"
         "_080E3410: .4byte 0x00001E23\n\t"
         ".syntax divided\n\t"
     );
@@ -2606,7 +2639,7 @@ __attribute__((naked)) void CreatePageSwitcherSprites(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E34F0: .4byte sSpriteTemplate_PageSwapFrame\n\t"
-        "_080E34F4: .4byte gUnknown_2039C34\n\t"
+        "_080E34F4: .4byte sNamingScreen\n\t"
         "_080E34F8: .4byte 0x00001E24\n\t"
         "_080E34FC: .4byte gSprites\n\t"
         "_080E3500: .4byte sSubspriteTable_PageSwapFrame\n\t"
@@ -2639,7 +2672,7 @@ __attribute__((naked)) void sub_080E3510(void)
         "	strh r1, [r0, #0x30]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080E3534: .4byte gUnknown_2039C34\n\t"
+        "_080E3534: .4byte sNamingScreen\n\t"
         "_080E3538: .4byte 0x00001E24\n\t"
         "_080E353C: .4byte gSprites\n\t"
         "_080E3540: .4byte 0x00001E22\n\t"
@@ -2713,7 +2746,7 @@ __attribute__((naked)) void sub_080E356C(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_080E35B4: .4byte gSprites\n\t"
-        "_080E35B8: .4byte gUnknown_2039C34\n\t"
+        "_080E35B8: .4byte sNamingScreen\n\t"
         "_080E35BC: .4byte 0x00001E22\n\t"
         ".syntax divided\n\t"
     );
@@ -3043,7 +3076,7 @@ __attribute__((naked)) void CreateUnderscoreSprites(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E3808: .4byte gUnknown_2039C34\n\t"
+        "_080E3808: .4byte sNamingScreen\n\t"
         "_080E380C: .4byte 0x00001E16\n\t"
         "_080E3810: .4byte sSpriteTemplate_InputArrow\n\t"
         "_080E3814: .4byte gSprites\n\t"
@@ -3081,7 +3114,7 @@ __attribute__((naked)) void TaskDummy3(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E3840: .4byte sIconFunctions\n\t"
-        "_080E3844: .4byte gUnknown_2039C34\n\t"
+        "_080E3844: .4byte sNamingScreen\n\t"
         "_080E3848: .4byte 0x00001E28\n\t"
         ".syntax divided\n\t"
     );
@@ -3127,7 +3160,7 @@ __attribute__((naked)) void NamingScreen_CreatePlayerIcon(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E389C: .4byte gUnknown_2039C34\n\t"
+        "_080E389C: .4byte sNamingScreen\n\t"
         "_080E38A0: .4byte 0x00001E34\n\t"
         "_080E38A4: .4byte SpriteCallbackDummy + 1\n\t"
         "_080E38A8: .4byte gSprites\n\t"
@@ -3209,7 +3242,7 @@ __attribute__((naked)) void NamingScreen_CreateMonIcon(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E3934: .4byte gUnknown_2039C34\n\t"
+        "_080E3934: .4byte sNamingScreen\n\t"
         "_080E3938: .4byte 0x00001E34\n\t"
         "_080E393C: .4byte SpriteCallbackDummy + 1\n\t"
         "_080E3940: .4byte 0x00001E38\n\t"
@@ -3343,7 +3376,7 @@ __attribute__((naked)) void KeyboardKeyHandler_Character(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E3A28: .4byte gUnknown_2039C34\n\t"
+        "_080E3A28: .4byte sNamingScreen\n\t"
         "_080E3A2C: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -3433,7 +3466,7 @@ __attribute__((naked)) void KeyboardKeyHandler_OK(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_080E3AB0: .4byte gUnknown_2039C34\n\t"
+        "_080E3AB0: .4byte sNamingScreen\n\t"
         "_080E3AB4: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -3452,7 +3485,7 @@ __attribute__((naked)) void sub_080E3AB8(void)
         "	movs r0, #1\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080E3AC8: .4byte gUnknown_2039C34\n\t"
+        "_080E3AC8: .4byte sNamingScreen\n\t"
         "_080E3ACC: .4byte 0x00001E10\n\t"
         ".syntax divided\n\t"
     );
@@ -3880,7 +3913,7 @@ __attribute__((naked)) void sub_080E3D50(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E3D98: .4byte gUnknown_2039C34\n\t"
+        "_080E3D98: .4byte sNamingScreen\n\t"
         "_080E3D9C: .4byte 0x00001E14\n\t"
         "_080E3DA0: .4byte 0x00001E28\n\t"
         ".syntax divided\n\t"
@@ -3940,7 +3973,7 @@ __attribute__((naked)) void sub_080E3DA4(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E3E10: .4byte gUnknown_2039C34\n\t"
+        "_080E3E10: .4byte sNamingScreen\n\t"
         "_080E3E14: .4byte 0x00001E34\n\t"
         "_080E3E18: .4byte gSpeciesNames\n\t"
         "_080E3E1C: .4byte 0x00001E28\n\t"
@@ -3976,7 +4009,7 @@ __attribute__((naked)) void nullsub_10(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E3E40: .4byte sDrawTextEntryBoxFuncs\n\t"
-        "_080E3E44: .4byte gUnknown_2039C34\n\t"
+        "_080E3E44: .4byte sNamingScreen\n\t"
         "_080E3E48: .4byte 0x00001E2C\n\t"
         ".syntax divided\n\t"
     );
@@ -4010,7 +4043,7 @@ __attribute__((naked)) void InputState_Disabled(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E3E6C: .4byte sDrawGenderIconFuncs\n\t"
-        "_080E3E70: .4byte gUnknown_2039C34\n\t"
+        "_080E3E70: .4byte sNamingScreen\n\t"
         "_080E3E74: .4byte 0x00001E28\n\t"
         ".syntax divided\n\t"
     );
@@ -4065,7 +4098,7 @@ __attribute__((naked)) void sub_080E3E7C(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E3ED4: .4byte gText_MaleSymbol\n\t"
-        "_080E3ED8: .4byte gUnknown_2039C34\n\t"
+        "_080E3ED8: .4byte sNamingScreen\n\t"
         "_080E3EDC: .4byte 0x00001E36\n\t"
         "_080E3EE0: .4byte gText_FemaleSymbol\n\t"
         "_080E3EE4: .4byte 0x00001E13\n\t"
@@ -4133,7 +4166,7 @@ __attribute__((naked)) void GetTextCaretPosition(void)
         "	adds r0, r2, #0\n\t"
         "	b _080E3F6A\n\t"
         "	.align 2, 0\n\t"
-        "_080E3F48: .4byte gUnknown_2039C34\n\t"
+        "_080E3F48: .4byte sNamingScreen\n\t"
         "_080E3F4C: .4byte 0x00001E28\n\t"
         "_080E3F50:\n\t"
         "	adds r0, r2, #1\n\t"
@@ -4187,7 +4220,7 @@ __attribute__((naked)) void GetPreviousTextCaretPosition(void)
         "	lsrs r0, r1, #0x18\n\t"
         "	b _080E3FB2\n\t"
         "	.align 2, 0\n\t"
-        "_080E3FA0: .4byte gUnknown_2039C34\n\t"
+        "_080E3FA0: .4byte sNamingScreen\n\t"
         "_080E3FA4: .4byte 0x00001E28\n\t"
         "_080E3FA8:\n\t"
         "	subs r0, r2, #1\n\t"
@@ -4249,7 +4282,7 @@ __attribute__((naked)) void DeleteTextCharacter(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E4014: .4byte gUnknown_2039C34\n\t"
+        "_080E4014: .4byte sNamingScreen\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4314,7 +4347,7 @@ __attribute__((naked)) void sub_080E4018(void)
         "	movs r0, #1\n\t"
         "	b _080E409E\n\t"
         "	.align 2, 0\n\t"
-        "_080E4094: .4byte gUnknown_2039C34\n\t"
+        "_080E4094: .4byte sNamingScreen\n\t"
         "_080E4098: .4byte 0x00001E28\n\t"
         "_080E409C:\n\t"
         "	movs r0, #0\n\t"
@@ -4361,7 +4394,7 @@ __attribute__((naked)) void sub_080E40A8(void)
         "	strb r1, [r0]\n\t"
         "	b _080E40F6\n\t"
         "	.align 2, 0\n\t"
-        "_080E40E0: .4byte gUnknown_2039C34\n\t"
+        "_080E40E0: .4byte sNamingScreen\n\t"
         "_080E40E4: .4byte sCharacterTransformSourceChars\n\t"
         "_080E40E8: .4byte sCharacterTransformTargetChars\n\t"
         "_080E40EC:\n\t"
@@ -4407,7 +4440,7 @@ __attribute__((naked)) void sub_080E4110(void)
         "	movs r0, #0\n\t"
         "	b _080E4146\n\t"
         "	.align 2, 0\n\t"
-        "_080E4138: .4byte gUnknown_2039C34\n\t"
+        "_080E4138: .4byte sNamingScreen\n\t"
         "_080E413C:\n\t"
         "	adds r0, r4, #0\n\t"
         "	adds r1, r5, #0\n\t"
@@ -4444,7 +4477,7 @@ __attribute__((naked)) void sub_080E414C(void)
         "	movs r0, #0\n\t"
         "	b _080E4182\n\t"
         "	.align 2, 0\n\t"
-        "_080E4174: .4byte gUnknown_2039C34\n\t"
+        "_080E4174: .4byte sNamingScreen\n\t"
         "_080E4178:\n\t"
         "	adds r0, r4, #0\n\t"
         "	adds r1, r5, #0\n\t"
@@ -4480,7 +4513,7 @@ __attribute__((naked)) void AddTextCharacter(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E41AC: .4byte gUnknown_2039C34\n\t"
+        "_080E41AC: .4byte sNamingScreen\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4701,7 +4734,7 @@ __attribute__((naked)) void MainState_WaitPageSwap(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E4314: .4byte gUnknown_2039C34\n\t"
+        "_080E4314: .4byte sNamingScreen\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4763,7 +4796,7 @@ __attribute__((naked)) void sub_080E4318(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E4378: .4byte gUnknown_2039C34\n\t"
+        "_080E4378: .4byte sNamingScreen\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4782,7 +4815,7 @@ __attribute__((naked)) void sub_080E437C(void)
         "	adds r5, r1, #0\n\t"
         "	b _080E43DC\n\t"
         "	.align 2, 0\n\t"
-        "_080E4390: .4byte gUnknown_2039C34\n\t"
+        "_080E4390: .4byte sNamingScreen\n\t"
         "_080E4394: .4byte 0x00001E28\n\t"
         "_080E4398:\n\t"
         "	ldr r1, [r1]\n\t"
@@ -4872,7 +4905,7 @@ __attribute__((naked)) void choose_name_or_words_screen_load_bg_tile_patterns(vo
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E443C: .4byte gNamingScreenMenu_Gfx\n\t"
-        "_080E4440: .4byte gUnknown_2039C34\n\t"
+        "_080E4440: .4byte sNamingScreen\n\t"
         "_080E4444: .4byte 0x00001810\n\t"
         "_080E4448: .4byte sSpriteSheets\n\t"
         "_080E444C: .4byte sSpritePalettes\n\t"
@@ -5088,7 +5121,7 @@ __attribute__((naked)) void sub_080E4510(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E45C0: .4byte gUnknown_2039C34\n\t"
+        "_080E45C0: .4byte sNamingScreen\n\t"
         "_080E45C4: .4byte 0x00001E28\n\t"
         "_080E45C8: .4byte 0x00001E13\n\t"
         "_080E45CC: .4byte gText_ExpandedPlaceholder_Empty\n\t"
@@ -5181,7 +5214,7 @@ __attribute__((naked)) void sub_080E4648(void)
         "	ldr r1, _080E4674\n\t"
         "	b _080E4682\n\t"
         "	.align 2, 0\n\t"
-        "_080E4670: .4byte gUnknown_2039C34\n\t"
+        "_080E4670: .4byte sNamingScreen\n\t"
         "_080E4674: .4byte 0x00001E11\n\t"
         "_080E4678:\n\t"
         "	movs r6, #2\n\t"
@@ -5225,7 +5258,7 @@ __attribute__((naked)) void sub_080E4648(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E46D4: .4byte gUnknown_2039C34\n\t"
+        "_080E46D4: .4byte sNamingScreen\n\t"
         "_080E46D8: .4byte 0x00001E12\n\t"
         "_080E46DC: .4byte sKeyboardPageTilemaps\n\t"
         "_080E46E0: .4byte 0x00001E22\n\t"
@@ -5278,7 +5311,7 @@ __attribute__((naked)) void sub_080E46E4(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E473C: .4byte sTextColor_Title\n\t"
-        "_080E4740: .4byte gUnknown_2039C34\n\t"
+        "_080E4740: .4byte sNamingScreen\n\t"
         "_080E4744: .4byte 0x00001E15\n\t"
         "_080E4748: .4byte gText_NamingScreenInstructions\n\t"
         ".syntax divided\n\t"
@@ -5382,7 +5415,7 @@ __attribute__((naked)) void VBlankCB_NamingScreen(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E47F8: .4byte gUnknown_2039C34\n\t"
+        "_080E47F8: .4byte sNamingScreen\n\t"
         "_080E47FC: .4byte 0x00001E18\n\t"
         "_080E4800: .4byte 0x00001E1A\n\t"
         "_080E4804: .4byte 0x0000FFFC\n\t"
@@ -5554,26 +5587,26 @@ __attribute__((naked)) void sub_080E48E0(void)
 }
 
 // Naming Screen dispatch tables retain the JP ROM's mid59 layout.
-#define NAMING_SCREEN_PRE_PAGE_SWAP_ANIM __attribute__((section(".rodata.naming_screen_mid59_pre_page_swap_anim")))
-#define NAMING_SCREEN_PAGE_SWAP_ANIM __attribute__((section(".rodata.naming_screen_mid59_page_swap_anim")))
-#define NAMING_SCREEN_CURSOR_ANIM_OFFSETS __attribute__((section(".rodata.naming_screen_mid59_cursor_anim_offsets")))
-#define NAMING_SCREEN_BUTTON_KEY_ROLES __attribute__((section(".rodata.naming_screen_mid59_button_key_roles")))
-#define NAMING_SCREEN_PAGE_SWAP_SPRITE __attribute__((section(".rodata.naming_screen_mid59_page_swap_sprite")))
-#define NAMING_SCREEN_PAGE_SWAP_PAL_TAGS __attribute__((section(".rodata.naming_screen_mid59_page_swap_pal_tags")))
-#define NAMING_SCREEN_PAGE_SWAP_GFX_TAGS __attribute__((section(".rodata.naming_screen_mid59_page_swap_gfx_tags")))
-#define NAMING_SCREEN_UI_LAYOUT __attribute__((section(".rodata.naming_screen_mid59_ui_layout")))
-#define NAMING_SCREEN_SPRITE_LAYOUT __attribute__((section(".rodata.naming_screen_mid59_sprite_layout")))
-#define NAMING_SCREEN_SPRITE_RESOURCES __attribute__((section(".rodata.naming_screen_mid59_sprite_resources")))
-#define NAMING_SCREEN_ICON_FUNCS __attribute__((section(".rodata.naming_screen_mid59_icon_funcs")))
-#define NAMING_SCREEN_KEY_HANDLERS __attribute__((section(".rodata.naming_screen_mid59_key_handlers")))
-#define NAMING_SCREEN_INPUT_FUNCS __attribute__((section(".rodata.naming_screen_mid59_input_funcs")))
-#define NAMING_SCREEN_DPAD_MOVEMENT __attribute__((section(".rodata.naming_screen_mid59_dpad_movement")))
-#define NAMING_SCREEN_DRAW_TEXT __attribute__((section(".rodata.naming_screen_mid59_draw_text")))
-#define NAMING_SCREEN_DRAW_GENDER __attribute__((section(".rodata.naming_screen_mid59_draw_gender")))
-#define NAMING_SCREEN_GENDER_COLORS __attribute__((section(".rodata.naming_screen_mid59_gender_colors")))
-#define NAMING_SCREEN_CHARACTER_TRANSFORM __attribute__((section(".rodata.naming_screen_mid59_character_transform")))
+#define NAMING_SCREEN_BASE_LAYOUT __attribute__((section(".rodata.naming_screen_base_layout")))
+#define NAMING_SCREEN_PAGE_SWAP_ANIM __attribute__((section(".rodata.naming_screen_page_swap_anim")))
+#define NAMING_SCREEN_CURSOR_ANIM_OFFSETS __attribute__((section(".rodata.naming_screen_cursor_anim_offsets")))
+#define NAMING_SCREEN_BUTTON_KEY_ROLES __attribute__((section(".rodata.naming_screen_button_key_roles")))
+#define NAMING_SCREEN_PAGE_SWAP_SPRITE __attribute__((section(".rodata.naming_screen_page_swap_sprite")))
+#define NAMING_SCREEN_PAGE_SWAP_PAL_TAGS __attribute__((section(".rodata.naming_screen_page_swap_pal_tags")))
+#define NAMING_SCREEN_PAGE_SWAP_GFX_TAGS __attribute__((section(".rodata.naming_screen_page_swap_gfx_tags")))
+#define NAMING_SCREEN_UI_LAYOUT __attribute__((section(".rodata.naming_screen_ui_layout")))
+#define NAMING_SCREEN_SPRITE_LAYOUT __attribute__((section(".rodata.naming_screen_sprite_layout")))
+#define NAMING_SCREEN_SPRITE_RESOURCES __attribute__((section(".rodata.naming_screen_sprite_resources")))
+#define NAMING_SCREEN_ICON_FUNCS __attribute__((section(".rodata.naming_screen_icon_funcs")))
+#define NAMING_SCREEN_KEY_HANDLERS __attribute__((section(".rodata.naming_screen_key_handlers")))
+#define NAMING_SCREEN_INPUT_FUNCS __attribute__((section(".rodata.naming_screen_input_funcs")))
+#define NAMING_SCREEN_DPAD_MOVEMENT __attribute__((section(".rodata.naming_screen_dpad_movement")))
+#define NAMING_SCREEN_DRAW_TEXT __attribute__((section(".rodata.naming_screen_draw_text")))
+#define NAMING_SCREEN_DRAW_GENDER __attribute__((section(".rodata.naming_screen_draw_gender")))
+#define NAMING_SCREEN_GENDER_COLORS __attribute__((section(".rodata.naming_screen_gender_colors")))
+#define NAMING_SCREEN_CHARACTER_TRANSFORM __attribute__((section(".rodata.naming_screen_character_transform")))
 
-NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const struct BgTemplate sBgTemplates[] =
+NAMING_SCREEN_BASE_LAYOUT static const struct BgTemplate sBgTemplates[] =
 {
     {
         .bg = 0,
@@ -5601,7 +5634,7 @@ NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const struct BgTemplate sBgTemplates[] =
     },
 };
 
-NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const struct WindowTemplate sWindowTemplates[WIN_COUNT + 1] =
+NAMING_SCREEN_BASE_LAYOUT static const struct WindowTemplate sWindowTemplates[WIN_COUNT + 1] =
 {
     [WIN_KB_PAGE_1] = {
         .bg = 1,
@@ -5652,19 +5685,19 @@ NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const struct WindowTemplate sWindowTempl
 };
 
 // Player and Walda phrase screens use the second JP page-mapping row.
-NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const u8 sPageToNextGfxId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
+NAMING_SCREEN_BASE_LAYOUT static const u8 sPageToNextGfxId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
 {
     [PAGE_MAPPING_BOX_OR_MON] = { PAGE_SWAP_UPPER, PAGE_SWAP_OTHERS, PAGE_SWAP_LOWER },
     [PAGE_MAPPING_PLAYER_OR_WALDA] = { PAGE_SWAP_UPPER, PAGE_SWAP_LOWER, PAGE_SWAP_OTHERS },
 };
 
-NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const u8 sPageToNextKeyboardId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
+NAMING_SCREEN_BASE_LAYOUT static const u8 sPageToNextKeyboardId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
 {
     [PAGE_MAPPING_BOX_OR_MON] = { KEYBOARD_LETTERS_UPPER, KEYBOARD_SYMBOLS, KEYBOARD_LETTERS_LOWER },
     [PAGE_MAPPING_PLAYER_OR_WALDA] = { KEYBOARD_LETTERS_UPPER, KEYBOARD_LETTERS_LOWER, KEYBOARD_SYMBOLS },
 };
 
-NAMING_SCREEN_PRE_PAGE_SWAP_ANIM static const u8 sPageToKeyboardId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
+NAMING_SCREEN_BASE_LAYOUT static const u8 sPageToKeyboardId[PAGE_MAPPING_COUNT][KBPAGE_COUNT] =
 {
     [PAGE_MAPPING_BOX_OR_MON] = { KEYBOARD_LETTERS_LOWER, KEYBOARD_LETTERS_UPPER, KEYBOARD_SYMBOLS },
     [PAGE_MAPPING_PLAYER_OR_WALDA] = { KEYBOARD_SYMBOLS, KEYBOARD_LETTERS_UPPER, KEYBOARD_LETTERS_LOWER },
@@ -5803,45 +5836,21 @@ NAMING_SCREEN_GENDER_COLORS static const u8 sGenderColors[2][3] =
 };
 
 // The JP character-transform button cycles kana variants, letter case, and digits.
-NAMING_SCREEN_CHARACTER_TRANSFORM static const u8 sCharacterTransformSourceChars[] =
-{
-    0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C,
-    0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x1A, 0x1B, 0x1C, 0x1D,
-    0x1E, 0x24, 0x25, 0x26, 0x34, 0x35, 0x36, 0x2F, 0x30, 0x31, 0x32, 0x33,
-    0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x42,
-    0x43, 0x44, 0x45, 0x50, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D,
-    0x4E, 0x4F, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A,
-    0x5B, 0x5C, 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x6A, 0x6B,
-    0x6C, 0x6D, 0x6E, 0x74, 0x75, 0x76, 0x84, 0x85, 0x86, 0x7F, 0x80, 0x81,
-    0x82, 0x83, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90,
-    0x91, 0x92, 0x93, 0x94, 0x95, 0xA0, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B,
-    0x9C, 0x9D, 0x9E, 0x9F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0xC1, 0xC2,
-    0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC, 0xCD, 0xCE,
-    0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4, 0xD5, 0xD6, 0xD7, 0xD8, 0xD9, 0xDA,
-    0xDB, 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6,
-    0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xA1, 0xA2, 0xA3, 0xA4,
-    0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA, EOS,
-};
+NAMING_SCREEN_CHARACTER_TRANSFORM static const u8 sCharacterTransformSourceChars[] = _(
+    "あいうえおかきくけこさしすせそたちつてとはひふへほやゆよゃゅょぁぃぅぇぉがぎぐげござじずぜぞだぢづでどっばびぶべぼぱぴぷぺぽ"
+    "アイウエオカキクケコサシスセソタチツテトハヒフヘホヤユヨャュョァィゥェォガギグゲゴザジズゼゾダヂヅデドッバビブベボパピプペポ"
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    "abcdefghijklmnopqrstuvwxyz"
+    "0123456789"
+);
 
-NAMING_SCREEN_CHARACTER_TRANSFORM static const u8 sCharacterTransformTargetChars[] =
-{
-    0x2F, 0x30, 0x31, 0x32, 0x33, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D,
-    0x3E, 0x3F, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49,
-    0x4A, 0x34, 0x35, 0x36, 0x24, 0x25, 0x26, 0x01, 0x02, 0x03, 0x04, 0x05,
-    0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11,
-    0x50, 0x13, 0x14, 0x12, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F, 0x1A, 0x1B, 0x1C,
-    0x1D, 0x1E, 0x7F, 0x80, 0x81, 0x82, 0x83, 0x87, 0x88, 0x89, 0x8A, 0x8B,
-    0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97,
-    0x98, 0x99, 0x9A, 0x84, 0x85, 0x86, 0x74, 0x75, 0x76, 0x51, 0x52, 0x53,
-    0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E, 0x5F,
-    0x60, 0x61, 0xA0, 0x63, 0x64, 0x62, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0x6A,
-    0x6B, 0x6C, 0x6D, 0x6E, 0xD5, 0xD6, 0xD7, 0xD8, 0xD9, 0xDA, 0xDB, 0xDC,
-    0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6, 0xE7, 0xE8,
-    0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0,
-    0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC,
-    0xCD, 0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4, 0xA2, 0xA3, 0xA4, 0xA5,
-    0xA6, 0xA7, 0xA8, 0xA9, 0xAA, 0xA1,
-};
+NAMING_SCREEN_CHARACTER_TRANSFORM static const u8 sCharacterTransformTargetChars[] = __(
+    "ぁぃぅぇぉがぎぐげござじずぜぞだぢづでどばびぶべぼゃゅょやゆよあいうえおかきくけこさしすせそたちってとつぱぴぷぺぽはひふへほ"
+    "ァィゥェォガギグゲゴザジズゼゾダヂヅデドバビブベボャュョヤユヨアイウエオカキクケコサシスセソタチッテトツパピプペポハヒフヘホ"
+    "abcdefghijklmnopqrstuvwxyz"
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    "1234567890"
+);
 
 NAMING_SCREEN_CHARACTER_TRANSFORM static const u8 sKeyboardPagePaletteIds[] =
 {
