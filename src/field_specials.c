@@ -47,8 +47,8 @@ extern u16 gUnknown_203A82C;
 extern u16 gUnknown_203A82E;
 extern u8 gUnknown_203A839;
 extern u8 gUnknown_203A83A;
-extern const u8 gUnknown_8592E5C[];
-extern const u8 gUnknown_8592E7C[];
+static const u8 sAbnormalWeatherMapNumbers[16];
+static const u8 sPokeMarts[12][3];
 extern u16 ItemIdToBattleMoveId(u16 itemId);
 extern s32 GetRematchIdxByTrainerIdx(u16 trainerId);
 extern void TV_PrintIntToStringVar(u8 stringVarIndex, s32 value);
@@ -81,7 +81,6 @@ extern void GetEreaderTrainerName(u8 *dest);
 #include "constants/map_types.h"
 #include "constants/battle_frontier.h"
 
-#define FIELD_SPECIALS_DATA __attribute__((section(".rodata.field_specials_data")))
 #define FIELD_SPECIALS_DATA_EXCHANGE_CORNER __attribute__((section(".rodata.field_specials_exchange_corner_data")))
 #define FIELD_SPECIALS_DATA_SLOT_MACHINE_SELECTORS __attribute__((section(".rodata.field_specials_slot_machine_selectors")))
 #define FIELD_SPECIALS_DATA_ELEVATOR __attribute__((section(".rodata.field_specials_elevator_data")))
@@ -5833,7 +5832,7 @@ bool32 GetAbnormalWeatherMapNameAndType(void)
 {
     u16 abnormalWeather = VarGet(VAR_ABNORMAL_WEATHER_LOCATION);
 
-    GetMapName(gStringVar1, gUnknown_8592E5C[abnormalWeather - 1], 0);
+    GetMapName(gStringVar1, sAbnormalWeatherMapNumbers[abnormalWeather - 1], 0);
 
     if (abnormalWeather < MARINE_CAVE_LOCATIONS_START)
         return FALSE;
@@ -5929,7 +5928,7 @@ __attribute__((naked)) bool8 AbnormalWeatherHasExpired(void)
         "	movs r0, #1\n\t"
         "	b _0813B4B6\n\t"
         "	.align 2, 0\n\t"
-        "_0813B49C: .4byte gUnknown_8592E6C\n\t"
+        "_0813B49C: .4byte sAbnormalWeatherMapNumbers_Expired\n\t"
         "_0813B4A0:\n\t"
         "	ldr r0, _0813B4A8\n\t"
         "	movs r1, #0\n\t"
@@ -5961,10 +5960,10 @@ u32 GetMartEmployeeObjectEventId(void)
     u8 i;
     for (i = 0; i < 12; i++)
     {
-        if (gSaveBlock1Ptr->location.mapGroup == gUnknown_8592E7C[i * 3])
+        if (gSaveBlock1Ptr->location.mapGroup == sPokeMarts[i][0])
         {
-            if (gSaveBlock1Ptr->location.mapNum == (gUnknown_8592E7C + 1)[i * 3])
-                return (gUnknown_8592E7C + 2)[i * 3];
+            if (gSaveBlock1Ptr->location.mapNum == sPokeMarts[i][1])
+                return sPokeMarts[i][2];
         }
     }
     return 1;
@@ -6985,9 +6984,58 @@ __attribute__((section(".rodata.sDeoxysRockCoords"))) static const u8 sDeoxysRoc
     { 15, 10 },
 };
 __attribute__((section(".rodata.sStoneMaxStepCounts"))) static const u8 sStoneMaxStepCounts[DEOXYS_ROCK_LEVELS - 1] = { 4, 8, 8, 8, 4, 4, 4, 6, 3, 3 };
-FIELD_SPECIALS_DATA const u8 gUnknown_8592E5C[] = {0x1D, 0x1D, 0x1E, 0x1E, 0x1F, 0x1F, 0x21, 0x21, 0x14, 0x14, 0x28, 0x28, 0x2A, 0x2A, 0x2C, 0x2C};
-FIELD_SPECIALS_DATA const u8 gUnknown_8592E6C[] = {0x1D, 0x1D, 0x1E, 0x1E, 0x1F, 0x1F, 0x21, 0x21, 0x14, 0x14, 0x28, 0x28, 0x2A, 0x2A, 0x2C, 0x2C};
-FIELD_SPECIALS_DATA const u8 gUnknown_8592E7C[] = {0x02, 0x04, 0x01, 0x04, 0x04, 0x01, 0x05, 0x00, 0x01, 0x06, 0x03, 0x01, 0x08, 0x06, 0x01, 0x09, 0x0D, 0x01, 0x0A, 0x07, 0x01, 0x0B, 0x07, 0x01, 0x0C, 0x04, 0x01, 0x0E, 0x05, 0x01, 0x0F, 0x04, 0x01, 0x1A, 0x37, 0x01};
+__attribute__((section(".rodata.sAbnormalWeatherMapNumbers"))) static const u8 sAbnormalWeatherMapNumbers[] = {
+        MAP_NUM(MAP_ROUTE114),
+        MAP_NUM(MAP_ROUTE114),
+        MAP_NUM(MAP_ROUTE115),
+        MAP_NUM(MAP_ROUTE115),
+        MAP_NUM(MAP_ROUTE116),
+        MAP_NUM(MAP_ROUTE116),
+        MAP_NUM(MAP_ROUTE118),
+        MAP_NUM(MAP_ROUTE118),
+        MAP_NUM(MAP_ROUTE105),
+        MAP_NUM(MAP_ROUTE105),
+        MAP_NUM(MAP_ROUTE125),
+        MAP_NUM(MAP_ROUTE125),
+        MAP_NUM(MAP_ROUTE127),
+        MAP_NUM(MAP_ROUTE127),
+        MAP_NUM(MAP_ROUTE129),
+        MAP_NUM(MAP_ROUTE129)
+    };
+__attribute__((section(".rodata.sAbnormalWeatherMapNumbers_Expired"))) static const u8 sAbnormalWeatherMapNumbers_Expired[] =
+    {
+        MAP_NUM(MAP_ROUTE114),
+        MAP_NUM(MAP_ROUTE114),
+        MAP_NUM(MAP_ROUTE115),
+        MAP_NUM(MAP_ROUTE115),
+        MAP_NUM(MAP_ROUTE116),
+        MAP_NUM(MAP_ROUTE116),
+        MAP_NUM(MAP_ROUTE118),
+        MAP_NUM(MAP_ROUTE118),
+        MAP_NUM(MAP_ROUTE105),
+        MAP_NUM(MAP_ROUTE105),
+        MAP_NUM(MAP_ROUTE125),
+        MAP_NUM(MAP_ROUTE125),
+        MAP_NUM(MAP_ROUTE127),
+        MAP_NUM(MAP_ROUTE127),
+        MAP_NUM(MAP_ROUTE129),
+        MAP_NUM(MAP_ROUTE129)
+    };
+__attribute__((section(".rodata.sPokeMarts"))) static const u8 sPokeMarts[][3] =
+    {
+        { MAP_GROUP(MAP_OLDALE_TOWN_MART),     MAP_NUM(MAP_OLDALE_TOWN_MART),     LOCALID_OLDALE_MART_CLERK },
+        { MAP_GROUP(MAP_LAVARIDGE_TOWN_MART),  MAP_NUM(MAP_LAVARIDGE_TOWN_MART),  LOCALID_LAVARIDGE_MART_CLERK },
+        { MAP_GROUP(MAP_FALLARBOR_TOWN_MART),  MAP_NUM(MAP_FALLARBOR_TOWN_MART),  LOCALID_FALLARBOR_MART_CLERK },
+        { MAP_GROUP(MAP_VERDANTURF_TOWN_MART), MAP_NUM(MAP_VERDANTURF_TOWN_MART), LOCALID_VERDANTURF_MART_CLERK },
+        { MAP_GROUP(MAP_PETALBURG_CITY_MART),  MAP_NUM(MAP_PETALBURG_CITY_MART),  LOCALID_PETALBURG_MART_CLERK },
+        { MAP_GROUP(MAP_SLATEPORT_CITY_MART),  MAP_NUM(MAP_SLATEPORT_CITY_MART),  LOCALID_SLATEPORT_MART_CLERK },
+        { MAP_GROUP(MAP_MAUVILLE_CITY_MART),   MAP_NUM(MAP_MAUVILLE_CITY_MART),   LOCALID_MAUVILLE_MART_CLERK },
+        { MAP_GROUP(MAP_RUSTBORO_CITY_MART),   MAP_NUM(MAP_RUSTBORO_CITY_MART),   LOCALID_RUSTBORO_MART_CLERK },
+        { MAP_GROUP(MAP_FORTREE_CITY_MART),    MAP_NUM(MAP_FORTREE_CITY_MART),    LOCALID_FORTREE_MART_CLERK },
+        { MAP_GROUP(MAP_MOSSDEEP_CITY_MART),   MAP_NUM(MAP_MOSSDEEP_CITY_MART),   LOCALID_MOSSDEEP_MART_CLERK },
+        { MAP_GROUP(MAP_SOOTOPOLIS_CITY_MART), MAP_NUM(MAP_SOOTOPOLIS_CITY_MART), LOCALID_SOOTOPOLIS_MART_CLERK },
+        { MAP_GROUP(MAP_BATTLE_FRONTIER_MART), MAP_NUM(MAP_BATTLE_FRONTIER_MART), LOCALID_FRONTIER_MART_CLERK },
+    };
 
 __attribute__((section(".rodata.sFrontierManiacMessages"))) static const u8 *const sFrontierManiacMessages[][FRONTIER_MANIAC_MESSAGE_COUNT] =
 {
