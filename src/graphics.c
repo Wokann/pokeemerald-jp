@@ -1064,13 +1064,19 @@ ENEMY_SHADOW_GRAPHICS const u32 gEnemyMonShadow_Gfx[] = INCGFX_U32("graphics/bat
 
 
 
-// The JP ROM interleaves these Easy Chat cursor assets with data that remains
-// unclassified. Dedicated linker sections retain that physical order.
+// Dedicated sections preserve the JP Easy Chat cursor asset order.
 #define EASY_CHAT_RECTANGLE_CURSOR_PAL __attribute__((section(".rodata.easy_chat_rectangle_cursor_pal_data"), aligned(1)))
 
 EASY_CHAT_RECTANGLE_CURSOR_PAL const u16 gEasyChatRectangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/rectangle_cursor.png", ".gbapal");
 
 #undef EASY_CHAT_RECTANGLE_CURSOR_PAL
+
+#define EASY_CHAT_UNUSED_CURSOR_PAL __attribute__((section(".rodata.easy_chat_unused_cursor_pal_data"), aligned(1)))
+
+// JP retains this unused palette between the Easy Chat cursor graphics.
+EASY_CHAT_UNUSED_CURSOR_PAL const u16 gEasyChatUnusedCursor_Pal[] = INCGFX_U16("graphics/easy_chat/unused_cursor.pal", ".gbapal");
+
+#undef EASY_CHAT_UNUSED_CURSOR_PAL
 
 #define EASY_CHAT_RECTANGLE_CURSOR_GFX __attribute__((section(".rodata.easy_chat_rectangle_cursor_gfx_data"), aligned(1)))
 

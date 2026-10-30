@@ -45,7 +45,8 @@ class FldeffMiscAssetTests(unittest.TestCase):
         tilesets = (ROOT / 'src/data/tilesets/graphics.h').read_text()
         self.assertEqual(tilesets.count('const u16 gTilesetPalettes_SecretBase[][16] TILESET_GRAPHICS_DATA ='), 1)
         self.assertNotIn('.set gTilesetPalettes_SecretBase', tilesets)
-        assembly = (ROOT / 'data/data_b2d_mid60.s').read_text()
+        self.assertFalse((ROOT / 'data/data_b2d_mid60.s').exists())
+        assembly = (ROOT / 'src/graphics.c').read_text()
         for name in ('secret_power.inc', 'secret_power_descriptors.inc', 'record_mix_lights.inc'):
             self.assertFalse((ROOT / 'data/field_effects' / name).exists())
             self.assertNotIn(name, assembly)

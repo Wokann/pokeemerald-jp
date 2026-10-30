@@ -49,7 +49,8 @@ class EasyChatNativeTablesTests(unittest.TestCase):
     def test_retired_containers_are_absent_from_the_live_build_chain(self):
         linker = (ROOT / "ld_script_jp.txt").read_text()
         makefile = (ROOT / "Makefile").read_text()
-        mid60 = (ROOT / "data/data_b2d_mid60.s").read_text()
+        self.assertFalse((ROOT / "data/data_b2d_mid60.s").exists())
+        mid60 = (ROOT / "src/graphics.c").read_text()
         for path in ("data/data_b2d_mid61.s", "data/easy_chat/footer_option_x_offsets.inc"):
             self.assertFalse((ROOT / path).exists(), path)
         self.assertNotIn("data/data_b2d_mid61", linker + makefile)
@@ -61,9 +62,14 @@ class EasyChatNativeTablesTests(unittest.TestCase):
         self.assertIn("src/easy_chat.o(.rodata.easy_chat_restricted_word_species_data);\n"
                       "        . = ALIGN(4);\n"
                       "        src/graphics.o(.rodata.mon_markings_menu_graphics);", linker)
-        # An unused neighboring palette has no proven semantic owner yet.
-        self.assertIn('gUnknown_85733B0:', mid60)
-        self.assertIn('.incbin "baserom_jp.gba", 0x5733b0, 0x20', mid60)
+        self.assertIn('const u16 gEasyChatUnusedCursor_Pal[]', mid60)
+        self.assertIn('src/graphics.o(.rodata.easy_chat_unused_cursor_pal_data)', linker)
+        self.assertNotIn('data/data_b2d_mid60', linker + makefile)
+        self.assertNotIn('gUnknown_85733B0', mid60 + linker)
+        palette = ROOT / 'graphics/easy_chat/unused_cursor.pal'
+        lines = palette.read_text().splitlines()
+        self.assertEqual(lines[:3], ['JASC-PAL', '0100', '16'])
+        self.assertEqual(len(lines[3:]), 16)
 
     def test_restricted_species_name_covers_the_function_and_catalog_chain(self):
         source = (ROOT / "src/easy_chat.c").read_text()
@@ -86,8 +92,15 @@ class EasyChatNativeTablesTests(unittest.TestCase):
             offset = address - 0x08000000
             self.assertEqual(rom[offset:offset + len(expected)], expected, symbol)
         self.assertEqual(rom[0x579F36:0x579F38], bytes(2))
+        temp_root = ROOT / '.tmp/agent-work/tests'
+        temp_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='easy-chat-unused-palette-', dir=temp_root) as directory:
+            output = Path(directory) / 'unused.gbapal'
+            run((ROOT / 'tools/gbagfx/gbagfx', ROOT / 'graphics/easy_chat/unused_cursor.pal', output))
+            self.assertEqual(output.read_bytes(), rom[0x5733b0:0x5733d0])
+
         self.assertEqual(rom[0x579F38:0x579F58],
-                         (ROOT / "graphics/interface/mon_markings_menu.png.gbapal").read_bytes())
+                         (ROOT / "build/pokeemerald-jp/incgfx/graphics/interface/mon_markings_menu.png.gbapal").read_bytes())
         self.assertRegex((ROOT / "include/constants/species.h").read_text(),
                          r"(?m)^#define SPECIES_DEOXYS\s+410\s*$")
 
@@ -101,7 +114,12 @@ class EasyChatNativeTablesTests(unittest.TestCase):
         linked_symbols = run((BINUTILS / "arm-none-eabi-nm", "-S", "--defined-only", ELF))
         linked_records = {fields[-1]: fields for line in linked_symbols.splitlines()
                           if len(fields := line.split()) == 4}
-        with tempfile.TemporaryDirectory(prefix="easy-chat-native-tables-") as directory:
+        self.assertEqual(linked_records['gEasyChatUnusedCursor_Pal'],
+                         ['085733b0', '00000020', 'D', 'gEasyChatUnusedCursor_Pal'])
+        self.assertNotIn('gUnknown_85733B0', linked_symbols)
+        temp_root = ROOT / '.tmp/agent-work/tests'
+        temp_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="easy-chat-native-tables-", dir=temp_root) as directory:
             for symbol, section, address, expected in DATA:
                 output = Path(directory) / (symbol + ".bin")
                 run((BINUTILS / "arm-none-eabi-objcopy", "-O", "binary",
@@ -120,6 +138,13 @@ class EasyChatNativeTablesTests(unittest.TestCase):
         self.assertNotIn("GetFooterOptionXOffset", linked_records)
         # The alignment gap is physical padding, not a second restricted species.
         self.assertEqual(rom[0x579F36:0x579F38], bytes(2))
+        temp_root = ROOT / '.tmp/agent-work/tests'
+        temp_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='easy-chat-unused-palette-', dir=temp_root) as directory:
+            output = Path(directory) / 'unused.gbapal'
+            run((ROOT / 'tools/gbagfx/gbagfx', ROOT / 'graphics/easy_chat/unused_cursor.pal', output))
+            self.assertEqual(output.read_bytes(), rom[0x5733b0:0x5733d0])
+
         self.assertEqual((ROOT / "pokeemerald_jp.gba").read_bytes(), rom)
 
 

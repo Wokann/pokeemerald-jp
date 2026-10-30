@@ -10011,7 +10011,7 @@ SECTIONS {
         src/easy_chat.o(.rodata.easy_chat_triangle_cursor_pal_data);
         src/graphics.o(.rodata.easy_chat_rectangle_cursor_pal_data);
         src/easy_chat.o(.rodata.easy_chat_triangle_cursor_gfx_data);
-        data/data_b2d_mid60.o(.rodata.easy_chat_unreferenced_palette_data);
+        src/graphics.o(.rodata.easy_chat_unused_cursor_pal_data);
         src/graphics.o(.rodata.easy_chat_rectangle_cursor_gfx_data);
         src/easy_chat.o(.rodata.easy_chat_scroll_indicator_gfx_data);
         src/easy_chat.o(.rodata.easy_chat_start_select_buttons_gfx_data);
@@ -10063,7 +10063,6 @@ SECTIONS {
         src/easy_chat.o(.rodata.easy_chat_groups_data);
         src/easy_chat.o(.rodata.easy_chat_words_by_letter_data);
         src/easy_chat.o(.rodata.easy_chat_group_names_data);
-        data/data_b2d_mid60.o(.rodata.mid60_tail_after_easy_chat_group_names_data);
         src/strings.o(.rodata.strings_question_marks);
         src/easy_chat.o(.rodata.easy_chat_restricted_word_species_data);
         . = ALIGN(4);
