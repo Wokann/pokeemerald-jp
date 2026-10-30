@@ -1306,7 +1306,7 @@ def _runtime_text_native(root: Path, profile, native: dict, errors: list):
             if len(data) != 4 or struct.unpack('<I', data)[0] != (addresses[producer] | 1):
                 errors.append('native_runtime_text_palace_dispatch_mismatch')
     if pike:
-        tables = native['symbols'].get('gUnknown_85DDE30', set())
+        tables = native['symbols'].get('sBattlePikeFunctions', set())
         if len(tables) != 1 or not all(0x08000000 <= value < 0x0A000000 for value in tables):
             errors.append('native_runtime_text_pike_dispatch_mismatch')
         else:
@@ -1315,7 +1315,7 @@ def _runtime_text_native(root: Path, profile, native: dict, errors: list):
             if len(data) != 4 or struct.unpack('<I', data)[0] != (addresses[producer] | 1):
                 errors.append('native_runtime_text_pike_dispatch_mismatch')
     if pike_npc:
-        for symbol, size in (('gUnknown_85DDB54', 0xC8), ('gUnknown_85DDC1C', 0x1F8)):
+        for symbol, size in (('sNPCTable', 0xC8), ('sNPCSpeeches', 0x1F8)):
             values = native['symbols'].get(symbol, set())
             if len(values) != 1 or not all(0x08000000 <= value < 0x0A000000 for value in values):
                 errors.append('native_runtime_text_pike_npc_tables_mismatch')

@@ -1,7 +1,30 @@
 #include "global.h"
 #include "battle_pike.h"
+#include "constants/frontier_util.h"
+#include "task.h"
+#include "constants/battle_frontier.h"
+#include "constants/battle_pike.h"
+#include "constants/easy_chat.h"
+#include "constants/event_objects.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
 
-#define BATTLE_PIKE_DATA __attribute__((section(".rodata.battle_pike_data")))
+struct PikeRoomNPC
+{
+    u16 graphicsId;
+    u8 speechId1;
+    u8 speechId2;
+    u8 speechId3;
+};
+
+struct PikeWildMon
+{
+    u16 species;
+    u8 levelDelta;
+    u16 moves[MAX_MON_MOVES];
+};
+
 
 __attribute__((naked)) void CallBattlePikeFunction()
 {
@@ -26,7 +49,7 @@ __attribute__((naked)) void nullsub_76(void)
         ".code 16\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A6DEC: .4byte gUnknown_85DDE30\n\t"
+        "_081A6DEC: .4byte sBattlePikeFunctions\n\t"
         "_081A6DF0: .4byte gSpecialVar_0x8004\n\t"
         ".syntax divided\n\t"
     );
@@ -700,7 +723,7 @@ __attribute__((naked)) void BufferNPCMessage(void)
         "	.align 2, 0\n\t"
         "_081A72A8: .4byte gSaveBlock2Ptr\n\t"
         "_081A72AC: .4byte 0x00000CB2\n\t"
-        "_081A72B0: .4byte gUnknown_85DDB54\n\t"
+        "_081A72B0: .4byte sNPCTable\n\t"
         "_081A72B4: .4byte gUnknown_3001290\n\t"
         "_081A72B8:\n\t"
         "	cmp r0, #0xa\n\t"
@@ -713,7 +736,7 @@ __attribute__((naked)) void BufferNPCMessage(void)
         "	ldrb r1, [r0, #3]\n\t"
         "	b _081A72E0\n\t"
         "	.align 2, 0\n\t"
-        "_081A72CC: .4byte gUnknown_85DDB54\n\t"
+        "_081A72CC: .4byte sNPCTable\n\t"
         "_081A72D0: .4byte gUnknown_3001290\n\t"
         "_081A72D4:\n\t"
         "	ldr r1, _081A72F4\n\t"
@@ -732,9 +755,9 @@ __attribute__((naked)) void BufferNPCMessage(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A72F4: .4byte gUnknown_85DDB54\n\t"
+        "_081A72F4: .4byte sNPCTable\n\t"
         "_081A72F8: .4byte gUnknown_3001290\n\t"
-        "_081A72FC: .4byte gUnknown_85DDC1C\n\t"
+        "_081A72FC: .4byte sNPCSpeeches\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1545,7 +1568,7 @@ __attribute__((naked)) void GetNextRoomType(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_081A78D0: .4byte gUnknown_85DDEA4\n\t"
+        "_081A78D0: .4byte sRoomTypeHints\n\t"
         "_081A78D4: .4byte gSaveBlock2Ptr\n\t"
         ".syntax divided\n\t"
     );
@@ -1573,7 +1596,7 @@ __attribute__((naked)) void GetNPCRoomGraphicsId(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A78FC: .4byte gUnknown_3001290\n\t"
-        "_081A7900: .4byte gUnknown_85DDB54\n\t"
+        "_081A7900: .4byte sNPCTable\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1657,7 +1680,7 @@ __attribute__((naked)) bool32 TryGenerateBattlePikeWildMon(bool8 checkKeenEyeInt
         "	.align 2, 0\n\t"
         "_081A798C: .4byte gSaveBlock2Ptr\n\t"
         "_081A7990: .4byte 0x00000CA9\n\t"
-        "_081A7994: .4byte gUnknown_85DDB4C\n\t"
+        "_081A7994: .4byte sWildMons\n\t"
         "_081A7998: .4byte gEnemyParty\n\t"
         "_081A799C:\n\t"
         "	lsls r0, r6, #2\n\t"
@@ -2579,7 +2602,7 @@ __attribute__((naked)) void GetRoomTypeHint(void)
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
         "_081A8018: .4byte gSpecialVar_Result\n\t"
-        "_081A801C: .4byte gUnknown_85DDEA4\n\t"
+        "_081A801C: .4byte sRoomTypeHints\n\t"
         "_081A8020: .4byte gSaveBlock2Ptr\n\t"
         ".syntax divided\n\t"
     );
@@ -3026,7 +3049,7 @@ __attribute__((naked)) void GetPikeQueenFightType(void)
         "_081A8360: .4byte gSaveBlock2Ptr\n\t"
         "_081A8364: .4byte 0x00000CA9\n\t"
         "_081A8368: .4byte 0x00000E04\n\t"
-        "_081A836C: .4byte gUnknown_85DDE14\n\t"
+        "_081A836C: .4byte sFrontierBrainStreakAppearances\n\t"
         "_081A8370:\n\t"
         "	ldr r5, _081A838C\n\t"
         "	movs r0, #5\n\t"
@@ -3042,7 +3065,7 @@ __attribute__((naked)) void GetPikeQueenFightType(void)
         "	movs r6, #3\n\t"
         "	b _081A83B4\n\t"
         "	.align 2, 0\n\t"
-        "_081A838C: .4byte gUnknown_85DDE14\n\t"
+        "_081A838C: .4byte sFrontierBrainStreakAppearances\n\t"
         "_081A8390:\n\t"
         "	adds r0, r5, #1\n\t"
         "	adds r0, r3, r0\n\t"
@@ -3120,7 +3143,7 @@ __attribute__((naked)) void HealSomeMonsBeforePikeQueen(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A840C: .4byte gUnknown_85DDEAD\n\t"
+        "_081A840C: .4byte sNumMonsToHealBeforePikeQueen\n\t"
         "_081A8410: .4byte gSpecialVar_0x8007\n\t"
         "_081A8414: .4byte gSaveBlock2Ptr\n\t"
         "_081A8418: .4byte gSpecialVar_Result\n\t"
@@ -3407,7 +3430,7 @@ __attribute__((naked)) void InitPikeChallenge(void)
         "_081A8614: .4byte 0x00000CA8\n\t"
         "_081A8618: .4byte 0x00000CB2\n\t"
         "_081A861C: .4byte 0x00000CDC\n\t"
-        "_081A8620: .4byte gUnknown_85DDEC8\n\t"
+        "_081A8620: .4byte sWinStreakFlags\n\t"
         "_081A8624: .4byte 0x00000E04\n\t"
         "_081A8628: .4byte gTrainerBattleOpponent_A\n\t"
         "_081A862C: .4byte gBattleOutcome\n\t"
@@ -3499,82 +3522,450 @@ __attribute__((naked)) void SpeciesToPikeMonId(void)
 }
 
 
-BATTLE_PIKE_DATA const u8 gUnknown_85DDB4C[] = {
-    0x9C, 0xDA, 0x5D, 0x08, 0x3C, 0xDB, 0x5D, 0x08,
+static const struct PikeWildMon sLvl50_Mons1[] __attribute__((section(".rodata.pike_typed_data.sLvl50_Mons1"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_BODY_SLAM, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_SURF}
+    },
+    {
+        .species = SPECIES_DUSCLOPS,
+        .levelDelta = 5,
+        .moves = {MOVE_WILL_O_WISP, MOVE_MEAN_LOOK, MOVE_TOXIC, MOVE_SHADOW_PUNCH}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDB54[] = {
-    0x12, 0x00, 0x03, 0x05, 0x06, 0x00, 0x00, 0x00, 0x05, 0x00, 0x0D, 0x20, 0x25, 0x00, 0x00, 0x00,
-    0x11, 0x00, 0x08, 0x0B, 0x0C, 0x00, 0x00, 0x00, 0x24, 0x00, 0x22, 0x1E, 0x21, 0x00, 0x00, 0x00,
-    0x15, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1E, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00,
-    0x2C, 0x00, 0x16, 0x17, 0x1B, 0x00, 0x00, 0x00, 0x37, 0x00, 0x08, 0x16, 0x1F, 0x00, 0x00, 0x00,
-    0x0E, 0x00, 0x0D, 0x27, 0x15, 0x00, 0x00, 0x00, 0x14, 0x00, 0x02, 0x04, 0x11, 0x00, 0x00, 0x00,
-    0x38, 0x00, 0x1E, 0x14, 0x24, 0x00, 0x00, 0x00, 0x42, 0x00, 0x1C, 0x22, 0x19, 0x00, 0x00, 0x00,
-    0x26, 0x00, 0x17, 0x26, 0x1A, 0x00, 0x00, 0x00, 0x32, 0x00, 0x17, 0x1E, 0x0B, 0x00, 0x00, 0x00,
-    0x2F, 0x00, 0x0F, 0x13, 0x0E, 0x00, 0x00, 0x00, 0x27, 0x00, 0x02, 0x1D, 0x1A, 0x00, 0x00, 0x00,
-    0x33, 0x00, 0x25, 0x0C, 0x20, 0x00, 0x00, 0x00, 0x21, 0x00, 0x18, 0x17, 0x26, 0x00, 0x00, 0x00,
-    0x18, 0x00, 0x05, 0x16, 0x04, 0x00, 0x00, 0x00, 0x0B, 0x00, 0x29, 0x25, 0x23, 0x00, 0x00, 0x00,
-    0x35, 0x00, 0x27, 0x0E, 0x0D, 0x00, 0x00, 0x00, 0x30, 0x00, 0x0A, 0x07, 0x09, 0x00, 0x00, 0x00,
-    0x0C, 0x00, 0x28, 0x14, 0x10, 0x00, 0x00, 0x00, 0x34, 0x00, 0x12, 0x0D, 0x15, 0x00, 0x00, 0x00,
-    0x13, 0x00, 0x16, 0x1F, 0x1B, 0x00, 0x00, 0x00,
+
+static const struct PikeWildMon sLvl50_Mons2[] __attribute__((section(".rodata.pike_typed_data.sLvl50_Mons2"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_BODY_SLAM, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_SURF}
+    },
+    {
+        .species = SPECIES_ELECTRODE,
+        .levelDelta = 5,
+        .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_THUNDER, MOVE_TOXIC}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDC1C[] = {
-    0x10, 0x0A, 0x07, 0x0C, 0x02, 0x0C, 0x0D, 0x14, 0x03, 0x10, 0x03, 0x0C, 0x09, 0x0A, 0x07, 0x0C,
-    0x02, 0x0C, 0x0D, 0x14, 0x03, 0x10, 0x03, 0x0C, 0x31, 0x12, 0x06, 0x0C, 0x06, 0x0C, 0x10, 0x1C,
-    0x35, 0x12, 0x06, 0x0C, 0x0F, 0x20, 0x0A, 0x10, 0x41, 0x10, 0x0E, 0x0C, 0x06, 0x0C, 0xFF, 0xFF,
-    0x00, 0x1E, 0x03, 0x0C, 0xFF, 0xFF, 0x3E, 0x14, 0x3A, 0x10, 0x03, 0x0C, 0x02, 0x0E, 0x41, 0x10,
-    0x00, 0x0C, 0x32, 0x16, 0x39, 0x10, 0x01, 0x0C, 0x3B, 0x12, 0x27, 0x1C, 0x01, 0x0C, 0x2C, 0x0E,
-    0x2A, 0x14, 0x39, 0x10, 0x48, 0x0A, 0x38, 0x06, 0xFF, 0xFF, 0x44, 0x12, 0x38, 0x10, 0x05, 0x10,
-    0x0A, 0x0A, 0x34, 0x10, 0x69, 0x04, 0x43, 0x16, 0x2A, 0x10, 0x01, 0x0C, 0x1E, 0x20, 0x01, 0x16,
-    0x2F, 0x14, 0x1C, 0x10, 0x05, 0x10, 0xFF, 0xFF, 0x1D, 0x0C, 0x1D, 0x08, 0x00, 0x0C, 0x02, 0x0A,
-    0x2B, 0x0A, 0x03, 0x0C, 0x0A, 0x0A, 0x18, 0x1C, 0xFF, 0xFF, 0x00, 0x20, 0x21, 0x16, 0x38, 0x10,
-    0x28, 0x0C, 0x01, 0x0C, 0xFF, 0xFF, 0x01, 0x16, 0x27, 0x08, 0x05, 0x10, 0x0E, 0x0E, 0x1C, 0x1C,
-    0x26, 0x0C, 0x31, 0x12, 0x05, 0x10, 0xFF, 0xFF, 0x3D, 0x0A, 0x0D, 0x20, 0x17, 0x10, 0x01, 0x0A,
-    0x24, 0x06, 0x1A, 0x10, 0x0A, 0x0C, 0x15, 0x04, 0x0B, 0x02, 0x0D, 0x14, 0x04, 0x10, 0x03, 0x0C,
-    0x28, 0x06, 0x0F, 0x1A, 0xFF, 0xFF, 0x1A, 0x0E, 0x1C, 0x14, 0x01, 0x0C, 0x2E, 0x12, 0x25, 0x1E,
-    0x3E, 0x10, 0x23, 0x12, 0x06, 0x0C, 0x06, 0x0C, 0x3D, 0x12, 0x05, 0x10, 0xFF, 0xFF, 0x27, 0x12,
-    0x05, 0x10, 0xFF, 0xFF, 0x34, 0x0C, 0xFF, 0xFF, 0xFF, 0xFF, 0x0B, 0x02, 0x36, 0x10, 0x0C, 0x10,
-    0x12, 0x1C, 0x0B, 0x0E, 0xFF, 0xFF, 0x28, 0x1E, 0x00, 0x0C, 0xFF, 0xFF, 0x28, 0x1C, 0x0A, 0x1C,
-    0x05, 0x10, 0x1E, 0x20, 0x27, 0x12, 0x3E, 0x10, 0x38, 0x06, 0x00, 0x0C, 0xFF, 0xFF, 0x38, 0x06,
-    0x00, 0x0C, 0xFF, 0xFF, 0x0E, 0x0E, 0x0E, 0x0E, 0x01, 0x0C, 0x10, 0x20, 0x02, 0x08, 0x01, 0x0C,
-    0x14, 0x0A, 0x28, 0x0E, 0xFF, 0xFF, 0x01, 0x16, 0x24, 0x0E, 0x2F, 0x14, 0x14, 0x0A, 0x3D, 0x12,
-    0x06, 0x0C, 0x1E, 0x0A, 0x0F, 0x12, 0x00, 0x0C, 0x0E, 0x0E, 0x01, 0x06, 0x3E, 0x10, 0x47, 0x16,
-    0x3E, 0x10, 0xFF, 0xFF, 0x36, 0x14, 0x01, 0x0C, 0x0B, 0x02, 0x36, 0x10, 0x19, 0x10, 0xFF, 0xFF,
-    0x46, 0x04, 0x0E, 0x02, 0x28, 0x10, 0x40, 0x14, 0x2F, 0x14, 0x05, 0x10, 0x3D, 0x0A, 0x39, 0x06,
-    0x0F, 0x10, 0x38, 0x0A, 0x02, 0x06, 0x33, 0x04, 0x05, 0x1A, 0x15, 0x10, 0x04, 0x0C, 0x3B, 0x06,
-    0x2C, 0x10, 0x03, 0x0C, 0x10, 0x0C, 0xFF, 0xFF, 0xFF, 0xFF, 0x10, 0x1C, 0x1B, 0x1E, 0x0D, 0x10,
-    0x3A, 0x0C, 0x3A, 0x0C, 0x3A, 0x0C, 0x43, 0x12, 0x2F, 0x14, 0x3F, 0x10, 0x27, 0x1C, 0x0B, 0x12,
-    0x06, 0x0C, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x05, 0x28, 0x01, 0x0C, 0xFF, 0xFF, 0x3B, 0x06,
-    0x15, 0x10, 0x00, 0x0C, 0x3B, 0x0A, 0x03, 0x1C, 0x28, 0x06, 0x21, 0x16, 0x2F, 0x14, 0x3E, 0x10,
-    0x1C, 0x1C, 0x0B, 0x0E, 0xFF, 0xFF, 0x29, 0x1E, 0x05, 0x10, 0xFF, 0xFF, 0x16, 0x0C, 0x01, 0x0C,
-    0x01, 0x0C, 0x0A, 0x1E, 0x0B, 0x10, 0x30, 0x14, 0x3A, 0x0A, 0x0E, 0x02, 0xFF, 0xFF, 0x41, 0x14,
-    0x42, 0x10, 0x06, 0x0C, 0x48, 0x0A, 0x0E, 0x02, 0x3C, 0x04, 0x28, 0x0E, 0x20, 0x06, 0x3D, 0x10,
-    0x39, 0x0C, 0x39, 0x0C, 0x39, 0x0C, 0x01, 0x0A, 0x21, 0x14, 0x3F, 0x10, 0x1C, 0x08, 0x1C, 0x08,
-    0x00, 0x0C, 0x5C, 0x26, 0x0E, 0x14, 0x17, 0x10,
+
+static const struct PikeWildMon sLvl50_Mons3[] __attribute__((section(".rodata.pike_typed_data.sLvl50_Mons3"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_BODY_SLAM, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_SURF}
+    },
+    {
+        .species = SPECIES_BRELOOM,
+        .levelDelta = 5,
+        .moves = {MOVE_SPORE, MOVE_STUN_SPORE, MOVE_POISON_POWDER, MOVE_HIDDEN_POWER}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDE14[] = {
-    0x23, 0x46, 0x23, 0x01, 0x04, 0x09, 0x05, 0x00, 0x15, 0x2A, 0x15, 0x01, 0x1C, 0x38, 0x1C, 0x01,
-    0x15, 0x2A, 0x15, 0x01, 0x1C, 0x8C, 0x38, 0x01, 0x15, 0x46, 0x23, 0x00,
+
+static const struct PikeWildMon sLvl50_Mons4[] __attribute__((section(".rodata.pike_typed_data.sLvl50_Mons4"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_BODY_SLAM, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_SURF}
+    },
+    {
+        .species = SPECIES_WOBBUFFET,
+        .levelDelta = 5,
+        .moves = {MOVE_COUNTER, MOVE_MIRROR_COAT, MOVE_SAFEGUARD, MOVE_DESTINY_BOND}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDE30[] = {
-    0xF5, 0x6D, 0x1A, 0x08, 0xC1, 0x6E, 0x1A, 0x08, 0xC9, 0x6F, 0x1A, 0x08, 0x39, 0x71, 0x1A, 0x08,
-    0x09, 0x6E, 0x1A, 0x08, 0x6D, 0x71, 0x1A, 0x08, 0x81, 0x71, 0x1A, 0x08, 0x8D, 0x71, 0x1A, 0x08,
-    0x99, 0x71, 0x1A, 0x08, 0xE1, 0x71, 0x1A, 0x08, 0xE5, 0x71, 0x1A, 0x08, 0xE9, 0x71, 0x1A, 0x08,
-    0x4D, 0x72, 0x1A, 0x08, 0x61, 0x72, 0x1A, 0x08, 0x89, 0x72, 0x1A, 0x08, 0x01, 0x73, 0x1A, 0x08,
-    0x11, 0x7E, 0x1A, 0x08, 0x5D, 0x7E, 0x1A, 0x08, 0xDD, 0x7F, 0x1A, 0x08, 0xFD, 0x7F, 0x1A, 0x08,
-    0x35, 0x82, 0x1A, 0x08, 0x6D, 0x82, 0x1A, 0x08, 0xBD, 0x83, 0x1A, 0x08, 0xD9, 0x83, 0x1A, 0x08,
-    0x1D, 0x84, 0x1A, 0x08, 0x41, 0x84, 0x1A, 0x08, 0x15, 0x85, 0x1A, 0x08, 0x69, 0x85, 0x1A, 0x08,
-    0xB1, 0x85, 0x1A, 0x08,
+
+static const struct PikeWildMon *const sLvl50Mons[] __attribute__((section(".rodata.pike_typed_data.sLvl50Mons"), aligned(4), used)) =
+{
+    sLvl50_Mons1,
+    sLvl50_Mons2,
+    sLvl50_Mons3,
+    sLvl50_Mons4
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDEA4[] = {
-    0x03, 0x03, 0x01, 0x00, 0x00, 0x02, 0x02, 0x01, 0x04,
+
+static const struct PikeWildMon sLvlOpen_Mons1[] __attribute__((section(".rodata.pike_typed_data.sLvlOpen_Mons1"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_POISON_FANG, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_ICE_BEAM}
+    },
+    {
+        .species = SPECIES_DUSCLOPS,
+        .levelDelta = 5,
+        .moves = {MOVE_WILL_O_WISP, MOVE_MEAN_LOOK, MOVE_TOXIC, MOVE_ICE_BEAM}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDEAD[] = {
-    0x02, 0x01, 0x00, 0x02, 0x00, 0x01, 0x01, 0x02, 0x00, 0x01, 0x00, 0x02, 0x00, 0x02, 0x01, 0x00,
-    0x01, 0x02, 0x00,
+
+static const struct PikeWildMon sLvlOpen_Mons2[] __attribute__((section(".rodata.pike_typed_data.sLvlOpen_Mons2"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_POISON_FANG, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_ICE_BEAM}
+    },
+    {
+        .species = SPECIES_ELECTRODE,
+        .levelDelta = 5,
+        .moves = {MOVE_EXPLOSION, MOVE_SELF_DESTRUCT, MOVE_THUNDER, MOVE_TOXIC}
+    }
 };
-BATTLE_PIKE_DATA const u8 sStatusInflictionScreenFlashFuncs[] = {
-    0x0D, 0x7B, 0x1A, 0x08, 0x69, 0x7B, 0x1A, 0x08,
+
+static const struct PikeWildMon sLvlOpen_Mons3[] __attribute__((section(".rodata.pike_typed_data.sLvlOpen_Mons3"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_POISON_FANG, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_ICE_BEAM}
+    },
+    {
+        .species = SPECIES_BRELOOM,
+        .levelDelta = 5,
+        .moves = {MOVE_SPORE, MOVE_STUN_SPORE, MOVE_POISON_POWDER, MOVE_HIDDEN_POWER}
+    }
 };
-BATTLE_PIKE_DATA const u8 gUnknown_85DDEC8[] = {
-    0x00, 0x04, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00,
+
+static const struct PikeWildMon sLvlOpen_Mons4[] __attribute__((section(".rodata.pike_typed_data.sLvlOpen_Mons4"), aligned(4), used)) =
+{
+    {
+        .species = SPECIES_SEVIPER,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_GLARE, MOVE_POISON_FANG, MOVE_SLUDGE_BOMB}
+    },
+    {
+        .species = SPECIES_MILOTIC,
+        .levelDelta = 4,
+        .moves = {MOVE_TOXIC, MOVE_HYPNOSIS, MOVE_BODY_SLAM, MOVE_ICE_BEAM}
+    },
+    {
+        .species = SPECIES_WOBBUFFET,
+        .levelDelta = 5,
+        .moves = {MOVE_COUNTER, MOVE_MIRROR_COAT, MOVE_SAFEGUARD, MOVE_ENCORE}
+    }
 };
+
+static const struct PikeWildMon *const sLvlOpenMons[] __attribute__((section(".rodata.pike_typed_data.sLvlOpenMons"), aligned(4), used)) =
+{
+    sLvlOpen_Mons1,
+    sLvlOpen_Mons2,
+    sLvlOpen_Mons3,
+    sLvlOpen_Mons4
+};
+
+static const struct PikeWildMon *const *const sWildMons[2] __attribute__((section(".rodata.pike_typed_data.sWildMons"), aligned(4), used)) =
+{
+    [FRONTIER_LVL_50]   = sLvl50Mons,
+    [FRONTIER_LVL_OPEN] = sLvlOpenMons
+};
+
+static const struct PikeRoomNPC sNPCTable[] __attribute__((section(".rodata.pike_typed_data.sNPCTable"), aligned(4), used)) =
+{
+    {
+        .graphicsId = OBJ_EVENT_GFX_POKEFAN_F,
+        .speechId1 = 3,
+        .speechId2 = 5,
+        .speechId3 = 6
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_NINJA_BOY,
+        .speechId1 = 13,
+        .speechId2 = 32,
+        .speechId3 = 37
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_FAT_MAN,
+        .speechId1 = 8,
+        .speechId2 = 11,
+        .speechId3 = 12
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_BUG_CATCHER,
+        .speechId1 = 34,
+        .speechId2 = 30,
+        .speechId3 = 33
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_EXPERT_M,
+        .speechId1 = 0,
+        .speechId2 = 0,
+        .speechId3 = 0
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_OLD_WOMAN,
+        .speechId1 = 1,
+        .speechId2 = 1,
+        .speechId3 = 1
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_BLACK_BELT,
+        .speechId1 = 22,
+        .speechId2 = 23,
+        .speechId3 = 27
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_HIKER,
+        .speechId1 = 8,
+        .speechId2 = 22,
+        .speechId3 = 31
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_GIRL_3,
+        .speechId1 = 13,
+        .speechId2 = 39,
+        .speechId3 = 21
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_WOMAN_2,
+        .speechId1 = 2,
+        .speechId2 = 4,
+        .speechId3 = 17
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M,
+        .speechId1 = 30,
+        .speechId2 = 20,
+        .speechId3 = 36
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_MAN_5,
+        .speechId1 = 28,
+        .speechId2 = 34,
+        .speechId3 = 25
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_SCHOOL_KID_M,
+        .speechId1 = 23,
+        .speechId2 = 38,
+        .speechId3 = 26
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_FISHERMAN,
+        .speechId1 = 23,
+        .speechId2 = 30,
+        .speechId3 = 11
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_LASS,
+        .speechId1 = 15,
+        .speechId2 = 19,
+        .speechId3 = 14
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_MANIAC,
+        .speechId1 = 2,
+        .speechId2 = 29,
+        .speechId3 = 26
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M,
+        .speechId1 = 37,
+        .speechId2 = 12,
+        .speechId3 = 32
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_MAN_3,
+        .speechId1 = 24,
+        .speechId2 = 23,
+        .speechId3 = 38
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_WOMAN_3,
+        .speechId1 = 5,
+        .speechId2 = 22,
+        .speechId3 = 4
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_LITTLE_BOY,
+        .speechId1 = 41,
+        .speechId2 = 37,
+        .speechId3 = 35
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_TUBER_F,
+        .speechId1 = 39,
+        .speechId2 = 14,
+        .speechId3 = 13
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_GENTLEMAN,
+        .speechId1 = 10,
+        .speechId2 = 7,
+        .speechId3 = 9
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_LITTLE_GIRL,
+        .speechId1 = 40,
+        .speechId2 = 20,
+        .speechId3 = 16
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F,
+        .speechId1 = 18,
+        .speechId2 = 13,
+        .speechId3 = 21
+    },
+    {
+        .graphicsId = OBJ_EVENT_GFX_MAN_1,
+        .speechId1 = 22,
+        .speechId2 = 31,
+        .speechId3 = 27
+    }
+};
+
+static const u16 sNPCSpeeches[][EASY_CHAT_BATTLE_WORDS_COUNT] __attribute__((section(".rodata.pike_typed_data.sNPCSpeeches"), aligned(2), used)) =
+{
+    {EC_WORD_GRANDMOTHER, EC_WORD_DASH, EC_WORD_QUES_EXCL, EC_WORD_ABSENT, EC_WORD_TIMES, EC_WORD_QUES},
+    {EC_WORD_GRANDFATHER, EC_WORD_DASH, EC_WORD_QUES_EXCL, EC_WORD_ABSENT, EC_WORD_TIMES, EC_WORD_QUES},
+    {EC_WORD_SHOULD, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_WORD_LATER, EC_WORD_FEAR, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS},
+    {EC_WORD_EXCITING, EC_WORD_WOULD, EC_WORD_WHILE, EC_WORD_URGH, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_EMPTY_WORD},
+    {EC_WORD_HIGHS, EC_WORD_QUES, EC_EMPTY_WORD, EC_WORD_MISTAKE, EC_WORD_LIKE, EC_WORD_QUES},
+    {EC_WORD_MEAN, EC_WORD_WHILE, EC_WORD_EXCL, EC_WORD_WORRY, EC_WORD_TOO, EC_WORD_EXCL_EXCL},
+    {EC_WORD_NEGATIVE, EC_WORD_ALMOST, EC_WORD_EXCL_EXCL, EC_WORD_REALLY, EC_WORD_TIRED, EC_WORD_TOO},
+    {EC_WORD_HERS, EC_WORD_EASY, EC_EMPTY_WORD, EC_WORD_UNDERSTANDS, EC_WORD_OUT, EC_WORD_IS_IT_QUES},
+    {EC_WORD_UNCLE, EC_WORD_OF, EC_WORD_VITAL_SPIRIT, EC_WORD_LOOKS, EC_WORD_ALL, EC_WORD_EXCL_EXCL},
+    {EC_WORD_YET, EC_WORD_CONCEDE, EC_WORD_NONE, EC_WORD_WASN_T, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD},
+    {EC_WORD_OH, EC_WORD_NO, EC_WORD_EXCL, EC_WORD_YOU, EC_WORD_WHO, EC_WORD_QUES},
+    {EC_WORD_UNCLE, EC_WORD_MONTH, EC_EMPTY_WORD, EC_WORD_WANDERING, EC_WORD_KNOWS, EC_WORD_OUT},
+    {EC_WORD_HAHAHA, EC_WORD_EXCL_EXCL, EC_EMPTY_WORD, EC_WORD_CONCEDE, EC_WORD_YO, EC_WORD_IS_IT_QUES},
+    {EC_WORD_MISS, EC_WORD_NEXT, EC_WORD_HAH, EC_WORD_SHOULD, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD},
+    {EC_WORD_WE, EC_WORD_USELESS, EC_WORD_DON_T, EC_WORD_I, EC_WORD_GENIUS, EC_WORD_WHOM},
+    {EC_WORD_WAAAH, EC_WORD_COOL, EC_WORD_TRAINER, EC_WORD_ABSENT, EC_WORD_WONDER, EC_WORD_QUES},
+    {EC_WORD_BATTLE, EC_WORD_GAME, EC_EMPTY_WORD, EC_WORD_VERY, EC_WORD_EXCELLENT, EC_WORD_EXCL_EXCL},
+    {EC_WORD_BAD, EC_WORD_WHY, EC_WORD_WITHOUT, EC_WORD_DISLIKES, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS},
+    {EC_WORD_DANGER, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD, EC_WORD_ALL_RIGHT, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD},
+    {EC_WORD_ARRGH, EC_EMPTY_WORD, EC_EMPTY_WORD, EC_WORD_TRAINER, EC_WORD_AT, EC_WORD_ISN_T_IT_QUES},
+    {EC_WORD_ANOTHER, EC_WORD_HOWEVER, EC_EMPTY_WORD, EC_WORD_LEFT, EC_WORD_EXCL, EC_EMPTY_WORD},
+    {EC_WORD_NEARLY, EC_WORD_END, EC_WORD_IS_IT_QUES, EC_WORD_YET, EC_WORD_ALL_RIGHT, EC_WORD_WITHOUT},
+    {EC_WORD_EASY, EC_WORD_EXCL, EC_EMPTY_WORD, EC_WORD_EASY, EC_WORD_EXCL, EC_EMPTY_WORD},
+    {EC_WORD_MISS, EC_WORD_MISS, EC_WORD_EXCL_EXCL, EC_WORD_THICK, EC_WORD_HERE_GOES, EC_WORD_EXCL_EXCL},
+    {EC_WORD_ME, EC_WORD_ALTHOUGH, EC_EMPTY_WORD, EC_WORD_CONCEDE, EC_WORD_JOKING, EC_WORD_NONE},
+    {EC_WORD_ME, EC_WORD_DANGER, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_WORD_HE_S, EC_WORD_TRY, EC_WORD_EXCL},
+    {EC_WORD_MISS, EC_WORD_GO, EC_WORD_WITHOUT, EC_WORD_TAKE, EC_WORD_WITHOUT, EC_EMPTY_WORD},
+    {EC_WORD_AWFUL, EC_WORD_EXCL_EXCL, EC_WORD_TRAINER, EC_WORD_AT, EC_WORD_DOES, EC_EMPTY_WORD},
+    {EC_WORD_STEEL, EC_WORD_POKEMON, EC_WORD_OVER, EC_WORD_WELL, EC_WORD_NONE, EC_WORD_IS_IT_QUES},
+    {EC_WORD_WE, EC_WORD_WEAK, EC_WORD_ARE, EC_WORD_THEY_WERE, EC_WORD_NO_1, EC_WORD_TOUGH},
+    {EC_WORD_CHAT, EC_WORD_CAN_T, EC_WORD_ELLIPSIS, EC_WORD_PUSHOVER, EC_WORD_ON, EC_WORD_QUES},
+    {EC_WORD_WHOAH, EC_EMPTY_WORD, EC_EMPTY_WORD, EC_WORD_LATER, EC_WORD_UP, EC_WORD_LET_S},
+    {EC_WORD_YAY, EC_WORD_YAY, EC_WORD_YAY, EC_WORD_UNDERSTAND, EC_WORD_NONE, EC_WORD_AFTER},
+    {EC_WORD_ALMOST, EC_WORD_GO_HOME, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_EMPTY_WORD, EC_EMPTY_WORD, EC_EMPTY_WORD},
+    {EC_WORD_YEEHAW_EXCL, EC_WORD_EXCL_EXCL, EC_EMPTY_WORD, EC_WORD_PUSHOVER, EC_WORD_CAN_T, EC_WORD_EXCL},
+    {EC_WORD_THEY_RE, EC_WORD_LAST, EC_WORD_BATTLE, EC_WORD_KNOWS, EC_WORD_NONE, EC_WORD_WITHOUT},
+    {EC_WORD_NEXT, EC_WORD_HOWEVER, EC_EMPTY_WORD, EC_WORD_RIGHT, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD},
+    {EC_WORD_CRIES, EC_WORD_EXCL_EXCL, EC_WORD_EXCL_EXCL, EC_WORD_HERE, EC_WORD_IS, EC_WORD_NOTHING},
+    {EC_WORD_THEIR, EC_WORD_POKEMON, EC_EMPTY_WORD, EC_WORD_WEAKENED, EC_WORD_THAN, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS},
+    {EC_WORD_HERS, EC_WORD_POKEMON, EC_WORD_POISON, EC_WORD_ALTHOUGH, EC_WORD_STRONG, EC_WORD_DOESN_T},
+    {EC_WORD_LALALA, EC_WORD_LALALA, EC_WORD_LALALA, EC_WORD_I, EC_WORD_MUCH, EC_WORD_AFTER},
+    {EC_WORD_HUH_QUES, EC_WORD_HUH_QUES, EC_WORD_EXCL, EC_MOVE2(TOXIC), EC_WORD_BEING, EC_WORD_DON_T},
+};
+
+static const u8 sFrontierBrainStreakAppearances[NUM_FRONTIER_FACILITIES][4] __attribute__((section(".rodata.pike_typed_data.sFrontierBrainStreakAppearances"), aligned(1), used)) =
+{
+    [FRONTIER_FACILITY_TOWER] = {35, 70, 35, 1},
+    [FRONTIER_FACILITY_DOME] = {4, 9, 5, 0},
+    [FRONTIER_FACILITY_PALACE] = {21, 42, 21, 1},
+    [FRONTIER_FACILITY_ARENA] = {28, 56, 28, 1},
+    [FRONTIER_FACILITY_FACTORY] = {21, 42, 21, 1},
+    [FRONTIER_FACILITY_PIKE] = {28, 140, 56, 1},
+    [FRONTIER_FACILITY_PYRAMID] = {21, 70, 35, 0},
+};
+
+static void (*const sBattlePikeFunctions[])(void) __attribute__((section(".rodata.pike_typed_data.sBattlePikeFunctions"), aligned(4), used)) =
+{
+    [BATTLE_PIKE_FUNC_SET_ROOM_TYPE] = SetRoomType,
+    [BATTLE_PIKE_FUNC_GET_DATA] = GetBattlePikeData,
+    [BATTLE_PIKE_FUNC_SET_DATA] = SetBattlePikeData,
+    [BATTLE_PIKE_FUNC_IS_FINAL_ROOM] = GetInFinalRoom,
+    [BATTLE_PIKE_FUNC_SET_ROOM_OBJECTS] = SetupRoomEventObjects,
+    [BATTLE_PIKE_FUNC_GET_ROOM_TYPE] = GetRoomType,
+    [BATTLE_PIKE_FUNC_SET_IN_WILD_MON_ROOM] = sub_081A7180,
+    [BATTLE_PIKE_FUNC_CLEAR_IN_WILD_MON_ROOM] = sub_081A718C,
+    [BATTLE_PIKE_FUNC_SAVE] = sub_081A7198,
+    [BATTLE_PIKE_FUNC_DUMMY_1] = sub_081A71E0,
+    [BATTLE_PIKE_FUNC_DUMMY_2] = nullsub_124,
+    [BATTLE_PIKE_FUNC_GET_ROOM_STATUS] = GetRoomInflictedStatus,
+    [BATTLE_PIKE_FUNC_GET_ROOM_STATUS_MON] = GetRoomInflictedStatusMon,
+    [BATTLE_PIKE_FUNC_HEAL_ONE_TWO_MONS] = HealOneOrTwoMons,
+    [BATTLE_PIKE_FUNC_BUFFER_NPC_MSG] = BufferNPCMessage,
+    [BATTLE_PIKE_FUNC_STATUS_SCREEN_FLASH] = StatusInflictionScreenFade,
+    [BATTLE_PIKE_FUNC_IS_IN] = GetInBattlePike,
+    [BATTLE_PIKE_FUNC_SET_HINT_ROOM] = SetHintedRoom,
+    [BATTLE_PIKE_FUNC_GET_HINT_ROOM_ID] = GetHintedRoomIndex,
+    [BATTLE_PIKE_FUNC_GET_ROOM_TYPE_HINT] = GetRoomTypeHint,
+    [BATTLE_PIKE_FUNC_CLEAR_TRAINER_IDS] = ClearPikeTrainerIds,
+    [BATTLE_PIKE_FUNC_GET_TRAINER_INTRO] = BufferRecordMixingTrainerMessage,
+    [BATTLE_PIKE_FUNC_GET_QUEEN_FIGHT_TYPE] = GetCurrentRoomPikeQueenFightType,
+    [BATTLE_PIKE_FUNC_HEAL_MONS_BEFORE_QUEEN] = HealSomeMonsBeforePikeQueen,
+    [BATTLE_PIKE_FUNC_SET_HEAL_ROOMS_DISABLED] = SetHealingRoomsDisabled,
+    [BATTLE_PIKE_FUNC_IS_PARTY_FULL_HEALTH] = CanAnyPartyMonsBeHealed,
+    [BATTLE_PIKE_FUNC_SAVE_HELD_ITEMS] = BackupMonHeldItems,
+    [BATTLE_PIKE_FUNC_RESET_HELD_ITEMS] = RestoreMonHeldItems,
+    [BATTLE_PIKE_FUNC_INIT] = InitPikeChallenge,
+};
+
+static const u8 sRoomTypeHints[] __attribute__((section(".rodata.pike_typed_data.sRoomTypeHints"), aligned(1), used)) = {
+    PIKE_HINT_PEOPLE,     // PIKE_ROOM_SINGLE_BATTLE
+    PIKE_HINT_PEOPLE,     // PIKE_ROOM_HEAL_FULL
+    PIKE_HINT_WHISPERING, // PIKE_ROOM_NPC
+    PIKE_HINT_NOSTALGIA,  // PIKE_ROOM_STATUS
+    PIKE_HINT_NOSTALGIA,  // PIKE_ROOM_HEAL_PART
+    PIKE_HINT_POKEMON,    // PIKE_ROOM_WILD_MONS
+    PIKE_HINT_POKEMON,    // PIKE_ROOM_HARD_BATTLE
+    PIKE_HINT_WHISPERING, // PIKE_ROOM_DOUBLE_BATTLE
+    PIKE_HINT_BRAIN,      // PIKE_ROOM_BRAIN
+};
+
+static const u8 sNumMonsToHealBeforePikeQueen[][3] __attribute__((section(".rodata.pike_typed_data.sNumMonsToHealBeforePikeQueen"), aligned(1), used)) =
+{
+    {2, 1, 0},
+    {2, 0, 1},
+    {1, 2, 0},
+    {1, 0, 2},
+    {0, 2, 1},
+    {0, 1, 2},
+};
+
+static bool8 (*const sStatusInflictionScreenFlashFuncs[])(struct Task *) __attribute__((section(".rodata.pike_typed_data.sStatusInflictionScreenFlashFuncs"), aligned(4), used)) =
+{
+    (bool8 (*)(struct Task *))StatusInflictionFadeOut,
+    (bool8 (*)(struct Task *))StatusInflictionFadeIn,
+};
+
+static const u32 sWinStreakFlags[] __attribute__((section(".rodata.pike_typed_data.sWinStreakFlags"), aligned(4), used)) = {STREAK_PIKE_50, STREAK_PIKE_OPEN};

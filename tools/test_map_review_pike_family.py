@@ -141,10 +141,10 @@ class PikeFamilyProfileTests(unittest.TestCase):
     def test_all_twenty_nine_dispatch_slots_match_source_rom_and_object(self):
         native = self.native()
         symbols, rom = native['symbols'], native['rom']
-        at = next(iter(symbols['gUnknown_85DDE30'])) - 0x08000000
+        at = next(iter(symbols['sBattlePikeFunctions'])) - 0x08000000
         payload = rom[at:at + 116]
-        source = (ROOT / 'src/battle_pike.c').read_text().split('const u8 gUnknown_85DDE30[] = {', 1)[1].split('};', 1)[0]
-        self.assertEqual(bytes(int(v, 16) for v in re.findall(r'0x([0-9a-fA-F]{2})', source)), payload)
+        source = (ROOT / 'src/battle_pike.c').read_text()
+        table = source.split('static void (*const sBattlePikeFunctions[])(void)', 1)[1].split('};', 1)[0]
         targets = ('SetRoomType', 'GetBattlePikeData', 'SetBattlePikeData', 'GetInFinalRoom',
                    'SetupRoomEventObjects', 'GetRoomType', 'sub_081A7180', 'sub_081A718C',
                    'sub_081A7198', 'sub_081A71E0', 'nullsub_124', 'GetRoomInflictedStatus',
@@ -154,6 +154,13 @@ class PikeFamilyProfileTests(unittest.TestCase):
                    'BufferRecordMixingTrainerMessage', 'GetCurrentRoomPikeQueenFightType',
                    'HealSomeMonsBeforePikeQueen', 'SetHealingRoomsDisabled', 'CanAnyPartyMonsBeHealed',
                    'BackupMonHeldItems', 'RestoreMonHeldItems', 'InitPikeChallenge')
+        constants = (ROOT / 'include/constants/battle_pike.h').read_text()
+        selectors = {name: int(value) for name, value in re.findall(
+            r'^#define (BATTLE_PIKE_FUNC_\w+)\s+(\d+)', constants, re.M)}
+        entries = re.findall(r'\[(BATTLE_PIKE_FUNC_\w+)\]\s*=\s*(\w+)\s*,', table)
+        self.assertEqual(len(entries), 29)
+        self.assertEqual({selectors[name]: target for name, target in entries},
+                         dict(enumerate(targets)))
         for ptr, target in zip(struct.unpack('<29I', payload), targets):
             self.assertTrue(ptr & 1)
             self.assertIn(ptr, {value | 1 for value in symbols[target]})
@@ -172,7 +179,7 @@ class PikeFamilyProfileTests(unittest.TestCase):
             review._runtime_text_native(ROOT, result, native, errors)
             self.assertEqual(errors, [], entry)
             for symbol, offset, length, expected in (
-                    ('gUnknown_85DDE30', slot * 4, 4, 'native_runtime_text_pike_dispatch_mismatch'),
+                    ('sBattlePikeFunctions', slot * 4, 4, 'native_runtime_text_pike_dispatch_mismatch'),
                     (producer, 0, size, 'native_runtime_text_greeting_call_mismatch')):
                 wrong = copy.deepcopy(native)
                 payload = bytearray(wrong['rom'])
@@ -187,8 +194,8 @@ class PikeFamilyProfileTests(unittest.TestCase):
     def test_native_npc_tables_trainer_selector_and_ram_buffer_reject_forgery(self):
         native = self.native()
         for entry, op, symbol, expected in (
-                ('NormalNPC', 'pike_getnpcmsg', 'gUnknown_85DDC1C', 'native_runtime_text_pike_npc_tables_mismatch'),
-                ('NormalNPC', 'pike_getnpcmsg', 'gUnknown_85DDB54', 'native_runtime_text_pike_npc_tables_mismatch'),
+                ('NormalNPC', 'pike_getnpcmsg', 'sNPCSpeeches', 'native_runtime_text_pike_npc_tables_mismatch'),
+                ('NormalNPC', 'pike_getnpcmsg', 'sNPCTable', 'native_runtime_text_pike_npc_tables_mismatch'),
                 ('EnterDoubleBattleRoom', 'pike_gettrainerintro 1', 'gTrainerBattleOpponent_B', 'native_runtime_text_pike_trainer_selector_mismatch'),
                 ('EnterSingleBattleRoom', 'pike_gettrainerintro 0', 'gStringVar4', 'native_runtime_text_buffer_mismatch:gStringVar4')):
             result = self.parse(op + '\nmsgbox gStringVar4, MSGBOX_DEFAULT\nreturn', owner=PREFIX + entry)
@@ -196,7 +203,7 @@ class PikeFamilyProfileTests(unittest.TestCase):
             review._runtime_text_native(ROOT, result, native, errors)
             self.assertEqual(errors, [])
             wrong = copy.deepcopy(native)
-            if symbol.startswith('gUnknown_'):
+            if symbol in ('sNPCTable', 'sNPCSpeeches'):
                 wrong['symbols'][symbol] = {next(iter(native['symbols'][symbol])) + 4}
             else:
                 wrong['runtime_text_symbols'][symbol] = {0x0823309D}

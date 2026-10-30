@@ -7876,3 +7876,19 @@ $(C_BUILDDIR)/frontier_util.d: src/frontier_util.c Makefile | tools
 -include $(C_BUILDDIR)/frontier_util.d
 
 $(C_BUILDDIR)/frontier_util.o: src/frontier_util.c include/frontier_util.h include/strings.h Makefile
+
+$(C_BUILDDIR)/battle_pike.d: src/battle_pike.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_pike.d
+
+$(C_BUILDDIR)/battle_pike.o: src/battle_pike.c include/battle_pike.h Makefile
+
+$(C_BUILDDIR)/battle_factory.d: src/battle_factory.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_factory.d
+
+$(C_BUILDDIR)/battle_factory.o: src/battle_factory.c include/battle_factory.h Makefile

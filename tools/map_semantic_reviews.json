@@ -1545,7 +1545,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4018,7 +4018,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -13907,7 +13907,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17110,7 +17110,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -17567,7 +17567,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20183,7 +20183,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -20768,7 +20768,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -23431,7 +23431,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -23984,7 +23984,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -25845,7 +25845,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -26086,7 +26086,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -28814,7 +28814,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -29383,7 +29383,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -31836,7 +31836,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -32373,7 +32373,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34764,7 +34764,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -35231,7 +35231,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -36971,7 +36971,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -37172,7 +37172,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39154,7 +39154,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -39419,7 +39419,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41475,7 +41475,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -41868,7 +41868,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44042,7 +44042,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -44427,7 +44427,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45149,7 +45149,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "2337d20c3a42b83090d669af3129285987202484d6b7498677fd6b6bbfb3cc92"
+            "makefile_sha256": "6e8d827eb842a98f00a9d6e3858dccac708d6d36b25da469ca12995bfb8a93ba"
           }
         },
         {
@@ -45584,7 +45584,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "2337d20c3a42b83090d669af3129285987202484d6b7498677fd6b6bbfb3cc92"
+          "sha256": "6e8d827eb842a98f00a9d6e3858dccac708d6d36b25da469ca12995bfb8a93ba"
         },
         {
           "path": "asm/macros.inc",
@@ -46904,7 +46904,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -47409,7 +47409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49263,7 +49263,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -49632,7 +49632,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -53689,7 +53689,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -54042,7 +54042,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -61719,7 +61719,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -63216,7 +63216,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -74342,7 +74342,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -76063,7 +76063,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -89866,7 +89866,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -91627,7 +91627,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -104980,7 +104980,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -107333,7 +107333,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -116763,7 +116763,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -117996,7 +117996,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -124882,7 +124882,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -125573,7 +125573,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -132295,7 +132295,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -133472,7 +133472,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -139868,7 +139868,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -140045,7 +140045,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -147128,7 +147128,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -147641,7 +147641,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -152302,7 +152302,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -152628,7 +152628,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -161939,7 +161939,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -162233,7 +162233,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -171750,7 +171750,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -172292,7 +172292,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -181348,7 +181348,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -181890,7 +181890,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -190371,7 +190371,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -190670,7 +190670,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -200502,7 +200502,7 @@
         {
           "path": "src/battle_factory.c",
           "selector": "file",
-          "sha256": "85091cbf57416757204f444234d4d73a96b59b817d8e5946a9fe7357e39b0fda"
+          "sha256": "1fd36815460398bc536e17a7fdf7533aa38f138fff5e3a7986744a044855100a"
         },
         {
           "path": "src/battle_factory_screen.c",
@@ -200677,7 +200677,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -200888,7 +200888,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -212707,7 +212707,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -213230,7 +213230,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -223812,7 +223812,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -224007,7 +224007,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -234694,7 +234694,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -234897,7 +234897,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -247055,7 +247055,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -247282,7 +247282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -265002,7 +265002,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -265549,7 +265549,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -276238,7 +276238,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -276753,7 +276753,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -286485,7 +286485,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -286736,7 +286736,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -295207,7 +295207,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -295410,7 +295410,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -301431,7 +301431,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -301890,7 +301890,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -307834,7 +307834,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -308549,7 +308549,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -313606,7 +313606,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -313881,7 +313881,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -319963,7 +319963,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -320510,7 +320510,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -325855,7 +325855,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -326026,7 +326026,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -331344,7 +331344,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -331589,7 +331589,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -337963,7 +337963,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -338491,7 +338491,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -346202,7 +346202,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -346426,7 +346426,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -353259,7 +353259,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -353446,7 +353446,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -357441,7 +357441,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -357905,7 +357905,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -361255,7 +361255,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -361626,7 +361626,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -365809,7 +365809,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -366161,7 +366161,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -370634,7 +370634,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -370906,7 +370906,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -374358,7 +374358,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -374569,7 +374569,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -378373,7 +378373,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -378621,7 +378621,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -382136,7 +382136,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -382440,7 +382440,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -385673,7 +385673,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -385961,7 +385961,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -389323,7 +389323,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -389587,7 +389587,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -393220,7 +393220,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -393508,7 +393508,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -396481,7 +396481,7 @@
         {
           "path": "src/battle_factory.c",
           "selector": "file",
-          "sha256": "85091cbf57416757204f444234d4d73a96b59b817d8e5946a9fe7357e39b0fda"
+          "sha256": "1fd36815460398bc536e17a7fdf7533aa38f138fff5e3a7986744a044855100a"
         },
         {
           "path": "src/battle_factory_screen.c",
@@ -396666,7 +396666,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -396946,7 +396946,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -400074,7 +400074,7 @@
         {
           "path": "src/battle_pike.c",
           "selector": "file",
-          "sha256": "7d157d1b85174b295e4be78ae7b4f6a859bd5e33a2c815cd3c58d7fe1156241d"
+          "sha256": "eba7b394fcfe282879cddfe71fffb412a18831dc777fb26fc7899c2dbe31a5c6"
         },
         {
           "path": "src/battle_records.c",
@@ -400249,7 +400249,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -400359,7 +400359,7 @@
         {
           "path": "tools/test_map_review_pike_family.py",
           "selector": "file",
-          "sha256": "c2e219f4d9b0f69bdf97c34a57dd8f230ad2225d1f6ee1f9e234ab170c4ab0e4"
+          "sha256": "19da5280872eefc1bfdce0768ef2ae22b0b0b37be692e3583e7fc7fa1d31bc32"
         },
         {
           "path": "tools/test_map_review_script_profile.py",
@@ -400489,7 +400489,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -406073,7 +406073,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -406289,7 +406289,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -414459,7 +414459,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -414763,7 +414763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -418825,7 +418825,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -419041,7 +419041,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -422369,7 +422369,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -422860,7 +422860,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -426299,7 +426299,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -426470,7 +426470,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -431758,7 +431758,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -431953,7 +431953,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433770,7 +433770,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -433941,7 +433941,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436502,7 +436502,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -436905,7 +436905,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439915,7 +439915,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -440414,7 +440414,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -444806,7 +444806,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -444993,7 +444993,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447119,7 +447119,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -447514,7 +447514,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449735,7 +449735,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -450130,7 +450130,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452554,7 +452554,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -452845,7 +452845,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455203,7 +455203,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -455398,7 +455398,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457367,7 +457367,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -457682,7 +457682,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -463284,7 +463284,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "d42055df1291e6aaa8298c285e3734c89409e96f54d5d391f3049a52c15a8ec1"
+          "sha256": "444ced6169c0a1b4e9b02c5d81a5f9eaecfce024b1bb22b0fa8dd3ce416ef230"
         },
         {
           "path": "src/battle_tower.c",
@@ -463424,7 +463424,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -471240,7 +471240,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
@@ -477457,7 +477457,7 @@
         {
           "path": "tools/map_semantic_review.py",
           "selector": "file",
-          "sha256": "d70e5673ab5a8d481b2cec91bbe990f1808696a997610fd92e3b8be266a03b7d"
+          "sha256": "6f1ab246a2385069a527cb1cc96dad05806d11e506806f0818c3d82b9b2ccd74"
         },
         {
           "path": "tools/mapjson/json11.cpp",
