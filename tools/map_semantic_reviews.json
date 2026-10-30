@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "7e7a181f923f490ec8c1b78959552231f33315b9b406bb29304270f52bad938b"
+            "makefile_sha256": "543f9739d4385e5349c659937fb8ad07046ca46a3e75a52b824bc21403b85ae5"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "7e7a181f923f490ec8c1b78959552231f33315b9b406bb29304270f52bad938b"
+          "sha256": "543f9739d4385e5349c659937fb8ad07046ca46a3e75a52b824bc21403b85ae5"
         },
         {
           "path": "asm/macros.inc",
@@ -390462,7 +390462,7 @@
         {
           "path": "src/map_name_popup.c",
           "selector": "file",
-          "sha256": "2c9daa6c5bfa6a3aa5ccffb14e023d77186a9a7cea4d7b51ce5287addcfb34a2"
+          "sha256": "4869038e744154637444b4c8c88352e14bdd83670741c2fffc6bc183eb69dfbf"
         },
         {
           "path": "data/maps/BattleFrontier_BattleTowerBattleRoom/scripts.inc",
