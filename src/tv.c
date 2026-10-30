@@ -2,6 +2,7 @@
 #include "constants/metatile_labels.h"
 #include "field_camera.h"
 #include "fieldmap.h"
+#include "shop.h"
 #include "tv.h"
 #include "strings.h"
 #include "event_scripts.h"
@@ -5422,7 +5423,7 @@ __attribute__((naked)) void SaveRecordedItemPurchasesForTVShow(void)
         "_080EDE4C: .4byte 0x00005555\n\t"
         "_080EDE50: .4byte 0x000027CC\n\t"
         "_080EDE54: .4byte gUnknown_3005E20\n\t"
-        "_080EDE58: .4byte gUnknown_2039C20\n\t"
+        "_080EDE58: .4byte gMartPurchaseHistory\n\t"
         "_080EDE5C: .4byte gMapHeader\n\t"
         "_080EDE60: .4byte gSaveBlock2Ptr\n\t"
         "_080EDE64: .4byte gGameLanguage\n\t"
@@ -7802,7 +7803,7 @@ __attribute__((naked)) void TV_SortPurchasesByQuantity(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080F0050: .4byte gUnknown_2039C20\n\t"
+        "_080F0050: .4byte gMartPurchaseHistory\n\t"
         ".syntax divided\n\t"
     );
 }

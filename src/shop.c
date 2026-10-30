@@ -7,6 +7,7 @@
 #include "strings.h"
 #include "text.h"
 #include "window.h"
+#include "constants/tv.h"
 
 enum
 {
@@ -31,6 +32,37 @@ enum
     COLORID_GRAY_CURSOR,
 };
 
+struct MartInfo
+{
+    void (*callback)(void);
+    const struct MenuAction *menuActions;
+    const u16 *itemList;
+    u16 itemCount;
+    u8 windowId;
+    u8 martType;
+};
+
+struct ShopData
+{
+    u16 tilemapBuffers[4][0x400];
+    u32 totalCost;
+    u16 itemsShowed;
+    u16 selectedRow;
+    u16 scrollOffset;
+    u8 maxQuantity;
+    u8 scrollIndicatorsTaskId;
+    u8 iconSlot;
+    u8 itemSpriteIds[2];
+    s16 viewportObjects[OBJECT_EVENTS_COUNT][5];
+};
+
+static struct MartInfo sMartInfo __attribute__((section(".bss.sMartInfo"), used)) = {0};
+static struct ShopData *sShopData __attribute__((section(".bss.sShopData"), used)) = NULL;
+static struct ListMenuItem *sListMenuItems __attribute__((section(".bss.sListMenuItems"), used)) = NULL;
+static u8 (*sItemNames)[ITEM_NAME_LENGTH + 2] __attribute__((section(".bss.sItemNames"), used)) = NULL;
+static u8 sPurchaseHistoryId __attribute__((section(".bss.sPurchaseHistoryId"), used)) = 0;
+struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] __attribute__((section(".bss.gMartPurchaseHistory"), used)) = {0};
+
 void Task_HandleShopMenuBuy(u8 taskId);
 void Task_HandleShopMenuSell(u8 taskId);
 void Task_HandleShopMenuQuit(u8 taskId);
@@ -39,7 +71,7 @@ void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct L
 void BuyMenuTryMakePurchase(u8 taskId);
 void BuyMenuReturnToItemList(u8 taskId);
 
-#define SHOP_DATA __attribute__((section(".rodata.shop_mid57b")))
+#define SHOP_DATA __attribute__((section(".rodata.shop")))
 
 SHOP_DATA static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
 {
@@ -247,7 +279,7 @@ __attribute__((naked)) u8 CreateShopMenu(u8 martType)
         "	movs r6, #3\n\t"
         "	b _080DF032\n\t"
         "	.align 2, 0\n\t"
-        "_080DF018: .4byte gUnknown_2039C00\n\t"
+        "_080DF018: .4byte sMartInfo\n\t"
         "_080DF01C: .4byte sShopMenuWindowTemplates\n\t"
         "_080DF020: .4byte sShopMenuActions_BuySellQuit\n\t"
         "_080DF024:\n\t"
@@ -298,7 +330,7 @@ __attribute__((naked)) u8 CreateShopMenu(u8 martType)
         "	.align 2, 0\n\t"
         "_080DF088: .4byte sShopMenuWindowTemplates + 8\n\t"
         "_080DF08C: .4byte sShopMenuActions_BuyQuit\n\t"
-        "_080DF090: .4byte gUnknown_2039C00\n\t"
+        "_080DF090: .4byte sMartInfo\n\t"
         "_080DF094: .4byte Task_ShopMenu + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -312,7 +344,7 @@ __attribute__((naked)) void SetShopMenuCallback(void)
         "	str r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080DF0A0: .4byte gUnknown_2039C00\n\t"
+        "_080DF0A0: .4byte sMartInfo\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -346,7 +378,7 @@ __attribute__((naked)) void SetShopItemsForSale(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF0D0: .4byte gUnknown_2039C00\n\t"
+        "_080DF0D0: .4byte sMartInfo\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -387,7 +419,7 @@ __attribute__((naked)) void Task_ShopMenu(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF118: .4byte gUnknown_2039C00\n\t"
+        "_080DF118: .4byte sMartInfo\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -507,7 +539,7 @@ __attribute__((naked)) void Task_HandleShopMenuQuit(u8 taskId)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF1EC: .4byte gUnknown_2039C00\n\t"
+        "_080DF1EC: .4byte sMartInfo\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -588,7 +620,7 @@ __attribute__((naked)) void Task_ReturnToShopMenu(void)
         "	bl DisplayItemMessageOnField\n\t"
         "	b _080DF282\n\t"
         "	.align 2, 0\n\t"
-        "_080DF26C: .4byte gUnknown_2039C00\n\t"
+        "_080DF26C: .4byte sMartInfo\n\t"
         "_080DF270: .4byte gText_CanIHelpWithAnythingElse\n\t"
         "_080DF274: .4byte ShowShopMenuAfterExitingBuyOrSellMenu + 1\n\t"
         "_080DF278:\n\t"
@@ -624,7 +656,7 @@ __attribute__((naked)) void ShowShopMenuAfterExitingBuyOrSellMenu(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF2AC: .4byte gUnknown_2039C00\n\t"
+        "_080DF2AC: .4byte sMartInfo\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -794,7 +826,7 @@ __attribute__((naked)) void CB2_InitBuyMenu(void)
         "	b _080DF43A\n\t"
         "	.align 2, 0\n\t"
         "_080DF418: .4byte 0x01000100\n\t"
-        "_080DF41C: .4byte gUnknown_2039C10\n\t"
+        "_080DF41C: .4byte sShopData\n\t"
         "_080DF420: .4byte 0x000020B0\n\t"
         "_080DF424: .4byte 0x0000200B\n\t"
         "_080DF428: .4byte 0x0000200D\n\t"
@@ -835,9 +867,9 @@ __attribute__((naked)) void BuyMenuFreeMemory(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF46C: .4byte gUnknown_2039C10\n\t"
-        "_080DF470: .4byte gUnknown_2039C14\n\t"
-        "_080DF474: .4byte gUnknown_2039C18\n\t"
+        "_080DF46C: .4byte sShopData\n\t"
+        "_080DF470: .4byte sListMenuItems\n\t"
+        "_080DF474: .4byte sItemNames\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -925,9 +957,9 @@ __attribute__((naked)) void BuyMenuBuildListMenuTemplate(void)
         "	strh r0, [r3, #0xe]\n\t"
         "	b _080DF532\n\t"
         "	.align 2, 0\n\t"
-        "_080DF518: .4byte gUnknown_2039C14\n\t"
-        "_080DF51C: .4byte gUnknown_2039C00\n\t"
-        "_080DF520: .4byte gUnknown_2039C18\n\t"
+        "_080DF518: .4byte sListMenuItems\n\t"
+        "_080DF51C: .4byte sMartInfo\n\t"
+        "_080DF520: .4byte sItemNames\n\t"
         "_080DF524: .4byte gText_Cancel2\n\t"
         "_080DF528: .4byte gMultiuseListMenuTemplate\n\t"
         "_080DF52C: .4byte sShopBuyMenuListTemplate\n\t"
@@ -945,7 +977,7 @@ __attribute__((naked)) void BuyMenuBuildListMenuTemplate(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF548: .4byte gUnknown_2039C10\n\t"
+        "_080DF548: .4byte sShopData\n\t"
         "_080DF54C: .4byte gMultiuseListMenuTemplate\n\t"
         "_080DF550: .4byte 0x00002004\n\t"
         ".syntax divided\n\t"
@@ -970,7 +1002,7 @@ __attribute__((naked)) void BuyMenuSetListEntry(void)
         "	bl CopyItemName\n\t"
         "	b _080DF584\n\t"
         "	.align 2, 0\n\t"
-        "_080DF570: .4byte gUnknown_2039C00\n\t"
+        "_080DF570: .4byte sMartInfo\n\t"
         "_080DF574:\n\t"
         "	lsls r1, r4, #3\n\t"
         "	subs r1, r1, r4\n\t"
@@ -1021,7 +1053,7 @@ __attribute__((naked)) void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item,
         "	bl BuyMenuAddItemIcon\n\t"
         "	b _080DF5E2\n\t"
         "	.align 2, 0\n\t"
-        "_080DF5C8: .4byte gUnknown_2039C10\n\t"
+        "_080DF5C8: .4byte sShopData\n\t"
         "_080DF5CC: .4byte 0x0000200C\n\t"
         "_080DF5D0:\n\t"
         "	ldr r0, _080DF620\n\t"
@@ -1064,9 +1096,9 @@ __attribute__((naked)) void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item,
         "	b _080DF646\n\t"
         "	.align 2, 0\n\t"
         "_080DF620: .4byte 0x0000FFFF\n\t"
-        "_080DF624: .4byte gUnknown_2039C10\n\t"
+        "_080DF624: .4byte sShopData\n\t"
         "_080DF628: .4byte 0x0000200C\n\t"
-        "_080DF62C: .4byte gUnknown_2039C00\n\t"
+        "_080DF62C: .4byte sMartInfo\n\t"
         "_080DF630:\n\t"
         "	ldr r1, _080DF640\n\t"
         "	lsls r0, r7, #3\n\t"
@@ -1142,7 +1174,7 @@ __attribute__((naked)) void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 
         "	bl ConvertIntToDecimalStringN\n\t"
         "	b _080DF6D6\n\t"
         "	.align 2, 0\n\t"
-        "_080DF6B8: .4byte gUnknown_2039C00\n\t"
+        "_080DF6B8: .4byte sMartInfo\n\t"
         "_080DF6BC: .4byte gStringVar1\n\t"
         "_080DF6C0:\n\t"
         "	ldr r0, _080DF6FC\n\t"
@@ -1223,9 +1255,9 @@ __attribute__((naked)) void BuyMenuAddScrollIndicatorArrows(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF754: .4byte gUnknown_2039C10\n\t"
+        "_080DF754: .4byte sShopData\n\t"
         "_080DF758: .4byte 0x0000200B\n\t"
-        "_080DF75C: .4byte gUnknown_2039C00\n\t"
+        "_080DF75C: .4byte sMartInfo\n\t"
         "_080DF760: .4byte 0x00000834\n\t"
         "_080DF764: .4byte 0x00002008\n\t"
         ".syntax divided\n\t"
@@ -1255,7 +1287,7 @@ __attribute__((naked)) void BuyMenuRemoveScrollIndicatorArrows(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF78C: .4byte gUnknown_2039C10\n\t"
+        "_080DF78C: .4byte sShopData\n\t"
         "_080DF790: .4byte 0x0000200B\n\t"
         ".syntax divided\n\t"
     );
@@ -1339,9 +1371,9 @@ __attribute__((naked)) void BuyMenuAddItemIcon(void)
         "	strh r1, [r0, #0x26]\n\t"
         "	b _080DF854\n\t"
         "	.align 2, 0\n\t"
-        "_080DF81C: .4byte gUnknown_2039C10\n\t"
+        "_080DF81C: .4byte sShopData\n\t"
         "_080DF820: .4byte 0x0000200D\n\t"
-        "_080DF824: .4byte gUnknown_2039C00\n\t"
+        "_080DF824: .4byte sMartInfo\n\t"
         "_080DF828: .4byte 0x0000FFFF\n\t"
         "_080DF82C: .4byte 0x0000083E\n\t"
         "_080DF830: .4byte gSprites\n\t"
@@ -1407,7 +1439,7 @@ __attribute__((naked)) void BuyMenuRemoveItemIcon(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DF8A0: .4byte gUnknown_2039C10\n\t"
+        "_080DF8A0: .4byte sShopData\n\t"
         "_080DF8A4: .4byte 0x0000200D\n\t"
         "_080DF8A8: .4byte 0x0000083E\n\t"
         "_080DF8AC: .4byte gSprites\n\t"
@@ -1489,7 +1521,7 @@ __attribute__((naked)) void BuyMenuInitBgs(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080DF960: .4byte sShopBuyMenuBgTemplates\n\t"
-        "_080DF964: .4byte gUnknown_2039C10\n\t"
+        "_080DF964: .4byte sShopData\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1523,7 +1555,7 @@ __attribute__((naked)) void BuyMenuDecompressBgGraphics(void)
         "_080DF998: .4byte gShopMenu_Gfx\n\t"
         "_080DF99C: .4byte 0x000003E3\n\t"
         "_080DF9A0: .4byte gShopMenu_Tilemap\n\t"
-        "_080DF9A4: .4byte gUnknown_2039C10\n\t"
+        "_080DF9A4: .4byte sShopData\n\t"
         "_080DF9A8: .4byte gShopMenu_Pal\n\t"
         ".syntax divided\n\t"
     );
@@ -1855,7 +1887,7 @@ __attribute__((naked)) void BuyMenuDrawMapMetatile(void)
         "	lsls r1, r1, #4\n\t"
         "	b _080DFC26\n\t"
         "	.align 2, 0\n\t"
-        "_080DFC00: .4byte gUnknown_2039C10\n\t"
+        "_080DFC00: .4byte sShopData\n\t"
         "_080DFC04:\n\t"
         "	ldr r6, _080DFC38\n\t"
         "	ldr r0, [r6]\n\t"
@@ -1882,7 +1914,7 @@ __attribute__((naked)) void BuyMenuDrawMapMetatile(void)
         "	bl BuyMenuDrawMapMetatileLayer\n\t"
         "	b _080DFC6C\n\t"
         "	.align 2, 0\n\t"
-        "_080DFC38: .4byte gUnknown_2039C10\n\t"
+        "_080DFC38: .4byte sShopData\n\t"
         "_080DFC3C:\n\t"
         "	ldr r6, _080DFC74\n\t"
         "	ldr r0, [r6]\n\t"
@@ -1911,7 +1943,7 @@ __attribute__((naked)) void BuyMenuDrawMapMetatile(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DFC74: .4byte gUnknown_2039C10\n\t"
+        "_080DFC74: .4byte sShopData\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2070,7 +2102,7 @@ __attribute__((naked)) void BuyMenuCollectEventObjectData(void)
         "	beq _080DFDBA\n\t"
         "	b _080DFDE8\n\t"
         "	.align 2, 0\n\t"
-        "_080DFD94: .4byte gUnknown_2039C10\n\t"
+        "_080DFD94: .4byte sShopData\n\t"
         "_080DFD98: .4byte 0x00002010\n\t"
         "_080DFD9C: .4byte 0x0000FFFC\n\t"
         "_080DFDA0: .4byte 0x0000FFFE\n\t"
@@ -2285,7 +2317,7 @@ __attribute__((naked)) void BuyMenuDrawEventObjects(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DFF38: .4byte gUnknown_2039C10\n\t"
+        "_080DFF38: .4byte sShopData\n\t"
         "_080DFF3C: .4byte gObjectEvents\n\t"
         "_080DFF40: .4byte gSprites\n\t"
         "_080DFF44: .4byte 0x00002010\n\t"
@@ -2365,7 +2397,7 @@ __attribute__((naked)) void BuyMenuCopyMenuBgToBg1TilemapBuffer(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DFFC0: .4byte gUnknown_2039C10\n\t"
+        "_080DFFC0: .4byte sShopData\n\t"
         "_080DFFC4: .4byte 0x0000C3E3\n\t"
         "_080DFFC8: .4byte 0x000003FF\n\t"
         ".syntax divided\n\t"
@@ -2403,7 +2435,7 @@ __attribute__((naked)) void BuyMenuCheckForOverlapWithMenuBg(void)
         "	movs r0, #1\n\t"
         "	b _080E0006\n\t"
         "	.align 2, 0\n\t"
-        "_080E0000: .4byte gUnknown_2039C10\n\t"
+        "_080E0000: .4byte sShopData\n\t"
         "_080E0004:\n\t"
         "	movs r0, #0\n\t"
         "_080E0006:\n\t"
@@ -2458,7 +2490,7 @@ __attribute__((naked)) void Task_BuyMenu(void)
         "	.align 2, 0\n\t"
         "_080E0058: .4byte gUnknown_3005B68\n\t"
         "_080E005C: .4byte gPaletteFade\n\t"
-        "_080E0060: .4byte gUnknown_2039C10\n\t"
+        "_080E0060: .4byte sShopData\n\t"
         "_080E0064: .4byte 0x00002008\n\t"
         "_080E0068:\n\t"
         "	movs r0, #5\n\t"
@@ -2498,7 +2530,7 @@ __attribute__((naked)) void Task_BuyMenu(void)
         "	str r4, [r1]\n\t"
         "	b _080E00DA\n\t"
         "	.align 2, 0\n\t"
-        "_080E00C0: .4byte gUnknown_2039C00\n\t"
+        "_080E00C0: .4byte sMartInfo\n\t"
         "_080E00C4:\n\t"
         "	ldr r1, [r7]\n\t"
         "	movs r3, #0x80\n\t"
@@ -2534,7 +2566,7 @@ __attribute__((naked)) void Task_BuyMenu(void)
         "	.align 2, 0\n\t"
         "_080E0104: .4byte gDecorations\n\t"
         "_080E0108: .4byte gSaveBlock1Ptr\n\t"
-        "_080E010C: .4byte gUnknown_2039C10\n\t"
+        "_080E010C: .4byte sShopData\n\t"
         "_080E0110: .4byte gText_YouDontHaveMoney\n\t"
         "_080E0114: .4byte BuyMenuReturnToItemList + 1\n\t"
         "_080E0118:\n\t"
@@ -2566,7 +2598,7 @@ __attribute__((naked)) void Task_BuyMenu(void)
         "	ldr r1, _080E0168\n\t"
         "	b _080E016E\n\t"
         "	.align 2, 0\n\t"
-        "_080E0158: .4byte gUnknown_2039C00\n\t"
+        "_080E0158: .4byte sMartInfo\n\t"
         "_080E015C: .4byte gStringVar1\n\t"
         "_080E0160: .4byte gStringVar2\n\t"
         "_080E0164: .4byte gMoveNames\n\t"
@@ -2713,7 +2745,7 @@ __attribute__((naked)) void Task_BuyHowManyDialogueInit(void)
         "_080E0298: .4byte gStringVar4\n\t"
         "_080E029C: .4byte gText_InBagVar1\n\t"
         "_080E02A0: .4byte gSaveBlock1Ptr\n\t"
-        "_080E02A4: .4byte gUnknown_2039C10\n\t"
+        "_080E02A4: .4byte sShopData\n\t"
         "_080E02A8: .4byte 0x0000200A\n\t"
         "_080E02AC:\n\t"
         "	ldr r2, _080E02C8\n\t"
@@ -2786,7 +2818,7 @@ __attribute__((naked)) void Task_BuyHowManyDialogueHandleInput(void)
         "	b _080E03F0\n\t"
         "	.align 2, 0\n\t"
         "_080E0330: .4byte gUnknown_3005B68\n\t"
-        "_080E0334: .4byte gUnknown_2039C10\n\t"
+        "_080E0334: .4byte sShopData\n\t"
         "_080E0338: .4byte 0x0000200A\n\t"
         "_080E033C:\n\t"
         "	ldr r0, _080E03A8\n\t"
@@ -2932,7 +2964,7 @@ __attribute__((naked)) void BuyMenuTryMakePurchase(u8 taskId)
         "	b _080E04C6\n\t"
         "	.align 2, 0\n\t"
         "_080E046C: .4byte gUnknown_3005B68\n\t"
-        "_080E0470: .4byte gUnknown_2039C00\n\t"
+        "_080E0470: .4byte sMartInfo\n\t"
         "_080E0474: .4byte gText_HereYouGoThankYou\n\t"
         "_080E0478: .4byte BuyMenuSubtractMoney + 1\n\t"
         "_080E047C:\n\t"
@@ -3025,8 +3057,8 @@ __attribute__((naked)) void BuyMenuSubtractMoney(void)
         "	b _080E0548\n\t"
         "	.align 2, 0\n\t"
         "_080E0528: .4byte gSaveBlock1Ptr\n\t"
-        "_080E052C: .4byte gUnknown_2039C10\n\t"
-        "_080E0530: .4byte gUnknown_2039C00\n\t"
+        "_080E052C: .4byte sShopData\n\t"
+        "_080E0530: .4byte sMartInfo\n\t"
         "_080E0534: .4byte gTasks\n\t"
         "_080E0538: .4byte Task_ReturnToItemListAfterItemPurchase + 1\n\t"
         "_080E053C:\n\t"
@@ -3222,7 +3254,7 @@ __attribute__((naked)) void BuyMenuPrintItemQuantityAndPrice(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080E06A0: .4byte gUnknown_3005B68\n\t"
-        "_080E06A4: .4byte gUnknown_2039C10\n\t"
+        "_080E06A4: .4byte sShopData\n\t"
         "_080E06A8: .4byte gStringVar1\n\t"
         "_080E06AC: .4byte gStringVar4\n\t"
         "_080E06B0: .4byte gText_xVar1\n\t"
@@ -3314,8 +3346,8 @@ __attribute__((naked)) void ClearItemPurchases(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E0748: .4byte gUnknown_2039C1C\n\t"
-        "_080E074C: .4byte gUnknown_2039C20\n\t"
+        "_080E0748: .4byte sPurchaseHistoryId\n\t"
+        "_080E074C: .4byte gMartPurchaseHistory\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3357,7 +3389,7 @@ __attribute__((naked)) void RecordItemPurchase(void)
         "	b _080E07C6\n\t"
         "	.align 2, 0\n\t"
         "_080E078C: .4byte gUnknown_3005B68\n\t"
-        "_080E0790: .4byte gUnknown_2039C20\n\t"
+        "_080E0790: .4byte gMartPurchaseHistory\n\t"
         "_080E0794:\n\t"
         "	ldrh r0, [r4, #2]\n\t"
         "	adds r0, r1, r0\n\t"
@@ -3390,7 +3422,7 @@ __attribute__((naked)) void RecordItemPurchase(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E07CC: .4byte gUnknown_2039C1C\n\t"
+        "_080E07CC: .4byte sPurchaseHistoryId\n\t"
         ".syntax divided\n\t"
     );
 }

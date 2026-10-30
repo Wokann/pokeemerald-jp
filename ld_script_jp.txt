@@ -9856,7 +9856,7 @@ SECTIONS {
         src/contest.o(.rodata.contest_mid57b_postgame_filter);
         src/contest.o(.rodata.contest_mid57b_blink_effect);
         src/contest.o(.rodata.contest_mid57b_excitement);
-        src/shop.o(.rodata.shop_mid57b);
+        src/shop.o(.rodata.shop);
         src/fldeff_escalator.o(.rodata.fldeff_escalator_mid57b);
         src/berry.o(.rodata.berry_mid57b_descriptions);
         src/berry.o(.rodata.berry_mid58_data);
