@@ -23,7 +23,6 @@ enum {
     TAG_CURSOR,
 };
 
-#define FIELD_REGION_MAP_STATIC_DATA __attribute__((section(".rodata.field_region_map_static_data")))
 
 // The JP handler pointer remains in its original EWRAM location.
 extern EWRAM_DATA struct {
@@ -34,10 +33,9 @@ extern EWRAM_DATA struct {
 } *sFieldRegionMapHandler;
 
 // This is a normal, EOS-terminated UI string with no fixed-size padding.
-FIELD_REGION_MAP_STATIC_DATA
-const u8 gText_Hoenn[] = _("ホウエンちほう");
 
-FIELD_REGION_MAP_STATIC_DATA static const struct BgTemplate sFieldRegionMapBgTemplates[] =
+
+ static const struct BgTemplate sFieldRegionMapBgTemplates[] __attribute__((section(".rodata.sFieldRegionMapBgTemplates"))) =
 {
     {
         .bg = 0,
@@ -59,7 +57,7 @@ FIELD_REGION_MAP_STATIC_DATA static const struct BgTemplate sFieldRegionMapBgTem
     },
 };
 
-FIELD_REGION_MAP_STATIC_DATA static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
+ static const struct WindowTemplate sFieldRegionMapWindowTemplates[] __attribute__((section(".rodata.sFieldRegionMapWindowTemplates"))) =
 {
     [WIN_MAPSEC_NAME] = {
         .bg = 0,

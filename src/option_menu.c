@@ -88,7 +88,6 @@ extern const struct WindowTemplate sOptionMenuWinTemplates[];
 extern const struct BgTemplate sOptionMenuBgTemplates[2];
 extern const u16 sOptionMenuBg_Pal[1];
 
-#define OPTION_MENU_STATIC_DATA __attribute__((section(".rodata.option_menu_static_data")))
 
 static void MainCB2(void)
 {
@@ -603,20 +602,20 @@ static void DrawBgWindowFrames(void)
     CopyBgTilemapBufferToVram(1);
 }
 
-static const u16 sOptionMenuText_Pal[] OPTION_MENU_STATIC_DATA = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
-static const u8 sEqualSignGfx[] OPTION_MENU_STATIC_DATA = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
+static const u16 sOptionMenuText_Pal[] __attribute__((section(".rodata.sOptionMenuText_Pal"))) = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
+static const u8 sEqualSignGfx[] __attribute__((section(".rodata.sEqualSignGfx"))) = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
 
-const u8 gText_Option[] OPTION_MENU_STATIC_DATA = _("せっていを　かえる");
-const u8 gText_TextSpeed[] OPTION_MENU_STATIC_DATA = _("はなしの　はやさ");
-const u8 gText_BattleScene[] OPTION_MENU_STATIC_DATA = _("せんとうエフェクト");
-const u8 gText_BattleStyle[] OPTION_MENU_STATIC_DATA = _("しあいの　ルール");
-const u8 gText_Sound[] OPTION_MENU_STATIC_DATA = _("サウンド");
-const u8 gText_Frame[] OPTION_MENU_STATIC_DATA = _("ウインドウ");
-const u8 gText_OptionMenuCancel[] OPTION_MENU_STATIC_DATA = _("おわる");
-const u8 gText_ButtonMode[] OPTION_MENU_STATIC_DATA = _("ボタンの　モード");
-const u8 sOptionMenuTextPadding[2] OPTION_MENU_STATIC_DATA = {0};
 
-const u8 *const sOptionMenuItemsNames[] OPTION_MENU_STATIC_DATA =
+
+
+
+
+
+
+
+const u8 sOptionMenuTextPadding[2] __attribute__((section(".rodata.sOptionMenuTextPadding"))) = {0};
+
+const u8 *const sOptionMenuItemsNames[] __attribute__((section(".rodata.sOptionMenuItemsNames"))) =
 {
     gText_TextSpeed,
     gText_BattleScene,
@@ -627,23 +626,23 @@ const u8 *const sOptionMenuItemsNames[] OPTION_MENU_STATIC_DATA =
     gText_OptionMenuCancel,
 };
 
-const u8 gText_TextSpeedSlow[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きおそい");
-const u8 gText_TextSpeedMid[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きふつう");
-const u8 gText_TextSpeedFast[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きはやい");
-const u8 gText_BattleSceneOn[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きみる");
-const u8 gText_BattleSceneOff[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きみない");
-const u8 gText_BattleStyleShift[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きいれかえ");
-const u8 gText_BattleStyleSet[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きかちぬき");
-const u8 gText_SoundMono[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きモノラル");
-const u8 gText_SoundStereo[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きステレオ");
-const u8 gText_FrameType[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きタイプ");
-const u8 gText_FrameTypeNumber[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}き");
-const u8 gText_ButtonTypeNormal[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きノーマル");
-const u8 gText_ButtonTypeLR[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きLR");
-const u8 gText_ButtonTypeLEqualsA[] OPTION_MENU_STATIC_DATA = _("{COLOR}か{SHADOW}きL{EMOJI_EQUALS}A");
-const u8 sOptionMenuButtonModePadding[3] OPTION_MENU_STATIC_DATA = {0};
 
-const struct WindowTemplate sOptionMenuWinTemplates[] OPTION_MENU_STATIC_DATA =
+
+
+
+
+
+
+
+
+
+
+
+
+
+const u8 sOptionMenuButtonModePadding[3] __attribute__((section(".rodata.sOptionMenuButtonModePadding"))) = {0};
+
+const struct WindowTemplate sOptionMenuWinTemplates[] __attribute__((section(".rodata.sOptionMenuWinTemplates"))) =
 {
     {
         .bg = 1,
@@ -666,7 +665,7 @@ const struct WindowTemplate sOptionMenuWinTemplates[] OPTION_MENU_STATIC_DATA =
     DUMMY_WIN_TEMPLATE,
 };
 
-const struct BgTemplate sOptionMenuBgTemplates[] OPTION_MENU_STATIC_DATA =
+const struct BgTemplate sOptionMenuBgTemplates[] __attribute__((section(".rodata.sOptionMenuBgTemplates"))) =
 {
     {
         .bg = 1,
@@ -688,7 +687,7 @@ const struct BgTemplate sOptionMenuBgTemplates[] OPTION_MENU_STATIC_DATA =
     },
 };
 
-const u16 sOptionMenuBg_Pal[] OPTION_MENU_STATIC_DATA =
+const u16 sOptionMenuBg_Pal[] __attribute__((section(".rodata.sOptionMenuBg_Pal"))) =
 {
     0x7E51,
 };

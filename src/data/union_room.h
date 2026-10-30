@@ -1,6 +1,6 @@
 #define UNION_ROOM_DATA __attribute__((section(".rodata.union_room_intro")))
 
-static const u8 sText_EmptyString[] UNION_ROOM_DATA = {0xFF, 0x00, 0x00, 0x00};
+ALIGNED(4) static const u8 sText_EmptyString[] UNION_ROOM_DATA = _("");
 
 ALIGNED(4) static const u8 sText_Colon[] UNION_ROOM_DATA = _(":");
 

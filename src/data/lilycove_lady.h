@@ -2,9 +2,8 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 
-#define LILYCOVE_LADY_DATA __attribute__((section(".rodata.lilycove_lady_data")))
 
-static const u16 sContestLadyMonGfxId[] LILYCOVE_LADY_DATA =
+static const u16 sContestLadyMonGfxId[] __attribute__((section(".rodata.sContestLadyMonGfxId"))) =
 {
     [CONTEST_CATEGORY_COOL]   = OBJ_EVENT_GFX_ZIGZAGOON_1,
     [CONTEST_CATEGORY_BEAUTY] = OBJ_EVENT_GFX_SKITTY,
@@ -13,7 +12,7 @@ static const u16 sContestLadyMonGfxId[] LILYCOVE_LADY_DATA =
     [CONTEST_CATEGORY_TOUGH]  = OBJ_EVENT_GFX_PIKACHU
 };
 
-static const u16 sLilycoveLadyGfxId[] LILYCOVE_LADY_DATA =
+static const u16 sLilycoveLadyGfxId[] __attribute__((section(".rodata.sLilycoveLadyGfxId"))) =
 {
     OBJ_EVENT_GFX_WOMAN_4,
     OBJ_EVENT_GFX_WOMAN_2,
@@ -21,7 +20,7 @@ static const u16 sLilycoveLadyGfxId[] LILYCOVE_LADY_DATA =
 };
 
 // Quiz Lady data
-static const u16 sQuizLadyQuestion1[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion1[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion1"))) =
 {
     EC_WORD_NO_1,
     EC_WORD_BIG,
@@ -34,7 +33,7 @@ static const u16 sQuizLadyQuestion1[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON(WAILORD)
 };
 
-static const u16 sQuizLadyQuestion2[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion2[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion2"))) =
 {
     EC_POKEMON(SWALOT),
     EC_WORD_THAT_S,
@@ -47,7 +46,7 @@ static const u16 sQuizLadyQuestion2[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_EMPTY_WORD
 };
 
-static const u16 sQuizLadyQuestion3[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion3[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion3"))) =
 {
     EC_WORD_LINK,
     EC_WORD_EVOLVE,
@@ -60,7 +59,7 @@ static const u16 sQuizLadyQuestion3[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON(VIGOROTH)
 };
 
-static const u16 sQuizLadyQuestion4[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion4[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion4"))) =
 {
     EC_WORD_LEFT,
     EC_WORD_WENT,
@@ -73,7 +72,7 @@ static const u16 sQuizLadyQuestion4[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_EMPTY_WORD
 };
 
-static const u16 sQuizLadyQuestion5[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion5[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion5"))) =
 {
     EC_WORD_SEES,
     EC_WORD_CASE,
@@ -86,7 +85,7 @@ static const u16 sQuizLadyQuestion5[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_QUES,
 };
 
-static const u16 sQuizLadyQuestion6[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion6[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion6"))) =
 {
     EC_MOVE(AGILITY),
     EC_WORD_TASTY,
@@ -99,7 +98,7 @@ static const u16 sQuizLadyQuestion6[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_QUES
 };
 
-static const u16 sQuizLadyQuestion7[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion7[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion7"))) =
 {
     EC_WORD_ABSENT,
     EC_WORD_AGE,
@@ -112,7 +111,7 @@ static const u16 sQuizLadyQuestion7[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_QUES,
 };
 
-static const u16 sQuizLadyQuestion8[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion8[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion8"))) =
 {
     EC_WORD_KEEN_EYE,
     EC_WORD_OF,
@@ -125,7 +124,7 @@ static const u16 sQuizLadyQuestion8[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_QUES,
 };
 
-static const u16 sQuizLadyQuestion9[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion9[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion9"))) =
 {
     EC_WORD_WENT,
     EC_WORD_COME,
@@ -138,7 +137,7 @@ static const u16 sQuizLadyQuestion9[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_QUES,
 };
 
-static const u16 sQuizLadyQuestion10[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion10[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion10"))) =
 {
     EC_WORD_CONTEST,
     EC_WORD_JUDGE,
@@ -151,7 +150,7 @@ static const u16 sQuizLadyQuestion10[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_GRANDFATHER
 };
 
-static const u16 sQuizLadyQuestion11[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion11[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion11"))) =
 {
     EC_WORD_NO_1,
     EC_WORD_EXPENSIVE,
@@ -164,7 +163,7 @@ static const u16 sQuizLadyQuestion11[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON(MUDKIP)
 };
 
-static const u16 sQuizLadyQuestion12[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion12[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion12"))) =
 {
     EC_WORD_RUBY,
     EC_WORD_VERSION,
@@ -177,7 +176,7 @@ static const u16 sQuizLadyQuestion12[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON(SEVIPER)
 };
 
-static const u16 sQuizLadyQuestion13[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion13[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion13"))) =
 {
     EC_WORD_SAPPHIRE,
     EC_WORD_VERSION,
@@ -190,7 +189,7 @@ static const u16 sQuizLadyQuestion13[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON(SEEDOT)
 };
 
-static const u16 sQuizLadyQuestion14[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion14[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion14"))) =
 {
     EC_WORD_THEY_RE,
     EC_WORD_STEEL,
@@ -203,7 +202,7 @@ static const u16 sQuizLadyQuestion14[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_GROUND
 };
 
-static const u16 sQuizLadyQuestion15[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion15[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion15"))) =
 {
     EC_WORD_SHE_IS,
     EC_WORD_DARK,
@@ -216,7 +215,7 @@ static const u16 sQuizLadyQuestion15[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_WORD_FIGHTING
 };
 
-static const u16 sQuizLadyQuestion16[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuestion16[QUIZ_QUESTION_LEN] __attribute__((section(".rodata.sQuizLadyQuestion16"))) =
 {
     EC_MOVE2(MUD_SPORT),
     EC_WORD_CAPABLE,
@@ -229,7 +228,7 @@ static const u16 sQuizLadyQuestion16[QUIZ_QUESTION_LEN] LILYCOVE_LADY_DATA =
     EC_POKEMON_NATIONAL(SANDSHREW)
 };
 
-static const u16 *const sQuizLadyQuizQuestions[] LILYCOVE_LADY_DATA =
+static const u16 *const sQuizLadyQuizQuestions[] __attribute__((section(".rodata.sQuizLadyQuizQuestions"))) =
 {
     sQuizLadyQuestion1,
     sQuizLadyQuestion2,
@@ -249,7 +248,7 @@ static const u16 *const sQuizLadyQuizQuestions[] LILYCOVE_LADY_DATA =
     sQuizLadyQuestion16
 };
 
-static const u16 sQuizLadyQuizAnswers[] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyQuizAnswers[] __attribute__((section(".rodata.sQuizLadyQuizAnswers"))) =
 {
     EC_POKEMON(WAILORD),
     EC_POKEMON(GULPIN),
@@ -269,7 +268,7 @@ static const u16 sQuizLadyQuizAnswers[] LILYCOVE_LADY_DATA =
     EC_POKEMON(CORPHISH)
 };
 
-static const u16 sQuizLadyPrizes[] LILYCOVE_LADY_DATA =
+static const u16 sQuizLadyPrizes[] __attribute__((section(".rodata.sQuizLadyPrizes"))) =
 {
     ITEM_GLITTER_MAIL,
     ITEM_BEAD_MAIL,
@@ -289,15 +288,15 @@ static const u16 sQuizLadyPrizes[] LILYCOVE_LADY_DATA =
     ITEM_PREMIER_BALL
 };
 
-const u8 gText_FavorLady_Slippery[] LILYCOVE_LADY_DATA = _("すべすべ");
-const u8 gText_FavorLady_Roundish[] LILYCOVE_LADY_DATA = _("まるまる");
-const u8 gText_FavorLady_Whamish[] LILYCOVE_LADY_DATA = _("バキバキ");
-const u8 gText_FavorLady_Shiny[] LILYCOVE_LADY_DATA = _("ピカピカ");
-const u8 gText_FavorLady_Sticky[] LILYCOVE_LADY_DATA = _("ねばねば");
-const u8 gText_FavorLady_Pointy[] LILYCOVE_LADY_DATA = _("ちくちく");
+
+
+
+
+
+
 
 // Favor Lady data
-static const u8 *const sFavorLadyRequests[] LILYCOVE_LADY_DATA =
+static const u8 *const sFavorLadyRequests[] __attribute__((section(".rodata.sFavorLadyRequests"))) =
 {
     gText_FavorLady_Slippery,
     gText_FavorLady_Roundish,
@@ -307,7 +306,7 @@ static const u8 *const sFavorLadyRequests[] LILYCOVE_LADY_DATA =
     gText_FavorLady_Pointy
 };
 
-static const u16 sFavorLadyAcceptedItems_Slippery[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Slippery[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Slippery"))) =
 {
     ITEM_REPEL,
     ITEM_SUPER_REPEL,
@@ -324,7 +323,7 @@ static const u16 sFavorLadyAcceptedItems_Slippery[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 sFavorLadyAcceptedItems_Roundish[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Roundish[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Roundish"))) =
 {
     ITEM_FLUFFY_TAIL,
     ITEM_PEARL,
@@ -345,7 +344,7 @@ static const u16 sFavorLadyAcceptedItems_Roundish[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 sFavorLadyAcceptedItems_Whamish[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Whamish[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Whamish"))) =
 {
     ITEM_REVIVAL_HERB,
     ITEM_POTION,
@@ -364,7 +363,7 @@ static const u16 sFavorLadyAcceptedItems_Whamish[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 sFavorLadyAcceptedItems_Shiny[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Shiny[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Shiny"))) =
 {
     ITEM_HEAL_POWDER,
     ITEM_X_SPEED,
@@ -389,7 +388,7 @@ static const u16 sFavorLadyAcceptedItems_Shiny[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 sFavorLadyAcceptedItems_Sticky[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Sticky[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Sticky"))) =
 {
     ITEM_ENERGY_ROOT,
     ITEM_FULL_RESTORE,
@@ -404,7 +403,7 @@ static const u16 sFavorLadyAcceptedItems_Sticky[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 sFavorLadyAcceptedItems_Pointy[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyAcceptedItems_Pointy[] __attribute__((section(".rodata.sFavorLadyAcceptedItems_Pointy"))) =
 {
     ITEM_QUICK_CLAW,
     ITEM_POISON_BARB,
@@ -419,7 +418,7 @@ static const u16 sFavorLadyAcceptedItems_Pointy[] LILYCOVE_LADY_DATA =
     ITEM_NONE
 };
 
-static const u16 *const sFavorLadyAcceptedItemLists[] LILYCOVE_LADY_DATA =
+static const u16 *const sFavorLadyAcceptedItemLists[] __attribute__((section(".rodata.sFavorLadyAcceptedItemLists"))) =
 {
     sFavorLadyAcceptedItems_Slippery,
     sFavorLadyAcceptedItems_Roundish,
@@ -429,7 +428,7 @@ static const u16 *const sFavorLadyAcceptedItemLists[] LILYCOVE_LADY_DATA =
     sFavorLadyAcceptedItems_Pointy
 };
 
-static const u16 sFavorLadyPrizes[] LILYCOVE_LADY_DATA =
+static const u16 sFavorLadyPrizes[] __attribute__((section(".rodata.sFavorLadyPrizes"))) =
 {
     ITEM_LUXURY_BALL,
     ITEM_NUGGET,
@@ -439,14 +438,14 @@ static const u16 sFavorLadyPrizes[] LILYCOVE_LADY_DATA =
     ITEM_PP_MAX
 };
 
-const u8 gText_QuizLady_Lady[] LILYCOVE_LADY_DATA = _("おねえ");
-const u8 gText_ContestLady_Handsome[] LILYCOVE_LADY_DATA = _("ハンサム");
-const u8 gText_ContestLady_Vinny[] LILYCOVE_LADY_DATA = _("ジョバンニ");
-const u8 gText_ContestLady_Moreme[] LILYCOVE_LADY_DATA = _("もあもあ");
-const u8 gText_ContestLady_Ironhard[] LILYCOVE_LADY_DATA = _("てつ");
-const u8 gText_ContestLady_Muscle[] LILYCOVE_LADY_DATA = _("きんにくん");
 
-static const u8 *const sContestLadyMonNames[] LILYCOVE_LADY_DATA =
+
+
+
+
+
+
+static const u8 *const sContestLadyMonNames[] __attribute__((section(".rodata.sContestLadyMonNames"))) =
 {
     [CONTEST_CATEGORY_COOL]   = gText_ContestLady_Handsome,
     [CONTEST_CATEGORY_BEAUTY] = gText_ContestLady_Vinny,
@@ -455,13 +454,13 @@ static const u8 *const sContestLadyMonNames[] LILYCOVE_LADY_DATA =
     [CONTEST_CATEGORY_TOUGH]  = gText_ContestLady_Muscle
 };
 
-const u8 gText_ContestLady_Coolness[] LILYCOVE_LADY_DATA = _("かっこよ");
-const u8 gText_ContestLady_Beauty[] LILYCOVE_LADY_DATA = _("うつくし");
-const u8 gText_ContestLady_Cuteness[] LILYCOVE_LADY_DATA = _("かわい");
-const u8 gText_ContestLady_Smartness[] LILYCOVE_LADY_DATA = _("かしこ");
-const u8 gText_ContestLady_Toughness[] LILYCOVE_LADY_DATA = _("たくまし");
 
-static const u8 *const sContestLadyCategoryNames[] LILYCOVE_LADY_DATA =
+
+
+
+
+
+static const u8 *const sContestLadyCategoryNames[] __attribute__((section(".rodata.sContestLadyCategoryNames"))) =
 {
     [CONTEST_CATEGORY_COOL]   = gText_ContestLady_Coolness,
     [CONTEST_CATEGORY_BEAUTY] = gText_ContestLady_Beauty,
@@ -470,7 +469,7 @@ static const u8 *const sContestLadyCategoryNames[] LILYCOVE_LADY_DATA =
     [CONTEST_CATEGORY_TOUGH]  = gText_ContestLady_Toughness
 };
 
-static const u16 sContestLadyMonSpecies[] LILYCOVE_LADY_DATA =
+static const u16 sContestLadyMonSpecies[] __attribute__((section(".rodata.sContestLadyMonSpecies"))) =
 {
     [CONTEST_CATEGORY_COOL]   = SPECIES_ZIGZAGOON,
     [CONTEST_CATEGORY_BEAUTY] = SPECIES_SKITTY,
@@ -479,6 +478,4 @@ static const u16 sContestLadyMonSpecies[] LILYCOVE_LADY_DATA =
     [CONTEST_CATEGORY_TOUGH]  = SPECIES_PIKACHU
 };
 
-static const u8 sLilycoveLadyDataPadding[2] LILYCOVE_LADY_DATA = {0};
-
-#undef LILYCOVE_LADY_DATA
+static const u8 sLilycoveLadyDataPadding[2] __attribute__((section(".rodata.sLilycoveLadyDataPadding"))) = {0};

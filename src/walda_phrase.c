@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings.h"
 #include "walda_phrase.h"
 #include "constants/characters.h"
 #include "string_util.h"
@@ -11,10 +12,7 @@
 #include "field_screen_effect.h"
 
 // Default phrase used when the player confirms an empty naming screen.
-const u8 gText_Peekaboo[] __attribute__((section(".rodata.walda_phrase_peekaboo"))) =
-{
-    0x02, 0x15, 0x02, 0x02, 0x15, 0x02, 0x46, 0x01, 0xAE, EOS
-};
+
 
 static void CB2_HandleGivenWaldaPhrase(void);
 static u32 GetWaldaPhraseInputCase(u8 *);

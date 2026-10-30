@@ -79,17 +79,16 @@ enum {
 // preserving the original ROM order. The start/view tilemaps and button
 // geometry are JP-specific; the assets are regenerated from tracked readable
 // sources.
-#define WALLCLOCK_DATA __attribute__((section(".rodata.wallclock_data")))
 
-static const u32 sHand_Gfx[] WALLCLOCK_DATA = INCGFX_U32("graphics/wallclock/hand.png", ".4bpp.lz");
+static const u32 sHand_Gfx[] __attribute__((section(".rodata.sHand_Gfx"))) = INCGFX_U32("graphics/wallclock/hand.png", ".4bpp.lz");
 
-const u8 gText_IsThisTheCorrectTime[] WALLCLOCK_DATA = _("この　じかんで　よろしいですか？");
-const u8 gText_Cancel4[] WALLCLOCK_DATA = _("けってい");
-const u8 gText_Confirm3[] WALLCLOCK_DATA = _("もどる　");
 
-static const u16 sTextPrompt_Pal[] WALLCLOCK_DATA = INCGFX_U16("graphics/wallclock/text_prompt.pal", ".gbapal"); // for "Cancel" or "Confirm"
 
-static const struct WindowTemplate sWindowTemplates[] WALLCLOCK_DATA =
+
+
+static const u16 sTextPrompt_Pal[] __attribute__((section(".rodata.sTextPrompt_Pal"))) = INCGFX_U16("graphics/wallclock/text_prompt.pal", ".gbapal"); // for "Cancel" or "Confirm"
+
+static const struct WindowTemplate sWindowTemplates[] __attribute__((section(".rodata.sWindowTemplates"))) =
 {
     [WIN_MSG] = {
         .bg = 0,
@@ -112,7 +111,7 @@ static const struct WindowTemplate sWindowTemplates[] WALLCLOCK_DATA =
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sWindowTemplate_ConfirmYesNo WALLCLOCK_DATA =
+static const struct WindowTemplate sWindowTemplate_ConfirmYesNo __attribute__((section(".rodata.sWindowTemplate_ConfirmYesNo"))) =
 {
     .bg = 0,
     .tilemapLeft = 24,
@@ -123,7 +122,7 @@ static const struct WindowTemplate sWindowTemplate_ConfirmYesNo WALLCLOCK_DATA =
     .baseBlock = 568
 };
 
-static const struct BgTemplate sWallclockBgTemplates[] WALLCLOCK_DATA =
+static const struct BgTemplate sWallclockBgTemplates[] __attribute__((section(".rodata.sWallclockBgTemplates"))) =
 {
     {
         .bg = 0,
@@ -145,14 +144,14 @@ static const struct BgTemplate sWallclockBgTemplates[] WALLCLOCK_DATA =
     }
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_ClockHand WALLCLOCK_DATA =
+static const struct CompressedSpriteSheet sSpriteSheet_ClockHand __attribute__((section(".rodata.sSpriteSheet_ClockHand"))) =
 {
     sHand_Gfx, 0x2000, GFXTAG_WALL_CLOCK_HAND
 };
 
-static const u8 sUnused[8] WALLCLOCK_DATA = {0};
+static const u8 sUnused[8] __attribute__((section(".rodata.sUnused"))) = {0};
 
-static const struct SpritePalette sSpritePalettes_Clock[] WALLCLOCK_DATA =
+static const struct SpritePalette sSpritePalettes_Clock[] __attribute__((section(".rodata.sSpritePalettes_Clock"))) =
 {
     {
         .data = gWallClockMale_Pal,
@@ -165,7 +164,7 @@ static const struct SpritePalette sSpritePalettes_Clock[] WALLCLOCK_DATA =
     {}
 };
 
-static const struct OamData sOam_ClockHand WALLCLOCK_DATA =
+static const struct OamData sOam_ClockHand __attribute__((section(".rodata.sOam_ClockHand"))) =
 {
     .y = DISPLAY_HEIGHT,
     .shape = SPRITE_SHAPE(64x64),
@@ -173,29 +172,29 @@ static const struct OamData sOam_ClockHand WALLCLOCK_DATA =
     .priority = 1,
 };
 
-static const union AnimCmd sAnim_MinuteHand[] WALLCLOCK_DATA =
+static const union AnimCmd sAnim_MinuteHand[] __attribute__((section(".rodata.sAnim_MinuteHand"))) =
 {
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_HourHand[] WALLCLOCK_DATA =
+static const union AnimCmd sAnim_HourHand[] __attribute__((section(".rodata.sAnim_HourHand"))) =
 {
     ANIMCMD_FRAME(64, 30),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_MinuteHand[] WALLCLOCK_DATA =
+static const union AnimCmd *const sAnims_MinuteHand[] __attribute__((section(".rodata.sAnims_MinuteHand"))) =
 {
     sAnim_MinuteHand
 };
 
-static const union AnimCmd *const sAnims_HourHand[] WALLCLOCK_DATA =
+static const union AnimCmd *const sAnims_HourHand[] __attribute__((section(".rodata.sAnims_HourHand"))) =
 {
     sAnim_HourHand
 };
 
-static const struct SpriteTemplate sSpriteTemplate_MinuteHand WALLCLOCK_DATA =
+static const struct SpriteTemplate sSpriteTemplate_MinuteHand __attribute__((section(".rodata.sSpriteTemplate_MinuteHand"))) =
 {
     .tileTag = GFXTAG_WALL_CLOCK_HAND,
     .paletteTag = PALTAG_WALL_CLOCK_MALE,
@@ -206,7 +205,7 @@ static const struct SpriteTemplate sSpriteTemplate_MinuteHand WALLCLOCK_DATA =
     .callback = SpriteCB_MinuteHand,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_HourHand WALLCLOCK_DATA =
+static const struct SpriteTemplate sSpriteTemplate_HourHand __attribute__((section(".rodata.sSpriteTemplate_HourHand"))) =
 {
     .tileTag = GFXTAG_WALL_CLOCK_HAND,
     .paletteTag = PALTAG_WALL_CLOCK_MALE,
@@ -217,7 +216,7 @@ static const struct SpriteTemplate sSpriteTemplate_HourHand WALLCLOCK_DATA =
     .callback = SpriteCB_HourHand,
 };
 
-static const struct OamData sOam_PeriodIndicator WALLCLOCK_DATA =
+static const struct OamData sOam_PeriodIndicator __attribute__((section(".rodata.sOam_PeriodIndicator"))) =
 {
     .y = DISPLAY_HEIGHT,
     .shape = SPRITE_SHAPE(16x16),
@@ -225,29 +224,29 @@ static const struct OamData sOam_PeriodIndicator WALLCLOCK_DATA =
     .priority = 3,
 };
 
-static const union AnimCmd sAnim_PM[] WALLCLOCK_DATA =
+static const union AnimCmd sAnim_PM[] __attribute__((section(".rodata.sAnim_PM"))) =
 {
     ANIMCMD_FRAME(132, 30),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_AM[] WALLCLOCK_DATA =
+static const union AnimCmd sAnim_AM[] __attribute__((section(".rodata.sAnim_AM"))) =
 {
     ANIMCMD_FRAME(128, 30),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_PM[] WALLCLOCK_DATA =
+static const union AnimCmd *const sAnims_PM[] __attribute__((section(".rodata.sAnims_PM"))) =
 {
     sAnim_PM
 };
 
-static const union AnimCmd *const sAnims_AM[] WALLCLOCK_DATA =
+static const union AnimCmd *const sAnims_AM[] __attribute__((section(".rodata.sAnims_AM"))) =
 {
     sAnim_AM
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PM WALLCLOCK_DATA =
+static const struct SpriteTemplate sSpriteTemplate_PM __attribute__((section(".rodata.sSpriteTemplate_PM"))) =
 {
     .tileTag = GFXTAG_WALL_CLOCK_HAND,
     .paletteTag = PALTAG_WALL_CLOCK_MALE,
@@ -258,7 +257,7 @@ static const struct SpriteTemplate sSpriteTemplate_PM WALLCLOCK_DATA =
     .callback = SpriteCB_PMIndicator
 };
 
-static const struct SpriteTemplate sSpriteTemplate_AM WALLCLOCK_DATA =
+static const struct SpriteTemplate sSpriteTemplate_AM __attribute__((section(".rodata.sSpriteTemplate_AM"))) =
 {
     .tileTag = GFXTAG_WALL_CLOCK_HAND,
     .paletteTag = PALTAG_WALL_CLOCK_MALE,
@@ -269,7 +268,7 @@ static const struct SpriteTemplate sSpriteTemplate_AM WALLCLOCK_DATA =
     .callback = SpriteCB_AMIndicator
 };
 
-static const s8 sClockHandCoords[][2] WALLCLOCK_DATA =
+static const s8 sClockHandCoords[][2] __attribute__((section(".rodata.sClockHandCoords"))) =
 {
     { 0x00, -0x18},
     { 0x01, -0x19},
@@ -632,8 +631,6 @@ static const s8 sClockHandCoords[][2] WALLCLOCK_DATA =
     {-0x01, -0x19},
     { 0x00, -0x19}
 };
-
-#undef WALLCLOCK_DATA
 
 static void VBlankCB_WallClock(void)
 {

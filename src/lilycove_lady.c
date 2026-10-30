@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings.h"
 #include "lilycove_lady.h"
 #include "data/lilycove_lady.h"
 

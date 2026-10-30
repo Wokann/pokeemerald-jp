@@ -2926,3 +2926,162 @@ __attribute__((section(".rodata.frontier_record_text.gText_123Dot"), aligned(4),
 const u8 gText_CantSelectSamePkmn[] __attribute__((section(".rodata.factory_screen_text.gText_CantSelectSamePkmn"), aligned(1), used)) = _("おなじポケモンは　えらべません");
 
 const u8 gText_SamePkmnInPartyAlready[] __attribute__((section(".rodata.factory_screen_text.gText_SamePkmnInPartyAlready"), aligned(1), used)) = _("てもちに　おなじ　ポケモンが　います！");
+
+
+__attribute__((section(".rodata.gText_NumPlayerLink"), aligned(1))) const u8 gText_NumPlayerLink[] = _("{STR_VAR_1}にん　せつぞく");
+
+__attribute__((section(".rodata.gText_FavorLady_Slippery"), aligned(1))) const u8 gText_FavorLady_Slippery[] = _("すべすべ");
+
+__attribute__((section(".rodata.gText_FavorLady_Roundish"), aligned(1))) const u8 gText_FavorLady_Roundish[] = _("まるまる");
+
+__attribute__((section(".rodata.gText_FavorLady_Whamish"), aligned(1))) const u8 gText_FavorLady_Whamish[] = _("バキバキ");
+
+__attribute__((section(".rodata.gText_FavorLady_Shiny"), aligned(1))) const u8 gText_FavorLady_Shiny[] = _("ピカピカ");
+
+__attribute__((section(".rodata.gText_FavorLady_Sticky"), aligned(1))) const u8 gText_FavorLady_Sticky[] = _("ねばねば");
+
+__attribute__((section(".rodata.gText_FavorLady_Pointy"), aligned(1))) const u8 gText_FavorLady_Pointy[] = _("ちくちく");
+
+__attribute__((section(".rodata.gText_QuizLady_Lady"), aligned(1))) const u8 gText_QuizLady_Lady[] = _("おねえ");
+
+__attribute__((section(".rodata.gText_ContestLady_Handsome"), aligned(1))) const u8 gText_ContestLady_Handsome[] = _("ハンサム");
+
+__attribute__((section(".rodata.gText_ContestLady_Vinny"), aligned(1))) const u8 gText_ContestLady_Vinny[] = _("ジョバンニ");
+
+__attribute__((section(".rodata.gText_ContestLady_Moreme"), aligned(1))) const u8 gText_ContestLady_Moreme[] = _("もあもあ");
+
+__attribute__((section(".rodata.gText_ContestLady_Ironhard"), aligned(1))) const u8 gText_ContestLady_Ironhard[] = _("てつ");
+
+__attribute__((section(".rodata.gText_ContestLady_Muscle"), aligned(1))) const u8 gText_ContestLady_Muscle[] = _("きんにくん");
+
+__attribute__((section(".rodata.gText_ContestLady_Coolness"), aligned(1))) const u8 gText_ContestLady_Coolness[] = _("かっこよ");
+
+__attribute__((section(".rodata.gText_ContestLady_Beauty"), aligned(1))) const u8 gText_ContestLady_Beauty[] = _("うつくし");
+
+__attribute__((section(".rodata.gText_ContestLady_Cuteness"), aligned(1))) const u8 gText_ContestLady_Cuteness[] = _("かわい");
+
+__attribute__((section(".rodata.gText_ContestLady_Smartness"), aligned(1))) const u8 gText_ContestLady_Smartness[] = _("かしこ");
+
+__attribute__((section(".rodata.gText_ContestLady_Toughness"), aligned(1))) const u8 gText_ContestLady_Toughness[] = _("たくまし");
+
+__attribute__((section(".rodata.gText_Hoenn"), aligned(1))) const u8 gText_Hoenn[] = _("ホウエンちほう");
+
+__attribute__((section(".rodata.gText_Kira"), aligned(1))) const u8 gText_Kira[] = _("ナツ");
+
+__attribute__((section(".rodata.gText_Amy"), aligned(1))) const u8 gText_Amy[] = _("クミ");
+
+__attribute__((section(".rodata.gText_John"), aligned(1))) const u8 gText_John[] = _("ゲン");
+
+__attribute__((section(".rodata.gText_Roy"), aligned(1))) const u8 gText_Roy[] = _("コウ");
+
+__attribute__((section(".rodata.gText_Gabby"), aligned(1))) const u8 gText_Gabby[] = _("マリ");
+
+__attribute__((section(".rodata.gText_Anna"), aligned(1))) const u8 gText_Anna[] = _("ミホ");
+
+__attribute__((section(".rodata.gText_MoveRelearnerBattleMoves"), aligned(1))) const u8 gText_MoveRelearnerBattleMoves[] = _("たたかうわざ");
+
+__attribute__((section(".rodata.gText_MoveRelearnerContestMovesTitle"), aligned(1))) const u8 gText_MoveRelearnerContestMovesTitle[] = _("コンテストわざ");
+
+__attribute__((section(".rodata.gText_MoveRelearnerType"), aligned(1))) const u8 gText_MoveRelearnerType[] = _("タイプ/");
+
+__attribute__((section(".rodata.gText_MoveRelearnerPP"), aligned(1))) const u8 gText_MoveRelearnerPP[] = _("PP/");
+
+__attribute__((section(".rodata.gText_MoveRelearnerPower"), aligned(1))) const u8 gText_MoveRelearnerPower[] = _("いりょく/");
+
+__attribute__((section(".rodata.gText_MoveRelearnerAccuracy"), aligned(1))) const u8 gText_MoveRelearnerAccuracy[] = _("めいちゅう/");
+
+__attribute__((section(".rodata.gText_MoveRelearnerAppeal"), aligned(1))) const u8 gText_MoveRelearnerAppeal[] = _("アピール");
+
+__attribute__((section(".rodata.gText_MoveRelearnerJam"), aligned(1))) const u8 gText_MoveRelearnerJam[] = _("ぼうがい");
+
+__attribute__((section(".rodata.gText_MaxHP"), aligned(1))) const u8 gText_MaxHP[] = _("さいだいHP");
+
+__attribute__((section(".rodata.gText_Attack"), aligned(1))) const u8 gText_Attack[] = _("こうげき");
+
+__attribute__((section(".rodata.gText_Defense"), aligned(1))) const u8 gText_Defense[] = _("ぼうぎょ");
+
+__attribute__((section(".rodata.gText_Speed"), aligned(1))) const u8 gText_Speed[] = _("すばやさ");
+
+__attribute__((section(".rodata.gText_SpAtk"), aligned(1))) const u8 gText_SpAtk[] = _("とくこう");
+
+__attribute__((section(".rodata.gText_SpDef"), aligned(1))) const u8 gText_SpDef[] = _("とくぼう");
+
+__attribute__((section(".rodata.gText_Plus"), aligned(1))) const u8 gText_Plus[] = _("{PLUS}");
+
+__attribute__((section(".rodata.gText_Dash"), aligned(1))) const u8 gText_Dash[] = _("ー");
+
+__attribute__((section(".rodata.gText_Option"), aligned(1))) const u8 gText_Option[] = _("せっていを　かえる");
+
+__attribute__((section(".rodata.gText_TextSpeed"), aligned(1))) const u8 gText_TextSpeed[] = _("はなしの　はやさ");
+
+__attribute__((section(".rodata.gText_BattleScene"), aligned(1))) const u8 gText_BattleScene[] = _("せんとうエフェクト");
+
+__attribute__((section(".rodata.gText_BattleStyle"), aligned(1))) const u8 gText_BattleStyle[] = _("しあいの　ルール");
+
+__attribute__((section(".rodata.gText_Sound"), aligned(1))) const u8 gText_Sound[] = _("サウンド");
+
+__attribute__((section(".rodata.gText_Frame"), aligned(1))) const u8 gText_Frame[] = _("ウインドウ");
+
+__attribute__((section(".rodata.gText_OptionMenuCancel"), aligned(1))) const u8 gText_OptionMenuCancel[] = _("おわる");
+
+__attribute__((section(".rodata.gText_ButtonMode"), aligned(1))) const u8 gText_ButtonMode[] = _("ボタンの　モード");
+
+__attribute__((section(".rodata.gText_TextSpeedSlow"), aligned(1))) const u8 gText_TextSpeedSlow[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}おそい");
+
+__attribute__((section(".rodata.gText_TextSpeedMid"), aligned(1))) const u8 gText_TextSpeedMid[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ふつう");
+
+__attribute__((section(".rodata.gText_TextSpeedFast"), aligned(1))) const u8 gText_TextSpeedFast[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}はやい");
+
+__attribute__((section(".rodata.gText_BattleSceneOn"), aligned(1))) const u8 gText_BattleSceneOn[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}みる");
+
+__attribute__((section(".rodata.gText_BattleSceneOff"), aligned(1))) const u8 gText_BattleSceneOff[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}みない");
+
+__attribute__((section(".rodata.gText_BattleStyleShift"), aligned(1))) const u8 gText_BattleStyleShift[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}いれかえ");
+
+__attribute__((section(".rodata.gText_BattleStyleSet"), aligned(1))) const u8 gText_BattleStyleSet[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}かちぬき");
+
+__attribute__((section(".rodata.gText_SoundMono"), aligned(1))) const u8 gText_SoundMono[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}モノラル");
+
+__attribute__((section(".rodata.gText_SoundStereo"), aligned(1))) const u8 gText_SoundStereo[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ステレオ");
+
+__attribute__((section(".rodata.gText_FrameType"), aligned(1))) const u8 gText_FrameType[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}タイプ");
+
+__attribute__((section(".rodata.gText_FrameTypeNumber"), aligned(1))) const u8 gText_FrameTypeNumber[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
+
+__attribute__((section(".rodata.gText_ButtonTypeNormal"), aligned(1))) const u8 gText_ButtonTypeNormal[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ノーマル");
+
+__attribute__((section(".rodata.gText_ButtonTypeLR"), aligned(1))) const u8 gText_ButtonTypeLR[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
+
+__attribute__((section(".rodata.gText_ButtonTypeLEqualsA"), aligned(1))) const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L{EMOJI_EQUALS}A");
+
+__attribute__((section(".rodata.gText_CallCantBeMadeHere"), aligned(1))) const u8 gText_CallCantBeMadeHere[] = _("ここでは　よびだすことが　できないようだ");
+
+__attribute__((section(".rodata.gText_TimeBoard"), aligned(1))) const u8 gText_TimeBoard[] = _("タイムボード");
+
+__attribute__((section(".rodata.gText_TimeCleared"), aligned(1))) const u8 gText_TimeCleared[] = _("クリアタイム");
+
+__attribute__((section(".rodata.gText_XMinYDotZSec"), aligned(1))) const u8 gText_XMinYDotZSec[] = _("{STR_VAR_1}ふん　{STR_VAR_2}びょう　{STR_VAR_3}");
+
+__attribute__((section(".rodata.gText_TrainerHill1F"), aligned(1))) const u8 gText_TrainerHill1F[] = _("1F");
+
+__attribute__((section(".rodata.gText_TrainerHill2F"), aligned(1))) const u8 gText_TrainerHill2F[] = _("2F");
+
+__attribute__((section(".rodata.gText_TrainerHill3F"), aligned(1))) const u8 gText_TrainerHill3F[] = _("3F");
+
+__attribute__((section(".rodata.gText_TrainerHill4F"), aligned(1))) const u8 gText_TrainerHill4F[] = _("4F");
+
+__attribute__((section(".rodata.gText_Peekaboo"), aligned(1))) const u8 gText_Peekaboo[] = _("いないいないばあー");
+
+__attribute__((section(".rodata.gText_IsThisTheCorrectTime"), aligned(1))) const u8 gText_IsThisTheCorrectTime[] = _("この　じかんで　よろしいですか？");
+
+__attribute__((section(".rodata.gText_Cancel4"), aligned(1))) const u8 gText_Cancel4[] = _("けってい");
+
+__attribute__((section(".rodata.gText_Confirm3"), aligned(1))) const u8 gText_Confirm3[] = _("もどる　");
+
+__attribute__((section(".rodata.gText_BronzeCard"), aligned(1))) const u8 gText_BronzeCard[] = _("ブロンズ");
+
+__attribute__((section(".rodata.gText_CopperCard"), aligned(1))) const u8 gText_CopperCard[] = _("カッパー");
+
+__attribute__((section(".rodata.gText_SilverCard"), aligned(1))) const u8 gText_SilverCard[] = _("シルバー");
+
+__attribute__((section(".rodata.gText_GoldCard"), aligned(1))) const u8 gText_GoldCard[] = _("ゴールド");

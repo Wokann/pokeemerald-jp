@@ -58,8 +58,6 @@ extern struct MatchCallState sMatchCallState;           // 0x0203CA4C
 extern struct BattleFrontierStreakInfo sBattleFrontierStreakInfo; // 0x0203CA54
 
 #define MATCH_CALL_UI_DATA __attribute__((section(".rodata.match_call_ui_data")))
-#define MATCH_CALL_LOGIC_DATA __attribute__((section(".rodata.match_call_logic_data")))
-#define MATCH_CALL_LOGIC_TEXT __attribute__((section(".rodata.match_call_logic_data"), aligned(1)))
 
 static const u16 sMatchCallWindow_Pal[] MATCH_CALL_UI_DATA = INCGFX_U16("graphics/pokenav/match_call/window.png", ".gbapal");
 static const u8 sMatchCallWindow_Gfx[] MATCH_CALL_UI_DATA = INCGFX_U8("graphics/pokenav/match_call/window.png", ".4bpp");
@@ -135,7 +133,7 @@ enum
 
 #define NUM_STRVARS_IN_MSG 3
 
-static bool32 (*const sMatchCallTaskFuncs[])(u8) MATCH_CALL_LOGIC_DATA =
+static bool32 (*const sMatchCallTaskFuncs[])(u8) __attribute__((section(".rodata.sMatchCallTaskFuncs"))) =
 {
     MatchCall_LoadGfx,
     MatchCall_DrawWindow,
@@ -147,7 +145,7 @@ static bool32 (*const sMatchCallTaskFuncs[])(u8) MATCH_CALL_LOGIC_DATA =
     MatchCall_EndCall,
 };
 
-static const struct WindowTemplate sMatchCallTextWindow MATCH_CALL_LOGIC_DATA =
+static const struct WindowTemplate sMatchCallTextWindow __attribute__((section(".rodata.sMatchCallTextWindow"))) =
 {
     .bg = 0,
     .tilemapLeft = 1,
@@ -158,14 +156,14 @@ static const struct WindowTemplate sMatchCallTextWindow MATCH_CALL_LOGIC_DATA =
     .baseBlock = 0x200,
 };
 
-static u8 *const sMatchCallTextStringVars[] MATCH_CALL_LOGIC_DATA =
+static u8 *const sMatchCallTextStringVars[] __attribute__((section(".rodata.sMatchCallTextStringVars"))) =
 {
     gStringVar1,
     gStringVar2,
     gStringVar3,
 };
 
-static void (*const sPopulateMatchCallStringVarFuncs[])(int, u8 *) MATCH_CALL_LOGIC_DATA =
+static void (*const sPopulateMatchCallStringVarFuncs[])(int, u8 *) __attribute__((section(".rodata.sPopulateMatchCallStringVarFuncs"))) =
 {
     [STR_TRAINER_NAME]     = PopulateTrainerName,
     [STR_MAP_NAME]         = PopulateMapName,
@@ -175,14 +173,14 @@ static void (*const sPopulateMatchCallStringVarFuncs[])(int, u8 *) MATCH_CALL_LO
     [STR_FRONTIER_STREAK]  = PopulateBattleFrontierStreak,
 };
 
-const u8 gText_Kira[] MATCH_CALL_LOGIC_TEXT = _("ナツ");
-const u8 gText_Amy[] MATCH_CALL_LOGIC_TEXT = _("クミ");
-const u8 gText_John[] MATCH_CALL_LOGIC_TEXT = _("ゲン");
-const u8 gText_Roy[] MATCH_CALL_LOGIC_TEXT = _("コウ");
-const u8 gText_Gabby[] MATCH_CALL_LOGIC_TEXT = _("マリ");
-const u8 gText_Anna[] MATCH_CALL_LOGIC_TEXT = _("ミホ");
 
-static const struct MultiTrainerMatchCallText sMultiTrainerMatchCallTexts[] MATCH_CALL_LOGIC_DATA =
+
+
+
+
+
+
+static const struct MultiTrainerMatchCallText sMultiTrainerMatchCallTexts[] __attribute__((section(".rodata.sMultiTrainerMatchCallTexts"))) =
 {
     { .trainerId = TRAINER_KIRA_AND_DAN_1, .text = gText_Kira },
     { .trainerId = TRAINER_AMY_AND_LIV_1,  .text = gText_Amy },
@@ -192,7 +190,7 @@ static const struct MultiTrainerMatchCallText sMultiTrainerMatchCallTexts[] MATC
     { .trainerId = TRAINER_ANNA_AND_MEG_1, .text = gText_Anna },
 };
 
-static const u8 *const sBattleFrontierFacilityNames[NUM_FRONTIER_FACILITIES] MATCH_CALL_LOGIC_DATA =
+static const u8 *const sBattleFrontierFacilityNames[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.sBattleFrontierFacilityNames"))) =
 {
     [FRONTIER_FACILITY_TOWER]   = gText_BattleTower,
     [FRONTIER_FACILITY_DOME]    = gText_BattleDome,
@@ -203,7 +201,7 @@ static const u8 *const sBattleFrontierFacilityNames[NUM_FRONTIER_FACILITIES] MAT
     [FRONTIER_FACILITY_PYRAMID] = gText_BattlePyramid,
 };
 
-static const u16 sBadgeFlags[NUM_BADGES] MATCH_CALL_LOGIC_DATA =
+static const u16 sBadgeFlags[NUM_BADGES] __attribute__((section(".rodata.sBadgeFlags"))) =
 {
     FLAG_BADGE01_GET,
     FLAG_BADGE02_GET,
@@ -215,7 +213,7 @@ static const u16 sBadgeFlags[NUM_BADGES] MATCH_CALL_LOGIC_DATA =
     FLAG_BADGE08_GET,
 };
 
-static const u8 *const sBirchDexRatingTexts[] MATCH_CALL_LOGIC_DATA =
+static const u8 *const sBirchDexRatingTexts[] __attribute__((section(".rodata.sBirchDexRatingTexts"))) =
 {
     gBirchDexRatingText_LessThan10,
     gBirchDexRatingText_LessThan20,

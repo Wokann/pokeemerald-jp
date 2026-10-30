@@ -7901,3 +7901,54 @@ $(C_BUILDDIR)/battle_arena.d: src/battle_arena.c Makefile | tools
 	$(SCANINC) -M $@ -I include -I "" $<
 
 -include $(C_BUILDDIR)/battle_arena.d
+
+# Shared C text owner and full header/source dependency chains.
+$(C_BUILDDIR)/field_region_map.d: src/field_region_map.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/field_region_map.d
+
+$(C_BUILDDIR)/field_region_map.o: Makefile
+
+$(C_BUILDDIR)/lilycove_lady.d: src/lilycove_lady.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/lilycove_lady.d
+
+$(C_BUILDDIR)/lilycove_lady.o: Makefile charmap.txt
+
+$(C_BUILDDIR)/option_menu.d: src/option_menu.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/option_menu.d
+
+$(C_BUILDDIR)/option_menu.o: Makefile
+
+$(C_BUILDDIR)/pokenav_match_call_list.d: src/pokenav_match_call_list.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/pokenav_match_call_list.d
+
+$(C_BUILDDIR)/pokenav_match_call_list.o: Makefile
+
+$(C_BUILDDIR)/trainer_hill.d: src/trainer_hill.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/trainer_hill.d
+
+$(C_BUILDDIR)/trainer_hill.o: Makefile
+
+$(C_BUILDDIR)/walda_phrase.d: src/walda_phrase.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/walda_phrase.d
+
+$(C_BUILDDIR)/walda_phrase.o: Makefile
+
+$(C_BUILDDIR)/wallclock.o: Makefile charmap.txt

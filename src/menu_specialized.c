@@ -34,7 +34,7 @@ extern const struct CompressedSpriteSheet gMonFrontPicTable[];
 extern EWRAM_DATA u8 sMailboxWindowIds[MAILBOXWIN_COUNT];
 extern EWRAM_DATA struct ListMenuItem *sMailboxList;
 
-const struct WindowTemplate sWindowTemplates_MailboxMenu[MAILBOXWIN_COUNT] =
+const struct WindowTemplate sWindowTemplates_MailboxMenu[MAILBOXWIN_COUNT] __attribute__((section(".rodata.sWindowTemplates_MailboxMenu"))) =
 {
     [MAILBOXWIN_TITLE] = {
         .bg = 0,
@@ -65,14 +65,14 @@ const struct WindowTemplate sWindowTemplates_MailboxMenu[MAILBOXWIN_COUNT] =
     }
 };
 
-const struct ScanlineEffectParams sConditionGraphScanline =
+const struct ScanlineEffectParams sConditionGraphScanline __attribute__((section(".rodata.sConditionGraphScanline"))) =
 {
     .dmaDest = &REG_WIN0H,
     .dmaControl = SCANLINE_EFFECT_DMACNT_32BIT,
     .initState = 1,
 };
 
-const u8 sConditionToLineLength[MAX_CONDITION + 1] =
+const u8 sConditionToLineLength[MAX_CONDITION + 1] __attribute__((section(".rodata.sConditionToLineLength"))) =
 {
     0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x09, 0x0A, 0x0A, 0x0B, 0x0B, 0x0C, 0x0C, 0x0D, 0x0D, 0x0D,
     0x0D, 0x0E, 0x0E, 0x0E, 0x0E, 0x0F, 0x0F, 0x0F, 0x0F, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x11,
@@ -93,7 +93,7 @@ const u8 sConditionToLineLength[MAX_CONDITION + 1] =
 };
 
 // JP window layouts differ from pokeemerald (width/baseBlock/left).
-const struct WindowTemplate sMoveRelearnerWindowTemplates[6] =
+const struct WindowTemplate sMoveRelearnerWindowTemplates[6] __attribute__((section(".rodata.sMoveRelearnerWindowTemplates"))) =
 {
     [RELEARNERWIN_DESC_BATTLE] = {
         .bg = 1,
@@ -143,7 +143,7 @@ const struct WindowTemplate sMoveRelearnerWindowTemplates[6] =
     DUMMY_WIN_TEMPLATE
 };
 
-const struct WindowTemplate sMoveRelearnerYesNoMenuTemplate =
+const struct WindowTemplate sMoveRelearnerYesNoMenuTemplate __attribute__((section(".rodata.sMoveRelearnerYesNoMenuTemplate"))) =
 {
     .bg = 0,
     .tilemapLeft = 22,
@@ -156,22 +156,22 @@ const struct WindowTemplate sMoveRelearnerYesNoMenuTemplate =
 
 // Move-relearner labels. JP strings carry an explicit '$' terminator (0xFF in
 // the ROM), so __() is used to avoid preproc appending a second 0xFF.
-const u8 gText_MoveRelearnerBattleMoves[] = __("たたかうわざ$");
-const u8 gText_MoveRelearnerContestMovesTitle[] = __("コンテストわざ$");
-const u8 gText_MoveRelearnerType[] = __("タイプ/$");
-const u8 gText_MoveRelearnerPP[] = __("PP/$");
-const u8 gText_MoveRelearnerPower[] = __("いりょく/$");
-const u8 gText_MoveRelearnerAccuracy[] = __("めいちゅう/$");
-const u8 gText_MoveRelearnerAppeal[] = __("アピール$");
+
+
+
+
+
+
+
 // 0x00 keeps the following sMoveRelearnerMovesListTemplate 2-byte aligned.
-const u8 gText_MoveRelearnerJam[] = {0x4A, 0x03, 0x37, 0x02, 0xFF, 0x00};
+
 
 // JP 0x081D200C: JP's move cursor callback only takes 2 args; the list
 // argument is unused on this build.
 void sub_081D200C(u32 chosenMove, bool8 onInit);
 
 // JP 0x085F7C80: geometry (item_X/upText_Y/fontId) differs from pokeemerald.
-const struct ListMenuTemplate sMoveRelearnerMovesListTemplate =
+const struct ListMenuTemplate sMoveRelearnerMovesListTemplate __attribute__((section(".rodata.sMoveRelearnerMovesListTemplate"))) =
 {
     .items = NULL,
     .moveCursorFunc = (void (*)(s32, bool8, struct ListMenu *))sub_081D200C,
@@ -195,7 +195,6 @@ const struct ListMenuTemplate sMoveRelearnerMovesListTemplate =
 static void SpriteCB_ConditionSparkle(struct Sprite *);
 
 #define MENU_SPECIALIZED_CONDITION_RESOURCES __attribute__((section(".rodata.menu_specialized_condition_resources")))
-#define MENU_SPECIALIZED_CONDITION_DATA __attribute__((section(".rodata.menu_specialized_condition_data")))
 
 static const u32 sConditionPokeball_Gfx[] MENU_SPECIALIZED_CONDITION_RESOURCES = INCGFX_U32("graphics/pokenav/condition/pokeball.png", ".4bpp");
 static const u32 sConditionPokeballPlaceholder_Gfx[] MENU_SPECIALIZED_CONDITION_RESOURCES = INCGFX_U32("graphics/pokenav/condition/pokeball_placeholder.png", ".4bpp");
@@ -203,46 +202,46 @@ static const u32 sConditionPokeballPlaceholder_Gfx[] MENU_SPECIALIZED_CONDITION_
 POKENAV_INTERFACE_DATA(sConditionSparkle_Gfx) static const u16 sConditionSparkle_Gfx[] = INCGFX_U16("graphics/pokenav/condition/sparkle.png", ".gbapal");
 POKENAV_INTERFACE_DATA(sConditionSparkle_Gfx) static const u32 sConditionSparkle_Pal[] = INCGFX_U32("graphics/pokenav/condition/sparkle.png", ".4bpp");
 
-const struct OamData sOam_ConditionMonPic MENU_SPECIALIZED_CONDITION_DATA =
+const struct OamData sOam_ConditionMonPic __attribute__((section(".rodata.sOam_ConditionMonPic"))) =
 {
     .shape = SPRITE_SHAPE(64x64),
     .size = SPRITE_SIZE(64x64),
     .priority = 1,
 };
 
-const struct OamData sOam_ConditionSelectionIcon MENU_SPECIALIZED_CONDITION_DATA =
+const struct OamData sOam_ConditionSelectionIcon __attribute__((section(".rodata.sOam_ConditionSelectionIcon"))) =
 {
     .shape = SPRITE_SHAPE(16x16),
     .size = SPRITE_SIZE(16x16),
     .priority = 2,
 };
 
-const union AnimCmd sAnim_ConditionSelectionIcon_Selected[] MENU_SPECIALIZED_CONDITION_DATA =
+const union AnimCmd sAnim_ConditionSelectionIcon_Selected[] __attribute__((section(".rodata.sAnim_ConditionSelectionIcon_Selected"))) =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd sAnim_ConditionSelectionIcon_Unselected[] MENU_SPECIALIZED_CONDITION_DATA =
+const union AnimCmd sAnim_ConditionSelectionIcon_Unselected[] __attribute__((section(".rodata.sAnim_ConditionSelectionIcon_Unselected"))) =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
 
-const union AnimCmd *const sAnims_ConditionSelectionIcon[] MENU_SPECIALIZED_CONDITION_DATA =
+const union AnimCmd *const sAnims_ConditionSelectionIcon[] __attribute__((section(".rodata.sAnims_ConditionSelectionIcon"))) =
 {
     sAnim_ConditionSelectionIcon_Selected,
     sAnim_ConditionSelectionIcon_Unselected,
 };
 
-const struct SpriteSheet sConditionMonPicSheetDescriptor MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteSheet sConditionMonPicSheetDescriptor __attribute__((section(".rodata.sConditionMonPicSheetDescriptor"))) =
 {
     .data = NULL,
     .size = 0x800,
     .tag = 100,
 };
 
-const struct SpriteTemplate sConditionMonPicTemplateDescriptor MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteTemplate sConditionMonPicTemplateDescriptor __attribute__((section(".rodata.sConditionMonPicTemplateDescriptor"))) =
 {
     .tileTag = 100,
     .paletteTag = 100,
@@ -253,13 +252,13 @@ const struct SpriteTemplate sConditionMonPicTemplateDescriptor MENU_SPECIALIZED_
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpritePalette sConditionMonPicPalDescriptor MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpritePalette sConditionMonPicPalDescriptor __attribute__((section(".rodata.sConditionMonPicPalDescriptor"))) =
 {
     .data = NULL,
     .tag = 100,
 };
 
-const struct SpriteSheet sConditionSelectionIconsSheets[] MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteSheet sConditionSelectionIconsSheets[] __attribute__((section(".rodata.sConditionSelectionIconsSheets"))) =
 {
     {sConditionPokeball_Gfx, 0x100, 101},
     {sConditionPokeballPlaceholder_Gfx, 0x20, 103},
@@ -267,14 +266,14 @@ const struct SpriteSheet sConditionSelectionIconsSheets[] MENU_SPECIALIZED_CONDI
     {},
 };
 
-const struct SpritePalette sConditionSelectionIconsPals[] MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpritePalette sConditionSelectionIconsPals[] __attribute__((section(".rodata.sConditionSelectionIconsPals"))) =
 {
     {gPokenavConditionCancel_Pal, 101},
     {gPokenavConditionCancel_Pal + 16, 102},
     {},
 };
 
-const struct SpriteTemplate sConditionSelectionIconsTemplate MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteTemplate sConditionSelectionIconsTemplate __attribute__((section(".rodata.sConditionSelectionIconsTemplate"))) =
 {
     .tileTag = 101,
     .paletteTag = 101,
@@ -285,26 +284,26 @@ const struct SpriteTemplate sConditionSelectionIconsTemplate MENU_SPECIALIZED_CO
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet sConditionSparkleSheetDescriptor MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteSheet sConditionSparkleSheetDescriptor __attribute__((section(".rodata.sConditionSparkleSheetDescriptor"))) =
 {
     .data = sConditionSparkle_Pal,
     .size = 0x380,
     .tag = 104,
 };
 
-const struct SpritePalette sConditionSparklePalDescriptor MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpritePalette sConditionSparklePalDescriptor __attribute__((section(".rodata.sConditionSparklePalDescriptor"))) =
 {
     .data = sConditionSparkle_Gfx,
     .tag = 104,
 };
 
-const struct OamData sOam_ConditionSparkle MENU_SPECIALIZED_CONDITION_DATA =
+const struct OamData sOam_ConditionSparkle __attribute__((section(".rodata.sOam_ConditionSparkle"))) =
 {
     .shape = SPRITE_SHAPE(16x16),
     .size = SPRITE_SIZE(16x16),
 };
 
-const union AnimCmd sAnim_ConditionSparkle[] MENU_SPECIALIZED_CONDITION_DATA =
+const union AnimCmd sAnim_ConditionSparkle[] __attribute__((section(".rodata.sAnim_ConditionSparkle"))) =
 {
     ANIMCMD_FRAME(0, 5), ANIMCMD_FRAME(4, 5),
     ANIMCMD_FRAME(8, 5), ANIMCMD_FRAME(12, 5),
@@ -312,7 +311,7 @@ const union AnimCmd sAnim_ConditionSparkle[] MENU_SPECIALIZED_CONDITION_DATA =
     ANIMCMD_FRAME(24, 5), ANIMCMD_END,
 };
 
-const union AnimCmd *const sAnims_ConditionSparkle[] MENU_SPECIALIZED_CONDITION_DATA =
+const union AnimCmd *const sAnims_ConditionSparkle[] __attribute__((section(".rodata.sAnims_ConditionSparkle"))) =
 {
     &sAnim_ConditionSparkle[0], &sAnim_ConditionSparkle[2],
     &sAnim_ConditionSparkle[4], &sAnim_ConditionSparkle[6],
@@ -320,7 +319,7 @@ const union AnimCmd *const sAnims_ConditionSparkle[] MENU_SPECIALIZED_CONDITION_
     &sAnim_ConditionSparkle[12],
 };
 
-const struct SpriteTemplate sSpriteTemplate_ConditionSparkle MENU_SPECIALIZED_CONDITION_DATA =
+const struct SpriteTemplate sSpriteTemplate_ConditionSparkle __attribute__((section(".rodata.sSpriteTemplate_ConditionSparkle"))) =
 {
     .tileTag = 104,
     .paletteTag = 104,
@@ -331,22 +330,22 @@ const struct SpriteTemplate sSpriteTemplate_ConditionSparkle MENU_SPECIALIZED_CO
     .callback = SpriteCB_ConditionSparkle,
 };
 
-const s16 sConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] MENU_SPECIALIZED_CONDITION_DATA =
+const s16 sConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] __attribute__((section(".rodata.sConditionSparkleCoords"))) =
 {
     {0, -35}, {20, -28}, {33, -10}, {33, 10}, {20, 28},
     {0, 35}, {-20, 28}, {-33, 10}, {-33, -10}, {-20, -28},
 };
 
-const u8 gText_MaxHP[] MENU_SPECIALIZED_CONDITION_DATA = _("さいだいHP");
-const u8 gText_Attack[] MENU_SPECIALIZED_CONDITION_DATA = _("こうげき");
-const u8 gText_Defense[] MENU_SPECIALIZED_CONDITION_DATA = _("ぼうぎょ");
-const u8 gText_Speed[] MENU_SPECIALIZED_CONDITION_DATA = _("すばやさ");
-const u8 gText_SpAtk[] MENU_SPECIALIZED_CONDITION_DATA = _("とくこう");
-const u8 gText_SpDef[] MENU_SPECIALIZED_CONDITION_DATA = _("とくぼう");
-const u8 gText_Plus[] MENU_SPECIALIZED_CONDITION_DATA = _("{PLUS}");
-const u8 gText_Dash[] MENU_SPECIALIZED_CONDITION_DATA = _("ー");
 
-const u8 *const sLvlUpStatStrings[] MENU_SPECIALIZED_CONDITION_DATA =
+
+
+
+
+
+
+
+
+const u8 *const sLvlUpStatStrings[] __attribute__((section(".rodata.sLvlUpStatStrings"))) =
 {
     gText_MaxHP, gText_Attack, gText_Defense,
     gText_SpAtk, gText_SpDef, gText_Speed,

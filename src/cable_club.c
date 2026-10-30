@@ -1,4 +1,5 @@
 #include "global.h"
+#include "strings.h"
 #include "task.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -35,7 +36,6 @@
 #define tTimer      data[4]
 #define tWindowId   data[5]
 
-#define CABLE_CLUB_LINK_DATA __attribute__((section(".rodata.cable_club_link_data")))
 
 
 static void PrintNumPlayersInLink(u16 windowId, u32 numPlayers);
@@ -67,12 +67,9 @@ extern const u8 gText_PleaseWaitForLink[];
 extern void sub_0809FDEC(void);
 
 // {B_COPY_VAR_1}にん　せつぞく$
-const u8 gText_NumPlayerLink[] CABLE_CLUB_LINK_DATA =
-{
-    0xFD, 0x02, 0x16, 0x2E, 0x00, 0x0E, 0x12, 0x40, 0x08, 0xFF,
-};
 
-static const struct WindowTemplate sWindowTemplate_LinkPlayerCount CABLE_CLUB_LINK_DATA =
+
+static const struct WindowTemplate sWindowTemplate_LinkPlayerCount __attribute__((section(".rodata.sWindowTemplate_LinkPlayerCount"))) =
 {
     .bg = 0,
     .tilemapLeft = 16,
@@ -83,17 +80,7 @@ static const struct WindowTemplate sWindowTemplate_LinkPlayerCount CABLE_CLUB_LI
     .baseBlock = 0x0146,
 };
 
-const u8 sTrainerCardColorNames[][5] CABLE_CLUB_LINK_DATA =
-{
-    // ブロンズ$
-    {0x98, 0x7B, 0x7E, 0x8E, 0xFF},
-    // カッパー$
-    {0x56, 0xA0, 0x9B, 0xAE, 0xFF},
-    // シルバー$
-    {0x5C, 0x79, 0x96, 0xAE, 0xFF},
-    // ゴールド$
-    {0x8B, 0xAE, 0x79, 0x95, 0xFF},
-};
+
 
 // JP uses card-star values 1-4. The original code indexes those values through
 // the final five bytes of the preceding window template, whose index 1 begins

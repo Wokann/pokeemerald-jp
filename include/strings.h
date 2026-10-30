@@ -3122,4 +3122,7 @@ extern const u8 gText_TellHimTheWords[];
 
 extern const u8 gText_MysteryGiftCancel2[];
 
+extern const u8 gText_MoveRelearnerType[];
+extern const u8 gText_Peekaboo[];
+
 #endif // GUARD_STRINGS_H
