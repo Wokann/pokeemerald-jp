@@ -787,15 +787,9 @@ JP_STRUCTURED_MAP_METADATA := $(JP_STRUCTURED_MAP_HEADERS) $(JP_STRUCTURED_MAP_C
 data/maps/%/header.inc data/maps/%/connections.inc &: data/maps/%/map.json tools/jp_map_metadata.py
 	python3 tools/jp_map_metadata.py $< $(@D)
 
-# Keep JP map and field data owners ordered after the tileset owner. State the
-# ordering directly so a changed map.json cannot race its generated metadata
-# during make -j.
+# Keep generated map metadata on its actual aggregate so changed map.json
+# files cannot race their generated inputs during parallel assembly.
 $(OBJ_DIR)/data/maps.o: $(JP_STRUCTURED_MAP_METADATA) $(JP_MAP_GROUP_AGGREGATES)
-$(OBJ_DIR)/data/fieldmap.o: data/fieldmap.inc
-$(OBJ_DIR)/data/metatile_behavior.o: data/metatile_behavior.inc graphics/misc/sTileBitAttributes.bin
-$(OBJ_DIR)/data/field_door.o: data/field_door.inc graphics/misc/sTileBitAttributes.bin \
-	graphics/misc/sDoorOpenAnimFrames.bin graphics/misc/sDoorCloseAnimFrames.bin \
-	graphics/misc/sBigDoorOpenAnimFrames.bin
 data/layouts/layouts.inc data/layouts/layouts_table.inc include/constants/layouts.h &: data/layouts/layouts.json tools/jp_generate_layouts.py tools/mapjson/mapjson
 	python3 tools/jp_generate_layouts.py
 
@@ -1258,7 +1252,7 @@ $(C_BUILDDIR)/link_rfu_2.o: src/link_rfu_2.c Makefile charmap.txt
 include sound/song_order.mk
 SONG_OBJS := $(patsubst sound/songs/midi/%.s,$(OBJ_DIR)/sound/songs/midi/%.o,$(SONG_SRCS))
 
-DATA_OBJS := $(OBJ_DIR)/data/event_scripts.o $(OBJ_DIR)/data/battle_anim_scripts.o $(OBJ_DIR)/data/battle_scripts_1.o $(OBJ_DIR)/data/field_effect_scripts.o $(OBJ_DIR)/data/battle_scripts_2.o $(OBJ_DIR)/data/battle_ai_scripts.o $(OBJ_DIR)/data/contest_ai_scripts.o $(OBJ_DIR)/data/mystery_event_script_cmd_table.o $(OBJ_DIR)/data/maps.o $(OBJ_DIR)/data/fieldmap.o $(OBJ_DIR)/data/metatile_behavior.o $(OBJ_DIR)/data/field_door.o $(OBJ_DIR)/data/map_events.o $(OBJ_DIR)/data/data_b2d_mid60.o  $(OBJ_DIR)/data/data_b2d_mid70.o $(OBJ_DIR)/data/mystery_gift.o $(OBJ_DIR)/data/sound_data.o $(OBJ_DIR)/data/rom_padding.o $(OBJ_DIR)/data/rom_tail.o $(OBJ_DIR)/data/multiboot_ereader.o $(OBJ_DIR)/data/multiboot_berry_glitch_fix.o
+DATA_OBJS := $(OBJ_DIR)/data/event_scripts.o $(OBJ_DIR)/data/battle_anim_scripts.o $(OBJ_DIR)/data/battle_scripts_1.o $(OBJ_DIR)/data/field_effect_scripts.o $(OBJ_DIR)/data/battle_scripts_2.o $(OBJ_DIR)/data/battle_ai_scripts.o $(OBJ_DIR)/data/contest_ai_scripts.o $(OBJ_DIR)/data/mystery_event_script_cmd_table.o $(OBJ_DIR)/data/maps.o $(OBJ_DIR)/data/map_events.o $(OBJ_DIR)/data/data_b2d_mid60.o  $(OBJ_DIR)/data/data_b2d_mid70.o $(OBJ_DIR)/data/mystery_gift.o $(OBJ_DIR)/data/sound_data.o $(OBJ_DIR)/data/rom_padding.o $(OBJ_DIR)/data/rom_tail.o $(OBJ_DIR)/data/multiboot_ereader.o $(OBJ_DIR)/data/multiboot_berry_glitch_fix.o
 
 OBJFILE := $(AS_OBJS) $(C_ASM_OBJS) $(C_OBJECTS) $(SONG_OBJS) $(DATA_OBJS)
 OBJFILE_REL := $(patsubst $(OBJ_DIR)/%,%,$(OBJFILE))
@@ -2158,23 +2152,6 @@ $(OBJ_DIR)/data/map_events.o: data/map_events.s baserom_jp.gba data/maps/events.
 $(OBJ_DIR)/data/maps.o: data/maps.s baserom_jp.gba
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/fieldmap.o: data/fieldmap.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/metatile_behavior.o: data/metatile_behavior.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/field_door.o: data/field_door.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-
-
-
-
 
 $(OBJ_DIR)/data/data_b2d_mid60.o: data/data_b2d_mid60.s baserom_jp.gba
 	@mkdir -p $(dir $@)
@@ -7331,3 +7308,251 @@ $(C_BUILDDIR)/tv.d: src/tv.c Makefile charmap.txt | tools
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/tv.d
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/littleroot.png.4bpp: graphics/door_anims/littleroot.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/birchs_lab.png.4bpp: graphics/door_anims/birchs_lab.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_light_roof.png.4bpp: graphics/door_anims/fallarbor_light_roof.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove.png.4bpp: graphics/door_anims/lilycove.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_wooden.png.4bpp: graphics/door_anims/lilycove_wooden.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/general.png.4bpp: graphics/door_anims/general.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_center.png.4bpp: graphics/door_anims/poke_center.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/gym.png.4bpp: graphics/door_anims/gym.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_mart.png.4bpp: graphics/door_anims/poke_mart.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_tan.png.4bpp: graphics/door_anims/rustboro_tan.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_gray.png.4bpp: graphics/door_anims/rustboro_gray.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/oldale.png.4bpp: graphics/door_anims/oldale.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_top.png.4bpp: graphics/door_anims/unused_top.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_bottom.png.4bpp: graphics/door_anims/unused_bottom.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mauville.png.4bpp: graphics/door_anims/mauville.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/verdanturf.png.4bpp: graphics/door_anims/verdanturf.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/slateport.png.4bpp: graphics/door_anims/slateport.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/dewford.png.4bpp: graphics/door_anims/dewford.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/contest.png.4bpp: graphics/door_anims/contest.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep.png.4bpp: graphics/door_anims/mossdeep.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis_peaked_roof.png.4bpp: graphics/door_anims/sootopolis_peaked_roof.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis.png.4bpp: graphics/door_anims/sootopolis.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pokemon_league.png.4bpp: graphics/door_anims/pokemon_league.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pacifidlog.png.4bpp: graphics/door_anims/pacifidlog.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/petalburg_gym.png.4bpp: graphics/door_anims/petalburg_gym.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cycling_road.png.4bpp: graphics/door_anims/cycling_road.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store.png.4bpp: graphics/door_anims/lilycove_dept_store.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/safari_zone.png.4bpp: graphics/door_anims/safari_zone.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep_space_center.png.4bpp: graphics/door_anims/mossdeep_space_center.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cable_club.png.4bpp: graphics/door_anims/cable_club.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship.png.4bpp: graphics/door_anims/abandoned_ship.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_dark_roof.png.4bpp: graphics/door_anims/fallarbor_dark_roof.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship_room.png.4bpp: graphics/door_anims/abandoned_ship_room.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store_elevator.png.4bpp: graphics/door_anims/lilycove_dept_store_elevator.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_old.png.4bpp: graphics/door_anims/battle_tower_old.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_elevator.png.4bpp: graphics/door_anims/battle_tower_elevator.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_battle_frontier.png.4bpp: graphics/door_anims/unused_battle_frontier.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome.png.4bpp: graphics/door_anims/battle_dome.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_factory.png.4bpp: graphics/door_anims/battle_factory.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower.png.4bpp: graphics/door_anims/battle_tower.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena.png.4bpp: graphics/door_anims/battle_arena.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena_lobby.png.4bpp: graphics/door_anims/battle_arena_lobby.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_lobby.png.4bpp: graphics/door_anims/battle_dome_lobby.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_palace_lobby.png.4bpp: graphics/door_anims/battle_palace_lobby.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent.png.4bpp: graphics/door_anims/battle_tent.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_corridor.png.4bpp: graphics/door_anims/battle_dome_corridor.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_multi_corridor.png_mwidth_2__mheight_4.4bpp: graphics/door_anims/battle_tower_multi_corridor.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier.png.4bpp: graphics/door_anims/battle_frontier.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier_sliding.png.4bpp: graphics/door_anims/battle_frontier_sliding.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_pre_battle_room.png.4bpp: graphics/door_anims/battle_dome_pre_battle_room.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent_interior.png.4bpp: graphics/door_anims/battle_tent_interior.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_lobby_elevator.png.4bpp: graphics/door_anims/trainer_hill_lobby_elevator.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_roof_elevator.png.4bpp: graphics/door_anims/trainer_hill_roof_elevator.png $(GFX)
+	@mkdir -p $(dir $@)
+	$(GFX) $< $@
+
+$(C_BUILDDIR)/fieldmap.o: src/fieldmap.c Makefile charmap.txt
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/fieldmap.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/fieldmap.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/fieldmap.gen.s
+
+$(C_BUILDDIR)/fieldmap.d: src/fieldmap.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/fieldmap.d
+
+$(C_BUILDDIR)/metatile_behavior.o: src/metatile_behavior.c Makefile charmap.txt
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/metatile_behavior.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/metatile_behavior.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/metatile_behavior.gen.s
+
+$(C_BUILDDIR)/metatile_behavior.d: src/metatile_behavior.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/metatile_behavior.d
+
+$(C_BUILDDIR)/field_door.o: src/field_door.c Makefile charmap.txt $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/littleroot.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/birchs_lab.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_light_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_wooden.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/general.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_mart.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_tan.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_gray.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/oldale.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_top.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_bottom.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mauville.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/verdanturf.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/slateport.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/dewford.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/contest.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis_peaked_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pokemon_league.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pacifidlog.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/petalburg_gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cycling_road.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/safari_zone.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep_space_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cable_club.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_dark_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_old.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_factory.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_palace_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_corridor.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_multi_corridor.png_mwidth_2__mheight_4.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier_sliding.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_pre_battle_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent_interior.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_lobby_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_roof_elevator.png.4bpp
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_door.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_door.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/field_door.gen.s
+
+$(C_BUILDDIR)/field_door.d: src/field_door.c Makefile charmap.txt | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/field_door.d

@@ -32,7 +32,8 @@ extern EWRAM_DATA struct Camera gCamera;
 extern EWRAM_DATA struct ConnectionFlags sMapConnectionFlags;
 extern EWRAM_DATA u32 sFiller;
 extern COMMON_DATA struct BackupMapLayout gBackupMapLayout;
-extern const struct ConnectionFlags sDummyConnectionFlags;
+static const struct ConnectionFlags sDummyConnectionFlags __attribute__((section(".rodata.fieldmap_constants"), aligned(1))) = {0};
+STATIC_ASSERT(sizeof(struct ConnectionFlags) == 4, MapConnectionFlagsJpCopyLayout);
 
 static void InitMapLayoutData(const struct MapHeader *mapHeader);
 static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height);
