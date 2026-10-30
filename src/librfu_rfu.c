@@ -563,6 +563,7 @@ __attribute__((naked)) u16 rfu_getRFUStatus(u8 *rfuState)
     );
 }
 
+// RFU multiboot name and checksum use the fixed IWRAM handoff offsets.
 __attribute__((naked)) void sub_082927D4(void)
 {
     __asm__(".syntax unified\n\t"
@@ -573,7 +574,7 @@ __attribute__((naked)) void sub_082927D4(void)
         "	b _082927EE\n\t"
         "	.align 2, 0\n\t"
         "_082927DC: .4byte gUnknown_890EED0\n\t"
-        "_082927E0: .4byte gUnknown_30000F0\n\t"
+        "_082927E0: .4byte 0x03000000 + 0xF0\n\t"
         "_082927E4:\n\t"
         "	ldrb r0, [r3]\n\t"
         "	adds r3, #1\n\t"
@@ -618,7 +619,7 @@ __attribute__((naked)) void sub_082927D4(void)
         "	movs r0, #0\n\t"
         "	b _08292846\n\t"
         "	.align 2, 0\n\t"
-        "_08292838: .4byte gUnknown_30000FA\n\t"
+        "_08292838: .4byte 0x03000000 + 0xFA\n\t"
         "_0829283C: .4byte gRfuLinkStatus\n\t"
         "_08292840: .4byte gUnknown_3007634\n\t"
         "_08292844:\n\t"

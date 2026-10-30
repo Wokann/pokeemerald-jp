@@ -7818,3 +7818,27 @@ $(C_BUILDDIR)/bg.d: src/bg.c Makefile | tools
 -include $(C_BUILDDIR)/bg.d
 
 $(C_BUILDDIR)/bg.o: src/bg.c include/bg.h Makefile
+
+$(C_BUILDDIR)/dma3_manager.d: src/dma3_manager.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/dma3_manager.d
+
+$(C_BUILDDIR)/dma3_manager.o: src/dma3_manager.c include/dma3.h Makefile
+
+$(C_BUILDDIR)/gpu_regs.d: src/gpu_regs.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/gpu_regs.d
+
+$(C_BUILDDIR)/gpu_regs.o: src/gpu_regs.c include/gpu_regs.h Makefile
+
+$(C_BUILDDIR)/librfu_rfu.d: src/librfu_rfu.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/librfu_rfu.d
+
+$(C_BUILDDIR)/librfu_rfu.o: src/librfu_rfu.c include/librfu.h Makefile
