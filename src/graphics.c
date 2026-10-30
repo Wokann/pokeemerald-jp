@@ -2,6 +2,7 @@
 #include "text_window.h"
 #include "string_util.h"
 #include "constants/comparison_operators.h"
+#include "constants/rgb.h"
 
 #include "data/graphics/trainers.h"
 
@@ -1304,8 +1305,8 @@ BATTLE_ANIM_MASK_AND_BG_GFX const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U3
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_doubles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gHealthboxDoublesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_doubles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gHealthboxSafariGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_safari.png", ".4bpp.lz", "-mwidth 8 -mheight 8");
-BATTLE_ANIM_MASK_AND_BG_GFX const u32 gUnusedGfx_Shadow[] = INCBIN_U32("graphics/unused/shadow.png.4bpp.lz");
-BATTLE_ANIM_MASK_AND_BG_GFX const u32 gUnusedPal_Shadow[] = INCBIN_U32("graphics/unused/shadow.png.gbapal.lz");
+BATTLE_ANIM_MASK_AND_BG_GFX const u32 gUnusedGfx_Shadow[] = INCGFX_U32("graphics/unused/shadow.png", ".4bpp.lz");
+BATTLE_ANIM_MASK_AND_BG_GFX const u32 gUnusedPal_Shadow[] = INCGFX_U32("graphics/unused/shadow.png", ".gbapal.lz");
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gBattleAnimSpriteGfx_LockOn[] = INCGFX_U32("graphics/battle_anims/sprites/lock_on.png", ".4bpp.lz");
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gBattleAnimSpritePal_LockOn[] = INCGFX_U32("graphics/battle_anims/sprites/lock_on.png", ".gbapal.lz");
 BATTLE_ANIM_MASK_AND_BG_GFX const u32 gBattleAnimSpriteGfx_OpeningEye[] = INCGFX_U32("graphics/battle_anims/sprites/opening_eye.png", ".4bpp.lz");
@@ -1563,28 +1564,46 @@ REGION_MAP_CITY_GRAPHICS(gRegionMapCityZoomText_Gfx) const u32 gRegionMapCityZoo
 
 #undef REGION_MAP_CITY_GRAPHICS
 
-// JP-only unused graphics retained in the original ROM. No pointers to these
-// resources exist anywhere in the ROM, so their original purpose is unknown.
+// JP-only unused menu graphics retained at their original ROM positions.
 #define UNUSED_JP_MENU_SPECIALIZED_PREFIX __attribute__((section(".rodata.unused_jp_menu_specialized_prefix")))
 #define UNUSED_JP_MENU_SPECIALIZED_MIDDLE __attribute__((section(".rodata.unused_jp_menu_specialized_middle")))
 
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal01[] = INCBIN_U16("graphics/unused/jp/menu_specialized/palette_01.gbapal");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles01[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_01.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal02[] = INCBIN_U16("graphics/unused/jp/menu_specialized/palette_02.gbapal");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles02[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_02.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal03[] = INCBIN_U16("graphics/unused/jp/menu_specialized/palette_03.gbapal");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles03[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_03.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal04[] = INCBIN_U16("graphics/unused/jp/menu_specialized/palette_04.gbapal");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles04[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_04.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal05[] = INCBIN_U16("graphics/unused/jp/menu_specialized/palette_05.gbapal");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles05[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_05.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles06[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_06.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles07[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_07.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles08[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_08.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles09[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_09.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles10[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_10.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles11[] = INCBIN_U32("graphics/unused/jp/menu_specialized/tiles_11.4bpp.lz");
-UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u8 sUnusedJpMenuSpecializedSpriteData[] = INCBIN_U8("graphics/unused/jp/menu_specialized/sprite_data.bin");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal01[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_01.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles01[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_01.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal02[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_02.pal", ".gbapal", "-num_colors 32");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles02[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_02.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal03[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_03.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles03[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_03.png", ".4bpp.lz");
+// JP retains bit 15 in three palette colors.
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal04[] =
+{
+    RGB(0, 28, 0) | 0x8000, RGB(31, 31, 31) | 0x8000, RGB(10, 10, 9), RGB(31, 18, 11),
+    RGB(31, 8, 4), RGB(22, 0, 0), RGB(24, 22, 31), RGB(13, 10, 27),
+    RGB(10, 8, 20), RGB(31, 21, 20), RGB(30, 13, 13), RGB(25, 9, 8),
+    RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+    RGB(30, 24, 6), RGB(31, 31, 31) | 0x8000, RGB(10, 10, 9), RGB(18, 31, 12),
+    RGB(4, 24, 13), RGB(9, 17, 7), RGB(30, 24, 6), RGB(31, 29, 12),
+    RGB(28, 18, 0), RGB(25, 25, 24), RGB(19, 19, 19), RGB(15, 15, 16),
+    RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+};
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles04[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_04.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u16 sUnusedJpMenuSpecializedPal05[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_05.pal", ".gbapal", "-num_colors 32");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles05[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_05.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles06[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_06.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles07[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_07.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles08[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_08.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles09[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_09.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles10[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_10.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_PREFIX static const u32 sUnusedJpMenuSpecializedTiles11[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_11.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u16 sUnusedJpMenuSpecializedPal06[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_06.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u16 sUnusedJpMenuSpecializedPal07[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_07.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u32 sUnusedJpMenuSpecializedTiles12[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_12.png", ".4bpp");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u16 sUnusedJpMenuSpecializedPal08[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_08.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u32 sUnusedJpMenuSpecializedTiles13[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_13.png", ".4bpp");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u32 sUnusedJpMenuSpecializedTiles14[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_14.png", ".4bpp.lz");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u16 sUnusedJpMenuSpecializedPal09[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_09.pal", ".gbapal");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u32 sUnusedJpMenuSpecializedTiles15[] = INCGFX_U32("graphics/unused/jp/menu_specialized/tiles_15.png", ".4bpp");
+UNUSED_JP_MENU_SPECIALIZED_MIDDLE static const u16 sUnusedJpMenuSpecializedPal10[] = INCGFX_U16("graphics/unused/jp/menu_specialized/palette_10.pal", ".gbapal");
 
 #include "data/graphics/rayquaza_scene.h"
 

@@ -63,7 +63,7 @@ static void AnimWaterPulseRing_Step(struct Sprite *);
 static void CreateWaterPulseRingBubbles(struct Sprite *sprite, int xDiff, int yDiff);
 
 // agbcc requires explicit lengths for INCBIN initializers.
-static const u8 sUnusedWater_Gfx[0x380] = INCBIN_U8("graphics/battle_anims/unused/water_gfx.4bpp");
+static const u8 sUnusedWater_Gfx[0x380] = INCGFX_U8("graphics/battle_anims/unused/water_gfx.png", ".4bpp");
 static const u8 sUnusedWater[0x1000] = INCBIN_U8("graphics/battle_anims/unused/water.bin");
 
 static const union AnimCmd sAnim_RainDrop[] =
