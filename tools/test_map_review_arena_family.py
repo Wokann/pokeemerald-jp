@@ -138,16 +138,23 @@ class ArenaFamilyProfileTests(unittest.TestCase):
         self.assertEqual(count, 27)
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file(), 'requires native artifacts')
-    def test_actual_arena_table_and_assembler_alias_match_all_seven_targets(self):
+    def test_actual_arena_typed_table_matches_all_seven_targets(self):
         symbols, _ = review.native_elf((ROOT / 'pokeemerald_jp.elf').read_bytes())
         targets = ('InitArenaChallenge', 'GetArenaData', 'SetArenaData', 'sub_081A56B4',
                    'SetArenaPrize', 'GiveArenaPrize', 'BufferArenaOpponentName')
         payload = struct.pack('<7I', *(next(iter(symbols[name])) | 1 for name in targets))
-        self.assertEqual(symbols['sArenaFunctions'], symbols['gUnknown_85DD7BC'])
+        self.assertNotIn('gUnknown_85DD7BC', symbols)
         at = next(iter(symbols['sArenaFunctions'])) - 0x08000000
         self.assertEqual((ROOT / 'baserom_jp.gba').read_bytes()[at:at + 28], payload)
-        source = (ROOT / 'src/battle_arena.c').read_text().split('const u8 gUnknown_85DD7BC[] = {', 1)[1].split('};', 1)[0]
-        self.assertEqual(bytes(int(v, 16) for v in re.findall(r'0x([0-9a-fA-F]{2})', source)), payload)
+        source = (ROOT / 'src/battle_arena.c').read_text()
+        self.assertNotIn('asm("sArenaFunctions =', source)
+        table = source.split('static void (*const sArenaFunctions[])(void) =', 1)[1].split('};', 1)[0]
+        selectors = ('BATTLE_ARENA_FUNC_INIT', 'BATTLE_ARENA_FUNC_GET_DATA',
+                     'BATTLE_ARENA_FUNC_SET_DATA', 'BATTLE_ARENA_FUNC_SAVE',
+                     'BATTLE_ARENA_FUNC_SET_PRIZE', 'BATTLE_ARENA_FUNC_GIVE_PRIZE',
+                     'BATTLE_ARENA_FUNC_GET_TRAINER_NAME')
+        self.assertEqual(re.findall(r'\[([A-Z_]+)\]\s*=\s*(\w+)', table),
+                         list(zip(selectors, targets)))
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file(), 'requires native artifacts')
     def test_intro_and_jp_battle_helper_keep_exact_rom_and_temp_two_omission(self):

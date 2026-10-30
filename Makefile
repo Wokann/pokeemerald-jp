@@ -7892,3 +7892,12 @@ $(C_BUILDDIR)/battle_factory.d: src/battle_factory.c Makefile | tools
 -include $(C_BUILDDIR)/battle_factory.d
 
 $(C_BUILDDIR)/battle_factory.o: src/battle_factory.c include/battle_factory.h Makefile
+
+# Complete Battle Arena header and signed-rating table dependencies.
+$(C_BUILDDIR)/battle_arena.o: Makefile
+
+$(C_BUILDDIR)/battle_arena.d: src/battle_arena.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_arena.d
