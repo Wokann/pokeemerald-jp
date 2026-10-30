@@ -37,8 +37,8 @@ extern u8 *sTilemapBuffer;
 #define BATTLE_RECORDS_DATA __attribute__((section(".rodata.battle_records_data"), aligned(1)))
 #define BATTLE_RECORDS_TEXT __attribute__((section(".rodata.battle_records_text"), aligned(1)))
 
-static const u32 sTrainerHillWindowTileset[] BATTLE_RECORDS_DATA = INCBIN_U32("graphics/trainer_hill/records_window.4bpp");
-static const u16 sTrainerHillWindowPalette[] BATTLE_RECORDS_DATA = INCBIN_U16("graphics/trainer_hill/records_window.gbapal");
+static const u32 sTrainerHillWindowTileset[] BATTLE_RECORDS_DATA = INCGFX_U32("graphics/trainer_hill/records_window.png", ".4bpp");
+static const u16 sTrainerHillWindowPalette[] BATTLE_RECORDS_DATA = INCGFX_U16("graphics/trainer_hill/records_window.png", ".gbapal");
 static const u32 sTrainerHillWindowTilemap[] BATTLE_RECORDS_DATA = INCBIN_U32("graphics/trainer_hill/records_window.bin");
 
 static const struct BgTemplate sTrainerHillRecordsBgTemplates[] BATTLE_RECORDS_DATA =

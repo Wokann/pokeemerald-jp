@@ -82,14 +82,29 @@ class BattleRecordsDataTests(unittest.TestCase):
             self.assertEqual(linker.count(owner), 1)
             positions.append(linker.index(owner))
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('rm -f $(JP_BATTLE_RECORDS_ASSETS)', make)
-        rule = make[make.rfind('$(C_BUILDDIR)/battle_records.o:'):]
-        self.assertIn('$(PREPROC) -i $< charmap.txt', rule)
-        self.assertIn('$(JP_BATTLE_RECORDS_ASSETS) graphics/trainer_hill/records_window.bin', rule)
-        for extension in ('.4bpp', '.gbapal'):
-            output = 'graphics/trainer_hill/records_window' + extension
-            self.assertIn(output, make)
-            self.assertTrue(run(['git', 'check-ignore', output], text=True).stdout.strip())
+        self.assertNotIn('JP_BATTLE_RECORDS_ASSETS', make)
+        for retired in ('graphics/trainer_hill/records_window.4bpp',
+                        'graphics/trainer_hill/records_window.gbapal',
+                        'graphics/trainer_hill/ereader.gbapal'):
+            self.assertFalse((ROOT / retired).exists(), retired)
+
+    @unittest.skipUnless(
+        all((ROOT / 'build/pokeemerald-jp/src' / (module + '.d')).is_file()
+            for module in ('battle_records', 'trainer_hill')),
+        'native build dependency generation required')
+    def test_generated_dependencies_preserve_sources_and_final_map_inputs(self):
+        for module, header in (('battle_records', 'include/battle_records.h'),
+                               ('trainer_hill', 'include/trainer_hill.h')):
+            deps = (ROOT / 'build/pokeemerald-jp/src' / (module + '.d')).read_text()
+            for dependency in ('include/global.h', 'include/gba/types.h', header):
+                self.assertIn(dependency, deps)
+            if module == 'battle_records':
+                self.assertIn('graphics/trainer_hill/records_window.bin', deps)
+                for extension in ('.4bpp', '.gbapal'):
+                    self.assertIn('build/pokeemerald-jp/incgfx/graphics/trainer_hill/records_window.png'
+                                  + extension + ':', deps)
+            else:
+                self.assertIn('build/pokeemerald-jp/incgfx/graphics/trainer_hill/ereader.pal.gbapal:', deps)
 
     @unittest.skipUnless((ROOT / 'baserom_jp.gba').exists(), 'JP ROM required')
     def test_all_native_resources_regenerate_the_exact_jp_bytes(self):
@@ -151,6 +166,16 @@ class BattleRecordsDataTests(unittest.TestCase):
                 actual = output.read_bytes()
                 self.assertEqual(actual, rom[first - 0x08000000:end - 0x08000000], section)
                 self.assertEqual(hashlib.sha256(actual).hexdigest(), digest)
+
+
+    @unittest.skipUnless((ROOT / 'baserom_jp.gba').exists(), 'JP ROM required')
+    def test_e_reader_palette_source_preserves_its_complete_native_span(self):
+        rom = (ROOT / 'baserom_jp.gba').read_bytes()
+        with tempfile.TemporaryDirectory(prefix='trainer-hill-e-reader-') as directory:
+            output = Path(directory) / 'ereader.gbapal'
+            run(['tools/gbagfx/gbagfx', ROOT / 'graphics/trainer_hill/ereader.pal', output])
+            self.assertEqual(len(output.read_bytes()), 32)
+            self.assertEqual(output.read_bytes(), rom[0x5FB8C0:0x5FB8E0])
 
 
 if __name__ == '__main__':

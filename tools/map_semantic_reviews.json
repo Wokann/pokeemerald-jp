@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "4ed7c0cc84efd918c0c6ddf5a3a6c6ca2d814677f65825d74f2ad4d0732474ca"
+            "makefile_sha256": "479cdf32ebf37852b25b1716e29ad658a2b999a4f12957b802063e28af65f47a"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "4ed7c0cc84efd918c0c6ddf5a3a6c6ca2d814677f65825d74f2ad4d0732474ca"
+          "sha256": "479cdf32ebf37852b25b1716e29ad658a2b999a4f12957b802063e28af65f47a"
         },
         {
           "path": "asm/macros.inc",
@@ -248297,7 +248297,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/berry_blender.c",
@@ -367096,7 +367096,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/cable_club.c",
@@ -381981,7 +381981,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -385518,7 +385518,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -389168,7 +389168,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -393065,7 +393065,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -396511,7 +396511,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -400094,7 +400094,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -405913,7 +405913,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -422229,7 +422229,7 @@
         {
           "path": "src/battle_records.c",
           "selector": "file",
-          "sha256": "8abe1b040b793d024b3fe6bfaa52e636a0e7db4fd916acd0472952f3f2aa6789"
+          "sha256": "a6810388931fec2c65468a85124fc9ce266204d4b29fb1fdacf94bdb33d7baa8"
         },
         {
           "path": "src/battle_setup.c",
@@ -422354,7 +422354,7 @@
         {
           "path": "src/trainer_hill.c",
           "selector": "file",
-          "sha256": "19bb4bd37e73135bf9c24a4b624ca72c0c852b8a9916a01187b4acf739ac3082"
+          "sha256": "9460c0d97911c1d0ba0025eaceb23168ad0c35811ad40692ff80577e3f8465c5"
         },
         {
           "path": "src/trainer_see.c",

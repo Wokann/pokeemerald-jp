@@ -1325,7 +1325,6 @@ clean: clean-tools
 	rm -f $(JP_GENERATED_HEAL_LOCATION_HEADERS)
 	rm -f $(JP_GENERATED_REGION_MAP_HEADERS)
 	rm -f $(JP_SLOT_MACHINE_INTERMEDIATES)
-	rm -f $(JP_BATTLE_RECORDS_ASSETS)
 	rm -f $(JP_MON_MARKINGS_ASSETS)
 	rm -f $(JP_USE_POKEBLOCK_ASSETS) $(JP_USE_POKEBLOCK_INTERMEDIATES)
 	rm -f $(JP_FLDEFF_MISC_ASSETS)
@@ -1847,9 +1846,9 @@ $(C_BUILDDIR)/pokenav_match_call_data.o: src/pokenav_match_call_data.c charmap.t
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_match_call_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/pokenav_match_call_data.gen.s
 
-$(C_BUILDDIR)/trainer_hill.o: src/trainer_hill.c src/data/battle_frontier/trainer_hill.h charmap.txt graphics/trainer_hill/ereader.gbapal $(wildcard graphics/trainer_hill/maps_jp/floor_?/*)
+$(C_BUILDDIR)/trainer_hill.o: src/trainer_hill.c Makefile charmap.txt src/data/battle_frontier/trainer_hill.h $(wildcard graphics/trainer_hill/maps_jp/floor_?/*)
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/trainer_hill.gen.s
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/trainer_hill.gen.s
 	@awk '/^\.Lfe[0-9]:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/trainer_hill.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/trainer_hill.gen.s
 
@@ -2304,9 +2303,6 @@ $(C_BUILDDIR)/slot_machine.o: src/slot_machine.c Makefile charmap.txt
 	@rm -f $(C_BUILDDIR)/slot_machine.gen.s
 
 
-JP_BATTLE_RECORDS_ASSETS := graphics/trainer_hill/records_window.4bpp \
-    graphics/trainer_hill/records_window.gbapal
-
 JP_MON_MARKINGS_MENU_ASSETS := graphics/interface/mon_markings_menu.png.gbapal \
     graphics/interface/mon_markings_menu.png.4bpp
 JP_MON_MARKINGS_COMBO_ASSETS := graphics/interface/mon_markings.png.gbapal \
@@ -2363,9 +2359,15 @@ $(C_BUILDDIR)/mon_markings.o: src/mon_markings.c charmap.txt $(JP_MON_MARKINGS_C
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mon_markings.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/mon_markings.gen.s
 
-$(C_BUILDDIR)/battle_records.o: src/battle_records.c charmap.txt $(JP_BATTLE_RECORDS_ASSETS) graphics/trainer_hill/records_window.bin
+$(C_BUILDDIR)/battle_records.d: src/battle_records.c Makefile | tools
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_records.gen.s
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_records.d
+
+$(C_BUILDDIR)/battle_records.o: src/battle_records.c Makefile charmap.txt graphics/trainer_hill/records_window.bin
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_records.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_records.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/battle_records.gen.s
 
@@ -7966,7 +7968,7 @@ $(C_BUILDDIR)/pokenav_match_call_list.o: Makefile
 
 $(C_BUILDDIR)/trainer_hill.d: src/trainer_hill.c Makefile | tools
 	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(C_BUILDDIR)/trainer_hill.d
 

@@ -151,7 +151,7 @@ static const u16 *const *const sPrizeListSets[] __attribute__((section(".rodata.
     sPrizeLists2
 };
 
-static const u16 sEReader_Pal[] __attribute__((section(".rodata.sEReader_Pal"))) = INCBIN_U16("graphics/trainer_hill/ereader.gbapal");
+static const u16 sEReader_Pal[] __attribute__((section(".rodata.sEReader_Pal"))) = INCGFX_U16("graphics/trainer_hill/ereader.pal", ".gbapal");
 static const u8 sRecordWinColors[] __attribute__((section(".rodata.sRecordWinColors"))) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 
 
