@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sprite.h"
 #include "task.h"
 #include "intro.h"
 #include "intro_credits_graphics.h"
@@ -6950,7 +6951,7 @@ __attribute__((naked)) void CreateWaterDrop(void)
         "_0816F7A4: .4byte SpriteCB_WaterDropFall + 1\n\t"
         "_0816F7A8: .4byte sSpriteTemplate_WaterDrop\n\t"
         "_0816F7AC: .4byte gSprites\n\t"
-        "_0816F7B0: .4byte gUnknown_20205C8\n\t"
+        "_0816F7B0: .4byte gSprites + 0x1c\n\t"
         "_0816F7B4: .4byte sub_0816F188 + 1\n\t"
         ".syntax divided\n\t"
     );

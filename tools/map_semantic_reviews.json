@@ -34714,7 +34714,7 @@
         {
           "path": "src/rayquaza_scene.c",
           "selector": "file",
-          "sha256": "01b40ad51f98014bee12555ba56febd28a90dcc7ba875431e07420a3255ca441"
+          "sha256": "0c18d62e076fbbee5e8c3b55ccbc43cfbc56f181635e770614f09e754f3acfbc"
         },
         {
           "path": "src/scrcmd.c",
@@ -45149,7 +45149,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "743e6fb38f722dcd6cfa74a2278145d95f54dcca3281394278c8c0c7f7050b32"
+            "makefile_sha256": "51620d35964d688729ff585c6d11068703776578091f3d67628aa2ac30b05505"
           }
         },
         {
@@ -45584,7 +45584,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "743e6fb38f722dcd6cfa74a2278145d95f54dcca3281394278c8c0c7f7050b32"
+          "sha256": "51620d35964d688729ff585c6d11068703776578091f3d67628aa2ac30b05505"
         },
         {
           "path": "asm/macros.inc",
@@ -212627,7 +212627,7 @@
         {
           "path": "src/roulette.c",
           "selector": "file",
-          "sha256": "f51ed958adea7cc7e5151998bc64e11f4ba5f3100619f57ed3cd5cad2e18d15b"
+          "sha256": "75dd38db532240993ccd842abff9ceb48f3b4a30eb660370f8e8f56c77e86568"
         },
         {
           "path": "src/scrcmd.c",
@@ -248287,7 +248287,7 @@
         {
           "path": "src/berry_blender.c",
           "selector": "file",
-          "sha256": "2c04f7f99803e33a5eaa23843e73909bb210eb27529c9f522a417c62e1e2e3cc"
+          "sha256": "931cb220c9ffdc724ebdca20182fbd8d49dd0f098914306e6a955d4a19dcf0ba"
         },
         {
           "path": "src/cable_club.c",

@@ -7758,3 +7758,22 @@ $(C_BUILDDIR)/secret_base.o \
 $(C_BUILDDIR)/shop.o \
 $(C_BUILDDIR)/start_menu.o \
 $(C_BUILDDIR)/task.o: include/task.h Makefile
+
+$(C_BUILDDIR)/sprite.d: src/sprite.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/sprite.d
+
+$(C_BUILDDIR)/use_pokeblock.d: src/use_pokeblock.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/use_pokeblock.d
+
+$(C_BUILDDIR)/berry_blender.o \
+$(C_BUILDDIR)/intro.o \
+$(C_BUILDDIR)/rayquaza_scene.o \
+$(C_BUILDDIR)/roulette.o \
+$(C_BUILDDIR)/sprite.o \
+$(C_BUILDDIR)/use_pokeblock.o: include/sprite.h Makefile

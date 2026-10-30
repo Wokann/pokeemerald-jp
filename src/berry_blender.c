@@ -7436,7 +7436,7 @@ __attribute__((naked)) void sub_080828A0(void)
         "_08082970: .4byte gSprites\n\t"
         "_08082974: .4byte gUnknown_2031F44\n\t"
         "_08082978: .4byte sSpriteTemplate_Particles\n\t"
-        "_0808297C: .4byte gUnknown_20205C8\n\t"
+        "_0808297C: .4byte gSprites + 0x1c\n\t"
         "_08082980: .4byte sub_08082858 + 1\n\t"
         ".syntax divided\n\t"
     );

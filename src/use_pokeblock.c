@@ -2566,7 +2566,7 @@ __attribute__((naked)) void sub_0816713C(void)
         "_081671C8: .4byte sSpritePalette_UpDown\n\t"
         "_081671CC: .4byte gUnknown_203B95C\n\t"
         "_081671D0: .4byte sUpDownCoordsOnGraph\n\t"
-        "_081671D4: .4byte gUnknown_20205C8\n\t"
+        "_081671D4: .4byte gSprites + 0x1c\n\t"
         "_081671D8: .4byte sSpriteTemplate_UpDown\n\t"
         "_081671DC: .4byte sub_081671E0 + 1\n\t"
         ".syntax divided\n\t"

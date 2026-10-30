@@ -8741,7 +8741,7 @@ __attribute__((naked)) void sub_081435E0(void)
         "	.align 2, 0\n\t"
         "_081436CC: .4byte gSprites\n\t"
         "_081436D0: .4byte gUnknown_203A854\n\t"
-        "_081436D4: .4byte gUnknown_20205B4\n\t"
+        "_081436D4: .4byte gSprites + 0x8\n\t"
         "_081436D8: .4byte 0x000003FF\n\t"
         "_081436DC: .4byte 0xFFFFFC00\n\t"
         ".syntax divided\n\t"

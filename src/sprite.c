@@ -267,28 +267,28 @@ const struct SpriteTemplate gDummySpriteTemplate SPRITE_DUMMY_DATA =
 
 extern const struct SpriteTemplate gDummySpriteTemplate;
 // iwram bss
-extern u16 sSpriteTileRangeTags[MAX_SPRITES];
-extern u16 sSpriteTileRanges[MAX_SPRITES][2];
-extern struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT];
-extern u16 sSpritePaletteTags[16];
+static u16 sSpriteTileRangeTags[MAX_SPRITES] __attribute__((section(".bss.sSpriteTileRangeTags"), used)) = {0};
+static u16 sSpriteTileRanges[MAX_SPRITES][2] __attribute__((section(".bss.sSpriteTileRanges"), used)) = {0};
+static struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT] __attribute__((section(".bss.sAffineAnimStates"), used)) = {0};
+static u16 sSpritePaletteTags[16] __attribute__((section(".bss.sSpritePaletteTags"), used)) = {0};
 
 // iwram common
-extern u32 gOamMatrixAllocBitmap;
-extern u8 gReservedSpritePaletteCount;
+u32 gOamMatrixAllocBitmap __attribute__((section(".bss.gOamMatrixAllocBitmap"), used)) = 0;
+u8 gReservedSpritePaletteCount __attribute__((section(".bss.gReservedSpritePaletteCount"), used)) = 0;
 
-extern struct Sprite gSprites[MAX_SPRITES + 1];
-extern u16 sSpritePriorities[MAX_SPRITES];
-extern u8 sSpriteOrder[MAX_SPRITES];
-extern bool8 sShouldProcessSpriteCopyRequests;
-extern u8 sSpriteCopyRequestCount;
-extern struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITES];
-extern u8 gOamLimit;
-extern u16 gReservedSpriteTileCount;
-extern u8 sSpriteTileAllocBitmap[128];
-extern s16 gSpriteCoordOffsetX;
-extern s16 gSpriteCoordOffsetY;
-extern struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT];
-extern bool8 gAffineAnimsDisabled;
+struct Sprite gSprites[MAX_SPRITES + 1] __attribute__((section(".bss.gSprites"), used)) = {0};
+static u16 sSpritePriorities[MAX_SPRITES] __attribute__((section(".bss.sSpritePriorities"), used)) = {0};
+static u8 sSpriteOrder[MAX_SPRITES] __attribute__((section(".bss.sSpriteOrder"), used)) = {0};
+static bool8 sShouldProcessSpriteCopyRequests __attribute__((section(".bss.sShouldProcessSpriteCopyRequests"), used)) = 0;
+static u8 sSpriteCopyRequestCount __attribute__((section(".bss.sSpriteCopyRequestCount"), used)) = 0;
+static struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS] __attribute__((section(".bss.sSpriteCopyRequests"), used)) = {0};
+u8 gOamLimit __attribute__((section(".bss.gOamLimit"), used)) = 0;
+u16 gReservedSpriteTileCount __attribute__((section(".bss.gReservedSpriteTileCount"), used)) = 0;
+static u8 sSpriteTileAllocBitmap[128] __attribute__((section(".bss.sSpriteTileAllocBitmap"), used)) = {0};
+s16 gSpriteCoordOffsetX __attribute__((section(".bss.gSpriteCoordOffsetX"), used)) = 0;
+s16 gSpriteCoordOffsetY __attribute__((section(".bss.gSpriteCoordOffsetY"), used)) = 0;
+struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] __attribute__((section(".bss.gOamMatrices"), used)) = {0};
+bool8 gAffineAnimsDisabled __attribute__((section(".bss.gAffineAnimsDisabled"), used)) = 0;
 
 void ResetSpriteData(void)
 {
