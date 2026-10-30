@@ -22,12 +22,10 @@ enum {
 
 extern const u8 *gRamScriptRetAddr;
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt; the C object's own
-// bss is not placed by the linker).
-extern IWRAM_DATA u8 sGlobalScriptContextStatus;
-extern IWRAM_DATA struct ScriptContext sGlobalScriptContext;
-extern IWRAM_DATA struct ScriptContext sImmediateScriptContext;
-extern IWRAM_DATA bool8 sLockFieldControls;
+static u8 sGlobalScriptContextStatus __attribute__((section(".bss.sGlobalScriptContextStatus"), used)) = 0;
+static struct ScriptContext sGlobalScriptContext __attribute__((section(".bss.sGlobalScriptContext"), used)) = {0};
+static struct ScriptContext sImmediateScriptContext __attribute__((section(".bss.sImmediateScriptContext"), used)) = {0};
+static bool8 sLockFieldControls __attribute__((section(".bss.sLockFieldControls"), used)) = 0;
 
 extern ScrCmdFunc gScriptCmdTable[];
 extern ScrCmdFunc gScriptCmdTableEnd[];

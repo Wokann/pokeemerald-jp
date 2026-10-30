@@ -1620,7 +1620,7 @@ $(C_BUILDDIR)/pokemon_summary_screen.o: src/pokemon_summary_screen.c Makefile ch
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokemon_summary_screen.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon_summary_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/pokemon_summary_screen.gen.s
-$(C_BUILDDIR)/graphics.o: src/graphics.c src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h src/data/text_window.h src/data/scrcmd_data.h \
+$(C_BUILDDIR)/graphics.o: src/graphics.c src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h src/data/text_window.h \
 	graphics/text_window/message_box_jp.4bpp \
 	graphics/interface/menu_info1.gbapal graphics/interface/menu_info2.gbapal graphics/interface/menu_info3.gbapal graphics/interface/menu_info.4bpp \
 	graphics/summary_screen/effect_battle.bin graphics/summary_screen/effect_contest.bin graphics/summary_screen/effect_cancel.bin \
@@ -7842,3 +7842,29 @@ $(C_BUILDDIR)/librfu_rfu.d: src/librfu_rfu.c Makefile | tools
 -include $(C_BUILDDIR)/librfu_rfu.d
 
 $(C_BUILDDIR)/librfu_rfu.o: src/librfu_rfu.c include/librfu.h Makefile
+
+$(C_BUILDDIR)/script.d: src/script.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/script.d
+
+$(C_BUILDDIR)/script.o: src/script.c include/script.h Makefile
+
+$(C_BUILDDIR)/mystery_event_script.d: src/mystery_event_script.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/mystery_event_script.d
+
+$(C_BUILDDIR)/mystery_event_script.o: src/mystery_event_script.c include/mystery_event_script.h Makefile
+
+$(C_BUILDDIR)/scrcmd.d: src/scrcmd.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/scrcmd.d
+
+$(C_BUILDDIR)/scrcmd.o: src/scrcmd.c include/script.h Makefile
+
+$(C_BUILDDIR)/graphics.o: charmap.txt Makefile

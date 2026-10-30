@@ -1696,13 +1696,6 @@ MESSAGE_BOX_PAL const u16 gMessageBox_Pal[] =
 
 // These script-command tables remain externally referenced by matched code in
 // scrcmd.c/script.c. Emit their typed data here to keep that codegen stable.
-#define SCRIPT_COMMAND_NULL_PTR __attribute__((section(".rodata.script_command_null_ptr"), aligned(4)))
-#define SCRIPT_COMMAND_CONDITION_TABLE __attribute__((section(".rodata.script_command_condition_table"), aligned(1)))
-#define SCRIPT_COMMAND_STRING_VARS __attribute__((section(".rodata.script_command_string_vars"), aligned(4)))
-#include "data/scrcmd_data.h"
-#undef SCRIPT_COMMAND_STRING_VARS
-#undef SCRIPT_COMMAND_CONDITION_TABLE
-#undef SCRIPT_COMMAND_NULL_PTR
 
 // JP ROM stores the General tiles before its palettes; retain that physical
 // order while keeping the US graphics.c ownership and symbol names.

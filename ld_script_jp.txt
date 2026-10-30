@@ -9715,9 +9715,9 @@ SECTIONS {
         src/graphics.o(.rodata.text_window_palettes);
         src/graphics.o(.rodata.message_box_pal);
         src/graphics.o(.rodata.text_window_frame_table);
-        src/graphics.o(.rodata.script_command_null_ptr);
-        src/graphics.o(.rodata.script_command_condition_table);
-        src/graphics.o(.rodata.script_command_string_vars);
+        src/scrcmd.o(.rodata.script_command_null_ptr);
+        src/scrcmd.o(.rodata.script_command_condition_table);
+        src/scrcmd.o(.rodata.script_command_string_vars);
         src/coord_event_weather.o(.rodata.coord_event_weather_data.sCoordEventWeatherFuncs);
         src/field_tasks.o(.rodata.field_tasks_data.sPerStepCallbacks);
         src/field_tasks.o(.rodata.field_tasks_data.sHalfSubmergedBridgeMetatileOffsets);

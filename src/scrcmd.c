@@ -60,16 +60,31 @@ extern const u8 *gStdScripts[];
 extern const u8 *gStdScripts_End[];
 
 
-// JP ROM/RAM data referenced by the handlers (bound in ld_script_jp.txt /
-// sym_*_jp.txt; the C object's own rodata is not placed by the linker).
-extern EWRAM_DATA u32 sAddressOffset;
-extern EWRAM_DATA u16 sPauseCounter;
-extern EWRAM_DATA u16 sMovingNpcId;
-extern EWRAM_DATA u16 sMovingNpcMapGroup;
-extern EWRAM_DATA u16 sMovingNpcMapNum;
-extern EWRAM_DATA u16 sFieldEffectScriptId;
-extern const u8 sScriptConditionTable[COMPARISON_OPERATORS_COUNT][3];
-extern u8 *const sScriptStringVars[];
+static u32 sAddressOffset __attribute__((section(".bss.sAddressOffset"), used)) = 0;
+static u16 sPauseCounter __attribute__((section(".bss.sPauseCounter"), used)) = 0;
+static u16 sMovingNpcId __attribute__((section(".bss.sMovingNpcId"), used)) = 0;
+static u16 sMovingNpcMapGroup __attribute__((section(".bss.sMovingNpcMapGroup"), used)) = 0;
+static u16 sMovingNpcMapNum __attribute__((section(".bss.sMovingNpcMapNum"), used)) = 0;
+static u16 sFieldEffectScriptId __attribute__((section(".bss.sFieldEffectScriptId"), used)) = 0;
+__attribute__((section(".rodata.script_command_null_ptr"), aligned(4), used)) void *const gNullScriptPtr = NULL;
+
+static __attribute__((section(".rodata.script_command_condition_table"), aligned(1), used)) const u8 sScriptConditionTable[COMPARISON_OPERATORS_COUNT][3] =
+{
+//                              <  =  >
+    [LESS_THAN] =              {1, 0, 0},
+    [EQUAL] =                  {0, 1, 0},
+    [GREATER_THAN] =           {0, 0, 1},
+    [LESS_THAN_OR_EQUAL] =     {1, 1, 0},
+    [GREATER_THAN_OR_EQUAL] =  {0, 1, 1},
+    [NOT_EQUAL] =              {1, 0, 1},
+};
+
+static __attribute__((section(".rodata.script_command_string_vars"), aligned(4), used)) u8 *const sScriptStringVars[] =
+{
+    gStringVar1,
+    gStringVar2,
+    gStringVar3,
+};
 
 // JP-only helpers called by the JP-specific handlers (symbols exist in the
 // JP ROM; declared here so the C compiles).
@@ -92,8 +107,8 @@ void sub_08097FB8(void);
 void sub_0808C9E4(u8 a);
 extern IWRAM_DATA u8 gApproachingTrainerId;
 extern IWRAM_DATA u8 gSelectedObjectEvent;
-extern EWRAM_DATA u32 gRamScriptRetAddr;
-extern IWRAM_DATA u8 sBrailleWindowId;
+const u8 *gRamScriptRetAddr __attribute__((section(".bss.gRamScriptRetAddr"), used)) = NULL;
+static u8 sBrailleWindowId __attribute__((section(".bss.sBrailleWindowId"), used)) = 0;
 
 static void CloseBrailleWindow(void);
 
@@ -2200,7 +2215,7 @@ bool8 ScrCmd_trywondercardscript(struct ScriptContext *ctx)
 
     if (script != NULL)
     {
-        gRamScriptRetAddr = (u32)ctx->scriptPtr;
+        gRamScriptRetAddr = ctx->scriptPtr;
         ScriptJump(ctx, script);
     }
     return FALSE;
