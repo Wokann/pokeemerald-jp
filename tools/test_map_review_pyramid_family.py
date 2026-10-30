@@ -116,10 +116,17 @@ class PyramidFamilyProfileTests(unittest.TestCase):
                    'UpdatePyramidLightRadius', 'ClearPyramidPartyHeldItems', 'SetPyramidFloorPalette',
                    'sub_081A95A0', 'RestorePyramidPlayerParty']
         expected = struct.pack('<18I', *(next(iter(symbols[name])) | 1 for name in targets))
-        at = next(iter(symbols['gUnknown_85DF718'])) - 0x08000000
+        at = next(iter(symbols['sBattlePyramidFunctions'])) - 0x08000000
         self.assertEqual(rom[at:at + 72], expected)
-        source = (ROOT / 'src/battle_pyramid.c').read_text().split('const u8 gUnknown_85DF718[] = {', 1)[1].split('};', 1)[0]
-        self.assertEqual(bytes(int(value, 16) for value in re.findall(r'0x([0-9a-fA-F]{2})', source)), expected)
+        source = (ROOT / 'src/battle_pyramid.c').read_text()
+        table = source.split('static void (*const sBattlePyramidFunctions[])(void)', 1)[1].split('};', 1)[0]
+        constants = (ROOT / 'include/constants/battle_pyramid.h').read_text()
+        selectors = {name: int(value) for name, value in re.findall(
+            r'^#define (BATTLE_PYRAMID_FUNC_\w+)\s+(\d+)', constants, re.M)}
+        entries = re.findall(r'\[(BATTLE_PYRAMID_FUNC_\w+)\]\s*=\s*(\w+)\s*,', table)
+        self.assertEqual(len(entries), 18)
+        self.assertEqual({selectors[name]: target for name, target in entries},
+                         dict(enumerate(targets)))
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file(), 'requires native artifacts')
     def test_generated_object_loader_points_to_actual_trainer_and_item_scripts(self):
