@@ -10524,15 +10524,15 @@ SECTIONS {
         src/graphics.o(.rodata.unused_pokenav_mon_frame_palette);
         src/use_pokeblock.o(.rodata.use_pokeblock_mon_frame_gfx);
         src/graphics.o(.rodata.use_pokeblock_graph_palette);
-        data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_palette);
+        src/graphics.o(.rodata.unused_pokenav_graph_alternate_palettes);
         src/graphics.o(.rodata.use_pokeblock_graph_graphics);
-        data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_graphics);
+        src/graphics.o(.rodata.unused_pokenav_condition_frame_corner);
         src/graphics.o(.rodata.unused_pokenav_condition_frame);
         src/graphics.o(.rodata.use_pokeblock_nature_window);
         src/graphics.o(.rodata.unused_pokenav_graph_palette);
         src/use_pokeblock.o(.rodata.use_pokeblock_graph_data_tilemap);
         src/graphics.o(.rodata.unused_pokenav_outline_graphics);
-        data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_data_tilemap);
+        src/graphics.o(.rodata.unused_pokenav_condition_graph_data);
         src/use_pokeblock.o(.rodata.use_pokeblock_static_data);
         src/battle_controller_wally.o(.rodata.wally_commands_data);
         src/player_pc.o(.rodata.player_pc_static_data);

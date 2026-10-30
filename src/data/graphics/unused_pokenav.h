@@ -106,6 +106,36 @@ const u16 gUnusedPokenavMonFrame_Pal[16] UNUSED_POKENAV_MON_FRAME_PALETTE =
 
 #undef UNUSED_POKENAV_MON_FRAME_PALETTE
 
+#define UNUSED_POKENAV_GRAPH_ALTERNATE_PALETTES __attribute__((section(".rodata.unused_pokenav_graph_alternate_palettes"), aligned(4)))
+
+const u16 gUnusedPokenavGraphAlternate_Pal[2][16] UNUSED_POKENAV_GRAPH_ALTERNATE_PALETTES =
+{
+    {
+        RGB(0, 0, 0), RGB(8, 25, 31), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(0, 17, 23), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(23, 27, 30),
+    },
+    {
+        RGB(0, 0, 0), RGB(31, 19, 18), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(23, 11, 10), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0),
+        RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(23, 27, 30),
+    },
+};
+
+#undef UNUSED_POKENAV_GRAPH_ALTERNATE_PALETTES
+
+#define UNUSED_POKENAV_CONDITION_FRAME_CORNER __attribute__((section(".rodata.unused_pokenav_condition_frame_corner"), aligned(4)))
+
+const u16 gUnusedPokenavConditionFrameCorner_Tilemap[2][2] UNUSED_POKENAV_CONDITION_FRAME_CORNER =
+{
+    {0x22F3, 0x22F4},
+    {0x22F7, 0x22F8},
+};
+
+#undef UNUSED_POKENAV_CONDITION_FRAME_CORNER
+
 #define UNUSED_POKENAV_CONDITION_FRAME __attribute__((section(".rodata.unused_pokenav_condition_frame"), aligned(4)))
 
 const u16 gUnusedPokenavConditionFrame_Tilemap[4][9] UNUSED_POKENAV_CONDITION_FRAME =
@@ -145,6 +175,23 @@ const u32 gUnusedPokenavOutline_Gfx[] UNUSED_POKENAV_OUTLINE_GRAPHICS = INCGFX_U
 const u32 gUnusedPokenavOutline_Tilemap[] UNUSED_POKENAV_OUTLINE_GRAPHICS = INCGFX_U32("graphics/pokenav/unused/outline.bin", ".lz");
 
 #undef UNUSED_POKENAV_OUTLINE_GRAPHICS
+
+#define UNUSED_POKENAV_CONDITION_GRAPH_DATA __attribute__((section(".rodata.unused_pokenav_condition_graph_data"), aligned(4)))
+
+const u16 gUnusedPokenavConditionGraph_Tilemap[6][12] UNUSED_POKENAV_CONDITION_GRAPH_DATA =
+{
+    {0x3281, 0x3281, 0x32A0, 0x32A1, 0x32A2, 0x32A3, 0x32A4, 0x32A5, 0x32A6, 0x32A7, 0x3281, 0x3281},
+    {0x3281, 0x3281, 0x32A8, 0x32A9, 0x32AA, 0x32AB, 0x32AC, 0x32AD, 0x32AE, 0x32AF, 0x3281, 0x3281},
+    {0x3281, 0x3281, 0x32B0, 0x32B1, 0x32B2, 0x32B3, 0x32B4, 0x32B5, 0x32B6, 0x32B7, 0x3281, 0x3281},
+    {0x3281, 0x3281, 0x32B8, 0x32B9, 0x32BA, 0x32BB, 0x32BC, 0x32BD, 0x32BE, 0x32BF, 0x3281, 0x3281},
+    {0x3281, 0x3281, 0x32C0, 0x32C1, 0x32C2, 0x32C3, 0x32C4, 0x32C5, 0x32C6, 0x32C7, 0x3281, 0x3281},
+    {0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281, 0x3281},
+};
+
+// JP retains this unused two-tile button without an associated palette load.
+const u16 gUnusedPokenavButton_Gfx[] UNUSED_POKENAV_CONDITION_GRAPH_DATA = INCGFX_U16("graphics/pokenav/unused/button.png", ".4bpp");
+
+#undef UNUSED_POKENAV_CONDITION_GRAPH_DATA
 
 #define UNUSED_POKENAV_INTERFACE_DATA(symbol) __attribute__((section(".rodata.pokenav_interface." #symbol)))
 

@@ -26,12 +26,20 @@ class UsePokeblockAssetTests(unittest.TestCase):
         self.assertEqual(nature[:3], ['JASC-PAL', '0100', '44'])
         self.assertEqual(len(nature[3:]), 11 * 4)
 
-    def test_only_confirmed_resources_leave_mid70(self):
-        source = (ROOT / 'data/data_b2d_mid70.s').read_text()
-        ranges = [(int(start, 0), int(size, 0)) for start, size in re.findall(
-            r'\.incbin\s+"baserom_jp\.gba",\s*(0x[0-9a-f]+),\s*(0x[0-9a-f]+)', source)]
-        self.assertEqual(ranges, [(0x5bfa6c, 0x40), (0x5c03c0, 8), (0x5c08c4, 0xd0)])
-        self.assertNotIn('.set ', source)
+    def test_all_confirmed_resources_retire_mid70(self):
+        self.assertFalse((ROOT / 'data/data_b2d_mid70.s').exists())
+        make = (ROOT / 'Makefile').read_text()
+        self.assertNotIn('data_b2d_mid70', make)
+        header = (ROOT / 'src/data/graphics/unused_pokenav.h').read_text()
+        for name, start, size in [
+            ('gUnusedPokenavConditionFrameCorner_Tilemap', 0x5c03c0, 8),
+            ('gUnusedPokenavConditionGraph_Tilemap', 0x5c08c4, 144),
+        ]:
+            body = re.search(name + r'\[[^=]+?=\s*(\{.*?\n\});', header, re.S).group(1)
+            words = [int(v, 16) for v in re.findall(r'0x([0-9A-Fa-f]+)', body)]
+            self.assertEqual(struct.pack('<' + str(len(words)) + 'H', *words),
+                             (ROOT / 'baserom_jp.gba').read_bytes()[start:start + size])
+        source = header
         caller = (ROOT / 'src/use_pokeblock.c').read_text()
         old_names = ['85BE99E', '85BEBC0', '85BF880', '85BF8C0', '85BF9A0',
                      '85BFA4C', '85BFAAC', '85C0230', '85C0410', '85C0488']
@@ -49,15 +57,15 @@ class UsePokeblockAssetTests(unittest.TestCase):
             'src/graphics.o(.rodata.unused_pokenav_mon_frame_palette)',
             'src/use_pokeblock.o(.rodata.use_pokeblock_mon_frame_gfx)',
             'src/graphics.o(.rodata.use_pokeblock_graph_palette)',
-            'data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_palette)',
+            'src/graphics.o(.rodata.unused_pokenav_graph_alternate_palettes)',
             'src/graphics.o(.rodata.use_pokeblock_graph_graphics)',
-            'data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_graphics)',
+            'src/graphics.o(.rodata.unused_pokenav_condition_frame_corner)',
             'src/graphics.o(.rodata.unused_pokenav_condition_frame)',
             'src/graphics.o(.rodata.use_pokeblock_nature_window)',
             'src/graphics.o(.rodata.unused_pokenav_graph_palette)',
             'src/use_pokeblock.o(.rodata.use_pokeblock_graph_data_tilemap)',
             'src/graphics.o(.rodata.unused_pokenav_outline_graphics)',
-            'data/data_b2d_mid70.o(.rodata.data_b2d_mid70_after_use_pokeblock_graph_data_tilemap)',
+            'src/graphics.o(.rodata.unused_pokenav_condition_graph_data)',
             'src/use_pokeblock.o(.rodata.use_pokeblock_static_data)',
         ]
         positions = []
@@ -83,7 +91,7 @@ class UsePokeblockAssetTests(unittest.TestCase):
     def test_unused_pokenav_family_has_separate_typed_owners(self):
         header = (ROOT / 'src/data/graphics/unused_pokenav.h').read_text()
         owned = re.findall(r'(?m)^const u(?:16|32) (gUnusedPokenav\w+)', header)
-        self.assertEqual(len(owned), 19)
+        self.assertEqual(len(owned), 23)
         self.assertNotIn('gUnusedPokenavBlueLight_Gfx', owned)
         self.assertIn('UNUSED_POKENAV_INTERFACE_DATA(gUnusedPokenavBlueLight_Gfx) const u32 gUnusedPokenavBlueLight_Gfx[]', header)
         self.assertNotIn('.set ', header)
@@ -115,9 +123,15 @@ class UsePokeblockAssetTests(unittest.TestCase):
                      for r, g, b, alpha in entries]
             self.assertEqual(struct.pack('<16H', *words), rom[start:start + 32], name)
 
+        body = re.search(r'gUnusedPokenavGraphAlternate_Pal\[2\]\[16\][^=]*=\s*\{(.*?)\n\};', header, re.S).group(1)
+        entries = re.findall(r'RGB\((\d+), (\d+), (\d+)\)', body)
+        self.assertEqual(len(entries), 32)
+        words = [int(r) | (int(g) << 5) | (int(b) << 10) for r, g, b in entries]
+        self.assertEqual(struct.pack('<32H', *words), rom[0x5bfa6c:0x5bfaac])
+
     @unittest.skipUnless(GFX.is_file() and (ROOT / 'baserom_jp.gba').is_file(),
                          'requires the local JP baserom and built gbagfx')
-    def test_unused_pokenav_editable_inputs_rebuild_all_eight_resources(self):
+    def test_unused_pokenav_editable_inputs_rebuild_all_nine_resources(self):
         assets = ROOT / 'graphics/pokenav/unused'
         rom = (ROOT / 'baserom_jp.gba').read_bytes()
         temp_root = ROOT / '.tmp/agent-work/tests'
@@ -129,6 +143,7 @@ class UsePokeblockAssetTests(unittest.TestCase):
                 ('toolbar', 0x5bf648, 160, None, False),
                 ('backdrop', 0x5bf7b8, 32, None, False),
                 ('outline', 0x5c054c, 528, 43, True),
+                ('button', 0x5c0954, 64, None, False),
             ]:
                 target = out / (name + '.4bpp')
                 flags = ['-num_tiles', str(crop)] if crop else []
@@ -150,7 +165,9 @@ class UsePokeblockAssetTests(unittest.TestCase):
                          'requires the local JP baserom and built gbagfx')
     def test_all_twelve_native_resources_rebuild_to_rom_bytes(self):
         rom = (ROOT / 'baserom_jp.gba').read_bytes()
-        with tempfile.TemporaryDirectory(prefix='jp-use-pokeblock-') as temp:
+        temp_root = ROOT / '.tmp/agent-work/tests'
+        temp_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='jp-use-pokeblock-', dir=temp_root) as temp:
             out = Path(temp)
 
             def convert(source, name, *options):
