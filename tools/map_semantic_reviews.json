@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "1d36431a83428e9e68f010703bc634d6e959133bbf1fb49c57ff8c37a5762df2"
+            "makefile_sha256": "06a1d88de0f1f8baebd5d4bcb2ec0b742ad715eea6e03b1a0b6ec6aafcc4fe78"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "1d36431a83428e9e68f010703bc634d6e959133bbf1fb49c57ff8c37a5762df2"
+          "sha256": "06a1d88de0f1f8baebd5d4bcb2ec0b742ad715eea6e03b1a0b6ec6aafcc4fe78"
         },
         {
           "path": "asm/macros.inc",
@@ -54507,7 +54507,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/tv.c",
@@ -61679,7 +61679,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -74302,7 +74302,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -89821,7 +89821,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -104935,7 +104935,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -116723,7 +116723,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -302175,7 +302175,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "data/scripts/trainer_battle.inc",
@@ -307794,7 +307794,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "src/scrcmd.c",
@@ -326801,7 +326801,7 @@
         {
           "path": "src/pokenav_match_call_data.c",
           "selector": "file",
-          "sha256": "dc5112bca9080438b1b5127d4cf5dee449489f679165c36f43eb679852b9d1e8"
+          "sha256": "35fc5a6c3b7ac06ba50bf2473b9eca3b61a86840110187872f6e41b0d8c96ad7"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
