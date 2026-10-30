@@ -142,7 +142,9 @@ class RegionMapGenerationTests(unittest.TestCase):
             if pointer not in owners:
                 self.assertEqual(pointer, position)
                 decoded = codec.verify_one(rom[pointer - 0x08000000:])
-                self.assertEqual(row['name'], decoded.source[:-1])
+                encoded = codec.preproc_bytes(row['name'] + '$')
+                self.assertEqual(encoded, rom[pointer - 0x08000000:
+                                              pointer - 0x08000000 + decoded.consumed])
                 owners[pointer] = (row['name_symbol'], row['name'])
                 position += decoded.consumed
             self.assertEqual((row['name_symbol'], row['name']), owners[pointer])
@@ -157,7 +159,9 @@ class RegionMapGenerationTests(unittest.TestCase):
                          'built graphics tool and JP ROM required')
     def test_all_15_native_assets_reencode_to_the_original_compressed_bytes(self):
         rom = (ROOT / 'baserom_jp.gba').read_bytes()
-        with tempfile.TemporaryDirectory(prefix='region-map-assets-') as directory:
+        temporary_root = ROOT / '.tmp/agent-work/tests'
+        temporary_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='region-map-assets-', dir=temporary_root) as directory:
             outputs = generate_assets(Path(directory))
             self.assertEqual(len(outputs), 15)
             for binary, start, end in outputs.values():
@@ -166,7 +170,9 @@ class RegionMapGenerationTests(unittest.TestCase):
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').exists(), 'linked JP ELF required')
     def test_fresh_json_and_native_assets_reproduce_the_complete_module_code_and_data(self):
         rom = (ROOT / 'baserom_jp.gba').read_bytes()
-        with tempfile.TemporaryDirectory(prefix='region-map-module-') as directory:
+        temporary_root = ROOT / '.tmp/agent-work/tests'
+        temporary_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='region-map-module-', dir=temporary_root) as directory:
             temporary = Path(directory)
             source = (ROOT / 'src/region_map.c').read_text()
             for generated, template in zip(GENERATED, TEMPLATES):

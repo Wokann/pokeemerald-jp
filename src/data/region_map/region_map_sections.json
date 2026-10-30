@@ -662,7 +662,7 @@
     },
     {
       "id": "MAPSEC_AQUA_HIDEOUT_OLD",
-      "name": "{STRING 0x08}だん　アジト",
+      "name": "{AQUA}だん　アジト",
       "x": 19,
       "y": 3,
       "width": 1,
