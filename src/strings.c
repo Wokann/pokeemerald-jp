@@ -26,7 +26,7 @@
 #define STRINGS_BERRY_CRUSH_TEXT __attribute__((section(".rodata.strings_berry_crush_text")))
 #define STRINGS_FRONTIER_PASS_TEXT __attribute__((section(".rodata.strings_frontier_pass_text"), aligned(1)))
 #define STRINGS_MYSTERY_EVENT_TEXT __attribute__((section(".rodata.strings_mystery_event_text"), aligned(1)))
-#define STRINGS_TRAINER_STATUS_TEXT __attribute__((section(".rodata.strings_trainer_status_text"), aligned(1)))
+#define STRINGS_TRAINER_STATUS_TEXT(name, alignment) __attribute__((section(".rodata.strings_trainer_status_text." #name), aligned(alignment)))
 #define STRINGS_INTERFACE_TEXT __attribute__((section(".rodata.strings_interface_text"), aligned(1)))
 #define STRINGS_COMMON __attribute__((section(".rodata.strings_common")))
 #define STRINGS_BIRCH_MENU __attribute__((section(".rodata.strings_birch_menu"), aligned(1)))
@@ -735,66 +735,66 @@ STRINGS_SHARED_MISC_TEXT const u8 gText_IcePunch48BP[] = _("れいとうパン�
 STRINGS_SHARED_MISC_TEXT const u8 gText_ThunderPunch48BP[] = _("かみなりパンチ　　48BP");
 STRINGS_SHARED_MISC_TEXT const u8 gText_FirePunch48BP[] = _("ほのおのパンチ　　48BP");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_PkmnFainted_FldPsn[] = _(
+STRINGS_TRAINER_STATUS_TEXT(gText_PkmnFainted_FldPsn, 1) const u8 gText_PkmnFainted_FldPsn[] = _(
     "{STR_VAR_1}は\n"
     "ちからつきた\p");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Marco[] = _("コウジ");
+STRINGS_TRAINER_STATUS_TEXT(gText_Marco, 1) const u8 gText_Marco[] = _("コウジ");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_TrainerCardName[] = _("なまえ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_TrainerCardIDNo[] = _("IDNo,");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_TrainerCardMoney[] = _("おこづかい");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_PokeDollar[] = _("¥"); // Unused
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_TrainerCardPokedex[] = _("ポケモンずかん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_EmptyString6[] = _("ひき"); // JP Trainer Card caught-Pokémon suffix.
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Colon2[] = _(":");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Points[] = _("てん"); // Unused
+STRINGS_TRAINER_STATUS_TEXT(gText_TrainerCardName, 1) const u8 gText_TrainerCardName[] = _("なまえ");
+STRINGS_TRAINER_STATUS_TEXT(gText_TrainerCardIDNo, 1) const u8 gText_TrainerCardIDNo[] = _("IDNo,");
+STRINGS_TRAINER_STATUS_TEXT(gText_TrainerCardMoney, 1) const u8 gText_TrainerCardMoney[] = _("おこづかい");
+STRINGS_TRAINER_STATUS_TEXT(gText_PokeDollar, 1) const u8 gText_PokeDollar[] = _("¥"); // Unused
+STRINGS_TRAINER_STATUS_TEXT(gText_TrainerCardPokedex, 1) const u8 gText_TrainerCardPokedex[] = _("ポケモンずかん");
+STRINGS_TRAINER_STATUS_TEXT(gText_EmptyString6, 1) const u8 gText_EmptyString6[] = _("ひき"); // JP Trainer Card caught-Pokémon suffix.
+STRINGS_TRAINER_STATUS_TEXT(gText_Colon2, 1) const u8 gText_Colon2[] = _(":");
+STRINGS_TRAINER_STATUS_TEXT(gText_Points, 1) const u8 gText_Points[] = _("てん"); // Unused
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_TrainerCardTime[] = _("プレイじかん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gJPText_BattlePoints[] = _("ゲームポイント"); // Unused
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Var1sTrainerCard[] = _("のトレーナーカード");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_HallOfFameDebut[] = _("はじめてのでんどういり　");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_LinkBattles[] = _("つうしんたいせん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_LinkCableBattles[] = _("ケーブルたいせん");
+STRINGS_TRAINER_STATUS_TEXT(gText_TrainerCardTime, 1) const u8 gText_TrainerCardTime[] = _("プレイじかん");
+STRINGS_TRAINER_STATUS_TEXT(gJPText_BattlePoints, 1) const u8 gJPText_BattlePoints[] = _("ゲームポイント"); // Unused
+STRINGS_TRAINER_STATUS_TEXT(gText_Var1sTrainerCard, 1) const u8 gText_Var1sTrainerCard[] = _("のトレーナーカード");
+STRINGS_TRAINER_STATUS_TEXT(gText_HallOfFameDebut, 1) const u8 gText_HallOfFameDebut[] = _("はじめてのでんどういり　");
+STRINGS_TRAINER_STATUS_TEXT(gText_LinkBattles, 1) const u8 gText_LinkBattles[] = _("つうしんたいせん");
+STRINGS_TRAINER_STATUS_TEXT(gText_LinkCableBattles, 1) const u8 gText_LinkCableBattles[] = _("ケーブルたいせん");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_WinsLosses[] = _("かち　　　　　まけ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_PokemonTrades[] = _("ポケモンつうしんこうかん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_UnionTradesAndBattles[] = _("ユニオンたいせんとこうかん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BerryCrush[] = _("きのみクラッシュ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_WaitingTrainerFinishReading[] = _(
+STRINGS_TRAINER_STATUS_TEXT(gText_WinsLosses, 1) const u8 gText_WinsLosses[] = _("かち　　　　　まけ");
+STRINGS_TRAINER_STATUS_TEXT(gText_PokemonTrades, 1) const u8 gText_PokemonTrades[] = _("ポケモンつうしんこうかん");
+STRINGS_TRAINER_STATUS_TEXT(gText_UnionTradesAndBattles, 1) const u8 gText_UnionTradesAndBattles[] = _("ユニオンたいせんとこうかん");
+STRINGS_TRAINER_STATUS_TEXT(gText_BerryCrush, 1) const u8 gText_BerryCrush[] = _("きのみクラッシュ");
+STRINGS_TRAINER_STATUS_TEXT(gText_WaitingTrainerFinishReading, 1) const u8 gText_WaitingTrainerFinishReading[] = _(
     "あいてが　カードを　みおわるのを\n"
     "まっています");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_PokeblocksWithFriends[] = _("ともだちと　つくった　ポロック");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_NumPokeblocks[] = _("{STR_VAR_1}{COLOR 2}{SHADOW 3}こ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_WonContestsWFriends[] = _("ともだちとコンテスト　ゆうしょう");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattlePtsWon[] = _("かちとった　バトルポイント");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_NumBP[] = _("{STR_VAR_1}{COLOR 2}{SHADOW 3}BP");
+STRINGS_TRAINER_STATUS_TEXT(gText_PokeblocksWithFriends, 1) const u8 gText_PokeblocksWithFriends[] = _("ともだちと　つくった　ポロック");
+STRINGS_TRAINER_STATUS_TEXT(gText_NumPokeblocks, 1) const u8 gText_NumPokeblocks[] = _("{STR_VAR_1}{COLOR 2}{SHADOW 3}こ");
+STRINGS_TRAINER_STATUS_TEXT(gText_WonContestsWFriends, 1) const u8 gText_WonContestsWFriends[] = _("ともだちとコンテスト　ゆうしょう");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattlePtsWon, 1) const u8 gText_BattlePtsWon[] = _("かちとった　バトルポイント");
+STRINGS_TRAINER_STATUS_TEXT(gText_NumBP, 1) const u8 gText_NumBP[] = _("{STR_VAR_1}{COLOR 2}{SHADOW 3}BP");
 
 // Japanese Trainer Cards combine this header with its two column labels.
-STRINGS_TRAINER_STATUS_TEXT const u8 gJPText_BattleTowerWinsStraightHeader[] = _("バトルタワー　　かち　　　　　　かちぬき");
+STRINGS_TRAINER_STATUS_TEXT(gJPText_BattleTowerWinsStraightHeader, 1) const u8 gJPText_BattleTowerWinsStraightHeader[] = _("バトルタワー　　かち　　　　　　かちぬき");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_WinsStraight[] = _("{STR_VAR_1}　　　　　　{STR_VAR_2}");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattleTower[] = _("バトルタワー");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattleDome[] = _("バトルドーム");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattlePalace[] = _("バトルパレス");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattleFactory[] = _("バトルファクトリー");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattleArena[] = _("バトルアリーナ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattlePike[] = _("バトルチューブ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_BattlePyramid[] = _("バトルピラミッド");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_FacilitySingle[] = _("　{STR_VAR_1}　シングル");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_FacilityDouble[] = _("{STR_VAR_1}　ダブル");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_FacilityMulti[] = _("　{STR_VAR_1}　マルチ");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_FacilityLink[] = _("　{STR_VAR_1}　つうしん");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Facility[] = _("{STR_VAR_1}");
+STRINGS_TRAINER_STATUS_TEXT(gText_WinsStraight, 1) const u8 gText_WinsStraight[] = _("{STR_VAR_1}　　　　　　{STR_VAR_2}");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattleTower, 1) const u8 gText_BattleTower[] = _("バトルタワー");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattleDome, 1) const u8 gText_BattleDome[] = _("バトルドーム");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattlePalace, 1) const u8 gText_BattlePalace[] = _("バトルパレス");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattleFactory, 1) const u8 gText_BattleFactory[] = _("バトルファクトリー");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattleArena, 1) const u8 gText_BattleArena[] = _("バトルアリーナ");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattlePike, 1) const u8 gText_BattlePike[] = _("バトルチューブ");
+STRINGS_TRAINER_STATUS_TEXT(gText_BattlePyramid, 1) const u8 gText_BattlePyramid[] = _("バトルピラミッド");
+STRINGS_TRAINER_STATUS_TEXT(gText_FacilitySingle, 4) const u8 gText_FacilitySingle[] = _("{STR_VAR_1}　シングル");
+STRINGS_TRAINER_STATUS_TEXT(gText_FacilityDouble, 1) const u8 gText_FacilityDouble[] = _("{STR_VAR_1}　ダブル");
+STRINGS_TRAINER_STATUS_TEXT(gText_FacilityMulti, 4) const u8 gText_FacilityMulti[] = _("{STR_VAR_1}　マルチ");
+STRINGS_TRAINER_STATUS_TEXT(gText_FacilityLink, 4) const u8 gText_FacilityLink[] = _("{STR_VAR_1}　つうしん");
+STRINGS_TRAINER_STATUS_TEXT(gText_Facility, 1) const u8 gText_Facility[] = _("{STR_VAR_1}");
 
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_Give[] = _("もたせるべき");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_NoNeed[] = _("もたせない");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_ColorLightShadowDarkGray[] = _("{COLOR 3}{SHADOW 2}");
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_ColorBlue[] = _("{COLOR 8}");
+STRINGS_TRAINER_STATUS_TEXT(gText_Give, 1) const u8 gText_Give[] = _("もたせるべき");
+STRINGS_TRAINER_STATUS_TEXT(gText_NoNeed, 1) const u8 gText_NoNeed[] = _("もたせない");
+STRINGS_TRAINER_STATUS_TEXT(gText_ColorLightShadowDarkGray, 1) const u8 gText_ColorLightShadowDarkGray[] = _("{COLOR 3}{SHADOW 2}");
+STRINGS_TRAINER_STATUS_TEXT(gText_ColorBlue, 1) const u8 gText_ColorBlue[] = _("{COLOR 8}");
 
 // The final 0xFF is the COLOR parameter and also the StringCopy terminator.
 // __() is required here so that charmap_jp does not append a second EOS.
-STRINGS_TRAINER_STATUS_TEXT const u8 gText_ColorTransparent[] = __("{HIGHLIGHT 0}{COLOR 255}");
+STRINGS_TRAINER_STATUS_TEXT(gText_ColorTransparent, 1) const u8 gText_ColorTransparent[] = __("{HIGHLIGHT 0}{COLOR 255}");
 
 STRINGS_CHAT_PROFILE_TEXT const u8 gText_Hiragana[] = _("ひらがな");
 STRINGS_CHAT_PROFILE_TEXT const u8 gText_Katakana[] = _("カタカナ");
@@ -2904,3 +2904,20 @@ const u8 gText_Floor7[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　7だ�
 const u8 gText_Peak[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　ちょうじょう");
 
 #undef STRINGS_START_MENU_FLOOR_TEXTS
+
+
+__attribute__((section(".rodata.frontier_record_text.gText_RecordsLv50"), aligned(4), used)) const u8 gText_RecordsLv50[] = _("　レベル50");
+
+__attribute__((section(".rodata.frontier_record_text.gText_RecordsOpenLevel"), aligned(4), used)) const u8 gText_RecordsOpenLevel[] = _("オープンレベル");
+
+__attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityWinStreak"), aligned(4), used)) const u8 gText_FrontierFacilityWinStreak[] = _("{STR_VAR_2}れんしょう");
+
+__attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityClearStreak"), aligned(4), used)) const u8 gText_FrontierFacilityClearStreak[] = _("{STR_VAR_2}れんぱ");
+
+__attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityRoomsCleared"), aligned(4), used)) const u8 gText_FrontierFacilityRoomsCleared[] = _("{STR_VAR_2}へや　とっぱ");
+
+__attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityKOsStreak"), aligned(4), used)) const u8 gText_FrontierFacilityKOsStreak[] = _("{STR_VAR_2}にんぬき");
+
+__attribute__((section(".rodata.frontier_record_text.gText_FrontierFacilityFloorsCleared"), aligned(4), used)) const u8 gText_FrontierFacilityFloorsCleared[] = _("{STR_VAR_2}だん　せいは");
+
+__attribute__((section(".rodata.frontier_record_text.gText_123Dot"), aligned(4), used)) const u8 gText_123Dot[][2] = {_("1"), _("2"), _("3")};

@@ -7868,3 +7868,11 @@ $(C_BUILDDIR)/scrcmd.d: src/scrcmd.c Makefile | tools
 $(C_BUILDDIR)/scrcmd.o: src/scrcmd.c include/script.h Makefile
 
 $(C_BUILDDIR)/graphics.o: charmap.txt Makefile
+
+$(C_BUILDDIR)/frontier_util.d: src/frontier_util.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/frontier_util.d
+
+$(C_BUILDDIR)/frontier_util.o: src/frontier_util.c include/frontier_util.h include/strings.h Makefile

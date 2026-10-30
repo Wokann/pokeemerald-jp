@@ -1373,7 +1373,8 @@ extern const u8 gText_Space[];
 extern const u8 gText_Space2[];
 extern const u8 gText_Are[];
 extern const u8 gText_Are2[];
-extern const u8 gText_123Dot[][3];
+// JP ranking labels contain one digit and EOS.
+extern const u8 gText_123Dot[][2];
 
 // Frontier util.
 extern const u8 gText_FacilitySingle[];

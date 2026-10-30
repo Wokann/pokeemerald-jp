@@ -1,9 +1,12 @@
 #include "global.h"
 #include "strings.h"
 #include "frontier_util.h"
+#include "constants/battle_frontier.h"
+#include "constants/event_objects.h"
+#include "constants/species.h"
+#include "constants/trainers.h"
 
 #define FRONTIER_UTIL_DATA __attribute__((section(".rodata.frontier_util_data")))
-#define FRONTIER_UTIL_DATA_LATE __attribute__((section(".rodata.frontier_util_data_late")))
 
 __attribute__((naked)) void CallFrontierUtilFunc()
 {
@@ -5012,7 +5015,7 @@ __attribute__((naked)) void AppendIfValid(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A3CE8: .4byte gUnknown_85DD48E\n\t"
+        "_081A3CE8: .4byte gFrontierBannedSpecies\n\t"
         "_081A3CEC: .4byte 0x0000FFFF\n\t"
         ".syntax divided\n\t"
     );
@@ -5193,7 +5196,7 @@ __attribute__((naked)) void sub_081A3CF0(void)
         "_081A3E44: .4byte gSpecialVar_Result\n\t"
         "_081A3E48: .4byte gStringVar1\n\t"
         "_081A3E4C: .4byte gSpecialVar_0x8004\n\t"
-        "_081A3E50: .4byte gUnknown_85DD48E\n\t"
+        "_081A3E50: .4byte gFrontierBannedSpecies\n\t"
         "_081A3E54: .4byte 0x0000FFFF\n\t"
         "_081A3E58: .4byte gText_Are\n\t"
         "_081A3E5C:\n\t"
@@ -5804,11 +5807,11 @@ __attribute__((naked)) void Print1PRecord(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A42DC: .4byte gRecordsWindowId\n\t"
-        "_081A42E0: .4byte gUnknown_85DD564\n\t"
+        "_081A42E0: .4byte gText_123Dot\n\t"
         "_081A42E4: .4byte 0x0000270F\n\t"
         "_081A42E8: .4byte gStringVar2\n\t"
         "_081A42EC: .4byte gStringVar4\n\t"
-        "_081A42F0: .4byte gUnknown_85DD53C\n\t"
+        "_081A42F0: .4byte sHallFacilityToRecordsText\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5933,11 +5936,11 @@ __attribute__((naked)) void FactoryPrintPrevOrCurrentStreak(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A43E0: .4byte gRecordsWindowId\n\t"
-        "_081A43E4: .4byte gUnknown_85DD564\n\t"
+        "_081A43E4: .4byte gText_123Dot\n\t"
         "_081A43E8: .4byte 0x0000270F\n\t"
         "_081A43EC: .4byte gStringVar2\n\t"
         "_081A43F0: .4byte gStringVar4\n\t"
-        "_081A43F4: .4byte gUnknown_85DD53C\n\t"
+        "_081A43F4: .4byte sHallFacilityToRecordsText\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6259,10 +6262,10 @@ __attribute__((naked)) void DomePrintPrevOrCurrentStreak(void)
         "	b _081A468C\n\t"
         "	.align 2, 0\n\t"
         "_081A464C: .4byte gStringVar1\n\t"
-        "_081A4650: .4byte gUnknown_85DD4A4\n\t"
+        "_081A4650: .4byte sRecordsWindowChallengeTexts\n\t"
         "_081A4654: .4byte gStringVar4\n\t"
         "_081A4658: .4byte gRecordsWindowId\n\t"
-        "_081A465C: .4byte gUnknown_85DD504\n\t"
+        "_081A465C: .4byte sLevelModeText\n\t"
         "_081A4660: .4byte gSaveBlock2Ptr\n\t"
         "_081A4664: .4byte 0x00000EE8\n\t"
         "_081A4668:\n\t"
@@ -6605,7 +6608,7 @@ __attribute__((naked)) void PrintHyphens(void)
         "	.align 2, 0\n\t"
         "_081A48EC: .4byte 0x000040CF\n\t"
         "_081A48F0: .4byte gTrainers\n\t"
-        "_081A48F4: .4byte gUnknown_85DD56A\n\t"
+        "_081A48F4: .4byte sFrontierBrainTrainerIds\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6647,7 +6650,7 @@ __attribute__((naked)) void sub_081A48F8(void)
         "	.align 2, 0\n\t"
         "_081A4938: .4byte 0x000040CF\n\t"
         "_081A493C: .4byte gTrainers\n\t"
-        "_081A4940: .4byte gUnknown_85DD56A\n\t"
+        "_081A4940: .4byte sFrontierBrainTrainerIds\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6703,7 +6706,7 @@ __attribute__((naked)) void CopyFrontierBrainTrainerName(u8 *dst)
         "	.align 2, 0\n\t"
         "_081A499C: .4byte 0x000040CF\n\t"
         "_081A49A0: .4byte gTrainers\n\t"
-        "_081A49A4: .4byte gUnknown_85DD56A\n\t"
+        "_081A49A4: .4byte sFrontierBrainTrainerIds\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6725,7 +6728,7 @@ __attribute__((naked)) bool8 IsFrontierBrainFemale()
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_081A49C0: .4byte 0x000040CF\n\t"
-        "_081A49C4: .4byte gUnknown_85DD47F\n\t"
+        "_081A49C4: .4byte sFrontierBrainObjEventGfx\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6750,7 +6753,7 @@ __attribute__((naked)) void SetFrontierBrainEventObjGfx_2(void)
         "	.align 2, 0\n\t"
         "_081A49E8: .4byte 0x000040CF\n\t"
         "_081A49EC: .4byte 0x00004010\n\t"
-        "_081A49F0: .4byte gUnknown_85DD47F\n\t"
+        "_081A49F0: .4byte sFrontierBrainObjEventGfx\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7058,7 +7061,7 @@ __attribute__((naked)) void SetFrontierBrainEventObjGfx(void)
         "_081A4C40: .4byte gTrainerBattleOpponent_A\n\t"
         "_081A4C44: .4byte 0x000003FE\n\t"
         "_081A4C48: .4byte 0x00004010\n\t"
-        "_081A4C4C: .4byte gUnknown_85DD47F\n\t"
+        "_081A4C4C: .4byte sFrontierBrainObjEventGfx\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7298,7 +7301,7 @@ __attribute__((naked)) void CopyFrontierBrainText(void)
         "	b _081A4E18\n\t"
         "	.align 2, 0\n\t"
         "_081A4DFC: .4byte gStringVar4\n\t"
-        "_081A4E00: .4byte gUnknown_85DD5E8\n\t"
+        "_081A4E00: .4byte sFrontierBrainPlayerLostTexts\n\t"
         "_081A4E04:\n\t"
         "	ldr r0, _081A4E20\n\t"
         "	ldr r2, _081A4E24\n\t"
@@ -7315,7 +7318,7 @@ __attribute__((naked)) void CopyFrontierBrainText(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081A4E20: .4byte gStringVar4\n\t"
-        "_081A4E24: .4byte gUnknown_85DD5F0\n\t"
+        "_081A4E24: .4byte sFrontierBrainPlayerWonTexts\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7479,48 +7482,120 @@ FRONTIER_UTIL_DATA const u8 gUnknown_85DD2E0[] = {
 };
 
 
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD47F[] = {
-    0x46, 0x01, 0x47, 0x00, 0x49, 0x00, 0x48, 0x01, 0x4A, 0x00, 0x4B, 0x01, 0xEA, 0x00, 0x00,
+static const u8 sFrontierBrainObjEventGfx[NUM_FRONTIER_FACILITIES][2] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainObjEventGfx"), aligned(1), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = {OBJ_EVENT_GFX_ANABEL,  TRUE},
+    [FRONTIER_FACILITY_DOME]    = {OBJ_EVENT_GFX_TUCKER,  FALSE},
+    [FRONTIER_FACILITY_PALACE]  = {OBJ_EVENT_GFX_SPENSER, FALSE},
+    [FRONTIER_FACILITY_ARENA]   = {OBJ_EVENT_GFX_GRETA,   TRUE},
+    [FRONTIER_FACILITY_FACTORY] = {OBJ_EVENT_GFX_NOLAND,  FALSE},
+    [FRONTIER_FACILITY_PIKE]    = {OBJ_EVENT_GFX_LUCY,    TRUE},
+    [FRONTIER_FACILITY_PYRAMID] = {OBJ_EVENT_GFX_BRANDON, FALSE},
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD48E[] = {
-    0x97, 0x00, 0x96, 0x00, 0xFA, 0x00, 0xF9, 0x00, 0xFB, 0x00, 0x94, 0x01, 0x95, 0x01, 0x96, 0x01,
-    0x99, 0x01, 0x9A, 0x01, 0xFF, 0xFF,
+
+const u16 gFrontierBannedSpecies[] __attribute__((section(".rodata.frontier_records_data.gFrontierBannedSpecies"), aligned(2), used)) =
+{
+    SPECIES_MEW, SPECIES_MEWTWO, SPECIES_HO_OH, SPECIES_LUGIA, SPECIES_CELEBI,
+    SPECIES_KYOGRE, SPECIES_GROUDON, SPECIES_RAYQUAZA, SPECIES_JIRACHI, SPECIES_DEOXYS, 0xFFFF
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD4A4[] = {
-    0x23, 0xC4, 0x5C, 0x08, 0x5C, 0xC4, 0x5C, 0x08, 0x23, 0xC4, 0x5C, 0x08, 0x64, 0xC4, 0x5C, 0x08,
-    0x23, 0xC4, 0x5C, 0x08, 0x6C, 0xC4, 0x5C, 0x08, 0x2A, 0xC4, 0x5C, 0x08, 0x5C, 0xC4, 0x5C, 0x08,
-    0x31, 0xC4, 0x5C, 0x08, 0x5C, 0xC4, 0x5C, 0x08, 0x42, 0xC4, 0x5C, 0x08, 0x7C, 0xC4, 0x5C, 0x08,
-    0x38, 0xC4, 0x5C, 0x08, 0x5C, 0xC4, 0x5C, 0x08, 0x4A, 0xC4, 0x5C, 0x08, 0x7C, 0xC4, 0x5C, 0x08,
-    0x52, 0xC4, 0x5C, 0x08, 0x7C, 0xC4, 0x5C, 0x08, 0x23, 0xC4, 0x5C, 0x08, 0x74, 0xC4, 0x5C, 0x08,
-    0x00, 0x7A, 0x99, 0x79, 0xA6, 0xA1, 0xFF, 0x00, 0x55, 0xAE, 0x9D, 0x7E, 0x7A, 0x99, 0x79, 0xFF,
+
+static const u8 *const sRecordsWindowChallengeTexts[][2] __attribute__((section(".rodata.frontier_records_data.sRecordsWindowChallengeTexts"), aligned(4), used)) =
+{
+    [RANKING_HALL_TOWER_SINGLES] = {gText_BattleTower,  gText_FacilitySingle},
+    [RANKING_HALL_TOWER_DOUBLES] = {gText_BattleTower,  gText_FacilityDouble},
+    [RANKING_HALL_TOWER_MULTIS]  = {gText_BattleTower,  gText_FacilityMulti},
+    [RANKING_HALL_DOME]          = {gText_BattleDome,    gText_FacilitySingle},
+    [RANKING_HALL_PALACE]        = {gText_BattlePalace,  gText_FacilitySingle},
+    [RANKING_HALL_ARENA]         = {gText_BattleArena,   gText_Facility},
+    [RANKING_HALL_FACTORY]       = {gText_BattleFactory, gText_FacilitySingle},
+    [RANKING_HALL_PIKE]          = {gText_BattlePike,    gText_Facility},
+    [RANKING_HALL_PYRAMID]       = {gText_BattlePyramid, gText_Facility},
+    [RANKING_HALL_TOWER_LINK]    = {gText_BattleTower,  gText_FacilityLink},
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD504[] = {
-    0xF4, 0xD4, 0x5D, 0x08, 0xFC, 0xD4, 0x5D, 0x08, 0xFD, 0x03, 0x2A, 0x2E, 0x0C, 0x36, 0x03, 0xFF,
-    0xFD, 0x03, 0x2A, 0x2E, 0x4B, 0xFF, 0x00, 0x00, 0xFD, 0x03, 0x1D, 0x24, 0x00, 0x14, 0x50, 0x4B,
-    0xFF, 0x00, 0x00, 0x00, 0xFD, 0x03, 0x16, 0x2E, 0x17, 0x07, 0xFF, 0x00, 0xFD, 0x03, 0x41, 0x2E,
-    0x00, 0x0E, 0x02, 0x1A, 0xFF, 0x00, 0x00, 0x00,
+
+static const u8 *const sLevelModeText[] __attribute__((section(".rodata.frontier_records_data.sLevelModeText"), aligned(4), used)) =
+{
+    [FRONTIER_LVL_50]   = gText_RecordsLv50,
+    [FRONTIER_LVL_OPEN] = gText_RecordsOpenLevel,
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD53C[] = {
-    0x0C, 0xD5, 0x5D, 0x08, 0x0C, 0xD5, 0x5D, 0x08, 0x0C, 0xD5, 0x5D, 0x08, 0x14, 0xD5, 0x5D, 0x08,
-    0x0C, 0xD5, 0x5D, 0x08, 0x28, 0xD5, 0x5D, 0x08, 0x0C, 0xD5, 0x5D, 0x08, 0x1C, 0xD5, 0x5D, 0x08,
-    0x30, 0xD5, 0x5D, 0x08, 0x0C, 0xD5, 0x5D, 0x08,
+
+static const u8 *const sHallFacilityToRecordsText[] __attribute__((section(".rodata.frontier_records_data.sHallFacilityToRecordsText"), aligned(4), used)) =
+{
+    [RANKING_HALL_TOWER_SINGLES] = gText_FrontierFacilityWinStreak,
+    [RANKING_HALL_TOWER_DOUBLES] = gText_FrontierFacilityWinStreak,
+    [RANKING_HALL_TOWER_MULTIS]  = gText_FrontierFacilityWinStreak,
+    [RANKING_HALL_DOME]          = gText_FrontierFacilityClearStreak,
+    [RANKING_HALL_PALACE]        = gText_FrontierFacilityWinStreak,
+    [RANKING_HALL_ARENA]         = gText_FrontierFacilityKOsStreak,
+    [RANKING_HALL_FACTORY]       = gText_FrontierFacilityWinStreak,
+    [RANKING_HALL_PIKE]          = gText_FrontierFacilityRoomsCleared,
+    [RANKING_HALL_PYRAMID]       = gText_FrontierFacilityFloorsCleared,
+    [RANKING_HALL_TOWER_LINK]    = gText_FrontierFacilityWinStreak,
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD564[] = {
-    0xA2, 0xFF, 0xA3, 0xFF, 0xA4, 0xFF,
+
+static const u16 sFrontierBrainTrainerIds[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainTrainerIds"), aligned(2), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = TRAINER_ANABEL,
+    [FRONTIER_FACILITY_DOME]    = TRAINER_TUCKER,
+    [FRONTIER_FACILITY_PALACE]  = TRAINER_SPENSER,
+    [FRONTIER_FACILITY_ARENA]   = TRAINER_GRETA,
+    [FRONTIER_FACILITY_FACTORY] = TRAINER_NOLAND,
+    [FRONTIER_FACILITY_PIKE]    = TRAINER_LUCY,
+    [FRONTIER_FACILITY_PYRAMID] = TRAINER_BRANDON,
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD56A[] = {
-    0x25, 0x03, 0x26, 0x03, 0x27, 0x03, 0x28, 0x03, 0x29, 0x03, 0x2A, 0x03, 0x2B, 0x03, 0x46, 0x6D,
-    0x27, 0x08, 0x67, 0x6D, 0x27, 0x08, 0x73, 0x6E, 0x27, 0x08, 0x2F, 0x6E, 0x27, 0x08, 0xC5, 0x6D,
-    0x27, 0x08, 0x11, 0x6E, 0x27, 0x08, 0xD4, 0x6E, 0x27, 0x08, 0x50, 0x6D, 0x27, 0x08, 0x8A, 0x6D,
-    0x27, 0x08, 0x97, 0x6E, 0x27, 0x08, 0x4B, 0x6E, 0x27, 0x08, 0xDD, 0x6D, 0x27, 0x08, 0x16, 0x6E,
-    0x27, 0x08, 0xF7, 0x6E, 0x27, 0x08, 0x58, 0x6D, 0x27, 0x08, 0x98, 0x6D, 0x27, 0x08, 0xA7, 0x6E,
-    0x27, 0x08, 0x59, 0x6E, 0x27, 0x08, 0xF3, 0x6D, 0x27, 0x08, 0x1B, 0x6E, 0x27, 0x08, 0x10, 0x6F,
-    0x27, 0x08, 0x5F, 0x6D, 0x27, 0x08, 0xB5, 0x6D, 0x27, 0x08, 0xC7, 0x6E, 0x27, 0x08, 0x67, 0x6E,
-    0x27, 0x08, 0x09, 0x6E, 0x27, 0x08, 0x20, 0x6E, 0x27, 0x08, 0x33, 0x6F, 0x27, 0x08,
+
+static const u8 *const sFrontierBrainPlayerLostSilverTexts[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerLostSilverTexts"), aligned(4), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = gText_AnabelWonSilver,
+    [FRONTIER_FACILITY_DOME]    = gText_TuckerWonSilver,
+    [FRONTIER_FACILITY_PALACE]  = gText_SpenserWonSilver,
+    [FRONTIER_FACILITY_ARENA]   = gText_GretaWonSilver,
+    [FRONTIER_FACILITY_FACTORY] = gText_NolandWonSilver,
+    [FRONTIER_FACILITY_PIKE]    = gText_LucyWonSilver,
+    [FRONTIER_FACILITY_PYRAMID] = gText_BrandonWonSilver,
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD5E8[] = {
-    0x78, 0xD5, 0x5D, 0x08, 0xB0, 0xD5, 0x5D, 0x08,
+
+static const u8 *const sFrontierBrainPlayerWonSilverTexts[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerWonSilverTexts"), aligned(4), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = gText_AnabelDefeatSilver,
+    [FRONTIER_FACILITY_DOME]    = gText_TuckerDefeatSilver,
+    [FRONTIER_FACILITY_PALACE]  = gText_SpenserDefeatSilver,
+    [FRONTIER_FACILITY_ARENA]   = gText_GretaDefeatSilver,
+    [FRONTIER_FACILITY_FACTORY] = gText_NolandDefeatSilver,
+    [FRONTIER_FACILITY_PIKE]    = gText_LucyDefeatSilver,
+    [FRONTIER_FACILITY_PYRAMID] = gText_BrandonDefeatSilver,
 };
-FRONTIER_UTIL_DATA_LATE const u8 gUnknown_85DD5F0[] = {
-    0x94, 0xD5, 0x5D, 0x08, 0xCC, 0xD5, 0x5D, 0x08,
+
+static const u8 *const sFrontierBrainPlayerLostGoldTexts[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerLostGoldTexts"), aligned(4), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = gText_AnabelWonGold,
+    [FRONTIER_FACILITY_DOME]    = gText_TuckerWonGold,
+    [FRONTIER_FACILITY_PALACE]  = gText_SpenserWonGold,
+    [FRONTIER_FACILITY_ARENA]   = gText_GretaWonGold,
+    [FRONTIER_FACILITY_FACTORY] = gText_NolandWonGold,
+    [FRONTIER_FACILITY_PIKE]    = gText_LucyWonGold,
+    [FRONTIER_FACILITY_PYRAMID] = gText_BrandonWonGold,
+};
+
+static const u8 *const sFrontierBrainPlayerWonGoldTexts[NUM_FRONTIER_FACILITIES] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerWonGoldTexts"), aligned(4), used)) =
+{
+    [FRONTIER_FACILITY_TOWER]   = gText_AnabelDefeatGold,
+    [FRONTIER_FACILITY_DOME]    = gText_TuckerDefeatGold,
+    [FRONTIER_FACILITY_PALACE]  = gText_SpenserDefeatGold,
+    [FRONTIER_FACILITY_ARENA]   = gText_GretaDefeatGold,
+    [FRONTIER_FACILITY_FACTORY] = gText_NolandDefeatGold,
+    [FRONTIER_FACILITY_PIKE]    = gText_LucyDefeatGold,
+    [FRONTIER_FACILITY_PYRAMID] = gText_BrandonDefeatGold,
+};
+
+static const u8 *const *const sFrontierBrainPlayerLostTexts[] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerLostTexts"), aligned(4), used)) =
+{
+    sFrontierBrainPlayerLostSilverTexts,
+    sFrontierBrainPlayerLostGoldTexts,
+};
+
+static const u8 *const *const sFrontierBrainPlayerWonTexts[] __attribute__((section(".rodata.frontier_records_data.sFrontierBrainPlayerWonTexts"), aligned(4), used)) =
+{
+    sFrontierBrainPlayerWonSilverTexts,
+    sFrontierBrainPlayerWonGoldTexts,
 };
