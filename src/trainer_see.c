@@ -58,11 +58,9 @@ static bool8 WaitRevealBuriedTrainer(u8 taskId, struct Task *task, struct Object
 
 static void SpriteCB_TrainerIcons(struct Sprite *sprite);
 
-// JP icon graphics differ from the US PNG assets, so keep the byte-exact
-// JP variants under the corresponding field-effect asset path.
-TRAINER_SEE_DATA static const u32 sEmotion_ExclamationMarkGfx[] = INCBIN_U32("graphics/field_effects/pics/jp/emotion_exclamation.4bpp");
-TRAINER_SEE_DATA static const u32 sEmotion_QuestionMarkGfx[] = INCBIN_U32("graphics/field_effects/pics/jp/emotion_question.4bpp");
-TRAINER_SEE_DATA static const u32 sEmotion_HeartGfx[] = INCBIN_U32("graphics/field_effects/pics/jp/emotion_heart.4bpp");
+TRAINER_SEE_DATA static const u32 sEmotion_ExclamationMarkGfx[] = INCGFX_U32("graphics/field_effects/pics/emotion_exclamation.png", ".4bpp");
+TRAINER_SEE_DATA static const u32 sEmotion_QuestionMarkGfx[] = INCGFX_U32("graphics/field_effects/pics/emotion_question.png", ".4bpp");
+TRAINER_SEE_DATA static const u32 sEmotion_HeartGfx[] = INCGFX_U32("graphics/field_effects/pics/emotion_heart.png", ".4bpp");
 
 static u8 (*const sDirectionalApproachDistanceFuncs[])(struct ObjectEvent *trainerObj, s16 range, s16 x, s16 y) TRAINER_SEE_DATA =
 {
