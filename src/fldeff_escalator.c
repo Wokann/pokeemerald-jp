@@ -14,7 +14,7 @@ static void Task_DrawEscalator(u8 taskId);
 #define ESCALATOR_STAGES     3
 #define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
 
-#define ESCALATOR_DATA __attribute__((section(".rodata.fldeff_escalator_mid57b")))
+#define ESCALATOR_DATA __attribute__((section(".rodata.fldeff_escalator")))
 
 ESCALATOR_DATA const s16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES] = {
     METATILE_PokemonCenter_Escalator1F_Tile0_Frame2,

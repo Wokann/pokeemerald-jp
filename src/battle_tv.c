@@ -67,7 +67,7 @@ enum {
     FNT_OTHER,
 };
 
-#define BATTLE_TV_DATA __attribute__((section(".rodata.mid98_suffix_before_species_to_back_anim_set"), aligned(1)))
+#define BATTLE_TV_DATA __attribute__((section(".rodata.battle_tv_data"), aligned(1)))
 
 static const u16 sVariableDmgMoves[] BATTLE_TV_DATA =
 {

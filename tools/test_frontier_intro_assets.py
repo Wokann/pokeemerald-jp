@@ -31,7 +31,9 @@ class FrontierIntroAssetTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'const u(?:16|32) ', owner())), 26)
         self.assertEqual(len({path for name, path, extension in resources()}), 23)
         self.assertIn('sUnused0[] = {0x13F, 0x119, 0x113, 0x10E}', owner())
-        raw = (ROOT / 'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', (ROOT / 'ld_script_jp.txt').read_text())
+        raw = '\n'.join(path.read_text() for path in (ROOT / 'data').glob('*.s'))
         self.assertNotIn('gUnknown_8D85C74', raw)
         self.assertNotIn('data_rest2c_after_battle_environment_graphics', raw)
         self.assertIn('gIntro3Bg_Pal[16][16]', (ROOT / 'src/data/graphics/intro_scene.h').read_text())
@@ -60,12 +62,21 @@ class FrontierIntroAssetTests(unittest.TestCase):
 
     def test_generation_and_clean_cover_all_editable_resources(self):
         make = (ROOT / 'Makefile').read_text()
-        self.assertIn('$(C_BUILDDIR)/graphics.o: $(JP_FRONTIER_UI_ASSETS)', make)
-        clean = re.search(r'(?m)^clean: clean-tools\n((?:\t[^\n]*\n)+)', make).group(1)
-        self.assertIn('$(JP_FRONTIER_UI_ASSETS) $(JP_FRONTIER_UI_INTERMEDIATES)', clean)
+        deps = (ROOT / 'build/pokeemerald-jp/src/graphics.d').read_text()
+        self.assertIn('src/data/graphics/intro_scene.h', deps)
+        self.assertIn('rm -rf build $(ROM) $(ELF)', make)
         for name, path, extension in resources():
             self.assertTrue((ROOT / path).is_file(), path)
-            self.assertIn(path + extension, make)
+            target = 'build/pokeemerald-jp/incgfx/' + path + extension
+            self.assertIn(target + ':', deps)
+            if extension.endswith('.lz'):
+                self.assertIn('%.lz: % | tools\n\t$(GFX) $< $@', make)
+            else:
+                self.assertRegex(deps, r'(?m)^' + re.escape(target) + r': [^\n]+')
+            if extension.endswith('.lz') and extension != '.lz':
+                self.assertIn(target.removesuffix('.lz') + ': ' + path, deps)
+            else:
+                self.assertIn(target + ': ' + path, deps)
 
     @unittest.skipUnless(GFX.is_file() and NM and (ROOT / 'pokeemerald_jp.elf').is_file()
                          and (ROOT / 'baserom_jp.gba').is_file(), 'requires native JP artifacts and gbagfx')

@@ -30,7 +30,9 @@ class BattleEntryAssetTests(unittest.TestCase):
         self.assertEqual(len({p for n, p, e, f in resources()}), 68)
         self.assertNotIn('INCBIN_', owner())
         self.assertEqual(len(re.findall(r'const u32 gBattleEnvironment', (ROOT / HEADER).read_text())), 65)
-        raw = (ROOT / 'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', (ROOT / 'ld_script_jp.txt').read_text())
+        raw = '\n'.join(path.read_text() for path in (ROOT / 'data').glob('*.s'))
         for name in ('gBattleVSFrame_Gfx:', 'gBattleVSFrame_Pal:', 'gBattleVSFrame_Tilemap:', 'gVsLettersGfx:'):
             self.assertNotIn(name, raw)
         self.assertNotIn('gBattleAnimSpriteGfx_GlowyRedOrb:', raw)
@@ -59,8 +61,9 @@ class BattleEntryAssetTests(unittest.TestCase):
         self.assertEqual(linker.count('src/graphics.o(.rodata.battle_environment_graphics)'), 1)
         self.assertLess(linker.index('src/graphics.o(.rodata.battle_vs_graphics)'), linker.index('src/graphics.o(.rodata.battle_environment_graphics)'))
         self.assertLess(linker.index('src/graphics.o(.rodata.battle_environment_graphics)'), linker.index('src/graphics.o(.rodata.battle_frontier_graphics)'))
-        sheet = (ROOT / 'data/data_b2.s').read_text().split('sVsLettersSpriteSheet: @', 1)[1].split('\n\n', 1)[0]
-        self.assertIn('.4byte gVsLettersGfx', sheet)
+        sheet = re.search(r'static const struct CompressedSpriteSheet sVsLettersSpriteSheet[^=]*=\s*\{.*?\};',
+                          (ROOT / 'src/battle_bg.c').read_text(), re.S).group(0)
+        self.assertIn('gVsLettersGfx, 0x1000, TAG_VS_LETTERS', sheet)
         self.assertNotIn('.4byte 0x08D77BB0', sheet)
 
     @unittest.skipUnless(GFX.is_file() and NM and (ROOT / 'pokeemerald_jp.elf').is_file()

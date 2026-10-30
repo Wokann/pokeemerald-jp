@@ -91,7 +91,9 @@ class MailAssetsTests(unittest.TestCase):
     def test_build_clean_and_link_owners_cover_sources_without_absorbing_neighbors(self):
         make = (ROOT / 'Makefile').read_text()
         ld = (ROOT / 'ld_script_jp.txt').read_text()
-        rest = (ROOT / 'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', (ROOT / 'ld_script_jp.txt').read_text())
+        rest = '\n'.join(path.read_text() for path in (ROOT / 'data').glob('*.s'))
         self.assertIn('#include "data/graphics/mail.h"', (ROOT / 'src/graphics.c').read_text())
         self.assertIn('$(C_BUILDDIR)/graphics.o: src/data/graphics/mail.h $(JP_MAIL_ASSETS)', make)
         self.assertIn('rm -f $(JP_MAIL_ASSETS) $(JP_MAIL_INTERMEDIATES)', make)
@@ -104,11 +106,12 @@ class MailAssetsTests(unittest.TestCase):
             self.assertIn(path + extension, make)
         selectors = ['src/graphics.o(.rodata.roulette_graphics);',
                      'src/graphics.o(.rodata.mail_graphics);',
-                     'data/data_rest2c.o(.rodata.data_rest2c_after_mail_graphics);']
+                     'src/graphics.o(.rodata.rom_tail_unused);']
         self.assertEqual([ld.count(s) for s in selectors], [1, 1, 1])
         self.assertEqual(sorted(ld.index(s) for s in selectors), [ld.index(s) for s in selectors])
         self.assertIn('src/mail.o(.rodata.mail_data);', ld)
-        self.assertIn('0xDC09BC, 0x23F644', rest)
+        self.assertIn('FILL(0xFFFFFFFF);\n        . += 0x3f644;\n        FILL(0x00000000);', ld)
+        self.assertEqual((ROOT / 'pokeemerald_jp.gba').read_bytes()[0xDC09BC:0xE00000], b'\xff' * 0x3F644)
         self.assertNotIn('0xDBEAC0', rest)
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file()

@@ -21,7 +21,7 @@ struct MonIconSpriteTemplate
 static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *, s16, s16, u8);
 static void FreeAndDestroyMonIconSprite_(struct Sprite *sprite);
 
-#define POKEMON_ICON_DATA __attribute__((section(".rodata.pokemon_icon_mid57a")))
+#define POKEMON_ICON_DATA __attribute__((section(".rodata.pokemon_icon")))
 
 const u8 *const gMonIconTable[] POKEMON_ICON_DATA =
 {

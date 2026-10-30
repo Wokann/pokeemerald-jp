@@ -21,7 +21,7 @@ struct WordInfo
     s16 field1C; // retry counter
 };
 
-#define BARD_MUSIC_DATA __attribute__((section(".rodata.mid98_suffix_before_species_to_back_anim_set"), aligned(1)))
+#define BARD_MUSIC_DATA __attribute__((section(".rodata.bard_music_data"), aligned(1)))
 
 #include "data/bard_music/jp_word_voice.h"
 

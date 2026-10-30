@@ -987,7 +987,7 @@ SHOP_MENU_RESOURCES const u32 gShopMenuMoney_Gfx[] = INCGFX_U32("graphics/shop/m
 
 #undef SHOP_MENU_RESOURCES
 
-#define MON_ICON_PALETTES_DATA __attribute__((section(".rodata.mon_icon_palettes_mid57a")))
+#define MON_ICON_PALETTES_DATA __attribute__((section(".rodata.mon_icon_palettes")))
 
 MON_ICON_PALETTES_DATA const u16 gMonIconPalettes[][16] =
 {

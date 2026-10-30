@@ -36,7 +36,7 @@ static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *sprite);
 static void ArrangeBerryGfx(void *src, void *dest);
 static void LoadBerryGfx(u8 berryId);
 
-#define ITEM_MENU_ICONS_DATA __attribute__((section(".rodata.item_menu_icons_mid57a")))
+#define ITEM_MENU_ICONS_DATA __attribute__((section(".rodata.item_menu_icons")))
 
 ITEM_MENU_ICONS_DATA static const u16 sRotatingBall_Pal[16] = INCGFX_U16("graphics/bag/rotating_ball.png", ".gbapal");
 ITEM_MENU_ICONS_DATA static const u8 sRotatingBall_Gfx[0x80] = INCGFX_U8("graphics/bag/rotating_ball.png", ".4bpp");

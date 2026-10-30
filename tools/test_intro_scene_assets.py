@@ -26,7 +26,9 @@ class IntroSceneAssetTests(unittest.TestCase):
         linker=(ROOT/'ld_script_jp.txt').read_text()
         self.assertEqual(linker.count('src/graphics.o(.rodata.intro_scene_graphics)'),1)
         self.assertNotIn('data_rest2c_after_intro_scene_',linker)
-        raw=(ROOT/'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', (ROOT / 'ld_script_jp.txt').read_text())
+        raw = '\n'.join(path.read_text() for path in (ROOT / 'data').glob('*.s'))
         self.assertNotIn('gUnknown_8D85CB4',raw)
         self.assertNotIn('gUnknown_8D8CF26',raw)
         self.assertNotIn('gBattleAnimSpriteGfx_GlowyRedOrb:',raw)
@@ -49,13 +51,22 @@ class IntroSceneAssetTests(unittest.TestCase):
         self.assertNotRegex((ROOT/'ld_script_jp.txt').read_text(),r'(?m)^gUnknown_[0-9A-F]+ = gIntro\w+;')
 
     def test_generation_dependencies_cover_the_complete_header(self):
-        make=(ROOT/'Makefile').read_text()
-        self.assertIn('$(C_BUILDDIR)/graphics.o: '+HEADER+' $(JP_INTRO_SCENE_ASSETS)',make)
-        clean=re.search(r'(?m)^clean: clean-tools\n((?:\t[^\n]*\n)+)',make).group(1)
-        self.assertIn('$(JP_INTRO_SCENE_ASSETS) $(JP_INTRO_SCENE_INTERMEDIATES)',clean)
-        for name,path,extension in resources():
-            self.assertTrue((ROOT/path).is_file(),path)
-            self.assertIn(path+extension,make)
+        make = (ROOT / 'Makefile').read_text()
+        deps = (ROOT / 'build/pokeemerald-jp/src/graphics.d').read_text()
+        self.assertIn('src/data/graphics/intro_scene.h', deps)
+        self.assertIn('rm -rf build $(ROM) $(ELF)', make)
+        for name, path, extension in resources():
+            self.assertTrue((ROOT / path).is_file(), path)
+            target = 'build/pokeemerald-jp/incgfx/' + path + extension
+            self.assertIn(target + ':', deps)
+            if extension.endswith('.lz'):
+                self.assertIn('%.lz: % | tools\n\t$(GFX) $< $@', make)
+            else:
+                self.assertRegex(deps, r'(?m)^' + re.escape(target) + r': [^\n]+')
+            if extension.endswith('.lz') and extension != '.lz':
+                self.assertIn(target.removesuffix('.lz') + ': ' + path, deps)
+            else:
+                self.assertIn(target + ': ' + path, deps)
 
     @unittest.skipUnless(GFX.is_file() and NM and (ROOT/'pokeemerald_jp.elf').is_file()
                          and (ROOT/'baserom_jp.gba').is_file(),'requires native JP artifacts and gbagfx')

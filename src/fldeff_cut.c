@@ -67,7 +67,7 @@ extern u8 sTileCountFromPlayer_Y;
 extern bool8 sHyperCutTiles[CUT_HYPER_AREA];
 extern u8 *sCutGrassSpriteArrayPtr;
 
-#define FLDEFF_CUT_DATA __attribute__((section(".rodata.fldeff_cut_mid57a")))
+#define FLDEFF_CUT_DATA __attribute__((section(".rodata.fldeff_cut")))
 
 FLDEFF_CUT_DATA static const struct HyperCutterUnk sHyperCutStruct[] =
 {

@@ -140,9 +140,9 @@ enum {
 // All AI contestants use this trainer ID.
 #define CONTEST_AI_TRAINER_ID 0xFFFF
 
-#define CONTEST_DEFAULT_WINNERS_DATA __attribute__((section(".rodata.contest_mid57b_default_winners")))
-#define CONTEST_OPPONENTS_DATA __attribute__((section(".rodata.contest_mid57b_opponents")))
-#define CONTEST_POSTGAME_FILTER_DATA __attribute__((section(".rodata.contest_mid57b_postgame_filter")))
+#define CONTEST_DEFAULT_WINNERS_DATA __attribute__((section(".rodata.contest_default_winners")))
+#define CONTEST_OPPONENTS_DATA __attribute__((section(".rodata.contest_opponents")))
+#define CONTEST_POSTGAME_FILTER_DATA __attribute__((section(".rodata.contest_postgame_filter")))
 
 CONTEST_DEFAULT_WINNERS_DATA const struct ContestWinner gDefaultContestWinners[] = {
     [CONTEST_WINNER_HALL_1 - 1] = {

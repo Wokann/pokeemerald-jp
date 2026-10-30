@@ -1465,7 +1465,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -1891,7 +1891,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4720,7 +4720,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "src/tilesets.c",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -14511,7 +14511,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -17572,7 +17572,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -17597,7 +17597,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -20778,7 +20778,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20803,7 +20803,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -23999,7 +23999,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24024,7 +24024,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -26101,7 +26101,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26126,7 +26126,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -29398,7 +29398,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29423,7 +29423,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -32388,7 +32388,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32413,7 +32413,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -35246,7 +35246,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35271,7 +35271,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -37187,7 +37187,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37212,7 +37212,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -39434,7 +39434,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39459,7 +39459,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -41883,7 +41883,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41908,7 +41908,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -44442,7 +44442,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44467,7 +44467,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -47424,7 +47424,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47449,7 +47449,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -49647,7 +49647,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49672,7 +49672,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -53629,7 +53629,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/birch_pc.c",
@@ -54057,7 +54057,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -54082,7 +54082,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -61634,7 +61634,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -63231,7 +63231,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -63256,7 +63256,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -74257,7 +74257,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -76078,7 +76078,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76103,7 +76103,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -89771,7 +89771,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -91642,7 +91642,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -91667,7 +91667,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -104860,7 +104860,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/coord_event_weather.c",
@@ -107348,7 +107348,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -107373,7 +107373,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -116673,7 +116673,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -118011,7 +118011,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -118036,7 +118036,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -124807,7 +124807,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -125588,7 +125588,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -125613,7 +125613,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -132205,7 +132205,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_object_movement.c",
@@ -133487,7 +133487,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -133512,7 +133512,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -139773,7 +139773,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/heal_locations.h",
@@ -139863,7 +139863,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -140060,7 +140060,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -140085,7 +140085,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -147048,7 +147048,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -147656,7 +147656,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -147681,7 +147681,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -152202,7 +152202,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -152297,7 +152297,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -152643,7 +152643,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -152668,7 +152668,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -161829,7 +161829,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -161934,7 +161934,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -162248,7 +162248,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -162273,7 +162273,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -171625,7 +171625,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -171745,7 +171745,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -172307,7 +172307,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -172332,7 +172332,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -181223,7 +181223,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -181343,7 +181343,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -181905,7 +181905,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -181930,7 +181930,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -190256,7 +190256,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -190366,7 +190366,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -190685,7 +190685,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -190710,7 +190710,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -200542,7 +200542,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -200667,7 +200667,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/audit_map_label_alignment.py",
@@ -200903,7 +200903,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -200928,7 +200928,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -212552,7 +212552,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -212702,7 +212702,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -213245,7 +213245,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -213270,7 +213270,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -223677,7 +223677,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -223802,7 +223802,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "src/walda_phrase.c",
@@ -224022,7 +224022,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -224047,7 +224047,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -234544,7 +234544,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -234689,7 +234689,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -234912,7 +234912,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -234937,7 +234937,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -246920,7 +246920,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/contest_link_util.c",
@@ -247050,7 +247050,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -247297,7 +247297,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -247322,7 +247322,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -264862,7 +264862,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -265564,7 +265564,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -265589,7 +265589,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -266777,7 +266777,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -276088,7 +276088,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/heal_locations.h",
@@ -276233,7 +276233,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -276768,7 +276768,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -276793,7 +276793,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -286335,7 +286335,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/birch_pc.c",
@@ -286480,7 +286480,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -286751,7 +286751,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -286776,7 +286776,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -295057,7 +295057,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/cable_car.c",
@@ -295202,7 +295202,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -295425,7 +295425,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -295450,7 +295450,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -301331,12 +301331,12 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/braille_puzzles.c",
           "selector": "file",
-          "sha256": "65118895a0c1a47c58729348f2fc17b1bc46e656c332a5e0135a30ba65e67990"
+          "sha256": "2f29cd172a0a3fab426ebdf4b95dbd2ce66288063274f61c555cd870d3c7de28"
         },
         {
           "path": "src/event_data.c",
@@ -301376,7 +301376,7 @@
         {
           "path": "src/item_use.c",
           "selector": "file",
-          "sha256": "e58212bc6e95d4f907727a45cb1db6a7a31770893feaebd11aae1a1acfda5c24"
+          "sha256": "75693b14415a2574c98c7b9de7c361e268a100f7f80700610ca76d96980c1ca8"
         },
         {
           "path": "src/load_save.c",
@@ -301905,7 +301905,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -301930,7 +301930,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/secondary/meteor_falls/metatile_attributes.bin",
@@ -307699,7 +307699,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/coord_event_weather.c",
@@ -307764,7 +307764,7 @@
         {
           "path": "src/item_use.c",
           "selector": "file",
-          "sha256": "e58212bc6e95d4f907727a45cb1db6a7a31770893feaebd11aae1a1acfda5c24"
+          "sha256": "75693b14415a2574c98c7b9de7c361e268a100f7f80700610ca76d96980c1ca8"
         },
         {
           "path": "src/load_save.c",
@@ -308564,7 +308564,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -308589,7 +308589,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -313491,7 +313491,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -313896,7 +313896,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -313921,7 +313921,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -319843,7 +319843,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/clock.c",
@@ -320525,7 +320525,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -320550,7 +320550,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -325740,7 +325740,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -326041,7 +326041,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -326066,7 +326066,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -331214,12 +331214,12 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/braille_puzzles.c",
           "selector": "file",
-          "sha256": "65118895a0c1a47c58729348f2fc17b1bc46e656c332a5e0135a30ba65e67990"
+          "sha256": "2f29cd172a0a3fab426ebdf4b95dbd2ce66288063274f61c555cd870d3c7de28"
         },
         {
           "path": "src/event_data.c",
@@ -331604,7 +331604,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -331629,7 +331629,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -337843,7 +337843,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -338506,7 +338506,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -338531,7 +338531,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -346052,7 +346052,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/cable_club.c",
@@ -346062,7 +346062,7 @@
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "562c84095482fd0fe5154f7a301d90a9559f6c6048d00f2b9eaea9ddbca2ef83"
+          "sha256": "4e4e0d99b2288d7f47dfe0aa8e34e9a4ce71e2e5c26a3dee06aa32d37bb5fb26"
         },
         {
           "path": "src/contest_util.c",
@@ -346441,7 +346441,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -346466,7 +346466,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -353124,7 +353124,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/heal_locations.h",
@@ -353461,7 +353461,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -353486,7 +353486,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -357311,7 +357311,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -357920,7 +357920,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -357945,7 +357945,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -361125,7 +361125,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -361641,7 +361641,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -361666,7 +361666,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -365679,7 +365679,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -366176,7 +366176,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -366201,7 +366201,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -370499,7 +370499,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/heal_locations.h",
@@ -370921,7 +370921,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -370946,7 +370946,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -374223,7 +374223,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/heal_locations.h",
@@ -374584,7 +374584,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -374609,7 +374609,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -378238,7 +378238,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -378636,7 +378636,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -378661,7 +378661,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -381996,7 +381996,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -382455,7 +382455,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -382480,7 +382480,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -385533,7 +385533,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -385976,7 +385976,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -386001,7 +386001,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -389183,7 +389183,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -389602,7 +389602,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -389627,7 +389627,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -390462,7 +390462,7 @@
         {
           "path": "src/map_name_popup.c",
           "selector": "file",
-          "sha256": "99023c9343e00bef6e8dbc11e9da3d100a923a3515877ff9b016ca3cbbfa468b"
+          "sha256": "2c9daa6c5bfa6a3aa5ccffb14e023d77186a9a7cea4d7b51ce5287addcfb34a2"
         },
         {
           "path": "data/maps/BattleFrontier_BattleTowerBattleRoom/scripts.inc",
@@ -393080,7 +393080,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -393523,7 +393523,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -393548,7 +393548,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -396526,7 +396526,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -396961,7 +396961,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -396986,7 +396986,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -400109,7 +400109,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -400504,7 +400504,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -400529,7 +400529,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -405928,7 +405928,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -406068,7 +406068,7 @@
         {
           "path": "src/util.c",
           "selector": "file",
-          "sha256": "e4fb34d8413253e19219c9bc047134b43368269d4abd198644215b385f14c044"
+          "sha256": "899b16438674f6948b7fd56c120cf7ecab72aebe5a0a5ef566efbdd8f634d804"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -406304,7 +406304,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -406329,7 +406329,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -414319,7 +414319,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -414384,7 +414384,7 @@
         {
           "path": "src/fldeff_cut.c",
           "selector": "file",
-          "sha256": "04ae3c16bfe13d2b96cc647eca5690095b2cb8dd51af29a2b625ce9a497e6473"
+          "sha256": "39d26a78eb4d878ab2a98bf2400bf85abde6078b4d405f0d254ed75995d672c4"
         },
         {
           "path": "src/frontier_util.c",
@@ -414778,7 +414778,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -414803,7 +414803,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -418695,7 +418695,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/easy_chat.c",
@@ -419056,7 +419056,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -419081,7 +419081,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -422239,7 +422239,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/ereader_helpers.c",
@@ -422875,7 +422875,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -422900,7 +422900,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -426204,7 +426204,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/event_data.c",
@@ -426485,7 +426485,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -426510,7 +426510,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -431638,7 +431638,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -431968,7 +431968,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -431993,7 +431993,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -433650,7 +433650,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -433956,7 +433956,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433981,7 +433981,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -436382,7 +436382,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -436920,7 +436920,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436945,7 +436945,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -439795,7 +439795,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -440429,7 +440429,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -440454,7 +440454,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -444676,7 +444676,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -445008,7 +445008,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -445033,7 +445033,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -446989,7 +446989,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -447529,7 +447529,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447554,7 +447554,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -449605,7 +449605,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -450145,7 +450145,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -450170,7 +450170,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -452424,7 +452424,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -452860,7 +452860,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452885,7 +452885,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -455073,7 +455073,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -455413,7 +455413,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455438,7 +455438,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -457237,7 +457237,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/script_menu.h",
@@ -457697,7 +457697,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457722,7 +457722,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -463299,7 +463299,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ad23028f633f878da862d644670a54a2200d049dbe2b6a5204cbdc8f28387c27"
+          "sha256": "e9f5fd58f0c2e7d87ee8175d61b2ff295456c21356d35e3f337362a9ec51e6f1"
         },
         {
           "path": "src/battle_tower.c",
@@ -463364,7 +463364,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "src/metatile_behavior.c",
@@ -471065,7 +471065,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/cable_club.c",
@@ -471075,7 +471075,7 @@
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "562c84095482fd0fe5154f7a301d90a9559f6c6048d00f2b9eaea9ddbca2ef83"
+          "sha256": "4e4e0d99b2288d7f47dfe0aa8e34e9a4ce71e2e5c26a3dee06aa32d37bb5fb26"
         },
         {
           "path": "src/contest_util.c",
@@ -471155,7 +471155,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "src/item.c",
@@ -477302,7 +477302,7 @@
         {
           "path": "src/berry.c",
           "selector": "file",
-          "sha256": "bbd5768c8305893a8c603381bb1d6fb38a67576396ef4923b70384a43356b7e9"
+          "sha256": "11f9fa24801cbd319adc7eeed8d91eb8d7bf298a74b9d7b57edbb398046aa930"
         },
         {
           "path": "src/data/tilesets/graphics.h",
@@ -477377,7 +477377,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "082295c55e55efbce9a71133e883fa474cac468e46195079c9662ff8ed06a4e5"
+          "sha256": "85e18ca9ab2fbd8838cc9048325bbbe35ea82e00b3b04e911ea6d98b001c9cf8"
         },
         {
           "path": "src/item.c",

@@ -39,7 +39,7 @@ enum {
 #define TAG_BLINK_EFFECT_CONTESTANT2 0x80EA
 #define TAG_BLINK_EFFECT_CONTESTANT3 0x80EB
 
-#define CONTEST_GRAPHICS_DATA __attribute__((section(".rodata.contest_mid57b_graphics")))
+#define CONTEST_GRAPHICS_DATA __attribute__((section(".rodata.contest_graphics")))
 
 CONTEST_GRAPHICS_DATA static const u8 sSliderHeartYPositions[CONTESTANT_COUNT] = {
     36, 76, 116, 156
@@ -265,7 +265,7 @@ CONTEST_GRAPHICS_DATA static const u16 sText_Pal[] = INCGFX_U16("graphics/contes
 
 #undef CONTEST_GRAPHICS_DATA
 
-#define CONTEST_UI_DATA __attribute__((section(".rodata.contest_mid57b_ui")))
+#define CONTEST_UI_DATA __attribute__((section(".rodata.contest_ui")))
 
 CONTEST_UI_DATA static const struct BgTemplate sContestBgTemplates[] = {
     {
@@ -328,7 +328,7 @@ CONTEST_UI_DATA static const struct WindowTemplate sContestWindowTemplates[] = {
 
 #undef CONTEST_UI_DATA
 
-#define CONTEST_BLINK_EFFECT_DATA __attribute__((section(".rodata.contest_mid57b_blink_effect")))
+#define CONTEST_BLINK_EFFECT_DATA __attribute__((section(".rodata.contest_blink_effect")))
 
 CONTEST_BLINK_EFFECT_DATA static const struct CompressedSpriteSheet sSpriteSheets_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] = {
     {
@@ -445,7 +445,7 @@ CONTEST_BLINK_EFFECT_DATA static const struct SpriteTemplate sSpriteTemplates_Co
 
 #undef CONTEST_BLINK_EFFECT_DATA
 
-#define CONTEST_EXCITEMENT_DATA __attribute__((section(".rodata.contest_mid57b_excitement")))
+#define CONTEST_EXCITEMENT_DATA __attribute__((section(".rodata.contest_excitement")))
 
 CONTEST_EXCITEMENT_DATA static const s8 sContestExcitementTable[CONTEST_CATEGORIES_COUNT][CONTEST_CATEGORIES_COUNT] = {
     [CONTEST_CATEGORY_COOL] = {

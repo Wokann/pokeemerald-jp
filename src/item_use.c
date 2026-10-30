@@ -8,7 +8,7 @@
 #include "constants/global.h"
 #include "constants/items.h"
 
-#define ITEM_USE_MID60_TAIL_DATA __attribute__((section(".rodata.item_use_mid60_tail_data"), aligned(4)))
+#define ITEM_USE_DATA __attribute__((section(".rodata.item_use_data"), aligned(4)))
 
 extern void BagMenu_InitListsMenu(u8 taskId);
 
@@ -17,14 +17,14 @@ void UseTMHM(u8 taskId);
 
 // UB here if an item with type ITEM_USE_MAIL or ITEM_USE_BAG_MENU uses SetUpItemUseCallback.
 // Never occurs in vanilla, but can occur with improperly created items.
-static const MainCallback sItemUseCallbacks[] ITEM_USE_MID60_TAIL_DATA =
+static const MainCallback sItemUseCallbacks[] ITEM_USE_DATA =
 {
     [ITEM_USE_PARTY_MENU - 1]  = CB2_ShowPartyMenuForItemUse,
     [ITEM_USE_FIELD - 1]       = CB2_ReturnToField,
     [ITEM_USE_PBLOCK_CASE - 1] = NULL,
 };
 
-static const u8 sClockwiseDirections[] ITEM_USE_MID60_TAIL_DATA =
+static const u8 sClockwiseDirections[] ITEM_USE_DATA =
 {
     DIR_NORTH,
     DIR_EAST,
@@ -32,7 +32,7 @@ static const u8 sClockwiseDirections[] ITEM_USE_MID60_TAIL_DATA =
     DIR_WEST,
 };
 
-static const struct YesNoFuncTable sUseTMHMYesNoFuncTable ITEM_USE_MID60_TAIL_DATA =
+static const struct YesNoFuncTable sUseTMHMYesNoFuncTable ITEM_USE_DATA =
 {
     .yesFunc = UseTMHM,
     .noFunc = BagMenu_InitListsMenu,

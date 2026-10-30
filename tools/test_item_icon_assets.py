@@ -58,7 +58,9 @@ class ItemIconAssetTests(unittest.TestCase):
         self.assertIn('#include "data/graphics/items.h"', source)
         self.assertIn('section(".rodata.item_icon_graphics"), aligned(4)', source)
         self.assertEqual(linker.count('src/graphics.o(.rodata.item_icon_graphics);'), 1)
-        self.assertLess(linker.index('data/data_rest2c.o(.rodata.data_rest2c_after_chases_away)'), linker.index('src/graphics.o(.rodata.item_icon_graphics)'))
+        self.assertLess(linker.index('src/graphics.o(.rodata.rayquaza_scene_5_graphics)'), linker.index('src/graphics.o(.rodata.item_icon_graphics)'))
+        gap = linker.split('src/graphics.o(.rodata.rayquaza_scene_5_graphics);', 1)[1].split('src/graphics.o(.rodata.item_icon_graphics);', 1)[0]
+        self.assertEqual(gap.strip(), '. = ALIGN(4);')
         self.assertLess(linker.index('src/graphics.o(.rodata.item_icon_graphics)'), linker.index('src/graphics.o(.rodata.decoration_icons)'))
         self.assertIn('rm -f $(JP_ITEM_ICON_ASSETS) $(JP_ITEM_ICON_INTERMEDIATES)', make)
         self.assertIn('$(C_BUILDDIR)/graphics.o: src/data/graphics/items.h $(JP_ITEM_ICON_ASSETS)', make)
@@ -69,12 +71,15 @@ class ItemIconAssetTests(unittest.TestCase):
             self.assertIn(path + extension, make)
 
     def test_aggregated_raw_owner_is_removed_without_absorbing_neighbors(self):
-        source = (ROOT / 'data/data_rest2c.s').read_text()
+        self.assertFalse((ROOT / 'data/data_rest2c.s').exists())
+        self.assertNotIn('data/data_rest2c.o', (ROOT / 'ld_script_jp.txt').read_text())
+        source = '\n'.join(path.read_text() for path in (ROOT / 'data').glob('*.s'))
         self.assertNotIn('gItemIcon_', source)
         self.assertNotRegex(source, r'0xdab300|0xdab378|0xdab38c|0xc9bc')
-        self.assertIn('0xdab2fd, 0x3', source)
-        self.assertIn('0xDBC236, 0x2', source)
-        self.assertIn('0xDC09BC, 0x23F644', source)
+        self.assertEqual((ROOT / 'pokeemerald_jp.gba').read_bytes()[0xDAB2FD:0xDAB300], b'\0' * 3)
+        self.assertEqual((ROOT / 'pokeemerald_jp.gba').read_bytes()[0xDBC236:0xDBC238], b'\0' * 2)
+        self.assertEqual((ROOT / 'pokeemerald_jp.gba').read_bytes()[0xDC09BC:0xE00000], b'\xff' * 0x3F644)
+        self.assertIn('src/graphics.o(.rodata.rom_tail_unused);', (ROOT / 'ld_script_jp.txt').read_text())
         self.assertIn('ROULETTE_GRAPHICS const u32 gRouletteWheel_Gfx[]',
                       (ROOT / 'src/graphics.c').read_text())
         self.assertIn('#include "data/graphics/mail.h"', (ROOT / 'src/graphics.c').read_text())

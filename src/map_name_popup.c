@@ -31,7 +31,7 @@ enum MapPopUp_Themes
     MAPPOPUP_THEME_STONE2,
 };
 
-#define MAP_NAME_POPUP_DATA __attribute__((section(".rodata.map_name_popup_mid57a")))
+#define MAP_NAME_POPUP_DATA __attribute__((section(".rodata.map_name_popup")))
 
 MAP_NAME_POPUP_DATA static const u8 sMapPopUp_Table[][960] = INCBIN_U8(
     "graphics/map_popup/wood.4bpp",
@@ -92,7 +92,7 @@ MAP_NAME_POPUP_DATA static const u8 sMapSectionToThemeId[] =
 
 #undef MAP_NAME_POPUP_DATA
 
-#define MAP_NAME_POPUP_PYRAMID_DATA __attribute__((section(".rodata.map_name_popup_mid57a_pyramid")))
+#define MAP_NAME_POPUP_PYRAMID_DATA __attribute__((section(".rodata.map_name_popup_pyramid")))
 
 MAP_NAME_POPUP_PYRAMID_DATA static const u8 sText_PyramidFloor1[] = _("ピラミッド1だんめ");
 MAP_NAME_POPUP_PYRAMID_DATA static const u8 sText_PyramidFloor2[] = _("ピラミッド2だんめ");

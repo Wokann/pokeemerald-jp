@@ -290,7 +290,7 @@ struct PokeblockFeed
 #define ANIM_CAREFUL (ANIM_SASSY + 1)
 #define ANIM_QUIRKY  (ANIM_CAREFUL + 5)
 
-#define POKEBLOCK_FEED_ANIM_DATA __attribute__((section(".rodata.mid98_between")))
+#define POKEBLOCK_FEED_ANIM_DATA __attribute__((section(".rodata.pokeblock_feed_anim_data")))
 
 static const u8 sNatureToMonPokeblockAnim[NUM_NATURES][2] POKEBLOCK_FEED_ANIM_DATA =
 {

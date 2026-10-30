@@ -26,7 +26,7 @@ static u16 GetStageDurationByBerryType(u8 berry);
 void sub_08092860(u8 localId, u8 mapNum, u8 mapGroup);
 
 // BEGIN JP BERRY DATA (generated; do not edit by hand)
-#define BERRY_DESCRIPTION_DATA __attribute__((section(".rodata.berry_mid57b_descriptions")))
+#define BERRY_DESCRIPTION_DATA __attribute__((section(".rodata.berry_descriptions")))
 
 BERRY_DESCRIPTION_DATA static const u8 sBerryDescriptionPart1_Cheri[] = _("とても　かわいい　はなが　さく。");
 BERRY_DESCRIPTION_DATA static const u8 sBerryDescriptionPart2_Cheri[] = _("まっかな　みは　とても　からい。");
@@ -117,7 +117,7 @@ BERRY_DESCRIPTION_DATA static const u8 sBerryDescriptionPart2_Enigma[] = _("ほ�
 
 #undef BERRY_DESCRIPTION_DATA
 
-#define BERRY_DATA __attribute__((section(".rodata.berry_mid58_data")))
+#define BERRY_DATA __attribute__((section(".rodata.berry_data")))
 
 // JP name fields are FF-filled; __() preserves their explicit EOS padding.
 BERRY_DATA const struct Berry gBerries[] =

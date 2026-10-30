@@ -82,7 +82,10 @@ class UsePokeblockAssetTests(unittest.TestCase):
 
     def test_unused_pokenav_family_has_separate_typed_owners(self):
         header = (ROOT / 'src/data/graphics/unused_pokenav.h').read_text()
-        self.assertEqual(len(re.findall(r'const u(?:16|32) gUnusedPokenav', header)), 19)
+        owned = re.findall(r'(?m)^const u(?:16|32) (gUnusedPokenav\w+)', header)
+        self.assertEqual(len(owned), 19)
+        self.assertNotIn('gUnusedPokenavBlueLight_Gfx', owned)
+        self.assertIn('UNUSED_POKENAV_INTERFACE_DATA(gUnusedPokenavBlueLight_Gfx) const u32 gUnusedPokenavBlueLight_Gfx[]', header)
         self.assertNotIn('.set ', header)
         self.assertIn('gUnusedPokenavMenuHints_Tilemaps[8][2][12]', header)
         self.assertIn('gUnusedPokenavConditionFrame_Tilemap[4][9]', header)
@@ -94,8 +97,9 @@ class UsePokeblockAssetTests(unittest.TestCase):
         for name, size in [('menu', 1536), ('toolbar', 1280), ('backdrop', 1360), ('outline', 2048)]:
             self.assertEqual((assets / (name + '.bin')).stat().st_size, size)
         make = (ROOT / 'Makefile').read_text()
-        self.assertIn('$(JP_UNUSED_POKENAV_ASSETS) $(JP_UNUSED_POKENAV_INTERMEDIATES)', make)
-        self.assertIn('$(C_BUILDDIR)/graphics.o: src/data/graphics/unused_pokenav.h', make)
+        self.assertIn('rm -rf build $(ROM) $(ELF)', make)
+        deps = (ROOT / 'build/pokeemerald-jp/src/graphics.d').read_text()
+        self.assertIn('src/data/graphics/unused_pokenav.h', deps)
 
     @unittest.skipUnless((ROOT / 'baserom_jp.gba').is_file(), 'requires the local JP baserom')
     def test_unused_palettes_preserve_rgb_alpha_and_distinct_copies(self):

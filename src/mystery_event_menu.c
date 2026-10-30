@@ -36,7 +36,7 @@ enum
     WIN_LOADING,
 };
 
-static const struct BgTemplate sBgTemplates[] __attribute__((section(".rodata.mid98_prefix"))) =
+static const struct BgTemplate sBgTemplates[] __attribute__((section(".rodata.mystery_event_menu_templates"))) =
 {
     {
         .bg = 0,
@@ -49,7 +49,7 @@ static const struct BgTemplate sBgTemplates[] __attribute__((section(".rodata.mi
     },
 };
 
-static const struct WindowTemplate sWindowTemplates[] __attribute__((section(".rodata.mid98_prefix"))) =
+static const struct WindowTemplate sWindowTemplates[] __attribute__((section(".rodata.mystery_event_menu_templates"))) =
 {
     [WIN_MSG] = {
         .bg = 0,

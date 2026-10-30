@@ -33,7 +33,7 @@ void PreEvoInvisible_PostEvoVisible_KillTask(u8 taskId);
 void PreEvoVisible_PostEvoInvisible_KillTask(u8 taskId);
 
 #define TAG_SPARKLE 1001
-#define EVO_SPARKLE_DATA __attribute__((section(".rodata.mid98_suffix_before_species_to_back_anim_set"), aligned(1)))
+#define EVO_SPARKLE_DATA __attribute__((section(".rodata.evolution_sparkle_data"), aligned(1)))
 
 static void SpriteCB_Sparkle_Dummy(struct Sprite *sprite)
 {
