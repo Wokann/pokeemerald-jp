@@ -76,13 +76,16 @@ def _skip_trailing_attributes(text, pos):
 
 def c_functions(path):
     funcs = set()
-    text = path.read_text(encoding="utf-8")
-    for m in FUNC_DEF_RE.finditer(text):
+    text, heads = audit.c_lexical_views(path.read_text(encoding="utf-8"))
+    for m in FUNC_DEF_RE.finditer(heads):
         name = m.group(1)
         end = _find_closing_paren(text, m.end() - 1)
         if end is None:
             continue
         end = _skip_trailing_attributes(text, end)
+        if end < len(text) and text[end] != "{":
+            close = _find_closing_paren(text, m.end() - 1)
+            end = audit.old_style_parameter_suffix(text, end, text[m.end():close - 1])
         # The former name-only regex also counted forward declarations.  A
         # function contributes to this legacy inventory only when this source
         # file supplies a body; this also prevents a naked-function prototype
@@ -91,6 +94,13 @@ def c_functions(path):
                 and text[end] == "{"
                 and name not in ("if", "for", "while", "switch", "sizeof")):
             funcs.add(name)
+    for match in audit.FUNCTION_POINTER_HEAD_RE.finditer(heads):
+        end = _find_closing_paren(text, match.end("head") - 1)
+        if end is None:
+            continue
+        end, _names = audit.function_header_suffix(text, match, end)
+        if end < len(text) and text[end] == "{":
+            funcs.add(match.group("name"))
     return funcs
 
 

@@ -63,6 +63,55 @@ class CompileVariantTests(unittest.TestCase):
             definitions, entries, linked, metadata, resolved, multiple)
         return definitions, linked, metadata, result
 
+    def grouped_make(self, group=None, recipe=None):
+        group = group or "$(C_BUILDDIR)/left.o $(C_BUILDDIR)/right.o"
+        text = "$(C_BUILDDIR)/left.o: CPPFLAGS += -DLEFT\n" \
+               "$(C_BUILDDIR)/right.o: CPPFLAGS += -DRIGHT\n" \
+               + group + ": src/one.c\n" + (self.RECIPE if recipe is None else recipe)
+        (self.root / "Makefile").write_text(text)
+        return text
+
+    def test_literal_grouped_source_rule_keeps_each_actual_compilation_guard(self):
+        self.grouped_make()
+        variants = audit.c_compile_variants(self.root)
+        self.assertEqual([(item["input_object"], item["defines"]) for item in variants],
+                         [("src/left.o", {"LEFT": 1}), ("src/right.o", {"RIGHT": 1})])
+        self.assertTrue(all(item["source_owner"] == "one.c" for item in variants))
+
+    def test_grouped_guards_select_bodies_without_promoting_naked_code(self):
+        (self.root / "src/one.c").write_text(
+            "#if defined(LEFT)\nNAKED\nvoid Left(void) {}\n"
+            "#elif defined(RIGHT)\nvoid Right(void) {}\n#endif\n")
+        self.grouped_make()
+        self.assertEqual([(item.name, item.naked) for item in audit.c_inventory(self.root)],
+                         [("Left", True), ("Right", False)])
+
+    def test_grouped_rules_reject_unknown_target_expansion_conditions_and_missing_recipe(self):
+        for group in ("$(C_BUILDDIR)/left.o $(CHOSEN_TARGET)",
+                      "$(C_BUILDDIR)/../left.o $(C_BUILDDIR)/right.o",
+                      "$(C_BUILDDIR)/left.o $(C_BUILDDIR)/left.o"):
+            with self.subTest(group=group):
+                self.grouped_make(group)
+                self.assertEqual(audit.c_compile_variants(self.root), [])
+        self.grouped_make(recipe="")
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+        text = self.grouped_make()
+        (self.root / "Makefile").write_text("ifdef OPTIONAL\n" + text + "endif\n")
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+
+    def test_grouped_source_conflict_rejects_only_ambiguous_target(self):
+        (self.root / "src/two.c").write_text("void Other(void) {}\n")
+        text = self.grouped_make()
+        (self.root / "Makefile").write_text(text + "$(C_BUILDDIR)/left.o: src/two.c\n" + self.RECIPE)
+        self.assertEqual([item["input_object"] for item in audit.c_compile_variants(self.root)],
+                         ["src/right.o"])
+
+    def test_grouped_target_flags_are_not_guessed_from_shared_assignments(self):
+        text = self.grouped_make()
+        (self.root / "Makefile").write_text(
+            text + "$(C_BUILDDIR)/left.o $(C_BUILDDIR)/right.o: CPPFLAGS += -DUNVERIFIED\n")
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+
     def test_explicit_defines_preserve_offsets_and_select_only_the_actual_branch(self):
         source = "#if MODE == 2\nvoid Two(void) {}\n#else\nvoid Other(void) {}\n#endif\n"
         selected = audit.active_preprocessor_text(source, defines={"MODE": 2})

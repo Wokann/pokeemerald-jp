@@ -60,6 +60,121 @@ def object_fixture(name, section=None, *, info=0x12, offset=1):
         struct.pack("<10I", *item) for item in sections)
 
 
+class CFunctionLexicalTests(unittest.TestCase):
+    def definitions(self, source):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "src/one.c"
+            path.parent.mkdir()
+            path.write_text(source)
+            return audit.function_definitions(path, root)
+
+    def test_comment_before_initializer_is_not_a_function_definition(self):
+        source = "static const unsigned sSets[][3] = {\n" \
+                 "    // Different berry (selected by player's berry % 5)\n" \
+                 "    {1, 2, 3},\n};\nvoid Actual(void) {}\n"
+        self.assertEqual([item.name for item in self.definitions(source)], ["Actual"])
+
+    def test_signature_and_parameter_comments_do_not_hide_real_definitions(self):
+        source = "static int Actual(int arg /* units */) // unused argument\n" \
+                 "{ return arg; }\n" \
+                 "void Second(void) /* trailing annotation */\n{}\n"
+        self.assertEqual([item.name for item in self.definitions(source)], ["Actual", "Second"])
+
+    def test_comment_and_string_contents_do_not_supply_definitions_or_naked_attributes(self):
+        source = "/*\nvoid CommentFunction(void) {}\n*/\n" \
+                 'const char *message = "void QuotedFunction(void) {";\n' \
+                 'void Actual(void) __attribute__((section(".text.naked_reference"))) {}\n'
+        definitions = self.definitions(source)
+        self.assertEqual([(item.name, item.naked) for item in definitions], [("Actual", False)])
+
+    def test_lexical_views_keep_literal_asm_names_offsets_and_continued_comments(self):
+        source = 'const char *url = "https://host/* literal */";\n' \
+                 "// continuation \\\nvoid Fake(void) {}\n" \
+                 'void Actual(void) __asm__("Linked"); /* ignored */\n'
+        clean, heads = audit.c_lexical_views(source)
+        self.assertEqual(len(clean), len(source))
+        self.assertEqual(len(heads), len(source))
+        self.assertEqual([i for i, char in enumerate(clean) if char == "\n"],
+                         [i for i, char in enumerate(source) if char == "\n"])
+        self.assertEqual([i for i, char in enumerate(heads) if char == "\n"],
+                         [i for i, char in enumerate(source) if char == "\n"])
+        self.assertIn('"https://host/* literal */"', clean)
+        self.assertIn('"Linked"', clean)
+        self.assertNotIn("Linked", heads)
+        self.assertNotIn("Fake", clean)
+        self.assertEqual(clean.index("void Actual"), source.index("void Actual"))
+        self.assertEqual(audit.function_link_names(source), {"Actual": ("Linked", True, source.index("void Actual"))})
+
+    def test_comment_between_naked_macro_and_definition_preserves_classification(self):
+        source = "NAKED\n/* annotation */\nvoid Actual(void) {}\n"
+        self.assertEqual([(item.name, item.naked) for item in self.definitions(source)], [("Actual", True)])
+
+
+class ComplexCDeclaratorTests(unittest.TestCase):
+    def definitions(self, source, defines=None):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "src/one.c"
+            path.parent.mkdir()
+            path.write_text(source)
+            return audit.function_definitions(path, root, defines=defines)
+
+    def test_function_pointer_returning_definition_is_not_a_pointer_variable_or_prototype(self):
+        source = "static u32 (*Getter(u8 font))(u16, bool32)\n{ return 0; }\n" \
+                 "void (*Prototype(void))(void);\nvoid (*Variable)(void);\n"
+        self.assertEqual([item.name for item in self.definitions(source)], ["Getter"])
+
+    def test_pointer_returning_function_retains_literal_assembler_linkage(self):
+        source = 'void (*Source(void))(void) __asm__("Linked");\n' \
+                 'void (*Source(void))(void) { return 0; }\n'
+        definitions = self.definitions(source)
+        self.assertEqual([(item.name, item.link_name, item.link_name_verified) for item in definitions],
+                         [("Source", "Linked", True)])
+
+    def test_pointer_returning_naked_default_is_not_promoted_by_other_branch(self):
+        source = "#ifndef NONMATCHING\nNAKED\nvoid (*Source(void))(void) { __asm__(\"\"); }\n" \
+                 "#else\nvoid (*Source(void))(void) { return 0; }\n#endif\n"
+        self.assertEqual([(item.name, item.naked) for item in self.definitions(source)], [("Source", True)])
+        self.assertEqual([(item.name, item.naked) for item in self.definitions(source, {"NONMATCHING": 1})],
+                         [("Source", False)])
+
+    def test_old_style_parameters_require_complete_pointer_array_and_comma_declarations(self):
+        source = "int Old(first, second, third)\nstruct Reent *first;\n" \
+                 "unsigned second, third[];\n{ return 0; }\n"
+        self.assertEqual([item.name for item in self.definitions(source)], ["Old"])
+
+    def test_old_style_declarations_do_not_invent_missing_unknown_or_initialized_parameters(self):
+        declarations = [
+            "int Old(first, second)\nint first;\n{}",
+            "int Old(first)\nint other;\n{}",
+            "int Old(first)\nint first = 1;\n{}",
+            "int Old(first, first)\nint first;\n{}",
+            "int Old(first)\nOther(first);\n{}",
+            "int Old(int)\nint unrelated;\n{}",
+        ]
+        for source in declarations:
+            with self.subTest(source=source):
+                self.assertEqual(self.definitions(source), [])
+
+    def test_old_style_prototype_does_not_consume_a_later_function(self):
+        source = "int Prototype(first);\nint Actual(void) { return 0; }\n"
+        self.assertEqual([item.name for item in self.definitions(source)], ["Actual"])
+
+    def test_assembly_source_inventory_covers_src_and_asm_with_instruction_sets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "src").mkdir()
+            (root / "asm").mkdir()
+            (root / "src/crt0.s").write_text("arm_func_start Start\nLabelOnly:\n")
+            (root / "src/sound.s").write_text("thumb_func_start Sound\nthumb_func_start Sound\n")
+            (root / "asm/retained.s").write_text("thumb_func_start Retained\n")
+            inventory = audit.standalone_asm_inventory(root)
+        self.assertEqual([(item["source_owner"], item["name"], item["instruction_set"]) for item in inventory],
+                         [("asm/retained.s", "Retained", "thumb"),
+                          ("src/crt0.s", "Start", "arm"), ("src/sound.s", "Sound", "thumb")])
+
+
 class AsmLinkNameTests(unittest.TestCase):
     @contextmanager
     def fixture(self, sources, symbols, map_text=" .text 0x08000100 0x20 src/one.o\n", objects=None):

@@ -52,6 +52,11 @@ FUNCTION_HEAD_RE = re.compile(
     r"(?m)^(?P<head>(?:(?:__attribute__\s*\(\([^\n]*?\)\)\s*)|[^\n{};])*?"
     r"\b(?P<name>(?!__attribute__\b)[A-Za-z_]\w*)\s*\()"
 )
+FUNCTION_POINTER_HEAD_RE = re.compile(
+    r"(?m)^(?P<head>[^\n{};]*?\(\s*\*+\s*(?P<name>[A-Za-z_]\w*)\s*\()"
+)
+
+
 ADDRESS_RE = re.compile(r"^[0-9A-Fa-f]{8}$")
 TRANSITION_RE = {
     "tail": re.compile(r"(?:^|_)tail\d*(?:_|$)"),
@@ -348,6 +353,85 @@ def function_declaration_suffix(text: str, probe: int) -> tuple[int, list[str | 
         probe = end
 
 
+def c_lexical_views(text: str) -> tuple[str, str]:
+    """Return comment-free and literal-free C views without moving offsets."""
+    tokens = re.compile(
+        r'"(?:\\[\s\S]|[^"\\])*"|\'(?:\\[\s\S]|[^\'\\])*\''
+        r'|//(?:\\[\s\S]|[^\n\\])*|/\*[\s\S]*?\*/')
+
+    def blank(match: re.Match[str]) -> str:
+        return "".join("\n" if char == "\n" else " " for char in match.group())
+
+    clean = tokens.sub(
+        lambda match: blank(match) if match.group().startswith(("//", "/*"))
+        else match.group(), text)
+    heads = tokens.sub(blank, clean)
+    return clean, heads
+
+
+def function_head_candidates(heads: str):
+    """Keep normal and function-pointer-returning declarators distinct."""
+    return iter(sorted(
+        [*FUNCTION_HEAD_RE.finditer(heads), *FUNCTION_POINTER_HEAD_RE.finditer(heads)],
+        key=lambda match: (match.start(), match.end(), match.group("name"))))
+
+
+def function_header_suffix(text: str, match: re.Match[str], end: int) -> tuple[int, list[str | None]]:
+    """Finish the return declarator before ordinary GNU function suffixes."""
+    if match.re is not FUNCTION_POINTER_HEAD_RE:
+        return function_declaration_suffix(text, end)
+    probe, names = function_declaration_suffix(text, end)
+    if probe >= len(text) or text[probe] != ")":
+        return len(text), names
+    probe += 1
+    while probe < len(text) and text[probe].isspace():
+        probe += 1
+    if probe >= len(text) or text[probe] != "(":
+        return len(text), names
+    end = skip_balanced(text, probe)
+    if end is None:
+        return len(text), names
+    probe, following = function_declaration_suffix(text, end)
+    return probe, names + following
+
+
+def old_style_parameter_suffix(text: str, probe: int, parameters: str) -> int:
+    """Accept only complete simple K&R declarations of the listed parameters."""
+    initial = probe
+    names = [item.strip() for item in parameters.split(",")]
+    if (not names or len(set(names)) != len(names)
+            or not all(re.fullmatch(r"[A-Za-z_]\w*", name) for name in names)
+            or set(names) & {"void", "int", "char", "long", "short", "float", "double", "signed", "unsigned"}):
+        return initial
+    declared = set()
+    forbidden = {"return", "goto", "if", "for", "while", "switch", "do", "else", "break", "continue", "typedef", "extern", "static"}
+    while probe < len(text) and text[probe] != "{":
+        end = text.find(";", probe)
+        brace = min((pos for pos in (text.find("{", probe), text.find("}", probe)) if pos >= 0), default=len(text))
+        if end < 0 or end > brace:
+            return initial
+        declaration = text[probe:end].strip()
+        parts = declaration.split(",")
+        if any(char in declaration for char in "()={}"):
+            return initial
+        for index, part in enumerate(parts):
+            match = re.fullmatch(r"\s*(.*?)([A-Za-z_]\w*)\s*(?:\[\s*(?:[A-Za-z_]\w*|\d+)?\s*\]\s*)*", part, re.S)
+            if match is None:
+                return initial
+            prefix, name = match.groups()
+            words = set(re.findall(r"[A-Za-z_]\w*", prefix))
+            if (name not in names or name in declared or words & forbidden
+                    or not re.fullmatch(r"[\w\s*]+", prefix or " ")
+                    or (index == 0 and not words)
+                    or (index and words - {"const", "volatile", "restrict", "__restrict__"})):
+                return initial
+            declared.add(name)
+        probe = end + 1
+        while probe < len(text) and text[probe].isspace():
+            probe += 1
+    return probe if probe < len(text) and text[probe] == "{" and declared == set(names) else initial
+
+
 def function_link_names(text: str) -> dict[str, tuple[str | None, bool, int]]:
     """Collect explicit link names from this translation unit's declarations.
 
@@ -356,13 +440,7 @@ def function_link_names(text: str) -> dict[str, tuple[str | None, bool, int]]:
     with an asm name are not function declarations.  Conflicting/unsupported
     declarations remain unverified instead of falling back to the C name.
     """
-    quoted_or_comment = re.compile(
-        r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/')
-    clean = quoted_or_comment.sub(
-        lambda match: "".join("\n" if char == "\n" else " " for char in match.group())
-        if match.group().startswith(("//", "/*")) else match.group(), text)
-    heads = quoted_or_comment.sub(
-        lambda match: "".join("\n" if char == "\n" else " " for char in match.group()), clean)
+    clean, heads = c_lexical_views(text)
     positions, depths, depth = [], [], 0
     for match in re.finditer(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}]', clean):
         if match.group() in {"{", "}"}:
@@ -371,14 +449,14 @@ def function_link_names(text: str) -> dict[str, tuple[str | None, bool, int]]:
             depths.append(depth)
     declarations, first_declarations = defaultdict(list), {}
     ignored = {"asm", "__asm", "__asm__", "__attribute__", "if", "for", "while", "switch", "sizeof"}
-    for match in FUNCTION_HEAD_RE.finditer(heads):
+    for match in function_head_candidates(heads):
         position = bisect_right(positions, match.start()) - 1
         if (position >= 0 and depths[position] != 0) or match.group("name") in ignored:
             continue
         end = skip_balanced(clean, match.end("head") - 1)
         if end is None:
             continue
-        probe, names = function_declaration_suffix(clean, end)
+        probe, names = function_header_suffix(clean, match, end)
         if names and probe < len(clean) and clean[probe] in ";{":
             declarations[match.group("name")].extend(names)
             first_declarations.setdefault(match.group("name"), match.start("head"))
@@ -394,13 +472,13 @@ def function_definitions(path: Path, root: Path, *,
                          defines: dict[str, int] | None = None) -> list[FunctionDef]:
     """Find C definitions without counting prototypes or control statements."""
     original = path.read_text(encoding="utf-8", errors="replace")
-    text = active_preprocessor_text(original, defines=defines)
+    text, heads = c_lexical_views(active_preprocessor_text(original, defines=defines))
     link_names = function_link_names(text)
     selected_directives = active_preprocessor_text(
         original, keep_directives=True, defines=defines) if "_DEFUN" in text else ""
     result: list[FunctionDef] = []
     ignored = {"if", "for", "while", "switch", "sizeof"}
-    for match in FUNCTION_HEAD_RE.finditer(text):
+    for match in function_head_candidates(heads):
         name = match.group("name")
         if name in ignored:
             continue
@@ -411,12 +489,14 @@ def function_definitions(path: Path, root: Path, *,
         end = skip_balanced(text, open_pos)
         if end is None:
             continue
-        probe, _suffix_names = function_declaration_suffix(text, end)
+        probe, _suffix_names = function_header_suffix(text, match, end)
+        if probe < len(text) and text[probe] != "{":
+            probe = old_style_parameter_suffix(text, probe, text[open_pos + 1:end - 1])
         if probe >= len(text) or text[probe] != "{":
             continue
         # The expression consumes leading GNU attributes as part of this
         # declaration, so never scan into an earlier declaration for them.
-        header = text[match.start("head"):probe]
+        header = heads[match.start("head"):probe]
         macro = name if name in {"_DEFUN", "_DEFUN_VOID"} else None
         declared_name = None
         macro_verified = True
@@ -474,6 +554,9 @@ def c_compile_variants(root: Path) -> list[dict[str, object]]:
     data = makefile.read_bytes()
     target_re = re.compile(
         r"^\$\(C_BUILDDIR\)/([A-Za-z0-9_/.-]+\.o):\s*(.*?)\s*$")
+    grouped_target_re = re.compile(
+        r"^((?:\$\((?:C_BUILDDIR)\)/[A-Za-z0-9_/.-]+\.o\s*)+):\s*(.*?)\s*$")
+    literal_target_re = re.compile(r"\$\(C_BUILDDIR\)/([A-Za-z0-9_/.-]+\.o)")
     define_re = re.compile(r"-D([A-Za-z_]\w*)(?:=(0[xX][0-9A-Fa-f]+|\d+))?")
     sources, defines, recipes, rejected = (
         defaultdict(set), defaultdict(dict), defaultdict(list), set())
@@ -482,7 +565,8 @@ def c_compile_variants(root: Path) -> list[dict[str, object]]:
     for raw in data.decode("utf-8", errors="replace").splitlines():
         if raw.startswith("\t"):
             if recipe_target:
-                recipes[recipe_target].append(raw)
+                for target in ((recipe_target,) if isinstance(recipe_target, str) else recipe_target):
+                    recipes[target].append(raw)
             continue
         line = raw.split("#", 1)[0].strip()
         if not line:
@@ -496,6 +580,22 @@ def c_compile_variants(root: Path) -> list[dict[str, object]]:
             continue
         match = target_re.fullmatch(line)
         if match is None:
+            grouped = grouped_target_re.fullmatch(line)
+            if grouped is None:
+                continue
+            target_text, value = grouped.groups()
+            targets = literal_target_re.findall(target_text)
+            prerequisites = [item for item in value.split()
+                             if re.fullmatch(r"src/[A-Za-z0-9_/.-]+\.c", item)]
+            if (len(targets) < 2 or len(set(targets)) != len(targets)
+                    or conditional_depth or "=" in value or line.endswith("\\")
+                    or any(".." in Path(target).parts for target in targets)
+                    or not prerequisites or value.split()[0] != prerequisites[0]):
+                rejected.update(targets)
+                continue
+            for target in targets:
+                sources[target].update(prerequisites)
+            recipe_target = tuple(targets)
             continue
         target, value = match.groups()
         if ".." in Path(target).parts or line.endswith("\\"):
@@ -590,10 +690,11 @@ def c_inventory(root: Path) -> list[FunctionDef]:
 
 
 def standalone_asm_inventory(root: Path) -> list[dict[str, str]]:
-    """Source owner/name inventory, not a ROM-address denominator."""
+    """Assembly definitions in asm/ and src/, not a ROM-address denominator."""
     result = set()
     pattern = re.compile(r'^\s*(thumb|arm)_func_start\s+([A-Za-z_]\w*)\s*$')
-    for path in sorted((root / "asm").glob("**/*.s")):
+    for path in sorted({path for directory in ("asm", "src")
+                        for path in (root / directory).glob("**/*.s")}):
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             match = pattern.match(line)
             if match:

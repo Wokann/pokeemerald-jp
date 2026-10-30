@@ -15851,11 +15851,13 @@ m4a.s
 0828df80 ply_port ply_port
 0828df98 m4aSoundVSync m4aSoundVSync
 0828dfe4 MPlayMain MPlayMain
+0828e23c sub_0828E23C
 0828e24c TrackStop TrackStop
 0828e290 ChnVolSetAsm ChnVolSetAsm
 0828e2c0 ply_note ply_note
 0828e4c4 ply_endtie ply_endtie
 0828e504 m4a.s clear_modM
+0828e520 sub_0828E520
 0828e52c m4a.s ply_lfos
 0828e540 m4a.s ply_mod
 0828e554 MidiKeyToFreq MidiKeyToFreq
@@ -15950,6 +15952,7 @@ agb_flash.s
 08290424 EraseFlashChip_MX EraseFlashChip_MX
 08290498 EraseFlashSector_MX EraseFlashSector_MX
 08290568 agb_flash.s ProgramFlashByte_MX
+082905fc ProgramByte
 08290634 ProgramFlashSector_MX ProgramFlashSector_MX
 siirtc.s
 082906d8 SiiRtcUnprotect SiiRtcUnprotect
@@ -16225,11 +16228,17 @@ libc.s
 08297dc0 libc.s strcmp
 08297e1c libc.s strcpy
 08297e68 libc.s vsprintf
+08297e9c sub_08297E9C
+08297ebc sub_08297EBC
 08297f30 libc.s vfprintf
 08297f44 libc.s _vfprintf_r
+08298ea4 sub_08298EA4
+08298f98 sub_08298F98
 08299008 libc.s __swsetup
+082990b4 sub_082990B4
 08299210 libc.s _dtoa_r
 08299f08 libc.s fflush
+08299f9c sub_08299F9C
 08299fd4 libc.s __sfmoreglue
 0829a004 libc.s __sfp
 0829a078 libc.s _cleanup_r
@@ -16244,6 +16253,7 @@ libc.s
 0829a628 libc.s setlocale
 0829a640 libc.s localeconv
 0829a650 libc.s __smakebuf
+0829a72c sub_0829A72C
 0829a888 libc.s _malloc_r
 0829ac48 libc.s _mbtowc_r
 0829ac74 libc.s memchr
@@ -16275,7 +16285,12 @@ libc.s
 0829b738 libc.s __sseek
 0829b778 libc.s __sclose
 0829b788 libc.s strlen
+0829b7cc sub_0829B7CC
+0829b7ec sub_0829B7EC
 0829b838 libc.s initialise_monitor_handles
+0829b8a8 sub_0829B8A8
+0829b8bc sub_0829B8BC
+0829b8d0 sub_0829B8D0
 0829b8e8 libc.s _swiread
 0829b90c libc.s _read
 0829b954 libc.s _swilseek

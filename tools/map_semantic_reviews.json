@@ -46899,7 +46899,7 @@
         {
           "path": "tools/audit_structure.py",
           "selector": "file",
-          "sha256": "b7642dd18cb5356db8d4b4d7241d0e1ca611c431760330f905dae510b9a3ba7c"
+          "sha256": "4c3dd9759cb0f275e2c400a2473b557a80b849dd2b0d5e71b17bda33f6762402"
         },
         {
           "path": "tools/jp_generate_layouts.py",

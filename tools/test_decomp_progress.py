@@ -29,6 +29,35 @@ class ProgressInventoryTests(unittest.TestCase):
         (root / "asm/nested/three.s").write_text("arm_func_start Extra\n")
         return root, us
 
+    def test_comments_do_not_hide_legacy_definitions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "one.c"
+            path.write_text("static int Actual(int arg /* units */) // unused\n"
+                            "{ return arg; }\nvoid Second(void) /* note */\n{}\n")
+            self.assertEqual(progress.c_functions(path), {"Actual", "Second"})
+
+    def test_comment_and_string_function_bodies_are_not_legacy_definitions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "one.c"
+            path.write_text("/*\nvoid CommentFunction(void) {}\n*/\n"
+                            'const char *text = "void QuotedFunction(void) {";\n'
+                            "void Actual(void) {}\n")
+            self.assertEqual(progress.c_functions(path), {"Actual"})
+
+    def test_legacy_inventory_recognizes_function_pointer_returning_bodies(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "one.c"
+            path.write_text("void (*Getter(void))(void) { return 0; }\n"
+                            "void (*Prototype(void))(void);\nvoid (*Variable)(void);\n")
+            self.assertEqual(progress.c_functions(path), {"Getter"})
+
+    def test_legacy_inventory_recognizes_old_style_bodies_without_counting_prototypes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "one.c"
+            path.write_text("void Old(pointer)\nstruct Reent *pointer;\n{}\n"
+                            "int Prototype(pointer);\n")
+            self.assertEqual(progress.c_functions(path), {"Old"})
+
     def test_source_only_preserves_legacy_unit_and_does_not_read_build_artifacts(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, us = self.make_roots(temporary)
