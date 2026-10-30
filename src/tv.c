@@ -3,6 +3,16 @@
 #include "field_camera.h"
 #include "fieldmap.h"
 #include "tv.h"
+#include "strings.h"
+#include "event_scripts.h"
+#include "string_util.h"
+#include "constants/battle_frontier.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+#include "constants/moves.h"
+#include "constants/species.h"
+#include "constants/pokemon.h"
+#include "constants/tv.h"
 
 #define LAST_TVSHOW_IDX (TV_SHOWS_COUNT - 1)
 
@@ -20,6 +30,581 @@ extern u8 sTVShowState;
 extern u16 gSpecialVar_Result;
 extern void SetTVMetatilesOnMap(int width, int height, u16 metatileId);
 extern void ClearPokeNews(void);
+
+#define TV_DATA __attribute__((section(".rodata.tv_text_groups"), aligned(1)))
+
+static const struct {
+    u16 species;
+    u16 moves[MAX_MON_MOVES];
+    u8 level;
+    u8 location;
+} sPokeOutbreakSpeciesList[] TV_DATA = {
+    {
+        .species = SPECIES_SEEDOT,
+        .moves = {MOVE_BIDE, MOVE_HARDEN, MOVE_LEECH_SEED},
+        .level = 3,
+        .location = MAP_NUM(MAP_ROUTE102)
+    },
+    {
+        .species = SPECIES_NUZLEAF,
+        .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
+        .level = 15,
+        .location = MAP_NUM(MAP_ROUTE114),
+    },
+    {
+        .species = SPECIES_SEEDOT,
+        .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
+        .level = 13,
+        .location = MAP_NUM(MAP_ROUTE117),
+    },
+    {
+        .species = SPECIES_SEEDOT,
+        .moves = {MOVE_GIGA_DRAIN, MOVE_FRUSTRATION, MOVE_SOLAR_BEAM, MOVE_LEECH_SEED},
+        .level = 25,
+        .location = MAP_NUM(MAP_ROUTE120),
+    },
+    {
+        .species = SPECIES_SKITTY,
+        .moves = {MOVE_GROWL, MOVE_TACKLE, MOVE_TAIL_WHIP, MOVE_ATTRACT},
+        .level = 8,
+        .location = MAP_NUM(MAP_ROUTE116),
+    }
+};
+
+static const u16 sGoldSymbolFlags[NUM_FRONTIER_FACILITIES] TV_DATA = {
+    [FRONTIER_FACILITY_TOWER]   = FLAG_SYS_TOWER_GOLD,
+    [FRONTIER_FACILITY_DOME]    = FLAG_SYS_DOME_GOLD,
+    [FRONTIER_FACILITY_PALACE]  = FLAG_SYS_PALACE_GOLD,
+    [FRONTIER_FACILITY_ARENA]   = FLAG_SYS_ARENA_GOLD,
+    [FRONTIER_FACILITY_FACTORY] = FLAG_SYS_FACTORY_GOLD,
+    [FRONTIER_FACILITY_PIKE]    = FLAG_SYS_PIKE_GOLD,
+    [FRONTIER_FACILITY_PYRAMID] = FLAG_SYS_PYRAMID_GOLD
+};
+
+static const u16 sSilverSymbolFlags[NUM_FRONTIER_FACILITIES] TV_DATA = {
+    [FRONTIER_FACILITY_TOWER]   = FLAG_SYS_TOWER_SILVER,
+    [FRONTIER_FACILITY_DOME]    = FLAG_SYS_DOME_SILVER,
+    [FRONTIER_FACILITY_PALACE]  = FLAG_SYS_PALACE_SILVER,
+    [FRONTIER_FACILITY_ARENA]   = FLAG_SYS_ARENA_SILVER,
+    [FRONTIER_FACILITY_FACTORY] = FLAG_SYS_FACTORY_SILVER,
+    [FRONTIER_FACILITY_PIKE]    = FLAG_SYS_PIKE_SILVER,
+    [FRONTIER_FACILITY_PYRAMID] = FLAG_SYS_PYRAMID_SILVER
+};
+
+static const u16 sNumberOneVarsAndThresholds[][2] TV_DATA = {
+    {VAR_DAILY_SLOTS, 100},
+    {VAR_DAILY_ROULETTE,  50},
+    {VAR_DAILY_WILDS, 100},
+    {VAR_DAILY_BLENDER,  20},
+    {VAR_DAILY_PLANTED_BERRIES,  20},
+    {VAR_DAILY_PICKED_BERRIES,  20},
+    {VAR_DAILY_BP,  30}
+};
+
+static const u8 *const sPokeNewsTextGroup_Upcoming[NUM_POKENEWS_TYPES + 1] TV_DATA = {
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Upcoming,
+    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Upcoming,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Upcoming,
+    [POKENEWS_BLENDMASTER] = gPokeNewsTextBlendMaster_Upcoming
+};
+
+static const u8 *const sPokeNewsTextGroup_Ongoing[NUM_POKENEWS_TYPES + 1] TV_DATA = {
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ongoing,
+    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ongoing,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ongoing,
+    [POKENEWS_BLENDMASTER] = gPokeNewsTextBlendMaster_Ongoing
+};
+
+static const u8 *const sPokeNewsTextGroup_Ending[NUM_POKENEWS_TYPES + 1] TV_DATA = {
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ending,
+    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ending,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ending,
+    [POKENEWS_BLENDMASTER] = gPokeNewsTextBlendMaster_Ending
+};
+
+u8 *const gTVStringVarPtrs[] TV_DATA = {
+    gStringVar1,
+    gStringVar2,
+    gStringVar3
+};
+
+static const u8 *const sTVFanClubTextGroup[] TV_DATA = {
+    gTVFanClubText00,
+    gTVFanClubText01,
+    gTVFanClubText02,
+    gTVFanClubText03,
+    gTVFanClubText04,
+    gTVFanClubText05,
+    gTVFanClubText06,
+    gTVFanClubText07
+};
+
+static const u8 *const sTVRecentHappeninssTextGroup[] TV_DATA = {
+    gTVRecentHappeningsText00,
+    gTVRecentHappeningsText01,
+    gTVRecentHappeningsText02,
+    gTVRecentHappeningsText03,
+    gTVRecentHappeningsText04,
+    gTVRecentHappeningsText05
+};
+
+static const u8 *const sTVFanClubOpinionsTextGroup[] TV_DATA = {
+    gTVFanClubOpinionsText00,
+    gTVFanClubOpinionsText01,
+    gTVFanClubOpinionsText02,
+    gTVFanClubOpinionsText03,
+    gTVFanClubOpinionsText04
+};
+
+static const u8 *const sTVMassOutbreakTextGroup[] TV_DATA = {
+    gTVMassOutbreakText00
+};
+
+static const u8 *const sTVPokemonTodaySuccessfulTextGroup[] TV_DATA = {
+    gTVPokemonTodaySuccessfulText00,
+    gTVPokemonTodaySuccessfulText01,
+    gTVPokemonTodaySuccessfulText02,
+    gTVPokemonTodaySuccessfulText03,
+    gTVPokemonTodaySuccessfulText04,
+    gTVPokemonTodaySuccessfulText05,
+    gTVPokemonTodaySuccessfulText06,
+    gTVPokemonTodaySuccessfulText07,
+    gTVPokemonTodaySuccessfulText08,
+    gTVPokemonTodaySuccessfulText09,
+    gTVPokemonTodaySuccessfulText10,
+    gTVPokemonTodaySuccessfulText11
+};
+
+static const u8 *const sTVTodaysSmartShopperTextGroup[] TV_DATA = {
+    [SMARTSHOPPER_STATE_INTRO]          = SmartShopper_Text_Intro,
+    [SMARTSHOPPER_STATE_CLERK_NORMAL]   = SmartShopper_Text_ClerkNormal,
+    [SMARTSHOPPER_STATE_RAND_COMMENT_1] = SmartShopper_Text_RandomComment1,
+    [SMARTSHOPPER_STATE_RAND_COMMENT_2] = SmartShopper_Text_RandomComment2,
+    [SMARTSHOPPER_STATE_RAND_COMMENT_3] = SmartShopper_Text_RandomComment3,
+    [SMARTSHOPPER_STATE_RAND_COMMENT_4] = SmartShopper_Text_RandomComment4,
+    [SMARTSHOPPER_STATE_SECOND_ITEM]    = SmartShopper_Text_SecondItem,
+    [SMARTSHOPPER_STATE_THIRD_ITEM]     = SmartShopper_Text_ThirdItem,
+    [SMARTSHOPPER_STATE_DURING_SALE]    = SmartShopper_Text_DuringSale,
+    [SMARTSHOPPER_STATE_OUTRO_NORMAL]   = SmartShopper_Text_OutroNormal,
+    [SMARTSHOPPER_STATE_IS_VIP]         = SmartShopper_Text_IsVIP,
+    [SMARTSHOPPER_STATE_CLERK_MAX]      = SmartShopper_Text_ClerkMax,
+    [SMARTSHOPPER_STATE_OUTRO_MAX]      = SmartShopper_Text_OutroMax
+};
+
+static const u8 *const sTVBravoTrainerTextGroup[] TV_DATA = {
+    gTVBravoTrainerText00,
+    gTVBravoTrainerText01,
+    gTVBravoTrainerText02,
+    gTVBravoTrainerText03,
+    gTVBravoTrainerText04,
+    gTVBravoTrainerText05,
+    gTVBravoTrainerText06,
+    gTVBravoTrainerText07,
+    gTVBravoTrainerText08
+};
+
+static const u8 *const sTV3CheersForPokeblocksTextGroup[] TV_DATA = {
+    gTV3CheersForPokeblocksText00,
+    gTV3CheersForPokeblocksText01,
+    gTV3CheersForPokeblocksText02,
+    gTV3CheersForPokeblocksText03,
+    gTV3CheersForPokeblocksText04,
+    gTV3CheersForPokeblocksText05
+};
+
+static const u8 *const sTVBravoTrainerBattleTowerTextGroup[] TV_DATA = {
+    [BRAVOTOWER_STATE_INTRO]                = BravoTrainerBattleTower_Text_Intro,
+    [BRAVOTOWER_STATE_NEW_RECORD]           = BravoTrainerBattleTower_Text_NewRecord,
+    [BRAVOTOWER_STATE_LOST]                 = BravoTrainerBattleTower_Text_Lost,
+    [BRAVOTOWER_STATE_WON]                  = BravoTrainerBattleTower_Text_Won,
+    [BRAVOTOWER_STATE_LOST_FINAL]           = BravoTrainerBattleTower_Text_LostFinal,
+    [BRAVOTOWER_STATE_SATISFIED]            = BravoTrainerBattleTower_Text_Satisfied,
+    [BRAVOTOWER_STATE_UNSATISFIED]          = BravoTrainerBattleTower_Text_Unsatisfied,
+    [BRAVOTOWER_STATE_UNUSED_1]             = BravoTrainerBattleTower_Text_None1,
+    [BRAVOTOWER_STATE_UNUSED_2]             = BravoTrainerBattleTower_Text_None2,
+    [BRAVOTOWER_STATE_UNUSED_3]             = BravoTrainerBattleTower_Text_None3,
+    [BRAVOTOWER_STATE_UNUSED_4]             = BravoTrainerBattleTower_Text_None4,
+    [BRAVOTOWER_STATE_RESPONSE]             = BravoTrainerBattleTower_Text_Response,
+    [BRAVOTOWER_STATE_RESPONSE_SATISFIED]   = BravoTrainerBattleTower_Text_ResponseSatisfied,
+    [BRAVOTOWER_STATE_RESPONSE_UNSATISFIED] = BravoTrainerBattleTower_Text_ResponseUnsatisfied,
+    [BRAVOTOWER_STATE_OUTRO]                = BravoTrainerBattleTower_Text_Outro
+};
+
+static const u8 *const sTVContestLiveUpdatesTextGroup[] TV_DATA = {
+    [CONTESTLIVE_STATE_INTRO]                 = ContestLiveUpdates_Text_Intro,
+    [CONTESTLIVE_STATE_WON_BOTH_ROUNDS]       = ContestLiveUpdates_Text_WonBothRounds,
+    [CONTESTLIVE_STATE_BETTER_ROUND2]         = ContestLiveUpdates_Text_BetterRound2,
+    [CONTESTLIVE_STATE_EQUAL_ROUNDS]          = ContestLiveUpdates_Text_EqualRounds,
+    [CONTESTLIVE_STATE_BETTER_ROUND1]         = ContestLiveUpdates_Text_BetterRound1,
+    [CONTESTLIVE_STATE_GOT_NERVOUS]           = ContestLiveUpdates_Text_GotNervous,
+    [CONTESTLIVE_STATE_STARTLED_OTHER]        = ContestLiveUpdates_Text_StartledFoes,
+    [CONTESTLIVE_STATE_USED_COMBO]            = ContestLiveUpdates_Text_UsedCombo,
+    [CONTESTLIVE_STATE_EXCITING_APPEAL]       = ContestLiveUpdates_Text_ExcitingAppeal,
+    [CONTESTLIVE_STATE_COOL]                  = ContestLiveUpdates_Text_WasCool,
+    [CONTESTLIVE_STATE_BEAUTIFUL]             = ContestLiveUpdates_Text_WasBeautiful,
+    [CONTESTLIVE_STATE_CUTE]                  = ContestLiveUpdates_Text_WasCute,
+    [CONTESTLIVE_STATE_SMART]                 = ContestLiveUpdates_Text_WasSmart,
+    [CONTESTLIVE_STATE_TOUGH]                 = ContestLiveUpdates_Text_WasTough,
+    [CONTESTLIVE_STATE_VERY_EXCITING_APPEAL]  = ContestLiveUpdates_Text_VeryExcitingAppeal,
+    [CONTESTLIVE_STATE_VERY_COOL]             = ContestLiveUpdates_Text_VeryCool,
+    [CONTESTLIVE_STATE_VERY_BEAUTIFUL]        = ContestLiveUpdates_Text_VeryBeautiful,
+    [CONTESTLIVE_STATE_VERY_CUTE]             = ContestLiveUpdates_Text_VeryCute,
+    [CONTESTLIVE_STATE_VERY_SMART]            = ContestLiveUpdates_Text_VerySmart,
+    [CONTESTLIVE_STATE_VERY_TOUGH]            = ContestLiveUpdates_Text_VeryTough,
+    [CONTESTLIVE_STATE_TOOK_BREAK]            = ContestLiveUpdates_Text_TookBreak,
+    [CONTESTLIVE_STATE_GOT_STARTLED]          = ContestLiveUpdates_Text_GotStartled,
+    [CONTESTLIVE_STATE_USED_MOVE]             = ContestLiveUpdates_Text_MoveWonderful,
+    [CONTESTLIVE_STATE_TALK_ABOUT_LOSER]      = ContestLiveUpdates_Text_TalkAboutAnotherMon,
+    [CONTESTLIVE_STATE_NO_APPEALS]            = ContestLiveUpdates_Text_FailedToAppeal,
+    [CONTESTLIVE_STATE_LAST_BOTH]             = ContestLiveUpdates_Text_LastInBothRounds,
+    [CONTESTLIVE_STATE_NOT_EXCITING_ENOUGH]   = ContestLiveUpdates_Text_NotExcitingEnough,
+    [CONTESTLIVE_STATE_LOST_AFTER_ROUND1_WIN] = ContestLiveUpdates_Text_LostAfterWinningRound1,
+    [CONTESTLIVE_STATE_NO_EXCITING_APPEALS]   = ContestLiveUpdates_Text_NeverExciting,
+    [CONTESTLIVE_STATE_LOST_SMALL_MARGIN]     = ContestLiveUpdates_Text_LostBySmallMargin,
+    [CONTESTLIVE_STATE_REPEATED_APPEALS]      = ContestLiveUpdates_Text_RepeatedAppeals,
+    [CONTESTLIVE_STATE_LOST]                  = ContestLiveUpdates_Text_ValiantEffortButLost,
+    [CONTESTLIVE_STATE_OUTRO]                 = ContestLiveUpdates_Text_Outro
+};
+
+static const u8 *const sTVPokemonBattleUpdateTextGroup[] TV_DATA = {
+    gTVPokemonBattleUpdateText00,
+    gTVPokemonBattleUpdateText01,
+    gTVPokemonBattleUpdateText02,
+    gTVPokemonBattleUpdateText03,
+    gTVPokemonBattleUpdateText04,
+    gTVPokemonBattleUpdateText05,
+    gTVPokemonBattleUpdateText06,
+    gTVPokemonBattleUpdateText07
+};
+
+static const u8 *const sTVTrainerFanClubSpecialTextGroup[] TV_DATA = {
+    gTVTrainerFanClubSpecialText00,
+    gTVTrainerFanClubSpecialText01,
+    gTVTrainerFanClubSpecialText02,
+    gTVTrainerFanClubSpecialText03,
+    gTVTrainerFanClubSpecialText04,
+    gTVTrainerFanClubSpecialText05
+};
+
+static const u8 *const sTVNameRaterTextGroup[] TV_DATA = {
+    gTVNameRaterText00,
+    gTVNameRaterText01,
+    gTVNameRaterText02,
+    gTVNameRaterText03,
+    gTVNameRaterText04,
+    gTVNameRaterText05,
+    gTVNameRaterText06,
+    gTVNameRaterText07,
+    gTVNameRaterText08,
+    gTVNameRaterText09,
+    gTVNameRaterText10,
+    gTVNameRaterText11,
+    gTVNameRaterText12,
+    gTVNameRaterText13,
+    gTVNameRaterText14,
+    gTVNameRaterText15,
+    gTVNameRaterText16,
+    gTVNameRaterText17,
+    gTVNameRaterText18
+};
+
+static const u8 *const sTVLilycoveContestLadyTextGroup[] TV_DATA = {
+    [CONTESTLADYLIVE_STATE_INTRO]      = ContestLadyShow_Text_Intro,
+    [CONTESTLADYLIVE_STATE_WON]        = ContestLadyShow_Text_Won,
+    [CONTESTLADYLIVE_STATE_LOST]       = ContestLadyShow_Text_Lost,
+    [CONTESTLADYLIVE_STATE_LOST_BADLY] = ContestLadyShow_Text_LostBadly
+};
+
+static const u8 *const sTVPokemonTodayFailedTextGroup[] TV_DATA = {
+    gTVPokemonTodayFailedText00,
+    gTVPokemonTodayFailedText01,
+    gTVPokemonTodayFailedText02,
+    gTVPokemonTodayFailedText03,
+    gTVPokemonTodayFailedText04,
+    gTVPokemonTodayFailedText05,
+    gTVPokemonTodayFailedText06
+};
+
+static const u8 *const sTVPokemonAnglerTextGroup[] TV_DATA = {
+    gTVPokemonAnglerText00,
+    gTVPokemonAnglerText01
+};
+
+static const u8 *const sTVWorldOfMastersTextGroup[] TV_DATA = {
+    gTVWorldOfMastersText00,
+    gTVWorldOfMastersText01,
+    gTVWorldOfMastersText02
+};
+
+static const u8 *const sTVTodaysRivalTrainerTextGroup[] TV_DATA = {
+    gTVTodaysRivalTrainerText00,
+    gTVTodaysRivalTrainerText01,
+    gTVTodaysRivalTrainerText02,
+    gTVTodaysRivalTrainerText03,
+    gTVTodaysRivalTrainerText04,
+    gTVTodaysRivalTrainerText05,
+    gTVTodaysRivalTrainerText06,
+    gTVTodaysRivalTrainerText07,
+    gTVTodaysRivalTrainerText08,
+    gTVTodaysRivalTrainerText09,
+    gTVTodaysRivalTrainerText10
+};
+
+static const u8 *const sTVDewfordTrendWatcherNetworkTextGroup[] TV_DATA = {
+    [TRENDWATCHER_STATE_INTRO]           = TrendWatcher_Text_Intro,
+    [TRENDWATCHER_STATE_TAUGHT_MALE]     = TrendWatcher_Text_MaleTaughtMePhrase,
+    [TRENDWATCHER_STATE_TAUGHT_FEMALE]   = TrendWatcher_Text_FemaleTaughtMePhrase,
+    [TRENDWATCHER_STATE_PHRASE_HOPELESS] = TrendWatcher_Text_PhraseWasHopeless,
+    [TRENDWATCHER_STATE_BIGGER_MALE]     = TrendWatcher_Text_MaleTellMeBigger,
+    [TRENDWATCHER_STATE_BIGGER_FEMALE]   = TrendWatcher_Text_FemaleTellMeBigger,
+    [TRENDWATCHER_STATE_OUTRO]           = TrendWatcher_Text_Outro
+};
+
+static const u8 *const sTVHoennTreasureInvestisatorsTextGroup[] TV_DATA = {
+    gTVHoennTreasureInvestigatorsText00,
+    gTVHoennTreasureInvestigatorsText01,
+    gTVHoennTreasureInvestigatorsText02
+};
+
+static const u8 *const sTVFindThatGamerTextGroup[] TV_DATA = {
+    gTVFindThatGamerText00,
+    gTVFindThatGamerText01,
+    gTVFindThatGamerText02,
+    gTVFindThatGamerText03
+};
+
+static const u8 *const sTVBreakingNewsTextGroup[] TV_DATA = {
+    gTVBreakingNewsText00,
+    gTVBreakingNewsText01,
+    gTVBreakingNewsText02,
+    gTVBreakingNewsText03,
+    gTVBreakingNewsText04,
+    gTVBreakingNewsText05,
+    gTVBreakingNewsText06,
+    gTVBreakingNewsText07,
+    gTVBreakingNewsText08,
+    gTVBreakingNewsText09,
+    gTVBreakingNewsText10,
+    gTVBreakingNewsText11,
+    gTVBreakingNewsText12
+};
+
+static const u8 *const sTVSecretBaseVisitTextGroup[] TV_DATA = {
+    gTVSecretBaseVisitText00,
+    gTVSecretBaseVisitText01,
+    gTVSecretBaseVisitText02,
+    gTVSecretBaseVisitText03,
+    gTVSecretBaseVisitText04,
+    gTVSecretBaseVisitText05,
+    gTVSecretBaseVisitText06,
+    gTVSecretBaseVisitText07,
+    gTVSecretBaseVisitText08,
+    gTVSecretBaseVisitText09,
+    gTVSecretBaseVisitText10,
+    gTVSecretBaseVisitText11,
+    gTVSecretBaseVisitText12,
+    gTVSecretBaseVisitText13
+};
+
+static const u8 *const sTVPokemonLotteryWinnerFlashReportTextGroup[] TV_DATA = {
+    gTVPokemonLotteryWinnerFlashReportText00
+};
+
+static const u8 *const sTVThePokemonBattleSeminarTextGroup[] TV_DATA = {
+    gTVThePokemonBattleSeminarText00,
+    gTVThePokemonBattleSeminarText01,
+    gTVThePokemonBattleSeminarText02,
+    gTVThePokemonBattleSeminarText03,
+    gTVThePokemonBattleSeminarText04,
+    gTVThePokemonBattleSeminarText05,
+    gTVThePokemonBattleSeminarText06
+};
+
+static const u8 *const sTVTrainerFanClubTextGroup[] TV_DATA = {
+    gTVTrainerFanClubText00,
+    gTVTrainerFanClubText01,
+    gTVTrainerFanClubText02,
+    gTVTrainerFanClubText03,
+    gTVTrainerFanClubText04,
+    gTVTrainerFanClubText05,
+    gTVTrainerFanClubText06,
+    gTVTrainerFanClubText07,
+    gTVTrainerFanClubText08,
+    gTVTrainerFanClubText09,
+    gTVTrainerFanClubText10,
+    gTVTrainerFanClubText11
+};
+
+static const u8 *const sTVCutiesTextGroup[] TV_DATA = {
+    [SPOTCUTIES_STATE_INTRO]           = TVSpotTheCuties_Text_Intro,
+    [SPOTCUTIES_STATE_RIBBONS_LOW]     = TVSpotTheCuties_Text_RibbonsLow,
+    [SPOTCUTIES_STATE_RIBBONS_MID]     = TVSpotTheCuties_Text_RibbonsMid,
+    [SPOTCUTIES_STATE_RIBBONS_HIGH]    = TVSpotTheCuties_Text_RibbonsHigh,
+    [SPOTCUTIES_STATE_RIBBON_INTRO]    = TVSpotTheCuties_Text_RibbonIntro,
+    [SPOTCUTIES_STATE_RIBBON_CHAMPION] = TVSpotTheCuties_Text_RibbonChampion,
+    [SPOTCUTIES_STATE_RIBBON_COOL]     = TVSpotTheCuties_Text_RibbonCool,
+    [SPOTCUTIES_STATE_RIBBON_BEAUTY]   = TVSpotTheCuties_Text_RibbonBeauty,
+    [SPOTCUTIES_STATE_RIBBON_CUTE]     = TVSpotTheCuties_Text_RibbonCute,
+    [SPOTCUTIES_STATE_RIBBON_SMART]    = TVSpotTheCuties_Text_RibbonSmart,
+    [SPOTCUTIES_STATE_RIBBON_TOUGH]    = TVSpotTheCuties_Text_RibbonTough,
+    [SPOTCUTIES_STATE_RIBBON_WINNING]  = TVSpotTheCuties_Text_RibbonWinning,
+    [SPOTCUTIES_STATE_RIBBON_VICTORY]  = TVSpotTheCuties_Text_RibbonVictory,
+    [SPOTCUTIES_STATE_RIBBON_ARTIST]   = TVSpotTheCuties_Text_RibbonArtist,
+    [SPOTCUTIES_STATE_RIBBON_EFFORT]   = TVSpotTheCuties_Text_RibbonEffort,
+    [SPOTCUTIES_STATE_OUTRO]           = TVSpotTheCuties_Text_Outro
+};
+
+static const u8 *const sTVPokemonNewsBattleFrontierTextGroup[] TV_DATA = {
+    gTVPokemonNewsBattleFrontierText00,
+    gTVPokemonNewsBattleFrontierText01,
+    gTVPokemonNewsBattleFrontierText02,
+    gTVPokemonNewsBattleFrontierText03,
+    gTVPokemonNewsBattleFrontierText04,
+    gTVPokemonNewsBattleFrontierText05,
+    gTVPokemonNewsBattleFrontierText06,
+    gTVPokemonNewsBattleFrontierText07,
+    gTVPokemonNewsBattleFrontierText08,
+    gTVPokemonNewsBattleFrontierText09,
+    gTVPokemonNewsBattleFrontierText10,
+    gTVPokemonNewsBattleFrontierText11,
+    gTVPokemonNewsBattleFrontierText12,
+    gTVPokemonNewsBattleFrontierText13,
+    gTVPokemonNewsBattleFrontierText14,
+    gTVPokemonNewsBattleFrontierText15,
+    gTVPokemonNewsBattleFrontierText16,
+    gTVPokemonNewsBattleFrontierText17,
+    gTVPokemonNewsBattleFrontierText18
+};
+
+static const u8 *const sTVWhatsNo1InHoennTodayTextGroup[] TV_DATA = {
+    gTVWhatsNo1InHoennTodayText00,
+    gTVWhatsNo1InHoennTodayText01,
+    gTVWhatsNo1InHoennTodayText02,
+    gTVWhatsNo1InHoennTodayText03,
+    gTVWhatsNo1InHoennTodayText04,
+    gTVWhatsNo1InHoennTodayText05,
+    gTVWhatsNo1InHoennTodayText06,
+    gTVWhatsNo1InHoennTodayText07,
+    gTVWhatsNo1InHoennTodayText08
+};
+
+static const u8 *const sTVSecretBaseSecretsTextGroup[SBSECRETS_NUM_STATES] TV_DATA =
+{
+    [SBSECRETS_STATE_INTRO]               = TVSecretBaseSecrets_Text_Intro,
+    [SBSECRETS_STATE_DO_NEXT1]            = TVSecretBaseSecrets_Text_WhatWillPlayerDoNext1,
+    [SBSECRETS_STATE_DO_NEXT2]            = TVSecretBaseSecrets_Text_WhatWillPlayerDoNext2,
+    [SBSECRETS_STATE_TOOK_X_STEPS]        = TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving,
+    [SBSECRETS_STATE_BASE_INTEREST_LOW]   = TVSecretBaseSecrets_Text_BaseFailedToInterestPlayer,
+    [SBSECRETS_STATE_BASE_INTEREST_MED]   = TVSecretBaseSecrets_Text_PlayerEnjoyedBase,
+    [SBSECRETS_STATE_BASE_INTEREST_HIGH]  = TVSecretBaseSecrets_Text_PlayerHugeFanOfBase,
+    [SBSECRETS_STATE_OUTRO]               = TVSecretBaseSecrets_Text_Outro,
+    [SBSECRETS_STATE_NOTHING_USED1]       = TVSecretBaseSecrets_Text_StoppedMoving1,
+    [SBSECRETS_STATE_NOTHING_USED2]       = TVSecretBaseSecrets_Text_StoppedMoving2,
+    [SBSECRETS_STATE_USED_CHAIR]          = TVSecretBaseSecrets_Text_UsedChair,
+    [SBSECRETS_STATE_USED_BALLOON]        = TVSecretBaseSecrets_Text_UsedBalloon,
+    [SBSECRETS_STATE_USED_TENT]           = TVSecretBaseSecrets_Text_UsedTent,
+    [SBSECRETS_STATE_USED_PLANT]          = TVSecretBaseSecrets_Text_UsedPlant,
+    [SBSECRETS_STATE_USED_GOLD_SHIELD]    = TVSecretBaseSecrets_Text_UsedGoldShield,
+    [SBSECRETS_STATE_USED_SILVER_SHIELD]  = TVSecretBaseSecrets_Text_UsedSilverShield,
+    [SBSECRETS_STATE_USED_GLASS_ORNAMENT] = TVSecretBaseSecrets_Text_UsedGlassOrnament,
+    [SBSECRETS_STATE_USED_TV]             = TVSecretBaseSecrets_Text_UsedTV,
+    [SBSECRETS_STATE_USED_MUD_BALL]       = TVSecretBaseSecrets_Text_UsedMudBall,
+    [SBSECRETS_STATE_USED_BAG]            = TVSecretBaseSecrets_Text_UsedBag,
+    [SBSECRETS_STATE_USED_CUSHION]        = TVSecretBaseSecrets_Text_UsedCushion,
+    [SBSECRETS_STATE_HIT_CUSHION]         = TVSecretBaseSecrets_Text_HitCushion,
+    [SBSECRETS_STATE_HUGGED_CUSHION]      = TVSecretBaseSecrets_Text_HuggedCushion,
+    [SBSECRETS_STATE_BATTLED_WON]         = TVSecretBaseSecrets_Text_BattledWon,
+    [SBSECRETS_STATE_BATTLED_LOST]        = TVSecretBaseSecrets_Text_BattledLost,
+    [SBSECRETS_STATE_DECLINED_BATTLE]     = TVSecretBaseSecrets_Text_DeclinedBattle,
+    [SBSECRETS_STATE_USED_POSTER]         = TVSecretBaseSecrets_Text_UsedPoster,
+    [SBSECRETS_STATE_USED_NOTE_MAT]       = TVSecretBaseSecrets_Text_UsedNoteMat,
+    [SBSECRETS_STATE_BATTLED_DRAW]        = TVSecretBaseSecrets_Text_BattledDraw,
+    [SBSECRETS_STATE_USED_SPIN_MAT]       = TVSecretBaseSecrets_Text_UsedSpinMat,
+    [SBSECRETS_STATE_USED_SAND_ORNAMENT]  = TVSecretBaseSecrets_Text_UsedSandOrnament,
+    [SBSECRETS_STATE_USED_DESK]           = TVSecretBaseSecrets_Text_UsedDesk,
+    [SBSECRETS_STATE_USED_BRICK]          = TVSecretBaseSecrets_Text_UsedBrick,
+    [SBSECRETS_STATE_USED_SOLID_BOARD]    = TVSecretBaseSecrets_Text_UsedSolidBoard,
+    [SBSECRETS_STATE_USED_FENCE]          = TVSecretBaseSecrets_Text_UsedFence,
+    [SBSECRETS_STATE_USED_GLITTER_MAT]    = TVSecretBaseSecrets_Text_UsedGlitterMat,
+    [SBSECRETS_STATE_USED_TIRE]           = TVSecretBaseSecrets_Text_UsedTire,
+    [SBSECRETS_STATE_USED_STAND]          = TVSecretBaseSecrets_Text_UsedStand,
+    [SBSECRETS_STATE_USED_BREAKABLE_DOOR] = TVSecretBaseSecrets_Text_BrokeDoor,
+    [SBSECRETS_STATE_USED_DOLL]           = TVSecretBaseSecrets_Text_UsedDoll,
+    [SBSECRETS_STATE_USED_SLIDE]          = TVSecretBaseSecrets_Text_UsedSlide,
+    [SBSECRETS_STATE_DECLINED_SLIDE]      = TVSecretBaseSecrets_Text_UsedSlideButDidntGoDown,
+    [SBSECRETS_STATE_USED_JUMP_MAT]       = TVSecretBaseSecrets_Text_UsedJumpMat
+};
+
+static const u8 *const sTVSafariFanClubTextGroup[] TV_DATA = {
+    gTVSafariFanClubText00,
+    gTVSafariFanClubText01,
+    gTVSafariFanClubText02,
+    gTVSafariFanClubText03,
+    gTVSafariFanClubText04,
+    gTVSafariFanClubText05,
+    gTVSafariFanClubText06,
+    gTVSafariFanClubText07,
+    gTVSafariFanClubText08,
+    gTVSafariFanClubText09,
+    gTVSafariFanClubText10
+};
+
+static const u8 *const sTVInSearchOfTrainersTextGroup[] TV_DATA = {
+    gTVInSearchOfTrainersText00,
+    gTVInSearchOfTrainersText01,
+    gTVInSearchOfTrainersText02,
+    gTVInSearchOfTrainersText03,
+    gTVInSearchOfTrainersText04,
+    gTVInSearchOfTrainersText05,
+    gTVInSearchOfTrainersText06,
+    gTVInSearchOfTrainersText07,
+    gTVInSearchOfTrainersText08
+};
+
+// Secret Base Secrets TV Show states for actions that can be taken in a secret base
+// The flags that determine whether or not the action was taken are commented
+static const u8 sTVSecretBaseSecretsActions[NUM_SECRET_BASE_FLAGS] TV_DATA =
+{
+    SBSECRETS_STATE_USED_CHAIR,             // SECRET_BASE_USED_CHAIR
+    SBSECRETS_STATE_USED_BALLOON,           // SECRET_BASE_USED_BALLOON
+    SBSECRETS_STATE_USED_TENT,              // SECRET_BASE_USED_TENT
+    SBSECRETS_STATE_USED_PLANT,             // SECRET_BASE_USED_PLANT
+    SBSECRETS_STATE_USED_GOLD_SHIELD,       // SECRET_BASE_USED_GOLD_SHIELD
+    SBSECRETS_STATE_USED_SILVER_SHIELD,     // SECRET_BASE_USED_SILVER_SHIELD
+    SBSECRETS_STATE_USED_GLASS_ORNAMENT,    // SECRET_BASE_USED_GLASS_ORNAMENT
+    SBSECRETS_STATE_USED_TV,                // SECRET_BASE_USED_TV
+    SBSECRETS_STATE_USED_MUD_BALL,          // SECRET_BASE_USED_MUD_BALL
+    SBSECRETS_STATE_USED_BAG,               // SECRET_BASE_USED_BAG
+    SBSECRETS_STATE_USED_CUSHION,           // SECRET_BASE_USED_CUSHION
+    SBSECRETS_STATE_BATTLED_WON,            // SECRET_BASE_BATTLED_WON
+    SBSECRETS_STATE_BATTLED_LOST,           // SECRET_BASE_BATTLED_LOST
+    SBSECRETS_STATE_DECLINED_BATTLE,        // SECRET_BASE_DECLINED_BATTLE
+    SBSECRETS_STATE_USED_POSTER,            // SECRET_BASE_USED_POSTER
+    SBSECRETS_STATE_USED_NOTE_MAT,          // SECRET_BASE_USED_NOTE_MAT
+    SBSECRETS_STATE_BATTLED_DRAW,           // SECRET_BASE_BATTLED_DRAW
+    SBSECRETS_STATE_USED_SPIN_MAT,          // SECRET_BASE_USED_SPIN_MAT
+    SBSECRETS_STATE_USED_SAND_ORNAMENT,     // SECRET_BASE_USED_SAND_ORNAMENT
+    SBSECRETS_STATE_USED_DESK,              // SECRET_BASE_USED_DESK
+    SBSECRETS_STATE_USED_BRICK,             // SECRET_BASE_USED_BRICK
+    SBSECRETS_STATE_USED_SOLID_BOARD,       // SECRET_BASE_USED_SOLID_BOARD
+    SBSECRETS_STATE_USED_FENCE,             // SECRET_BASE_USED_FENCE
+    SBSECRETS_STATE_USED_GLITTER_MAT,       // SECRET_BASE_USED_GLITTER_MAT
+    SBSECRETS_STATE_USED_TIRE,              // SECRET_BASE_USED_TIRE
+    SBSECRETS_STATE_USED_STAND,             // SECRET_BASE_USED_STAND
+    SBSECRETS_STATE_USED_BREAKABLE_DOOR,    // SECRET_BASE_USED_BREAKABLE_DOOR
+    SBSECRETS_STATE_USED_DOLL,              // SECRET_BASE_USED_DOLL
+    SBSECRETS_STATE_USED_SLIDE,             // SECRET_BASE_USED_SLIDE
+    SBSECRETS_STATE_DECLINED_SLIDE,         // SECRET_BASE_DECLINED_SLIDE
+    SBSECRETS_STATE_USED_JUMP_MAT,          // SECRET_BASE_USED_JUMP_MAT
+    SBSECRETS_NUM_STATES                    // SECRET_BASE_UNUSED_FLAG. Odd that this is included, if it were used it would overflow sTVSecretBaseSecretsTextGroup
+};
+
+STATIC_ASSERT(sizeof(sPokeOutbreakSpeciesList[0]) == 12, TVOutbreakEntryJpLayout);
+
+#undef TV_DATA
 
 __attribute__((naked)) void ClearTVShowData(void)
 {
