@@ -2890,3 +2890,17 @@ const u8 gText_HealthboxGender_Female[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAM
 const u8 gText_HealthboxGender_None[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAMIC_COLOR2}");
 
 #undef STRINGS_HEALTHBOX_TEXT
+
+#define STRINGS_START_MENU_FLOOR_TEXTS __attribute__((section(".rodata.strings_start_menu_floor_texts"), aligned(1)))
+
+const u8 gText_BattlePyramidFloor[] STRINGS_START_MENU_FLOOR_TEXTS = _("バトルピラミッド\n{STR_VAR_1}");
+const u8 gText_Floor1[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　1だんめ");
+const u8 gText_Floor2[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　2だんめ");
+const u8 gText_Floor3[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　3だんめ");
+const u8 gText_Floor4[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　4だんめ");
+const u8 gText_Floor5[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　5だんめ");
+const u8 gText_Floor6[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　6だんめ");
+const u8 gText_Floor7[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　7だんめ");
+const u8 gText_Peak[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　ちょうじょう");
+
+#undef STRINGS_START_MENU_FLOOR_TEXTS

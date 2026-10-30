@@ -1515,7 +1515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4710,7 +4710,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14444,7 +14444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17562,7 +17562,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20763,7 +20763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -23979,7 +23979,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26081,7 +26081,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29378,7 +29378,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32368,7 +32368,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34729,7 +34729,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -35221,7 +35221,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37162,7 +37162,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39124,7 +39124,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -39409,7 +39409,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41445,7 +41445,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -41858,7 +41858,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44012,7 +44012,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -44417,7 +44417,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45139,7 +45139,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "8ec6a73a32efb061fea87d645fd11ab283169f7712a2d4c02ce9e9655908d779"
+            "makefile_sha256": "571a1e718a187f7262af12c04891bc107875f47fcdc715ce374dc295ce11a235"
           }
         },
         {
@@ -45574,7 +45574,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "8ec6a73a32efb061fea87d645fd11ab283169f7712a2d4c02ce9e9655908d779"
+          "sha256": "571a1e718a187f7262af12c04891bc107875f47fcdc715ce374dc295ce11a235"
         },
         {
           "path": "asm/macros.inc",
@@ -46864,7 +46864,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/tv.c",
@@ -47399,7 +47399,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49228,7 +49228,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/tv.c",
@@ -49622,7 +49622,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -53654,7 +53654,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -54032,7 +54032,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -61679,7 +61679,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -63206,7 +63206,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -74302,7 +74302,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -76053,7 +76053,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -89821,7 +89821,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -91617,7 +91617,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -104940,7 +104940,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -107323,7 +107323,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -116728,7 +116728,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -117986,7 +117986,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -124837,7 +124837,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -125563,7 +125563,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -132255,7 +132255,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -133462,7 +133462,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -139828,7 +139828,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -140035,7 +140035,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -141072,7 +141072,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -147093,7 +147093,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -147631,7 +147631,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -152262,7 +152262,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -152618,7 +152618,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -154412,7 +154412,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -161899,7 +161899,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -162223,7 +162223,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -162778,7 +162778,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/std_msgbox.inc",
@@ -171700,7 +171700,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -171710,7 +171710,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -172282,7 +172282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -181298,7 +181298,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_card.c",
@@ -181880,7 +181880,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -182510,7 +182510,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -190331,7 +190331,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -190660,7 +190660,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -192460,7 +192460,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -200627,7 +200627,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -200878,7 +200878,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -201579,7 +201579,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/std_msgbox.inc",
@@ -212662,7 +212662,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -213220,7 +213220,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -215299,7 +215299,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -223762,7 +223762,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trade.c",
@@ -223997,7 +223997,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -225836,7 +225836,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -234649,7 +234649,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trade.c",
@@ -234887,7 +234887,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -236366,7 +236366,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -247010,7 +247010,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -247272,7 +247272,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -248312,7 +248312,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/union_room.c",
@@ -264967,7 +264967,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -265539,7 +265539,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -266747,7 +266747,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/util.c",
@@ -276198,7 +276198,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -276743,7 +276743,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -277907,7 +277907,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -286445,7 +286445,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -286726,7 +286726,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -288442,7 +288442,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -295167,7 +295167,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -295400,7 +295400,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -301396,7 +301396,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -301880,7 +301880,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -307794,7 +307794,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -308539,7 +308539,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -313571,7 +313571,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -313871,7 +313871,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -319918,7 +319918,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -320500,7 +320500,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -325820,7 +325820,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -326016,7 +326016,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -331304,7 +331304,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -331579,7 +331579,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -337923,7 +337923,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -338481,7 +338481,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -346157,7 +346157,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -346416,7 +346416,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -353219,7 +353219,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -353436,7 +353436,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -357391,7 +357391,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -357895,7 +357895,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -361210,7 +361210,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -361616,7 +361616,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -365769,7 +365769,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -366151,7 +366151,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -367091,7 +367091,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/tv.c",
@@ -370594,7 +370594,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -370896,7 +370896,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -374318,7 +374318,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -374559,7 +374559,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -378333,7 +378333,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -378611,7 +378611,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -382086,7 +382086,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -382096,7 +382096,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -382430,7 +382430,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -385623,7 +385623,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -385633,7 +385633,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -385951,7 +385951,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -389273,7 +389273,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -389283,7 +389283,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -389577,7 +389577,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -393170,7 +393170,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -393180,7 +393180,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -393498,7 +393498,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -396616,7 +396616,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -396626,7 +396626,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -396936,7 +396936,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -400199,7 +400199,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -400209,7 +400209,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -400479,7 +400479,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -406023,7 +406023,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -406279,7 +406279,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -408169,7 +408169,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -414419,7 +414419,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -414753,7 +414753,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -418785,7 +418785,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -419031,7 +419031,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -422309,7 +422309,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/string_util.c",
@@ -422319,7 +422319,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_card.c",
@@ -422850,7 +422850,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -426264,7 +426264,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -426460,7 +426460,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -431723,7 +431723,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -431943,7 +431943,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433735,7 +433735,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -433931,7 +433931,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436467,7 +436467,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -436895,7 +436895,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439880,7 +439880,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/trainer_see.c",
@@ -440404,7 +440404,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -444766,7 +444766,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -444983,7 +444983,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447079,7 +447079,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -447504,7 +447504,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449695,7 +449695,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -450120,7 +450120,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452514,7 +452514,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -452835,7 +452835,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455163,7 +455163,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -455388,7 +455388,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457327,7 +457327,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/time_events.c",
@@ -457672,7 +457672,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -463274,7 +463274,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "68e7a511280e115ee6d2479c796f75f6bbb5ce1f776541dd88b0857c474cd7e8"
+          "sha256": "6645be64bd49c03507a803ddb7b2d175082fc16fed67426f314c5bf15ec620d5"
         },
         {
           "path": "src/battle_tower.c",
@@ -463384,12 +463384,12 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "1548980543a9e63dfef8a77443e9792bcba2de8bc9a43000bb6ab7f24cf20206"
+          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
         },
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/tilesets.c",
@@ -471190,7 +471190,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/tilesets.c",
@@ -477402,7 +477402,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "155b95e713fa8626aa618488eaeb4052c164330920af0c18a5c6332ed388fcc4"
+          "sha256": "3d003e772a8f93f88ea763702d1e6fda7a4abdeeccbb5e82cfa31dee91d6cf78"
         },
         {
           "path": "src/tilesets.c",

@@ -1,38 +1,92 @@
-// JP Start Menu data kept in its original ROM order.  The names follow the
-// corresponding US tables; the byte content remains JP-specific.
+// JP window dimensions and resource order differ from the US build.
 
-#define START_MENU_SAVE_RESOURCES __attribute__((section(".rodata.start_menu_save_resources"), aligned(1)))
+#define START_MENU_SAFARI_RESOURCES __attribute__((section(".rodata.start_menu_safari_window"), aligned(1)))
 #define START_MENU_RESOURCES __attribute__((section(".rodata.start_menu_resources"), aligned(1)))
+#define START_MENU_SAVE_RESOURCES __attribute__((section(".rodata.start_menu_save_resources"), aligned(1)))
 
-const u8 sWindowTemplate_SafariBalls[0x8] START_MENU_RESOURCES = INCBIN_U8("data/start_menu/jp/window_template_safari_balls.bin");
-const u8 sPyramidFloorNameTexts[0x60] START_MENU_RESOURCES = INCBIN_U8("data/start_menu/jp/pyramid_floor_name_texts.bin");
-const u8 sPyramidFloorNames[0x20] START_MENU_RESOURCES = INCBIN_U8("data/start_menu/jp/pyramid_floor_names.bin");
-const u8 sWindowTemplate_PyramidFloor[0x8] START_MENU_RESOURCES = INCBIN_U8("data/start_menu/jp/window_template_pyramid_floor.bin");
-const u8 sWindowTemplate_PyramidPeak[0x8] START_MENU_RESOURCES = INCBIN_U8("data/start_menu/jp/window_template_pyramid_peak.bin");
-const u8 sBgTemplates_LinkBattleSave[0x4] START_MENU_SAVE_RESOURCES = INCBIN_U8("data/start_menu/jp/bg_templates_link_battle_save.bin");
-const u8 sWindowTemplates_LinkBattleSave[0x10] START_MENU_SAVE_RESOURCES = INCBIN_U8("data/start_menu/jp/window_templates_link_battle_save.bin");
-const u8 sSaveInfoWindowTemplate[0x8] START_MENU_SAVE_RESOURCES = INCBIN_U8("data/start_menu/jp/save_info_window_template.bin");
+const struct WindowTemplate sWindowTemplate_SafariBalls START_MENU_SAFARI_RESOURCES =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 8,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
 
+const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] START_MENU_RESOURCES =
+{
+    gText_Floor1,
+    gText_Floor2,
+    gText_Floor3,
+    gText_Floor4,
+    gText_Floor5,
+    gText_Floor6,
+    gText_Floor7,
+    gText_Peak,
+};
+
+const struct WindowTemplate sWindowTemplate_PyramidFloor START_MENU_RESOURCES =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 10,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+const struct WindowTemplate sWindowTemplate_PyramidPeak START_MENU_RESOURCES =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 12,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+const struct BgTemplate sBgTemplates_LinkBattleSave[] START_MENU_SAVE_RESOURCES =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+};
+
+const struct WindowTemplate sWindowTemplates_LinkBattleSave[] START_MENU_SAVE_RESOURCES =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x1a8,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+const struct WindowTemplate sSaveInfoWindowTemplate START_MENU_SAVE_RESOURCES =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 14,
+    .height = 9,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+#undef START_MENU_SAFARI_RESOURCES
 #undef START_MENU_RESOURCES
 #undef START_MENU_SAVE_RESOURCES
-
-// Existing JP implementation code still refers to the original assembler
-// labels.  Preserve them while exposing the source-aligned names above.
-__asm__(
-    ".global gUnknown_84E8B94\n"
-    ".set gUnknown_84E8B94, sWindowTemplate_SafariBalls\n"
-    ".global gUnknown_84E8B9C\n"
-    ".set gUnknown_84E8B9C, sPyramidFloorNameTexts\n"
-    ".global gUnknown_84E8BFC\n"
-    ".set gUnknown_84E8BFC, sPyramidFloorNames\n"
-    ".global gUnknown_84E8C1C\n"
-    ".set gUnknown_84E8C1C, sWindowTemplate_PyramidFloor\n"
-    ".global gUnknown_84E8C24\n"
-    ".set gUnknown_84E8C24, sWindowTemplate_PyramidPeak\n"
-    ".global gUnknown_84E8C94\n"
-    ".set gUnknown_84E8C94, sBgTemplates_LinkBattleSave\n"
-    ".global gUnknown_84E8C98\n"
-    ".set gUnknown_84E8C98, sWindowTemplates_LinkBattleSave\n"
-    ".global gUnknown_84E8CA8\n"
-    ".set gUnknown_84E8CA8, sSaveInfoWindowTemplate\n"
-);

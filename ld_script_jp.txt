@@ -9730,6 +9730,9 @@ SECTIONS {
         src/reset_rtc_screen.o(.rodata.reset_rtc_screen_data);
         src/strings.o(.rodata.strings_start_menu);
         src/strings.o(.rodata.strings_safari_ball_stock);
+        src/start_menu.o(.rodata.start_menu_safari_window);
+        src/strings.o(.rodata.strings_start_menu_floor_texts);
+        . = ALIGN(4);
         src/start_menu.o(.rodata.start_menu_resources);
         src/start_menu.o(.rodata.start_menu_actions);
         src/start_menu.o(.rodata.start_menu_save_resources);

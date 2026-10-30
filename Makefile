@@ -1813,7 +1813,13 @@ $(C_BUILDDIR)/trade.o: src/trade.c src/data/trade.h Makefile charmap.txt
 	@rm -f $(C_BUILDDIR)/trade.gen.s
 
 
-$(C_BUILDDIR)/start_menu.o: src/start_menu.c src/data/start_menu.h $(wildcard data/start_menu/jp/*)
+$(C_BUILDDIR)/start_menu.d: src/start_menu.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/start_menu.d
+
+$(C_BUILDDIR)/start_menu.o: src/start_menu.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/start_menu.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/start_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
