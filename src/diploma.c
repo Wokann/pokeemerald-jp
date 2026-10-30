@@ -22,15 +22,15 @@
 DIPLOMA_ASSETS
 static const u16 sDiplomaPalettes[][16] =
 {
-    INCBIN_U16("graphics/diploma/national.gbapal"),
-    INCBIN_U16("graphics/diploma/hoenn.gbapal"),
+    INCGFX_U16("graphics/diploma/national.pal", ".gbapal"),
+    INCGFX_U16("graphics/diploma/hoenn.pal", ".gbapal"),
 };
 
 DIPLOMA_ASSETS
-static const u32 sDiplomaTilemap[] = INCBIN_U32("graphics/diploma/tilemap.bin.lz");
+static const u32 sDiplomaTilemap[] = INCGFX_U32("graphics/diploma/tilemap.bin", ".lz");
 
 DIPLOMA_ASSETS
-static const u32 sDiplomaTiles[] = INCBIN_U32("graphics/diploma/tiles.4bpp.lz");
+static const u32 sDiplomaTiles[] = INCGFX_U32("graphics/diploma/tiles.png", ".4bpp.lz");
 
 extern const u16 gStandardMenuPalette[];
 extern u8 *sDiplomaTilemapPtr;

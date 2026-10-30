@@ -1983,13 +1983,15 @@ $(C_BUILDDIR)/credits.o: src/credits.c src/data/credits.h charmap.txt \
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/credits.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/credits.gen.s
 
-$(C_BUILDDIR)/diploma.o: src/diploma.c charmap.txt \
-	graphics/diploma/national.gbapal \
-	graphics/diploma/hoenn.gbapal \
-	graphics/diploma/tilemap.bin.lz \
-	graphics/diploma/tiles.4bpp.lz
+$(C_BUILDDIR)/diploma.d: src/diploma.c Makefile | tools
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/diploma.gen.s
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/diploma.d
+
+$(C_BUILDDIR)/diploma.o: src/diploma.c charmap.txt Makefile
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/diploma.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/diploma.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/diploma.gen.s
 
