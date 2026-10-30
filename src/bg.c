@@ -38,11 +38,10 @@ struct BgConfig2
     s32 bg_y;
 };
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt).
-extern IWRAM_DATA struct BgControl sGpuBgConfigs;
-extern IWRAM_DATA struct BgConfig2 sGpuBgConfigs2[NUM_BACKGROUNDS];
-extern IWRAM_DATA u32 sDmaBusyBitfield[NUM_BACKGROUNDS];
-extern IWRAM_DATA u32 gWindowTileAutoAllocEnabled;
+static struct BgControl sGpuBgConfigs __attribute__((section(".bss.sGpuBgConfigs"), used)) = {0};
+static struct BgConfig2 sGpuBgConfigs2[NUM_BACKGROUNDS] __attribute__((section(".bss.sGpuBgConfigs2"), used)) = {0};
+static u32 sDmaBusyBitfield[NUM_BACKGROUNDS] __attribute__((section(".bss.sDmaBusyBitfield"), used)) = {0};
+u32 gWindowTileAutoAllocEnabled __attribute__((section(".bss.gWindowTileAutoAllocEnabled"), used)) = 0;
 
 #define BG_DATA __attribute__((section(".rodata.bg_data")))
 

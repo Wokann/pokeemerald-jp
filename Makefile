@@ -7810,3 +7810,11 @@ $(C_BUILDDIR)/window.d: src/window.c Makefile | tools
 -include $(C_BUILDDIR)/window.d
 
 $(C_BUILDDIR)/window.o: src/window.c include/window.h Makefile
+
+$(C_BUILDDIR)/bg.d: src/bg.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/bg.d
+
+$(C_BUILDDIR)/bg.o: src/bg.c include/bg.h Makefile
