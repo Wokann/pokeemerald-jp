@@ -10846,4 +10846,3 @@ gUnknown_82FCB20 = sSpritePalettes_HealthBoxHealthBar;
 gUnknown_82FCE0C = gBallSpriteSheets;
 gUnknown_82FCE6C = gBallSpritePalettes;
 gUnknown_82FCF94 = gBallSpriteTemplates;
-gUnknown_8C02308 = gOpenPokeballGfx;
