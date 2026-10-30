@@ -1480,7 +1480,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -13877,7 +13877,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/load_save.c",
@@ -17075,7 +17075,7 @@
         {
           "path": "src/berry_crush.c",
           "selector": "file",
-          "sha256": "0ad46218bf2abab280d66d8557e76c88b9f17ef404cbbeab433aa962c3cede42"
+          "sha256": "5f8b1c5d773c440bdc5efc4f03d0f269538f733bdb6712e79af4fc6afd7fc0fc"
         },
         {
           "path": "src/berry_powder.c",
@@ -17090,7 +17090,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -20148,7 +20148,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/overworld.c",
@@ -23386,7 +23386,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/overworld.c",
@@ -28719,7 +28719,7 @@
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "6f6f0a2eae57aaa722711de7497eb57d44435338889696f96854b37929c02fce"
+          "sha256": "2fcae2e5f779557d7a7fb5e203c6771d958ae652500c00f17470b467e208391a"
         },
         {
           "path": "src/data/trainer_parties.h",
@@ -28759,7 +28759,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fieldmap.c",
@@ -31791,7 +31791,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -34694,7 +34694,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fieldmap.c",
@@ -34714,7 +34714,7 @@
         {
           "path": "src/rayquaza_scene.c",
           "selector": "file",
-          "sha256": "cae7e4b212b2a9b429cb7693f02d6a0e7147513334bec1723ee68030fa6c0021"
+          "sha256": "01b40ad51f98014bee12555ba56febd28a90dcc7ba875431e07420a3255ca441"
         },
         {
           "path": "src/scrcmd.c",
@@ -39109,7 +39109,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -43972,7 +43972,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_object_movement.c",
@@ -45149,7 +45149,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "efb3ae8eb428df1a76d2fb2e1feaf02180fdf7d7f878aeb390b547dc2a4d7a6a"
+            "makefile_sha256": "743e6fb38f722dcd6cfa74a2278145d95f54dcca3281394278c8c0c7f7050b32"
           }
         },
         {
@@ -45584,7 +45584,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "efb3ae8eb428df1a76d2fb2e1feaf02180fdf7d7f878aeb390b547dc2a4d7a6a"
+          "sha256": "743e6fb38f722dcd6cfa74a2278145d95f54dcca3281394278c8c0c7f7050b32"
         },
         {
           "path": "asm/macros.inc",
@@ -46839,7 +46839,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -49208,7 +49208,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -54477,7 +54477,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -61639,7 +61639,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -74262,7 +74262,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -74307,7 +74307,7 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "src/strings.c",
@@ -76518,7 +76518,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/mirage_tower.c",
@@ -89781,7 +89781,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -89826,7 +89826,7 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "src/strings.c",
@@ -93618,7 +93618,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "data/scripts/abnormal_weather.inc",
@@ -104855,7 +104855,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -104895,7 +104895,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -104945,7 +104945,7 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "src/strings.c",
@@ -116683,7 +116683,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fldeff_misc.c",
@@ -116733,7 +116733,7 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "src/strings.c",
@@ -126475,7 +126475,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -132205,7 +132205,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -133852,12 +133852,12 @@
         {
           "path": "src/player_pc.c",
           "selector": "file",
-          "sha256": "7c292a37c0a9389e0c3380305a5c9c709bd4bd4b846fac7c26019c1a897f1e08"
+          "sha256": "f4c471d06a3bda482552be9a1c933d80ff082bd56454ec85aac0659f0744e5e8"
         },
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "data/scripts/players_house.inc",
@@ -134398,7 +134398,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "048f666a3b9f4542d2d4bff50b9a9e9760e7fda83b3aaf5462ea3d4182f51bbb"
+          "sha256": "4b89131539662380de093c58173820df7277350beaea5097cbf471cff282a1e1"
         },
         {
           "path": "src/save_location.c",
@@ -140621,7 +140621,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/trainer_card.c",
@@ -141057,7 +141057,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -141082,7 +141082,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -148006,7 +148006,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "data/event_scripts.s",
@@ -153952,7 +153952,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/trainer_card.c",
@@ -154397,7 +154397,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -154422,7 +154422,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -162788,7 +162788,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/std_msgbox.inc",
@@ -163304,7 +163304,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/trainer_card.c",
@@ -163734,7 +163734,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -171640,7 +171640,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/frontier_util.c",
@@ -171710,7 +171710,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -173648,7 +173648,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -181238,7 +181238,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/frontier_util.c",
@@ -182495,7 +182495,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -182520,7 +182520,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -190271,7 +190271,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/frontier_util.c",
@@ -191860,7 +191860,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/trainer_card.c",
@@ -192450,7 +192450,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -192470,7 +192470,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -200557,7 +200557,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/frontier_util.c",
@@ -201589,7 +201589,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/std_msgbox.inc",
@@ -202211,7 +202211,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "data/scripts/movement.inc",
@@ -203447,7 +203447,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -212557,7 +212557,7 @@
         {
           "path": "src/decoration.c",
           "selector": "file",
-          "sha256": "5300a2ee3d29ba7511b7ee67956f12efd502f1816720ed735fcfb0f44dc6cfae"
+          "sha256": "f505671eb2e7414c3e1cf2e5290126e56ab2a14274766b3d0ec44d8d65bf455a"
         },
         {
           "path": "src/event_object_movement.c",
@@ -212582,7 +212582,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/heal_location.c",
@@ -212627,7 +212627,7 @@
         {
           "path": "src/roulette.c",
           "selector": "file",
-          "sha256": "3dfeef98a081bd2c49e5f981ac3e3a09a526eb8f9f910bb0641c6eec5e5b3f1a"
+          "sha256": "f51ed958adea7cc7e5151998bc64e11f4ba5f3100619f57ed3cd5cad2e18d15b"
         },
         {
           "path": "src/scrcmd.c",
@@ -214272,7 +214272,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/trader.c",
@@ -215289,7 +215289,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -215309,7 +215309,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -223702,7 +223702,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/heal_location.c",
@@ -225821,7 +225821,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -225846,7 +225846,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -234554,7 +234554,7 @@
         {
           "path": "src/decoration.c",
           "selector": "file",
-          "sha256": "5300a2ee3d29ba7511b7ee67956f12efd502f1816720ed735fcfb0f44dc6cfae"
+          "sha256": "f505671eb2e7414c3e1cf2e5290126e56ab2a14274766b3d0ec44d8d65bf455a"
         },
         {
           "path": "src/decoration_inventory.c",
@@ -234579,7 +234579,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/heal_location.c",
@@ -234644,7 +234644,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/starter_choose.c",
@@ -236351,7 +236351,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/field_camera.c",
@@ -236376,7 +236376,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -246920,7 +246920,7 @@
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "6f6f0a2eae57aaa722711de7497eb57d44435338889696f96854b37929c02fce"
+          "sha256": "2fcae2e5f779557d7a7fb5e203c6771d958ae652500c00f17470b467e208391a"
         },
         {
           "path": "src/data/script_menu.h",
@@ -246930,7 +246930,7 @@
         {
           "path": "src/decoration.c",
           "selector": "file",
-          "sha256": "5300a2ee3d29ba7511b7ee67956f12efd502f1816720ed735fcfb0f44dc6cfae"
+          "sha256": "f505671eb2e7414c3e1cf2e5290126e56ab2a14274766b3d0ec44d8d65bf455a"
         },
         {
           "path": "src/decoration_inventory.c",
@@ -246955,7 +246955,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/item.c",
@@ -247010,7 +247010,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/string_util.c",
@@ -247917,7 +247917,7 @@
         {
           "path": "src/pokedex.c",
           "selector": "file",
-          "sha256": "048f666a3b9f4542d2d4bff50b9a9e9760e7fda83b3aaf5462ea3d4182f51bbb"
+          "sha256": "4b89131539662380de093c58173820df7277350beaea5097cbf471cff282a1e1"
         },
         {
           "path": "data/event_scripts.s",
@@ -248292,12 +248292,12 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/field_camera.c",
@@ -248317,12 +248317,12 @@
         {
           "path": "src/pokeblock.c",
           "selector": "file",
-          "sha256": "88e7ed51541ce23449280ea32e05628d8e411096585fff6e31424ce516bf2939"
+          "sha256": "163a37edb83b43ecb9a20e087b2b6bb5248a2ff7552c6d9c4b0c7a7336bbcdc5"
         },
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/union_room.c",
@@ -264887,7 +264887,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/frontier_util.c",
@@ -264967,7 +264967,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/string_util.c",
@@ -266737,7 +266737,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -266757,7 +266757,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/util.c",
@@ -268523,7 +268523,7 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "data/layouts/HouseWithBed/border.bin",
@@ -276093,7 +276093,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_object_movement.c",
@@ -276118,7 +276118,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_tasks.c",
@@ -276198,7 +276198,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/string_util.c",
@@ -277902,7 +277902,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -277917,7 +277917,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -286365,12 +286365,12 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/hall_of_fame.c",
           "selector": "file",
-          "sha256": "f9c995809e1b3df81ad3a940d367de37dc854fd8b733054aeb4e9fa12de3fa09"
+          "sha256": "a8c4cfd74208551c39c29a8abdf37cdb78da006e9b98a40d93189bfef4077462"
         },
         {
           "path": "src/heal_location.c",
@@ -286445,7 +286445,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/string_util.c",
@@ -288437,7 +288437,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -288452,7 +288452,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -295092,7 +295092,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/heal_location.c",
@@ -295167,7 +295167,7 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/string_util.c",
@@ -301346,7 +301346,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fieldmap.c",
@@ -301361,7 +301361,7 @@
         {
           "path": "src/item_use.c",
           "selector": "file",
-          "sha256": "413ae244212855f155747b76b5e244d59e3cf25293795e78994053e0db8aff44"
+          "sha256": "e58212bc6e95d4f907727a45cb1db6a7a31770893feaebd11aae1a1acfda5c24"
         },
         {
           "path": "src/load_save.c",
@@ -307719,7 +307719,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -307749,7 +307749,7 @@
         {
           "path": "src/item_use.c",
           "selector": "file",
-          "sha256": "413ae244212855f155747b76b5e244d59e3cf25293795e78994053e0db8aff44"
+          "sha256": "e58212bc6e95d4f907727a45cb1db6a7a31770893feaebd11aae1a1acfda5c24"
         },
         {
           "path": "src/load_save.c",
@@ -313516,7 +313516,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -319863,7 +319863,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -325765,7 +325765,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -331244,7 +331244,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -337868,7 +337868,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -346042,17 +346042,17 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "3e09638fd2ade000e343a3e800ea066e7136ffe40fc13411b7286e7fe1731d1f"
+          "sha256": "bdca3c7bf0ea42c70b2fd7812cc8a86af6e31af919f889584c8ac303c5e56dc3"
         },
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "6f6f0a2eae57aaa722711de7497eb57d44435338889696f96854b37929c02fce"
+          "sha256": "2fcae2e5f779557d7a7fb5e203c6771d958ae652500c00f17470b467e208391a"
         },
         {
           "path": "src/event_data.c",
@@ -346097,7 +346097,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -346137,7 +346137,7 @@
         {
           "path": "src/record_mixing.c",
           "selector": "file",
-          "sha256": "393ab6785afb42fb928c0e79473a34a8402f382836fee9537ba129be106a4942"
+          "sha256": "a440b46648de017080d9105be259208b54d45a227c564873076e61edd398a576"
         },
         {
           "path": "src/scrcmd.c",
@@ -353159,7 +353159,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_tasks.c",
@@ -357286,7 +357286,7 @@
         {
           "path": "src/battle_pyramid_bag.c",
           "selector": "file",
-          "sha256": "b9d502f3cab1d859aa1a5cc749bcb21e382982b7511d609bc21ad18f0931a8df"
+          "sha256": "cc666a13712d95f2155781f3d263f7d802cc6846130dff139dbbb68dd4e665ce"
         },
         {
           "path": "src/battle_setup.c",
@@ -357336,7 +357336,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -361150,7 +361150,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -365649,7 +365649,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_setup.c",
@@ -365669,7 +365669,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -365709,7 +365709,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -367086,7 +367086,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -367101,7 +367101,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/tv.c",
@@ -370534,7 +370534,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_tasks.c",
@@ -374258,7 +374258,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_tasks.c",
@@ -378203,7 +378203,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_pyramid.c",
@@ -378228,7 +378228,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -378268,7 +378268,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -381951,7 +381951,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_dome.c",
@@ -381986,7 +381986,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -382026,7 +382026,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -382096,7 +382096,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -383396,7 +383396,7 @@
         {
           "path": "src/hall_of_fame.c",
           "selector": "file",
-          "sha256": "f9c995809e1b3df81ad3a940d367de37dc854fd8b733054aeb4e9fa12de3fa09"
+          "sha256": "a8c4cfd74208551c39c29a8abdf37cdb78da006e9b98a40d93189bfef4077462"
         },
         {
           "path": "data/maps/BattleFrontier_BattleTowerBattleRoom/scripts.inc",
@@ -385493,7 +385493,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_palace.c",
@@ -385523,7 +385523,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -385563,7 +385563,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -385633,7 +385633,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -389138,7 +389138,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_pyramid.c",
@@ -389148,7 +389148,7 @@
         {
           "path": "src/battle_pyramid_bag.c",
           "selector": "file",
-          "sha256": "b9d502f3cab1d859aa1a5cc749bcb21e382982b7511d609bc21ad18f0931a8df"
+          "sha256": "cc666a13712d95f2155781f3d263f7d802cc6846130dff139dbbb68dd4e665ce"
         },
         {
           "path": "src/battle_records.c",
@@ -389173,7 +389173,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -389213,7 +389213,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -389283,7 +389283,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -393035,7 +393035,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_arena.c",
@@ -393070,7 +393070,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -393110,7 +393110,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -393180,7 +393180,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -396476,7 +396476,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_factory.c",
@@ -396516,7 +396516,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -396556,7 +396556,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -396626,7 +396626,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -400064,7 +400064,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_palace.c",
@@ -400099,7 +400099,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -400139,7 +400139,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -400209,7 +400209,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -405888,7 +405888,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_palace.c",
@@ -405918,7 +405918,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -405958,7 +405958,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -408159,7 +408159,7 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/link.c",
@@ -408179,7 +408179,7 @@
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -414284,7 +414284,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_palace.c",
@@ -414309,7 +414309,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -414354,7 +414354,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -418660,7 +418660,7 @@
         {
           "path": "src/apprentice.c",
           "selector": "file",
-          "sha256": "9d8c45de86e98799962140d4faaa2aa37173d25101ad2ae5cd6d1fc794af38bd"
+          "sha256": "d938c0d72cf95418431a402e6ef32fa21f57f3c9942dd83025455f904a519df6"
         },
         {
           "path": "src/battle_palace.c",
@@ -418685,7 +418685,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -418725,7 +418725,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -422259,7 +422259,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/fieldmap.c",
@@ -422314,12 +422314,12 @@
         {
           "path": "src/shop.c",
           "selector": "file",
-          "sha256": "cb16a609ffd646e97e57a6284f5273592c65a7c1a2a9a93ecd819c7ae70656dc"
+          "sha256": "35031edea7dcab119f43637f697d7d3978966bdb719e6109f0a1b54e3cef7197"
         },
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/string_util.c",
@@ -426219,7 +426219,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -431663,7 +431663,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -433675,7 +433675,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -436407,7 +436407,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -439820,7 +439820,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -444671,7 +444671,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -444706,7 +444706,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -446984,7 +446984,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -447019,7 +447019,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -449600,7 +449600,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -449635,7 +449635,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -452419,7 +452419,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -452454,7 +452454,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -455068,7 +455068,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -455103,7 +455103,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -457232,7 +457232,7 @@
         {
           "path": "src/easy_chat.c",
           "selector": "file",
-          "sha256": "6ef53009ed2c44c86c7dd8ac18e1f8b2c0b267ba1ca33b940a1ebd5158a47895"
+          "sha256": "4e3a7dc818a3bb02c5f0ec622f59c9f9a59d61235786d2df1c7c4a8de67c9883"
         },
         {
           "path": "src/event_data.c",
@@ -457267,7 +457267,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -463314,7 +463314,7 @@
         {
           "path": "src/decoration.c",
           "selector": "file",
-          "sha256": "5300a2ee3d29ba7511b7ee67956f12efd502f1816720ed735fcfb0f44dc6cfae"
+          "sha256": "f505671eb2e7414c3e1cf2e5290126e56ab2a14274766b3d0ec44d8d65bf455a"
         },
         {
           "path": "src/event_object_movement.c",
@@ -463364,7 +463364,7 @@
         {
           "path": "src/record_mixing.c",
           "selector": "file",
-          "sha256": "393ab6785afb42fb928c0e79473a34a8402f382836fee9537ba129be106a4942"
+          "sha256": "a440b46648de017080d9105be259208b54d45a227c564873076e61edd398a576"
         },
         {
           "path": "src/scrcmd.c",
@@ -463389,12 +463389,12 @@
         {
           "path": "src/secret_base.c",
           "selector": "file",
-          "sha256": "543a52c04938b7e893393bf79c7d240f1a25c660fb1041e5ead334eed129203a"
+          "sha256": "9a7cc2c67a75cd3f8185cf0e0acffb1a11222f9e659d7f1dd4e58b8808a9a8d2"
         },
         {
           "path": "src/start_menu.c",
           "selector": "file",
-          "sha256": "522cb4f3052010660b46a8a43ecca1b42078f0e9015ed6daf985b6291a68a584"
+          "sha256": "393193f99704785555f49b93b4ba1ef2adec94eecf463047158ce44ae7ffc205"
         },
         {
           "path": "src/strings.c",
@@ -471055,17 +471055,17 @@
         {
           "path": "src/cable_club.c",
           "selector": "file",
-          "sha256": "080a10a38d46905770dfba769f7ec16fff8aeb4de1be82f07ac50ccb1263c698"
+          "sha256": "d5bf6ca23cd09e7df862130ebddb70988334bc7f304abe7fe5f154aa70144269"
         },
         {
           "path": "src/contest.c",
           "selector": "file",
-          "sha256": "3e09638fd2ade000e343a3e800ea066e7136ffe40fc13411b7286e7fe1731d1f"
+          "sha256": "bdca3c7bf0ea42c70b2fd7812cc8a86af6e31af919f889584c8ac303c5e56dc3"
         },
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "6f6f0a2eae57aaa722711de7497eb57d44435338889696f96854b37929c02fce"
+          "sha256": "2fcae2e5f779557d7a7fb5e203c6771d958ae652500c00f17470b467e208391a"
         },
         {
           "path": "src/data/tilesets/graphics.h",
@@ -471125,7 +471125,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",
@@ -471170,7 +471170,7 @@
         {
           "path": "src/record_mixing.c",
           "selector": "file",
-          "sha256": "393ab6785afb42fb928c0e79473a34a8402f382836fee9537ba129be106a4942"
+          "sha256": "a440b46648de017080d9105be259208b54d45a227c564873076e61edd398a576"
         },
         {
           "path": "src/scrcmd.c",
@@ -477277,7 +477277,7 @@
         {
           "path": "src/battle_pyramid_bag.c",
           "selector": "file",
-          "sha256": "b9d502f3cab1d859aa1a5cc749bcb21e382982b7511d609bc21ad18f0931a8df"
+          "sha256": "cc666a13712d95f2155781f3d263f7d802cc6846130dff139dbbb68dd4e665ce"
         },
         {
           "path": "src/battle_setup.c",
@@ -477342,7 +477342,7 @@
         {
           "path": "src/field_specials.c",
           "selector": "file",
-          "sha256": "4025c7976dcd9a0d86392ad3c18c775a951c03ebe8bae0bdc65b52f40e8e3847"
+          "sha256": "f9782b235f9067b07278311da873c849347a45e70c84dce8d16bd83873f3b3b8"
         },
         {
           "path": "src/field_weather.c",

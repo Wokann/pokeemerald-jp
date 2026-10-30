@@ -1,4 +1,5 @@
 #include "global.h"
+#include "task.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "battle_setup.h"
@@ -36,7 +37,6 @@
 
 #define CABLE_CLUB_LINK_DATA __attribute__((section(".rodata.cable_club_link_data")))
 
-extern s16 gUnknown_3005B68[];
 
 static void PrintNumPlayersInLink(u16 windowId, u32 numPlayers);
 static void Task_LinkupStart(u8 taskId);
@@ -129,7 +129,7 @@ static void ClearLinkPlayerCountWindow(u16 windowId)
 
 static void UpdateLinkPlayerCountDisplay(u8 taskId, u8 numPlayers)
 {
-    s16 *data = gUnknown_3005B68 + taskId * 20;
+    s16 *data = gTasks[taskId].data;
 
     if (numPlayers != tNumPlayers)
     {

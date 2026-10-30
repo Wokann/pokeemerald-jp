@@ -7644,3 +7644,117 @@ $(C_BUILDDIR)/libc/libc_rest_2.d: src/libc/libc_rest_2.c Makefile
 	cpp -M -MT $(C_BUILDDIR)/libc/libc_rest_2.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
 
 -include $(C_BUILDDIR)/libc/libc_rest_2.d
+
+$(C_BUILDDIR)/apprentice.d: src/apprentice.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/apprentice.d
+
+$(C_BUILDDIR)/battle_anim.d: src/battle_anim.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_anim.d
+
+$(C_BUILDDIR)/battle_pyramid_bag.d: src/battle_pyramid_bag.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_pyramid_bag.d
+
+$(C_BUILDDIR)/berry_fix_program.d: src/berry_fix_program.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/berry_fix_program.d
+
+$(C_BUILDDIR)/cable_club.d: src/cable_club.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/cable_club.d
+
+$(C_BUILDDIR)/contest_util.d: src/contest_util.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/contest_util.d
+
+$(C_BUILDDIR)/hall_of_fame.d: src/hall_of_fame.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/hall_of_fame.d
+
+$(C_BUILDDIR)/item_use.d: src/item_use.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/item_use.d
+
+$(C_BUILDDIR)/player_pc.d: src/player_pc.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/player_pc.d
+
+$(C_BUILDDIR)/pokeblock.d: src/pokeblock.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/pokeblock.d
+
+$(C_BUILDDIR)/rayquaza_scene.d: src/rayquaza_scene.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/rayquaza_scene.d
+
+$(C_BUILDDIR)/record_mixing.d: src/record_mixing.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/record_mixing.d
+
+$(C_BUILDDIR)/secret_base.d: src/secret_base.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/secret_base.d
+
+$(C_BUILDDIR)/task.d: src/task.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/task.d
+
+$(C_BUILDDIR)/apprentice.o \
+$(C_BUILDDIR)/battle_anim.o \
+$(C_BUILDDIR)/battle_pyramid_bag.o \
+$(C_BUILDDIR)/berry_crush.o \
+$(C_BUILDDIR)/berry_fix_program.o \
+$(C_BUILDDIR)/cable_club.o \
+$(C_BUILDDIR)/contest.o \
+$(C_BUILDDIR)/contest_util.o \
+$(C_BUILDDIR)/decoration.o \
+$(C_BUILDDIR)/easy_chat.o \
+$(C_BUILDDIR)/evolution_scene.o \
+$(C_BUILDDIR)/field_specials.o \
+$(C_BUILDDIR)/frontier_pass.o \
+$(C_BUILDDIR)/hall_of_fame.o \
+$(C_BUILDDIR)/intro.o \
+$(C_BUILDDIR)/item_menu.o \
+$(C_BUILDDIR)/item_use.o \
+$(C_BUILDDIR)/main_menu.o \
+$(C_BUILDDIR)/player_pc.o \
+$(C_BUILDDIR)/pokeblock.o \
+$(C_BUILDDIR)/pokedex.o \
+$(C_BUILDDIR)/pokemon_summary_screen.o \
+$(C_BUILDDIR)/rayquaza_scene.o \
+$(C_BUILDDIR)/record_mixing.o \
+$(C_BUILDDIR)/roulette.o \
+$(C_BUILDDIR)/secret_base.o \
+$(C_BUILDDIR)/shop.o \
+$(C_BUILDDIR)/start_menu.o \
+$(C_BUILDDIR)/task.o: include/task.h Makefile

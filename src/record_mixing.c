@@ -1,4 +1,5 @@
 #include "global.h"
+#include "task.h"
 #include "strings.h"
 #include "record_mixing.h"
 
@@ -684,7 +685,7 @@ __attribute__((naked)) void Task_RecordMixing_Main(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_080E6958: .4byte gUnknown_3005B68\n\t"
+        "_080E6958: .4byte gTasks + 0x8\n\t"
         "_080E695C: .4byte _080E6960\n\t"
         "_080E6960:\n\t"
         "	.4byte _080E6978\n\t"

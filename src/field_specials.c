@@ -2320,7 +2320,7 @@ __attribute__((naked)) void sub_0813962C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0813968C: .4byte gUnknown_3005B68\n\t"
+        "_0813968C: .4byte gTasks + 0x8\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2739,7 +2739,7 @@ __attribute__((naked)) void MoveElevator(void)
         "	b _08139B3C\n\t"
         "	.align 2, 0\n\t"
         "_08139B24: .4byte sub_08139B68 + 1\n\t"
-        "_08139B28: .4byte gUnknown_3005B68\n\t"
+        "_08139B28: .4byte gTasks + 0x8\n\t"
         "_08139B2C: .4byte gSpecialVar_0x8005\n\t"
         "_08139B30: .4byte gSpecialVar_0x8006\n\t"
         "_08139B34:\n\t"
@@ -2823,7 +2823,7 @@ __attribute__((naked)) void sub_08139B68(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08139BD0: .4byte gUnknown_3005B68\n\t"
+        "_08139BD0: .4byte gTasks + 0x8\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3010,7 +3010,7 @@ __attribute__((naked)) void MoveElevatorWindowLights(void)
         "	bls _08139CF6\n\t"
         "	b _08139D9E\n\t"
         "	.align 2, 0\n\t"
-        "_08139D44: .4byte gUnknown_3005B68\n\t"
+        "_08139D44: .4byte gTasks + 0x8\n\t"
         "_08139D48: .4byte sElevatorWindowTiles_Ascending\n\t"
         "_08139D4C:\n\t"
         "	movs r1, #0\n\t"
@@ -6408,7 +6408,7 @@ __attribute__((naked)) void Task_LoopWingFlapSE(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0813B8AC: .4byte gUnknown_3005B68\n\t"
+        "_0813B8AC: .4byte gTasks + 0x8\n\t"
         "_0813B8B0: .4byte gSpecialVar_0x8005\n\t"
         "_0813B8B4: .4byte gSpecialVar_0x8004\n\t"
         ".syntax divided\n\t"
@@ -6535,7 +6535,7 @@ __attribute__((naked)) void Task_CloseBattlePikeCurtain(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0813B994: .4byte gUnknown_3005B68\n\t"
+        "_0813B994: .4byte gTasks + 0x8\n\t"
         "_0813B998: .4byte gSaveBlock1Ptr\n\t"
         "_0813B99C: .4byte SPECIAL_GetBattlePyramidHint\n\t"
         ".syntax divided\n\t"

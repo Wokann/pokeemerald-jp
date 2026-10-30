@@ -10,7 +10,6 @@
 extern void LoadBerryFixGraphics(u32 idx);
 extern const u8 gMultiBootProgram_BerryGlitchFix_Start[];
 extern const u8 gMultiBootProgram_BerryGlitchFix_End[];
-extern s16 gUnknown_3005B68[];
 extern const u8 *gUnknown_3006070;
 extern s32 gUnknown_3006074;
 extern u32 gUnknown_3006078;
@@ -61,7 +60,7 @@ void berry_fix_text_print(void)
 
 void berry_fix_main(u8 taskId)
 {
-    s16 *data = gUnknown_3005B68 + taskId * 20;
+    s16 *data = gTasks[taskId].data;
 
     switch (data[0])
     {

@@ -40,7 +40,6 @@ struct EvoInfo
 
 extern struct EvoInfo *gUnknown_203A84C;
 extern u16 gUnknown_20373F4[];
-extern s16 gUnknown_3005B68[];
 extern struct Evolution gEvolutionTable[][EVOS_PER_MON];
 extern u8 *StringCopy10(u8 *dest, const u8 *src);
 extern void sub_0813DAB4(void);
@@ -3307,7 +3306,7 @@ __attribute__((naked)) void sub_0813FEB4(void)
         "	ldrb r0, [r0]\n\t"
         "	b _0813FF52\n\t"
         "	.align 2, 0\n\t"
-        "_0813FF34: .4byte gUnknown_3005B68\n\t"
+        "_0813FF34: .4byte gTasks + 0x8\n\t"
         "_0813FF38: .4byte sBgAnim_PaletteControl\n\t"
         "_0813FF3C:\n\t"
         "	ldr r0, _0813FF68\n\t"

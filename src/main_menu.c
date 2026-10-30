@@ -1918,7 +1918,6 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 #define tItemCount                 data[12]
 #define tWirelessAdapterConnected  data[15]
 
-extern u8 gUnknown_3005B68[];
 
 void Task_MainMenuCheckSaveFile(u8 taskId)
 {
@@ -1937,7 +1936,7 @@ void Task_MainMenuCheckSaveFile(u8 taskId)
         : "=r"(taskOffset)
         : "r"(taskId)
         : "r0");
-    data = (s16 *)(gUnknown_3005B68 + taskOffset);
+    data = (s16 *)((u8 *)gTasks[0].data + taskOffset);
     address = &gPaletteFade;
     __asm__ volatile(
         ".syntax unified\n\t"
@@ -1977,12 +1976,12 @@ void Task_MainMenuCheckSaveFile(u8 taskId)
         case SAVE_STATUS_CORRUPT:
             CreateMainMenuErrorWindow(gText_SaveFileErased);
             tMenuType = paletteFadeActive;
-            address = gUnknown_3005B68 - 8 + taskOffset;
+            address = (u8 *)gTasks + taskOffset;
             ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
             break;
         case SAVE_STATUS_ERROR:
             CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
-            address = gUnknown_3005B68 - 8 + taskOffset;
+            address = (u8 *)gTasks + taskOffset;
             ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
             tMenuType = HAS_SAVED_GAME;
             if (!tWirelessAdapterConnected && IsMysteryEventEnabled() == TRUE)
@@ -1997,7 +1996,7 @@ void Task_MainMenuCheckSaveFile(u8 taskId)
             break;
         case SAVE_STATUS_NO_FLASH:
             CreateMainMenuErrorWindow(gJPText_No1MSubCircuit);
-            address = gUnknown_3005B68 - 8 + taskOffset;
+            address = (u8 *)gTasks + taskOffset;
             ((struct Task *)address)->tMenuType = paletteFadeActive;
             ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
             break;

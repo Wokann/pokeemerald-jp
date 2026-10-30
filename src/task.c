@@ -1,7 +1,7 @@
 #include "global.h"
 #include "task.h"
 
-extern struct Task gTasks[NUM_TASKS];
+struct Task gTasks[NUM_TASKS] __attribute__((section(".bss.gTasks"), used)) = {0};
 
 static void InsertTask(u8 newTaskId);
 static u8 FindFirstActiveTask(void);

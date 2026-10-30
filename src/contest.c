@@ -1,4 +1,5 @@
 #include "global.h"
+#include "task.h"
 #include "bg.h"
 #include "contest.h"
 #include "contest_effect.h"
@@ -10827,7 +10828,7 @@ __attribute__((naked)) void sub_080DBD4C(void)
         "	.align 2, 0\n\t"
         "_080DBD88: .4byte sub_080DBE8C + 1\n\t"
         "_080DBD8C: .4byte gContestResources\n\t"
-        "_080DBD90: .4byte gUnknown_3005B68\n\t"
+        "_080DBD90: .4byte gTasks + 0x8\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -11021,7 +11022,7 @@ __attribute__((naked)) void sub_080DBE8C(void)
         "	adds r0, r4, #1\n\t"
         "	b _080DBEE2\n\t"
         "	.align 2, 0\n\t"
-        "_080DBEDC: .4byte gUnknown_3005B68\n\t"
+        "_080DBEDC: .4byte gTasks + 0x8\n\t"
         "_080DBEE0:\n\t"
         "	subs r0, r4, #1\n\t"
         "_080DBEE2:\n\t"
@@ -11279,7 +11280,7 @@ __attribute__((naked)) void sub_080DC034(void)
         "	adds r0, #1\n\t"
         "	b _080DC0A8\n\t"
         "	.align 2, 0\n\t"
-        "_080DC09C: .4byte gUnknown_3005B68\n\t"
+        "_080DC09C: .4byte gTasks + 0x8\n\t"
         "_080DC0A0: .4byte 0x00004BFF\n\t"
         "_080DC0A4:\n\t"
         "	ldrh r0, [r2]\n\t"

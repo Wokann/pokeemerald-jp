@@ -3690,7 +3690,7 @@ __attribute__((naked)) void sub_08140E34(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08141010: .4byte gMain\n\t"
-        "_08141014: .4byte gUnknown_3005B68\n\t"
+        "_08141014: .4byte gTasks + 0x8\n\t"
         "_08141018: .4byte gTasks\n\t"
         "_0814101C: .4byte gUnknown_203A854\n\t"
         "_08141020: .4byte 0x0000FFFF\n\t"

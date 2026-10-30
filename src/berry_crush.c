@@ -2424,7 +2424,7 @@ __attribute__((naked)) void sub_08021FC0(void)
         "	beq _08022006\n\t"
         "	b _0802221A\n\t"
         "	.align 2, 0\n\t"
-        "_08021FF4: .4byte gUnknown_3005B68\n\t"
+        "_08021FF4: .4byte gTasks + 0x8\n\t"
         "_08021FF8:\n\t"
         "	cmp r0, #2\n\t"
         "	bne _08021FFE\n\t"
