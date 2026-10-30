@@ -7802,3 +7802,11 @@ $(C_BUILDDIR)/pokedex.o \
 $(C_BUILDDIR)/pokedex_area_screen.o \
 $(C_BUILDDIR)/pokemon_storage_system.o \
 $(C_BUILDDIR)/region_map.o: include/palette.h Makefile
+
+$(C_BUILDDIR)/window.d: src/window.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/window.d
+
+$(C_BUILDDIR)/window.o: src/window.c include/window.h Makefile

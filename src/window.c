@@ -4,13 +4,12 @@
 #include "bg.h"
 #include "blit.h"
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt / sym_ewram_jp.txt).
-extern IWRAM_DATA u8 gTransparentTileNumber;
-extern IWRAM_DATA void *gWindowBgTilemapBuffers[NUM_BACKGROUNDS];
+u8 gTransparentTileNumber __attribute__((section(".bss.gTransparentTileNumber"), used)) = 0;
+void *gWindowBgTilemapBuffers[NUM_BACKGROUNDS] __attribute__((section(".bss.gWindowBgTilemapBuffers"), used)) = {0};
 extern IWRAM_DATA u32 gWindowTileAutoAllocEnabled;
-extern EWRAM_DATA struct Window gWindows[WINDOWS_MAX];
-extern EWRAM_DATA struct Window *sWindowPtr;
-extern EWRAM_DATA u16 sWindowSize;
+struct Window gWindows[WINDOWS_MAX] __attribute__((section(".bss.gWindows"), used)) = {0};
+static struct Window *sWindowPtr __attribute__((section(".bss.sWindowPtr"), used)) = NULL;
+static u16 sWindowSize __attribute__((section(".bss.sWindowSize"), used)) = 0;
 
 #define WINDOW_DATA __attribute__((section(".rodata.window_data")))
 
