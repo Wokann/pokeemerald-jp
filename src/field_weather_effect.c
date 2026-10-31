@@ -15,8 +15,8 @@
 #include "gpu_regs.h"
 
 // Keep the existing JP RAM owners and linker identities; allocate no new state.
-extern u8 sCurrentAbnormalWeather asm("gUnknown_2038864");
-extern u16 sUnusedWeatherRelated asm("gUnknown_2038866");
+extern u8 sCurrentAbnormalWeather;
+extern u16 sUnusedWeatherRelated;
 
 // The weather core still exports the original JP linker names.
 void ApplyWeatherColorMapIfIdle(s8 colorMapIndex) asm("sub_080AB544");

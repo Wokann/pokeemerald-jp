@@ -36,8 +36,8 @@ struct RGBColor
 
 // These private variables retain their original JP linker-owned RAM slots.
 // The weather-effect palettes follow gWeather rather than belonging to it.
-extern const u8 *sPaletteColorMapTypes asm("gUnknown_3000F50");
-extern u8 sFieldEffectPaletteColorMapTypes[32] asm("gUnknown_2038844");
+extern const u8 *sPaletteColorMapTypes;
+extern u8 sFieldEffectPaletteColorMapTypes[32];
 
 // Keep JP assembly linkage for callers in weather effects and overworld.
 void Task_WeatherInit(u8 taskId);

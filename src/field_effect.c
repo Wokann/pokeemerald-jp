@@ -1027,7 +1027,7 @@ static const struct SpriteTemplate sSpriteTemplate_DeoxysRockFragment FIELD_EFFE
 };
 
 // Keep the existing JP IWRAM allocation; do not emit replacement state.
-extern u8 sActiveList[32] asm("gUnknown_3000F58");
+extern u8 sActiveList[32];
 
 
 // Sprite/task data aliases matching the US field_effect.c field names.

@@ -937,7 +937,7 @@ void PlayerGetDestCoords(s16 *x, s16 *y)
 
 // The tail is compiled separately to preserve the JP contiguous text layout.
 // Shared state and tables remain at their existing JP RAM/ROM owners.
-extern u8 sSpinStartFacingDir asm("gUnknown_2036FEC");
+extern u8 sSpinStartFacingDir;
 extern const u8 sRivalAvatarGfxIds[8][2];
 extern const u8 sPlayerAvatarGfxIds[8][2];
 extern const u8 sFRLGAvatarGfxIds[2];
