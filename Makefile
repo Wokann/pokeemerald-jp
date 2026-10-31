@@ -2275,9 +2275,15 @@ $(OBJ_DIR)/data/data_b2c_mid8.o: data/data_b2c_mid8.s baserom_jp.gba
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
-$(OBJ_DIR)/data/mystery_gift.o: data/mystery_gift.s
+$(OBJ_DIR)/data/mystery_gift.d: data/mystery_gift.s Makefile | tools
 	@mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -o $@ $<
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(OBJ_DIR)/data/mystery_gift.d
+
+$(OBJ_DIR)/data/mystery_gift.o: data/mystery_gift.s charmap.txt Makefile
+	@mkdir -p $(dir $@)
+	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
 $(OBJ_DIR)/data/sound_data.o: data/sound_data.s baserom_jp.gba charmap.txt
 	@mkdir -p $(dir $@)
