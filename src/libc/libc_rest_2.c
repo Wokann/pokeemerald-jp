@@ -105,7 +105,7 @@ __attribute__((naked)) void initialise_monitor_handles(void)
         "add sp, #0xc\n\t"
         "pop {r4, r5, pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829B894: .4byte gUnknown_890F34C\n\t"
+        "_0829B894: .4byte gArmMonitorTerminalName\n\t"
         "_0829B898: .4byte gUnknown_3001AA4\n\t"
         "_0829B89C: .4byte gUnknown_3001AA8\n\t"
         "_0829B8A0: .4byte gUnknown_3001AAC\n\t"
@@ -592,7 +592,7 @@ __attribute__((naked)) void *_sbrk(int incr)
         ".align 2, 0\n\t"
         "_0829BBBC: .4byte gUnknown_3001AA0\n\t"
         "_0829BBC0: .4byte gUnknown_88BA568\n\t"
-        "_0829BBC4: .4byte gUnknown_890F350\n\t"
+        "_0829BBC4: .4byte gSbrkHeapStackCollision\n\t"
         ".syntax divided\n\t"
     );
 }

@@ -11188,7 +11188,11 @@ SECTIONS {
         asm/libgcc.o(.rodata.__clz_tab_udivdi3);
         src/libc/reent/impure.o(.rodata);
         . = ALIGN(4);
-        src/libc/libc_rodata.o(.rodata);
+        src/libc/stdio/vfprintf.o(.rodata.libc_vfprintf_data);
+        src/libc/stdlib/dtoa.o(.rodata.libc_dtoa_data);
+        src/libc/locale/locale.o(.rodata.libc_locale_data);
+        src/libc/mprec.o(.rodata.libc_mprec_data);
+        src/libc/arm/syscalls.o(.rodata.libc_syscalls_data);
         data/multiboot_ereader.o(.rodata);
         data/multiboot_berry_glitch_fix.o(.rodata);
         data/rom_padding.o(.rodata);

@@ -86,6 +86,23 @@
 #include <reent.h>
 #include "mprec.h"
 
+#define LIBC_MPREC_DATA __attribute__((section(".rodata.libc_mprec_data"), aligned(4)))
+
+static const int sPow5SmallPowers[3] LIBC_MPREC_DATA = {5, 25, 125};
+
+const double tens[25] LIBC_MPREC_DATA =
+{
+    1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9,
+    1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19,
+    1e20, 1e21, 1e22, 1e23, 1e24
+};
+
+const double bigtens[5] LIBC_MPREC_DATA = {1e16, 1e32, 1e64, 1e128, 1e256};
+const double tinytens[5] LIBC_MPREC_DATA = {1e-16, 1e-32, 1e-64, 1e-128, 1e-256};
+
+#undef LIBC_MPREC_DATA
+
+
 /* reent.c knows this value */
 #define _Kmax 15
 
@@ -673,7 +690,7 @@ __attribute__((naked)) _Bigint *_DEFUN(pow5mult, (ptr, b, k),
         "str r4, [r5]\n\t"
         "b _0829B1D8\n\t"
         ".align 2, 0\n\t"
-        "_0829B1B8: .4byte gUnknown_890F228\n\t"
+        "_0829B1B8: .4byte sPow5SmallPowers\n\t"
         "_0829B1BC: .4byte 0x00000271\n\t"
         "_0829B1C0:\n\t"
         "ldr r0, [r5]\n\t"
@@ -1295,7 +1312,7 @@ __attribute__((naked)) double _mprec_log10(int n)
         ".align 2, 0\n\t"
         "_0829B62C: .4byte 0x3FF00000\n\t"
         "_0829B630: .4byte 0x00000000\n\t"
-        "_0829B634: .4byte gUnknown_890F234\n\t"
+        "_0829B634: .4byte __mprec_tens\n\t"
         "_0829B638:\n\t"
         "cmp r4, #0\n\t"
         "ble _0829B64A\n\t"

@@ -224,7 +224,7 @@ ASFILE := $(wildcard asm/*.s)
 AS_OBJS := $(patsubst asm/%.s,$(OBJ_DIR)/asm/%.o,$(ASFILE))
 # Assembly files that live under src/ like US pokeemerald
 # (crt0.s, libgcnmultiboot.s, m4a_1.s).
-C_ASM_SRCS := $(wildcard src/crt0.s src/libgcnmultiboot.s src/m4a_1.s src/libc/libc_rodata.s)
+C_ASM_SRCS := $(wildcard src/crt0.s src/libgcnmultiboot.s src/m4a_1.s)
 C_ASM_OBJS := $(patsubst src/%.s,$(OBJ_DIR)/src/%.o,$(C_ASM_SRCS))
 # Modules fully converted and wired into the build.  Add a module here
 # once every function in its asm file has been converted to C (or the
@@ -1238,6 +1238,11 @@ $(C_BUILDDIR)/trainer_see.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunctio
 $(C_BUILDDIR)/field_control_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/field_player_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
+
+# Keep the split newlib data objects sensitive to their shared header and flags.
+$(C_BUILDDIR)/libc/stdio/vfprintf.o \
+$(C_BUILDDIR)/libc/stdlib/dtoa.o \
+$(C_BUILDDIR)/libc/arm/syscalls.o: Makefile src/libc/rom_init.h
 
 # Match the official agbcc newlib build: each libc function is compiled
 # from its own newlib source with old_agbcc -O2 -fno-builtin.
