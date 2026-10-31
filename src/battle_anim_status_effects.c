@@ -212,13 +212,10 @@ static const struct SpriteTemplate sFlickeringShrinkOrbSpriteTemplate BATTLE_ANI
     .callback = AnimTranslateLinearAndFlicker_Flipped,
 };
 
-// JP-only data at 0x08517674. Its owner and semantics are not yet known.
-static const u8 sUnknown_8517674[] BATTLE_ANIM_STATUS_EFFECTS_DATA =
-{
-    0xCE, 0xBB, 0xCD, 0xC5, 0x00, 0xC9, 0xD0, 0xBF,
-    0xCC, 0xFE, 0x60, 0x5D, 0x58, 0x37, 0x55, 0xAE,
-    0x96, 0xAE, 0x0C, 0x1F, 0x0C, 0x10, 0xFF, 0x00,
-};
+// Unreferenced JP task-overflow text; the final slot byte is zero padding.
+static const u8 sText_UnusedTaskOverflow[24] BATTLE_ANIM_STATUS_EFFECTS_DATA = _(
+    "TASK　OVER\n"
+    "タスクがオーバーしました");
 
 static const struct Subsprite sFrozenIceCubeSubsprites[] BATTLE_ANIM_STATUS_EFFECTS_DATA =
 {

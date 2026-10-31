@@ -1924,6 +1924,13 @@ $(C_BUILDDIR)/berry.o: src/berry.c charmap.txt
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/berry.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/berry.gen.s
 
+# Encode the JP-only unused task-overflow text while preserving the module code.
+$(C_BUILDDIR)/battle_anim_status_effects.o: src/battle_anim_status_effects.c Makefile charmap.txt
+	@mkdir -p $(dir $@)
+	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_anim_status_effects.gen.s
+	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_anim_status_effects.gen.s | $(AS) $(ASFLAGS) -o $@ -
+	@rm -f $(C_BUILDDIR)/battle_anim_status_effects.gen.s
+
 # JP fixed-width default names in strings.c use _()/__() charmap literals.
 $(C_BUILDDIR)/strings.o: src/strings.c charmap.txt Makefile include/strings.h
 	@mkdir -p $(dir $@)

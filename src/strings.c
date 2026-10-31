@@ -98,13 +98,13 @@ STRINGS_TRADE_MESSAGES const u8 gText_XSentOverY[] = _(
 #define STRINGS_EVOLUTION_COMMUNICATION __attribute__((section(".rodata.strings_evolution_communication"), aligned(1)))
 
 STRINGS_EVOLUTION_COMMUNICATION const u8 gText_CommunicationStandby5[] = _("つうしんたいきちゅうです");
-STRINGS_EVOLUTION_COMMUNICATION const u8 gJPText_UnusedColoredYesNo[] = _(
-    "{COLOR 0x02}{HIGHLIGHT 0x01}{SHADOW 0x03}はい\n"
+STRINGS_EVOLUTION_COMMUNICATION const u8 gText_UnusedColoredYesNo[] = _(
+    "{COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}はい\n"
     "いいえ");
-STRINGS_EVOLUTION_COMMUNICATION const u8 gJPText_UnusedTextColors[] = _("{COLOR 0x02}{HIGHLIGHT 0x01}{SHADOW 0x03}");
+STRINGS_EVOLUTION_COMMUNICATION const u8 gText_UnusedTextColors[] = _("{COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}");
 
 // The JP slots retain leading space glyphs and their six zero padding bytes.
-STRINGS_EVOLUTION_COMMUNICATION const u8 gJPText_UnusedArrowPatterns[3][10] =
+STRINGS_EVOLUTION_COMMUNICATION const u8 gText_UnusedArrowPatterns[3][10] =
 {
     _("▶\n　"),
     _("　\n▶"),
