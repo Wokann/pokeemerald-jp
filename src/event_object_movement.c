@@ -778,7 +778,322 @@ struct Sprite;
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF
 
 #define EVENT_OBJECT_MOVEMENT_PALETTE_DATA __attribute__((section(".rodata.event_object_movement_palette_data"), aligned(1)))
-#include "data/object_events/movement_palette_data.h"
+enum
+{
+    OBJ_EVENT_PAL_TAG_BRENDAN                  = 0x1100,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION       = 0x1101,
+    OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION        = 0x1102,
+    OBJ_EVENT_PAL_TAG_NPC_1                    = 0x1103,
+    OBJ_EVENT_PAL_TAG_NPC_2                    = 0x1104,
+    OBJ_EVENT_PAL_TAG_NPC_3                    = 0x1105,
+    OBJ_EVENT_PAL_TAG_NPC_4                    = 0x1106,
+    OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION         = 0x1107,
+    OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION         = 0x1108,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION         = 0x1109,
+    OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION         = 0x110A,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP             = 0x110B,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION  = 0x110C,
+    OBJ_EVENT_PAL_TAG_TRUCK                    = 0x110D,
+    OBJ_EVENT_PAL_TAG_VIGOROTH                 = 0x110E,
+    OBJ_EVENT_PAL_TAG_ZIGZAGOON                = 0x110F,
+    OBJ_EVENT_PAL_TAG_MAY                      = 0x1110,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION           = 0x1111,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX               = 0x1112,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR                = 0x1113,
+    OBJ_EVENT_PAL_TAG_SSTIDAL                  = 0x1114,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER        = 0x1115,
+    OBJ_EVENT_PAL_TAG_KYOGRE                   = 0x1116,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION        = 0x1117,
+    OBJ_EVENT_PAL_TAG_GROUDON                  = 0x1118,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION       = 0x1119,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW         = 0x111B,
+    OBJ_EVENT_PAL_TAG_POOCHYENA                = 0x111C,
+    OBJ_EVENT_PAL_TAG_RED_LEAF                 = 0x111D,
+    OBJ_EVENT_PAL_TAG_DEOXYS                   = 0x111E,
+    OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE       = 0x111F,
+    OBJ_EVENT_PAL_TAG_HO_OH                    = 0x1120,
+    OBJ_EVENT_PAL_TAG_LUGIA                    = 0x1121,
+    OBJ_EVENT_PAL_TAG_RS_BRENDAN               = 0x1122,
+    OBJ_EVENT_PAL_TAG_RS_MAY                   = 0x1123,
+};
+
+extern const u16 gObjectEventPal_Npc1[];
+extern const u16 gObjectEventPal_Npc2[];
+extern const u16 gObjectEventPal_Npc3[];
+extern const u16 gObjectEventPal_Npc4[];
+extern const u16 gObjectEventPal_Npc1Reflection[];
+extern const u16 gObjectEventPal_Npc2Reflection[];
+extern const u16 gObjectEventPal_Npc3Reflection[];
+extern const u16 gObjectEventPal_Npc4Reflection[];
+extern const u16 gObjectEventPal_Brendan[];
+extern const u16 gObjectEventPal_BrendanReflection[];
+extern const u16 gObjectEventPal_BridgeReflection[];
+extern const u16 gObjectEventPal_PlayerUnderwater[];
+extern const u16 gObjectEventPal_QuintyPlump[];
+extern const u16 gObjectEventPal_QuintyPlumpReflection[];
+extern const u16 gObjectEventPal_Truck[];
+extern const u16 gObjectEventPal_Vigoroth[];
+extern const u16 gObjectEventPal_EnemyZigzagoon[];
+extern const u16 gObjectEventPal_May[];
+extern const u16 gObjectEventPal_MayReflection[];
+extern const u16 gObjectEventPal_MovingBox[];
+extern const u16 gObjectEventPal_CableCar[];
+extern const u16 gObjectEventPal_SSTidal[];
+extern const u16 gObjectEventPal_Kyogre[];
+extern const u16 gObjectEventPal_KyogreReflection[];
+extern const u16 gObjectEventPal_Groudon[];
+extern const u16 gObjectEventPal_GroudonReflection[];
+extern const u16 gObjectEventPal_SubmarineShadow[];
+extern const u16 gObjectEventPal_Poochyena[];
+extern const u16 gObjectEventPal_RedLeaf[];
+extern const u16 gObjectEventPal_Deoxys[];
+extern const u16 gObjectEventPal_BirthIslandStone[];
+extern const u16 gObjectEventPal_HoOh[];
+extern const u16 gObjectEventPal_Lugia[];
+extern const u16 gObjectEventPal_RubySapphireBrendan[];
+extern const u16 gObjectEventPal_RubySapphireMay[];
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct SpritePalette sObjectEventSpritePalettes[] =
+{
+    {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
+    {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
+    {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
+    {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
+    {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},
+    {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
+    {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
+    {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
+    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
+    {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
+    {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
+    {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
+    {gObjectEventPal_QuintyPlump,           OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
+    {gObjectEventPal_QuintyPlumpReflection, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION},
+    {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
+    {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
+    {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
+    {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
+    {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
+    {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
+    {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
+    {gObjectEventPal_SSTidal,               OBJ_EVENT_PAL_TAG_SSTIDAL},
+    {gObjectEventPal_Kyogre,                OBJ_EVENT_PAL_TAG_KYOGRE},
+    {gObjectEventPal_KyogreReflection,      OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION},
+    {gObjectEventPal_Groudon,               OBJ_EVENT_PAL_TAG_GROUDON},
+    {gObjectEventPal_GroudonReflection,     OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION},
+    {gObjectEventPal_SubmarineShadow,       OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW},
+    {gObjectEventPal_Poochyena,             OBJ_EVENT_PAL_TAG_POOCHYENA},
+    {gObjectEventPal_RedLeaf,               OBJ_EVENT_PAL_TAG_RED_LEAF},
+    {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
+    {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
+    {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
+    {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
+    {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
+    {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
+    {}, // Preserve the original zero sentinel (not OBJ_EVENT_PAL_TAG_NONE).
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Brendan[4] =
+{
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_May[4] =
+{
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_PlayerUnderwater[4] =
+{
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct PairedPalettes sPlayerReflectionPaletteSets[] =
+{
+    {OBJ_EVENT_PAL_TAG_BRENDAN,           sReflectionPaletteTags_Brendan},
+    {OBJ_EVENT_PAL_TAG_MAY,               sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, sReflectionPaletteTags_PlayerUnderwater},
+    {OBJ_EVENT_PAL_TAG_NONE,              NULL},
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_QuintyPlump[4] =
+{
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Truck[4] =
+{
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_VigorothMover[4] =
+{
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_MovingBox[4] =
+{
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_CableCar[4] =
+{
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_SSTidal[4] =
+{
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_SubmarineShadow[4] =
+{
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Kyogre[4] =
+{
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Groudon[4] =
+{
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Npc3[4] =
+{
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_RedLeaf[4] =
+{
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] =
+{
+    {OBJ_EVENT_PAL_TAG_BRENDAN,          sReflectionPaletteTags_Brendan},
+    {OBJ_EVENT_PAL_TAG_MAY,              sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_QUINTY_PLUMP,     sReflectionPaletteTags_QuintyPlump},
+    {OBJ_EVENT_PAL_TAG_TRUCK,            sReflectionPaletteTags_Truck},
+    {OBJ_EVENT_PAL_TAG_VIGOROTH,         sReflectionPaletteTags_VigorothMover},
+    {OBJ_EVENT_PAL_TAG_MOVING_BOX,       sReflectionPaletteTags_MovingBox},
+    {OBJ_EVENT_PAL_TAG_CABLE_CAR,        sReflectionPaletteTags_CableCar},
+    {OBJ_EVENT_PAL_TAG_SSTIDAL,          sReflectionPaletteTags_SSTidal},
+    {OBJ_EVENT_PAL_TAG_KYOGRE,           sReflectionPaletteTags_Kyogre},
+    {OBJ_EVENT_PAL_TAG_GROUDON,          sReflectionPaletteTags_Groudon},
+    {OBJ_EVENT_PAL_TAG_NPC_3,            sReflectionPaletteTags_Npc3},
+    {OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW, sReflectionPaletteTags_SubmarineShadow},
+    {OBJ_EVENT_PAL_TAG_RED_LEAF,         sReflectionPaletteTags_RedLeaf},
+    {OBJ_EVENT_PAL_TAG_NONE,             NULL},
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags0[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags1[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags2[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags3[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 *const sObjectPaletteTagSets[] =
+{
+    sObjectPaletteTags0,
+    sObjectPaletteTags1,
+    sObjectPaletteTags2,
+    sObjectPaletteTags3,
+};
 #undef EVENT_OBJECT_MOVEMENT_PALETTE_DATA
 
 #define EVENT_OBJECT_MOVEMENT_BERRY_TREE_DATA __attribute__((section(".rodata.event_object_movement_berry_tree_graphics_data")))
@@ -1072,7 +1387,232 @@ enum
 
 #define EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA __attribute__((section(".rodata.event_object_movement_ground_effect_data"), aligned(1)))
 #define EVENT_OBJECT_MOVEMENT_JUMP_DATA __attribute__((section(".rodata.event_object_movement_jump_data"), aligned(1)))
-#include "data/object_events/movement_ground_effect_data.h"
+typedef bool8 (*GroundEffectMetatileFunc)(u8);
+typedef void (*GroundEffectFunc)(struct ObjectEvent *, struct Sprite *);
+typedef void (*GroundEffectTrackFunc)(struct ObjectEvent *, struct Sprite *, u8);
+typedef void (*NpcStepFunc)(struct Sprite *, u8);
+
+extern void GroundEffect_SpawnOnTallGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_StepOnTallGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_SpawnOnLongGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_StepOnLongGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_WaterReflection(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_IceReflection(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_FlowingWater(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_SandTracks(struct ObjectEvent *, struct Sprite *);
+extern void sub_08096984(struct ObjectEvent *, struct Sprite *);
+extern void sub_08096A54(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_StepOnPuddle(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_SandHeap(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_JumpOnTallGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_JumpOnLongGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_JumpOnShallowWater(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_JumpOnWater(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_JumpLandingDust(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_ShortGrass(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_HotSprings(struct ObjectEvent *, struct Sprite *);
+extern void GroundEffect_Seaweed(struct ObjectEvent *, struct Sprite *);
+
+extern void DoTracksGroundEffect_None(struct ObjectEvent *, struct Sprite *, u8);
+extern void DoTracksGroundEffect_Footprints(struct ObjectEvent *, struct Sprite *, u8);
+extern void DoTracksGroundEffect_BikeTireTracks(struct ObjectEvent *, struct Sprite *, u8);
+
+static void Step1(struct Sprite *, u8);
+static void Step2(struct Sprite *, u8);
+static void Step3(struct Sprite *, u8);
+static void Step4(struct Sprite *, u8);
+static void Step8(struct Sprite *, u8);
+
+// 0x084E6A30: reflection flags, jump-landing lookup tables, elevations, and
+// ground-effect dispatch.  Local names follow the pret owner where possible;
+// handlers retain their existing JP linkage symbols.
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u32 sReflectionFlags[] =
+{
+    1 << 5, // REFL_TYPE_ICE
+    1 << 4, // REFL_TYPE_WATER
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectMetatileFunc sJumpLandingMetatileFuncs[] =
+{
+    MetatileBehavior_IsTallGrass,
+    MetatileBehavior_IsLongGrass,
+    MetatileBehavior_IsPuddle,
+    MetatileBehavior_IsSurfableWaterOrUnderwater,
+    MetatileBehavior_IsShallowFlowingWater,
+    MetatileBehavior_IsATile,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u32 sJumpLandingFlags[] =
+{
+    1 << 12, // GROUND_EFFECT_FLAG_LAND_IN_TALL_GRASS
+    1 << 13, // GROUND_EFFECT_FLAG_LAND_IN_LONG_GRASS
+    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
+    1 << 15, // GROUND_EFFECT_FLAG_LAND_IN_DEEP_WATER
+    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
+    1 << 16, // GROUND_EFFECT_FLAG_LAND_ON_NORMAL_GROUND
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectMetatileFunc sLedgeBehaviorFuncs[] =
+{
+    MetatileBehavior_IsJumpSouth,
+    MetatileBehavior_IsJumpNorth,
+    MetatileBehavior_IsJumpWest,
+    MetatileBehavior_IsJumpEast,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToSubpriority[] =
+{
+    115, 115, 83, 115, 83, 115, 83, 115,
+    83, 115, 83, 115, 83, 0, 0, 115,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToPriority[] =
+{
+    2, 2, 2, 2, 1, 2, 1, 2,
+    1, 2, 1, 2, 1, 0, 0, 2,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToSubspriteTableNum[] =
+{
+    1, 1, 1, 1, 2, 1, 2, 1,
+    2, 1, 2, 1, 2, 0, 0, 1,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectTrackFunc sGroundEffectTracksFuncs[] =
+{
+    DoTracksGroundEffect_None,
+    DoTracksGroundEffect_Footprints,
+    DoTracksGroundEffect_BikeTireTracks,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u16 sSandFootprintsFieldEffectIds[] =
+{
+    FLDEFF_SAND_FOOTPRINTS,
+    FLDEFF_DEEP_SAND_FOOTPRINTS,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sBikeTireTracksTransitions[4][4] =
+{
+    {1, 2, 7, 8},
+    {1, 2, 6, 5},
+    {5, 8, 3, 4},
+    {6, 7, 3, 4},
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectFunc sGroundEffectFuncs[] =
+{
+    GroundEffect_SpawnOnTallGrass,
+    GroundEffect_StepOnTallGrass,
+    GroundEffect_SpawnOnLongGrass,
+    GroundEffect_StepOnLongGrass,
+    GroundEffect_WaterReflection,
+    GroundEffect_IceReflection,
+    GroundEffect_FlowingWater,
+    GroundEffect_SandTracks,
+    sub_08096984, // JP GroundEffect_DeepSandTracks
+    (GroundEffectFunc)sub_08096A54, // JP GroundEffect_Ripple; arguments are unused
+    GroundEffect_StepOnPuddle,
+    GroundEffect_SandHeap,
+    GroundEffect_JumpOnTallGrass,
+    GroundEffect_JumpOnLongGrass,
+    GroundEffect_JumpOnShallowWater,
+    GroundEffect_JumpOnWater,
+    GroundEffect_JumpLandingDust,
+    GroundEffect_ShortGrass,
+    GroundEffect_HotSprings,
+    GroundEffect_Seaweed,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep1Funcs[] =
+{
+    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
+    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep2Funcs[] =
+{
+    Step2, Step2, Step2, Step2, Step2, Step2, Step2, Step2,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep3Funcs[] =
+{
+    Step2, Step3, Step3, Step2, Step3, Step3,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep4Funcs[] =
+{
+    Step4, Step4, Step4, Step4,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep8Funcs[] =
+{
+    Step8, Step8,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc *const sNpcStepFuncTables[] =
+{
+    sStep1Funcs,
+    sStep2Funcs,
+    sStep3Funcs,
+    sStep4Funcs,
+    sStep8Funcs,
+};
+
+EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const s16 sStepTimes[] =
+{
+    16, 8, 6, 4, 2,
+};
+
+// JP jump data begins two bytes past a 4-byte boundary. Packed storage
+// retains the pointer table at +0x32 without adding padding before the curves.
+// Keep the original physical split around the Figure-8 data.
+struct EventObjectMovementJumpData
+{
+    s8 jumpYHigh[16];
+    s8 jumpYLow[16];
+    s8 jumpYNormal[16];
+    u8 jumpYTablePadding[2];
+    const s8 *jumpYTable[3];
+    s16 jumpDistanceToTime[3];
+    u8 jumpDistanceToShift[4];
+    s16 jumpSpecialDistanceToTime[3];
+    u8 jumpSpecialDistanceToShift[4];
+    char sourceFile[10];
+    u8 sourceFilePadding[2];
+    char assertExpression[2];
+    u8 assertPadding[2];
+} __attribute__((packed));
+
+EVENT_OBJECT_MOVEMENT_JUMP_DATA static const struct EventObjectMovementJumpData sEventObjectMovementJumpData =
+{
+    .jumpYHigh =
+    {
+         -4,  -6,  -8, -10, -11, -12, -12, -12,
+        -11, -10,  -9,  -8,  -6,  -4,   0,   0,
+    },
+    .jumpYLow =
+    {
+         0,  -2,  -3,  -4,  -5,  -6,  -6,  -6,
+        -5,  -5,  -4,  -3,  -2,   0,   0,   0,
+    },
+    .jumpYNormal =
+    {
+        -2,  -4,  -6,  -8,  -9, -10, -10, -10,
+        -9,  -8,  -6,  -5,  -3,  -2,   0,   0,
+    },
+    .jumpYTable =
+    {
+        sEventObjectMovementJumpData.jumpYHigh,
+        sEventObjectMovementJumpData.jumpYLow,
+        sEventObjectMovementJumpData.jumpYNormal,
+    },
+    .jumpDistanceToTime = {16, 16, 32},
+    .jumpDistanceToShift = {0, 0, 1, 0},
+    .jumpSpecialDistanceToTime = {32, 32, 64},
+    .jumpSpecialDistanceToShift = {1, 1, 2, 0},
+    .sourceFile = "evobjmv.c",
+    .assertExpression = "0",
+};
 #undef EVENT_OBJECT_MOVEMENT_JUMP_DATA
 #undef EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA
 

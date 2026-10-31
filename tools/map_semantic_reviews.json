@@ -1470,7 +1470,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -23386,7 +23386,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -25815,7 +25815,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -28754,7 +28754,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -31796,7 +31796,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -34694,7 +34694,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -36941,7 +36941,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -39104,7 +39104,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -41435,7 +41435,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -43992,7 +43992,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -46834,7 +46834,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -49213,7 +49213,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -53639,7 +53639,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -61639,7 +61639,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -74262,7 +74262,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -89776,7 +89776,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -104880,7 +104880,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -116678,7 +116678,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -124812,7 +124812,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -132210,7 +132210,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -139783,7 +139783,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -147058,7 +147058,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -152217,7 +152217,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -161844,7 +161844,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -171640,7 +171640,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -181238,7 +181238,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -190271,7 +190271,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -200557,7 +200557,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -212577,7 +212577,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -223702,7 +223702,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -234579,7 +234579,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -246955,7 +246955,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -264882,7 +264882,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -276113,7 +276113,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -286355,7 +286355,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -295092,7 +295092,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -301346,7 +301346,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -307714,7 +307714,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -313501,7 +313501,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -319858,7 +319858,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -325750,7 +325750,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -331229,7 +331229,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -337853,7 +337853,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -346082,7 +346082,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -353139,7 +353139,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -357321,7 +357321,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -361135,7 +361135,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -365694,7 +365694,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -370514,7 +370514,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -374238,7 +374238,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -378253,7 +378253,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -382011,7 +382011,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -385548,7 +385548,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -389198,7 +389198,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -393095,7 +393095,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -396541,7 +396541,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -400124,7 +400124,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -405943,7 +405943,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -414334,7 +414334,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/faraway_island.c",
@@ -418710,7 +418710,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -422254,7 +422254,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -426214,7 +426214,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -431653,7 +431653,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -433665,7 +433665,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -436397,7 +436397,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -439810,7 +439810,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -444696,7 +444696,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -447009,7 +447009,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -449625,7 +449625,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -452444,7 +452444,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -455093,7 +455093,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -457257,7 +457257,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -463334,7 +463334,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -471110,7 +471110,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
@@ -477327,7 +477327,7 @@
         {
           "path": "src/event_object_movement.c",
           "selector": "file",
-          "sha256": "610f46f6145264f76535dd2c00174a1bc31ad09ca1344f303202d3c1d73ec3bc"
+          "sha256": "477ff6b7df75136992b201fdee6e5673d4d2f5b5cfc444a0505465c68e1db5b7"
         },
         {
           "path": "src/field_camera.c",
