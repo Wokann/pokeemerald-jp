@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "13abcb25c4eed2f9de6a50a81391ae52d4cdbae3595abaf18bf800637e297a37"
+            "makefile_sha256": "e783c3b517eca4b69172a32c04043626ab98f0dd01eaadbab94bb0f94e75c2c3"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "13abcb25c4eed2f9de6a50a81391ae52d4cdbae3595abaf18bf800637e297a37"
+          "sha256": "e783c3b517eca4b69172a32c04043626ab98f0dd01eaadbab94bb0f94e75c2c3"
         },
         {
           "path": "asm/macros.inc",

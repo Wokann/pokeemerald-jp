@@ -241,11 +241,18 @@ C_OBJECTS += $(C_BUILDDIR)/libisagbprn_a.o $(C_BUILDDIR)/libisagbprn_putc.o $(C_
 C_OBJECTS += $(C_BUILDDIR)/field_player_avatar_tail.o
 C_OBJECTS += $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o
 
-# Match pokeemerald's JSON source chain for the world wild-encounter owner.
+# Generate world and facility encounters and slot constants from the shared JSON.
+JP_GENERATED_WILD_ENCOUNTER_HEADERS := src/data/wild_encounters.h include/constants/wild_encounter.h
+
 src/data/wild_encounters.h: src/data/wild_encounters.json src/data/wild_encounters.json.txt | tools
 	$(JSONPROC) $^ $@
 
-$(C_BUILDDIR)/wild_encounter.o: src/data/wild_encounters.h
+include/constants/wild_encounter.h: src/data/wild_encounters.json src/data/wild_encounters.constants.json.txt | tools
+	$(JSONPROC) $^ $@
+
+$(C_BUILDDIR)/wild_encounter.o $(C_BUILDDIR)/wild_encounter.d: $(JP_GENERATED_WILD_ENCOUNTER_HEADERS)
+# Dependency scanners must be able to open the generated public constants.
+$(C_OBJECTS:.o=.d): | include/constants/wild_encounter.h
 
 JP_GENERATED_HEAL_LOCATION_HEADERS := src/data/heal_locations.h include/constants/heal_locations.h
 
@@ -1327,6 +1334,7 @@ clean: clean-tools
 	rm -rf build $(ROM) $(ELF)
 	rm -f $(JP_MAP_GROUP_AGGREGATES)
 	rm -f $(JP_STRUCTURED_MAP_EVENTS)
+	rm -f $(JP_GENERATED_WILD_ENCOUNTER_HEADERS)
 	rm -f $(JP_GENERATED_HEAL_LOCATION_HEADERS)
 	rm -f $(JP_GENERATED_REGION_MAP_HEADERS)
 	rm -f $(JP_SLOT_MACHINE_INTERMEDIATES)
