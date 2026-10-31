@@ -1244,6 +1244,9 @@ $(C_BUILDDIR)/libc/stdio/vfprintf.o \
 $(C_BUILDDIR)/libc/stdlib/dtoa.o \
 $(C_BUILDDIR)/libc/arm/syscalls.o: Makefile src/libc/rom_init.h
 
+# The split compiler lookup tables also depend on their build configuration.
+$(C_BUILDDIR)/libgcc/libgcc2.o: src/libgcc/libgcc2.c Makefile
+
 # Match the official agbcc newlib build: each libc function is compiled
 # from its own newlib source with old_agbcc -O2 -fno-builtin.
 $(C_BUILDDIR)/libc/%.o: src/libc/%.c

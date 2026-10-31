@@ -11184,8 +11184,8 @@ SECTIONS {
         src/librfu_sio32id.o(.rodata.librfu_sio32id_data);
         src/libisagbprn_b.o(.rodata.libisagbprn_assert_data);
         src/libisagbprn_b.o(.rodata);
-        asm/libgcc.o(.rodata.__clz_tab_divdi3);
-        asm/libgcc.o(.rodata.__clz_tab_udivdi3);
+        src/libgcc/libgcc2.o(.rodata.__clz_tab_divdi3);
+        src/libgcc/libgcc2.o(.rodata.__clz_tab_udivdi3);
         src/libc/reent/impure.o(.rodata);
         . = ALIGN(4);
         src/libc/stdio/vfprintf.o(.rodata.libc_vfprintf_data);

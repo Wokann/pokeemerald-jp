@@ -5047,29 +5047,3 @@ _08297D02:
 
 
 @ GCC byte bit-length lookup tables; retain each division object copy.
-	.section .rodata.__clz_tab_divdi3,"a",%progbits
-	.type __clz_tab_divdi3, object
-__clz_tab_divdi3:
-	.byte 0, 1
-	.fill 2, 1, 2
-	.fill 4, 1, 3
-	.fill 8, 1, 4
-	.fill 16, 1, 5
-	.fill 32, 1, 6
-	.fill 64, 1, 7
-	.fill 128, 1, 8
-	.size __clz_tab_divdi3, . - __clz_tab_divdi3
-
-	.section .rodata.__clz_tab_udivdi3,"a",%progbits
-	.type __clz_tab_udivdi3, object
-__clz_tab_udivdi3:
-	.byte 0, 1
-	.fill 2, 1, 2
-	.fill 4, 1, 3
-	.fill 8, 1, 4
-	.fill 16, 1, 5
-	.fill 32, 1, 6
-	.fill 64, 1, 7
-	.fill 128, 1, 8
-	.size __clz_tab_udivdi3, . - __clz_tab_udivdi3
-
