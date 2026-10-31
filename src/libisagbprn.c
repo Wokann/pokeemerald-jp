@@ -215,8 +215,12 @@ struct AGBPrintStruct
 typedef void (*LPFN_PRINT_FLUSH)(void);
 
 int vsprintf(char *buf, const char *format, va_list arg);
-extern const char gUnknown_890EEF4[];
-extern const char gUnknown_890EF28[];
+#define LIBISAGBPRN_ASSERT_DATA __attribute__((section(".rodata.libisagbprn_assert_data"), aligned(1)))
+
+// Keep the padded SDK strings in their original JP ROM slots.
+static const char sAgbAssertFailureFormat[52] LIBISAGBPRN_ASSERT_DATA = "ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s] \n";
+static const char sAgbAssertWarningFormat[40] LIBISAGBPRN_ASSERT_DATA = "WARING FILE=[%s] LINE=[%d]  EXP=[%s] \n";
+#undef LIBISAGBPRN_ASSERT_DATA
 
 void AGBPrint(const char *pBuf)
 {
@@ -298,13 +302,13 @@ void AGBAssert(const char *pFile, int nLine, const char *pExpression, int nStopP
 {
     if (nStopProgram)
     {
-        AGBPrintf(gUnknown_890EEF4, pFile, nLine, pExpression);
+        AGBPrintf(sAgbAssertFailureFormat, pFile, nLine, pExpression);
         AGBPrintFlush();
         asm(".hword 0xEFFF");
     }
     else
     {
-        AGBPrintf(gUnknown_890EF28, pFile, nLine, pExpression);
+        AGBPrintf(sAgbAssertWarningFormat, pFile, nLine, pExpression);
     }
 }
 #else
