@@ -1,17 +1,16 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong97_Part0
-sSong97_Part0: @ 0x08869A60
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 25
-	.byte	VOL , 12
-	.byte	BEND , 64
-	.byte	N12, Gs4, 60
+	.section .rodata
+
+se_contest_curtain_rise_1: @ 0x08869A60
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 25
+	.byte	VOL, 12
+	.byte	BEND, 64
+	.byte	N12, Gs4, v060
 	.byte	W01
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W01
 	.byte	33
 	.byte	W01
@@ -28,41 +27,42 @@ sSong97_Part0: @ 0x08869A60
 	.byte	22
 	.byte	W02
 	.byte	FINE
-	.globl sSong97_Part1
-sSong97_Part1: @ 0x08869A80
-	.byte	KEYSH , 0
-	.byte	VOICE , 15
-	.byte	VOL , 12
-	.byte	BEND , 64
-	.byte	N12, Fn3, 100
+
+se_contest_curtain_rise_2: @ 0x08869A80
+	.byte	KEYSH, 0
+	.byte	VOICE, 15
+	.byte	VOL, 12
+	.byte	BEND, 64
+	.byte	N12, Fn3, v100
 	.byte	W01
-	.byte	VOL , 22
-	.byte	BEND , 67
+	.byte	VOL, 22
+	.byte	BEND, 67
 	.byte	W01
-	.byte	VOL , 33
-	.byte	BEND , 70
+	.byte	VOL, 33
+	.byte	BEND, 70
 	.byte	W01
-	.byte	VOL , 46
-	.byte	BEND , 73
+	.byte	VOL, 46
+	.byte	BEND, 73
 	.byte	W01
-	.byte	VOL , 58
-	.byte	BEND , 76
+	.byte	VOL, 58
+	.byte	BEND, 76
 	.byte	W02
-	.byte	VOL , 70
-	.byte	BEND , 81
+	.byte	VOL, 70
+	.byte	BEND, 81
 	.byte	W01
 	.byte	84
 	.byte	W01
-	.byte	VOL , 60
-	.byte	BEND , 89
+	.byte	VOL, 60
+	.byte	BEND, 89
 	.byte	W01
-	.byte	VOL , 42
-	.byte	BEND , 96
+	.byte	VOL, 42
+	.byte	BEND, 96
 	.byte	W01
-	.byte	VOL , 22
-	.byte	BEND , 102
+	.byte	VOL, 22
+	.byte	BEND, 102
 	.byte	W02
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_contest_curtain_rise
 se_contest_curtain_rise: @ 0x08869AB8

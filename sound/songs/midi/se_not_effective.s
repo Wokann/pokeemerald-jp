@@ -1,29 +1,29 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong12_Part0
-sSong12_Part0: @ 0x08868594
-	.byte	KEYSH , 0
-	.byte	TEMPO , 45
-	.byte	VOICE , 127
-	.byte	VOL , 110
-	.byte	N03, Gn2, 100
+	.section .rodata
+
+se_not_effective_1: @ 0x08868594
+	.byte	KEYSH, 0
+	.byte	TEMPO, 45
+	.byte	VOICE, 127
+	.byte	VOL, 110
+	.byte	N03, Gn2, v100
 	.byte	W03
 	.byte	N06, As2
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong12_Part1
-sSong12_Part1: @ 0x088685A5
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 110
-	.byte	N09, As1, 127
+
+se_not_effective_2: @ 0x088685A5
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 110
+	.byte	N09, As1, v127
 	.byte	W03
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_not_effective
 se_not_effective: @ 0x088685B4

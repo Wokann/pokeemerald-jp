@@ -1,33 +1,33 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong252_Part0
-sSong252_Part0: @ 0x0886F530
-	.byte	KEYSH , 0
-	.byte	TEMPO , 155
-	.byte	VOICE , 10
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 127
-	.byte	BEND , 66
-	.byte	N01, Cs4, 72
+	.section .rodata
+
+se_rg_bag_cursor_1: @ 0x0886F530
+	.byte	KEYSH, 0
+	.byte	TEMPO, 155
+	.byte	VOICE, 10
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 127
+	.byte	BEND, 66
+	.byte	N01, Cs4, v072
 	.byte	W03
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong252_Part1
-sSong252_Part1: @ 0x0886F546
-	.byte	VOL , 127
-	.byte	KEYSH , 0
-	.byte	VOICE , 124
-	.byte	N01, Cs5, 72
+
+se_rg_bag_cursor_2: @ 0x0886F546
+	.byte	VOL, 127
+	.byte	KEYSH, 0
+	.byte	VOICE, 124
+	.byte	N01, Cs5, v072
 	.byte	W01
-	.byte	Ds5, 104
+	.byte	Ds5, v104
 	.byte	W02
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_rg_bag_cursor
 se_rg_bag_cursor: @ 0x0886F558

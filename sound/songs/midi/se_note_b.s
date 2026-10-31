@@ -1,32 +1,32 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong68_Part0
-sSong68_Part0: @ 0x08869300
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 48
-	.byte	VOL , 110
-	.byte	BEND , 57
-	.byte	N12, Bn5, 112
+	.section .rodata
+
+se_note_b_1: @ 0x08869300
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 48
+	.byte	VOL, 110
+	.byte	BEND, 57
+	.byte	N12, Bn5, v112
 	.byte	W06
 	.byte	W06
-	.byte	N06, Bn5, 40
-	.byte	W06
-	.byte	FINE
-	.globl sSong68_Part1
-sSong68_Part1: @ 0x08869314
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	VOL , 110
-	.byte	BEND , 57
-	.byte	N12, Fs6, 60
-	.byte	W06
-	.byte	W06
-	.byte	N06, Fs6, 32
+	.byte	N06, Bn5, v040
 	.byte	W06
 	.byte	FINE
+
+se_note_b_2: @ 0x08869314
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	VOL, 110
+	.byte	BEND, 57
+	.byte	N12, Fs6, v060
+	.byte	W06
+	.byte	W06
+	.byte	N06, Fs6, v032
+	.byte	W06
+	.byte	FINE
+
 	.align 2, 0
 	.globl se_note_b
 se_note_b: @ 0x08869328

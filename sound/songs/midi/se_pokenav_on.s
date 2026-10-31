@@ -1,59 +1,59 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong110_Part0
-sSong110_Part0: @ 0x0886A088
-	.byte	KEYSH , 0
-	.byte	TEMPO , 72
-	.byte	VOICE , 4
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	VOL , 100
-	.byte	BEND , 58
-	.byte	N02, Cn4, 60
+	.section .rodata
+
+se_pokenav_on_1: @ 0x0886A088
+	.byte	KEYSH, 0
+	.byte	TEMPO, 72
+	.byte	VOICE, 4
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	VOL, 100
+	.byte	BEND, 58
+	.byte	N02, Cn4, v060
 	.byte	W02
-	.byte	N01, Cn4, 32
+	.byte	N01, Cn4, v032
 	.byte	W01
-	.byte	N02, Gn4, 60
+	.byte	N02, Gn4, v060
 	.byte	W03
-	.byte	N01, Gn4, 32
+	.byte	N01, Gn4, v032
 	.byte	W01
-	.byte	N02, Cn4, 60
+	.byte	N02, Cn4, v060
 	.byte	W02
-	.byte	Cn4, 32
+	.byte	Cn4, v032
 	.byte	W03
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W02
-	.byte	Cn5, 32
+	.byte	Cn5, v032
 	.byte	W04
 	.byte	FINE
-	.globl sSong110_Part1
-sSong110_Part1: @ 0x0886A0B5
-	.byte	KEYSH , 0
-	.byte	VOICE , 14
-	.byte	VOL , 50
-	.byte	BEND , 62
+
+se_pokenav_on_2: @ 0x0886A0B5
+	.byte	KEYSH, 0
+	.byte	VOICE, 14
+	.byte	VOL, 50
+	.byte	BEND, 62
 	.byte	W01
-	.byte	N02, Cn4, 60
+	.byte	N02, Cn4, v060
 	.byte	W02
-	.byte	N01, Cn4, 32
+	.byte	N01, Cn4, v032
 	.byte	W01
-	.byte	N02, Gn4, 60
-	.byte	W02
-	.byte	W01
-	.byte	N01, Gn4, 32
-	.byte	W01
-	.byte	N02, Cn4, 60
-	.byte	W02
-	.byte	Cn4, 32
+	.byte	N02, Gn4, v060
 	.byte	W02
 	.byte	W01
-	.byte	Cn5, 60
+	.byte	N01, Gn4, v032
+	.byte	W01
+	.byte	N02, Cn4, v060
 	.byte	W02
-	.byte	Cn5, 32
+	.byte	Cn4, v032
+	.byte	W02
+	.byte	W01
+	.byte	Cn5, v060
+	.byte	W02
+	.byte	Cn5, v032
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_pokenav_on
 se_pokenav_on: @ 0x0886A0E0

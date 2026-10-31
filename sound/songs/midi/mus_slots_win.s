@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong390_Part0
-sSong390_Part0: @ 0x08881A64
-	.byte	KEYSH , 0
-	.byte	TEMPO , 72
+	.section .rodata
+
+mus_slots_win_1: @ 0x08881A64
+	.byte	KEYSH, 0
+	.byte	TEMPO, 72
 	.byte	W09
-	.byte	VOICE , 56
-	.byte	VOL , 90
-	.byte	PAN , 70
-	.byte	N03, Cs3, 84
+	.byte	VOICE, 56
+	.byte	VOL, 90
+	.byte	PAN, 70
+	.byte	N03, Cs3, v084
 	.byte	W03
 	.byte	Fn3
 	.byte	W03
@@ -20,7 +19,7 @@ sSong390_Part0: @ 0x08881A64
 	.byte	W03
 	.byte	An3
 	.byte	W03
-	.byte	N06, As3, 112
+	.byte	N06, As3, v112
 	.byte	W12
 	.byte	N03
 	.byte	W06
@@ -34,7 +33,7 @@ sSong390_Part0: @ 0x08881A64
 	.byte	W06
 	.byte	N12, Cs4
 	.byte	W03
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W09
 	.byte	0
 	.byte	N06, En4
@@ -45,14 +44,14 @@ sSong390_Part0: @ 0x08881A64
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part1
-sSong390_Part1: @ 0x08881A9B
-	.byte	KEYSH , 0
+
+mus_slots_win_2: @ 0x08881A9B
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 60
-	.byte	VOL , 90
-	.byte	PAN , 48
-	.byte	N24, Fs2, 80
+	.byte	VOICE, 60
+	.byte	VOL, 90
+	.byte	PAN, 48
+	.byte	N24, Fs2, v080
 	.byte	W24
 	.byte	N06
 	.byte	W12
@@ -68,40 +67,40 @@ sSong390_Part1: @ 0x08881A9B
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part2
-sSong390_Part2: @ 0x08881AB7
-	.byte	KEYSH , 0
+
+mus_slots_win_3: @ 0x08881AB7
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 47
-	.byte	VOL , 90
-	.byte	PAN , 60
+	.byte	VOICE, 47
+	.byte	VOL, 90
+	.byte	PAN, 60
 	.byte	W48
-	.byte	N03, Ds2, 120
+	.byte	N03, Ds2, v120
 	.byte	W03
-	.byte	Ds2, 92
+	.byte	Ds2, v092
 	.byte	W03
-	.byte	Ds2, 96
+	.byte	Ds2, v096
 	.byte	W03
-	.byte	Ds2, 100
+	.byte	Ds2, v100
 	.byte	W03
-	.byte	N06, Ds2, 108
+	.byte	N06, Ds2, v108
 	.byte	W06
-	.byte	Ds2, 116
+	.byte	Ds2, v116
 	.byte	W06
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part3
-sSong390_Part3: @ 0x08881ADB
-	.byte	KEYSH , 0
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
+
+mus_slots_win_4: @ 0x08881ADB
+	.byte	KEYSH, 0
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
 	.byte	W24
-	.byte	VOICE , 90
-	.byte	VOL , 90
-	.byte	PAN , 64
-	.byte	N03, Fs5, 40
+	.byte	VOICE, 90
+	.byte	VOL, 90
+	.byte	PAN, 64
+	.byte	N03, Fs5, v040
 	.byte	W12
 	.byte	Cs5
 	.byte	W06
@@ -123,17 +122,17 @@ sSong390_Part3: @ 0x08881ADB
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part4
-sSong390_Part4: @ 0x08881B01
-	.byte	KEYSH , 0
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	BEND , 64
+
+mus_slots_win_5: @ 0x08881B01
+	.byte	KEYSH, 0
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	BEND, 64
 	.byte	W24
-	.byte	VOICE , 83
-	.byte	VOL , 90
-	.byte	PAN , 112
-	.byte	N06, Fs3, 52
+	.byte	VOICE, 83
+	.byte	VOL, 90
+	.byte	PAN, 112
+	.byte	N06, Fs3, v052
 	.byte	W12
 	.byte	N03
 	.byte	W06
@@ -147,7 +146,7 @@ sSong390_Part4: @ 0x08881B01
 	.byte	W06
 	.byte	N12, Fs4
 	.byte	W03
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W09
 	.byte	0
 	.byte	N06, Gs4
@@ -158,13 +157,13 @@ sSong390_Part4: @ 0x08881B01
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part5
-sSong390_Part5: @ 0x08881B31
-	.byte	KEYSH , 0
+
+mus_slots_win_6: @ 0x08881B31
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 88
-	.byte	VOL , 90
-	.byte	N12, Fs1, 80
+	.byte	VOICE, 88
+	.byte	VOL, 90
+	.byte	N12, Fs1, v080
 	.byte	W24
 	.byte	N12
 	.byte	W24
@@ -178,38 +177,39 @@ sSong390_Part5: @ 0x08881B31
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong390_Part6
-sSong390_Part6: @ 0x08881B4A
-	.byte	KEYSH , 0
+
+mus_slots_win_7: @ 0x08881B4A
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 0
-	.byte	VOL , 90
-	.byte	N06, En1, 100
-	.byte	N72, Bn2, 92
+	.byte	VOICE, 0
+	.byte	VOL, 90
+	.byte	N06, En1, v100
+	.byte	N72, Bn2, v092
 	.byte	W24
-	.byte	N06, En1, 100
+	.byte	N06, En1, v100
 	.byte	W12
 	.byte	N06
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	N03, En1, 112
+	.byte	N03, En1, v112
 	.byte	W03
-	.byte	En1, 80
+	.byte	En1, v080
 	.byte	W03
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W03
-	.byte	En1, 92
+	.byte	En1, v092
 	.byte	W03
-	.byte	N06, En1, 96
+	.byte	N06, En1, v096
 	.byte	W06
-	.byte	En1, 108
+	.byte	En1, v108
 	.byte	W06
-	.byte	N09, En1, 100
-	.byte	N24, Bn2, 92
+	.byte	N09, En1, v100
+	.byte	N24, Bn2, v092
 	.byte	W24
 	.byte	W24
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_slots_win
 mus_slots_win: @ 0x08881B80

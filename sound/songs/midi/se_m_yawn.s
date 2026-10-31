@@ -1,19 +1,18 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong237_Part0
-sSong237_Part0: @ 0x0886EAB0
-	.byte	VOL , 110
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 61
-	.byte	BENDR , 44
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N48, Cn4, 108
+	.section .rodata
+
+se_m_yawn_1: @ 0x0886EAB0
+	.byte	VOL, 110
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 61
+	.byte	BENDR, 44
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N48, Cn4, v108
 	.byte	W02
-	.byte	BEND , 63
+	.byte	BEND, 63
 	.byte	W01
 	.byte	64
 	.byte	W03
@@ -25,9 +24,9 @@ sSong237_Part0: @ 0x0886EAB0
 	.byte	W01
 	.byte	64
 	.byte	W02
-	.byte	PAN , 60
+	.byte	PAN, 60
 	.byte	W01
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W01
 	.byte	65
 	.byte	W02
@@ -39,8 +38,8 @@ sSong237_Part0: @ 0x0886EAB0
 	.byte	W01
 	.byte	65
 	.byte	W03
-	.byte	PAN , 54
-	.byte	BEND , 65
+	.byte	PAN, 54
+	.byte	BEND, 65
 	.byte	W01
 	.byte	66
 	.byte	W02
@@ -52,8 +51,8 @@ sSong237_Part0: @ 0x0886EAB0
 	.byte	W01
 	.byte	65
 	.byte	W03
-	.byte	PAN , 60
-	.byte	BEND , 65
+	.byte	PAN, 60
+	.byte	BEND, 65
 	.byte	W01
 	.byte	65
 	.byte	W02
@@ -72,17 +71,17 @@ sSong237_Part0: @ 0x0886EAB0
 	.byte	61
 	.byte	W02
 	.byte	FINE
-	.globl sSong237_Part1
-sSong237_Part1: @ 0x0886EB04
-	.byte	KEYSH , 0
-	.byte	VOICE , 66
-	.byte	BENDR , 44
-	.byte	PAN , 65
-	.byte	VOL , 110
-	.byte	N48, Dn3, 20
+
+se_m_yawn_2: @ 0x0886EB04
+	.byte	KEYSH, 0
+	.byte	VOICE, 66
+	.byte	BENDR, 44
+	.byte	PAN, 65
+	.byte	VOL, 110
+	.byte	N48, Dn3, v020
 	.byte	W24
 	.byte	W03
-	.byte	VOL , 103
+	.byte	VOL, 103
 	.byte	W04
 	.byte	96
 	.byte	W03
@@ -95,6 +94,7 @@ sSong237_Part1: @ 0x0886EB04
 	.byte	23
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_yawn
 se_m_yawn: @ 0x0886EB24

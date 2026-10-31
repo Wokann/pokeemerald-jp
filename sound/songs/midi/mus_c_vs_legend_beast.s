@@ -1,14 +1,13 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong358_Part0
-sSong358_Part0: @ 0x08873794
-	.byte	KEYSH , 0
-	.byte	TEMPO , 93
-	.byte	VOICE , 48
-	.byte	VOL , 80
-	.byte	N06, An4, 112
+	.section .rodata
+
+mus_c_vs_legend_beast_1: @ 0x08873794
+	.byte	KEYSH, 0
+	.byte	TEMPO, 93
+	.byte	VOICE, 48
+	.byte	VOL, 80
+	.byte	N06, An4, v112
 	.byte	W06
 	.byte	Gs4
 	.byte	W06
@@ -40,7 +39,7 @@ sSong358_Part0: @ 0x08873794
 	.byte	W24
 	.byte	N12, As2
 	.byte	W12
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	N06, An2
 	.byte	W12
 	.byte	N06
@@ -53,7 +52,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N06, An2, 112
+mus_c_vs_legend_beast_1_000:
+	.byte	N06, An2, v112
 	.byte	W12
 	.byte	N06
 	.byte	W24
@@ -66,7 +66,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	N12, Fn4
 	.byte	W24
 	.byte	PEND
-	.byte	N12, En4, 112
+mus_c_vs_legend_beast_1_001:
+	.byte	N12, En4, v112
 	.byte	W12
 	.byte	N06, An2
 	.byte	W24
@@ -79,19 +80,15 @@ sSong358_Part0: @ 0x08873794
 	.byte	N06
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 216, 55
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 232, 55
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 216, 55
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 232, 55
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, An2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_000
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_001
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_000
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_001
+	.byte	N06, An2, v112
 	.byte	W12
 	.byte	N06
 	.byte	W24
@@ -101,7 +98,7 @@ sSong358_Part0: @ 0x08873794
 	.byte	W12
 	.byte	N06
 	.byte	W12
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	N06
 	.byte	W06
 	.byte	Bn2
@@ -110,8 +107,9 @@ sSong358_Part0: @ 0x08873794
 	.byte	W06
 	.byte	Gs3
 	.byte	W06
-	.byte	VOICE , 1
-	.byte	N12, An2, 112
+mus_c_vs_legend_beast_1_B1:
+	.byte	VOICE, 1
+	.byte	N12, An2, v112
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -125,7 +123,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	W12
 	.byte	En2
 	.byte	W12
-	.byte	N12, Dn2, 112
+mus_c_vs_legend_beast_1_002:
+	.byte	N12, Dn2, v112
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -140,7 +139,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	En2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Dn3, 112
+mus_c_vs_legend_beast_1_003:
+	.byte	N12, Dn3, v112
 	.byte	W12
 	.byte	An2
 	.byte	W12
@@ -157,7 +157,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	An2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Dn3, 112
+mus_c_vs_legend_beast_1_004:
+	.byte	N12, Dn3, v112
 	.byte	W12
 	.byte	En3
 	.byte	W12
@@ -174,7 +175,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	En3
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Cn3, 112
+mus_c_vs_legend_beast_1_005:
+	.byte	N12, Cn3, v112
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -189,7 +191,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	Gn2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Cn3, 112
+mus_c_vs_legend_beast_1_006:
+	.byte	N12, Cn3, v112
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -238,22 +241,17 @@ sSong358_Part0: @ 0x08873794
 	.byte	W12
 	.byte	En2
 	.byte	W12
-	.byte	PATT , 54, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 73, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 92, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 111, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 130, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn4, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_002
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_003
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_004
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_005
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_006
+	.byte	N12, Cn4, v112
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
@@ -281,7 +279,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
-	.byte	N12, Bn2, 112
+mus_c_vs_legend_beast_1_007:
+	.byte	N12, Bn2, v112
 	.byte	W12
 	.byte	Cn3
 	.byte	W24
@@ -294,7 +293,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Bn2, 112
+mus_c_vs_legend_beast_1_008:
+	.byte	N12, Bn2, v112
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
@@ -311,23 +311,21 @@ sSong358_Part0: @ 0x08873794
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Cn3, 112
+mus_c_vs_legend_beast_1_009:
+	.byte	N12, Cn3, v112
 	.byte	W12
 	.byte	Gn2
 	.byte	W24
 	.byte	N60, Gn3
 	.byte	W60
 	.byte	PEND
-	.byte	PATT , 29, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 249, 56
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 10, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Gn3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_009
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_007
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_008
+	.byte	N12, Gn3, v112
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
@@ -359,7 +357,7 @@ sSong358_Part0: @ 0x08873794
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	N12, Bn2
 	.byte	W12
 	.byte	N12
@@ -406,7 +404,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	W06
 	.byte	Cn4
 	.byte	W06
-	.byte	N12, Bn3, 112
+mus_c_vs_legend_beast_1_010:
+	.byte	N12, Bn3, v112
 	.byte	W12
 	.byte	N12
 	.byte	W12
@@ -419,7 +418,8 @@ sSong358_Part0: @ 0x08873794
 	.byte	N24, Fs1
 	.byte	W24
 	.byte	PEND
-	.byte	N12, Bn3, 112
+mus_c_vs_legend_beast_1_011:
+	.byte	N12, Bn3, v112
 	.byte	W12
 	.byte	N12
 	.byte	W12
@@ -430,13 +430,12 @@ sSong358_Part0: @ 0x08873794
 	.byte	N36, Cn4
 	.byte	W36
 	.byte	PEND
-	.byte	PATT , 146, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 164, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	N48, Bn2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_010
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_011
+mus_c_vs_legend_beast_1_012:
+	.byte	N48, Bn2, v112
 	.byte	W48
 	.byte	En2
 	.byte	W48
@@ -445,12 +444,11 @@ sSong358_Part0: @ 0x08873794
 	.byte	W48
 	.byte	An2
 	.byte	W48
-	.byte	PATT , 190, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	N60, Fn2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_012
+	.byte	N60, Fn2, v112
 	.byte	W60
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	N12, Cn2
 	.byte	W12
 	.byte	Dn2
@@ -483,37 +481,33 @@ sSong358_Part0: @ 0x08873794
 	.byte	W96
 	.byte	W96
 	.byte	W96
+mus_c_vs_legend_beast_1_013:
 	.byte	W24
-	.byte	N12, Dn3, 112
+	.byte	N12, Dn3, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 247, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 247, 57
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 247, 57
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_013
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_013
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_013
+mus_c_vs_legend_beast_1_014:
 	.byte	W24
-	.byte	N12, Fn3, 112
+	.byte	N12, Fn3, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 14, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 14, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 14, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, En3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_014
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_014
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_1_014
+	.byte	N24, En3, v112
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -525,7 +519,7 @@ sSong358_Part0: @ 0x08873794
 	.byte	W96
 	.byte	W96
 	.byte	W48
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N12, En5
 	.byte	W36
 	.byte	Fs5
@@ -536,17 +530,16 @@ sSong358_Part0: @ 0x08873794
 	.byte	An5
 	.byte	W48
 	.byte	W48
-	.byte	GOTO , 34, 56
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_c_vs_legend_beast_1_B1
 	.byte	W48
 	.byte	FINE
-	.globl sSong358_Part1
-sSong358_Part1: @ 0x08873A47
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	VOL , 80
-	.byte	N06, En6, 88
+
+mus_c_vs_legend_beast_2: @ 0x08873A47
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	VOL, 80
+	.byte	N06, En6, v088
 	.byte	W06
 	.byte	En5
 	.byte	W06
@@ -594,14 +587,15 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W06
 	.byte	N12, An5
 	.byte	W12
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	W24
-	.byte	N12, En2, 112
+	.byte	N12, En2, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
+mus_c_vs_legend_beast_2_000:
 	.byte	W24
-	.byte	N12, En2, 112
+	.byte	N12, En2, v112
 	.byte	W48
 	.byte	As5
 	.byte	W24
@@ -612,10 +606,10 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W48
 	.byte	N12
 	.byte	W24
-	.byte	PATT , 151, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An5, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_000
+mus_c_vs_legend_beast_2_001:
+	.byte	N12, An5, v112
 	.byte	W24
 	.byte	En4
 	.byte	W48
@@ -627,52 +621,57 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W48
 	.byte	As5
 	.byte	W24
-	.byte	PATT , 170, 58
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_001
 	.byte	W24
-	.byte	N12, En4, 112
+	.byte	N12, En4, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
-	.byte	VOICE , 48
-	.byte	N48, An3, 112
+mus_c_vs_legend_beast_2_B1:
+	.byte	VOICE, 48
+	.byte	N48, An3, v112
 	.byte	W48
 	.byte	Bn3
 	.byte	W48
 	.byte	PEND
-	.byte	N48, Dn3, 112
+mus_c_vs_legend_beast_2_002:
+	.byte	N48, Dn3, v112
 	.byte	W48
 	.byte	N96, Dn4
 	.byte	W48
 	.byte	PEND
+mus_c_vs_legend_beast_2_003:
 	.byte	W48
-	.byte	VOICE , 1
-	.byte	N12, An5, 112
+	.byte	VOICE, 1
+	.byte	N12, An5, v112
 	.byte	W36
 	.byte	Bn5
 	.byte	W12
 	.byte	PEND
+mus_c_vs_legend_beast_2_004:
 	.byte	W24
-	.byte	N12, Dn5, 112
+	.byte	N12, Dn5, v112
 	.byte	W24
 	.byte	Dn6
 	.byte	W48
 	.byte	PEND
-	.byte	VOICE , 48
-	.byte	N48, Cn4, 112
+mus_c_vs_legend_beast_2_005:
+	.byte	VOICE, 48
+	.byte	N48, Cn4, v112
 	.byte	W48
 	.byte	Dn4
 	.byte	W48
 	.byte	PEND
-	.byte	N48, Gn3, 112
+mus_c_vs_legend_beast_2_006:
+	.byte	N48, Gn3, v112
 	.byte	W48
 	.byte	Fn4
 	.byte	W48
 	.byte	PEND
 	.byte	N96, En4
 	.byte	W96
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N24, Gn2
 	.byte	W24
 	.byte	An2
@@ -681,32 +680,26 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W24
 	.byte	Bn2
 	.byte	W24
-	.byte	PATT , 196, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 205, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 213, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 223, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 231, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 240, 58
-	.byte	W07
-	.byte	GsM2
-	.byte	N96, En4, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_B1
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_002
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_003
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_004
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_005
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_006
+	.byte	N96, En4, v112
 	.byte	W96
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N12, Cn4
 	.byte	W48
 	.byte	N48, Gn4
 	.byte	W48
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	N12, Fs3
 	.byte	W12
 	.byte	Gn3
@@ -741,14 +734,14 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W24
 	.byte	N60, Cn4
 	.byte	W60
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N12, Gn5
 	.byte	W12
 	.byte	Cn5
 	.byte	W24
 	.byte	N60, Cn6
 	.byte	W60
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	N12, Fs4
 	.byte	W12
 	.byte	Gn4
@@ -785,7 +778,7 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W48
 	.byte	Gn4
 	.byte	W48
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	N12, Fs3
 	.byte	W12
 	.byte	N12
@@ -824,7 +817,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	N36, Gn3
 	.byte	W36
-	.byte	N12, Fs4, 112
+mus_c_vs_legend_beast_2_007:
+	.byte	N12, Fs4, v112
 	.byte	W12
 	.byte	N12
 	.byte	W12
@@ -837,7 +831,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	N24, Bn1
 	.byte	W24
 	.byte	PEND
-	.byte	N12, Fs4, 112
+mus_c_vs_legend_beast_2_008:
+	.byte	N12, Fs4, v112
 	.byte	W12
 	.byte	N12
 	.byte	W12
@@ -848,13 +843,12 @@ sSong358_Part1: @ 0x08873A47
 	.byte	N36, Gn4
 	.byte	W36
 	.byte	PEND
-	.byte	PATT , 189, 59
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 207, 59
-	.byte	W07
-	.byte	GsM2
-	.byte	N48, Fs3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_007
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_008
+mus_c_vs_legend_beast_2_009:
+	.byte	N48, Fs3, v112
 	.byte	W48
 	.byte	Bn2
 	.byte	W48
@@ -863,12 +857,11 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W48
 	.byte	En3
 	.byte	W48
-	.byte	PATT , 233, 59
-	.byte	W07
-	.byte	GsM2
-	.byte	N96, Cn3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_009
+	.byte	N96, Cn3, v112
 	.byte	W96
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	N48, Bn1
 	.byte	W48
 	.byte	En2
@@ -883,7 +876,7 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W48
 	.byte	N96, Cn2
 	.byte	W96
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N12, Bn1
 	.byte	W12
 	.byte	En2
@@ -898,7 +891,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
-	.byte	N12, Bn1, 112
+mus_c_vs_legend_beast_2_010:
+	.byte	N12, Bn1, v112
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -929,12 +923,11 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
-	.byte	PATT , 34, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Bn2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_010
+	.byte	N12, Bn2, v112
 	.byte	W03
-	.byte	VOICE , 48
+	.byte	VOICE, 48
 	.byte	W09
 	.byte	N12, En3
 	.byte	W12
@@ -948,7 +941,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	Fn2
 	.byte	W12
-	.byte	N12, Bn2, 112
+mus_c_vs_legend_beast_2_011:
+	.byte	N12, Bn2, v112
 	.byte	W12
 	.byte	En3
 	.byte	W12
@@ -979,10 +973,10 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	Fn2
 	.byte	W12
-	.byte	PATT , 96, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Dn3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_011
+mus_c_vs_legend_beast_2_012:
+	.byte	N12, Dn3, v112
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
@@ -997,7 +991,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Gs2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Dn3, 112
+mus_c_vs_legend_beast_2_013:
+	.byte	N12, Dn3, v112
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
@@ -1014,13 +1009,12 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Gn3
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 136, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 155, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Bn3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_012
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_013
+mus_c_vs_legend_beast_2_014:
+	.byte	N12, Bn3, v112
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -1035,7 +1029,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Fn3
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Bn3, 112
+mus_c_vs_legend_beast_2_015:
+	.byte	N12, Bn3, v112
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -1052,13 +1047,12 @@ sSong358_Part1: @ 0x08873A47
 	.byte	En4
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 184, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 203, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Dn4, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_014
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_015
+mus_c_vs_legend_beast_2_016:
+	.byte	N12, Dn4, v112
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
@@ -1073,7 +1067,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Gs3
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Dn4, 112
+mus_c_vs_legend_beast_2_017:
+	.byte	N12, Dn4, v112
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
@@ -1090,15 +1085,13 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Gn4
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 232, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 251, 60
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, An4, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_016
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_017
+	.byte	N24, An4, v112
 	.byte	W48
-	.byte	VOICE , 1
+	.byte	VOICE, 1
 	.byte	N12, An2
 	.byte	W12
 	.byte	Bn2
@@ -1107,8 +1100,9 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	N24, En3
 	.byte	W12
+mus_c_vs_legend_beast_2_018:
 	.byte	W12
-	.byte	N12, Bn2, 112
+	.byte	N12, Bn2, v112
 	.byte	W12
 	.byte	An2
 	.byte	W12
@@ -1123,7 +1117,8 @@ sSong358_Part1: @ 0x08873A47
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	N12, An2, 112
+mus_c_vs_legend_beast_2_019:
+	.byte	N12, An2, v112
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -1140,10 +1135,9 @@ sSong358_Part1: @ 0x08873A47
 	.byte	N24, En3
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 40, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_018
+	.byte	N12, An2, v112
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -1159,8 +1153,9 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	N24, Gn3
 	.byte	W12
+mus_c_vs_legend_beast_2_020:
 	.byte	W12
-	.byte	N12, Dn3, 112
+	.byte	N12, Dn3, v112
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
@@ -1191,10 +1186,9 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	N24, Gn3
 	.byte	W12
-	.byte	PATT , 102, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn3, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_020
+	.byte	N12, Cn3, v112
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
@@ -1210,16 +1204,13 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	N24, En3
 	.byte	W12
-	.byte	PATT , 40, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 58, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 40, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_018
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_019
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_2_018
+	.byte	N12, An2, v112
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -1227,19 +1218,18 @@ sSong358_Part1: @ 0x08873A47
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
-	.byte	GOTO , 196, 58
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_c_vs_legend_beast_2_B1
 	.byte	W48
 	.byte	FINE
-	.globl sSong358_Part2
-sSong358_Part2: @ 0x08873DC1
-	.byte	KEYSH , 0
-	.byte	VOICE , 36
-	.byte	VOL , 80
+
+mus_c_vs_legend_beast_3: @ 0x08873DC1
+	.byte	KEYSH, 0
+	.byte	VOICE, 36
+	.byte	VOL, 80
 	.byte	W96
 	.byte	W24
-	.byte	N24, An1, 112
+	.byte	N24, An1, v112
 	.byte	W24
 	.byte	N12, Dn1
 	.byte	W12
@@ -1249,7 +1239,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
-	.byte	N12, Dn1, 112
+mus_c_vs_legend_beast_3_000:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	En1
 	.byte	W12
@@ -1264,7 +1255,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	An0
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Dn1, 112
+mus_c_vs_legend_beast_3_001:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	En1
 	.byte	W12
@@ -1281,10 +1273,10 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	En1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 214, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Dn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_000
+mus_c_vs_legend_beast_3_002:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	En1
 	.byte	W12
@@ -1299,19 +1291,16 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	En1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 214, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 233, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 214, 61
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 1, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An0, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_000
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_001
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_000
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_002
+mus_c_vs_legend_beast_3_B1:
+	.byte	N12, An0, v112
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
@@ -1328,10 +1317,10 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Dn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 40, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An0, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_B1
+mus_c_vs_legend_beast_3_003:
+	.byte	N12, An0, v112
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
@@ -1348,7 +1337,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Dn1
 	.byte	W12
 	.byte	PEND
-	.byte	N12, An0, 112
+mus_c_vs_legend_beast_3_004:
+	.byte	N12, An0, v112
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
@@ -1365,7 +1355,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	An1
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Cn1, 112
+mus_c_vs_legend_beast_3_005:
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -1382,10 +1373,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Gn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 102, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_005
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -1415,22 +1405,17 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
-	.byte	PATT , 40, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 40, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 64, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 83, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 102, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_B1
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_B1
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_003
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_004
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_005
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -1476,7 +1461,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
-	.byte	N12, Bn0, 112
+mus_c_vs_legend_beast_3_006:
+	.byte	N12, Bn0, v112
 	.byte	W12
 	.byte	Fs1
 	.byte	W12
@@ -1493,10 +1479,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Fs1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 235, 62
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_006
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -1526,7 +1511,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
-	.byte	N12, Dn1, 112
+mus_c_vs_legend_beast_3_007:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	An1
 	.byte	W12
@@ -1543,10 +1529,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	An1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 37, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_007
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -1578,7 +1563,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
-	.byte	N12, Fs1, 112
+mus_c_vs_legend_beast_3_008:
+	.byte	N12, Fs1, v112
 	.byte	W12
 	.byte	N12
 	.byte	W36
@@ -1587,7 +1573,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	N12
 	.byte	W36
 	.byte	PEND
-	.byte	N12, Fs1, 112
+mus_c_vs_legend_beast_3_009:
+	.byte	N12, Fs1, v112
 	.byte	W12
 	.byte	N12
 	.byte	W36
@@ -1596,13 +1583,11 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	N36, Gn1
 	.byte	W36
 	.byte	PEND
-	.byte	PATT , 95, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 106, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Bn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_008
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_009
+	.byte	N12, Bn1, v112
 	.byte	W12
 	.byte	N12
 	.byte	W12
@@ -1646,7 +1631,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	N36, Gn2
 	.byte	W36
-	.byte	N48, Fs1, 112
+mus_c_vs_legend_beast_3_010:
+	.byte	N48, Fs1, v112
 	.byte	W48
 	.byte	Bn0
 	.byte	W48
@@ -1655,10 +1641,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W48
 	.byte	En1
 	.byte	W48
-	.byte	PATT , 189, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N60, Cn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_010
+	.byte	N60, Cn1, v112
 	.byte	W60
 	.byte	N12
 	.byte	W12
@@ -1680,22 +1665,21 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W48
 	.byte	N96, Cn1
 	.byte	W96
+mus_c_vs_legend_beast_3_011:
 	.byte	W24
-	.byte	N12, Bn0, 112
+	.byte	N12, Bn0, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 231, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 231, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 231, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Bn0, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_011
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_011
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_011
+mus_c_vs_legend_beast_3_012:
+	.byte	N12, Bn0, v112
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
@@ -1712,13 +1696,11 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Fn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 254, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 254, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Bn0, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_012
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_012
+	.byte	N12, Bn0, v112
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
@@ -1734,7 +1716,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
-	.byte	N12, Dn1, 112
+mus_c_vs_legend_beast_3_013:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
@@ -1751,13 +1734,12 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Gs1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 45, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 45, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Dn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_013
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_013
+mus_c_vs_legend_beast_3_014:
+	.byte	N12, Dn1, v112
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
@@ -1774,7 +1756,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Gs1
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Bn1, 112
+mus_c_vs_legend_beast_3_015:
+	.byte	N12, Bn1, v112
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
@@ -1791,16 +1774,14 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Fn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 93, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 254, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 254, 63
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Dn2, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_015
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_012
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_012
+mus_c_vs_legend_beast_3_016:
+	.byte	N12, Dn2, v112
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
@@ -1817,16 +1798,13 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Gs1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 127, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 45, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 74, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, An1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_016
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_013
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_014
+	.byte	N24, An1, v112
 	.byte	W48
 	.byte	N12, An0
 	.byte	W12
@@ -1836,7 +1814,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
-	.byte	N12, An0, 112
+mus_c_vs_legend_beast_3_017:
+	.byte	N12, An0, v112
 	.byte	W12
 	.byte	An1
 	.byte	W12
@@ -1853,10 +1832,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Dn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 174, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, An0, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_017
+	.byte	N12, An0, v112
 	.byte	W12
 	.byte	Dn1
 	.byte	W12
@@ -1888,7 +1866,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	Cn1
 	.byte	W12
-	.byte	N12, Gn1, 112
+mus_c_vs_legend_beast_3_018:
+	.byte	N12, Gn1, v112
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
@@ -1905,13 +1884,11 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	Cn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 232, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 232, 64
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Gn1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_018
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_018
+	.byte	N12, Gn1, v112
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
@@ -1927,7 +1904,8 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	An0
 	.byte	W12
-	.byte	N12, En1, 112
+mus_c_vs_legend_beast_3_019:
+	.byte	N12, En1, v112
 	.byte	W12
 	.byte	An1
 	.byte	W12
@@ -1944,10 +1922,9 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	An0
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 23, 65
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, En1, 112
+	.byte	PATT
+	.4byte	mus_c_vs_legend_beast_3_019
+	.byte	N12, En1, v112
 	.byte	W12
 	.byte	An1
 	.byte	W12
@@ -1970,11 +1947,11 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	W12
 	.byte	En1
 	.byte	W12
-	.byte	GOTO , 40, 62
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_c_vs_legend_beast_3_B1
 	.byte	W48
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_c_vs_legend_beast
 mus_c_vs_legend_beast: @ 0x08874154

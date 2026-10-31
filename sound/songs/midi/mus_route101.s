@@ -1,20 +1,20 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong359_Part0
-sSong359_Part0: @ 0x08874168
-	.byte	KEYSH , 0
-	.byte	TEMPO , 57
-	.byte	VOICE , 73
-	.byte	LFOS , 32
-	.byte	VOL , 80
-	.byte	N06, An4, 100
+	.section .rodata
+
+mus_route101_1: @ 0x08874168
+	.byte	KEYSH, 0
+	.byte	TEMPO, 57
+	.byte	VOICE, 73
+	.byte	LFOS, 32
+	.byte	VOL, 80
+	.byte	N06, An4, v100
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
-	.byte	PAN , 72
-	.byte	N06, An4, 100
+mus_route101_1_B1:
+	.byte	PAN, 72
+	.byte	N06, An4, v100
 	.byte	W12
 	.byte	N06
 	.byte	W12
@@ -28,7 +28,8 @@ sSong359_Part0: @ 0x08874168
 	.byte	W12
 	.byte	An4
 	.byte	W12
-	.byte	N06, Gn4, 100
+mus_route101_1_000:
+	.byte	N06, Gn4, v100
 	.byte	W24
 	.byte	Fs4
 	.byte	W24
@@ -37,19 +38,20 @@ sSong359_Part0: @ 0x08874168
 	.byte	Bn4
 	.byte	W24
 	.byte	PEND
-	.byte	N72, An4, 100
+mus_route101_1_001:
+	.byte	N72, An4, v100
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W36
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W06
 	.byte	63
 	.byte	W03
 	.byte	49
 	.byte	W03
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W12
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	N06, Fs4
 	.byte	W06
 	.byte	Gn4
@@ -89,13 +91,11 @@ sSong359_Part0: @ 0x08874168
 	.byte	W12
 	.byte	An4
 	.byte	W12
-	.byte	PATT , 138, 65
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 149, 65
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, An4, 100
+	.byte	PATT
+	.4byte	mus_route101_1_000
+	.byte	PATT
+	.4byte	mus_route101_1_001
+	.byte	N06, An4, v100
 	.byte	W06
 	.byte	Gn4
 	.byte	W06
@@ -127,15 +127,16 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	N24, Dn5
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N24, Dn4
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
-	.byte	MOD , 0
-	.byte	N06, An4, 100
+mus_route101_1_002:
+	.byte	MOD, 0
+	.byte	N06, An4, v100
 	.byte	W12
 	.byte	N06
 	.byte	W12
@@ -147,7 +148,7 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	N36, An4
 	.byte	W15
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W21
 	.byte	0
 	.byte	W12
@@ -164,17 +165,16 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	N24, Gn4
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N24, Bn4
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
-	.byte	PATT , 7, 66
-	.byte	W07
-	.byte	8
-	.byte	N06, Bn4, 100
+	.byte	PATT
+	.4byte	mus_route101_1_002
+	.byte	N06, Bn4, v100
 	.byte	W12
 	.byte	N06
 	.byte	W12
@@ -186,12 +186,12 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	N24, Dn5
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N24, Gn4
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N06, Fs5
@@ -206,20 +206,20 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	N36, Dn5
 	.byte	W15
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W21
 	.byte	0
 	.byte	W12
 	.byte	N36
 	.byte	W18
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W18
 	.byte	0
 	.byte	N12, Cn5
 	.byte	W12
 	.byte	N24, As4
 	.byte	W15
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W09
 	.byte	0
 	.byte	N12, Fn4
@@ -228,9 +228,9 @@ sSong359_Part0: @ 0x08874168
 	.byte	W12
 	.byte	N78, Cs5
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W24
-	.byte	VOL , 78
+	.byte	VOL, 78
 	.byte	W06
 	.byte	67
 	.byte	W06
@@ -240,9 +240,9 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	34
 	.byte	W05
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W01
-	.byte	VOL , 23
+	.byte	VOL, 23
 	.byte	W04
 	.byte	78
 	.byte	W01
@@ -250,20 +250,20 @@ sSong359_Part0: @ 0x08874168
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
-	.byte	GOTO , 120, 65
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_route101_1_B1
 	.byte	FINE
-	.globl sSong359_Part1
-sSong359_Part1: @ 0x088742A1
-	.byte	KEYSH , 0
-	.byte	VOL , 80
-	.byte	BEND , 64
+
+mus_route101_2: @ 0x088742A1
+	.byte	KEYSH, 0
+	.byte	VOL, 80
+	.byte	BEND, 64
 	.byte	W12
-	.byte	VOICE , 35
-	.byte	VOL , 80
-	.byte	PAN , 56
-	.byte	N12, Dn1, 120
+mus_route101_2_B1:
+	.byte	VOICE, 35
+	.byte	VOL, 80
+	.byte	PAN, 56
+	.byte	N12, Dn1, v120
 	.byte	W42
 	.byte	N06, An1
 	.byte	W06
@@ -271,14 +271,15 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W36
 	.byte	An1
 	.byte	W12
-	.byte	N12, En1, 120
+mus_route101_2_000:
+	.byte	N12, En1, v120
 	.byte	W18
 	.byte	N06
 	.byte	W06
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	N09, En2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N06, Bn1
 	.byte	W06
@@ -289,7 +290,8 @@ sSong359_Part1: @ 0x088742A1
 	.byte	N12
 	.byte	W12
 	.byte	PEND
-	.byte	N12, An1, 120
+mus_route101_2_001:
+	.byte	N12, An1, v120
 	.byte	W42
 	.byte	N06, En1
 	.byte	W06
@@ -300,7 +302,8 @@ sSong359_Part1: @ 0x088742A1
 	.byte	N06
 	.byte	W06
 	.byte	PEND
-	.byte	N12, An1, 120
+mus_route101_2_002:
+	.byte	N12, An1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W18
@@ -308,10 +311,10 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W06
 	.byte	N12, An1
 	.byte	W24
-	.byte	BEND , 33
+	.byte	BEND, 33
 	.byte	N06, En2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N12, An1
 	.byte	W12
@@ -324,16 +327,14 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W36
 	.byte	An1
 	.byte	W12
-	.byte	PATT , 186, 66
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 211, 66
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 227, 66
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Gn1, 120
+	.byte	PATT
+	.4byte	mus_route101_2_000
+	.byte	PATT
+	.4byte	mus_route101_2_001
+	.byte	PATT
+	.4byte	mus_route101_2_002
+mus_route101_2_003:
+	.byte	N12, Gn1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
@@ -346,14 +347,15 @@ sSong359_Part1: @ 0x088742A1
 	.byte	N06
 	.byte	W06
 	.byte	PEND
-	.byte	N12, Fs1, 120
+mus_route101_2_004:
+	.byte	N12, Fs1, v120
 	.byte	W18
 	.byte	N06, An1
 	.byte	W06
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	N12, Dn2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N06, Dn1
 	.byte	W06
@@ -363,10 +365,10 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W12
 	.byte	An1
 	.byte	W12
-	.byte	BEND , 33
+	.byte	BEND, 33
 	.byte	N12, Dn2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N12, Fs1
 	.byte	W12
@@ -379,10 +381,10 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W12
 	.byte	En1
 	.byte	W24
-	.byte	BEND , 49
+	.byte	BEND, 49
 	.byte	N12, En2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N06, En1
 	.byte	W06
@@ -392,10 +394,10 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W18
 	.byte	N06
 	.byte	W06
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	N12, En1
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W09
 	.byte	N06, An1
 	.byte	W06
@@ -411,20 +413,18 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W12
 	.byte	An1
 	.byte	W12
-	.byte	PATT , 19, 67
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 35, 67
-	.byte	W07
-	.byte	GsM2
-	.byte	N15, Fn1, 120
+	.byte	PATT
+	.4byte	mus_route101_2_003
+	.byte	PATT
+	.4byte	mus_route101_2_004
+	.byte	N15, Fn1, v120
 	.byte	W18
 	.byte	N06
 	.byte	W06
-	.byte	BEND , 33
+	.byte	BEND, 33
 	.byte	N36, Dn2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W32
 	.byte	W01
 	.byte	N12, As1
@@ -437,19 +437,19 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W18
 	.byte	N06
 	.byte	W06
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	N72, En2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W18
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W03
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	W03
-	.byte	VOL , 74
-	.byte	BEND , 64
+	.byte	VOL, 74
+	.byte	BEND, 64
 	.byte	W06
-	.byte	VOL , 63
+	.byte	VOL, 63
 	.byte	W07
 	.byte	54
 	.byte	W06
@@ -463,23 +463,23 @@ sSong359_Part1: @ 0x088742A1
 	.byte	W06
 	.byte	1
 	.byte	W01
-	.byte	GOTO , 168, 66
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_route101_2_B1
 	.byte	FINE
-	.globl sSong359_Part2
-sSong359_Part2: @ 0x088743C6
-	.byte	KEYSH , 0
-	.byte	LFOS , 28
-	.byte	VOL , 80
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
+
+mus_route101_3: @ 0x088743C6
+	.byte	KEYSH, 0
+	.byte	LFOS, 28
+	.byte	VOL, 80
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
 	.byte	W12
-	.byte	VOICE , 4
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	BEND , 68
-	.byte	N06, Fs3, 52
+mus_route101_3_B1:
+	.byte	VOICE, 4
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	BEND, 68
+	.byte	N06, Fs3, v052
 	.byte	W36
 	.byte	N06
 	.byte	W60
@@ -496,18 +496,20 @@ sSong359_Part2: @ 0x088743C6
 	.byte	W06
 	.byte	N06
 	.byte	W24
+mus_route101_3_000:
 	.byte	W48
-	.byte	N24, En3, 52
+	.byte	N24, En3, v052
 	.byte	W12
-	.byte	VOL , 59
+	.byte	VOL, 59
 	.byte	W05
 	.byte	23
 	.byte	W07
 	.byte	0
 	.byte	W24
 	.byte	PEND
-	.byte	VOL , 80
-	.byte	N03, An3, 52
+mus_route101_3_001:
+	.byte	VOL, 80
+	.byte	N03, An3, v052
 	.byte	W06
 	.byte	Gn3
 	.byte	W06
@@ -539,41 +541,39 @@ sSong359_Part2: @ 0x088743C6
 	.byte	W06
 	.byte	N06
 	.byte	W24
-	.byte	PATT , 237, 67
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 250, 67
-	.byte	W07
-	.byte	GsM2
-	.byte	VOICE , 5
-	.byte	PAN , 15
-	.byte	N06, Bn3, 52
+	.byte	PATT
+	.4byte	mus_route101_3_000
+	.byte	PATT
+	.4byte	mus_route101_3_001
+	.byte	VOICE, 5
+	.byte	PAN, 15
+	.byte	N06, Bn3, v052
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W03
-	.byte	VOICE , 4
+	.byte	VOICE, 4
 	.byte	N21, Gn4
 	.byte	W24
 	.byte	Gn3
 	.byte	W21
-	.byte	VOICE , 5
-	.byte	PAN , 16
+	.byte	VOICE, 5
+	.byte	PAN, 16
 	.byte	N06, An3
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W03
-	.byte	VOICE , 4
+	.byte	VOICE, 4
 	.byte	N21, Dn4
 	.byte	W24
 	.byte	Dn3
 	.byte	W21
 	.byte	W96
-	.byte	VOICE , 81
-	.byte	N06, Dn5, 40
+	.byte	VOICE, 81
+	.byte	N06, Dn5, v040
 	.byte	W12
 	.byte	N06
 	.byte	W12
@@ -585,49 +585,49 @@ sSong359_Part2: @ 0x088743C6
 	.byte	W06
 	.byte	N12, Cs5
 	.byte	W12
-	.byte	VOICE , 82
-	.byte	MOD , 4
+	.byte	VOICE, 82
+	.byte	MOD, 4
 	.byte	N12
 	.byte	W12
 	.byte	N15
 	.byte	W15
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W09
-	.byte	VOICE , 5
-	.byte	PAN , 16
-	.byte	N06, Bn3, 52
+	.byte	VOICE, 5
+	.byte	PAN, 16
+	.byte	N06, Bn3, v052
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W03
-	.byte	VOICE , 4
+	.byte	VOICE, 4
 	.byte	N21, Gn4
 	.byte	W24
 	.byte	Bn4
 	.byte	W21
-	.byte	VOICE , 5
-	.byte	PAN , 16
+	.byte	VOICE, 5
+	.byte	PAN, 16
 	.byte	N06, An3
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W03
-	.byte	VOICE , 4
+	.byte	VOICE, 4
 	.byte	N21, Dn4
 	.byte	W24
 	.byte	Fs4
 	.byte	W21
-	.byte	VOICE , 81
+	.byte	VOICE, 81
 	.byte	N12, Fn4
 	.byte	W12
-	.byte	VOICE , 82
+	.byte	VOICE, 82
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 81
+	.byte	VOICE, 81
 	.byte	N12, En4
 	.byte	W12
 	.byte	N24, Dn4
@@ -638,48 +638,48 @@ sSong359_Part2: @ 0x088743C6
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	VOICE , 82
+	.byte	VOICE, 82
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	58
 	.byte	N18
 	.byte	W07
-	.byte	VOL , 47
+	.byte	VOL, 47
 	.byte	W06
 	.byte	37
 	.byte	W05
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W01
-	.byte	VOL , 27
+	.byte	VOL, 27
 	.byte	W07
 	.byte	16
 	.byte	W06
 	.byte	6
 	.byte	W04
-	.byte	GOTO , 210, 67
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_route101_3_B1
 	.byte	FINE
-	.globl sSong359_Part3
-sSong359_Part3: @ 0x088744D7
-	.byte	KEYSH , 0
-	.byte	VOL , 80
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
+
+mus_route101_4: @ 0x088744D7
+	.byte	KEYSH, 0
+	.byte	VOL, 80
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
 	.byte	W12
-	.byte	VOICE , 5
-	.byte	PAN , 16
-	.byte	N06, An3, 52
+mus_route101_4_B1:
+	.byte	VOICE, 5
+	.byte	PAN, 16
+	.byte	N06, An3, v052
 	.byte	W36
 	.byte	N06
 	.byte	W60
@@ -700,7 +700,8 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	Bn2
 	.byte	W06
-	.byte	N06, Cs3, 52
+mus_route101_4_000:
+	.byte	N06, Cs3, v052
 	.byte	W12
 	.byte	N06
 	.byte	W06
@@ -716,15 +717,16 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	N24, An3
 	.byte	W12
-	.byte	VOL , 59
+	.byte	VOL, 59
 	.byte	W05
 	.byte	23
 	.byte	W07
 	.byte	0
 	.byte	W24
 	.byte	PEND
-	.byte	VOL , 80
-	.byte	N03, Cs4, 52
+mus_route101_4_001:
+	.byte	VOL, 80
+	.byte	N03, Cs4, v052
 	.byte	W06
 	.byte	Bn3
 	.byte	W06
@@ -760,29 +762,27 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	Bn2
 	.byte	W06
-	.byte	PATT , 253, 68
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 24, 69
-	.byte	W07
-	.byte	GsM2
-	.byte	VOICE , 8
-	.byte	PAN , 64
-	.byte	N06, Gn3, 52
+	.byte	PATT
+	.4byte	mus_route101_4_000
+	.byte	PATT
+	.4byte	mus_route101_4_001
+	.byte	VOICE, 8
+	.byte	PAN, 64
+	.byte	N06, Gn3, v052
 	.byte	W06
 	.byte	Gn2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	Bn2
 	.byte	W06
-	.byte	VOICE , 8
+	.byte	VOICE, 8
 	.byte	N06, Gn3
 	.byte	W06
 	.byte	Gn2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	Bn2
@@ -803,22 +803,23 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	Gn4
 	.byte	W06
-	.byte	VOICE , 8
-	.byte	N06, Fs3, 52
+mus_route101_4_002:
+	.byte	VOICE, 8
+	.byte	N06, Fs3, v052
 	.byte	W06
 	.byte	Fs2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	An2
 	.byte	W06
-	.byte	VOICE , 8
+	.byte	VOICE, 8
 	.byte	N06, Fs3
 	.byte	W06
 	.byte	Fs2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	An2
@@ -898,22 +899,22 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W12
 	.byte	An3
 	.byte	W12
-	.byte	VOICE , 8
+	.byte	VOICE, 8
 	.byte	N06, Gn3
 	.byte	W06
 	.byte	Gn2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	Bn2
 	.byte	W06
-	.byte	VOICE , 8
+	.byte	VOICE, 8
 	.byte	N06, Gn3
 	.byte	W06
 	.byte	Gn2
 	.byte	W06
-	.byte	VOICE , 6
+	.byte	VOICE, 6
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	Bn2
@@ -934,12 +935,11 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	Gn4
 	.byte	W06
-	.byte	PATT , 122, 69
-	.byte	W07
-	.byte	GsM2
-	.byte	VOICE , 5
-	.byte	PAN , 16
-	.byte	N06, As3, 60
+	.byte	PATT
+	.4byte	mus_route101_4_002
+	.byte	VOICE, 5
+	.byte	PAN, 16
+	.byte	N06, As3, v060
 	.byte	W06
 	.byte	Dn3
 	.byte	W06
@@ -949,29 +949,29 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	N24, Dn4
 	.byte	W15
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W03
 	.byte	52
 	.byte	W03
 	.byte	40
 	.byte	W03
-	.byte	VOICE , 7
-	.byte	PAN , 112
-	.byte	VOL , 80
-	.byte	N12, Fn5, 72
+	.byte	VOICE, 7
+	.byte	PAN, 112
+	.byte	VOL, 80
+	.byte	N12, Fn5, v072
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N12, Fn5, 48
+	.byte	PAN, 64
+	.byte	N12, Fn5, v048
 	.byte	W12
-	.byte	PAN , 16
-	.byte	N12, As5, 72
+	.byte	PAN, 16
+	.byte	N12, As5, v072
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N12, As5, 48
+	.byte	PAN, 64
+	.byte	N12, As5, v048
 	.byte	W12
-	.byte	VOICE , 5
-	.byte	PAN , 16
-	.byte	N06, An3, 60
+	.byte	VOICE, 5
+	.byte	PAN, 16
+	.byte	N06, An3, v060
 	.byte	W06
 	.byte	Cs3
 	.byte	W06
@@ -981,39 +981,39 @@ sSong359_Part3: @ 0x088744D7
 	.byte	W06
 	.byte	N24, An3
 	.byte	W15
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W03
 	.byte	52
 	.byte	W03
 	.byte	40
 	.byte	W03
-	.byte	VOICE , 7
-	.byte	PAN , 112
-	.byte	VOL , 80
+	.byte	VOICE, 7
+	.byte	PAN, 112
+	.byte	VOL, 80
 	.byte	N12, En5
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N12, En5, 44
+	.byte	PAN, 64
+	.byte	N12, En5, v044
 	.byte	W12
-	.byte	PAN , 16
-	.byte	N12, An5, 60
+	.byte	PAN, 16
+	.byte	N12, An5, v060
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N12, An5, 44
+	.byte	PAN, 64
+	.byte	N12, An5, v044
 	.byte	W12
-	.byte	GOTO , 225, 68
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_route101_4_B1
 	.byte	FINE
-	.globl sSong359_Part4
-sSong359_Part4: @ 0x08874681
-	.byte	KEYSH , 0
-	.byte	VOL , 80
+
+mus_route101_5: @ 0x08874681
+	.byte	KEYSH, 0
+	.byte	VOL, 80
 	.byte	W12
-	.byte	VOICE , 24
-	.byte	VOL , 80
-	.byte	PAN , 96
-	.byte	N06, Dn3, 48
+mus_route101_5_B1:
+	.byte	VOICE, 24
+	.byte	VOL, 80
+	.byte	PAN, 96
+	.byte	N06, Dn3, v048
 	.byte	W12
 	.byte	An2
 	.byte	W24
@@ -1023,9 +1023,10 @@ sSong359_Part4: @ 0x08874681
 	.byte	W06
 	.byte	Fs2
 	.byte	W24
-	.byte	N24, Dn3, 60
+	.byte	N24, Dn3, v060
 	.byte	W24
-	.byte	N06, En3, 48
+mus_route101_5_000:
+	.byte	N06, En3, v048
 	.byte	W12
 	.byte	Bn2
 	.byte	W24
@@ -1035,10 +1036,11 @@ sSong359_Part4: @ 0x08874681
 	.byte	W06
 	.byte	Gn2
 	.byte	W24
-	.byte	N24, En3, 60
+	.byte	N24, En3, v060
 	.byte	W24
 	.byte	PEND
-	.byte	N03, An2, 56
+mus_route101_5_001:
+	.byte	N03, An2, v056
 	.byte	W03
 	.byte	Cs3
 	.byte	W03
@@ -1053,19 +1055,20 @@ sSong359_Part4: @ 0x08874681
 	.byte	W44
 	.byte	W01
 	.byte	PEND
-	.byte	N03, An3, 56
+mus_route101_5_002:
+	.byte	N03, An3, v056
 	.byte	W03
 	.byte	N44, Cs4
 	.byte	W44
 	.byte	W01
-	.byte	N12, An2, 84
+	.byte	N12, An2, v084
 	.byte	W24
-	.byte	N06, En3, 56
+	.byte	N06, En3, v056
 	.byte	W12
 	.byte	N12, An2
 	.byte	W12
 	.byte	PEND
-	.byte	N06, Dn3, 48
+	.byte	N06, Dn3, v048
 	.byte	W12
 	.byte	An2
 	.byte	W24
@@ -1075,42 +1078,39 @@ sSong359_Part4: @ 0x08874681
 	.byte	W06
 	.byte	Fs2
 	.byte	W24
-	.byte	N24, Dn3, 60
+	.byte	N24, Dn3, v060
 	.byte	W24
-	.byte	PATT , 156, 70
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 173, 70
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 193, 70
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_route101_5_000
+	.byte	PATT
+	.4byte	mus_route101_5_001
+	.byte	PATT
+	.4byte	mus_route101_5_002
 	.byte	W48
-	.byte	VOICE , 24
-	.byte	N03, Dn4, 44
+	.byte	VOICE, 24
+	.byte	N03, Dn4, v044
 	.byte	W03
-	.byte	N21, Bn4, 52
+	.byte	N21, Bn4, v052
 	.byte	W21
-	.byte	N03, Dn3, 44
+	.byte	N03, Dn3, v044
 	.byte	W03
-	.byte	N21, Bn3, 52
+	.byte	N21, Bn3, v052
 	.byte	W21
 	.byte	W48
-	.byte	N03, An3, 44
+	.byte	N03, An3, v044
 	.byte	W03
-	.byte	N21, Fs4, 52
+	.byte	N21, Fs4, v052
 	.byte	W21
-	.byte	N03, An2, 44
+	.byte	N03, An2, v044
 	.byte	W03
-	.byte	N21, Fs3, 52
+	.byte	N21, Fs3, v052
 	.byte	W21
-	.byte	VOICE , 48
-	.byte	VOL , 79
-	.byte	PAN , 64
-	.byte	N96, Bn2, 108
+	.byte	VOICE, 48
+	.byte	VOL, 79
+	.byte	PAN, 64
+	.byte	N96, Bn2, v108
 	.byte	W06
-	.byte	VOL , 64
+	.byte	VOL, 64
 	.byte	W06
 	.byte	49
 	.byte	W06
@@ -1150,7 +1150,7 @@ sSong359_Part4: @ 0x08874681
 	.byte	W12
 	.byte	N48, Cs3
 	.byte	W24
-	.byte	VOL , 73
+	.byte	VOL, 73
 	.byte	W06
 	.byte	66
 	.byte	W06
@@ -1159,32 +1159,32 @@ sSong359_Part4: @ 0x08874681
 	.byte	43
 	.byte	W06
 	.byte	W48
-	.byte	VOICE , 24
-	.byte	PAN , 96
-	.byte	VOL , 80
-	.byte	N03, Dn4, 44
+	.byte	VOICE, 24
+	.byte	PAN, 96
+	.byte	VOL, 80
+	.byte	N03, Dn4, v044
 	.byte	W03
-	.byte	N21, Bn4, 52
+	.byte	N21, Bn4, v052
 	.byte	W21
-	.byte	N03, Gn4, 44
+	.byte	N03, Gn4, v044
 	.byte	W03
-	.byte	N21, Dn5, 52
+	.byte	N21, Dn5, v052
 	.byte	W21
 	.byte	W48
-	.byte	N03, An3, 44
+	.byte	N03, An3, v044
 	.byte	W03
-	.byte	N21, Fs4, 52
+	.byte	N21, Fs4, v052
 	.byte	W21
-	.byte	N03, Dn4, 44
+	.byte	N03, Dn4, v044
 	.byte	W03
-	.byte	N21, An4, 52
+	.byte	N21, An4, v052
 	.byte	W21
-	.byte	VOICE , 48
-	.byte	VOL , 79
-	.byte	PAN , 64
-	.byte	N96, As2, 108
+	.byte	VOICE, 48
+	.byte	VOL, 79
+	.byte	PAN, 64
+	.byte	N96, As2, v108
 	.byte	W06
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	69
 	.byte	W07
@@ -1217,7 +1217,7 @@ sSong359_Part4: @ 0x08874681
 	.byte	72
 	.byte	N96, An2
 	.byte	W06
-	.byte	VOL , 63
+	.byte	VOL, 63
 	.byte	W06
 	.byte	54
 	.byte	W06
@@ -1247,38 +1247,40 @@ sSong359_Part4: @ 0x08874681
 	.byte	W06
 	.byte	13
 	.byte	W08
-	.byte	GOTO , 134, 70
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_route101_5_B1
 	.byte	FINE
-	.globl sSong359_Part5
-sSong359_Part5: @ 0x088747D0
-	.byte	KEYSH , 0
-	.byte	LFOS , 28
-	.byte	VOL , 80
+
+mus_route101_6: @ 0x088747D0
+	.byte	KEYSH, 0
+	.byte	LFOS, 28
+	.byte	VOL, 80
 	.byte	W12
-	.byte	VOICE , 74
-	.byte	PAN , 64
+mus_route101_6_B1:
+	.byte	VOICE, 74
+	.byte	PAN, 64
 	.byte	W96
 	.byte	W96
-	.byte	N48, Cs5, 32
+mus_route101_6_000:
+	.byte	N48, Cs5, v032
 	.byte	W24
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W12
-	.byte	MOD , 0
-	.byte	VOL , 80
+	.byte	MOD, 0
+	.byte	VOL, 80
 	.byte	N48, Dn5
 	.byte	W24
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W12
 	.byte	PEND
-	.byte	MOD , 0
-	.byte	VOL , 80
-	.byte	N03, Cs5, 32
+mus_route101_6_001:
+	.byte	MOD, 0
+	.byte	VOL, 80
+	.byte	N03, Cs5, v032
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
@@ -1293,15 +1295,13 @@ sSong359_Part5: @ 0x088747D0
 	.byte	PEND
 	.byte	W96
 	.byte	W96
-	.byte	PATT , 221, 71
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 245, 71
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_route101_6_000
+	.byte	PATT
+	.4byte	mus_route101_6_001
 	.byte	W96
 	.byte	W48
-	.byte	N06, Dn5, 32
+	.byte	N06, Dn5, v032
 	.byte	W12
 	.byte	N06
 	.byte	W12
@@ -1313,7 +1313,7 @@ sSong359_Part5: @ 0x088747D0
 	.byte	W06
 	.byte	N48, Gn5
 	.byte	W24
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W24
 	.byte	0
 	.byte	N24, En5
@@ -1332,7 +1332,7 @@ sSong359_Part5: @ 0x088747D0
 	.byte	W06
 	.byte	N36, En5
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W24
 	.byte	W03
 	.byte	0
@@ -1341,14 +1341,14 @@ sSong359_Part5: @ 0x088747D0
 	.byte	W96
 	.byte	N36, As5
 	.byte	W18
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W18
 	.byte	0
 	.byte	N12, An5
 	.byte	W12
 	.byte	N24, Gn5
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N12, Fn5
@@ -1357,21 +1357,21 @@ sSong359_Part5: @ 0x088747D0
 	.byte	W12
 	.byte	N78, An5
 	.byte	W24
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W54
 	.byte	0
 	.byte	W18
-	.byte	GOTO , 215, 71
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_route101_6_B1
 	.byte	FINE
-	.globl sSong359_Part6
-sSong359_Part6: @ 0x08874869
-	.byte	KEYSH , 0
-	.byte	VOL , 68
+
+mus_route101_7: @ 0x08874869
+	.byte	KEYSH, 0
+	.byte	VOL, 68
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	PAN , 64
+mus_route101_7_B1:
+	.byte	VOICE, 127
+	.byte	PAN, 64
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1380,54 +1380,53 @@ sSong359_Part6: @ 0x08874869
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N06, Gs4, 40
+mus_route101_7_000:
+	.byte	N06, Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
-	.byte	W06
-	.byte	N06
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	N06
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v032
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v040
+	.byte	W06
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 122, 72
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 122, 72
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, Gs4, 40
+	.byte	PATT
+	.4byte	mus_route101_7_000
+	.byte	PATT
+	.4byte	mus_route101_7_000
+	.byte	N06, Gs4, v040
 	.byte	W12
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W12
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W12
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W12
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W24
 	.byte	N06
 	.byte	W06
@@ -1437,136 +1436,133 @@ sSong359_Part6: @ 0x08874869
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	PATT , 122, 72
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 122, 72
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, Gs4, 40
+	.byte	PATT
+	.4byte	mus_route101_7_000
+	.byte	PATT
+	.4byte	mus_route101_7_000
+	.byte	N06, Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W36
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W06
-	.byte	Gs4, 32
-	.byte	W06
-	.byte	N06
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	N06
+	.byte	W06
+	.byte	Gs4, v040
 	.byte	W36
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Gs4, 40
+	.byte	Gs4, v040
 	.byte	W24
-	.byte	GOTO , 110, 72
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_route101_7_B1
 	.byte	FINE
-	.globl sSong359_Part7
-sSong359_Part7: @ 0x0887490E
-	.byte	KEYSH , 0
-	.byte	VOL , 80
+
+mus_route101_8: @ 0x0887490E
+	.byte	KEYSH, 0
+	.byte	VOL, 80
 	.byte	W12
-	.byte	VOICE , 0
-	.byte	PAN , 64
-	.byte	N06, En3, 60
+mus_route101_8_B1:
+	.byte	VOICE, 0
+	.byte	PAN, 64
+	.byte	N06, En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W18
-	.byte	Dn3, 68
+	.byte	Dn3, v068
 	.byte	W06
-	.byte	En3, 60
+	.byte	En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W12
-	.byte	Dn3, 68
+	.byte	Dn3, v068
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	N06, En3, 60
+mus_route101_8_000:
+	.byte	N06, En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W24
-	.byte	En3, 60
+	.byte	En3, v060
 	.byte	W12
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N06
 	.byte	W12
-	.byte	Dn3, 68
+	.byte	Dn3, v068
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	PEND
-	.byte	N06, En3, 60
+mus_route101_8_001:
+	.byte	N06, En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W18
-	.byte	Dn3, 68
+	.byte	Dn3, v068
 	.byte	W06
-	.byte	En3, 60
+	.byte	En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W12
-	.byte	Dn3, 68
+	.byte	Dn3, v068
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 44, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 67, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 44, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 67, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, En3, 60
+	.byte	PATT
+	.4byte	mus_route101_8_000
+	.byte	PATT
+	.4byte	mus_route101_8_001
+	.byte	PATT
+	.4byte	mus_route101_8_000
+	.byte	PATT
+	.4byte	mus_route101_8_001
+	.byte	N06, En3, v060
 	.byte	W24
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W24
-	.byte	En3, 60
+	.byte	En3, v060
 	.byte	W12
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N06
 	.byte	W12
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	N06, Cn1, 112
+mus_route101_8_002:
+	.byte	N06, Cn1, v112
 	.byte	W24
 	.byte	N12, Dn1
 	.byte	W12
@@ -1593,14 +1589,14 @@ sSong359_Part7: @ 0x0887490E
 	.byte	W06
 	.byte	N12, Dn1
 	.byte	W09
-	.byte	BEND , 125
+	.byte	BEND, 125
 	.byte	W03
 	.byte	N06, Cn1
 	.byte	W12
-	.byte	PATT , 131, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, Cn1, 112
+	.byte	PATT
+	.4byte	mus_route101_8_002
+mus_route101_8_003:
+	.byte	N06, Cn1, v112
 	.byte	W24
 	.byte	N12, Dn1
 	.byte	W12
@@ -1615,60 +1611,58 @@ sSong359_Part7: @ 0x0887490E
 	.byte	N06, Cn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 131, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 178, 73
-	.byte	W07
-	.byte	GsM2
-	.byte	N06, Cn1, 112
+	.byte	PATT
+	.4byte	mus_route101_8_002
+	.byte	PATT
+	.4byte	mus_route101_8_003
+	.byte	N06, Cn1, v112
 	.byte	W18
 	.byte	N06
 	.byte	W06
 	.byte	N12, Dn1
 	.byte	W12
-	.byte	PAN , 112
-	.byte	N06, Fs2, 64
+	.byte	PAN, 112
+	.byte	N06, Fs2, v064
 	.byte	W06
-	.byte	Fs2, 40
+	.byte	Fs2, v040
 	.byte	W06
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N06, Cn1, 112
+	.byte	PAN, 64
+	.byte	N06, Cn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N12, Dn1
 	.byte	W12
-	.byte	PAN , 111
-	.byte	N06, Fs2, 64
+	.byte	PAN, 111
+	.byte	N06, Fs2, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N06, Cn1, 112
+	.byte	PAN, 64
+	.byte	N06, Cn1, v112
 	.byte	W18
 	.byte	N06
 	.byte	W06
 	.byte	N12, Dn1
 	.byte	W12
-	.byte	PAN , 112
-	.byte	N06, Fs2, 64
+	.byte	PAN, 112
+	.byte	N06, Fs2, v064
 	.byte	W06
-	.byte	Fs2, 40
+	.byte	Fs2, v040
 	.byte	W06
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N06, Cn1, 112
+	.byte	PAN, 64
+	.byte	N06, Cn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
 	.byte	N12, Dn1
 	.byte	W24
-	.byte	GOTO , 19, 73
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_route101_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_route101
 mus_route101: @ 0x08874A20

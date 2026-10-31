@@ -1,23 +1,22 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong389_Part0
-sSong389_Part0: @ 0x08881838
-	.byte	KEYSH , 0
+	.section .rodata
+
+mus_slots_jackpot_1: @ 0x08881838
+	.byte	KEYSH, 0
 	.byte	W12
-	.byte	VOICE , 48
-	.byte	VOL , 90
-	.byte	PAN , 64
-	.byte	N08, Gn3, 40
+	.byte	VOICE, 48
+	.byte	VOL, 90
+	.byte	PAN, 64
+	.byte	N08, Gn3, v040
 	.byte	W08
-	.byte	Bn3, 52
+	.byte	Bn3, v052
 	.byte	W08
-	.byte	Dn4, 60
+	.byte	Dn4, v060
 	.byte	W08
-	.byte	TEMPO , 72
-	.byte	VOICE , 56
-	.byte	N04, Gn3, 116
+	.byte	TEMPO, 72
+	.byte	VOICE, 56
+	.byte	N04, Gn3, v116
 	.byte	W08
 	.byte	Bn3
 	.byte	W08
@@ -25,9 +24,9 @@ sSong389_Part0: @ 0x08881838
 	.byte	W08
 	.byte	N44, Dn4
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W04
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W04
 	.byte	81
 	.byte	W04
@@ -35,9 +34,9 @@ sSong389_Part0: @ 0x08881838
 	.byte	W04
 	.byte	49
 	.byte	W04
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W04
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N05, Bn3
 	.byte	W08
 	.byte	Dn4
@@ -52,7 +51,7 @@ sSong389_Part0: @ 0x08881838
 	.byte	W08
 	.byte	N48, Bn4
 	.byte	W03
-	.byte	VOL , 82
+	.byte	VOL, 82
 	.byte	W03
 	.byte	79
 	.byte	W03
@@ -60,9 +59,9 @@ sSong389_Part0: @ 0x08881838
 	.byte	W06
 	.byte	72
 	.byte	W01
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W05
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W06
 	.byte	82
 	.byte	W06
@@ -70,25 +69,25 @@ sSong389_Part0: @ 0x08881838
 	.byte	W06
 	.byte	90
 	.byte	W09
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N12
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part1
-sSong389_Part1: @ 0x08881896
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_2: @ 0x08881896
+	.byte	KEYSH, 0
 	.byte	W12
-	.byte	VOICE , 48
-	.byte	VOL , 90
-	.byte	PAN , 74
+	.byte	VOICE, 48
+	.byte	VOL, 90
+	.byte	PAN, 74
 	.byte	W04
-	.byte	N08, An3, 44
+	.byte	N08, An3, v044
 	.byte	W08
-	.byte	Cn4, 56
+	.byte	Cn4, v056
 	.byte	W08
-	.byte	N04, Fs4, 64
+	.byte	N04, Fs4, v064
 	.byte	W04
-	.byte	N08, Gn4, 60
+	.byte	N08, Gn4, v060
 	.byte	W08
 	.byte	Bn4
 	.byte	W08
@@ -115,7 +114,7 @@ sSong389_Part1: @ 0x08881896
 	.byte	W08
 	.byte	N48, Gn5
 	.byte	W03
-	.byte	VOL , 82
+	.byte	VOL, 82
 	.byte	W03
 	.byte	79
 	.byte	W03
@@ -134,15 +133,15 @@ sSong389_Part1: @ 0x08881896
 	.byte	N12
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part2
-sSong389_Part2: @ 0x088818DD
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_3: @ 0x088818DD
+	.byte	KEYSH, 0
 	.byte	W12
 	.byte	W24
-	.byte	VOICE , 47
-	.byte	VOL , 90
-	.byte	PAN , 64
-	.byte	N08, Gn2, 127
+	.byte	VOICE, 47
+	.byte	VOL, 90
+	.byte	PAN, 64
+	.byte	N08, Gn2, v127
 	.byte	W08
 	.byte	N16, Bn1
 	.byte	W16
@@ -162,42 +161,42 @@ sSong389_Part2: @ 0x088818DD
 	.byte	W08
 	.byte	N04, Gn2
 	.byte	W04
-	.byte	Dn2, 92
+	.byte	Dn2, v092
 	.byte	W04
-	.byte	Dn2, 96
-	.byte	W04
-	.byte	N04
-	.byte	W04
-	.byte	Dn2, 100
-	.byte	W04
-	.byte	Dn2, 104
-	.byte	W04
-	.byte	Dn2, 108
-	.byte	W04
-	.byte	Dn2, 112
-	.byte	W04
-	.byte	Dn2, 116
+	.byte	Dn2, v096
 	.byte	W04
 	.byte	N04
 	.byte	W04
-	.byte	Dn2, 120
+	.byte	Dn2, v100
 	.byte	W04
-	.byte	Dn2, 124
+	.byte	Dn2, v104
 	.byte	W04
-	.byte	N24, Gn2, 127
+	.byte	Dn2, v108
+	.byte	W04
+	.byte	Dn2, v112
+	.byte	W04
+	.byte	Dn2, v116
+	.byte	W04
+	.byte	N04
+	.byte	W04
+	.byte	Dn2, v120
+	.byte	W04
+	.byte	Dn2, v124
+	.byte	W04
+	.byte	N24, Gn2, v127
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part3
-sSong389_Part3: @ 0x08881927
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_4: @ 0x08881927
+	.byte	KEYSH, 0
 	.byte	W12
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
 	.byte	W24
-	.byte	VOICE , 82
-	.byte	VOL , 90
-	.byte	PAN , 16
-	.byte	N04, Dn3, 52
+	.byte	VOICE, 82
+	.byte	VOL, 90
+	.byte	PAN, 16
+	.byte	N04, Dn3, v052
 	.byte	W08
 	.byte	Gn3
 	.byte	W08
@@ -205,9 +204,9 @@ sSong389_Part3: @ 0x08881927
 	.byte	W08
 	.byte	N68, Bn3
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W04
-	.byte	VOL , 87
+	.byte	VOL, 87
 	.byte	W08
 	.byte	75
 	.byte	W09
@@ -221,9 +220,9 @@ sSong389_Part3: @ 0x08881927
 	.byte	W03
 	.byte	9
 	.byte	W02
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W04
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N04, Gn3
 	.byte	W08
 	.byte	En4
@@ -232,23 +231,23 @@ sSong389_Part3: @ 0x08881927
 	.byte	W08
 	.byte	N48, Dn4
 	.byte	W16
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W32
 	.byte	0
 	.byte	N12
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part4
-sSong389_Part4: @ 0x08881969
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_5: @ 0x08881969
+	.byte	KEYSH, 0
 	.byte	W12
-	.byte	XCMD , 8 , 10
+	.byte	XCMD, xIECV, 10
 	.byte	W24
-	.byte	VOICE , 83
-	.byte	VOL , 90
-	.byte	PAN , 111
-	.byte	BEND , 64
-	.byte	N04, Bn2, 52
+	.byte	VOICE, 83
+	.byte	VOL, 90
+	.byte	PAN, 111
+	.byte	BEND, 64
+	.byte	N04, Bn2, v052
 	.byte	W08
 	.byte	Dn3
 	.byte	W08
@@ -256,9 +255,9 @@ sSong389_Part4: @ 0x08881969
 	.byte	W08
 	.byte	N68, Gn3
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W04
-	.byte	VOL , 87
+	.byte	VOL, 87
 	.byte	W08
 	.byte	75
 	.byte	W09
@@ -272,9 +271,9 @@ sSong389_Part4: @ 0x08881969
 	.byte	W03
 	.byte	9
 	.byte	W02
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W04
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N04, En3
 	.byte	W08
 	.byte	Cn4
@@ -283,21 +282,21 @@ sSong389_Part4: @ 0x08881969
 	.byte	W08
 	.byte	N48, Bn3
 	.byte	W16
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W32
 	.byte	0
 	.byte	N12
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part5
-sSong389_Part5: @ 0x088819AB
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_6: @ 0x088819AB
+	.byte	KEYSH, 0
 	.byte	W12
 	.byte	W24
-	.byte	VOICE , 88
-	.byte	VOL , 90
+	.byte	VOICE, 88
+	.byte	VOL, 90
 	.byte	W24
-	.byte	N24, Gn1, 80
+	.byte	N24, Gn1, v080
 	.byte	W32
 	.byte	N04
 	.byte	W08
@@ -322,79 +321,80 @@ sSong389_Part5: @ 0x088819AB
 	.byte	N12, Gn1
 	.byte	W48
 	.byte	FINE
-	.globl sSong389_Part6
-sSong389_Part6: @ 0x088819D2
-	.byte	KEYSH , 0
+
+mus_slots_jackpot_7: @ 0x088819D2
+	.byte	KEYSH, 0
 	.byte	W12
 	.byte	W24
-	.byte	VOICE , 0
-	.byte	VOL , 90
-	.byte	N04, En1, 112
+	.byte	VOICE, 0
+	.byte	VOL, 90
+	.byte	N04, En1, v112
 	.byte	W04
-	.byte	En1, 76
+	.byte	En1, v076
 	.byte	W04
 	.byte	N04
 	.byte	W04
-	.byte	En1, 80
+	.byte	En1, v080
 	.byte	W04
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W04
-	.byte	En1, 88
+	.byte	En1, v088
 	.byte	W04
-	.byte	En1, 112
-	.byte	N72, Bn2, 92
+	.byte	En1, v112
+	.byte	N72, Bn2, v092
 	.byte	W16
-	.byte	N04, En1, 112
+	.byte	N04, En1, v112
 	.byte	W08
 	.byte	N04
 	.byte	W04
-	.byte	En1, 68
+	.byte	En1, v068
 	.byte	W04
-	.byte	En1, 88
+	.byte	En1, v088
 	.byte	W04
-	.byte	En1, 108
+	.byte	En1, v108
 	.byte	W04
-	.byte	En1, 112
+	.byte	En1, v112
 	.byte	W08
 	.byte	N04
 	.byte	W16
 	.byte	N04
 	.byte	W08
-	.byte	En1, 120
+	.byte	En1, v120
 	.byte	W16
-	.byte	En1, 92
+	.byte	En1, v092
 	.byte	W04
 	.byte	N04
 	.byte	W04
-	.byte	En1, 112
-	.byte	N48, Bn2, 92
+	.byte	En1, v112
+	.byte	N48, Bn2, v092
 	.byte	W04
-	.byte	N04, En1, 76
-	.byte	W04
-	.byte	N04
-	.byte	W04
-	.byte	En1, 80
-	.byte	W04
-	.byte	En1, 84
-	.byte	W04
-	.byte	En1, 88
-	.byte	W04
-	.byte	En1, 92
+	.byte	N04, En1, v076
 	.byte	W04
 	.byte	N04
 	.byte	W04
-	.byte	En1, 96
+	.byte	En1, v080
 	.byte	W04
-	.byte	En1, 100
+	.byte	En1, v084
 	.byte	W04
-	.byte	En1, 104
+	.byte	En1, v088
 	.byte	W04
-	.byte	En1, 108
+	.byte	En1, v092
 	.byte	W04
-	.byte	En1, 120
-	.byte	N24, Bn2, 92
+	.byte	N04
+	.byte	W04
+	.byte	En1, v096
+	.byte	W04
+	.byte	En1, v100
+	.byte	W04
+	.byte	En1, v104
+	.byte	W04
+	.byte	En1, v108
+	.byte	W04
+	.byte	En1, v120
+	.byte	N24, Bn2, v092
 	.byte	W48
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_slots_jackpot
 mus_slots_jackpot: @ 0x08881A40

@@ -1,21 +1,20 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong44_Part0
-sSong44_Part0: @ 0x08868CD4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 8
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N01, Cn3, 127
+	.section .rodata
+
+se_unlock_1: @ 0x08868CD4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 8
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N01, Cn3, v127
 	.byte	W02
 	.byte	N02, Gn2
 	.byte	W04
 	.byte	N17, Cn3
 	.byte	W06
-	.byte	VOL , 98
+	.byte	VOL, 98
 	.byte	W01
 	.byte	91
 	.byte	W01
@@ -32,18 +31,19 @@ sSong44_Part0: @ 0x08868CD4
 	.byte	10
 	.byte	W03
 	.byte	FINE
-	.globl sSong44_Part1
-sSong44_Part1: @ 0x08868CFA
-	.byte	VOL , 100
-	.byte	KEYSH , 0
-	.byte	VOICE , 4
-	.byte	N01, Cn3, 64
+
+se_unlock_2: @ 0x08868CFA
+	.byte	VOL, 100
+	.byte	KEYSH, 0
+	.byte	VOICE, 4
+	.byte	N01, Cn3, v064
 	.byte	W02
 	.byte	N02
 	.byte	W04
 	.byte	N02
 	.byte	W18
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_unlock
 se_unlock: @ 0x08868D0C

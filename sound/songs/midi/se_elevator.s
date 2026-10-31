@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong89_Part0
-sSong89_Part0: @ 0x0886983C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 38
-	.byte	BENDR , 2
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	TIE , 78, 80
+	.section .rodata
+
+se_elevator_1: @ 0x0886983C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 38
+	.byte	BENDR, 2
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	TIE, Fs4, v080
 	.byte	W24
 	.byte	W24
 	.byte	W24
@@ -22,12 +21,12 @@ sSong89_Part0: @ 0x0886983C
 	.byte	W24
 	.byte	EOT
 	.byte	FINE
-	.globl sSong89_Part1
-sSong89_Part1: @ 0x08869856
-	.byte	KEYSH , 0
-	.byte	VOICE , 27
-	.byte	VOL , 100
-	.byte	TIE , 65, 32
+
+se_elevator_2: @ 0x08869856
+	.byte	KEYSH, 0
+	.byte	VOICE, 27
+	.byte	VOL, 100
+	.byte	TIE, Fn3, v032
 	.byte	W24
 	.byte	W24
 	.byte	W24
@@ -39,6 +38,7 @@ sSong89_Part1: @ 0x08869856
 	.byte	W24
 	.byte	EOT
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_elevator
 se_elevator: @ 0x0886986C

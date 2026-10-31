@@ -1,19 +1,18 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong464_Part0
-sSong464_Part0: @ 0x088C0610
-	.byte	KEYSH , 0
-	.byte	TEMPO , 60
-	.byte	VOICE , 19
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 79
-	.byte	PAN , 32
-	.byte	TIE , 74, 100
+	.section .rodata
+
+mus_rayquaza_appears_1: @ 0x088C0610
+	.byte	KEYSH, 0
+	.byte	TEMPO, 60
+	.byte	VOICE, 19
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 79
+	.byte	PAN, 32
+	.byte	TIE, Dn4, v100
 	.byte	W60
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
 	.byte	W96
@@ -32,7 +31,7 @@ sSong464_Part0: @ 0x088C0610
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W02
 	.byte	75
 	.byte	W04
@@ -94,15 +93,15 @@ sSong464_Part0: @ 0x088C0610
 	.byte	W10
 	.byte	EOT
 	.byte	FINE
-	.globl sSong464_Part1
-sSong464_Part1: @ 0x088C0675
-	.byte	KEYSH , 0
-	.byte	VOICE , 19
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 100
-	.byte	VOL , 79
-	.byte	N96, Dn3, 100
+
+mus_rayquaza_appears_2: @ 0x088C0675
+	.byte	KEYSH, 0
+	.byte	VOICE, 19
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 100
+	.byte	VOL, 79
+	.byte	N96, Dn3, v100
 	.byte	W96
 	.byte	TIE
 	.byte	W96
@@ -126,7 +125,7 @@ sSong464_Part1: @ 0x088C0675
 	.byte	EOT
 	.byte	TIE
 	.byte	W96
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W02
 	.byte	75
 	.byte	W04
@@ -188,27 +187,27 @@ sSong464_Part1: @ 0x088C0675
 	.byte	W10
 	.byte	EOT
 	.byte	FINE
-	.globl sSong464_Part2
-sSong464_Part2: @ 0x088C06DA
-	.byte	KEYSH , 0
-	.byte	VOICE , 20
-	.byte	BENDR , 12
-	.byte	LFOS , 38
-	.byte	PAN , 70
-	.byte	VOL , 90
+
+mus_rayquaza_appears_3: @ 0x088C06DA
+	.byte	KEYSH, 0
+	.byte	VOICE, 20
+	.byte	BENDR, 12
+	.byte	LFOS, 38
+	.byte	PAN, 70
+	.byte	VOL, 90
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N12, Dn3, 96
+	.byte	N12, Dn3, v096
 	.byte	W12
 	.byte	N84, En3
 	.byte	W12
-	.byte	VOL , 79
-	.byte	MOD , 1
+	.byte	VOL, 79
+	.byte	MOD, 1
 	.byte	W72
-	.byte	VOL , 90
-	.byte	MOD , 0
+	.byte	VOL, 90
+	.byte	MOD, 0
 	.byte	N12, Fn3
 	.byte	W12
 	.byte	En3
@@ -221,15 +220,15 @@ sSong464_Part2: @ 0x088C06DA
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
-	.byte	TIE , 64
+	.byte	TIE, En3
 	.byte	W12
-	.byte	VOL , 79
-	.byte	MOD , 1
+	.byte	VOL, 79
+	.byte	MOD, 1
 	.byte	W12
 	.byte	W96
 	.byte	EOT
-	.byte	VOL , 90
-	.byte	MOD , 0
+	.byte	VOL, 90
+	.byte	MOD, 0
 	.byte	N12, Fn3
 	.byte	W12
 	.byte	En3
@@ -244,13 +243,13 @@ sSong464_Part2: @ 0x088C06DA
 	.byte	W12
 	.byte	N24, An3
 	.byte	W12
-	.byte	VOL , 79
-	.byte	MOD , 1
+	.byte	VOL, 79
+	.byte	MOD, 1
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 90
-	.byte	MOD , 0
+	.byte	VOL, 90
+	.byte	MOD, 0
 	.byte	N12, As3
 	.byte	W12
 	.byte	An3
@@ -277,15 +276,15 @@ sSong464_Part2: @ 0x088C06DA
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
-	.byte	TIE , 64
+	.byte	TIE, En3
 	.byte	W12
-	.byte	VOL , 79
-	.byte	MOD , 1
+	.byte	VOL, 79
+	.byte	MOD, 1
 	.byte	W12
 	.byte	W96
 	.byte	EOT
-	.byte	MOD , 0
-	.byte	VOL , 90
+	.byte	MOD, 0
+	.byte	VOL, 90
 	.byte	N12, Fn3
 	.byte	W12
 	.byte	En3
@@ -298,12 +297,12 @@ sSong464_Part2: @ 0x088C06DA
 	.byte	W12
 	.byte	En3
 	.byte	W12
-	.byte	TIE , 62
+	.byte	TIE, Dn3
 	.byte	W12
-	.byte	VOL , 79
-	.byte	MOD , 1
+	.byte	VOL, 79
+	.byte	MOD, 1
 	.byte	W12
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W02
 	.byte	75
 	.byte	W04
@@ -364,98 +363,98 @@ sSong464_Part2: @ 0x088C06DA
 	.byte	1
 	.byte	W10
 	.byte	EOT
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	FINE
-	.globl sSong464_Part3
-sSong464_Part3: @ 0x088C07AF
-	.byte	KEYSH , 0
-	.byte	VOICE , 19
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 80
-	.byte	VOL , 90
-	.byte	N96, Gn2, 120
+
+mus_rayquaza_appears_4: @ 0x088C07AF
+	.byte	KEYSH, 0
+	.byte	VOICE, 19
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 80
+	.byte	VOL, 90
+	.byte	N96, Gn2, v120
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
-	.byte	MOD , 0
-	.byte	VOL , 90
-	.byte	N96, An2, 120
+mus_rayquaza_appears_4_000:
+	.byte	MOD, 0
+	.byte	VOL, 90
+	.byte	N96, An2, v120
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W84
 	.byte	PEND
 	.byte	90
 	.byte	N96, As2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N84, Gn2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W36
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
 	.byte	W12
-	.byte	VOL , 90
-	.byte	N96, Gn2, 120
+mus_rayquaza_appears_4_001:
+	.byte	VOL, 90
+	.byte	N96, Gn2, v120
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	PEND
-	.byte	PATT , 197, 7
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_4_000
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_4_001
+	.byte	MOD, 0
+	.byte	VOL, 90
+	.byte	N96, An2, v120
 	.byte	W12
-	.byte	8
-	.byte	PATT , 233, 7
-	.byte	W12
-	.byte	8
-	.byte	MOD , 0
-	.byte	VOL , 90
-	.byte	N96, An2, 120
-	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N96, Gn2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W84
 	.byte	90
 	.byte	N96, An2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	N96, Gn2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
 	.byte	0
-	.byte	VOL , 90
-	.byte	TIE , 50
+	.byte	VOL, 90
+	.byte	TIE, Dn2
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W36
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W02
 	.byte	75
 	.byte	W04
@@ -517,220 +516,214 @@ sSong464_Part3: @ 0x088C07AF
 	.byte	W10
 	.byte	EOT
 	.byte	FINE
-	.globl sSong464_Part4
-sSong464_Part4: @ 0x088C0878
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 55
-	.byte	BEND , 65
-	.byte	N09, Dn1, 64
+
+mus_rayquaza_appears_5: @ 0x088C0878
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 55
+	.byte	BEND, 65
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 52
+	.byte	PAN, 2
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 64
+	.byte	PAN, 127
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 52
+	.byte	PAN, 127
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 64
+	.byte	PAN, 2
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 64
+mus_rayquaza_appears_5_000:
+	.byte	PAN, 64
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 52
+	.byte	PAN, 2
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 64
+	.byte	PAN, 127
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 52
+	.byte	PAN, 127
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 64
+	.byte	PAN, 2
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 177, 8
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_5_000
+	.byte	PAN, 64
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	GsM2
-	.byte	PAN , 64
-	.byte	N09, Dn1, 64
+	.byte	PAN, 2
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 52
+	.byte	PAN, 127
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 64
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	PAN, 127
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 52
+	.byte	PAN, 2
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 64
-	.byte	W12
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W12
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PATT , 177, 8
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_5_000
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_5_000
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_5_000
+	.byte	PAN, 64
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	8
-	.byte	PATT , 177, 8
+	.byte	PAN, 2
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	8
-	.byte	PATT , 177, 8
+	.byte	PAN, 127
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	8
-	.byte	PAN , 64
-	.byte	N09, Dn1, 64
+	.byte	PAN, 64
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 2
-	.byte	N09, Dn1, 52
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 64
+	.byte	PAN, 127
+	.byte	N09, Dn1, v052
 	.byte	W12
-	.byte	PAN , 64
-	.byte	N09, Dn1, 52
+	.byte	PAN, 2
+	.byte	N21, Dn1, v064
 	.byte	W12
-	.byte	Dn1, 64
-	.byte	W12
-	.byte	PAN , 127
-	.byte	N09, Dn1, 52
-	.byte	W12
-	.byte	PAN , 2
-	.byte	N21, Dn1, 64
-	.byte	W12
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W12
 	.byte	W96
 	.byte	FINE
-	.globl sSong464_Part5
-sSong464_Part5: @ 0x088C094D
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 79
-	.byte	N09, Dn1, 64
+
+mus_rayquaza_appears_6: @ 0x088C094D
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 79
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	N09, Dn1, 64
+mus_rayquaza_appears_6_000:
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 114, 9
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_6_000
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	GsM2
-	.byte	N09, Dn1, 64
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 52
-	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W24
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PATT , 114, 9
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_6_000
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_6_000
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_6_000
+	.byte	N09, Dn1, v064
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 114, 9
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 114, 9
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	GsM2
-	.byte	N09, Dn1, 64
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 52
+	.byte	Dn1, v064
 	.byte	W12
-	.byte	Dn1, 64
+	.byte	Dn1, v052
 	.byte	W12
-	.byte	Dn1, 52
-	.byte	W12
-	.byte	Dn1, 64
-	.byte	W12
-	.byte	Dn1, 52
-	.byte	W12
-	.byte	N21, Dn1, 64
+	.byte	N21, Dn1, v064
 	.byte	W24
 	.byte	W96
 	.byte	FINE
-	.globl sSong464_Part6
-sSong464_Part6: @ 0x088C09D3
-	.byte	KEYSH , 0
-	.byte	VOICE , 82
-	.byte	VOL , 56
-	.byte	PAN , 64
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BEND , 64
-	.byte	TIE , 62, 100
+
+mus_rayquaza_appears_7: @ 0x088C09D3
+	.byte	KEYSH, 0
+	.byte	VOICE, 82
+	.byte	VOL, 56
+	.byte	PAN, 64
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BEND, 64
+	.byte	TIE, Dn3, v100
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -741,7 +734,8 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	W12
 	.byte	N84, En4
 	.byte	W84
-	.byte	N12, Fn4, 100
+mus_rayquaza_appears_7_000:
+	.byte	N12, Fn4, v100
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -753,7 +747,7 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
-	.byte	TIE , 76
+	.byte	TIE, En4
 	.byte	W24
 	.byte	PEND
 	.byte	W96
@@ -788,12 +782,11 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	PATT , 240, 9
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rayquaza_appears_7_000
 	.byte	W96
-	.byte	EOT , 76
-	.byte	N12, Fn4, 100
+	.byte	EOT, En4
+	.byte	N12, Fn4, v100
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -807,7 +800,7 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	W12
 	.byte	N48, Dn4
 	.byte	W12
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	W12
 	.byte	34
 	.byte	W12
@@ -818,9 +811,10 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	1
 	.byte	W48
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_rayquaza_appears
 mus_rayquaza_appears: @ 0x088C0A4C
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x0861F190  @ tone
-	.4byte sSong464_Part0, sSong464_Part1, sSong464_Part2, sSong464_Part3, sSong464_Part4, sSong464_Part5, sSong464_Part6  @ parts
+	.4byte voicegroup_rayquaza_appears  @ tone
+	.4byte mus_rayquaza_appears_1, mus_rayquaza_appears_2, mus_rayquaza_appears_3, mus_rayquaza_appears_4, mus_rayquaza_appears_5, mus_rayquaza_appears_6, mus_rayquaza_appears_7  @ parts

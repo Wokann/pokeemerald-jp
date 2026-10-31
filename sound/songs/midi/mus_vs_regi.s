@@ -1,15 +1,14 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong479_Part0
-sSong479_Part0: @ 0x088CF9D4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 80
-	.byte	VOICE , 48
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	N08, Cs4, 112
+	.section .rodata
+
+mus_vs_regi_1: @ 0x088CF9D4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 80
+	.byte	VOICE, 48
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	N08, Cs4, v112
 	.byte	W08
 	.byte	Gs3
 	.byte	W08
@@ -83,11 +82,11 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W08
 	.byte	W96
 	.byte	W48
-	.byte	VOICE , 56
-	.byte	PAN , 16
-	.byte	BEND , 62
+	.byte	VOICE, 56
+	.byte	PAN, 16
+	.byte	BEND, 62
 	.byte	W12
-	.byte	N36, Cs4, 20
+	.byte	N36, Cs4, v020
 	.byte	W36
 	.byte	N12, Dn4
 	.byte	W60
@@ -141,10 +140,10 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W18
 	.byte	An3
 	.byte	W66
-	.byte	VOICE , 48
-	.byte	PAN , 54
-	.byte	BEND , 64
-	.byte	TIE , 61, 100
+	.byte	VOICE, 48
+	.byte	PAN, 54
+	.byte	BEND, 64
+	.byte	TIE, Cs3, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -154,7 +153,8 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W08
 	.byte	N96, Bn3
 	.byte	W96
-	.byte	N64, An3, 100
+mus_vs_regi_1_000:
+	.byte	N64, An3, v100
 	.byte	W64
 	.byte	N08, Gs3
 	.byte	W08
@@ -167,8 +167,9 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W96
 	.byte	Cs3
 	.byte	W96
-	.byte	PAN , 54
-	.byte	TIE , 62, 100
+mus_vs_regi_1_B1:
+	.byte	PAN, 54
+	.byte	TIE, Dn3, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -190,10 +191,11 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W96
 	.byte	Dn4
 	.byte	W96
-	.byte	VOL , 54
-	.byte	N96, As2, 100
+mus_vs_regi_1_001:
+	.byte	VOL, 54
+	.byte	N96, As2, v100
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -213,7 +215,7 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	54
 	.byte	N96, Gn2
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -229,16 +231,15 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W08
 	.byte	80
 	.byte	W32
-	.byte	N12, Fs2, 108
+	.byte	N12, Fs2, v108
 	.byte	W96
 	.byte	W96
-	.byte	PATT , 184, 250
-	.byte	W12
-	.byte	GsM2
-	.byte	VOL , 54
-	.byte	N96, Ds3, 100
+	.byte	PATT
+	.4byte	mus_vs_regi_1_001
+	.byte	VOL, 54
+	.byte	N96, Ds3, v100
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -254,10 +255,10 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W08
 	.byte	80
 	.byte	W32
-	.byte	N12, Dn3, 108
+	.byte	N12, Dn3, v108
 	.byte	W96
 	.byte	W96
-	.byte	TIE , 61, 100
+	.byte	TIE, Cs3, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -267,47 +268,45 @@ sSong479_Part0: @ 0x088CF9D4
 	.byte	W08
 	.byte	N96, Bn3
 	.byte	W96
-	.byte	PATT , 131, 250
-	.byte	W12
-	.byte	GsM2
-	.byte	N96, Gs3, 100
+	.byte	PATT
+	.4byte	mus_vs_regi_1_000
+	.byte	N96, Gs3, v100
 	.byte	W96
 	.byte	Cs3
 	.byte	W96
-	.byte	GOTO , 150, 250
-	.byte	W12
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_regi_1_B1
 	.byte	FINE
-	.globl sSong479_Part1
-sSong479_Part1: @ 0x088CFB2B
-	.byte	KEYSH , 0
-	.byte	VOICE , 56
-	.byte	VOL , 80
-	.byte	PAN , 48
-	.byte	N24, Gs4, 76
+
+mus_vs_regi_2: @ 0x088CFB2B
+	.byte	KEYSH, 0
+	.byte	VOICE, 56
+	.byte	VOL, 80
+	.byte	PAN, 48
+	.byte	N24, Gs4, v076
 	.byte	W48
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N24
 	.byte	W48
 	.byte	W48
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N24
 	.byte	W48
 	.byte	W24
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N24
 	.byte	W24
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N24
 	.byte	W48
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N24
 	.byte	W96
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	W24
-	.byte	PAN , 54
+	.byte	PAN, 54
 	.byte	W12
-	.byte	N36, Cs4, 108
+	.byte	N36, Cs4, v108
 	.byte	W36
 	.byte	N12, Dn4
 	.byte	W24
@@ -363,9 +362,9 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W06
 	.byte	An3
 	.byte	W90
-	.byte	VOICE , 60
-	.byte	PAN , 64
-	.byte	TIE , 49, 100
+	.byte	VOICE, 60
+	.byte	PAN, 64
+	.byte	TIE, Cs2, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -375,7 +374,8 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W08
 	.byte	N96, Bn2
 	.byte	W96
-	.byte	N64, An2, 100
+mus_vs_regi_2_000:
+	.byte	N64, An2, v100
 	.byte	W64
 	.byte	N08, Gs2
 	.byte	W08
@@ -388,8 +388,9 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W96
 	.byte	Cs2
 	.byte	W96
-	.byte	PAN , 64
-	.byte	TIE , 50, 100
+mus_vs_regi_2_B1:
+	.byte	PAN, 64
+	.byte	TIE, Dn2, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -411,10 +412,11 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W96
 	.byte	Dn3
 	.byte	W96
-	.byte	VOL , 54
-	.byte	N96, Ds3, 100
+mus_vs_regi_2_001:
+	.byte	VOL, 54
+	.byte	N96, Ds3, v100
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -434,7 +436,7 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	54
 	.byte	N96, Cn3
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -450,16 +452,15 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W08
 	.byte	80
 	.byte	W32
-	.byte	N12, Dn3, 108
+	.byte	N12, Dn3, v108
 	.byte	W96
 	.byte	W96
-	.byte	PATT , 218, 251
-	.byte	W12
-	.byte	GsM2
-	.byte	VOL , 54
-	.byte	N96, Gn3, 100
+	.byte	PATT
+	.4byte	mus_vs_regi_2_001
+	.byte	VOL, 54
+	.byte	N96, Gn3, v100
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W08
 	.byte	59
 	.byte	W08
@@ -475,10 +476,10 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W08
 	.byte	80
 	.byte	W32
-	.byte	N12, Fs3, 108
+	.byte	N12, Fs3, v108
 	.byte	W96
 	.byte	W96
-	.byte	TIE , 49, 100
+	.byte	TIE, Cs2, v100
 	.byte	W96
 	.byte	W72
 	.byte	EOT
@@ -488,23 +489,21 @@ sSong479_Part1: @ 0x088CFB2B
 	.byte	W08
 	.byte	N96, Bn2
 	.byte	W96
-	.byte	PATT , 165, 251
-	.byte	W12
-	.byte	GsM2
-	.byte	N96, Gs2, 100
+	.byte	PATT
+	.4byte	mus_vs_regi_2_000
+	.byte	N96, Gs2, v100
 	.byte	W96
 	.byte	Cs2
 	.byte	W96
-	.byte	GOTO , 184, 251
-	.byte	W12
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_regi_2_B1
 	.byte	FINE
-	.globl sSong479_Part2
-sSong479_Part2: @ 0x088CFC4D
-	.byte	KEYSH , 0
-	.byte	VOICE , 36
-	.byte	VOL , 80
-	.byte	N08, Cs0, 116
+
+mus_vs_regi_3: @ 0x088CFC4D
+	.byte	KEYSH, 0
+	.byte	VOICE, 36
+	.byte	VOL, 80
+	.byte	N08, Cs0, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -546,7 +545,8 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	W08
 	.byte	Cn1
 	.byte	W08
-	.byte	N08, Cs1, 116
+mus_vs_regi_3_000:
+	.byte	N08, Cs1, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -567,7 +567,8 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	Gs1
 	.byte	W08
 	.byte	PEND
-	.byte	N08, Cs1, 116
+mus_vs_regi_3_001:
+	.byte	N08, Cs1, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -590,19 +591,16 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	Cn1
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, Dn1, 116
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+mus_vs_regi_3_002:
+	.byte	N08, Dn1, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -623,7 +621,8 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	An1
 	.byte	W08
 	.byte	PEND
-	.byte	N08, Dn1, 116
+mus_vs_regi_3_003:
+	.byte	N08, Dn1, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -646,16 +645,13 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	Cs1
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, Dn1, 116
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	N08, Dn1, v116
 	.byte	W16
 	.byte	N08
 	.byte	W08
@@ -677,97 +673,71 @@ sSong479_Part2: @ 0x088CFC4D
 	.byte	W08
 	.byte	Cs2
 	.byte	W08
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 195, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 218, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 150, 252
-	.byte	W12
-	.byte	GsM2
-	.byte	GOTO , 56, 253
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+mus_vs_regi_3_B1:
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_002
+	.byte	PATT
+	.4byte	mus_vs_regi_3_003
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	PATT
+	.4byte	mus_vs_regi_3_000
+	.byte	PATT
+	.4byte	mus_vs_regi_3_001
+	.byte	GOTO
+	.4byte	mus_vs_regi_3_B1
 	.byte	FINE
-	.globl sSong479_Part3
-sSong479_Part3: @ 0x088CFDA2
-	.byte	KEYSH , 0
-	.byte	VOICE , 6
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	N08, Cs5, 60
+
+mus_vs_regi_4: @ 0x088CFDA2
+	.byte	KEYSH, 0
+	.byte	VOICE, 6
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	N08, Cs5, v060
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -783,7 +753,8 @@ sSong479_Part3: @ 0x088CFDA2
 	.byte	W08
 	.byte	Gs3
 	.byte	W08
-	.byte	N08, Cs4, 60
+mus_vs_regi_4_000:
+	.byte	N08, Cs4, v060
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -800,10 +771,10 @@ sSong479_Part3: @ 0x088CFDA2
 	.byte	Gs5
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 193, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, Cs4, 60
+	.byte	PATT
+	.4byte	mus_vs_regi_4_000
+mus_vs_regi_4_001:
+	.byte	N08, Cs4, v060
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -820,19 +791,16 @@ sSong479_Part3: @ 0x088CFDA2
 	.byte	Gs4
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, Dn4, 60
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+mus_vs_regi_4_002:
+	.byte	N08, Dn4, v060
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -849,128 +817,106 @@ sSong479_Part3: @ 0x088CFDA2
 	.byte	An4
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 0, 254
-	.byte	W12
-	.byte	GsM2
-	.byte	VOICE , 5
-	.byte	PAN , 112
-	.byte	N08, Dn3, 60
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+mus_vs_regi_4_B1:
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	PATT
+	.4byte	mus_vs_regi_4_002
+	.byte	VOICE, 5
+	.byte	PAN, 112
+	.byte	N08, Dn3, v060
 	.byte	W08
 	.byte	Gn3
 	.byte	W08
-	.byte	Cs3, 56
+	.byte	Cs3, v056
 	.byte	W08
 	.byte	Fs3
 	.byte	W08
 	.byte	Cn3
 	.byte	W08
-	.byte	Fn3, 52
+	.byte	Fn3, v052
 	.byte	W08
 	.byte	Bn2
 	.byte	W08
-	.byte	En3, 48
+	.byte	En3, v048
 	.byte	W08
 	.byte	As2
 	.byte	W08
 	.byte	Ds3
 	.byte	W08
-	.byte	An2, 44
+	.byte	An2, v044
 	.byte	W08
 	.byte	Cs3
 	.byte	W08
-	.byte	Gs2, 40
+	.byte	Gs2, v040
 	.byte	W08
 	.byte	Cn3
 	.byte	W08
 	.byte	Gn2
 	.byte	W08
-	.byte	Bn2, 36
+	.byte	Bn2, v036
 	.byte	W08
 	.byte	Fs2
 	.byte	W08
-	.byte	As2, 32
+	.byte	As2, v032
 	.byte	W08
 	.byte	Fn2
 	.byte	W08
-	.byte	An2, 28
+	.byte	An2, v028
 	.byte	W08
 	.byte	En2
 	.byte	W08
 	.byte	Gs2
 	.byte	W08
-	.byte	Ds2, 24
+	.byte	Ds2, v024
 	.byte	W08
 	.byte	Gn2
 	.byte	W08
-	.byte	VOICE , 6
-	.byte	PAN , 64
-	.byte	N08, Cs4, 60
+	.byte	VOICE, 6
+	.byte	PAN, 64
+	.byte	N08, Cs4, v060
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -986,36 +932,30 @@ sSong479_Part3: @ 0x088CFDA2
 	.byte	W08
 	.byte	Gs4
 	.byte	W08
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 217, 253
-	.byte	W12
-	.byte	GsM2
-	.byte	GOTO , 74, 254
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	PATT
+	.4byte	mus_vs_regi_4_001
+	.byte	GOTO
+	.4byte	mus_vs_regi_4_B1
 	.byte	FINE
-	.globl sSong479_Part4
-sSong479_Part4: @ 0x088CFEFA
-	.byte	KEYSH , 0
-	.byte	VOICE , 7
-	.byte	VOL , 80
-	.byte	PAN , 112
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	BEND , 62
+
+mus_vs_regi_5: @ 0x088CFEFA
+	.byte	KEYSH, 0
+	.byte	VOICE, 7
+	.byte	VOL, 80
+	.byte	PAN, 112
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	BEND, 62
 	.byte	W08
-	.byte	N08, Cs5, 32
+	.byte	N08, Cs5, v032
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -1077,7 +1017,8 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	W16
 	.byte	An4
 	.byte	W08
-	.byte	N08, Gs4, 32
+mus_vs_regi_5_000:
+	.byte	N08, Gs4, v032
 	.byte	W08
 	.byte	Cs4
 	.byte	W16
@@ -1094,16 +1035,14 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	An4
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, Gs4, 32
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+mus_vs_regi_5_001:
+	.byte	N08, Gs4, v032
 	.byte	W08
 	.byte	Dn4
 	.byte	W16
@@ -1120,7 +1059,8 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	As4
 	.byte	W08
 	.byte	PEND
-	.byte	N08, An4, 32
+mus_vs_regi_5_002:
+	.byte	N08, An4, v032
 	.byte	W08
 	.byte	Dn4
 	.byte	W16
@@ -1137,19 +1077,15 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	As4
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, An4, 32
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	N08, An4, v032
 	.byte	W08
 	.byte	Cs4
 	.byte	W16
@@ -1165,37 +1101,28 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	W16
 	.byte	An4
 	.byte	W08
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 108, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	N08, An4, 32
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+mus_vs_regi_5_B1:
+	.byte	PATT
+	.4byte	mus_vs_regi_5_001
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	N08, An4, v032
 	.byte	W08
 	.byte	N12, Dn4
 	.byte	W16
@@ -1211,108 +1138,103 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	W16
 	.byte	As4
 	.byte	W08
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 127, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	VOICE , 82
-	.byte	VOL , 54
-	.byte	N12, As2, 72
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	PATT
+	.4byte	mus_vs_regi_5_002
+	.byte	VOICE, 82
+	.byte	VOL, 54
+	.byte	N12, As2, v072
 	.byte	W08
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W04
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W04
-	.byte	VOL , 59
+	.byte	VOL, 59
 	.byte	W08
 	.byte	62
 	.byte	N12
 	.byte	W08
-	.byte	VOL , 65
+	.byte	VOL, 65
 	.byte	W04
 	.byte	N12
 	.byte	W04
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W08
 	.byte	72
 	.byte	N12
 	.byte	W08
-	.byte	VOL , 75
+	.byte	VOL, 75
 	.byte	W04
 	.byte	N12
 	.byte	W04
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	W08
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 4
-	.byte	PAN , 16
-	.byte	N08, An4, 60
+	.byte	VOICE, 4
+	.byte	PAN, 16
+	.byte	N08, An4, v060
 	.byte	W08
 	.byte	Dn5
 	.byte	W08
-	.byte	Gs4, 56
+	.byte	Gs4, v056
 	.byte	W08
 	.byte	Cs5
 	.byte	W08
 	.byte	Gn4
 	.byte	W08
-	.byte	Cn5, 52
+	.byte	Cn5, v052
 	.byte	W08
 	.byte	Fs4
 	.byte	W08
-	.byte	Bn4, 48
+	.byte	Bn4, v048
 	.byte	W08
 	.byte	Fn4
 	.byte	W08
 	.byte	As4
 	.byte	W08
-	.byte	En4, 44
+	.byte	En4, v044
 	.byte	W08
 	.byte	Gs4
 	.byte	W08
-	.byte	Ds4, 40
+	.byte	Ds4, v040
 	.byte	W08
 	.byte	Gn4
 	.byte	W08
 	.byte	Dn4
 	.byte	W08
-	.byte	Fs4, 36
+	.byte	Fs4, v036
 	.byte	W08
 	.byte	Cs4
 	.byte	W08
-	.byte	Fn4, 32
+	.byte	Fn4, v032
 	.byte	W08
 	.byte	Cn4
 	.byte	W08
-	.byte	En4, 28
+	.byte	En4, v028
 	.byte	W08
 	.byte	Bn3
 	.byte	W08
 	.byte	Ds4
 	.byte	W08
-	.byte	As3, 24
+	.byte	As3, v024
 	.byte	W08
 	.byte	Dn4
 	.byte	W08
-	.byte	PAN , 112
+	.byte	PAN, 112
 	.byte	W08
-	.byte	VOICE , 7
-	.byte	N08, Cs4, 32
+	.byte	VOICE, 7
+	.byte	N08, Cs4, v032
 	.byte	W16
 	.byte	N08
 	.byte	W16
@@ -1326,33 +1248,27 @@ sSong479_Part4: @ 0x088CFEFA
 	.byte	W16
 	.byte	An4
 	.byte	W08
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 74, 255
-	.byte	W12
-	.byte	GsM2
-	.byte	GOTO , 209, 255
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	PATT
+	.4byte	mus_vs_regi_5_000
+	.byte	GOTO
+	.4byte	mus_vs_regi_5_B1
 	.byte	FINE
-	.globl sSong479_Part5
-sSong479_Part5: @ 0x088D00B6
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	BEND , 63
-	.byte	N06, Gs4, 48
+
+mus_vs_regi_6: @ 0x088D00B6
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	BEND, 63
+	.byte	N06, Gs4, v048
 	.byte	W48
 	.byte	N06
 	.byte	W48
@@ -1429,6 +1345,7 @@ sSong479_Part5: @ 0x088D00B6
 	.byte	W96
 	.byte	W96
 	.byte	W96
+mus_vs_regi_6_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1449,17 +1366,16 @@ sSong479_Part5: @ 0x088D00B6
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 15, 1
-	.byte	W13
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_regi_6_B1
 	.byte	FINE
-	.globl sSong479_Part6
-sSong479_Part6: @ 0x088D0129
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	PAN , 64
-	.byte	VOL , 80
-	.byte	N24, Cn2, 120
+
+mus_vs_regi_7: @ 0x088D0129
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	PAN, 64
+	.byte	VOL, 80
+	.byte	N24, Cn2, v120
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -1467,7 +1383,8 @@ sSong479_Part6: @ 0x088D0129
 	.byte	W24
 	.byte	Bn1
 	.byte	W24
-	.byte	N24, Cn2, 120
+mus_vs_regi_7_000:
+	.byte	N24, Cn2, v120
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -1476,14 +1393,13 @@ sSong479_Part6: @ 0x088D0129
 	.byte	Bn1
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 59, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	N24, Cn2, 120
+	.byte	PATT
+	.4byte	mus_vs_regi_7_000
+	.byte	N24, Cn2, v120
 	.byte	W24
 	.byte	N24
 	.byte	W24
-	.byte	N36, An2, 96
+	.byte	N36, An2, v096
 	.byte	W48
 	.byte	W96
 	.byte	W96
@@ -1501,95 +1417,82 @@ sSong479_Part6: @ 0x088D0129
 	.byte	W96
 	.byte	W96
 	.byte	W72
-	.byte	N16, Dn1, 112
+	.byte	N16, Dn1, v112
 	.byte	W16
 	.byte	N08
 	.byte	W08
+mus_vs_regi_7_B1:
 	.byte	W24
-	.byte	N24, Dn1, 112
+	.byte	N24, Dn1, v112
 	.byte	W48
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+mus_vs_regi_7_001:
 	.byte	W24
-	.byte	N24, Dn1, 112
+	.byte	N24, Dn1, v112
 	.byte	W48
 	.byte	N16
 	.byte	W16
 	.byte	N08
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
 	.byte	W24
-	.byte	N24, Dn1, 112
+	.byte	N24, Dn1, v112
 	.byte	W40
 	.byte	N16
 	.byte	W16
 	.byte	N16
 	.byte	W16
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
 	.byte	W96
 	.byte	W72
-	.byte	N24, Dn1, 112
+	.byte	N24, Dn1, v112
 	.byte	W24
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 125, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 107, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	GOTO , 107, 1
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_001
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_7_B1
+	.byte	GOTO
+	.4byte	mus_vs_regi_7_B1
 	.byte	FINE
-	.globl sSong479_Part7
-sSong479_Part7: @ 0x088D01DD
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	PAN , 74
-	.byte	VOL , 80
+
+mus_vs_regi_8: @ 0x088D01DD
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	PAN, 74
+	.byte	VOL, 80
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N24, Cn2, 112
+mus_vs_regi_8_000:
+	.byte	N24, Cn2, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -1598,7 +1501,8 @@ sSong479_Part7: @ 0x088D01DD
 	.byte	Bn1
 	.byte	W24
 	.byte	PEND
-	.byte	N24, Cn2, 112
+mus_vs_regi_8_001:
+	.byte	N24, Cn2, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -1607,30 +1511,25 @@ sSong479_Part7: @ 0x088D01DD
 	.byte	Cs2
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 244, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	N48, Cn2, 112
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	PATT
+	.4byte	mus_vs_regi_8_001
+mus_vs_regi_8_002:
+	.byte	N48, Cn2, v112
 	.byte	W48
 	.byte	N48
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 9, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 9, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 9, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 9, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	N48, Cn2, 112
+	.byte	PATT
+	.4byte	mus_vs_regi_8_002
+	.byte	PATT
+	.4byte	mus_vs_regi_8_002
+	.byte	PATT
+	.4byte	mus_vs_regi_8_002
+	.byte	PATT
+	.4byte	mus_vs_regi_8_002
+	.byte	N48, Cn2, v112
 	.byte	W48
 	.byte	N24
 	.byte	W32
@@ -1638,98 +1537,77 @@ sSong479_Part7: @ 0x088D01DD
 	.byte	W08
 	.byte	As1
 	.byte	W08
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 233, 1
-	.byte	W13
-	.byte	GsM2
-	.byte	N24, Cn2, 112
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	PATT
+	.4byte	mus_vs_regi_8_000
+	.byte	N24, Cn2, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
 	.byte	N24
 	.byte	W48
-	.byte	N24, Cn2, 112
+mus_vs_regi_8_B1:
+	.byte	N24, Cn2, v112
 	.byte	W48
 	.byte	N24
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	N24, Cn2, 112
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	N24, Cn2, v112
 	.byte	W48
 	.byte	N16
 	.byte	W48
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 9, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	N48, Cn2, 112
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_002
+	.byte	N48, Cn2, v112
 	.byte	W48
 	.byte	N24
 	.byte	W48
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 80, 2
-	.byte	W13
-	.byte	GsM2
-	.byte	GOTO , 80, 2
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	PATT
+	.4byte	mus_vs_regi_8_B1
+	.byte	GOTO
+	.4byte	mus_vs_regi_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_vs_regi
 mus_vs_regi: @ 0x088D02C0
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x08623420  @ tone
-	.4byte sSong479_Part0, sSong479_Part1, sSong479_Part2, sSong479_Part3, sSong479_Part4, sSong479_Part5, sSong479_Part6, sSong479_Part7  @ parts
+	.4byte voicegroup_vs_regi  @ tone
+	.4byte mus_vs_regi_1, mus_vs_regi_2, mus_vs_regi_3, mus_vs_regi_4, mus_vs_regi_5, mus_vs_regi_6, mus_vs_regi_7, mus_vs_regi_8  @ parts

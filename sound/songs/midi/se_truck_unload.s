@@ -1,14 +1,13 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong51_Part0
-sSong51_Part0: @ 0x08868F28
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 120
-	.byte	VOL , 127
-	.byte	N06, Bn3, 28
+	.section .rodata
+
+se_truck_unload_1: @ 0x08868F28
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 120
+	.byte	VOL, 127
+	.byte	N06, Bn3, v028
 	.byte	W03
 	.byte	W03
 	.byte	N21, Gs4
@@ -20,9 +19,10 @@ sSong51_Part0: @ 0x08868F28
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_truck_unload
 se_truck_unload: @ 0x08868F40
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong51_Part0  @ parts
+	.4byte se_truck_unload_1  @ parts

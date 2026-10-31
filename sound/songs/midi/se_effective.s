@@ -1,20 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong13_Part0
-sSong13_Part0: @ 0x088685C4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 45
-	.byte	VOICE , 125
-	.byte	VOL , 110
-	.byte	BEND , 64
-	.byte	N03, As2, 100
+	.section .rodata
+
+se_effective_1: @ 0x088685C4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 45
+	.byte	VOICE, 125
+	.byte	VOL, 110
+	.byte	BEND, 64
+	.byte	N03, As2, v100
 	.byte	W03
-	.byte	BEND , 31
+	.byte	BEND, 31
 	.byte	N36, Ds3
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W03
 	.byte	W03
 	.byte	W03
@@ -28,12 +27,12 @@ sSong13_Part0: @ 0x088685C4
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong13_Part1
-sSong13_Part1: @ 0x088685E6
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 110
-	.byte	N03, Cn3, 127
+
+se_effective_2: @ 0x088685E6
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 110
+	.byte	N03, Cn3, v127
 	.byte	W03
 	.byte	N18
 	.byte	W03
@@ -50,6 +49,7 @@ sSong13_Part1: @ 0x088685E6
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_effective
 se_effective: @ 0x08868600

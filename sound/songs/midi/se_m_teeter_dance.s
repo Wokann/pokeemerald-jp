@@ -1,94 +1,94 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong244_Part0
-sSong244_Part0: @ 0x0886F018
-	.byte	KEYSH , 0
-	.byte	TEMPO , 85
-	.byte	VOICE , 37
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 110
-	.byte	BEND , 60
-	.byte	N03, Gn4, 100
+	.section .rodata
+
+se_m_teeter_dance_1: @ 0x0886F018
+	.byte	KEYSH, 0
+	.byte	TEMPO, 85
+	.byte	VOICE, 37
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 110
+	.byte	BEND, 60
+	.byte	N03, Gn4, v100
 	.byte	W06
-	.byte	PAN , 80
-	.byte	N03, Gn4, 56
+	.byte	PAN, 80
+	.byte	N03, Gn4, v056
 	.byte	W03
-	.byte	PAN , 64
-	.byte	N03, An5, 100
+	.byte	PAN, 64
+	.byte	N03, An5, v100
 	.byte	W03
 	.byte	W03
-	.byte	PAN , 49
-	.byte	N03, An5, 56
+	.byte	PAN, 49
+	.byte	N03, An5, v056
 	.byte	W03
-	.byte	PAN , 64
-	.byte	N03, Cn6, 100
+	.byte	PAN, 64
+	.byte	N03, Cn6, v100
 	.byte	W06
-	.byte	PAN , 80
-	.byte	N03, Cn6, 56
+	.byte	PAN, 80
+	.byte	N03, Cn6, v056
 	.byte	W03
-	.byte	PAN , 64
-	.byte	N03, Gn4, 72
+	.byte	PAN, 64
+	.byte	N03, Gn4, v072
 	.byte	W03
 	.byte	W03
-	.byte	PAN , 48
-	.byte	N03, Gn4, 28
+	.byte	PAN, 48
+	.byte	N03, Gn4, v028
 	.byte	W03
-	.byte	PAN , 64
-	.byte	N03, An5, 72
+	.byte	PAN, 64
+	.byte	N03, An5, v072
 	.byte	W06
-	.byte	PAN , 80
-	.byte	N03, An5, 28
+	.byte	PAN, 80
+	.byte	N03, An5, v028
 	.byte	W03
-	.byte	PAN , 64
-	.byte	N03, Cn6, 72
-	.byte	W03
-	.byte	W03
-	.byte	PAN , 48
-	.byte	N03, Cn6, 28
-	.byte	W03
-	.byte	W06
-	.byte	FINE
-	.globl sSong244_Part1
-sSong244_Part1: @ 0x0886F071
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	MOD , 20
-	.byte	VOL , 44
-	.byte	BEND , 62
-	.byte	W03
-	.byte	N03, Gn3, 112
+	.byte	PAN, 64
+	.byte	N03, Cn6, v072
 	.byte	W03
 	.byte	W03
-	.byte	Gn3, 68
+	.byte	PAN, 48
+	.byte	N03, Cn6, v028
 	.byte	W03
-	.byte	An4, 112
-	.byte	W06
-	.byte	An4, 68
-	.byte	W03
-	.byte	Cn5, 112
-	.byte	W03
-	.byte	W03
-	.byte	Cn5, 68
-	.byte	W03
-	.byte	Gn3, 80
-	.byte	W06
-	.byte	Gn3, 36
-	.byte	W03
-	.byte	An4, 80
-	.byte	W03
-	.byte	W03
-	.byte	An4, 36
-	.byte	W03
-	.byte	Cn5, 80
-	.byte	W06
-	.byte	Cn5, 36
 	.byte	W06
 	.byte	FINE
+
+se_m_teeter_dance_2: @ 0x0886F071
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	MOD, 20
+	.byte	VOL, 44
+	.byte	BEND, 62
+	.byte	W03
+	.byte	N03, Gn3, v112
+	.byte	W03
+	.byte	W03
+	.byte	Gn3, v068
+	.byte	W03
+	.byte	An4, v112
+	.byte	W06
+	.byte	An4, v068
+	.byte	W03
+	.byte	Cn5, v112
+	.byte	W03
+	.byte	W03
+	.byte	Cn5, v068
+	.byte	W03
+	.byte	Gn3, v080
+	.byte	W06
+	.byte	Gn3, v036
+	.byte	W03
+	.byte	An4, v080
+	.byte	W03
+	.byte	W03
+	.byte	An4, v036
+	.byte	W03
+	.byte	Cn5, v080
+	.byte	W06
+	.byte	Cn5, v036
+	.byte	W06
+	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_teeter_dance
 se_m_teeter_dance: @ 0x0886F0AC

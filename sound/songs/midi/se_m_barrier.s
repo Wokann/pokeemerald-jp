@@ -1,249 +1,249 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong208_Part0
-sSong208_Part0: @ 0x0886D3EC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 19
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 95
-	.byte	BEND , 67
-	.byte	N06, Cn6, 88
+	.section .rodata
+
+se_m_barrier_1: @ 0x0886D3EC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 19
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 95
+	.byte	BEND, 67
+	.byte	N06, Cn6, v088
 	.byte	W01
-	.byte	VOL , 88
-	.byte	BEND , 56
+	.byte	VOL, 88
+	.byte	BEND, 56
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 56
-	.byte	BEND , 47
+	.byte	PAN, 69
+	.byte	VOL, 56
+	.byte	BEND, 47
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 24
-	.byte	BEND , 30
+	.byte	PAN, 58
+	.byte	VOL, 24
+	.byte	BEND, 30
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 11
-	.byte	BEND , 19
+	.byte	PAN, 64
+	.byte	VOL, 11
+	.byte	BEND, 19
 	.byte	W02
-	.byte	VOL , 95
-	.byte	BEND , 64
-	.byte	N06, Cn6, 84
+	.byte	VOL, 95
+	.byte	BEND, 64
+	.byte	N06, Cn6, v084
 	.byte	W01
-	.byte	VOL , 88
-	.byte	BEND , 53
+	.byte	VOL, 88
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 56
-	.byte	BEND , 44
+	.byte	PAN, 69
+	.byte	VOL, 56
+	.byte	BEND, 44
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 24
-	.byte	BEND , 27
+	.byte	PAN, 58
+	.byte	VOL, 24
+	.byte	BEND, 27
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 11
-	.byte	BEND , 17
+	.byte	PAN, 64
+	.byte	VOL, 11
+	.byte	BEND, 17
 	.byte	W02
-	.byte	VOL , 95
-	.byte	BEND , 63
-	.byte	N06, Cn6, 76
+	.byte	VOL, 95
+	.byte	BEND, 63
+	.byte	N06, Cn6, v076
 	.byte	W01
-	.byte	VOL , 88
-	.byte	BEND , 53
+	.byte	VOL, 88
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 56
-	.byte	BEND , 43
+	.byte	PAN, 69
+	.byte	VOL, 56
+	.byte	BEND, 43
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 24
-	.byte	BEND , 26
+	.byte	PAN, 58
+	.byte	VOL, 24
+	.byte	BEND, 26
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 11
-	.byte	BEND , 16
+	.byte	PAN, 64
+	.byte	VOL, 11
+	.byte	BEND, 16
 	.byte	W02
-	.byte	VOL , 95
-	.byte	BEND , 63
-	.byte	N06, Cn6, 64
+	.byte	VOL, 95
+	.byte	BEND, 63
+	.byte	N06, Cn6, v064
 	.byte	W01
-	.byte	VOL , 88
-	.byte	BEND , 53
+	.byte	VOL, 88
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 56
-	.byte	BEND , 43
+	.byte	PAN, 69
+	.byte	VOL, 56
+	.byte	BEND, 43
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 24
-	.byte	BEND , 26
+	.byte	PAN, 58
+	.byte	VOL, 24
+	.byte	BEND, 26
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 11
-	.byte	BEND , 16
+	.byte	PAN, 64
+	.byte	VOL, 11
+	.byte	BEND, 16
 	.byte	W02
-	.byte	VOL , 95
-	.byte	BEND , 62
-	.byte	N06, Cn6, 56
+	.byte	VOL, 95
+	.byte	BEND, 62
+	.byte	N06, Cn6, v056
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 88
-	.byte	BEND , 52
+	.byte	PAN, 69
+	.byte	VOL, 88
+	.byte	BEND, 52
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 56
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 56
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 24
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 24
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 11
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 11
+	.byte	BEND, 15
 	.byte	W02
-	.byte	PAN , 64
-	.byte	VOL , 95
-	.byte	BEND , 62
-	.byte	N06, Cn6, 44
+	.byte	PAN, 64
+	.byte	VOL, 95
+	.byte	BEND, 62
+	.byte	N06, Cn6, v044
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 88
-	.byte	BEND , 52
+	.byte	PAN, 69
+	.byte	VOL, 88
+	.byte	BEND, 52
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 56
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 56
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 24
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 24
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 11
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 11
+	.byte	BEND, 15
 	.byte	W02
-	.byte	VOL , 95
-	.byte	BEND , 62
-	.byte	N06, Cn6, 36
+	.byte	VOL, 95
+	.byte	BEND, 62
+	.byte	N06, Cn6, v036
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 88
-	.byte	BEND , 51
+	.byte	PAN, 69
+	.byte	VOL, 88
+	.byte	BEND, 51
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 56
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 56
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 24
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 24
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 11
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 11
+	.byte	BEND, 15
 	.byte	W02
-	.byte	PAN , 64
-	.byte	VOL , 95
-	.byte	BEND , 62
-	.byte	N06, Cn6, 28
+	.byte	PAN, 64
+	.byte	VOL, 95
+	.byte	BEND, 62
+	.byte	N06, Cn6, v028
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 88
-	.byte	BEND , 51
+	.byte	PAN, 69
+	.byte	VOL, 88
+	.byte	BEND, 51
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 56
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 56
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 24
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 24
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 11
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 11
+	.byte	BEND, 15
 	.byte	W02
 	.byte	W06
 	.byte	FINE
-	.globl sSong208_Part1
-sSong208_Part1: @ 0x0886D514
-	.byte	KEYSH , 0
-	.byte	VOICE , 53
-	.byte	PAN , 64
-	.byte	VOL , 95
-	.byte	BEND , 59
+
+se_m_barrier_2: @ 0x0886D514
+	.byte	KEYSH, 0
+	.byte	VOICE, 53
+	.byte	PAN, 64
+	.byte	VOL, 95
+	.byte	BEND, 59
 	.byte	W02
-	.byte	N06, An5, 64
+	.byte	N06, An5, v064
 	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W02
 	.byte	56
 	.byte	W01
 	.byte	24
 	.byte	W01
 	.byte	95
-	.byte	N06, An5, 56
+	.byte	N06, An5, v056
 	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W02
-	.byte	VOL , 56
+se_m_barrier_2_000:
+	.byte	VOL, 56
 	.byte	W01
 	.byte	24
 	.byte	W01
 	.byte	95
-	.byte	N06, An5, 52
+	.byte	N06, An5, v052
 	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W02
 	.byte	PEND
-	.byte	PATT , 50, 213
-	.byte	W06
-	.byte	8
-	.byte	VOL , 56
+	.byte	PATT
+	.4byte	se_m_barrier_2_000
+	.byte	VOL, 56
 	.byte	W01
 	.byte	24
 	.byte	W01
 	.byte	95
-	.byte	N06, An5, 48
+	.byte	N06, An5, v048
 	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W02
 	.byte	56
 	.byte	W01
 	.byte	24
 	.byte	W01
 	.byte	95
-	.byte	N06, An5, 44
+	.byte	N06, An5, v044
 	.byte	W02
-	.byte	VOL , 88
-	.byte	W02
-	.byte	56
-	.byte	W01
-	.byte	24
-	.byte	W01
-	.byte	95
-	.byte	N06, An5, 40
-	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
 	.byte	W02
 	.byte	56
 	.byte	W01
 	.byte	24
 	.byte	W01
 	.byte	95
-	.byte	N06, An5, 36
+	.byte	N06, An5, v040
 	.byte	W02
-	.byte	VOL , 88
+	.byte	VOL, 88
+	.byte	W02
+	.byte	56
+	.byte	W01
+	.byte	24
+	.byte	W01
+	.byte	95
+	.byte	N06, An5, v036
+	.byte	W02
+	.byte	VOL, 88
 	.byte	W02
 	.byte	56
 	.byte	W01
 	.byte	24
 	.byte	W05
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_barrier
 se_m_barrier: @ 0x0886D57C

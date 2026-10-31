@@ -1,166 +1,167 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong499_Part0
-sSong499_Part0: @ 0x088DC8FC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 64
-	.byte	VOICE , 13
-	.byte	PAN , 64
-	.byte	VOL , 82
+	.section .rodata
+
+mus_rg_viridian_forest_1: @ 0x088DC8FC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 64
+	.byte	VOICE, 13
+	.byte	PAN, 64
+	.byte	VOL, 82
 	.byte	W12
-	.byte	VOL , 82
-	.byte	N24, En4, 127
+mus_rg_viridian_forest_1_B1:
+	.byte	VOL, 82
+	.byte	N24, En4, v127
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W24
-	.byte	As4, 127
+	.byte	As4, v127
 	.byte	W24
-	.byte	As4, 80
+	.byte	As4, v080
 	.byte	W24
-	.byte	As4, 68
+	.byte	As4, v068
 	.byte	W24
-	.byte	As4, 52
+	.byte	As4, v052
 	.byte	W24
-	.byte	En4, 127
+	.byte	En4, v127
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W24
-	.byte	Cs5, 127
+	.byte	Cs5, v127
 	.byte	W24
-	.byte	Cs5, 84
+	.byte	Cs5, v084
 	.byte	W24
-	.byte	Cs5, 68
+	.byte	Cs5, v068
 	.byte	W24
-	.byte	Cs5, 52
+	.byte	Cs5, v052
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 127
+	.byte	PAN, 32
+	.byte	N24, En3, v127
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 80
+	.byte	PAN, 80
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 64
+	.byte	PAN, 32
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 48
+	.byte	PAN, 80
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	As3, 127
+	.byte	As3, v127
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, As3, 80
+	.byte	PAN, 32
+	.byte	N24, As3, v080
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, As3, 64
+	.byte	PAN, 80
+	.byte	N24, As3, v064
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, As3, 48
+	.byte	PAN, 32
+	.byte	N24, As3, v048
 	.byte	W24
-	.byte	N12, Gn2, 120
+	.byte	N12, Gn2, v120
 	.byte	W12
 	.byte	N24, As2
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N24, Cs3
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	As2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Bn2
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
 	.byte	N24, Cs3
 	.byte	W24
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	N24, An2
 	.byte	W24
 	.byte	N12, Fs2
 	.byte	W12
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W02
-	.byte	N24, En4, 127
+	.byte	N24, En4, v127
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W22
 	.byte	W02
-	.byte	As4, 127
+	.byte	As4, v127
 	.byte	W24
-	.byte	As4, 80
+	.byte	As4, v080
 	.byte	W24
-	.byte	As4, 64
+	.byte	As4, v064
 	.byte	W24
-	.byte	As4, 48
+	.byte	As4, v048
 	.byte	W22
 	.byte	W02
-	.byte	En4, 127
+	.byte	En4, v127
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W22
 	.byte	W02
-	.byte	Cs5, 127
+	.byte	Cs5, v127
 	.byte	W24
-	.byte	N22, Cs5, 80
+	.byte	N22, Cs5, v080
 	.byte	W23
-	.byte	N24, Cs5, 64
+	.byte	N24, Cs5, v064
 	.byte	W24
-	.byte	N22, Cs5, 48
+	.byte	N22, Cs5, v048
 	.byte	W23
-	.byte	PAN , 32
-	.byte	N24, En3, 127
+	.byte	PAN, 32
+	.byte	N24, En3, v127
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, En3, 80
+	.byte	PAN, 96
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N24
 	.byte	W24
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N24
 	.byte	W24
-	.byte	As3, 127
+	.byte	As3, v127
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, As3, 80
+	.byte	PAN, 32
+	.byte	N24, As3, v080
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, As3, 64
+	.byte	PAN, 96
+	.byte	N24, As3, v064
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, As3, 52
+	.byte	PAN, 32
+	.byte	N24, As3, v052
 	.byte	W24
-	.byte	PAN , 95
-	.byte	N12, Gn2, 120
+mus_rg_viridian_forest_1_000:
+	.byte	PAN, 95
+	.byte	N12, Gn2, v120
 	.byte	W12
 	.byte	N24, As2
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N24, Cs3
 	.byte	W24
 	.byte	N12, Gn2
@@ -168,33 +169,36 @@ sSong499_Part0: @ 0x088DC8FC
 	.byte	As2
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Bn2
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
 	.byte	N24, Cs3
 	.byte	W24
-	.byte	PAN , 31
+	.byte	PAN, 31
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	N24, An2
 	.byte	W24
 	.byte	N12, Fs2
 	.byte	W12
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N96, En3
 	.byte	W96
-	.byte	PAN , 96
-	.byte	N96, Cn3, 120
+mus_rg_viridian_forest_1_001:
+	.byte	PAN, 96
+	.byte	N96, Cn3, v120
 	.byte	W96
 	.byte	PEND
-	.byte	PAN , 32
-	.byte	N96, Dn3, 120
+mus_rg_viridian_forest_1_002:
+	.byte	PAN, 32
+	.byte	N96, Dn3, v120
 	.byte	W96
 	.byte	PEND
-	.byte	PAN , 96
-	.byte	N96, As2, 120
+mus_rg_viridian_forest_1_003:
+	.byte	PAN, 96
+	.byte	N96, As2, v120
 	.byte	W96
 	.byte	PEND
 	.byte	W96
@@ -205,333 +209,329 @@ sSong499_Part0: @ 0x088DC8FC
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PAN , 64
-	.byte	VOL , 68
+	.byte	PAN, 64
+	.byte	VOL, 68
 	.byte	N24, En4
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W24
-	.byte	N24, As4, 120
+mus_rg_viridian_forest_1_004:
+	.byte	N24, As4, v120
 	.byte	W24
-	.byte	As4, 80
+	.byte	As4, v080
 	.byte	W24
-	.byte	As4, 64
+	.byte	As4, v064
 	.byte	W24
-	.byte	As4, 48
-	.byte	W24
-	.byte	PEND
-	.byte	N24, En4, 120
-	.byte	W24
-	.byte	En4, 80
-	.byte	W24
-	.byte	En4, 64
-	.byte	W24
-	.byte	En4, 48
+	.byte	As4, v048
 	.byte	W24
 	.byte	PEND
-	.byte	N24, Cs5, 120
+mus_rg_viridian_forest_1_005:
+	.byte	N24, En4, v120
 	.byte	W24
-	.byte	Cs5, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	Cs5, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	Cs5, 48
-	.byte	W24
-	.byte	PEND
-	.byte	En3, 120
-	.byte	W24
-	.byte	En3, 80
-	.byte	W24
-	.byte	En3, 64
-	.byte	W24
-	.byte	En3, 48
-	.byte	W24
-	.byte	N24, As3, 120
-	.byte	W24
-	.byte	As3, 80
-	.byte	W24
-	.byte	As3, 64
-	.byte	W24
-	.byte	As3, 48
+	.byte	En4, v048
 	.byte	W24
 	.byte	PEND
-	.byte	PAN , 32
-	.byte	N12, Gn2, 120
+mus_rg_viridian_forest_1_006:
+	.byte	N24, Cs5, v120
+	.byte	W24
+	.byte	Cs5, v080
+	.byte	W24
+	.byte	Cs5, v064
+	.byte	W24
+	.byte	Cs5, v048
+	.byte	W24
+	.byte	PEND
+	.byte	En3, v120
+	.byte	W24
+	.byte	En3, v080
+	.byte	W24
+	.byte	En3, v064
+	.byte	W24
+	.byte	En3, v048
+	.byte	W24
+mus_rg_viridian_forest_1_007:
+	.byte	N24, As3, v120
+	.byte	W24
+	.byte	As3, v080
+	.byte	W24
+	.byte	As3, v064
+	.byte	W24
+	.byte	As3, v048
+	.byte	W24
+	.byte	PEND
+	.byte	PAN, 32
+	.byte	N12, Gn2, v120
 	.byte	W12
 	.byte	N24, As2
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N24, Cs3
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	As2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Bn2
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
 	.byte	N24, Cs3
 	.byte	W24
-	.byte	PAN , 95
+	.byte	PAN, 95
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	N24, An2
 	.byte	W24
 	.byte	N12, Fs2
 	.byte	W12
-	.byte	PAN , 64
-	.byte	VOL , 79
+	.byte	PAN, 64
+	.byte	VOL, 79
 	.byte	N24, En4
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W24
-	.byte	PATT , 81, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 95, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 109, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	VOL , 84
-	.byte	N24, En3, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_004
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_005
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_006
+	.byte	VOL, 84
+	.byte	N24, En3, v120
 	.byte	W24
-	.byte	En3, 80
+	.byte	En3, v080
 	.byte	W24
-	.byte	En3, 64
+	.byte	En3, v064
 	.byte	W24
-	.byte	En3, 48
+	.byte	En3, v048
 	.byte	W24
-	.byte	PATT , 135, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 243, 201
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 48
-	.byte	N12, Bn2, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_000
+	.byte	PAN, 48
+	.byte	N12, Bn2, v120
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
 	.byte	N24, Cs3
 	.byte	W24
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	N24, An2
 	.byte	W24
 	.byte	N12, Fs2
 	.byte	W12
-	.byte	PAN , 32
-	.byte	VOL , 68
+	.byte	PAN, 32
+	.byte	VOL, 68
 	.byte	N96, En3
 	.byte	W96
-	.byte	PATT , 36, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 43, 202
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 50, 202
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_003
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PAN , 32
-	.byte	VOL , 68
-	.byte	N96, En4, 120
+	.byte	PAN, 32
+	.byte	VOL, 68
+	.byte	N96, En4, v120
 	.byte	W96
-	.byte	PAN , 96
-	.byte	N96, Dn4, 120
+mus_rg_viridian_forest_1_008:
+	.byte	PAN, 96
+	.byte	N96, Dn4, v120
 	.byte	W96
 	.byte	PEND
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N96, Cn4
 	.byte	W96
-	.byte	PATT , 48, 203
-	.byte	W13
-	.byte	GsM2
-	.byte	GOTO , 7, 201
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_1_008
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_1_B1
 	.byte	FINE
-	.globl sSong499_Part1
-sSong499_Part1: @ 0x088DCB47
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 48
-	.byte	VOL , 72
+
+mus_rg_viridian_forest_2: @ 0x088DCB47
+	.byte	KEYSH, 0
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 48
+	.byte	VOL, 72
 	.byte	W12
-	.byte	PAN , 32
-	.byte	VOL , 72
-	.byte	N24, En3, 120
+mus_rg_viridian_forest_2_B1:
+	.byte	PAN, 32
+	.byte	VOL, 72
+	.byte	N24, En3, v120
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 64
+	.byte	PAN, 80
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 48
+	.byte	PAN, 32
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 32
+	.byte	PAN, 80
+	.byte	N24, En3, v032
 	.byte	W24
-	.byte	N24, Cn3, 120
+mus_rg_viridian_forest_2_000:
+	.byte	N24, Cn3, v120
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, Cn3, 64
+	.byte	PAN, 32
+	.byte	N24, Cn3, v064
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, Cn3, 48
+	.byte	PAN, 80
+	.byte	N24, Cn3, v048
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, Cn3, 32
+	.byte	PAN, 32
+	.byte	N24, Cn3, v032
 	.byte	W24
 	.byte	PEND
-	.byte	PAN , 32
-	.byte	N24, En3, 120
+	.byte	PAN, 32
+	.byte	N24, En3, v120
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 64
+	.byte	PAN, 80
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 48
+	.byte	PAN, 32
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	PAN , 80
-	.byte	N24, En3, 32
+	.byte	PAN, 80
+	.byte	N24, En3, v032
 	.byte	W24
-	.byte	PATT , 110, 203
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 64
-	.byte	VOL , 64
-	.byte	N24, Bn3, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_000
+	.byte	PAN, 64
+	.byte	VOL, 64
+	.byte	N24, Bn3, v120
 	.byte	W24
-	.byte	Bn3, 64
+	.byte	Bn3, v064
 	.byte	W24
-	.byte	Bn3, 48
+	.byte	Bn3, v048
 	.byte	W24
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W24
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
-	.byte	Fs4, 80
+	.byte	Fs4, v080
 	.byte	W24
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W24
-	.byte	Fs4, 48
+	.byte	Fs4, v048
 	.byte	W24
-	.byte	Dn4, 120
+	.byte	Dn4, v120
 	.byte	W24
-	.byte	Dn4, 80
+	.byte	Dn4, v080
 	.byte	W24
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W24
-	.byte	Dn4, 48
+	.byte	Dn4, v048
 	.byte	W24
-	.byte	Gn4, 120
+	.byte	Gn4, v120
 	.byte	W24
-	.byte	Gn4, 80
+	.byte	Gn4, v080
 	.byte	W24
-	.byte	Gn4, 64
+	.byte	Gn4, v064
 	.byte	W24
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
-	.byte	PAN , 32
-	.byte	VOL , 72
+	.byte	PAN, 32
+	.byte	VOL, 72
 	.byte	N24, En3
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, En3, 80
+	.byte	PAN, 96
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 64
+	.byte	PAN, 32
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, En3, 52
+	.byte	PAN, 96
+	.byte	N24, En3, v052
 	.byte	W24
-	.byte	N24, Cn3, 120
+mus_rg_viridian_forest_2_001:
+	.byte	N24, Cn3, v120
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, Cn3, 80
+	.byte	PAN, 32
+	.byte	N24, Cn3, v080
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, Cn3, 64
+	.byte	PAN, 96
+	.byte	N24, Cn3, v064
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, Cn3, 48
+	.byte	PAN, 32
+	.byte	N24, Cn3, v048
 	.byte	W24
 	.byte	PEND
-	.byte	En3, 120
+	.byte	En3, v120
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, En3, 80
+	.byte	PAN, 96
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 32
-	.byte	N24, En3, 64
+	.byte	PAN, 32
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 96
-	.byte	N24, En3, 48
+	.byte	PAN, 96
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	PATT , 240, 203
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 64
-	.byte	VOL , 64
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_001
+	.byte	PAN, 64
+	.byte	VOL, 64
 	.byte	W02
-	.byte	N24, Bn3, 120
+	.byte	N24, Bn3, v120
 	.byte	W24
-	.byte	Bn3, 80
+	.byte	Bn3, v080
 	.byte	W24
 	.byte	N24
 	.byte	W24
 	.byte	N24
 	.byte	W22
 	.byte	W02
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
-	.byte	Fs4, 80
+	.byte	Fs4, v080
 	.byte	W24
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W24
-	.byte	Fs4, 52
+	.byte	Fs4, v052
 	.byte	W22
 	.byte	W02
-	.byte	Dn4, 120
+	.byte	Dn4, v120
 	.byte	W24
-	.byte	Dn4, 80
+	.byte	Dn4, v080
 	.byte	W24
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W24
-	.byte	Dn4, 44
+	.byte	Dn4, v044
 	.byte	W22
 	.byte	W02
-	.byte	Gn4, 120
+	.byte	Gn4, v120
 	.byte	W24
-	.byte	Gn4, 80
+	.byte	Gn4, v080
 	.byte	W24
-	.byte	Gn4, 56
+	.byte	Gn4, v056
 	.byte	W23
-	.byte	N21, Fs4, 120
+	.byte	N21, Fs4, v120
 	.byte	W23
-	.byte	PAN , 32
-	.byte	VOL , 72
+	.byte	PAN, 32
+	.byte	VOL, 72
 	.byte	N12, En3
 	.byte	W12
 	.byte	Gn3
@@ -544,10 +544,10 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En5, 60
+	.byte	PAN, 96
+	.byte	N12, En5, v060
 	.byte	W24
-	.byte	Ds5, 56
+	.byte	Ds5, v056
 	.byte	W24
 	.byte	Dn5
 	.byte	W24
@@ -559,8 +559,8 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 120
+	.byte	PAN, 32
+	.byte	N12, As3, v120
 	.byte	W12
 	.byte	Cs3
 	.byte	W12
@@ -572,8 +572,8 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Gn5, 56
+	.byte	PAN, 96
+	.byte	N12, Gn5, v056
 	.byte	W24
 	.byte	Fs5
 	.byte	W24
@@ -591,9 +591,9 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PAN , 64
-	.byte	VOL , 65
-	.byte	N96, En4, 120
+	.byte	PAN, 64
+	.byte	VOL, 65
+	.byte	N96, En4, v120
 	.byte	W96
 	.byte	Dn4
 	.byte	W96
@@ -601,161 +601,159 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W96
 	.byte	Dn4
 	.byte	W96
-	.byte	VOL , 72
-	.byte	PAN , 16
+	.byte	VOL, 72
+	.byte	PAN, 16
 	.byte	N24, En3
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 80
+	.byte	PAN, 112
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, En3, 64
+	.byte	PAN, 16
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 48
+	.byte	PAN, 112
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	N24, Cn3, 120
+mus_rg_viridian_forest_2_002:
+	.byte	N24, Cn3, v120
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Cn3, 80
+	.byte	PAN, 16
+	.byte	N24, Cn3, v080
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Cn3, 64
+	.byte	PAN, 112
+	.byte	N24, Cn3, v064
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Cn3, 48
-	.byte	W24
-	.byte	PEND
-	.byte	N24, En3, 120
-	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 80
-	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, En3, 64
-	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 48
+	.byte	PAN, 16
+	.byte	N24, Cn3, v048
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 202, 204
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 63
-	.byte	VOL , 64
-	.byte	N24, Bn3, 120
+mus_rg_viridian_forest_2_003:
+	.byte	N24, En3, v120
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Bn3, 80
+	.byte	PAN, 112
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Bn3, 64
+	.byte	PAN, 16
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Bn3, 48
-	.byte	W24
-	.byte	PAN , 64
-	.byte	N24, Fs4, 120
-	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Fs4, 80
-	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Fs4, 64
-	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Fs4, 48
+	.byte	PAN, 112
+	.byte	N24, En3, v048
 	.byte	W24
 	.byte	PEND
-	.byte	PAN , 63
-	.byte	N24, Dn4, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_002
+	.byte	PAN, 63
+	.byte	VOL, 64
+	.byte	N24, Bn3, v120
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Dn4, 60
+	.byte	PAN, 112
+	.byte	N24, Bn3, v080
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Dn4, 40
+	.byte	PAN, 16
+	.byte	N24, Bn3, v064
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Dn4, 20
+	.byte	PAN, 112
+	.byte	N24, Bn3, v048
 	.byte	W24
-	.byte	PAN , 64
-	.byte	N24, Gn4, 120
+mus_rg_viridian_forest_2_004:
+	.byte	PAN, 64
+	.byte	N24, Fs4, v120
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Gn4, 52
+	.byte	PAN, 16
+	.byte	N24, Fs4, v080
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Gn4, 28
+	.byte	PAN, 112
+	.byte	N24, Fs4, v064
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Fs4, 16
+	.byte	PAN, 16
+	.byte	N24, Fs4, v048
 	.byte	W24
-	.byte	VOL , 76
-	.byte	N24, En3, 120
+	.byte	PEND
+	.byte	PAN, 63
+	.byte	N24, Dn4, v120
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 80
+	.byte	PAN, 112
+	.byte	N24, Dn4, v060
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, En3, 64
+	.byte	PAN, 16
+	.byte	N24, Dn4, v040
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, En3, 48
+	.byte	PAN, 112
+	.byte	N24, Dn4, v020
 	.byte	W24
-	.byte	PATT , 202, 204
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 225, 204
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 202, 204
-	.byte	W13
-	.byte	GsM2
-	.byte	VOL , 68
-	.byte	PAN , 64
-	.byte	N24, Bn3, 120
+	.byte	PAN, 64
+	.byte	N24, Gn4, v120
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Bn3, 80
+	.byte	PAN, 16
+	.byte	N24, Gn4, v052
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Bn3, 64
+	.byte	PAN, 112
+	.byte	N24, Gn4, v028
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Bn3, 48
+	.byte	PAN, 16
+	.byte	N24, Fs4, v016
 	.byte	W24
-	.byte	PATT , 23, 205
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 64
-	.byte	N24, Dn4, 120
+	.byte	VOL, 76
+	.byte	N24, En3, v120
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Dn4, 52
+	.byte	PAN, 112
+	.byte	N24, En3, v080
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Dn4, 32
+	.byte	PAN, 16
+	.byte	N24, En3, v064
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Dn4, 16
+	.byte	PAN, 112
+	.byte	N24, En3, v048
 	.byte	W24
-	.byte	PAN , 63
-	.byte	N24, Gn4, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_003
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_002
+	.byte	VOL, 68
+	.byte	PAN, 64
+	.byte	N24, Bn3, v120
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Gn4, 56
+	.byte	PAN, 112
+	.byte	N24, Bn3, v080
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Gn4, 32
+	.byte	PAN, 16
+	.byte	N24, Bn3, v064
 	.byte	W24
-	.byte	PAN , 16
-	.byte	N24, Fs4, 16
+	.byte	PAN, 112
+	.byte	N24, Bn3, v048
 	.byte	W24
-	.byte	VOICE , 78
-	.byte	VOL , 75
-	.byte	PAN , 63
-	.byte	N06, En2, 112
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_2_004
+	.byte	PAN, 64
+	.byte	N24, Dn4, v120
+	.byte	W24
+	.byte	PAN, 112
+	.byte	N24, Dn4, v052
+	.byte	W24
+	.byte	PAN, 16
+	.byte	N24, Dn4, v032
+	.byte	W24
+	.byte	PAN, 112
+	.byte	N24, Dn4, v016
+	.byte	W24
+	.byte	PAN, 63
+	.byte	N24, Gn4, v120
+	.byte	W24
+	.byte	PAN, 16
+	.byte	N24, Gn4, v056
+	.byte	W24
+	.byte	PAN, 112
+	.byte	N24, Gn4, v032
+	.byte	W24
+	.byte	PAN, 16
+	.byte	N24, Fs4, v016
+	.byte	W24
+	.byte	VOICE, 78
+	.byte	VOL, 75
+	.byte	PAN, 63
+	.byte	N06, En2, v112
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
@@ -767,10 +765,10 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	N06
 	.byte	W12
-	.byte	VOICE , 13
-	.byte	N03, En4, 108
+	.byte	VOICE, 13
+	.byte	N03, En4, v108
 	.byte	W24
-	.byte	Ds4, 96
+	.byte	Ds4, v096
 	.byte	W24
 	.byte	Dn4
 	.byte	W24
@@ -782,8 +780,8 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	VOICE , 78
-	.byte	N06, As2, 112
+	.byte	VOICE, 78
+	.byte	N06, As2, v112
 	.byte	W12
 	.byte	Cs2
 	.byte	W12
@@ -795,8 +793,8 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
-	.byte	VOICE , 13
-	.byte	N03, Gn4, 96
+	.byte	VOICE, 13
+	.byte	N03, Gn4, v096
 	.byte	W24
 	.byte	Fs4
 	.byte	W24
@@ -810,7 +808,7 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W12
 	.byte	Cs4
 	.byte	W12
-	.byte	VOICE , 24
+	.byte	VOICE, 24
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -819,436 +817,431 @@ sSong499_Part1: @ 0x088DCB47
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 84, 203
-	.byte	W13
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_2_B1
 	.byte	FINE
-	.globl sSong499_Part2
-sSong499_Part2: @ 0x088DCE2F
-	.byte	KEYSH , 0
-	.byte	VOICE , 13
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 90
+
+mus_rg_viridian_forest_3: @ 0x088DCE2F
+	.byte	KEYSH, 0
+	.byte	VOICE, 13
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 90
 	.byte	W12
-	.byte	VOL , 90
-	.byte	N12, En2, 120
+mus_rg_viridian_forest_3_B1:
+	.byte	VOL, 90
+	.byte	N12, En2, v120
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W24
-	.byte	N12, En2, 120
+mus_rg_viridian_forest_3_000:
+	.byte	N12, En2, v120
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 76, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 76, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 76, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 76, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	N12, En2, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_000
+	.byte	N12, En2, v120
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W21
-	.byte	BEND , 63
+	.byte	BEND, 63
 	.byte	W03
 	.byte	64
 	.byte	N12, En2
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W24
-	.byte	N12, En2, 120
+mus_rg_viridian_forest_3_001:
+	.byte	N12, En2, v120
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, En2, 120
+	.byte	N24, En2, v120
 	.byte	W06
-	.byte	BEND , 74
+	.byte	BEND, 74
 	.byte	W06
 	.byte	64
 	.byte	W06
 	.byte	58
 	.byte	W06
 	.byte	PEND
-	.byte	BEND , 64
-	.byte	N12, En2, 120
+mus_rg_viridian_forest_3_002:
+	.byte	BEND, 64
+	.byte	N12, En2, v120
 	.byte	W36
-	.byte	N06, En1, 127
+	.byte	N06, En1, v127
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 120
+	.byte	N24, Fs2, v120
 	.byte	W06
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	W06
 	.byte	58
 	.byte	W06
 	.byte	64
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 142, 206
-	.byte	W13
-	.byte	8
-	.byte	PATT , 164, 206
-	.byte	W13
-	.byte	8
-	.byte	PATT , 142, 206
-	.byte	W13
-	.byte	8
-	.byte	PATT , 164, 206
-	.byte	W13
-	.byte	8
-	.byte	PATT , 142, 206
-	.byte	W13
-	.byte	8
-	.byte	PATT , 164, 206
-	.byte	W13
-	.byte	8
-	.byte	VOICE , 1
-	.byte	N24, En2, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_002
+	.byte	VOICE, 1
+	.byte	N24, En2, v120
 	.byte	W72
 	.byte	N24
 	.byte	W24
-	.byte	N24, Cn2, 120
+mus_rg_viridian_forest_3_003:
+	.byte	N24, Cn2, v120
 	.byte	W72
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	N24, Dn2, 120
+mus_rg_viridian_forest_3_004:
+	.byte	N24, Dn2, v120
 	.byte	W72
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	N24, As1, 120
+mus_rg_viridian_forest_3_005:
+	.byte	N24, As1, v120
 	.byte	W72
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	VOICE , 13
-	.byte	PAN , 96
-	.byte	VOL , 62
-	.byte	N12, En3, 76
+	.byte	VOICE, 13
+	.byte	PAN, 96
+	.byte	VOL, 62
+	.byte	N12, En3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, En3, 28
+	.byte	PAN, 32
+	.byte	N12, En3, v028
 	.byte	W12
-	.byte	Bn3, 76
+	.byte	Bn3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 24
+	.byte	PAN, 96
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	As3, 76
+	.byte	As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 24
+	.byte	PAN, 32
+	.byte	N12, As3, v024
 	.byte	W12
-	.byte	Dn4, 76
+	.byte	Dn4, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Dn4, 24
+	.byte	PAN, 96
+	.byte	N12, Dn4, v024
 	.byte	W12
-	.byte	Cs4, 76
+	.byte	Cs4, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Cs4, 24
+	.byte	PAN, 32
+	.byte	N12, Cs4, v024
 	.byte	W12
-	.byte	Gs3, 76
+	.byte	Gs3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Gs3, 24
+	.byte	PAN, 96
+	.byte	N12, Gs3, v024
 	.byte	W12
-	.byte	Gn3, 76
+	.byte	Gn3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Gn3, 28
+	.byte	PAN, 32
+	.byte	N12, Gn3, v028
 	.byte	W12
-	.byte	Bn3, 76
+	.byte	Bn3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 24
+	.byte	PAN, 96
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	As3, 76
+	.byte	As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 24
+	.byte	PAN, 32
+	.byte	N12, As3, v024
 	.byte	W12
-	.byte	En3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 24
+	.byte	PAN, 96
+	.byte	N12, En3, v024
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	Ds3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Ds3, 28
+	.byte	PAN, 32
+	.byte	N12, Ds3, v028
 	.byte	W12
-	.byte	An3, 76
+	.byte	An3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, An3, 24
+	.byte	PAN, 96
+	.byte	N12, An3, v024
 	.byte	W12
-	.byte	N12, Gs3, 76
+mus_rg_viridian_forest_3_006:
+	.byte	N12, Gs3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Gs3, 24
+	.byte	PAN, 32
+	.byte	N12, Gs3, v024
 	.byte	W12
-	.byte	En3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 28
+	.byte	PAN, 96
+	.byte	N12, En3, v028
 	.byte	W12
-	.byte	Fs3, 76
+	.byte	Fs3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Fs3, 24
+	.byte	PAN, 32
+	.byte	N12, Fs3, v024
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	Ds3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Ds3, 28
-	.byte	W12
-	.byte	PEND
-	.byte	En3, 76
-	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, En3, 24
-	.byte	W12
-	.byte	Bn3, 76
-	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 24
-	.byte	W12
-	.byte	As3, 76
-	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 28
-	.byte	W12
-	.byte	Dn4, 76
-	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Dn4, 28
-	.byte	W12
-	.byte	N12, Cs4, 76
-	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Cs4, 24
-	.byte	W12
-	.byte	Gs3, 76
-	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Gs3, 24
-	.byte	W12
-	.byte	Gn3, 76
-	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Gn3, 24
-	.byte	W12
-	.byte	Bn3, 76
-	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 24
+	.byte	PAN, 96
+	.byte	N12, Ds3, v028
 	.byte	W12
 	.byte	PEND
-	.byte	N12, As3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 24
+	.byte	PAN, 32
+	.byte	N12, En3, v024
 	.byte	W12
-	.byte	En3, 76
+	.byte	Bn3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 24
+	.byte	PAN, 96
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Ds3, 24
+	.byte	PAN, 32
+	.byte	N12, As3, v028
 	.byte	W12
-	.byte	An3, 76
+	.byte	Dn4, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, An3, 24
+	.byte	PAN, 96
+	.byte	N12, Dn4, v028
+	.byte	W12
+mus_rg_viridian_forest_3_007:
+	.byte	N12, Cs4, v076
+	.byte	W12
+	.byte	PAN, 32
+	.byte	N12, Cs4, v024
+	.byte	W12
+	.byte	Gs3, v076
+	.byte	W12
+	.byte	PAN, 96
+	.byte	N12, Gs3, v024
+	.byte	W12
+	.byte	Gn3, v076
+	.byte	W12
+	.byte	PAN, 32
+	.byte	N12, Gn3, v024
+	.byte	W12
+	.byte	Bn3, v076
+	.byte	W12
+	.byte	PAN, 96
+	.byte	N12, Bn3, v024
 	.byte	W12
 	.byte	PEND
-	.byte	Gs3, 76
+mus_rg_viridian_forest_3_008:
+	.byte	N12, As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Gs3, 28
+	.byte	PAN, 32
+	.byte	N12, As3, v024
 	.byte	W12
-	.byte	En3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 28
+	.byte	PAN, 96
+	.byte	N12, En3, v024
 	.byte	W12
-	.byte	Fs3, 76
+	.byte	Ds3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Fs3, 24
+	.byte	PAN, 32
+	.byte	N12, Ds3, v024
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	An3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Ds3, 28
+	.byte	PAN, 96
+	.byte	N12, An3, v024
 	.byte	W12
-	.byte	En3, 76
+	.byte	PEND
+	.byte	Gs3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, En3, 28
+	.byte	PAN, 32
+	.byte	N12, Gs3, v028
 	.byte	W12
-	.byte	Bn3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 28
+	.byte	PAN, 96
+	.byte	N12, En3, v028
 	.byte	W12
-	.byte	As3, 76
+	.byte	Fs3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 24
+	.byte	PAN, 32
+	.byte	N12, Fs3, v024
 	.byte	W12
-	.byte	Dn4, 76
+	.byte	Ds3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Dn4, 24
+	.byte	PAN, 96
+	.byte	N12, Ds3, v028
 	.byte	W12
-	.byte	PATT , 180, 207
-	.byte	W13
-	.byte	GsM2
-	.byte	N12, As3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 28
+	.byte	PAN, 32
+	.byte	N12, En3, v028
 	.byte	W12
-	.byte	En3, 76
+	.byte	Bn3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 24
+	.byte	PAN, 96
+	.byte	N12, Bn3, v028
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Ds3, 24
+	.byte	PAN, 32
+	.byte	N12, As3, v024
 	.byte	W12
-	.byte	An3, 76
+	.byte	Dn4, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, An3, 24
+	.byte	PAN, 96
+	.byte	N12, Dn4, v024
 	.byte	W12
-	.byte	PATT , 106, 207
-	.byte	W13
-	.byte	GsM2
-	.byte	N12, En3, 76
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_007
+	.byte	N12, As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, En3, 28
+	.byte	PAN, 32
+	.byte	N12, As3, v028
 	.byte	W12
-	.byte	Bn3, 76
+	.byte	En3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Bn3, 24
+	.byte	PAN, 96
+	.byte	N12, En3, v024
 	.byte	W12
-	.byte	As3, 76
+	.byte	Ds3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, As3, 28
+	.byte	PAN, 32
+	.byte	N12, Ds3, v024
 	.byte	W12
-	.byte	Dn4, 76
+	.byte	An3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Dn4, 24
+	.byte	PAN, 96
+	.byte	N12, An3, v024
 	.byte	W12
-	.byte	PATT , 180, 207
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 218, 207
-	.byte	W13
-	.byte	GsM2
-	.byte	N12, Gs3, 76
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_006
+	.byte	N12, En3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Gs3, 24
+	.byte	PAN, 32
+	.byte	N12, En3, v028
 	.byte	W12
-	.byte	En3, 76
+	.byte	Bn3, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, En3, 24
+	.byte	PAN, 96
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	Fs3, 76
+	.byte	As3, v076
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N12, Fs3, 28
+	.byte	PAN, 32
+	.byte	N12, As3, v028
 	.byte	W12
-	.byte	Ds3, 76
+	.byte	Dn4, v076
 	.byte	W12
-	.byte	PAN , 96
-	.byte	N12, Ds3, 28
+	.byte	PAN, 96
+	.byte	N12, Dn4, v024
 	.byte	W12
-	.byte	VOICE , 24
-	.byte	PAN , 64
-	.byte	VOL , 40
-	.byte	N84, En5, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_008
+	.byte	N12, Gs3, v076
+	.byte	W12
+	.byte	PAN, 32
+	.byte	N12, Gs3, v024
+	.byte	W12
+	.byte	En3, v076
+	.byte	W12
+	.byte	PAN, 96
+	.byte	N12, En3, v024
+	.byte	W12
+	.byte	Fs3, v076
+	.byte	W12
+	.byte	PAN, 32
+	.byte	N12, Fs3, v028
+	.byte	W12
+	.byte	Ds3, v076
+	.byte	W12
+	.byte	PAN, 96
+	.byte	N12, Ds3, v028
+	.byte	W12
+	.byte	VOICE, 24
+	.byte	PAN, 64
+	.byte	VOL, 40
+	.byte	N84, En5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W60
 	.byte	W03
-	.byte	N03, Ds5, 64
+	.byte	N03, Ds5, v064
 	.byte	W03
 	.byte	Dn5
 	.byte	W03
 	.byte	Cs5
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N92, Cn5, 120
+	.byte	MOD, 0
+	.byte	N92, Cn5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W68
 	.byte	W01
-	.byte	N03, Cs5, 64
+	.byte	N03, Cs5, v064
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N84, Dn5, 120
+	.byte	MOD, 0
+	.byte	N84, Dn5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W60
 	.byte	W03
-	.byte	N03, Cs5, 64
+	.byte	N03, Cs5, v064
 	.byte	W03
 	.byte	Cn5
 	.byte	W03
 	.byte	Bn4
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N80, As4, 120
+	.byte	MOD, 0
+	.byte	N80, As4, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W56
 	.byte	W01
-	.byte	N03, Bn4, 64
+	.byte	N03, Bn4, v064
 	.byte	W03
 	.byte	Cn5
 	.byte	W03
@@ -1258,54 +1251,51 @@ sSong499_Part2: @ 0x088DCE2F
 	.byte	W03
 	.byte	Ds5
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N96, En5, 120
+	.byte	MOD, 0
+	.byte	N96, En5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W72
 	.byte	0
 	.byte	N92, Fn5
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W68
 	.byte	W01
-	.byte	N03, Fs5, 64
+	.byte	N03, Fs5, v064
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N84, Gn5, 120
+	.byte	MOD, 0
+	.byte	N84, Gn5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W60
 	.byte	W03
-	.byte	N03, Gs5, 64
+	.byte	N03, Gs5, v064
 	.byte	W03
 	.byte	An5
 	.byte	W03
 	.byte	As5
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N96, Bn5, 120
+	.byte	MOD, 0
+	.byte	N96, Bn5, v120
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W72
-	.byte	VOICE , 1
-	.byte	VOL , 90
-	.byte	MOD , 0
+	.byte	VOICE, 1
+	.byte	VOL, 90
+	.byte	MOD, 0
 	.byte	N24, En2
 	.byte	W72
 	.byte	N24
 	.byte	W24
-	.byte	PATT , 226, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 233, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 240, 206
-	.byte	W13
-	.byte	GsM2
-	.byte	VOICE , 13
-	.byte	N09, En3, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_003
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_004
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_005
+	.byte	VOICE, 13
+	.byte	N09, En3, v120
 	.byte	W36
 	.byte	N12, En2
 	.byte	W24
@@ -1313,7 +1303,8 @@ sSong499_Part2: @ 0x088DCE2F
 	.byte	W12
 	.byte	N24, Fs3
 	.byte	W24
-	.byte	N09, En3, 120
+mus_rg_viridian_forest_3_009:
+	.byte	N09, En3, v120
 	.byte	W36
 	.byte	N12, En2
 	.byte	W24
@@ -1322,37 +1313,31 @@ sSong499_Part2: @ 0x088DCE2F
 	.byte	N24, Fs3
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 111, 209
-	.byte	W13
-	.byte	GsM2
-	.byte	GOTO , 60, 206
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_3_009
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_3_B1
 	.byte	FINE
-	.globl sSong499_Part3
-sSong499_Part3: @ 0x088DD1A0
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 79
-	.byte	PAN , 64
+
+mus_rg_viridian_forest_4: @ 0x088DD1A0
+	.byte	KEYSH, 0
+	.byte	VOICE, 48
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 79
+	.byte	PAN, 64
 	.byte	W12
+mus_rg_viridian_forest_4_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1389,7 +1374,7 @@ sSong499_Part3: @ 0x088DD1A0
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N84, En1, 64
+	.byte	N84, En1, v064
 	.byte	W84
 	.byte	W03
 	.byte	N03, Ds1
@@ -1455,323 +1440,319 @@ sSong499_Part3: @ 0x088DD1A0
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 173, 209
-	.byte	W13
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_4_B1
 	.byte	FINE
-	.globl sSong499_Part4
-sSong499_Part4: @ 0x088DD228
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 34
-	.byte	BEND , 66
+
+mus_rg_viridian_forest_5: @ 0x088DD228
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 34
+	.byte	BEND, 66
 	.byte	W12
-	.byte	VOL , 34
-	.byte	N06, En4, 120
+mus_rg_viridian_forest_5_B1:
+	.byte	VOL, 34
+	.byte	N06, En4, v120
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W24
-	.byte	As4, 120
+	.byte	As4, v120
 	.byte	W24
-	.byte	As4, 80
+	.byte	As4, v080
 	.byte	W24
-	.byte	As4, 68
+	.byte	As4, v068
 	.byte	W24
-	.byte	As4, 52
+	.byte	As4, v052
 	.byte	W24
-	.byte	En4, 120
+	.byte	En4, v120
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W24
-	.byte	Cs5, 120
+	.byte	Cs5, v120
 	.byte	W24
-	.byte	Cs5, 84
+	.byte	Cs5, v084
 	.byte	W24
-	.byte	Cs5, 68
+	.byte	Cs5, v068
 	.byte	W24
-	.byte	Cs5, 52
+	.byte	Cs5, v052
 	.byte	W24
-	.byte	Bn3, 120
+	.byte	Bn3, v120
 	.byte	W24
-	.byte	Bn3, 80
+	.byte	Bn3, v080
 	.byte	W24
-	.byte	Bn3, 64
+	.byte	Bn3, v064
 	.byte	W24
-	.byte	Bn3, 48
+	.byte	Bn3, v048
 	.byte	W24
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
-	.byte	Fs4, 80
+	.byte	Fs4, v080
 	.byte	W24
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W24
-	.byte	Fs4, 48
+	.byte	Fs4, v048
 	.byte	W24
-	.byte	Dn4, 120
+	.byte	Dn4, v120
 	.byte	W24
-	.byte	Dn4, 80
+	.byte	Dn4, v080
 	.byte	W24
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W24
-	.byte	Dn4, 48
+	.byte	Dn4, v048
 	.byte	W24
-	.byte	Gn4, 120
+	.byte	Gn4, v120
 	.byte	W24
-	.byte	Gn4, 80
+	.byte	Gn4, v080
 	.byte	W24
-	.byte	Gn4, 64
+	.byte	Gn4, v064
 	.byte	W24
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
 	.byte	W04
 	.byte	En4
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W20
 	.byte	W04
-	.byte	As4, 120
+	.byte	As4, v120
 	.byte	W24
-	.byte	As4, 80
+	.byte	As4, v080
 	.byte	W24
-	.byte	As4, 68
+	.byte	As4, v068
 	.byte	W24
-	.byte	As4, 52
+	.byte	As4, v052
 	.byte	W20
 	.byte	W04
-	.byte	En4, 120
+	.byte	En4, v120
 	.byte	W24
-	.byte	En4, 80
+	.byte	En4, v080
 	.byte	W24
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W24
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W20
 	.byte	W04
-	.byte	Cs5, 120
+	.byte	Cs5, v120
 	.byte	W24
-	.byte	Cs5, 84
+	.byte	Cs5, v084
 	.byte	W23
-	.byte	Cs5, 68
+	.byte	Cs5, v068
 	.byte	W24
-	.byte	Cs5, 52
+	.byte	Cs5, v052
 	.byte	W21
 	.byte	W04
-	.byte	Bn3, 120
+	.byte	Bn3, v120
 	.byte	W24
-	.byte	Bn3, 80
+	.byte	Bn3, v080
 	.byte	W24
-	.byte	Bn3, 64
+	.byte	Bn3, v064
 	.byte	W24
-	.byte	Bn3, 48
+	.byte	Bn3, v048
 	.byte	W20
 	.byte	W04
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W24
-	.byte	Fs4, 80
+	.byte	Fs4, v080
 	.byte	W24
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W24
-	.byte	Fs4, 48
+	.byte	Fs4, v048
 	.byte	W20
 	.byte	W04
-	.byte	Dn4, 120
+	.byte	Dn4, v120
 	.byte	W24
-	.byte	Dn4, 80
+	.byte	Dn4, v080
 	.byte	W24
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W24
-	.byte	Dn4, 48
+	.byte	Dn4, v048
 	.byte	W20
 	.byte	W04
-	.byte	Gn4, 120
+	.byte	Gn4, v120
 	.byte	W24
-	.byte	Gn4, 80
+	.byte	Gn4, v080
 	.byte	W24
-	.byte	Gn4, 64
+	.byte	Gn4, v064
 	.byte	W23
-	.byte	Fs4, 120
+	.byte	Fs4, v120
 	.byte	W21
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PAN , 0
+mus_rg_viridian_forest_5_000:
+	.byte	PAN, 0
 	.byte	W13
-	.byte	N10, En3, 32
+	.byte	N10, En3, v032
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, Bn3
 	.byte	W11
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W13
 	.byte	N10, As3
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, Dn4
 	.byte	W11
 	.byte	PEND
-	.byte	PAN , 0
+mus_rg_viridian_forest_5_001:
+	.byte	PAN, 0
 	.byte	W13
-	.byte	N10, Cs4, 32
+	.byte	N10, Cs4, v032
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, Gs3
 	.byte	W11
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W13
 	.byte	N10, Gn3
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, Bn3
 	.byte	W11
 	.byte	PEND
-	.byte	PAN , 0
+mus_rg_viridian_forest_5_002:
+	.byte	PAN, 0
 	.byte	W13
-	.byte	N10, As3, 32
+	.byte	N10, As3, v032
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, En3
 	.byte	W11
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W13
 	.byte	N10, Ds3
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, An3
 	.byte	W11
 	.byte	PEND
-	.byte	PAN , 0
+mus_rg_viridian_forest_5_003:
+	.byte	PAN, 0
 	.byte	W13
-	.byte	N10, Gs3, 32
+	.byte	N10, Gs3, v032
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, En3
 	.byte	W11
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W13
 	.byte	N10, Fs3
 	.byte	W11
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W13
 	.byte	N10, Ds3
 	.byte	W11
 	.byte	PEND
-	.byte	PATT , 5, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 31, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 57, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 83, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 5, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 31, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 57, 211
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 83, 211
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_003
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_5_003
 	.byte	W12
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
-	.byte	N22, En3, 32
+	.byte	N22, En3, v032
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, Bn3
 	.byte	W23
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, As3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, Dn4
 	.byte	W11
 	.byte	W12
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, Cs4
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, Gs3
 	.byte	W23
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, Gn3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, Bn3
 	.byte	W11
 	.byte	W12
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, As3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, En3
 	.byte	W23
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, Ds3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, An3
 	.byte	W11
 	.byte	W12
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, Gs3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, En3
 	.byte	W23
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W01
 	.byte	N22, Fs3
 	.byte	W23
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W01
 	.byte	N22, Ds3
 	.byte	W11
 	.byte	W24
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W72
 	.byte	W96
 	.byte	W96
@@ -1792,16 +1773,16 @@ sSong499_Part4: @ 0x088DD228
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 55, 210
-	.byte	W13
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_5_B1
 	.byte	FINE
-	.globl sSong499_Part5
-sSong499_Part5: @ 0x088DD417
-	.byte	KEYSH , 0
-	.byte	VOL , 56
-	.byte	PAN , 64
+
+mus_rg_viridian_forest_6: @ 0x088DD417
+	.byte	KEYSH, 0
+	.byte	VOL, 56
+	.byte	PAN, 64
 	.byte	W12
+mus_rg_viridian_forest_6_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1818,10 +1799,10 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 24
-	.byte	PAN , 80
+	.byte	VOICE, 24
+	.byte	PAN, 80
 	.byte	W24
-	.byte	N12, En3, 56
+	.byte	N12, En3, v056
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
@@ -1833,8 +1814,8 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 48
-	.byte	N12, En5, 36
+	.byte	PAN, 48
+	.byte	N12, En5, v036
 	.byte	W24
 	.byte	Ds5
 	.byte	W24
@@ -1844,12 +1825,12 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W12
 	.byte	Cn5
 	.byte	W12
-	.byte	En4, 32
+	.byte	En4, v032
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
-	.byte	PAN , 80
-	.byte	N12, As3, 56
+	.byte	PAN, 80
+	.byte	N12, As3, v056
 	.byte	W12
 	.byte	Cs3
 	.byte	W12
@@ -1861,8 +1842,8 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	PAN , 48
-	.byte	N12, Gn5, 32
+	.byte	PAN, 48
+	.byte	N12, Gn5, v032
 	.byte	W24
 	.byte	Fs5
 	.byte	W24
@@ -1872,7 +1853,7 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W12
 	.byte	Ds5
 	.byte	W12
-	.byte	Dn5, 28
+	.byte	Dn5, v028
 	.byte	W12
 	.byte	Cs5
 	.byte	W84
@@ -1911,24 +1892,24 @@ sSong499_Part5: @ 0x088DD417
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 30, 212
-	.byte	W13
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_6_B1
 	.byte	FINE
-	.globl sSong499_Part6
-sSong499_Part6: @ 0x088DD4A0
-	.byte	KEYSH , 0
-	.byte	VOICE , 92
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 34
+
+mus_rg_viridian_forest_7: @ 0x088DD4A0
+	.byte	KEYSH, 0
+	.byte	VOICE, 92
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 34
 	.byte	W12
-	.byte	N12, En1, 120
+mus_rg_viridian_forest_7_B1:
+	.byte	N12, En1, v120
 	.byte	W72
 	.byte	N15, As1
 	.byte	W06
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W09
 	.byte	N03, Gs1
 	.byte	W03
@@ -1936,12 +1917,13 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	Fs1
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N12, En1, 120
+mus_rg_viridian_forest_7_000:
+	.byte	MOD, 0
+	.byte	N12, En1, v120
 	.byte	W72
 	.byte	N15, As1
 	.byte	W06
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W09
 	.byte	N03, Gs1
 	.byte	W03
@@ -1950,27 +1932,21 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	Fs1
 	.byte	W03
 	.byte	PEND
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 190, 212
-	.byte	W13
-	.byte	GsM2
-	.byte	MOD , 0
-	.byte	BEND , 62
-	.byte	N12, En1, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_000
+	.byte	MOD, 0
+	.byte	BEND, 62
+	.byte	N12, En1, v120
 	.byte	W72
 	.byte	N15, As1
 	.byte	W15
@@ -1980,7 +1956,8 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	Fs1
 	.byte	W03
-	.byte	N12, En1, 120
+mus_rg_viridian_forest_7_001:
+	.byte	N12, En1, v120
 	.byte	W72
 	.byte	N15, As1
 	.byte	W15
@@ -1991,10 +1968,9 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	Fs1
 	.byte	W03
 	.byte	PEND
-	.byte	PATT , 2, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	N12, En1, 120
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_7_001
+	.byte	N12, En1, v120
 	.byte	W72
 	.byte	N03, As1
 	.byte	W03
@@ -2004,7 +1980,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	Ds2
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N03, Fn2
 	.byte	W03
 	.byte	Gn2
@@ -2015,7 +1991,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N54, Bn2
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W42
 	.byte	0
 	.byte	N03, Cn3
@@ -2038,7 +2014,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W06
 	.byte	N54, Ds3
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W42
 	.byte	0
 	.byte	N03, En3
@@ -2055,12 +2031,12 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N24, As3
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W12
 	.byte	0
 	.byte	N44, An3
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W32
 	.byte	W01
 	.byte	0
@@ -2068,7 +2044,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N42, Gn3
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W30
 	.byte	0
 	.byte	N03, Fs3
@@ -2077,7 +2053,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N24, En3
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W12
 	.byte	N18, Ds3
 	.byte	W18
@@ -2087,7 +2063,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N12, Fs3
 	.byte	W12
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N03, Ds3
 	.byte	W03
 	.byte	Dn3
@@ -2098,7 +2074,7 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W03
 	.byte	N24, Bn2
 	.byte	W12
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W12
 	.byte	0
 	.byte	W96
@@ -2141,113 +2117,111 @@ sSong499_Part6: @ 0x088DD4A0
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 173, 212
-	.byte	W13
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_7_B1
 	.byte	FINE
-	.globl sSong499_Part7
-sSong499_Part7: @ 0x088DD5CD
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 38
-	.byte	BEND , 65
+
+mus_rg_viridian_forest_8: @ 0x088DD5CD
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 38
+	.byte	BEND, 65
 	.byte	W12
-	.byte	N12, En2, 127
+mus_rg_viridian_forest_8_B1:
+	.byte	N12, En2, v127
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N21, Fs2, 127
+	.byte	N21, Fs2, v127
 	.byte	W06
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
-	.byte	N03, Fn2, 120
+	.byte	N03, Fn2, v120
 	.byte	W03
-	.byte	MOD , 0
-	.byte	N12, En2, 127
+mus_rg_viridian_forest_8_000:
+	.byte	MOD, 0
+	.byte	N12, En2, v127
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N21, Fs2, 127
+	.byte	N21, Fs2, v127
 	.byte	W06
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
-	.byte	N03, Fn2, 120
+	.byte	N03, Fn2, v120
 	.byte	W03
 	.byte	PEND
-	.byte	PATT , 246, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 246, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 246, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 246, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 246, 213
-	.byte	W13
-	.byte	GsM2
-	.byte	MOD , 0
-	.byte	N12, En2, 127
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_000
+	.byte	MOD, 0
+	.byte	N12, En2, v127
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
 	.byte	N21, Fs2
 	.byte	W06
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
 	.byte	N03, Fn2
 	.byte	W03
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N12, En2
 	.byte	W36
 	.byte	N06, En1
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, En2, 127
+	.byte	N24, En2, v127
 	.byte	W06
-	.byte	BEND , 74
+	.byte	BEND, 74
 	.byte	W06
 	.byte	64
 	.byte	W06
 	.byte	58
 	.byte	W06
-	.byte	BEND , 64
-	.byte	N12, En2, 127
+mus_rg_viridian_forest_8_001:
+	.byte	BEND, 64
+	.byte	N12, En2, v127
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, Fs2, 127
+	.byte	N24, Fs2, v127
 	.byte	W18
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	W06
 	.byte	PEND
-	.byte	BEND , 64
-	.byte	N12, En2, 127
+mus_rg_viridian_forest_8_002:
+	.byte	BEND, 64
+	.byte	N12, En2, v127
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N24, En2, 127
+	.byte	N24, En2, v127
 	.byte	W06
-	.byte	BEND , 74
+	.byte	BEND, 74
 	.byte	W06
 	.byte	64
 	.byte	W06
@@ -2257,28 +2231,24 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	64
 	.byte	N12
 	.byte	W36
-	.byte	N06, En1, 120
+	.byte	N06, En1, v120
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	N12, Fs2, 127
+	.byte	N12, Fs2, v127
 	.byte	W18
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	W06
-	.byte	PATT , 101, 214
-	.byte	W13
-	.byte	8
-	.byte	PATT , 81, 214
-	.byte	W13
-	.byte	8
-	.byte	PATT , 101, 214
-	.byte	W13
-	.byte	8
-	.byte	PATT , 81, 214
-	.byte	W13
-	.byte	8
-	.byte	BEND , 64
-	.byte	N24, En2, 127
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_001
+	.byte	BEND, 64
+	.byte	N24, En2, v127
 	.byte	W72
 	.byte	N24
 	.byte	W24
@@ -2294,8 +2264,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	W72
 	.byte	N24
 	.byte	W24
-	.byte	VOICE , 83
-	.byte	N12, En3, 64
+	.byte	VOICE, 83
+	.byte	N12, En3, v064
 	.byte	W24
 	.byte	Bn3
 	.byte	W24
@@ -2303,7 +2273,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	W24
 	.byte	Dn4
 	.byte	W24
-	.byte	N12, Cs4, 64
+mus_rg_viridian_forest_8_003:
+	.byte	N12, Cs4, v064
 	.byte	W24
 	.byte	Gs3
 	.byte	W24
@@ -2312,7 +2283,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	Bn3
 	.byte	W24
 	.byte	PEND
-	.byte	N12, As3, 64
+mus_rg_viridian_forest_8_004:
+	.byte	N12, As3, v064
 	.byte	W24
 	.byte	En3
 	.byte	W24
@@ -2321,7 +2293,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	An3
 	.byte	W24
 	.byte	PEND
-	.byte	N12, Gs3, 64
+mus_rg_viridian_forest_8_005:
+	.byte	N12, Gs3, v064
 	.byte	W24
 	.byte	En3
 	.byte	W24
@@ -2330,7 +2303,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	Ds3
 	.byte	W24
 	.byte	PEND
-	.byte	N12, En3, 64
+mus_rg_viridian_forest_8_006:
+	.byte	N12, En3, v064
 	.byte	W24
 	.byte	Bn3
 	.byte	W24
@@ -2339,28 +2313,21 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	Dn4
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 193, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 204, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 215, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 226, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 193, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 204, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 215, 214
-	.byte	W13
-	.byte	GsM2
-	.byte	N24, En3, 64
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_003
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_004
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_005
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_006
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_003
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_004
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_005
+	.byte	N24, En3, v064
 	.byte	W24
 	.byte	Bn3
 	.byte	W24
@@ -2392,34 +2359,34 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	W24
 	.byte	Ds3
 	.byte	W24
-	.byte	VOICE , 80
-	.byte	N84, En2, 120
+	.byte	VOICE, 80
+	.byte	N84, En2, v120
 	.byte	W84
 	.byte	W03
-	.byte	N03, Ds2, 64
+	.byte	N03, Ds2, v064
 	.byte	W03
 	.byte	Dn2
 	.byte	W03
 	.byte	Cs2
 	.byte	W03
-	.byte	N92, Cn2, 120
+	.byte	N92, Cn2, v120
 	.byte	W92
 	.byte	W01
-	.byte	N03, Cs2, 64
+	.byte	N03, Cs2, v064
 	.byte	W03
-	.byte	N84, Dn2, 120
+	.byte	N84, Dn2, v120
 	.byte	W84
 	.byte	W03
-	.byte	N03, Cs2, 64
+	.byte	N03, Cs2, v064
 	.byte	W03
 	.byte	Cn2
 	.byte	W03
 	.byte	Bn1
 	.byte	W03
-	.byte	N80, As1, 120
+	.byte	N80, As1, v120
 	.byte	W80
 	.byte	W01
-	.byte	N03, Bn1, 64
+	.byte	N03, Bn1, v064
 	.byte	W03
 	.byte	Cn2
 	.byte	W03
@@ -2429,23 +2396,23 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	W03
 	.byte	Ds2
 	.byte	W03
-	.byte	N96, En2, 120
+	.byte	N96, En2, v120
 	.byte	W96
 	.byte	N92, Fn2
 	.byte	W92
 	.byte	W01
-	.byte	N03, Fs2, 64
+	.byte	N03, Fs2, v064
 	.byte	W03
-	.byte	N84, Gn2, 120
+	.byte	N84, Gn2, v120
 	.byte	W84
 	.byte	W03
-	.byte	N03, Gs2, 64
+	.byte	N03, Gs2, v064
 	.byte	W03
 	.byte	An2
 	.byte	W03
 	.byte	As2
 	.byte	W03
-	.byte	N96, Bn2, 120
+	.byte	N96, Bn2, v120
 	.byte	W96
 	.byte	N24, En2
 	.byte	W72
@@ -2463,7 +2430,8 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	W72
 	.byte	N24
 	.byte	W24
-	.byte	N09, En3, 64
+mus_rg_viridian_forest_8_007:
+	.byte	N09, En3, v064
 	.byte	W36
 	.byte	N12, En2
 	.byte	W24
@@ -2472,138 +2440,120 @@ sSong499_Part7: @ 0x088DD5CD
 	.byte	N24, Fs3
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 150, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	GOTO , 225, 213
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_8_007
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_8_B1
 	.byte	FINE
-	.globl sSong499_Part8
-sSong499_Part8: @ 0x088DD7CC
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 77
-	.byte	N03, En3, 100
+
+mus_rg_viridian_forest_9: @ 0x088DD7CC
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 77
+	.byte	N03, En3, v100
 	.byte	W03
-	.byte	En3, 56
-	.byte	W03
-	.byte	N03
+	.byte	En3, v056
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	N06, En3, 120
+	.byte	N03
+	.byte	W03
+mus_rg_viridian_forest_9_B1:
+	.byte	N06, En3, v120
 	.byte	W12
-	.byte	Cn1, 72
+	.byte	Cn1, v072
 	.byte	W12
-	.byte	Dn3, 120
+	.byte	Dn3, v120
 	.byte	W12
 	.byte	En3
 	.byte	W24
-	.byte	Cn1, 72
+	.byte	Cn1, v072
 	.byte	W12
-	.byte	Dn3, 120
+	.byte	Dn3, v120
 	.byte	W24
 	.byte	PEND
-	.byte	N06, En3, 120
+mus_rg_viridian_forest_9_000:
+	.byte	N06, En3, v120
 	.byte	W12
-	.byte	Cn1, 72
+	.byte	Cn1, v072
 	.byte	W12
-	.byte	Dn3, 120
-	.byte	W12
-	.byte	En3
-	.byte	W24
-	.byte	Cn1, 72
-	.byte	W12
-	.byte	Dn3, 120
-	.byte	W12
-	.byte	N03, Dn3, 100
-	.byte	W03
-	.byte	Dn3, 56
-	.byte	W03
-	.byte	N03
-	.byte	W03
-	.byte	N03
-	.byte	W03
-	.byte	PEND
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	N06, En3, 120
-	.byte	W12
-	.byte	Cn1, 72
-	.byte	W12
-	.byte	Dn3, 120
+	.byte	Dn3, v120
 	.byte	W12
 	.byte	En3
 	.byte	W24
-	.byte	Cn1, 72
+	.byte	Cn1, v072
 	.byte	W12
-	.byte	Dn3, 120
+	.byte	Dn3, v120
 	.byte	W12
-	.byte	N03, En3, 100
+	.byte	N03, Dn3, v100
 	.byte	W03
-	.byte	En3, 56
+	.byte	Dn3, v056
 	.byte	W03
 	.byte	N03
 	.byte	W03
 	.byte	N03
 	.byte	W03
 	.byte	PEND
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 240, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 19, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 240, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 19, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 240, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 221, 215
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 19, 216
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+mus_rg_viridian_forest_9_001:
+	.byte	N06, En3, v120
+	.byte	W12
+	.byte	Cn1, v072
+	.byte	W12
+	.byte	Dn3, v120
+	.byte	W12
+	.byte	En3
+	.byte	W24
+	.byte	Cn1, v072
+	.byte	W12
+	.byte	Dn3, v120
+	.byte	W12
+	.byte	N03, En3, v100
+	.byte	W03
+	.byte	En3, v056
+	.byte	W03
+	.byte	N03
+	.byte	W03
+	.byte	N03
+	.byte	W03
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_B1
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_9_001
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -2644,289 +2594,280 @@ sSong499_Part8: @ 0x088DD7CC
 	.byte	W96
 	.byte	W96
 	.byte	W84
-	.byte	N03, En3, 100
+	.byte	N03, En3, v100
 	.byte	W03
-	.byte	En3, 56
-	.byte	W03
-	.byte	N03
+	.byte	En3, v056
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	GOTO , 221, 215
-	.byte	W13
-	.byte	GsM2
+	.byte	N03
+	.byte	W03
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_9_B1
 	.byte	FINE
-	.globl sSong499_Part9
-sSong499_Part9: @ 0x088DD8A6
-	.byte	KEYSH , 0
-	.byte	VOICE , 127
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	VOL , 45
+
+mus_rg_viridian_forest_10: @ 0x088DD8A6
+	.byte	KEYSH, 0
+	.byte	VOICE, 127
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	VOL, 45
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	PAN , 0
-	.byte	N06, Gn5, 120
+mus_rg_viridian_forest_10_B1:
+	.byte	VOICE, 127
+	.byte	PAN, 0
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 96
+	.byte	PAN, 127
+	.byte	N06, Gn5, v096
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 80
+	.byte	PAN, 0
+	.byte	N06, Gn5, v080
 	.byte	W12
-	.byte	Gn5, 36
+	.byte	Gn5, v036
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 60
+	.byte	PAN, 127
+	.byte	N06, Gn5, v060
 	.byte	W12
-	.byte	Gn5, 28
+	.byte	Gn5, v028
 	.byte	W12
-	.byte	N06, Gn5, 120
+mus_rg_viridian_forest_10_000:
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 96
+	.byte	PAN, 0
+	.byte	N06, Gn5, v096
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 80
+	.byte	PAN, 127
+	.byte	N06, Gn5, v080
 	.byte	W12
-	.byte	Gn5, 36
+	.byte	Gn5, v036
 	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 60
+	.byte	PAN, 0
+	.byte	N06, Gn5, v060
 	.byte	W12
-	.byte	Gn5, 28
-	.byte	W12
-	.byte	PEND
-	.byte	N06, Gn5, 120
-	.byte	W12
-	.byte	Gn5, 52
-	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 96
-	.byte	W12
-	.byte	Gn5, 52
-	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 80
-	.byte	W12
-	.byte	Gn5, 36
-	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 60
-	.byte	W12
-	.byte	Gn5, 28
+	.byte	Gn5, v028
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PAN , 0
-	.byte	N06, Gn5, 120
+mus_rg_viridian_forest_10_001:
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 96
+	.byte	PAN, 127
+	.byte	N06, Gn5, v096
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 80
+	.byte	PAN, 0
+	.byte	N06, Gn5, v080
 	.byte	W12
-	.byte	Gn5, 36
+	.byte	Gn5, v036
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 60
+	.byte	PAN, 127
+	.byte	N06, Gn5, v060
 	.byte	W12
-	.byte	Gn5, 28
+	.byte	Gn5, v028
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 255, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 39, 217
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 255, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 39, 217
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 255, 216
-	.byte	W13
-	.byte	GsM2
-	.byte	PATT , 220, 216
-	.byte	W13
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+mus_rg_viridian_forest_10_002:
+	.byte	PAN, 0
+	.byte	N06, Gn5, v120
+	.byte	W12
+	.byte	Gn5, v052
+	.byte	W12
+	.byte	PAN, 127
+	.byte	N06, Gn5, v096
+	.byte	W12
+	.byte	Gn5, v052
+	.byte	W12
+	.byte	PAN, 0
+	.byte	N06, Gn5, v080
+	.byte	W12
+	.byte	Gn5, v036
+	.byte	W12
+	.byte	PAN, 127
+	.byte	N06, Gn5, v060
+	.byte	W12
+	.byte	Gn5, v028
+	.byte	W12
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_002
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_001
+	.byte	PATT
+	.4byte	mus_rg_viridian_forest_10_000
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 126
-	.byte	PAN , 1
+	.byte	VOICE, 126
+	.byte	PAN, 1
 	.byte	W42
-	.byte	N01, Fn5, 24
+	.byte	N01, Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 48
+	.byte	Fn5, v048
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 60
+	.byte	Fn5, v060
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 76
+	.byte	Fn5, v076
 	.byte	W03
-	.byte	Fn5, 80
+	.byte	Fn5, v080
 	.byte	W03
-	.byte	Fn5, 100
+	.byte	Fn5, v100
 	.byte	W03
-	.byte	Fn5, 104
+	.byte	Fn5, v104
 	.byte	W03
-	.byte	Fn5, 80
-	.byte	W03
-	.byte	N01
-	.byte	W03
-	.byte	PAN , 64
-	.byte	N01, Fn5, 56
+	.byte	Fn5, v080
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	PAN , 127
-	.byte	N01, Fn5, 32
-	.byte	W03
-	.byte	Fn5, 36
-	.byte	W03
-	.byte	Fn5, 24
+	.byte	PAN, 64
+	.byte	N01, Fn5, v056
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	PAN , 127
-	.byte	N01
+	.byte	PAN, 127
+	.byte	N01, Fn5, v032
+	.byte	W03
+	.byte	Fn5, v036
+	.byte	W03
+	.byte	Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
+	.byte	PAN, 127
 	.byte	N01
-	.byte	W03
-	.byte	Fn5, 16
 	.byte	W03
 	.byte	N01
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v016
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 4
+	.byte	N01
+	.byte	W03
+	.byte	Fn5, v008
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v004
 	.byte	W03
-	.byte	Fn5, 4
+	.byte	N01
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v008
+	.byte	W03
+	.byte	Fn5, v004
+	.byte	W03
+	.byte	Fn5, v008
 	.byte	W60
 	.byte	W96
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W12
-	.byte	N01, Fn5, 24
+	.byte	N01, Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 48
+	.byte	Fn5, v048
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 60
+	.byte	Fn5, v060
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 76
+	.byte	Fn5, v076
 	.byte	W03
-	.byte	Fn5, 80
+	.byte	Fn5, v080
 	.byte	W03
-	.byte	Fn5, 100
+	.byte	Fn5, v100
 	.byte	W03
-	.byte	Fn5, 104
+	.byte	Fn5, v104
 	.byte	W03
-	.byte	Fn5, 80
-	.byte	W03
-	.byte	N01
-	.byte	W03
-	.byte	PAN , 64
-	.byte	N01, Fn5, 56
+	.byte	Fn5, v080
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	PAN , 1
-	.byte	N01, Fn5, 32
-	.byte	W03
-	.byte	Fn5, 36
-	.byte	W03
-	.byte	Fn5, 24
+	.byte	PAN, 64
+	.byte	N01, Fn5, v056
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	N01
+	.byte	PAN, 1
+	.byte	N01, Fn5, v032
+	.byte	W03
+	.byte	Fn5, v036
+	.byte	W03
+	.byte	Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 16
+	.byte	N01
+	.byte	W03
+	.byte	N01
+	.byte	W03
+	.byte	Fn5, v016
 	.byte	W03
 	.byte	N01
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v008
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 4
+	.byte	Fn5, v004
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v008
 	.byte	W03
-	.byte	Fn5, 4
+	.byte	Fn5, v004
 	.byte	W03
-	.byte	Fn5, 8
+	.byte	Fn5, v008
 	.byte	W90
 	.byte	W96
 	.byte	W96
@@ -2949,44 +2890,44 @@ sSong499_Part9: @ 0x088DD8A6
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	W96
 	.byte	W36
-	.byte	N01, Fn5, 24
+	.byte	N01, Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 48
+	.byte	Fn5, v048
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 60
+	.byte	Fn5, v060
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 76
+	.byte	Fn5, v076
 	.byte	W03
-	.byte	Fn5, 80
+	.byte	Fn5, v080
 	.byte	W03
-	.byte	Fn5, 100
+	.byte	Fn5, v100
 	.byte	W03
-	.byte	Fn5, 104
+	.byte	Fn5, v104
 	.byte	W03
-	.byte	PAN , 63
-	.byte	N01, Fn5, 80
-	.byte	W03
-	.byte	N01
-	.byte	W03
-	.byte	PAN , 0
-	.byte	N01, Fn5, 56
+	.byte	PAN, 63
+	.byte	N01, Fn5, v080
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	Fn5, 32
+	.byte	PAN, 0
+	.byte	N01, Fn5, v056
 	.byte	W03
-	.byte	Fn5, 36
+	.byte	N01
 	.byte	W03
-	.byte	Fn5, 24
+	.byte	Fn5, v032
+	.byte	W03
+	.byte	Fn5, v036
+	.byte	W03
+	.byte	Fn5, v024
 	.byte	W03
 	.byte	N01
 	.byte	W03
@@ -2994,53 +2935,54 @@ sSong499_Part9: @ 0x088DD8A6
 	.byte	W03
 	.byte	N01
 	.byte	W03
-	.byte	VOICE , 127
-	.byte	PAN , 0
-	.byte	N06, Gn5, 120
+	.byte	VOICE, 127
+	.byte	PAN, 0
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W84
-	.byte	PAN , 0
-	.byte	N06, Gn5, 120
+	.byte	PAN, 0
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	W72
 	.byte	127
-	.byte	N06, Gn5, 120
+	.byte	N06, Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W36
-	.byte	PAN , 0
-	.byte	N06, Gn5, 80
+	.byte	PAN, 0
+	.byte	N06, Gn5, v080
 	.byte	W12
-	.byte	Gn5, 36
+	.byte	Gn5, v036
 	.byte	W36
-	.byte	Gn5, 120
+	.byte	Gn5, v120
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 127
-	.byte	N06, Gn5, 96
+	.byte	PAN, 127
+	.byte	N06, Gn5, v096
 	.byte	W12
-	.byte	Gn5, 52
+	.byte	Gn5, v052
 	.byte	W12
-	.byte	PAN , 0
-	.byte	N06, Gn5, 80
+	.byte	PAN, 0
+	.byte	N06, Gn5, v080
 	.byte	W12
-	.byte	Gn5, 36
+	.byte	Gn5, v036
 	.byte	W12
-	.byte	VOICE , 126
-	.byte	PAN , 127
-	.byte	N24, Gn5, 80
+	.byte	VOICE, 126
+	.byte	PAN, 127
+	.byte	N24, Gn5, v080
 	.byte	W24
-	.byte	GOTO , 182, 216
-	.byte	W13
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_viridian_forest_10_B1
 	.byte	FINE
+
+	.align 2, 0
 	.globl mus_rg_viridian_forest
 mus_rg_viridian_forest: @ 0x088DDAE8
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x0862D6B0  @ tone
-	.4byte sSong499_Part0, sSong499_Part1, sSong499_Part2, sSong499_Part3, sSong499_Part4, sSong499_Part5, sSong499_Part6, sSong499_Part7, sSong499_Part8, sSong499_Part9  @ parts
+	.4byte voicegroup_rg_viridian_forest  @ tone
+	.4byte mus_rg_viridian_forest_1, mus_rg_viridian_forest_2, mus_rg_viridian_forest_3, mus_rg_viridian_forest_4, mus_rg_viridian_forest_5, mus_rg_viridian_forest_6, mus_rg_viridian_forest_7, mus_rg_viridian_forest_8, mus_rg_viridian_forest_9, mus_rg_viridian_forest_10  @ parts

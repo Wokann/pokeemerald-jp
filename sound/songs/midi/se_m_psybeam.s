@@ -1,44 +1,43 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong189_Part0
-sSong189_Part0: @ 0x0886C728
-	.byte	KEYSH , 0
-	.byte	TEMPO , 95
-	.byte	VOICE , 45
-	.byte	BENDR , 8
-	.byte	PAN , 64
-	.byte	VOL , 38
-	.byte	MOD , 30
-	.byte	BEND , 65
-	.byte	N42, As2, 120
+	.section .rodata
+
+se_m_psybeam_1: @ 0x0886C728
+	.byte	KEYSH, 0
+	.byte	TEMPO, 95
+	.byte	VOICE, 45
+	.byte	BENDR, 8
+	.byte	PAN, 64
+	.byte	VOL, 38
+	.byte	MOD, 30
+	.byte	BEND, 65
+	.byte	N42, As2, v120
 	.byte	W01
-	.byte	PAN , 67
+	.byte	PAN, 67
 	.byte	W01
 	.byte	69
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W01
-	.byte	PAN , 73
+	.byte	PAN, 73
 	.byte	W01
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W02
-	.byte	PAN , 69
+	.byte	PAN, 69
 	.byte	W01
 	.byte	65
-	.byte	VOL , 82
+	.byte	VOL, 82
 	.byte	W01
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W01
 	.byte	61
-	.byte	VOL , 94
+	.byte	VOL, 94
 	.byte	W01
-	.byte	PAN , 58
+	.byte	PAN, 58
 	.byte	W02
 	.byte	54
-	.byte	VOL , 110
+	.byte	VOL, 110
 	.byte	W02
-	.byte	PAN , 58
+	.byte	PAN, 58
 	.byte	W01
 	.byte	61
 	.byte	W01
@@ -54,40 +53,40 @@ sSong189_Part0: @ 0x0886C728
 	.byte	69
 	.byte	W02
 	.byte	65
-	.byte	VOL , 95
+	.byte	VOL, 95
 	.byte	W01
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W01
 	.byte	61
-	.byte	VOL , 83
+	.byte	VOL, 83
 	.byte	W01
-	.byte	PAN , 58
+	.byte	PAN, 58
 	.byte	W01
 	.byte	54
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W02
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 56
+	.byte	PAN, 58
+	.byte	VOL, 56
 	.byte	W01
-	.byte	PAN , 61
+	.byte	PAN, 61
 	.byte	W01
-	.byte	VOL , 38
+	.byte	VOL, 38
 	.byte	W03
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	FINE
-	.globl sSong189_Part1
-sSong189_Part1: @ 0x0886C78F
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	BENDR , 8
-	.byte	PAN , 64
-	.byte	VOL , 38
-	.byte	MOD , 30
-	.byte	BEND , 65
-	.byte	N42, As1, 40
+
+se_m_psybeam_2: @ 0x0886C78F
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	BENDR, 8
+	.byte	PAN, 64
+	.byte	VOL, 38
+	.byte	MOD, 30
+	.byte	BEND, 65
+	.byte	N42, As1, v040
 	.byte	W02
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W02
 	.byte	71
 	.byte	W02
@@ -112,6 +111,7 @@ sSong189_Part1: @ 0x0886C78F
 	.byte	38
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_psybeam
 se_m_psybeam: @ 0x0886C7BC

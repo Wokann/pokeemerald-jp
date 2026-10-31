@@ -1,26 +1,27 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong59_Part0
-sSong59_Part0: @ 0x088690F0
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 16
-	.byte	VOL , 100
-	.byte	BEND , 65
-	.byte	N12, Fn4, 76
+	.section .rodata
+
+se_ball_bounce_4_1: @ 0x088690F0
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 16
+	.byte	VOL, 100
+	.byte	BEND, 65
+	.byte	N12, Fn4, v076
 	.byte	W12
 	.byte	FINE
-	.globl sSong59_Part1
-sSong59_Part1: @ 0x088690FF
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N09, Fn4, 56
+
+se_ball_bounce_4_2: @ 0x088690FF
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N09, Fn4, v056
 	.byte	W12
 	.byte	FINE
+
+	.align 2, 0
 	.globl se_ball_bounce_4
 se_ball_bounce_4: @ 0x0886910C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

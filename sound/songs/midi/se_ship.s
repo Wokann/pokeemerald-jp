@@ -1,20 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong19_Part0
-sSong19_Part0: @ 0x0886879C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 110
-	.byte	VOICE , 123
-	.byte	VOL , 75
-	.byte	N03, Ds3, 127
+	.section .rodata
+
+se_ship_1: @ 0x0886879C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 110
+	.byte	VOICE, 123
+	.byte	VOL, 75
+	.byte	N03, Ds3, v127
 	.byte	W03
-	.byte	TIE , 72
+	.byte	TIE, Cn4
 	.byte	W21
 	.byte	W24
 	.byte	W18
-	.byte	VOL , 75
+	.byte	VOL, 75
 	.byte	W06
 	.byte	71
 	.byte	W05
@@ -65,9 +64,10 @@ sSong19_Part0: @ 0x0886879C
 	.byte	W22
 	.byte	EOT
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_ship
 se_ship: @ 0x088687E4
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong19_Part0  @ parts
+	.4byte se_ship_1  @ parts

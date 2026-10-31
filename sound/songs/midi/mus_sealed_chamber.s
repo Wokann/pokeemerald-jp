@@ -1,26 +1,26 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong438_Part0
-sSong438_Part0: @ 0x088ADCBC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 70
-	.byte	VOICE , 46
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 100
-	.byte	PAN , 64
+	.section .rodata
+
+mus_sealed_chamber_1: @ 0x088ADCBC
+	.byte	KEYSH, 0
+mus_sealed_chamber_1_B1:
+	.byte	TEMPO, 70
+	.byte	VOICE, 46
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 100
+	.byte	PAN, 64
 	.byte	W72
 	.byte	W72
 	.byte	W72
 	.byte	W60
-	.byte	N06, An2, 64
+	.byte	N06, An2, v064
 	.byte	W06
 	.byte	As2
 	.byte	W06
-	.byte	VOICE , 60
-	.byte	N60, Bn2, 80
+	.byte	VOICE, 60
+	.byte	N60, Bn2, v080
 	.byte	W60
 	.byte	N06, Cs3
 	.byte	W06
@@ -32,7 +32,7 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W06
 	.byte	Fs3
 	.byte	W06
-	.byte	TIE , 65
+	.byte	TIE, Fn3
 	.byte	W72
 	.byte	W48
 	.byte	EOT
@@ -59,7 +59,7 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W06
 	.byte	N60, Cn4
 	.byte	W60
-	.byte	N06, Bn3, 64
+	.byte	N06, Bn3, v064
 	.byte	W06
 	.byte	As3
 	.byte	W06
@@ -73,10 +73,10 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W24
 	.byte	W72
 	.byte	W72
-	.byte	VOICE , 14
-	.byte	N60, Fs3, 60
+	.byte	VOICE, 14
+	.byte	N60, Fs3, v060
 	.byte	W60
-	.byte	N06, Dn3, 64
+	.byte	N06, Dn3, v064
 	.byte	W12
 	.byte	N60, Fs3
 	.byte	W60
@@ -84,8 +84,8 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W12
 	.byte	N72, As3
 	.byte	W72
-	.byte	VOICE , 73
-	.byte	N06, Fn4, 48
+	.byte	VOICE, 73
+	.byte	N06, Fn4, v048
 	.byte	W12
 	.byte	As3
 	.byte	W06
@@ -109,7 +109,7 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W06
 	.byte	N60, Bn4
 	.byte	W60
-	.byte	N06, Cn5, 40
+	.byte	N06, Cn5, v040
 	.byte	W06
 	.byte	Cs5
 	.byte	W06
@@ -119,9 +119,9 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W12
 	.byte	N48, Cs5
 	.byte	W48
-	.byte	N06, Ds5, 64
+	.byte	N06, Ds5, v064
 	.byte	W12
-	.byte	Bn4, 40
+	.byte	Bn4, v040
 	.byte	W06
 	.byte	As4
 	.byte	W06
@@ -137,7 +137,7 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W12
 	.byte	N06, Gs4
 	.byte	W12
-	.byte	N60, Dn4, 48
+	.byte	N60, Dn4, v048
 	.byte	W60
 	.byte	N06, Cs4
 	.byte	W06
@@ -157,26 +157,26 @@ sSong438_Part0: @ 0x088ADCBC
 	.byte	W06
 	.byte	N60, Cn4
 	.byte	W60
-	.byte	VOICE , 60
+	.byte	VOICE, 60
 	.byte	N06, An2
 	.byte	W06
 	.byte	As2
 	.byte	W06
-	.byte	GOTO , 190, 220
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_1_B1
 	.byte	FINE
-	.globl sSong438_Part1
-sSong438_Part1: @ 0x088ADD9E
-	.byte	KEYSH , 0
-	.byte	VOICE , 46
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 84
-	.byte	PAN , 32
-	.byte	N06, Bn2, 64
+
+mus_sealed_chamber_2: @ 0x088ADD9E
+	.byte	KEYSH, 0
+mus_sealed_chamber_2_B1:
+	.byte	VOICE, 46
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 84
+	.byte	PAN, 32
+	.byte	N06, Bn2, v064
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -188,8 +188,9 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
-	.byte	PAN , 48
-	.byte	N06, Fs4, 64
+mus_sealed_chamber_2_000:
+	.byte	PAN, 48
+	.byte	N06, Fs4, v064
 	.byte	W12
 	.byte	Gs4
 	.byte	W12
@@ -202,8 +203,9 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	Gs5
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 112
-	.byte	N06, As5, 64
+mus_sealed_chamber_2_001:
+	.byte	PAN, 112
+	.byte	N06, As5, v064
 	.byte	W12
 	.byte	Fn5
 	.byte	W12
@@ -216,7 +218,7 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	Cs5
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 88
+	.byte	PAN, 88
 	.byte	N04, As4
 	.byte	W08
 	.byte	Fn4
@@ -229,14 +231,14 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W08
 	.byte	As3
 	.byte	W08
-	.byte	PAN , 16
+	.byte	PAN, 16
 	.byte	N04, Ds4
 	.byte	W08
 	.byte	As3
 	.byte	W08
 	.byte	Fs3
 	.byte	W08
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N06, Bn2
 	.byte	W12
 	.byte	Dn3
@@ -249,14 +251,12 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
-	.byte	PATT , 188, 221
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 205, 221
-	.byte	W10
-	.byte	GsM2
-	.byte	PAN , 91
-	.byte	N04, As4, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_2_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_2_001
+	.byte	PAN, 91
+	.byte	N04, As4, v064
 	.byte	W08
 	.byte	Fn4
 	.byte	W08
@@ -268,14 +268,14 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W08
 	.byte	As3
 	.byte	W08
-	.byte	PAN , 16
+	.byte	PAN, 16
 	.byte	N04, Cn4
 	.byte	W08
 	.byte	As3
 	.byte	W08
 	.byte	Fn3
 	.byte	W08
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N06, Dn3
 	.byte	W12
 	.byte	Fs3
@@ -288,7 +288,7 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	Fs4
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N06, Gs4
 	.byte	W12
 	.byte	Bn4
@@ -301,7 +301,7 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	Bn5
 	.byte	W12
-	.byte	PAN , 112
+	.byte	PAN, 112
 	.byte	N06, Cs6
 	.byte	W12
 	.byte	Gs5
@@ -314,7 +314,7 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	Ds5
 	.byte	W12
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Cn5
 	.byte	W08
 	.byte	As4
@@ -327,78 +327,78 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W08
 	.byte	Cn4
 	.byte	W08
-	.byte	PAN , 16
+	.byte	PAN, 16
 	.byte	N04, Fn4
 	.byte	W08
 	.byte	Cn4
 	.byte	W04
-	.byte	VOICE , 47
-	.byte	PAN , 32
+	.byte	VOICE, 47
+	.byte	PAN, 32
 	.byte	N06, Fs1
 	.byte	W06
-	.byte	Fs1, 48
+	.byte	Fs1, v048
 	.byte	W06
-	.byte	PAN , 98
-	.byte	VOL , 100
-	.byte	N12, Bn1, 64
+	.byte	PAN, 98
+	.byte	VOL, 100
+	.byte	N12, Bn1, v064
 	.byte	W60
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N06, Fs1
 	.byte	W06
-	.byte	Fs1, 44
+	.byte	Fs1, v044
 	.byte	W06
-	.byte	PAN , 95
-	.byte	N06, Bn1, 32
+	.byte	PAN, 95
+	.byte	N06, Bn1, v032
 	.byte	W12
 	.byte	N06
 	.byte	W12
-	.byte	Bn1, 40
+	.byte	Bn1, v040
 	.byte	W12
-	.byte	Bn1, 48
+	.byte	Bn1, v048
 	.byte	W12
-	.byte	Bn1, 68
+	.byte	Bn1, v068
 	.byte	W12
-	.byte	PAN , 32
-	.byte	N06, Ds1, 84
+	.byte	PAN, 32
+	.byte	N06, Ds1, v084
 	.byte	W06
-	.byte	Ds1, 64
+	.byte	Ds1, v064
 	.byte	W06
-	.byte	PAN , 95
+	.byte	PAN, 95
 	.byte	N12, As1
 	.byte	W60
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N06, Cn1
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	PAN , 95
+	.byte	PAN, 95
 	.byte	N12, Cn2
 	.byte	W24
-	.byte	PAN , 31
-	.byte	N06, Fs1, 48
+	.byte	PAN, 31
+	.byte	N06, Fs1, v048
 	.byte	W12
-	.byte	PAN , 94
-	.byte	N06, Fs2, 64
+	.byte	PAN, 94
+	.byte	N06, Fs2, v064
 	.byte	W12
-	.byte	PAN , 31
-	.byte	N12, Fs1, 48
+	.byte	PAN, 31
+	.byte	N12, Fs1, v048
 	.byte	W12
-	.byte	N06, Fs1, 44
+	.byte	N06, Fs1, v044
 	.byte	W12
-	.byte	VOICE , 73
-	.byte	PAN , 64
-	.byte	N60, Fs4, 64
+	.byte	VOICE, 73
+	.byte	PAN, 64
+	.byte	N60, Fs4, v064
 	.byte	W60
-	.byte	N03, Gs4, 36
+	.byte	N03, Gs4, v036
 	.byte	W03
-	.byte	An4, 40
+	.byte	An4, v040
 	.byte	W03
-	.byte	Bn4, 44
+	.byte	Bn4, v044
 	.byte	W03
-	.byte	Cs5, 48
+	.byte	Cs5, v048
 	.byte	W03
-	.byte	VOL , 85
-	.byte	N60, Dn5, 64
+	.byte	VOL, 85
+	.byte	N60, Dn5, v064
 	.byte	W60
 	.byte	N06, Bn4
 	.byte	W12
@@ -410,29 +410,29 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W06
 	.byte	As4
 	.byte	W06
-	.byte	Fn4, 44
+	.byte	Fn4, v044
 	.byte	W06
 	.byte	Cn4
 	.byte	W06
 	.byte	Fn4
 	.byte	W06
-	.byte	Bn4, 64
+	.byte	Bn4, v064
 	.byte	W06
-	.byte	Fn4, 44
+	.byte	Fn4, v044
 	.byte	W06
 	.byte	Cs4
 	.byte	W06
 	.byte	Fn4
 	.byte	W06
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
-	.byte	Fn4, 44
+	.byte	Fn4, v044
 	.byte	W06
 	.byte	As4
 	.byte	W06
 	.byte	Cs5
 	.byte	W06
-	.byte	N60, Dn5, 64
+	.byte	N60, Dn5, v064
 	.byte	W60
 	.byte	N06, Ds5
 	.byte	W06
@@ -462,7 +462,8 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W12
 	.byte	N06, Bn4
 	.byte	W12
-	.byte	N60, As4, 64
+mus_sealed_chamber_2_002:
+	.byte	N60, As4, v064
 	.byte	W60
 	.byte	N06, Gs4
 	.byte	W06
@@ -475,244 +476,233 @@ sSong438_Part1: @ 0x088ADD9E
 	.byte	W24
 	.byte	Gs4
 	.byte	W24
-	.byte	PATT , 52, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N60, Fn4, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_2_002
+	.byte	N60, Fn4, v064
 	.byte	W72
-	.byte	GOTO , 160, 221
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_2_B1
 	.byte	FINE
-	.globl sSong438_Part2
-sSong438_Part2: @ 0x088ADF54
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 73
-	.byte	PAN , 82
-	.byte	N12, Fs4, 24
+
+mus_sealed_chamber_3: @ 0x088ADF54
+	.byte	KEYSH, 0
+mus_sealed_chamber_3_B1:
+	.byte	VOICE, 48
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 73
+	.byte	PAN, 82
+	.byte	N12, Fs4, v024
 	.byte	W12
-	.byte	Gs4, 28
+	.byte	Gs4, v028
 	.byte	W12
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W12
-	.byte	Gs4, 36
+	.byte	Gs4, v036
 	.byte	W12
-	.byte	Fs4, 40
+	.byte	Fs4, v040
 	.byte	W12
-	.byte	Gs4, 44
+	.byte	Gs4, v044
 	.byte	W12
-	.byte	N12, Fs4, 48
+mus_sealed_chamber_3_000:
+	.byte	N12, Fs4, v048
 	.byte	W12
-	.byte	Gs4, 52
+	.byte	Gs4, v052
 	.byte	W12
-	.byte	Fs4, 56
+	.byte	Fs4, v056
 	.byte	W12
-	.byte	Gs4, 60
+	.byte	Gs4, v060
 	.byte	W12
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W12
-	.byte	Gs4, 68
-	.byte	W12
-	.byte	PEND
-	.byte	N12, Fn4, 72
-	.byte	W12
-	.byte	As4, 68
-	.byte	W12
-	.byte	Fn4, 64
-	.byte	W12
-	.byte	As4, 60
-	.byte	W12
-	.byte	Fn4, 56
-	.byte	W12
-	.byte	As4, 48
+	.byte	Gs4, v068
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fn4, 44
+mus_sealed_chamber_3_001:
+	.byte	N12, Fn4, v072
 	.byte	W12
-	.byte	As4, 40
+	.byte	As4, v068
 	.byte	W12
-	.byte	Fn4, 36
+	.byte	Fn4, v064
 	.byte	W12
-	.byte	As4, 28
+	.byte	As4, v060
 	.byte	W12
-	.byte	Fn4, 24
+	.byte	Fn4, v056
 	.byte	W12
-	.byte	As4, 20
-	.byte	W12
-	.byte	PEND
-	.byte	N12, Fs4, 24
-	.byte	W12
-	.byte	Gs4, 28
-	.byte	W12
-	.byte	Fs4, 32
-	.byte	W12
-	.byte	Gs4, 36
-	.byte	W12
-	.byte	Fs4, 40
-	.byte	W12
-	.byte	Gs4, 44
+	.byte	As4, v048
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Fn4, 76
+mus_sealed_chamber_3_002:
+	.byte	N12, Fn4, v044
 	.byte	W12
-	.byte	As4, 72
+	.byte	As4, v040
 	.byte	W12
-	.byte	Fn4, 64
+	.byte	Fn4, v036
 	.byte	W12
-	.byte	As4, 60
+	.byte	As4, v028
 	.byte	W12
-	.byte	Fn4, 56
+	.byte	Fn4, v024
 	.byte	W12
-	.byte	As4, 52
-	.byte	W12
-	.byte	Fn4, 48
-	.byte	W12
-	.byte	As4, 44
-	.byte	W12
-	.byte	Fn4, 40
-	.byte	W12
-	.byte	As4, 32
-	.byte	W12
-	.byte	Fn4, 28
-	.byte	W12
-	.byte	As4, 24
-	.byte	W12
-	.byte	PATT , 175, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Fn4, 72
-	.byte	W12
-	.byte	As4, 68
-	.byte	W12
-	.byte	Fn4, 64
-	.byte	W12
-	.byte	As4, 60
-	.byte	W12
-	.byte	Fn4, 56
-	.byte	W12
-	.byte	As4, 52
+	.byte	As4, v020
 	.byte	W12
 	.byte	PEND
-	.byte	Fn4, 44
+mus_sealed_chamber_3_003:
+	.byte	N12, Fs4, v024
 	.byte	W12
-	.byte	As4, 40
+	.byte	Gs4, v028
 	.byte	W12
-	.byte	Fn4, 36
+	.byte	Fs4, v032
 	.byte	W12
-	.byte	As4, 32
+	.byte	Gs4, v036
 	.byte	W12
-	.byte	Fn4, 28
+	.byte	Fs4, v040
 	.byte	W12
-	.byte	As4, 24
+	.byte	Gs4, v044
 	.byte	W12
-	.byte	PATT , 175, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 247, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Fn4, 44
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+	.byte	N12, Fn4, v076
 	.byte	W12
-	.byte	As4, 40
+	.byte	As4, v072
 	.byte	W12
-	.byte	Fn4, 36
+	.byte	Fn4, v064
 	.byte	W12
-	.byte	As4, 32
+	.byte	As4, v060
 	.byte	W12
-	.byte	Fn4, 28
+	.byte	Fn4, v056
 	.byte	W12
-	.byte	As4, 20
+	.byte	As4, v052
 	.byte	W12
-	.byte	PATT , 175, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 247, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Fn4, 48
+	.byte	Fn4, v048
 	.byte	W12
-	.byte	As4, 44
+	.byte	As4, v044
 	.byte	W12
-	.byte	Fn4, 36
+	.byte	Fn4, v040
 	.byte	W12
-	.byte	As4, 32
+	.byte	As4, v032
 	.byte	W12
-	.byte	Fn4, 28
+	.byte	Fn4, v028
 	.byte	W12
-	.byte	As4, 24
+	.byte	As4, v024
 	.byte	W12
-	.byte	PATT , 175, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Fn4, 76
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+mus_sealed_chamber_3_004:
+	.byte	N12, Fn4, v072
 	.byte	W12
-	.byte	As4, 72
+	.byte	As4, v068
 	.byte	W12
-	.byte	Fn4, 68
+	.byte	Fn4, v064
 	.byte	W12
-	.byte	As4, 60
+	.byte	As4, v060
 	.byte	W12
-	.byte	Fn4, 56
+	.byte	Fn4, v056
 	.byte	W12
-	.byte	As4, 52
+	.byte	As4, v052
 	.byte	W12
-	.byte	Fn4, 48
+	.byte	PEND
+	.byte	Fn4, v044
 	.byte	W12
-	.byte	As4, 44
+	.byte	As4, v040
 	.byte	W12
-	.byte	Fn4, 40
+	.byte	Fn4, v036
 	.byte	W12
-	.byte	As4, 36
+	.byte	As4, v032
 	.byte	W12
-	.byte	Fn4, 32
+	.byte	Fn4, v028
 	.byte	W12
-	.byte	As4, 28
+	.byte	As4, v024
 	.byte	W12
-	.byte	PATT , 175, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 115, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 135, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 155, 223
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 86, 223
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_004
+	.byte	N12, Fn4, v044
+	.byte	W12
+	.byte	As4, v040
+	.byte	W12
+	.byte	Fn4, v036
+	.byte	W12
+	.byte	As4, v032
+	.byte	W12
+	.byte	Fn4, v028
+	.byte	W12
+	.byte	As4, v020
+	.byte	W12
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_004
+	.byte	N12, Fn4, v048
+	.byte	W12
+	.byte	As4, v044
+	.byte	W12
+	.byte	Fn4, v036
+	.byte	W12
+	.byte	As4, v032
+	.byte	W12
+	.byte	Fn4, v028
+	.byte	W12
+	.byte	As4, v024
+	.byte	W12
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+	.byte	N12, Fn4, v076
+	.byte	W12
+	.byte	As4, v072
+	.byte	W12
+	.byte	Fn4, v068
+	.byte	W12
+	.byte	As4, v060
+	.byte	W12
+	.byte	Fn4, v056
+	.byte	W12
+	.byte	As4, v052
+	.byte	W12
+	.byte	Fn4, v048
+	.byte	W12
+	.byte	As4, v044
+	.byte	W12
+	.byte	Fn4, v040
+	.byte	W12
+	.byte	As4, v036
+	.byte	W12
+	.byte	Fn4, v032
+	.byte	W12
+	.byte	As4, v028
+	.byte	W12
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_001
+	.byte	PATT
+	.4byte	mus_sealed_chamber_3_002
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_3_B1
 	.byte	FINE
-	.globl sSong438_Part3
-sSong438_Part3: @ 0x088AE0AA
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	VOL , 50
-	.byte	PAN , 2
-	.byte	TIE , 62, 64
+
+mus_sealed_chamber_4: @ 0x088AE0AA
+	.byte	KEYSH, 0
+mus_sealed_chamber_4_B1:
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	VOL, 50
+	.byte	PAN, 2
+	.byte	TIE, Dn3, v064
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -720,39 +710,43 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	W06
 	.byte	En3
 	.byte	W06
-	.byte	N60, Fn3, 64
+mus_sealed_chamber_4_000:
+	.byte	N60, Fn3, v064
 	.byte	W60
 	.byte	N06, Ds3
 	.byte	W06
 	.byte	Cs3
 	.byte	W06
 	.byte	PEND
-	.byte	N60, Cn3, 64
+mus_sealed_chamber_4_001:
+	.byte	N60, Cn3, v064
 	.byte	W60
 	.byte	N06, Bn2
 	.byte	W06
 	.byte	Cs3
 	.byte	W06
 	.byte	PEND
-	.byte	TIE , 62
+	.byte	TIE, Dn3
 	.byte	W72
 	.byte	W66
 	.byte	EOT
 	.byte	N06, Cs3
 	.byte	W06
-	.byte	N60, Cn3, 64
+mus_sealed_chamber_4_002:
+	.byte	N60, Cn3, v064
 	.byte	W60
 	.byte	N06, As2
 	.byte	W06
 	.byte	Gs2
 	.byte	W06
 	.byte	PEND
-	.byte	N66, Fn2, 64
+mus_sealed_chamber_4_003:
+	.byte	N66, Fn2, v064
 	.byte	W66
 	.byte	N06, Fs2
 	.byte	W06
 	.byte	PEND
-	.byte	TIE , 55
+	.byte	TIE, Gn2
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -760,7 +754,8 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	W06
 	.byte	Ds3
 	.byte	W06
-	.byte	N60, Fs3, 64
+mus_sealed_chamber_4_004:
+	.byte	N60, Fs3, v064
 	.byte	W60
 	.byte	N06, Gs3
 	.byte	W06
@@ -769,7 +764,7 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	PEND
 	.byte	N72, Fn3
 	.byte	W72
-	.byte	TIE , 62
+	.byte	TIE, Dn3
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -777,25 +772,21 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	W06
 	.byte	En3
 	.byte	W06
-	.byte	PATT , 198, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 208, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	TIE , 62, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_001
+	.byte	TIE, Dn3, v064
 	.byte	W72
 	.byte	W66
 	.byte	EOT
 	.byte	N06, Cs3
 	.byte	W06
-	.byte	PATT , 226, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 236, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	TIE , 55, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_002
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_003
+	.byte	TIE, Gn2, v064
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -803,12 +794,11 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	W06
 	.byte	Ds3
 	.byte	W06
-	.byte	PATT , 254, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	N72, Fn3, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_004
+	.byte	N72, Fn3, v064
 	.byte	W72
-	.byte	TIE , 62
+	.byte	TIE, Dn3
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -816,27 +806,25 @@ sSong438_Part3: @ 0x088AE0AA
 	.byte	W06
 	.byte	En3
 	.byte	W06
-	.byte	PATT , 198, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 208, 224
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 172, 224
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_4_001
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_4_B1
 	.byte	FINE
-	.globl sSong438_Part4
-sSong438_Part4: @ 0x088AE160
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	VOL , 50
-	.byte	PAN , 127
-	.byte	TIE , 68, 64
+
+mus_sealed_chamber_5: @ 0x088AE160
+	.byte	KEYSH, 0
+mus_sealed_chamber_5_B1:
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	VOL, 50
+	.byte	PAN, 127
+	.byte	TIE, Gs3, v064
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -844,45 +832,50 @@ sSong438_Part4: @ 0x088AE160
 	.byte	W06
 	.byte	An3
 	.byte	W06
-	.byte	TIE , 70
+	.byte	TIE, As3
 	.byte	W72
 	.byte	W66
 	.byte	EOT
 	.byte	N06, An3
 	.byte	W06
-	.byte	N60, Gs3, 64
+mus_sealed_chamber_5_000:
+	.byte	N60, Gs3, v064
 	.byte	W60
 	.byte	N06, Bn3
 	.byte	W06
 	.byte	Cs4
 	.byte	W06
 	.byte	PEND
-	.byte	N60, Dn4, 64
+mus_sealed_chamber_5_001:
+	.byte	N60, Dn4, v064
 	.byte	W60
 	.byte	N12, Bn3
 	.byte	W12
 	.byte	PEND
-	.byte	N60, Cs4, 64
+mus_sealed_chamber_5_002:
+	.byte	N60, Cs4, v064
 	.byte	W60
 	.byte	N12, As3
 	.byte	W12
 	.byte	PEND
-	.byte	N66, Cn4, 64
+mus_sealed_chamber_5_003:
+	.byte	N66, Cn4, v064
 	.byte	W66
 	.byte	N06, Fn3
 	.byte	W06
 	.byte	PEND
-	.byte	N60, Fs3, 64
+mus_sealed_chamber_5_004:
+	.byte	N60, Fs3, v064
 	.byte	W60
 	.byte	N06, Bn3
 	.byte	W06
 	.byte	Cs4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 141, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	N60, Cs4, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_001
+mus_sealed_chamber_5_005:
+	.byte	N60, Cs4, v064
 	.byte	W60
 	.byte	N06, Ds4
 	.byte	W06
@@ -891,7 +884,7 @@ sSong438_Part4: @ 0x088AE160
 	.byte	PEND
 	.byte	N72, Cn4
 	.byte	W72
-	.byte	TIE , 68
+	.byte	TIE, Gs3
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -899,36 +892,29 @@ sSong438_Part4: @ 0x088AE160
 	.byte	W06
 	.byte	An3
 	.byte	W06
-	.byte	TIE , 70
+	.byte	TIE, As3
 	.byte	W72
 	.byte	W66
 	.byte	EOT
 	.byte	N06, An3
 	.byte	W06
-	.byte	PATT , 131, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 141, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 149, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 157, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 165, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 141, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 180, 225
-	.byte	W10
-	.byte	GsM2
-	.byte	N72, Cn4, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_001
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_002
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_004
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_001
+	.byte	PATT
+	.4byte	mus_sealed_chamber_5_005
+	.byte	N72, Cn4, v064
 	.byte	W72
-	.byte	TIE , 68
+	.byte	TIE, Gs3
 	.byte	W72
 	.byte	W60
 	.byte	EOT
@@ -936,21 +922,21 @@ sSong438_Part4: @ 0x088AE160
 	.byte	W06
 	.byte	An3
 	.byte	W06
-	.byte	TIE , 70
+	.byte	TIE, As3
 	.byte	W72
 	.byte	W66
 	.byte	EOT
 	.byte	N06, An3
 	.byte	W06
-	.byte	GOTO , 98, 225
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_5_B1
 	.byte	FINE
-	.globl sSong438_Part5
-sSong438_Part5: @ 0x088AE210
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 93
+
+mus_sealed_chamber_6: @ 0x088AE210
+	.byte	KEYSH, 0
+mus_sealed_chamber_6_B1:
+	.byte	VOICE, 0
+	.byte	VOL, 93
 	.byte	W72
 	.byte	W72
 	.byte	W72
@@ -965,7 +951,7 @@ sSong438_Part5: @ 0x088AE210
 	.byte	W72
 	.byte	W72
 	.byte	W72
-	.byte	N48, An2, 52
+	.byte	N48, An2, v052
 	.byte	W72
 	.byte	W72
 	.byte	W72
@@ -980,26 +966,27 @@ sSong438_Part5: @ 0x088AE210
 	.byte	W72
 	.byte	W72
 	.byte	W72
-	.byte	GOTO , 18, 226
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_6_B1
 	.byte	FINE
-	.globl sSong438_Part6
-sSong438_Part6: @ 0x088AE23B
-	.byte	KEYSH , 0
-	.byte	VOICE , 87
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 75
-	.byte	BEND , 64
-	.byte	N60, Bn1, 64
+
+mus_sealed_chamber_7: @ 0x088AE23B
+	.byte	KEYSH, 0
+mus_sealed_chamber_7_B1:
+	.byte	VOICE, 87
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 75
+	.byte	BEND, 64
+	.byte	N60, Bn1, v064
 	.byte	W60
 	.byte	N06, Fs1
 	.byte	W12
-	.byte	N24, Bn1, 64
+mus_sealed_chamber_7_000:
+	.byte	N24, Bn1, v064
 	.byte	W24
 	.byte	N06
 	.byte	W12
@@ -1014,12 +1001,14 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	Gn1
 	.byte	W06
 	.byte	PEND
-	.byte	N60, Fs1, 64
+mus_sealed_chamber_7_001:
+	.byte	N60, Fs1, v064
 	.byte	W60
 	.byte	N06, Cn1
 	.byte	W12
 	.byte	PEND
-	.byte	N30, Fs1, 64
+mus_sealed_chamber_7_002:
+	.byte	N30, Fs1, v064
 	.byte	W36
 	.byte	N06, Cn1
 	.byte	W12
@@ -1032,20 +1021,19 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	As1
 	.byte	W06
 	.byte	PEND
-	.byte	N60, Bn1, 64
+mus_sealed_chamber_7_003:
+	.byte	N60, Bn1, v064
 	.byte	W60
 	.byte	N06, Fs1
 	.byte	W06
 	.byte	Gs1
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 85, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 105, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	N24, Fs1, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_001
+	.byte	N24, Fs1, v064
 	.byte	W24
 	.byte	N06
 	.byte	W12
@@ -1059,19 +1047,22 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W06
 	.byte	Fs1
 	.byte	W06
-	.byte	N60, Gn1, 64
+mus_sealed_chamber_7_004:
+	.byte	N60, Gn1, v064
 	.byte	W60
 	.byte	N06, Bn0
 	.byte	W12
 	.byte	PEND
-	.byte	N48, Gn1, 64
+mus_sealed_chamber_7_005:
+	.byte	N48, Gn1, v064
 	.byte	W48
 	.byte	N06, Bn0
 	.byte	W12
 	.byte	N12, Gn1
 	.byte	W12
 	.byte	PEND
-	.byte	N48, Fs1, 64
+mus_sealed_chamber_7_006:
+	.byte	N48, Fs1, v064
 	.byte	W48
 	.byte	N06, Cs1
 	.byte	W12
@@ -1086,7 +1077,8 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W12
 	.byte	N06, As1
 	.byte	W12
-	.byte	N60, Bn1, 64
+mus_sealed_chamber_7_007:
+	.byte	N60, Bn1, v064
 	.byte	W60
 	.byte	N06, Fs1
 	.byte	W12
@@ -1103,10 +1095,9 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W06
 	.byte	Gn1
 	.byte	W06
-	.byte	PATT , 105, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	N30, Fs1, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_001
+	.byte	N30, Fs1, v064
 	.byte	W36
 	.byte	N06
 	.byte	W12
@@ -1116,19 +1107,17 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W06
 	.byte	As1
 	.byte	W06
-	.byte	PATT , 132, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	N60, Bn1, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_003
+	.byte	N60, Bn1, v064
 	.byte	W60
 	.byte	N06, An1
 	.byte	W06
 	.byte	Gn1
 	.byte	W06
-	.byte	PATT , 105, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	N24, Fs1, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_001
+	.byte	N24, Fs1, v064
 	.byte	W36
 	.byte	N06
 	.byte	W12
@@ -1138,16 +1127,13 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W06
 	.byte	Fs1
 	.byte	W06
-	.byte	PATT , 171, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 179, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 190, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	N36, Fs1, 64
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_004
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_005
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_006
+	.byte	N36, Fs1, v064
 	.byte	W36
 	.byte	N06, Cn1
 	.byte	W12
@@ -1155,86 +1141,86 @@ sSong438_Part6: @ 0x088AE23B
 	.byte	W12
 	.byte	N06, Cn1
 	.byte	W12
-	.byte	PATT , 212, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 85, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 105, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 113, 226
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 61, 226
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_007
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_001
+	.byte	PATT
+	.4byte	mus_sealed_chamber_7_002
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_7_B1
 	.byte	FINE
-	.globl sSong438_Part7
-sSong438_Part7: @ 0x088AE353
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 100
-	.byte	PAN , 47
-	.byte	N12, Bn3, 24
+
+mus_sealed_chamber_8: @ 0x088AE353
+	.byte	KEYSH, 0
+mus_sealed_chamber_8_B1:
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 100
+	.byte	PAN, 47
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	Dn4, 28
+	.byte	Dn4, v028
 	.byte	W12
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W12
-	.byte	Dn4, 36
+	.byte	Dn4, v036
 	.byte	W12
-	.byte	Bn3, 40
+	.byte	Bn3, v040
 	.byte	W12
-	.byte	Dn4, 44
+	.byte	Dn4, v044
 	.byte	W12
-	.byte	N12, Bn3, 48
+mus_sealed_chamber_8_000:
+	.byte	N12, Bn3, v048
 	.byte	W12
-	.byte	Dn4, 52
+	.byte	Dn4, v052
 	.byte	W12
-	.byte	Bn3, 56
+	.byte	Bn3, v056
 	.byte	W12
-	.byte	Dn4, 60
+	.byte	Dn4, v060
 	.byte	W12
-	.byte	Bn3, 64
+	.byte	Bn3, v064
 	.byte	W12
-	.byte	Dn4, 68
-	.byte	W12
-	.byte	PEND
-	.byte	N12, As3, 72
-	.byte	W12
-	.byte	Cn4, 68
-	.byte	W12
-	.byte	As3, 64
-	.byte	W12
-	.byte	Cn4, 60
-	.byte	W12
-	.byte	As3, 56
-	.byte	W12
-	.byte	Cn4, 48
+	.byte	Dn4, v068
 	.byte	W12
 	.byte	PEND
-	.byte	N12, As3, 44
+mus_sealed_chamber_8_001:
+	.byte	N12, As3, v072
 	.byte	W12
-	.byte	Cn4, 40
+	.byte	Cn4, v068
 	.byte	W12
-	.byte	As3, 36
+	.byte	As3, v064
 	.byte	W12
-	.byte	Cn4, 28
+	.byte	Cn4, v060
 	.byte	W12
-	.byte	As3, 24
+	.byte	As3, v056
 	.byte	W12
-	.byte	Cn4, 20
+	.byte	Cn4, v048
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Bn3, 32
+mus_sealed_chamber_8_002:
+	.byte	N12, As3, v044
 	.byte	W12
-	.byte	Dn4, 68
+	.byte	Cn4, v040
 	.byte	W12
-	.byte	Bn3, 32
+	.byte	As3, v036
+	.byte	W12
+	.byte	Cn4, v028
+	.byte	W12
+	.byte	As3, v024
+	.byte	W12
+	.byte	Cn4, v020
+	.byte	W12
+	.byte	PEND
+mus_sealed_chamber_8_003:
+	.byte	N12, Bn3, v032
+	.byte	W12
+	.byte	Dn4, v068
+	.byte	W12
+	.byte	Bn3, v032
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
@@ -1243,24 +1229,26 @@ sSong438_Part7: @ 0x088AE353
 	.byte	Dn4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Bn3, 52
+mus_sealed_chamber_8_004:
+	.byte	N12, Bn3, v052
 	.byte	W12
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W12
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
-	.byte	Bn3, 36
+	.byte	Bn3, v036
 	.byte	W12
-	.byte	Dn4, 48
+	.byte	Dn4, v048
 	.byte	W12
 	.byte	PEND
-	.byte	N12, As3, 64
+mus_sealed_chamber_8_005:
+	.byte	N12, As3, v064
 	.byte	W12
 	.byte	Cs4
 	.byte	W12
-	.byte	As3, 32
+	.byte	As3, v032
 	.byte	W12
 	.byte	Cs4
 	.byte	W12
@@ -1269,24 +1257,26 @@ sSong438_Part7: @ 0x088AE353
 	.byte	Cs4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, As3, 52
+mus_sealed_chamber_8_006:
+	.byte	N12, As3, v052
 	.byte	W12
-	.byte	Cn4, 64
+	.byte	Cn4, v064
 	.byte	W12
-	.byte	As3, 32
+	.byte	As3, v032
 	.byte	W12
 	.byte	Cn4
 	.byte	W12
-	.byte	As3, 36
+	.byte	As3, v036
 	.byte	W12
-	.byte	Cn4, 48
+	.byte	Cn4, v048
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fs3, 64
+mus_sealed_chamber_8_007:
+	.byte	N12, Fs3, v064
 	.byte	W12
 	.byte	Bn3
 	.byte	W12
-	.byte	Fs3, 32
+	.byte	Fs3, v032
 	.byte	W12
 	.byte	Bn3
 	.byte	W12
@@ -1295,105 +1285,92 @@ sSong438_Part7: @ 0x088AE353
 	.byte	Bn3
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Gn3, 52
+mus_sealed_chamber_8_008:
+	.byte	N12, Gn3, v052
 	.byte	W12
-	.byte	Bn3, 64
+	.byte	Bn3, v064
 	.byte	W12
-	.byte	Gn3, 32
+	.byte	Gn3, v032
 	.byte	W12
 	.byte	Bn3
 	.byte	W12
-	.byte	Gn3, 36
+	.byte	Gn3, v036
 	.byte	W12
-	.byte	Bn3, 48
-	.byte	W12
-	.byte	PEND
-	.byte	PATT , 210, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 226, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, Bn3, 24
-	.byte	W12
-	.byte	Dn4, 28
-	.byte	W12
-	.byte	Bn3, 32
-	.byte	W12
-	.byte	Dn4, 36
-	.byte	W12
-	.byte	Bn3, 40
-	.byte	W12
-	.byte	Dn4, 44
+	.byte	Bn3, v048
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 114, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	N12, As3, 76
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_005
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_006
+mus_sealed_chamber_8_009:
+	.byte	N12, Bn3, v024
 	.byte	W12
-	.byte	Cn4, 72
+	.byte	Dn4, v028
 	.byte	W12
-	.byte	As3, 68
+	.byte	Bn3, v032
 	.byte	W12
-	.byte	Cn4, 60
+	.byte	Dn4, v036
 	.byte	W12
-	.byte	As3, 56
+	.byte	Bn3, v040
 	.byte	W12
-	.byte	Cn4, 52
+	.byte	Dn4, v044
 	.byte	W12
-	.byte	As3, 44
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_000
+	.byte	N12, As3, v076
 	.byte	W12
-	.byte	Cn4, 40
+	.byte	Cn4, v072
 	.byte	W12
-	.byte	As3, 36
+	.byte	As3, v068
 	.byte	W12
-	.byte	Cn4, 32
+	.byte	Cn4, v060
 	.byte	W12
-	.byte	As3, 24
+	.byte	As3, v056
 	.byte	W12
-	.byte	Cn4, 20
+	.byte	Cn4, v052
 	.byte	W12
-	.byte	PATT , 174, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 191, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 210, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 226, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 245, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 5, 228
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 210, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 226, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 34, 228
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 114, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 134, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 154, 227
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 85, 227
-	.byte	W10
-	.byte	GsM2
+	.byte	As3, v044
+	.byte	W12
+	.byte	Cn4, v040
+	.byte	W12
+	.byte	As3, v036
+	.byte	W12
+	.byte	Cn4, v032
+	.byte	W12
+	.byte	As3, v024
+	.byte	W12
+	.byte	Cn4, v020
+	.byte	W12
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_003
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_004
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_005
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_006
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_007
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_008
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_005
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_006
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_009
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_000
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_001
+	.byte	PATT
+	.4byte	mus_sealed_chamber_8_002
+	.byte	GOTO
+	.4byte	mus_sealed_chamber_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_sealed_chamber
 mus_sealed_chamber: @ 0x088AE4A4

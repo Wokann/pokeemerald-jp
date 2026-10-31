@@ -1,17 +1,16 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong50_Part0
-sSong50_Part0: @ 0x08868EAC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 10
-	.byte	VOL , 127
-	.byte	BEND , 64
-	.byte	TIE , 61, 127
+	.section .rodata
+
+se_truck_stop_1: @ 0x08868EAC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 10
+	.byte	VOL, 127
+	.byte	BEND, 64
+	.byte	TIE, Cs3, v127
 	.byte	W09
-	.byte	BEND , 55
+	.byte	BEND, 55
 	.byte	W09
 	.byte	46
 	.byte	W06
@@ -23,17 +22,17 @@ sSong50_Part0: @ 0x08868EAC
 	.byte	W06
 	.byte	21
 	.byte	W05
-	.byte	VOL , 123
+	.byte	VOL, 123
 	.byte	W04
-	.byte	BEND , 10
+	.byte	BEND, 10
 	.byte	W02
-	.byte	VOL , 117
+	.byte	VOL, 117
 	.byte	W06
 	.byte	110
 	.byte	W01
-	.byte	BEND , 0
+	.byte	BEND, 0
 	.byte	W08
-	.byte	VOL , 101
+	.byte	VOL, 101
 	.byte	W06
 	.byte	89
 	.byte	W09
@@ -56,13 +55,13 @@ sSong50_Part0: @ 0x08868EAC
 	.byte	EOT
 	.byte	W05
 	.byte	FINE
-	.globl sSong50_Part1
-sSong50_Part1: @ 0x08868EED
-	.byte	KEYSH , 0
-	.byte	VOICE , 13
-	.byte	VOL , 90
+
+se_truck_stop_2: @ 0x08868EED
+	.byte	KEYSH, 0
+	.byte	VOICE, 13
+	.byte	VOL, 90
 	.byte	W06
-	.byte	N09, Gs6, 24
+	.byte	N09, Gs6, v024
 	.byte	W18
 	.byte	W05
 	.byte	N15
@@ -72,13 +71,13 @@ sSong50_Part1: @ 0x08868EED
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.globl sSong50_Part2
-sSong50_Part2: @ 0x08868F00
-	.byte	KEYSH , 0
-	.byte	VOICE , 12
-	.byte	VOL , 90
+
+se_truck_stop_3: @ 0x08868F00
+	.byte	KEYSH, 0
+	.byte	VOICE, 12
+	.byte	VOL, 90
 	.byte	W06
-	.byte	N09, An6, 24
+	.byte	N09, An6, v024
 	.byte	W18
 	.byte	W05
 	.byte	N15
@@ -88,6 +87,7 @@ sSong50_Part2: @ 0x08868F00
 	.byte	W24
 	.byte	W24
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_truck_stop
 se_truck_stop: @ 0x08868F14

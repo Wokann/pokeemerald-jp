@@ -1,36 +1,35 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong80_Part0
-sSong80_Part0: @ 0x088695A8
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 38
-	.byte	BENDR , 2
-	.byte	VOL , 51
-	.byte	BEND , 32
-	.byte	TIE , 88, 80
+	.section .rodata
+
+se_escalator_1: @ 0x088695A8
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 38
+	.byte	BENDR, 2
+	.byte	VOL, 51
+	.byte	BEND, 32
+	.byte	TIE, En5, v080
 	.byte	W01
-	.byte	BEND , 38
+	.byte	BEND, 38
 	.byte	W01
-	.byte	VOL , 56
+	.byte	VOL, 56
 	.byte	W01
-	.byte	BEND , 43
+	.byte	BEND, 43
 	.byte	W01
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W02
-	.byte	BEND , 49
+	.byte	BEND, 49
 	.byte	W01
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W01
-	.byte	BEND , 57
+	.byte	BEND, 57
 	.byte	W01
-	.byte	VOL , 75
+	.byte	VOL, 75
 	.byte	W01
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W02
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W02
 	.byte	92
 	.byte	W02
@@ -45,28 +44,29 @@ sSong80_Part0: @ 0x088695A8
 	.byte	88
 	.byte	W03
 	.byte	81
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W03
-	.byte	VOL , 74
-	.byte	BEND , 56
+	.byte	VOL, 74
+	.byte	BEND, 56
 	.byte	W02
-	.byte	VOL , 62
-	.byte	BEND , 52
+	.byte	VOL, 62
+	.byte	BEND, 52
 	.byte	W02
-	.byte	VOL , 49
-	.byte	BEND , 43
+	.byte	VOL, 49
+	.byte	BEND, 43
 	.byte	W03
-	.byte	VOL , 39
-	.byte	BEND , 38
+	.byte	VOL, 39
+	.byte	BEND, 38
 	.byte	W02
-	.byte	VOL , 25
-	.byte	BEND , 32
+	.byte	VOL, 25
+	.byte	BEND, 32
 	.byte	W03
 	.byte	EOT
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_escalator
 se_escalator: @ 0x08869604
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_2  @ tone
-	.4byte sSong80_Part0  @ parts
+	.4byte se_escalator_1  @ parts

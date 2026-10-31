@@ -1,35 +1,34 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong33_Part0
-sSong33_Part0: @ 0x08868A14
-	.byte	KEYSH , 0
-	.byte	TEMPO , 120
-	.byte	VOICE , 13
-	.byte	BENDR , 12
+	.section .rodata
+
+se_exp_1: @ 0x08868A14
+	.byte	KEYSH, 0
+	.byte	TEMPO, 120
+	.byte	VOICE, 13
+	.byte	BENDR, 12
 	.byte	24
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N12, Cn4, 112
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N12, Cn4, v112
 	.byte	W02
-	.byte	BEND , 72
+	.byte	BEND, 72
 	.byte	W02
-	.byte	VOL , 74
-	.byte	BEND , 80
+	.byte	VOL, 74
+	.byte	BEND, 80
 	.byte	W03
-	.byte	VOL , 61
-	.byte	BEND , 86
+	.byte	VOL, 61
+	.byte	BEND, 86
 	.byte	W02
-	.byte	VOL , 45
-	.byte	BEND , 97
+	.byte	VOL, 45
+	.byte	BEND, 97
 	.byte	W03
-	.byte	VOL , 80
-	.byte	BEND , 64
+	.byte	VOL, 80
+	.byte	BEND, 64
 	.byte	TIE
 	.byte	W06
-	.byte	BEND , 67
+	.byte	BEND, 67
 	.byte	W02
 	.byte	64
 	.byte	W04
@@ -121,8 +120,10 @@ sSong33_Part0: @ 0x08868A14
 	.byte	W05
 	.byte	EOT
 	.byte	FINE
+
+	.align 2, 0
 	.globl se_exp
 se_exp: @ 0x08868A9C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong33_Part0  @ parts
+	.4byte se_exp_1  @ parts

@@ -1,84 +1,84 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong206_Part0
-sSong206_Part0: @ 0x0886D1CC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 90
-	.byte	VOICE , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N06, Ds6, 100
+	.section .rodata
+
+se_m_swift_1: @ 0x0886D1CC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 90
+	.byte	VOICE, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N06, Ds6, v100
 	.byte	W01
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 90
-	.byte	BEND , 44
+	.byte	PAN, 69
+	.byte	VOL, 90
+	.byte	BEND, 44
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 77
-	.byte	BEND , 27
+	.byte	PAN, 58
+	.byte	VOL, 77
+	.byte	BEND, 27
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 37
-	.byte	BEND , 17
+	.byte	PAN, 64
+	.byte	VOL, 37
+	.byte	BEND, 17
 	.byte	W02
-	.byte	VOL , 100
-	.byte	BEND , 64
+	.byte	VOL, 100
+	.byte	BEND, 64
 	.byte	N06
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 53
+	.byte	PAN, 69
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 90
-	.byte	BEND , 44
+	.byte	PAN, 58
+	.byte	VOL, 90
+	.byte	BEND, 44
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 77
-	.byte	BEND , 27
+	.byte	PAN, 72
+	.byte	VOL, 77
+	.byte	BEND, 27
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 37
-	.byte	BEND , 17
+	.byte	PAN, 54
+	.byte	VOL, 37
+	.byte	BEND, 17
 	.byte	W02
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N06, Ds6, 56
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N06, Ds6, v056
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 53
+	.byte	PAN, 69
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 90
-	.byte	BEND , 44
+	.byte	PAN, 58
+	.byte	VOL, 90
+	.byte	BEND, 44
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 77
-	.byte	BEND , 27
+	.byte	PAN, 72
+	.byte	VOL, 77
+	.byte	BEND, 27
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 37
-	.byte	BEND , 17
+	.byte	PAN, 54
+	.byte	VOL, 37
+	.byte	BEND, 17
 	.byte	W02
 	.byte	FINE
-	.globl sSong206_Part1
-sSong206_Part1: @ 0x0886D239
-	.byte	KEYSH , 0
-	.byte	VOICE , 53
-	.byte	VOL , 100
+
+se_m_swift_2: @ 0x0886D239
+	.byte	KEYSH, 0
+	.byte	VOICE, 53
+	.byte	VOL, 100
 	.byte	W02
-	.byte	N06, Cn6, 40
+	.byte	N06, Cn6, v040
 	.byte	W04
 	.byte	W02
-	.byte	N04, Cn6, 32
+	.byte	N04, Cn6, v032
 	.byte	W04
 	.byte	W06
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_swift
 se_m_swift: @ 0x0886D24C

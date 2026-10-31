@@ -1,20 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong104_Part0
-sSong104_Part0: @ 0x08869CF0
-	.byte	KEYSH , 0
-	.byte	TEMPO , 55
-	.byte	VOICE , 66
-	.byte	BENDR , 12
-	.byte	VOL , 90
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N90, Gs3, 40
+	.section .rodata
+
+se_mugshot_1: @ 0x08869CF0
+	.byte	KEYSH, 0
+	.byte	TEMPO, 55
+	.byte	VOICE, 66
+	.byte	BENDR, 12
+	.byte	VOL, 90
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N90, Gs3, v040
 	.byte	W06
 	.byte	W06
-	.byte	BEND , 65
+	.byte	BEND, 65
 	.byte	W04
 	.byte	67
 	.byte	W02
@@ -45,7 +44,7 @@ sSong104_Part0: @ 0x08869CF0
 	.byte	127
 	.byte	W03
 	.byte	W03
-	.byte	VOL , 83
+	.byte	VOL, 83
 	.byte	W03
 	.byte	75
 	.byte	W04
@@ -67,16 +66,16 @@ sSong104_Part0: @ 0x08869CF0
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.globl sSong104_Part1
-sSong104_Part1: @ 0x08869D3A
-	.byte	KEYSH , 0
-	.byte	VOICE , 2
-	.byte	VOL , 14
-	.byte	PAN , 63
-	.byte	BEND , 64
-	.byte	TIE , 67, 100
+
+se_mugshot_2: @ 0x08869D3A
+	.byte	KEYSH, 0
+	.byte	VOICE, 2
+	.byte	VOL, 14
+	.byte	PAN, 63
+	.byte	BEND, 64
+	.byte	TIE, Gn3, v100
 	.byte	W01
-	.byte	VOL , 19
+	.byte	VOL, 19
 	.byte	W01
 	.byte	30
 	.byte	W02
@@ -100,15 +99,15 @@ sSong104_Part1: @ 0x08869D3A
 	.byte	74
 	.byte	W03
 	.byte	W01
-	.byte	BEND , 65
+	.byte	BEND, 65
 	.byte	W01
-	.byte	VOL , 81
+	.byte	VOL, 81
 	.byte	W04
-	.byte	BEND , 66
+	.byte	BEND, 66
 	.byte	W01
-	.byte	VOL , 90
+	.byte	VOL, 90
 	.byte	W03
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	W02
 	.byte	W03
 	.byte	69
@@ -142,44 +141,45 @@ sSong104_Part1: @ 0x08869D3A
 	.byte	W01
 	.byte	127
 	.byte	W01
-	.byte	VOL , 87
+	.byte	VOL, 87
 	.byte	W03
 	.byte	85
-	.byte	PAN , 60
+	.byte	PAN, 60
 	.byte	W02
-	.byte	VOL , 78
-	.byte	PAN , 68
+	.byte	VOL, 78
+	.byte	PAN, 68
 	.byte	W02
-	.byte	VOL , 75
-	.byte	PAN , 58
+	.byte	VOL, 75
+	.byte	PAN, 58
 	.byte	W02
 	.byte	W01
-	.byte	VOL , 69
-	.byte	PAN , 70
+	.byte	VOL, 69
+	.byte	PAN, 70
 	.byte	W02
-	.byte	VOL , 59
-	.byte	PAN , 44
+	.byte	VOL, 59
+	.byte	PAN, 44
 	.byte	W03
-	.byte	VOL , 49
-	.byte	PAN , 86
+	.byte	VOL, 49
+	.byte	PAN, 86
 	.byte	W02
-	.byte	VOL , 41
-	.byte	PAN , 27
+	.byte	VOL, 41
+	.byte	PAN, 27
 	.byte	W02
-	.byte	VOL , 30
-	.byte	PAN , 101
+	.byte	VOL, 30
+	.byte	PAN, 101
 	.byte	W02
 	.byte	W01
-	.byte	VOL , 19
-	.byte	PAN , 16
+	.byte	VOL, 19
+	.byte	PAN, 16
 	.byte	W02
-	.byte	VOL , 10
-	.byte	PAN , 112
+	.byte	VOL, 10
+	.byte	PAN, 112
 	.byte	W01
-	.byte	VOL , 4
+	.byte	VOL, 4
 	.byte	W02
 	.byte	EOT
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_mugshot
 se_mugshot: @ 0x08869DCC

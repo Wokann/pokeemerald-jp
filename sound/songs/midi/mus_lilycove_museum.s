@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong373_Part0
-sSong373_Part0: @ 0x0887A6D4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 34
-	.byte	VOICE , 48
-	.byte	VOL , 41
-	.byte	N24, Dn3, 92
+	.section .rodata
+
+mus_lilycove_museum_1: @ 0x0887A6D4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 34
+	.byte	VOICE, 48
+	.byte	VOL, 41
+	.byte	N24, Dn3, v092
 	.byte	W02
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	W03
 	.byte	50
 	.byte	W03
@@ -24,9 +23,10 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	78
 	.byte	W04
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	N12, Gn3, 92
+mus_lilycove_museum_1_B1:
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	N12, Gn3, v092
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -42,7 +42,8 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	N03, Fs3, 84
+mus_lilycove_museum_1_000:
+	.byte	N03, Fs3, v084
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
@@ -50,7 +51,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
-	.byte	N06, Fs3, 92
+	.byte	N06, Fs3, v092
 	.byte	W06
 	.byte	En3
 	.byte	W06
@@ -67,7 +68,8 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	Fs3
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Gn3, 92
+mus_lilycove_museum_1_001:
+	.byte	N12, Gn3, v092
 	.byte	W12
 	.byte	En3
 	.byte	W12
@@ -84,7 +86,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	En4
 	.byte	W12
 	.byte	PEND
-	.byte	N03, Fs4, 84
+	.byte	N03, Fs4, v084
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
@@ -92,7 +94,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
-	.byte	N06, Fs4, 92
+	.byte	N06, Fs4, v092
 	.byte	W06
 	.byte	En4
 	.byte	W06
@@ -100,9 +102,9 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
-	.byte	An4, 84
+	.byte	An4, v084
 	.byte	W12
-	.byte	Fs4, 92
+	.byte	Fs4, v092
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
@@ -124,13 +126,11 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	PATT , 5, 167
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 35, 167
-	.byte	W07
-	.byte	GsM2
-	.byte	N03, Fs4, 84
+	.byte	PATT
+	.4byte	mus_lilycove_museum_1_000
+	.byte	PATT
+	.4byte	mus_lilycove_museum_1_001
+	.byte	N03, Fs4, v084
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
@@ -138,7 +138,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
-	.byte	N06, Fs4, 92
+	.byte	N06, Fs4, v092
 	.byte	W06
 	.byte	En4
 	.byte	W06
@@ -146,161 +146,161 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
-	.byte	An4, 84
+	.byte	An4, v084
 	.byte	W12
-	.byte	Fs4, 92
+	.byte	Fs4, v092
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
-	.byte	N09, Cn5, 80
+	.byte	N09, Cn5, v080
 	.byte	W12
-	.byte	VOICE , 45
-	.byte	N06, Bn4, 44
+	.byte	VOICE, 45
+	.byte	N06, Bn4, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Bn4, 12
+	.byte	PAN, 32
+	.byte	N06, Bn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Bn4, 44
+	.byte	PAN, 64
+	.byte	N06, Bn4, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Bn4, 12
+	.byte	PAN, 32
+	.byte	N06, Bn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Dn4, 44
+	.byte	PAN, 64
+	.byte	N06, Dn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Dn4, 12
+	.byte	PAN, 96
+	.byte	N06, Dn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Bn4, 44
+	.byte	PAN, 64
+	.byte	N06, Bn4, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Bn4, 12
+	.byte	PAN, 32
+	.byte	N06, Bn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Bn4, 44
+	.byte	PAN, 64
+	.byte	N06, Bn4, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Bn4, 12
+	.byte	PAN, 32
+	.byte	N06, Bn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Dn4, 44
+	.byte	PAN, 64
+	.byte	N06, Dn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Dn4, 12
+	.byte	PAN, 96
+	.byte	N06, Dn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cn5, 44
+	.byte	PAN, 64
+	.byte	N06, Cn5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cn5, 12
+	.byte	PAN, 32
+	.byte	N06, Cn5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cn5, 44
+	.byte	PAN, 64
+	.byte	N06, Cn5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cn5, 12
+	.byte	PAN, 32
+	.byte	N06, Cn5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, En4, 44
+	.byte	PAN, 64
+	.byte	N06, En4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, En4, 12
+	.byte	PAN, 96
+	.byte	N06, En4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cn5, 44
+	.byte	PAN, 64
+	.byte	N06, Cn5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cn5, 12
+	.byte	PAN, 32
+	.byte	N06, Cn5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cn5, 44
+	.byte	PAN, 64
+	.byte	N06, Cn5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cn5, 12
+	.byte	PAN, 32
+	.byte	N06, Cn5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, En4, 44
+	.byte	PAN, 64
+	.byte	N06, En4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, En4, 12
+	.byte	PAN, 96
+	.byte	N06, En4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cs5, 44
+	.byte	PAN, 64
+	.byte	N06, Cs5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cs5, 12
+	.byte	PAN, 32
+	.byte	N06, Cs5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cs5, 44
+	.byte	PAN, 64
+	.byte	N06, Cs5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cs5, 12
+	.byte	PAN, 32
+	.byte	N06, Cs5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, En4, 44
+	.byte	PAN, 64
+	.byte	N06, En4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, En4, 12
+	.byte	PAN, 96
+	.byte	N06, En4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cs5, 44
+	.byte	PAN, 64
+	.byte	N06, Cs5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cs5, 12
+	.byte	PAN, 32
+	.byte	N06, Cs5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Gn4, 44
+	.byte	PAN, 64
+	.byte	N06, Gn4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, Gn4, 12
+	.byte	PAN, 96
+	.byte	N06, Gn4, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, Cs5, 44
+	.byte	PAN, 64
+	.byte	N06, Cs5, v044
 	.byte	W06
-	.byte	PAN , 32
-	.byte	N06, Cs5, 12
+	.byte	PAN, 32
+	.byte	N06, Cs5, v012
 	.byte	W06
-	.byte	PAN , 64
-	.byte	N06, En4, 44
+	.byte	PAN, 64
+	.byte	N06, En4, v044
 	.byte	W06
-	.byte	PAN , 96
-	.byte	N06, En4, 12
+	.byte	PAN, 96
+	.byte	N06, En4, v012
 	.byte	W06
-	.byte	VOICE , 48
-	.byte	PAN , 64
-	.byte	N06, Dn5, 44
+	.byte	VOICE, 48
+	.byte	PAN, 64
+	.byte	N06, Dn5, v044
 	.byte	W06
 	.byte	An4
 	.byte	W06
@@ -318,11 +318,11 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	N24, An4
 	.byte	W24
-	.byte	VOL , 42
-	.byte	PAN , 48
-	.byte	N44, Gn2, 92
+	.byte	VOL, 42
+	.byte	PAN, 48
+	.byte	N44, Gn2, v092
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -335,7 +335,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	42
 	.byte	N44, Dn2
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -348,7 +348,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	42
 	.byte	N44, Fs2
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -361,7 +361,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	42
 	.byte	N44, Cn2
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -374,7 +374,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	42
 	.byte	N44, En2
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -387,7 +387,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	42
 	.byte	N48, Bn1
 	.byte	W06
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W05
 	.byte	63
 	.byte	W06
@@ -399,7 +399,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W19
 	.byte	N48, Dn2
 	.byte	W06
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W03
 	.byte	65
 	.byte	W03
@@ -415,8 +415,8 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W06
 	.byte	80
 	.byte	W09
-	.byte	PAN , 64
-	.byte	N12, Cn3, 72
+	.byte	PAN, 64
+	.byte	N12, Cn3, v072
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -424,7 +424,8 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Fs3
 	.byte	W12
-	.byte	N12, Gn3, 84
+mus_lilycove_museum_1_002:
+	.byte	N12, Gn3, v084
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -441,7 +442,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	Gn3
 	.byte	W12
 	.byte	PEND
-	.byte	N03, Fs3, 76
+	.byte	N03, Fs3, v076
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
@@ -449,7 +450,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
-	.byte	N06, Fs3, 84
+	.byte	N06, Fs3, v084
 	.byte	W06
 	.byte	En3
 	.byte	W06
@@ -481,7 +482,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	N03, Fs4, 76
+	.byte	N03, Fs4, v076
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
@@ -489,7 +490,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn4
 	.byte	W03
-	.byte	N06, Fs4, 84
+	.byte	N06, Fs4, v084
 	.byte	W06
 	.byte	En4
 	.byte	W06
@@ -497,18 +498,17 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	Gn4
 	.byte	W12
-	.byte	An4, 76
+	.byte	An4, v076
 	.byte	W12
-	.byte	Fs4, 84
+	.byte	Fs4, v084
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
 	.byte	Cn4
 	.byte	W12
-	.byte	PATT , 72, 169
-	.byte	W07
-	.byte	GsM2
-	.byte	N03, Fs3, 76
+	.byte	PATT
+	.4byte	mus_lilycove_museum_1_002
+	.byte	N03, Fs3, v076
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
@@ -516,7 +516,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	Gn3
 	.byte	W03
-	.byte	N06, Fs3, 84
+	.byte	N06, Fs3, v084
 	.byte	W06
 	.byte	En3
 	.byte	W06
@@ -551,7 +551,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	N44, An3
 	.byte	W24
 	.byte	W03
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	63
 	.byte	W03
@@ -566,7 +566,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	55
 	.byte	N24, Fs3
 	.byte	W03
-	.byte	VOL , 61
+	.byte	VOL, 61
 	.byte	W03
 	.byte	66
 	.byte	W03
@@ -580,7 +580,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W12
 	.byte	N68, Gn3
 	.byte	W18
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	W05
 	.byte	75
 	.byte	W06
@@ -599,7 +599,7 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	41
 	.byte	N24, Dn3
 	.byte	W02
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	W03
 	.byte	50
 	.byte	W03
@@ -613,29 +613,29 @@ sSong373_Part0: @ 0x0887A6D4
 	.byte	W03
 	.byte	78
 	.byte	W04
-	.byte	GOTO , 239, 166
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_1_B1
 	.byte	FINE
-	.globl sSong373_Part1
-sSong373_Part1: @ 0x0887AA29
-	.byte	KEYSH , 0
-	.byte	LFOS , 38
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
-	.byte	VOL , 80
+
+mus_lilycove_museum_2: @ 0x0887AA29
+	.byte	KEYSH, 0
+	.byte	LFOS, 38
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
+	.byte	VOL, 80
 	.byte	W24
-	.byte	PAN , 16
-	.byte	VOL , 80
+mus_lilycove_museum_2_B1:
+	.byte	PAN, 16
+	.byte	VOL, 80
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 83
-	.byte	VOL , 25
-	.byte	N96, Dn3, 48
+	.byte	VOICE, 83
+	.byte	VOL, 25
+	.byte	N96, Dn3, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
 	.byte	46
 	.byte	W06
@@ -663,10 +663,11 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W06
 	.byte	30
 	.byte	W06
-	.byte	VOL , 25
-	.byte	N96, Cn3, 48
+mus_lilycove_museum_2_000:
+	.byte	VOL, 25
+	.byte	N96, Cn3, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
 	.byte	46
 	.byte	W06
@@ -698,7 +699,7 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	25
 	.byte	N96, Bn2
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
 	.byte	46
 	.byte	W06
@@ -729,7 +730,7 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	54
 	.byte	N48, An2
 	.byte	W06
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W06
 	.byte	69
 	.byte	W06
@@ -739,17 +740,17 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W06
 	.byte	80
 	.byte	W18
-	.byte	N48, Cn3, 56
+	.byte	N48, Cn3, v056
 	.byte	W48
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 80
-	.byte	PAN , 64
-	.byte	XCMD , 8 , 0
-	.byte	9 , 0
-	.byte	N12, Gn4, 32
+	.byte	VOICE, 80
+	.byte	PAN, 64
+	.byte	XCMD, xIECV, 0
+	.byte	xIECL, 0
+	.byte	N12, Gn4, v032
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
@@ -807,7 +808,7 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W12
 	.byte	N36, Fs5
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W24
 	.byte	0
 	.byte	N12, En5
@@ -824,14 +825,14 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 83
-	.byte	PAN , 16
-	.byte	VOL , 25
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
-	.byte	N96, Dn3, 48
+	.byte	VOICE, 83
+	.byte	PAN, 16
+	.byte	VOL, 25
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
+	.byte	N96, Dn3, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
 	.byte	46
 	.byte	W06
@@ -859,13 +860,12 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W06
 	.byte	30
 	.byte	W06
-	.byte	PATT , 98, 170
-	.byte	W07
-	.byte	8
-	.byte	VOL , 54
-	.byte	N48, Bn2, 48
+	.byte	PATT
+	.4byte	mus_lilycove_museum_2_000
+	.byte	VOL, 54
+	.byte	N48, Bn2, v048
 	.byte	W06
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W06
 	.byte	69
 	.byte	W06
@@ -879,7 +879,7 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	W48
 	.byte	N96
 	.byte	W12
-	.byte	VOL , 78
+	.byte	VOL, 78
 	.byte	W12
 	.byte	76
 	.byte	W05
@@ -906,169 +906,170 @@ sSong373_Part1: @ 0x0887AA29
 	.byte	1
 	.byte	W07
 	.byte	W96
-	.byte	GOTO , 53, 170
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_2_B1
 	.byte	FINE
-	.globl sSong373_Part2
-sSong373_Part2: @ 0x0887AB83
-	.byte	KEYSH , 0
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
-	.byte	LFOS , 38
-	.byte	VOL , 80
+
+mus_lilycove_museum_3: @ 0x0887AB83
+	.byte	KEYSH, 0
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
+	.byte	LFOS, 38
+	.byte	VOL, 80
 	.byte	W24
-	.byte	PAN , 112
-	.byte	VOL , 80
-	.byte	BEND , 64
+mus_lilycove_museum_3_B1:
+	.byte	PAN, 112
+	.byte	VOL, 80
+	.byte	BEND, 64
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 84
-	.byte	VOL , 25
-	.byte	N12, Bn2, 48
+	.byte	VOICE, 84
+	.byte	VOL, 25
+	.byte	N12, Bn2, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 46
+	.byte	VOICE, 85
+	.byte	VOL, 46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W06
 	.byte	80
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 30
+	.byte	VOL, 30
 	.byte	W06
-	.byte	VOICE , 84
-	.byte	VOL , 25
-	.byte	N12, An2, 48
+mus_lilycove_museum_3_000:
+	.byte	VOICE, 84
+	.byte	VOL, 25
+	.byte	N12, An2, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 46
+	.byte	VOICE, 85
+	.byte	VOL, 46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W06
 	.byte	80
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 30
+	.byte	VOL, 30
 	.byte	W06
 	.byte	PEND
-	.byte	VOICE , 84
-	.byte	VOL , 25
+	.byte	VOICE, 84
+	.byte	VOL, 25
 	.byte	N12, Gn2
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 46
+	.byte	VOICE, 85
+	.byte	VOL, 46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W06
 	.byte	80
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 30
+	.byte	VOL, 30
 	.byte	W06
-	.byte	VOICE , 84
-	.byte	VOL , 54
+	.byte	VOICE, 84
+	.byte	VOL, 54
 	.byte	N12, Fs2
 	.byte	W06
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 69
+	.byte	VOICE, 85
+	.byte	VOL, 69
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	77
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	W06
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 84
-	.byte	N12, An2, 56
+	.byte	VOICE, 84
+	.byte	N12, An2, v056
 	.byte	W12
-	.byte	VOICE , 85
+	.byte	VOICE, 85
 	.byte	N12
 	.byte	W12
 	.byte	N12
@@ -1079,47 +1080,47 @@ sSong373_Part2: @ 0x0887AB83
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 82
-	.byte	PAN , 64
-	.byte	XCMD , 8 , 0
-	.byte	9 , 0
+	.byte	VOICE, 82
+	.byte	PAN, 64
+	.byte	XCMD, xIECV, 0
+	.byte	xIECL, 0
 	.byte	W03
-	.byte	BEND , 70
-	.byte	N12, Gn4, 20
+	.byte	BEND, 70
+	.byte	N12, Gn4, v020
 	.byte	W12
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N12, Dn4
 	.byte	W12
-	.byte	BEND , 71
+	.byte	BEND, 71
 	.byte	N12, An4
 	.byte	W12
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N12, Dn4
 	.byte	W12
-	.byte	BEND , 73
+	.byte	BEND, 73
 	.byte	N12, Bn4
 	.byte	W12
 	.byte	Cn5
 	.byte	W12
 	.byte	Bn4
 	.byte	W12
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N12, Gn4
 	.byte	W09
 	.byte	W03
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N03, Fs4
 	.byte	W03
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N03, Gn4
 	.byte	W03
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N03, Fs4
 	.byte	W03
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N03, Gn4
 	.byte	W03
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N06, Fs4
 	.byte	W06
 	.byte	En4
@@ -1130,28 +1131,28 @@ sSong373_Part2: @ 0x0887AB83
 	.byte	W12
 	.byte	Fs4
 	.byte	W12
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N12, Gn4
 	.byte	W12
 	.byte	An4
 	.byte	W12
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N12, Fs4
 	.byte	W09
 	.byte	W03
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N12, Gn4
 	.byte	W12
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N12, Fs4
 	.byte	W12
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	N12, Gn4
 	.byte	W12
-	.byte	BEND , 68
+	.byte	BEND, 68
 	.byte	N12, En4
 	.byte	W12
-	.byte	BEND , 73
+	.byte	BEND, 73
 	.byte	N12, Bn4
 	.byte	W12
 	.byte	As4
@@ -1163,16 +1164,16 @@ sSong373_Part2: @ 0x0887AB83
 	.byte	W03
 	.byte	Fs5
 	.byte	W09
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W03
-	.byte	VOICE , 86
+	.byte	VOICE, 86
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W09
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W03
-	.byte	VOICE , 82
+	.byte	VOICE, 82
 	.byte	N12, En5
 	.byte	W12
 	.byte	Dn5
@@ -1187,132 +1188,131 @@ sSong373_Part2: @ 0x0887AB83
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 84
-	.byte	PAN , 113
-	.byte	VOL , 25
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
-	.byte	BEND , 64
-	.byte	N12, Bn2, 48
+	.byte	VOICE, 84
+	.byte	PAN, 113
+	.byte	VOL, 25
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
+	.byte	BEND, 64
+	.byte	N12, Bn2, v048
 	.byte	W06
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 46
+	.byte	VOICE, 85
+	.byte	VOL, 46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 77
+	.byte	VOL, 77
 	.byte	W06
 	.byte	80
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W06
 	.byte	62
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 54
+	.byte	VOL, 54
 	.byte	W06
 	.byte	46
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 30
+	.byte	VOL, 30
 	.byte	W06
-	.byte	PATT , 207, 171
-	.byte	W07
-	.byte	8
-	.byte	VOICE , 84
-	.byte	VOL , 54
-	.byte	N12, Gn2, 48
+	.byte	PATT
+	.4byte	mus_lilycove_museum_3_000
+	.byte	VOICE, 84
+	.byte	VOL, 54
+	.byte	N12, Gn2, v048
 	.byte	W06
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W06
-	.byte	VOICE , 85
-	.byte	VOL , 69
+	.byte	VOICE, 85
+	.byte	VOL, 69
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	77
 	.byte	N12
 	.byte	W06
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	W06
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 84
+	.byte	VOICE, 84
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 85
+	.byte	VOICE, 85
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 84
+	.byte	VOICE, 84
 	.byte	N12, Fs2
 	.byte	W12
-	.byte	VOICE , 85
-	.byte	VOL , 78
+	.byte	VOICE, 85
+	.byte	VOL, 78
 	.byte	N12
 	.byte	W12
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W07
 	.byte	66
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W07
 	.byte	58
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	W07
 	.byte	47
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 38
+	.byte	VOL, 38
 	.byte	W07
 	.byte	31
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 21
+	.byte	VOL, 21
 	.byte	W07
 	.byte	11
 	.byte	N12
 	.byte	W05
-	.byte	VOL , 1
+	.byte	VOL, 1
 	.byte	W07
 	.byte	W96
-	.byte	GOTO , 143, 171
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_3_B1
 	.byte	FINE
-	.globl sSong373_Part3
-sSong373_Part3: @ 0x0887ADA7
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
+
+mus_lilycove_museum_4: @ 0x0887ADA7
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
 	.byte	W24
-	.byte	PAN , 56
-	.byte	VOL , 80
-	.byte	N24, Gn2, 100
+mus_lilycove_museum_4_B1:
+	.byte	PAN, 56
+	.byte	VOL, 80
+	.byte	N24, Gn2, v100
 	.byte	W24
 	.byte	N36, Gn1
 	.byte	W36
@@ -1320,7 +1320,8 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W24
 	.byte	N12, Gn2
 	.byte	W12
-	.byte	N24, Fs2, 100
+mus_lilycove_museum_4_000:
+	.byte	N24, Fs2, v100
 	.byte	W24
 	.byte	N36, Fs1
 	.byte	W36
@@ -1329,7 +1330,8 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	N12, Cn2
 	.byte	W12
 	.byte	PEND
-	.byte	N24, En2, 100
+mus_lilycove_museum_4_001:
+	.byte	N24, En2, v100
 	.byte	W24
 	.byte	N36, En1
 	.byte	W36
@@ -1340,7 +1342,8 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	N24, Dn3, 100
+mus_lilycove_museum_4_002:
+	.byte	N24, Dn3, v100
 	.byte	W24
 	.byte	N36, Dn1
 	.byte	W36
@@ -1349,7 +1352,8 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	N12, An2
 	.byte	W12
 	.byte	PEND
-	.byte	N24, Gn2, 100
+mus_lilycove_museum_4_003:
+	.byte	N24, Gn2, v100
 	.byte	W24
 	.byte	N36, Gn1
 	.byte	W36
@@ -1358,13 +1362,11 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	N12, Gn2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 189, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 203, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, Dn2, 100
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_000
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_001
+	.byte	N24, Dn2, v100
 	.byte	W24
 	.byte	N36, Dn1
 	.byte	W36
@@ -1451,11 +1453,11 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W12
 	.byte	An3
 	.byte	W12
-	.byte	N06, An2, 84
+	.byte	N06, An2, v084
 	.byte	W06
 	.byte	Dn3
 	.byte	W06
-	.byte	N12, Gn3, 100
+	.byte	N12, Gn3, v100
 	.byte	W12
 	.byte	Dn3
 	.byte	W12
@@ -1473,13 +1475,13 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W12
 	.byte	N03, Fs3
 	.byte	W03
-	.byte	Gn3, 88
+	.byte	Gn3, v088
 	.byte	W03
-	.byte	Fs3, 100
+	.byte	Fs3, v100
 	.byte	W03
-	.byte	Gn3, 88
+	.byte	Gn3, v088
 	.byte	W03
-	.byte	N06, Fs3, 100
+	.byte	N06, Fs3, v100
 	.byte	W06
 	.byte	En3
 	.byte	W06
@@ -1539,25 +1541,19 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W12
 	.byte	An3
 	.byte	W12
-	.byte	PATT , 232, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 189, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 203, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 218, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 232, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 189, 173
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, En2, 100
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_003
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_000
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_001
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_002
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_003
+	.byte	PATT
+	.4byte	mus_lilycove_museum_4_000
+	.byte	N24, En2, v100
 	.byte	W24
 	.byte	En1
 	.byte	W24
@@ -1577,7 +1573,7 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W12
 	.byte	N44
 	.byte	W21
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W06
 	.byte	57
 	.byte	W03
@@ -1594,18 +1590,18 @@ sSong373_Part3: @ 0x0887ADA7
 	.byte	W48
 	.byte	Gn1
 	.byte	W48
-	.byte	GOTO , 172, 173
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_4_B1
 	.byte	FINE
-	.globl sSong373_Part4
-sSong373_Part4: @ 0x0887AF17
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
+
+mus_lilycove_museum_5: @ 0x0887AF17
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
 	.byte	W24
-	.byte	PAN , 72
-	.byte	VOL , 80
-	.byte	N48, Bn2, 100
+mus_lilycove_museum_5_B1:
+	.byte	PAN, 72
+	.byte	VOL, 80
+	.byte	N48, Bn2, v100
 	.byte	W60
 	.byte	N12, Gn2
 	.byte	W12
@@ -1613,7 +1609,8 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
-	.byte	N48, An2, 100
+mus_lilycove_museum_5_000:
+	.byte	N48, An2, v100
 	.byte	W48
 	.byte	N12, Cn3
 	.byte	W12
@@ -1624,7 +1621,8 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	Fs2
 	.byte	W12
 	.byte	PEND
-	.byte	N48, Gn2, 100
+mus_lilycove_museum_5_001:
+	.byte	N48, Gn2, v100
 	.byte	W48
 	.byte	N12, Gn3
 	.byte	W12
@@ -1635,7 +1633,8 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	Gn3
 	.byte	W12
 	.byte	PEND
-	.byte	N48, An3, 100
+mus_lilycove_museum_5_002:
+	.byte	N48, An3, v100
 	.byte	W48
 	.byte	N24, Cn3
 	.byte	W24
@@ -1644,7 +1643,8 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	Cn3
 	.byte	W12
 	.byte	PEND
-	.byte	N48, Bn2, 100
+mus_lilycove_museum_5_003:
+	.byte	N48, Bn2, v100
 	.byte	W60
 	.byte	N12, Gn2
 	.byte	W12
@@ -1653,13 +1653,11 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 43, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 57, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	N48, An3, 100
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_000
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_001
+	.byte	N48, An3, v100
 	.byte	W48
 	.byte	N24, Fs3
 	.byte	W24
@@ -1707,11 +1705,11 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	W12
 	.byte	Cn4
 	.byte	W15
-	.byte	N06, Cn3, 84
+	.byte	N06, Cn3, v084
 	.byte	W06
 	.byte	N03, Fs3
 	.byte	W03
-	.byte	N12, Bn2, 100
+	.byte	N12, Bn2, v100
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
@@ -1773,25 +1771,19 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
-	.byte	PATT , 84, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 43, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 57, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 71, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 84, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 43, 175
-	.byte	W07
-	.byte	GsM2
-	.byte	N48, Gn2, 100
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_003
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_000
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_001
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_002
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_003
+	.byte	PATT
+	.4byte	mus_lilycove_museum_5_000
+	.byte	N48, Gn2, v100
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -1808,7 +1800,7 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	W09
 	.byte	N42, Dn3
 	.byte	W18
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W06
 	.byte	57
 	.byte	W03
@@ -1825,16 +1817,16 @@ sSong373_Part4: @ 0x0887AF17
 	.byte	W48
 	.byte	Bn2
 	.byte	W48
-	.byte	GOTO , 28, 175
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_5_B1
 	.byte	FINE
-	.globl sSong373_Part5
-sSong373_Part5: @ 0x0887B045
-	.byte	KEYSH , 0
+
+mus_lilycove_museum_6: @ 0x0887B045
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOL , 80
-	.byte	PAN , 64
+mus_lilycove_museum_6_B1:
+	.byte	VOL, 80
+	.byte	PAN, 64
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1845,12 +1837,12 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 0
-	.byte	N12, En3, 96
+	.byte	VOICE, 0
+	.byte	N12, En3, v096
 	.byte	W48
 	.byte	N12
 	.byte	W48
-	.byte	PAN , 72
+	.byte	PAN, 72
 	.byte	N24, Dn2
 	.byte	W24
 	.byte	Cn2
@@ -1859,12 +1851,12 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W24
 	.byte	An1
 	.byte	W24
-	.byte	VOICE , 58
-	.byte	VOL , 80
-	.byte	PAN , 80
-	.byte	N44, Gn1, 112
+	.byte	VOICE, 58
+	.byte	VOL, 80
+	.byte	PAN, 80
+	.byte	N44, Gn1, v112
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1875,7 +1867,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	80
 	.byte	N44, Dn1
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1886,7 +1878,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	80
 	.byte	N44, Fs1
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1897,7 +1889,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	80
 	.byte	N44, Cn1
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1908,7 +1900,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	80
 	.byte	N44, En1
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1919,7 +1911,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	80
 	.byte	N44, Bn0
 	.byte	W24
-	.byte	VOL , 76
+	.byte	VOL, 76
 	.byte	W05
 	.byte	65
 	.byte	W07
@@ -1931,7 +1923,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	N96, Dn1
 	.byte	W52
 	.byte	W01
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	69
 	.byte	W06
@@ -1950,16 +1942,16 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W96
 	.byte	W72
 	.byte	56
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	N24, Fs1
 	.byte	W06
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	80
 	.byte	W12
 	.byte	N72, Gn1
 	.byte	W06
-	.byte	VOL , 73
+	.byte	VOL, 73
 	.byte	W06
 	.byte	60
 	.byte	W02
@@ -2000,7 +1992,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W12
 	.byte	N72, Fs1
 	.byte	W06
-	.byte	VOL , 73
+	.byte	VOL, 73
 	.byte	W06
 	.byte	60
 	.byte	W02
@@ -2041,7 +2033,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W12
 	.byte	N24, En1
 	.byte	W12
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W03
 	.byte	58
 	.byte	W03
@@ -2054,7 +2046,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W12
 	.byte	N32, An1
 	.byte	W18
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W06
 	.byte	52
 	.byte	W06
@@ -2065,7 +2057,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W12
 	.byte	N96, Dn1
 	.byte	W36
-	.byte	VOL , 80
+	.byte	VOL, 80
 	.byte	W05
 	.byte	75
 	.byte	W06
@@ -2084,10 +2076,10 @@ sSong373_Part5: @ 0x0887B045
 	.byte	7
 	.byte	W13
 	.byte	W96
-	.byte	GOTO , 72, 176
-	.byte	W07
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_lilycove_museum_6_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_lilycove_museum
 mus_lilycove_museum: @ 0x0887B174

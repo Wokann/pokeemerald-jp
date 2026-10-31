@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong470_Part0
-sSong470_Part0: @ 0x088C6994
-	.byte	KEYSH , 0
-	.byte	TEMPO , 98
-	.byte	VOICE , 14
-	.byte	LFOS , 18
-	.byte	PAN , 80
-	.byte	VOL , 80
-	.byte	N48, Cn2, 112
+	.section .rodata
+
+mus_vs_rayquaza_1: @ 0x088C6994
+	.byte	KEYSH, 0
+	.byte	TEMPO, 98
+	.byte	VOICE, 14
+	.byte	LFOS, 18
+	.byte	PAN, 80
+	.byte	VOL, 80
+	.byte	N48, Cn2, v112
 	.byte	W96
 	.byte	N48
 	.byte	W96
@@ -18,9 +17,10 @@ sSong470_Part0: @ 0x088C6994
 	.byte	W96
 	.byte	N48
 	.byte	W96
-	.byte	VOICE , 47
-	.byte	PAN , 32
-	.byte	N24, Gn1, 96
+mus_vs_rayquaza_1_000:
+	.byte	VOICE, 47
+	.byte	PAN, 32
+	.byte	N24, Gn1, v096
 	.byte	W24
 	.byte	N12
 	.byte	W12
@@ -31,7 +31,8 @@ sSong470_Part0: @ 0x088C6994
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	N36, Gn1, 96
+mus_vs_rayquaza_1_001:
+	.byte	N36, Gn1, v096
 	.byte	W36
 	.byte	N24
 	.byte	W24
@@ -40,7 +41,8 @@ sSong470_Part0: @ 0x088C6994
 	.byte	N12
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Gn1, 96
+mus_vs_rayquaza_1_002:
+	.byte	N12, Gn1, v096
 	.byte	W12
 	.byte	N24
 	.byte	W24
@@ -51,7 +53,8 @@ sSong470_Part0: @ 0x088C6994
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	N24, Gn1, 96
+mus_vs_rayquaza_1_003:
+	.byte	N24, Gn1, v096
 	.byte	W24
 	.byte	N12
 	.byte	W12
@@ -62,22 +65,25 @@ sSong470_Part0: @ 0x088C6994
 	.byte	N24
 	.byte	W24
 	.byte	PEND
-	.byte	VOICE , 56
-	.byte	PAN , 74
-	.byte	N12, Cn4, 100
+mus_vs_rayquaza_1_B1:
+	.byte	VOICE, 56
+	.byte	PAN, 74
+	.byte	N12, Cn4, v100
 	.byte	W48
 	.byte	N24
 	.byte	W24
 	.byte	N12, Cs4
 	.byte	W24
+mus_vs_rayquaza_1_004:
 	.byte	W24
-	.byte	N72, Gn3, 100
+	.byte	N72, Gn3, v100
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
 	.byte	PEND
-	.byte	MOD , 0
-	.byte	N12, Cn4, 100
+mus_vs_rayquaza_1_005:
+	.byte	MOD, 0
+	.byte	N12, Cn4, v100
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -87,25 +93,22 @@ sSong470_Part0: @ 0x088C6994
 	.byte	W24
 	.byte	N72, Ds4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	PATT , 246, 105
-	.byte	W12
-	.byte	8
-	.byte	PATT , 237, 105
-	.byte	W12
-	.byte	8
-	.byte	PATT , 246, 105
-	.byte	W12
-	.byte	8
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_005
 	.byte	W24
-	.byte	N72, En4, 100
+	.byte	N72, En4, v100
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	VOICE , 48
-	.byte	MOD , 0
-	.byte	N12, Fn4, 96
+	.byte	VOICE, 48
+	.byte	MOD, 0
+	.byte	N12, Fn4, v096
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -123,29 +126,27 @@ sSong470_Part0: @ 0x088C6994
 	.byte	W24
 	.byte	N72, Gs4
 	.byte	W72
-	.byte	N48, Gn3, 96
+mus_vs_rayquaza_1_006:
+	.byte	N48, Gn3, v096
 	.byte	W48
 	.byte	Cn4
 	.byte	W48
 	.byte	PEND
 	.byte	N96, Gs3
 	.byte	W96
-	.byte	PATT , 61, 106
-	.byte	W12
-	.byte	GsM2
-	.byte	N96, Gs4, 96
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_006
+	.byte	N96, Gs4, v096
 	.byte	W96
-	.byte	PATT , 61, 106
-	.byte	W12
-	.byte	GsM2
-	.byte	N96, Gs3, 96
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_006
+	.byte	N96, Gs3, v096
 	.byte	W96
-	.byte	PATT , 61, 106
-	.byte	W12
-	.byte	GsM2
-	.byte	N96, Gs4, 96
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_006
+	.byte	N96, Gs4, v096
 	.byte	W96
-	.byte	VOICE , 60
+	.byte	VOICE, 60
 	.byte	N48, Ds4
 	.byte	W48
 	.byte	As3
@@ -158,42 +159,33 @@ sSong470_Part0: @ 0x088C6994
 	.byte	W48
 	.byte	N96, Bn4
 	.byte	W96
-	.byte	PATT , 170, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 187, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 198, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 211, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 211, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 187, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 198, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 211, 105
-	.byte	W12
-	.byte	GsM2
-	.byte	GOTO , 224, 105
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_002
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_003
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_003
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_002
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_1_003
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_1_B1
 	.byte	FINE
-	.globl sSong470_Part1
-sSong470_Part1: @ 0x088C6AA2
-	.byte	KEYSH , 0
-	.byte	VOICE , 14
-	.byte	LFOS , 18
-	.byte	PAN , 48
-	.byte	VOL , 80
-	.byte	N48, Cn3, 108
+
+mus_vs_rayquaza_2: @ 0x088C6AA2
+	.byte	KEYSH, 0
+	.byte	VOICE, 14
+	.byte	LFOS, 18
+	.byte	PAN, 48
+	.byte	VOL, 80
+	.byte	N48, Cn3, v108
 	.byte	W96
 	.byte	N48
 	.byte	W96
@@ -205,22 +197,25 @@ sSong470_Part1: @ 0x088C6AA2
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 56
-	.byte	PAN , 54
-	.byte	N12, Gn4, 100
+mus_vs_rayquaza_2_B1:
+	.byte	VOICE, 56
+	.byte	PAN, 54
+	.byte	N12, Gn4, v100
 	.byte	W48
 	.byte	N24
 	.byte	W24
 	.byte	N12, Gs4
 	.byte	W24
+mus_vs_rayquaza_2_000:
 	.byte	W24
-	.byte	N72, Dn4, 100
+	.byte	N72, Dn4, v100
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
 	.byte	PEND
-	.byte	MOD , 0
-	.byte	N12, Gn4, 100
+mus_vs_rayquaza_2_001:
+	.byte	MOD, 0
+	.byte	N12, Gn4, v100
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -230,25 +225,22 @@ sSong470_Part1: @ 0x088C6AA2
 	.byte	W24
 	.byte	N72, As4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	PATT , 208, 106
-	.byte	W12
-	.byte	8
-	.byte	PATT , 199, 106
-	.byte	W12
-	.byte	8
-	.byte	PATT , 208, 106
-	.byte	W12
-	.byte	8
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_001
 	.byte	W24
-	.byte	N72, Bn4, 100
+	.byte	N72, Bn4, v100
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	VOICE , 48
-	.byte	MOD , 0
-	.byte	N12, Cn5, 96
+	.byte	VOICE, 48
+	.byte	MOD, 0
+	.byte	N12, Cn5, v096
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -266,69 +258,69 @@ sSong470_Part1: @ 0x088C6AA2
 	.byte	W24
 	.byte	N72, Ds5
 	.byte	W72
-	.byte	VOICE , 73
-	.byte	N36, Cn5, 108
+	.byte	VOICE, 73
+	.byte	N36, Cn5, v108
 	.byte	W18
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W18
 	.byte	0
 	.byte	N36, Gn4
 	.byte	W21
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
 	.byte	0
 	.byte	N24, Fs4
 	.byte	W24
-	.byte	N96, Cs4, 108
+mus_vs_rayquaza_2_002:
+	.byte	N96, Cs4, v108
 	.byte	W36
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W60
 	.byte	PEND
-	.byte	MOD , 0
-	.byte	N36, Cn5, 108
+mus_vs_rayquaza_2_003:
+	.byte	MOD, 0
+	.byte	N36, Cn5, v108
 	.byte	W18
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W18
 	.byte	0
 	.byte	N36, Gn4
 	.byte	W21
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
 	.byte	0
 	.byte	N24, Fn4
 	.byte	W24
 	.byte	PEND
-	.byte	N96, Cs5, 108
+mus_vs_rayquaza_2_004:
+	.byte	N96, Cs5, v108
 	.byte	W36
-	.byte	MOD , 8
+	.byte	MOD, 8
 	.byte	W60
 	.byte	PEND
-	.byte	VOICE , 56
-	.byte	MOD , 0
+	.byte	VOICE, 56
+	.byte	MOD, 0
 	.byte	N36, Cn5
 	.byte	W18
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W18
 	.byte	0
 	.byte	N36, Gn4
 	.byte	W21
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W15
 	.byte	0
 	.byte	N24, Fs4
 	.byte	W24
-	.byte	PATT , 43, 107
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 51, 107
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 72, 107
-	.byte	W12
-	.byte	GsM2
-	.byte	VOICE , 48
-	.byte	MOD , 0
-	.byte	N36, Gn4, 108
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_002
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_003
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_004
+	.byte	VOICE, 48
+	.byte	MOD, 0
+	.byte	N36, Gn4, v108
 	.byte	W36
 	.byte	As4
 	.byte	W36
@@ -344,30 +336,30 @@ sSong470_Part1: @ 0x088C6AA2
 	.byte	W24
 	.byte	N96, En5
 	.byte	W96
-	.byte	VOICE , 14
-	.byte	PAN , 64
+	.byte	VOICE, 14
+	.byte	PAN, 64
 	.byte	N24, Cn4
 	.byte	W48
-	.byte	VOICE , 47
-	.byte	N48, En1, 100
+	.byte	VOICE, 47
+	.byte	N48, En1, v100
 	.byte	W48
-	.byte	VOICE , 14
-	.byte	N24, Cn4, 108
+mus_vs_rayquaza_2_005:
+	.byte	VOICE, 14
+	.byte	N24, Cn4, v108
 	.byte	W48
-	.byte	VOICE , 47
-	.byte	N48, Cn1, 100
+	.byte	VOICE, 47
+	.byte	N48, Cn1, v100
 	.byte	W48
 	.byte	PEND
-	.byte	VOICE , 14
-	.byte	N24, Cn4, 108
+	.byte	VOICE, 14
+	.byte	N24, Cn4, v108
 	.byte	W48
-	.byte	VOICE , 47
-	.byte	N48, En1, 100
+	.byte	VOICE, 47
+	.byte	N48, En1, v100
 	.byte	W48
-	.byte	PATT , 156, 107
-	.byte	W12
-	.byte	GsM2
-	.byte	N24, En1, 100
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_2_005
+	.byte	N24, En1, v100
 	.byte	W24
 	.byte	An1
 	.byte	W24
@@ -411,15 +403,14 @@ sSong470_Part1: @ 0x088C6AA2
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	GOTO , 186, 106
-	.byte	W12
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_2_B1
 	.byte	FINE
-	.globl sSong470_Part2
-sSong470_Part2: @ 0x088C6BF7
-	.byte	KEYSH , 0
-	.byte	VOICE , 33
-	.byte	VOL , 80
+
+mus_vs_rayquaza_3: @ 0x088C6BF7
+	.byte	KEYSH, 0
+	.byte	VOICE, 33
+	.byte	VOL, 80
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -428,40 +419,38 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N12, Gn0, 112
+mus_vs_rayquaza_3_B1:
+	.byte	N12, Gn0, v112
 	.byte	W48
 	.byte	N12
 	.byte	W48
 	.byte	PEND
-	.byte	N12, Gn0, 112
+mus_vs_rayquaza_3_000:
+	.byte	N12, Gn0, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	N24, Fs0
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 5, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 5, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 5, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 12, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 5, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Gn0, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_B1
+	.byte	N12, Gn0, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	N24, Bn0
 	.byte	W24
-	.byte	N12, Cn1, 112
+mus_vs_rayquaza_3_001:
+	.byte	N12, Cn1, v112
 	.byte	W48
 	.byte	N12
 	.byte	W48
@@ -472,32 +461,30 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	W24
 	.byte	N24, Bn0
 	.byte	W24
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	N12, Cn1, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	N24, Cs1
 	.byte	W24
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cs1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	N12, Cs1, v112
 	.byte	W48
 	.byte	N12
 	.byte	W48
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cs1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	N12, Cs1, v112
 	.byte	W48
 	.byte	N12
 	.byte	W24
 	.byte	N24, Bn0
 	.byte	W24
-	.byte	N12, Cn1, 112
+mus_vs_rayquaza_3_002:
+	.byte	N12, Cn1, v112
 	.byte	W12
 	.byte	Gn1
 	.byte	W12
@@ -514,7 +501,8 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	Gn1
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Cs1, 112
+mus_vs_rayquaza_3_003:
+	.byte	N12, Cs1, v112
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
@@ -531,13 +519,12 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	Gs1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 109, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 128, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Ds1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_002
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_003
+mus_vs_rayquaza_3_004:
+	.byte	N12, Ds1, v112
 	.byte	W12
 	.byte	As1
 	.byte	W12
@@ -554,7 +541,8 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	As1
 	.byte	W12
 	.byte	PEND
-	.byte	N12, En1, 112
+mus_vs_rayquaza_3_005:
+	.byte	N12, En1, v112
 	.byte	W12
 	.byte	Bn1
 	.byte	W12
@@ -571,24 +559,21 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	Bn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 157, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 176, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+mus_vs_rayquaza_3_006:
+	.byte	N12, Cn1, v112
 	.byte	W48
 	.byte	N48, Bn0
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	N12, Cn1, v112
 	.byte	W48
 	.byte	N36, Gs1
 	.byte	W36
@@ -596,16 +581,13 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	W06
 	.byte	Fn1
 	.byte	W06
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 210, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 56, 108
-	.byte	W12
-	.byte	GsM2
-	.byte	N12, Cn1, 112
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_006
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_3_001
+	.byte	N12, Cn1, v112
 	.byte	W48
 	.byte	Gn0
 	.byte	W12
@@ -615,18 +597,17 @@ sSong470_Part2: @ 0x088C6BF7
 	.byte	W12
 	.byte	Fn0
 	.byte	W12
-	.byte	GOTO , 5, 108
-	.byte	W12
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_3_B1
 	.byte	FINE
-	.globl sSong470_Part3
-sSong470_Part3: @ 0x088C6D0C
-	.byte	KEYSH , 0
-	.byte	VOICE , 127
-	.byte	LFOS , 18
-	.byte	PAN , 68
-	.byte	VOL , 80
-	.byte	N96, An2, 96
+
+mus_vs_rayquaza_4: @ 0x088C6D0C
+	.byte	KEYSH, 0
+	.byte	VOICE, 127
+	.byte	LFOS, 18
+	.byte	PAN, 68
+	.byte	VOL, 80
+	.byte	N96, An2, v096
 	.byte	W96
 	.byte	N96
 	.byte	W96
@@ -638,24 +619,27 @@ sSong470_Part3: @ 0x088C6D0C
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 80
-	.byte	PAN , 16
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	N12, Gn3, 52
+mus_vs_rayquaza_4_B1:
+	.byte	VOICE, 80
+	.byte	PAN, 16
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	N12, Gn3, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
 	.byte	N12, Gs3
 	.byte	W24
+mus_vs_rayquaza_4_000:
 	.byte	W24
-	.byte	N72, Dn3, 52
+	.byte	N72, Dn3, v052
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
 	.byte	PEND
-	.byte	MOD , 0
-	.byte	N12, Gn3, 52
+mus_vs_rayquaza_4_001:
+	.byte	MOD, 0
+	.byte	N12, Gn3, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -665,24 +649,22 @@ sSong470_Part3: @ 0x088C6D0C
 	.byte	W24
 	.byte	N72, As3
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	PATT , 63, 109
-	.byte	W12
-	.byte	8
-	.byte	PATT , 54, 109
-	.byte	W12
-	.byte	8
-	.byte	PATT , 63, 109
-	.byte	W12
-	.byte	8
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_4_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_4_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_4_001
 	.byte	W24
-	.byte	N72, Bn3, 52
+	.byte	N72, Bn3, v052
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	MOD , 0
-	.byte	N12, Cn4, 52
+mus_vs_rayquaza_4_002:
+	.byte	MOD, 0
+	.byte	N12, Cn4, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -692,25 +674,24 @@ sSong470_Part3: @ 0x088C6D0C
 	.byte	W24
 	.byte	N72, Gn3
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
-	.byte	PATT , 105, 109
-	.byte	W12
-	.byte	8
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_4_002
 	.byte	W24
-	.byte	N72, Ds4, 52
+	.byte	N72, Ds4, v052
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W48
 	.byte	0
 	.byte	W96
 	.byte	W96
 	.byte	0
 	.byte	W96
-	.byte	PAN , 64
-	.byte	N96, Cs4, 60
+	.byte	PAN, 64
+	.byte	N96, Cs4, v060
 	.byte	W96
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W96
 	.byte	W96
 	.byte	0
@@ -741,15 +722,14 @@ sSong470_Part3: @ 0x088C6D0C
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 36, 109
-	.byte	W12
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_4_B1
 	.byte	FINE
-	.globl sSong470_Part4
-sSong470_Part4: @ 0x088C6DC1
-	.byte	KEYSH , 0
-	.byte	LFOS , 18
-	.byte	VOL , 80
+
+mus_vs_rayquaza_5: @ 0x088C6DC1
+	.byte	KEYSH, 0
+	.byte	LFOS, 18
+	.byte	VOL, 80
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -758,23 +738,25 @@ sSong470_Part4: @ 0x088C6DC1
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 82
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	PAN , 112
-	.byte	N12, Cn3, 52
+mus_vs_rayquaza_5_B1:
+	.byte	VOICE, 82
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	PAN, 112
+	.byte	N12, Cn3, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
 	.byte	N12, Cs3
 	.byte	W24
+mus_vs_rayquaza_5_000:
 	.byte	W24
-	.byte	N12, Gn2, 52
+	.byte	N12, Gn2, v052
 	.byte	W12
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	N12
 	.byte	W12
 	.byte	N12
@@ -784,9 +766,10 @@ sSong470_Part4: @ 0x088C6DC1
 	.byte	N12
 	.byte	W12
 	.byte	PEND
-	.byte	VOICE , 82
-	.byte	MOD , 0
-	.byte	N12, Cn3, 52
+mus_vs_rayquaza_5_001:
+	.byte	VOICE, 82
+	.byte	MOD, 0
+	.byte	N12, Cn3, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -796,45 +779,43 @@ sSong470_Part4: @ 0x088C6DC1
 	.byte	W24
 	.byte	Ds3
 	.byte	W12
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 7
-	.byte	N12
-	.byte	W12
-	.byte	N12
-	.byte	W12
+	.byte	MOD, 7
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	PATT , 245, 109
+	.byte	N12
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 225, 109
+	.byte	N12
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 245, 109
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_5_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_5_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_5_001
 	.byte	W24
-	.byte	N12, En3, 52
+	.byte	N12, En3, v052
 	.byte	W12
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 7
-	.byte	N12
-	.byte	W12
-	.byte	N12
-	.byte	W12
+	.byte	MOD, 7
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	VOICE , 82
-	.byte	MOD , 0
-	.byte	N12, Fn3, 52
+	.byte	N12
+	.byte	W12
+	.byte	N12
+	.byte	W12
+mus_vs_rayquaza_5_002:
+	.byte	VOICE, 82
+	.byte	MOD, 0
+	.byte	N12, Fn3, v052
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -844,37 +825,36 @@ sSong470_Part4: @ 0x088C6DC1
 	.byte	W24
 	.byte	Cn3
 	.byte	W12
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 7
-	.byte	N12
-	.byte	W12
-	.byte	N12
-	.byte	W12
+	.byte	MOD, 7
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	PATT , 54, 110
+	.byte	N12
 	.byte	W12
-	.byte	GsM2
+	.byte	N12
+	.byte	W12
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_5_002
 	.byte	W24
-	.byte	N12, Gs3, 52
+	.byte	N12, Gs3, v052
 	.byte	W12
-	.byte	VOICE , 83
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 7
-	.byte	N12
-	.byte	W12
-	.byte	N12
-	.byte	W12
+	.byte	MOD, 7
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	MOD , 0
+	.byte	N12
+	.byte	W12
+	.byte	N12
+	.byte	W12
+	.byte	MOD, 0
 	.byte	W96
 	.byte	W96
 	.byte	0
@@ -889,44 +869,43 @@ sSong470_Part4: @ 0x088C6DC1
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 82
-	.byte	PAN , 64
-	.byte	N12, Bn3, 60
+	.byte	VOICE, 82
+	.byte	PAN, 64
+	.byte	N12, Bn3, v060
 	.byte	W12
-	.byte	Bn3, 52
-	.byte	W12
-	.byte	N12
-	.byte	W12
-	.byte	VOICE , 83
-	.byte	N12
+	.byte	Bn3, v052
 	.byte	W12
 	.byte	N12
 	.byte	W12
+	.byte	VOICE, 83
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	W96
-	.byte	GOTO , 207, 109
+	.byte	N12
 	.byte	W12
-	.byte	GsM2
+	.byte	N12
+	.byte	W12
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	W96
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_5_B1
 	.byte	FINE
-	.globl sSong470_Part5
-sSong470_Part5: @ 0x088C6EA4
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	PAN , 60
-	.byte	VOL , 80
-	.byte	N96, Gn1, 112
+
+mus_vs_rayquaza_6: @ 0x088C6EA4
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	PAN, 60
+	.byte	VOL, 80
+	.byte	N96, Gn1, v112
 	.byte	W96
 	.byte	N96
 	.byte	W96
@@ -934,17 +913,19 @@ sSong470_Part5: @ 0x088C6EA4
 	.byte	W96
 	.byte	Cn1
 	.byte	W96
-	.byte	PAN , 96
+mus_vs_rayquaza_6_000:
+	.byte	PAN, 96
 	.byte	W12
-	.byte	N36, Cn2, 96
+	.byte	N36, Cn2, v096
 	.byte	W36
 	.byte	N36
 	.byte	W36
 	.byte	N24
 	.byte	W12
 	.byte	PEND
+mus_vs_rayquaza_6_001:
 	.byte	W12
-	.byte	N12, Cn2, 96
+	.byte	N12, Cn2, v096
 	.byte	W12
 	.byte	N24
 	.byte	W24
@@ -953,259 +934,242 @@ sSong470_Part5: @ 0x088C6EA4
 	.byte	N48
 	.byte	W24
 	.byte	PEND
+mus_vs_rayquaza_6_002:
 	.byte	W24
-	.byte	N24, Cn2, 96
+	.byte	N24, Cn2, v096
 	.byte	W24
 	.byte	N36
 	.byte	W36
 	.byte	N24
 	.byte	W12
 	.byte	PEND
+mus_vs_rayquaza_6_003:
 	.byte	W12
-	.byte	N36, Cn2, 96
+	.byte	N36, Cn2, v096
 	.byte	W36
 	.byte	N36
 	.byte	W36
 	.byte	N12
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 48
-	.byte	N12, Gn1, 112
+mus_vs_rayquaza_6_B1:
+	.byte	PAN, 48
+	.byte	N12, Gn1, v112
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Cn2
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 48
-	.byte	N12, Gn1, 112
+mus_vs_rayquaza_6_004:
+	.byte	PAN, 48
+	.byte	N12, Gn1, v112
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 48
-	.byte	N12, Gn1, 112
+mus_vs_rayquaza_6_005:
+	.byte	PAN, 48
+	.byte	N12, Gn1, v112
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Cn2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Gn1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Cn2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 226, 110
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_004
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_005
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_B1
+mus_vs_rayquaza_6_006:
+	.byte	PAN, 48
+	.byte	N12, As1, v112
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 10, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 51, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 10, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 51, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 10, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 51, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 10, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 51, 111
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 226, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PAN , 48
-	.byte	N12, As1, 112
-	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Ds2
 	.byte	W12
 	.byte	PEND
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, As1
 	.byte	W12
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N12
 	.byte	W12
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N12, Ds2
 	.byte	W12
-	.byte	PATT , 176, 111
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_006
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_000
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_002
+mus_vs_rayquaza_6_007:
 	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 182, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 194, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 206, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	W12
-	.byte	N36, Cn2, 96
+	.byte	N36, Cn2, v096
 	.byte	W36
 	.byte	N36
 	.byte	W36
 	.byte	N24
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 56, 112
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 194, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 206, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	PATT , 216, 110
-	.byte	W12
-	.byte	GsM2
-	.byte	GOTO , 226, 110
-	.byte	W12
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_007
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_001
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_002
+	.byte	PATT
+	.4byte	mus_vs_rayquaza_6_003
+	.byte	GOTO
+	.4byte	mus_vs_rayquaza_6_B1
 	.byte	FINE
+
+	.align 2, 0
 	.globl mus_vs_rayquaza
 mus_vs_rayquaza: @ 0x088C705C
 	.byte 0x06, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x08620D74  @ tone
-	.4byte sSong470_Part0, sSong470_Part1, sSong470_Part2, sSong470_Part3, sSong470_Part4, sSong470_Part5  @ parts
+	.4byte voicegroup_vs_rayquaza  @ tone
+	.4byte mus_vs_rayquaza_1, mus_vs_rayquaza_2, mus_vs_rayquaza_3, mus_vs_rayquaza_4, mus_vs_rayquaza_5, mus_vs_rayquaza_6  @ parts

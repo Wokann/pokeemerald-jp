@@ -1,18 +1,18 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong435_Part0
-sSong435_Part0: @ 0x088ABF0C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 58
-	.byte	VOICE , 1
-	.byte	LFOS , 44
-	.byte	VOL , 87
-	.byte	PAN , 68
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 96
+	.section .rodata
+
+mus_school_1: @ 0x088ABF0C
+	.byte	KEYSH, 0
+mus_school_1_B1:
+	.byte	TEMPO, 58
+	.byte	VOICE, 1
+	.byte	LFOS, 44
+	.byte	VOL, 87
+	.byte	PAN, 68
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 96
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -29,7 +29,7 @@ sSong435_Part0: @ 0x088ABF0C
 	.byte	W96
 	.byte	W96
 	.byte	W84
-	.byte	N06, En3, 64
+	.byte	N06, En3, v064
 	.byte	W12
 	.byte	W60
 	.byte	Gn3
@@ -45,20 +45,20 @@ sSong435_Part0: @ 0x088ABF0C
 	.byte	W12
 	.byte	N18, En3
 	.byte	W24
-	.byte	GOTO , 14, 191
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_school_1_B1
 	.byte	FINE
-	.globl sSong435_Part1
-sSong435_Part1: @ 0x088ABF47
-	.byte	VOL , 100
-	.byte	KEYSH , 0
-	.byte	VOICE , 1
-	.byte	LFOS , 44
-	.byte	BENDR , 12
+
+mus_school_2: @ 0x088ABF47
+	.byte	VOL, 100
+	.byte	KEYSH, 0
+mus_school_2_B1:
+	.byte	VOICE, 1
+	.byte	LFOS, 44
+	.byte	BENDR, 12
 	.byte	W96
 	.byte	W84
-	.byte	N06, Fs4, 64
+	.byte	N06, Fs4, v064
 	.byte	W06
 	.byte	Gn4
 	.byte	W06
@@ -358,20 +358,20 @@ sSong435_Part1: @ 0x088ABF47
 	.byte	W06
 	.byte	N18, En5
 	.byte	W24
-	.byte	GOTO , 75, 191
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_school_2_B1
 	.byte	FINE
-	.globl sSong435_Part2
-sSong435_Part2: @ 0x088AC0A9
-	.byte	VOL , 100
-	.byte	KEYSH , 0
-	.byte	VOICE , 1
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	N06, Dn2, 64
+
+mus_school_3: @ 0x088AC0A9
+	.byte	VOL, 100
+	.byte	KEYSH, 0
+mus_school_3_B1:
+	.byte	VOICE, 1
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	N06, Dn2, v064
 	.byte	W12
 	.byte	An2
 	.byte	W12
@@ -387,7 +387,8 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	W12
 	.byte	An2
 	.byte	W12
-	.byte	N06, Dn2, 64
+mus_school_3_000:
+	.byte	N06, Dn2, v064
 	.byte	W12
 	.byte	An2
 	.byte	W12
@@ -404,10 +405,10 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	An2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 201, 192
-	.byte	W10
-	.byte	GsM2
-	.byte	N06, En2, 64
+	.byte	PATT
+	.4byte	mus_school_3_000
+mus_school_3_001:
+	.byte	N06, En2, v064
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -424,7 +425,8 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	Cs3
 	.byte	W12
 	.byte	PEND
-	.byte	N06, Bn1, 64
+mus_school_3_002:
+	.byte	N06, Bn1, v064
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -441,7 +443,8 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	Bn2
 	.byte	W12
 	.byte	PEND
-	.byte	N06, Gn1, 64
+mus_school_3_003:
+	.byte	N06, Gn1, v064
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -458,19 +461,16 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	Cs3
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 201, 192
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 225, 192
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 244, 192
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 7, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	N06, Gn2, 64
+	.byte	PATT
+	.4byte	mus_school_3_000
+	.byte	PATT
+	.4byte	mus_school_3_001
+	.byte	PATT
+	.4byte	mus_school_3_002
+	.byte	PATT
+	.4byte	mus_school_3_003
+mus_school_3_004:
+	.byte	N06, Gn2, v064
 	.byte	W12
 	.byte	Bn3
 	.byte	W12
@@ -487,7 +487,8 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	Bn3
 	.byte	W12
 	.byte	PEND
-	.byte	N06, An2, 64
+mus_school_3_005:
+	.byte	N06, An2, v064
 	.byte	W12
 	.byte	En3
 	.byte	W12
@@ -504,7 +505,8 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	Gs2
 	.byte	W12
 	.byte	PEND
-	.byte	N06, Gn2, 64
+mus_school_3_006:
+	.byte	N06, Gn2, v064
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
@@ -537,16 +539,13 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	W12
 	.byte	An3
 	.byte	W12
-	.byte	PATT , 46, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 65, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 84, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	N06, An2, 64
+	.byte	PATT
+	.4byte	mus_school_3_004
+	.byte	PATT
+	.4byte	mus_school_3_005
+	.byte	PATT
+	.4byte	mus_school_3_006
+	.byte	N06, An2, v064
 	.byte	W24
 	.byte	En2
 	.byte	W24
@@ -556,28 +555,19 @@ sSong435_Part2: @ 0x088AC0A9
 	.byte	W12
 	.byte	Cs2
 	.byte	W12
-	.byte	GOTO , 173, 192
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_school_3_B1
 	.byte	FINE
-	.globl sSong435_Part3
-sSong435_Part3: @ 0x088AC199
-	.byte	VOL , 100
-	.byte	KEYSH , 0
-	.byte	VOICE , 1
-	.byte	LFOS , 44
-	.byte	BENDR , 12
+
+mus_school_4: @ 0x088AC199
+	.byte	VOL, 100
+	.byte	KEYSH, 0
+mus_school_4_B1:
+	.byte	VOICE, 1
+	.byte	LFOS, 44
+	.byte	BENDR, 12
 	.byte	W12
-	.byte	N06, Fs3, 64
-	.byte	W24
-	.byte	N06
-	.byte	W24
-	.byte	N06
-	.byte	W24
-	.byte	N06
-	.byte	W12
-	.byte	W12
-	.byte	N06, Fs3, 64
+	.byte	N06, Fs3, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -585,12 +575,9 @@ sSong435_Part3: @ 0x088AC199
 	.byte	W24
 	.byte	N06
 	.byte	W12
-	.byte	PEND
-	.byte	PATT , 174, 193
-	.byte	W10
-	.byte	GsM2
+mus_school_4_000:
 	.byte	W12
-	.byte	N06, Gn3, 64
+	.byte	N06, Fs3, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -599,11 +586,24 @@ sSong435_Part3: @ 0x088AC199
 	.byte	N06
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 174, 193
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_school_4_000
+mus_school_4_001:
 	.byte	W12
-	.byte	N06, Gn3, 64
+	.byte	N06, Gn3, v064
+	.byte	W24
+	.byte	N06
+	.byte	W24
+	.byte	N06
+	.byte	W24
+	.byte	N06
+	.byte	W12
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_school_4_000
+mus_school_4_002:
+	.byte	W12
+	.byte	N06, Gn3, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -612,20 +612,17 @@ sSong435_Part3: @ 0x088AC199
 	.byte	N06
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 174, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 191, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 174, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 208, 193
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_school_4_000
+	.byte	PATT
+	.4byte	mus_school_4_001
+	.byte	PATT
+	.4byte	mus_school_4_000
+	.byte	PATT
+	.4byte	mus_school_4_002
+mus_school_4_003:
 	.byte	W12
-	.byte	N06, Dn4, 64
+	.byte	N06, Dn4, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -634,18 +631,9 @@ sSong435_Part3: @ 0x088AC199
 	.byte	N06
 	.byte	W12
 	.byte	PEND
+mus_school_4_004:
 	.byte	W12
-	.byte	N06, Cs4, 64
-	.byte	W24
-	.byte	N06
-	.byte	W24
-	.byte	N06
-	.byte	W24
-	.byte	N06
-	.byte	W12
-	.byte	PEND
-	.byte	W12
-	.byte	N06, Bn3, 64
+	.byte	N06, Cs4, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -654,20 +642,27 @@ sSong435_Part3: @ 0x088AC199
 	.byte	N06
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 252, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 240, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 252, 193
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 8, 194
-	.byte	W10
-	.byte	GsM2
+mus_school_4_005:
 	.byte	W12
-	.byte	N06, Cs4, 64
+	.byte	N06, Bn3, v064
+	.byte	W24
+	.byte	N06
+	.byte	W24
+	.byte	N06
+	.byte	W24
+	.byte	N06
+	.byte	W12
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_school_4_004
+	.byte	PATT
+	.4byte	mus_school_4_003
+	.byte	PATT
+	.4byte	mus_school_4_004
+	.byte	PATT
+	.4byte	mus_school_4_005
+	.byte	W12
+	.byte	N06, Cs4, v064
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -675,10 +670,10 @@ sSong435_Part3: @ 0x088AC199
 	.byte	W12
 	.byte	N18, An3
 	.byte	W24
-	.byte	GOTO , 157, 193
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_school_4_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_school
 mus_school: @ 0x088AC23C

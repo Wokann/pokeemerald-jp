@@ -1,45 +1,44 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong41_Part0
-sSong41_Part0: @ 0x08868BF0
-	.byte	KEYSH , 0
-	.byte	TEMPO , 60
-	.byte	VOICE , 3
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N01, Gn3, 120
+	.section .rodata
+
+se_ice_break_1: @ 0x08868BF0
+	.byte	KEYSH, 0
+	.byte	TEMPO, 60
+	.byte	VOICE, 3
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N01, Gn3, v120
 	.byte	W03
 	.byte	W01
 	.byte	Cn4
 	.byte	W01
-	.byte	BEND , 76
+	.byte	BEND, 76
 	.byte	W01
 	.byte	86
 	.byte	W01
-	.byte	N01, Cn5, 112
+	.byte	N01, Cn5, v112
 	.byte	W01
-	.byte	BEND , 99
+	.byte	BEND, 99
 	.byte	W01
 	.byte	W01
 	.byte	110
 	.byte	W01
 	.byte	118
-	.byte	N01, Cn4, 104
+	.byte	N01, Cn4, v104
 	.byte	W01
 	.byte	W01
-	.byte	BEND , 127
+	.byte	BEND, 127
 	.byte	W01
-	.byte	N01, Cn5, 96
+	.byte	N01, Cn5, v096
 	.byte	W01
 	.byte	FINE
-	.globl sSong41_Part1
-sSong41_Part1: @ 0x08868C1E
-	.byte	KEYSH , 0
-	.byte	VOICE , 4
-	.byte	VOL , 100
-	.byte	N01, Gs3, 64
+
+se_ice_break_2: @ 0x08868C1E
+	.byte	KEYSH, 0
+	.byte	VOICE, 4
+	.byte	VOL, 100
+	.byte	N01, Gs3, v064
 	.byte	W03
 	.byte	W01
 	.byte	N01
@@ -51,6 +50,7 @@ sSong41_Part1: @ 0x08868C1E
 	.byte	Fn4
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_ice_break
 se_ice_break: @ 0x08868C34

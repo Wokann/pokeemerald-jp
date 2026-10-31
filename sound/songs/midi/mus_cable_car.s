@@ -1,21 +1,20 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong425_Part0
-sSong425_Part0: @ 0x088A13A0
-	.byte	KEYSH , 0
-	.byte	TEMPO , 60
-	.byte	VOICE , 56
-	.byte	VOL , 55
-	.byte	PAN , 88
-	.byte	N06, An3, 112
+	.section .rodata
+
+mus_cable_car_1: @ 0x088A13A0
+	.byte	KEYSH, 0
+	.byte	TEMPO, 60
+	.byte	VOICE, 56
+	.byte	VOL, 55
+	.byte	PAN, 88
+	.byte	N06, An3, v112
 	.byte	W06
-	.byte	N04, An3, 36
+	.byte	N04, An3, v036
 	.byte	W18
-	.byte	N03, An3, 112
+	.byte	N03, An3, v112
 	.byte	W03
-	.byte	An3, 80
+	.byte	An3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -23,14 +22,14 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	N02, Cn4, 112
+	.byte	N02, Cn4, v112
 	.byte	W02
-	.byte	N04, Cn4, 36
+	.byte	N04, Cn4, v036
 	.byte	W10
-	.byte	VOL , 25
-	.byte	N24, As3, 112
+	.byte	VOL, 25
+	.byte	N24, As3, v112
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -47,18 +46,18 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	49
 	.byte	N06, Cn4
 	.byte	W06
-	.byte	N04, Cn4, 36
+	.byte	N04, Cn4, v036
 	.byte	W06
-	.byte	VOL , 55
-	.byte	N06, An3, 112
+	.byte	VOL, 55
+	.byte	N06, An3, v112
 	.byte	W06
-	.byte	N04, An3, 36
+	.byte	N04, An3, v036
 	.byte	W06
-	.byte	N03, An3, 112
+	.byte	N03, An3, v112
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	An3, 80
+	.byte	An3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -66,14 +65,14 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	N02, Cn4, 112
+	.byte	N02, Cn4, v112
 	.byte	W02
-	.byte	N04, Cn4, 36
+	.byte	N04, Cn4, v036
 	.byte	W10
-	.byte	VOL , 25
-	.byte	N24, As3, 112
+	.byte	VOL, 25
+	.byte	N24, As3, v112
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -90,16 +89,16 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	49
 	.byte	N06, Cn4
 	.byte	W06
-	.byte	N04, Cn4, 36
+	.byte	N04, Cn4, v036
 	.byte	W06
-	.byte	VOL , 55
-	.byte	N06, Cs4, 112
+	.byte	VOL, 55
+	.byte	N06, Cs4, v112
 	.byte	W06
-	.byte	N04, Cs4, 36
+	.byte	N04, Cs4, v036
 	.byte	W18
-	.byte	N03, Cs4, 112
+	.byte	N03, Cs4, v112
 	.byte	W03
-	.byte	Cs4, 80
+	.byte	Cs4, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -107,14 +106,14 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	N02, En4, 112
+	.byte	N02, En4, v112
 	.byte	W02
-	.byte	N04, En4, 36
+	.byte	N04, En4, v036
 	.byte	W10
-	.byte	VOL , 25
-	.byte	N24, Dn4, 112
+	.byte	VOL, 25
+	.byte	N24, Dn4, v112
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -131,18 +130,18 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	49
 	.byte	N06, En4
 	.byte	W06
-	.byte	N04, En4, 36
+	.byte	N04, En4, v036
 	.byte	W06
-	.byte	VOL , 55
-	.byte	N06, Cs4, 112
+	.byte	VOL, 55
+	.byte	N06, Cs4, v112
 	.byte	W06
-	.byte	N04, Cs4, 36
+	.byte	N04, Cs4, v036
 	.byte	W06
-	.byte	N03, Cs4, 112
+	.byte	N03, Cs4, v112
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	Cs4, 80
+	.byte	Cs4, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -150,14 +149,14 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W03
-	.byte	N04, En4, 36
+	.byte	N04, En4, v036
 	.byte	W09
-	.byte	VOL , 25
-	.byte	N24, Dn4, 112
+	.byte	VOL, 25
+	.byte	N24, Dn4, v112
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -174,12 +173,12 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	49
 	.byte	N06, En4
 	.byte	W06
-	.byte	N04, En4, 36
+	.byte	N04, En4, v036
 	.byte	W06
-	.byte	VOL , 55
-	.byte	TIE , 78, 112
+	.byte	VOL, 55
+	.byte	TIE, Fs4, v112
 	.byte	W48
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W04
 	.byte	49
 	.byte	W04
@@ -268,13 +267,13 @@ sSong425_Part0: @ 0x088A13A0
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part1
-sSong425_Part1: @ 0x088A14FB
-	.byte	KEYSH , 0
-	.byte	VOICE , 58
-	.byte	PAN , 64
-	.byte	VOL , 76
-	.byte	N06, Dn2, 112
+
+mus_cable_car_2: @ 0x088A14FB
+	.byte	KEYSH, 0
+	.byte	VOICE, 58
+	.byte	PAN, 64
+	.byte	VOL, 76
+	.byte	N06, Dn2, v112
 	.byte	W24
 	.byte	An1
 	.byte	W24
@@ -312,9 +311,9 @@ sSong425_Part1: @ 0x088A14FB
 	.byte	W03
 	.byte	Gs1
 	.byte	W03
-	.byte	TIE , 42, 124
+	.byte	TIE, Fs1, v124
 	.byte	W72
-	.byte	VOL , 61
+	.byte	VOL, 61
 	.byte	W04
 	.byte	58
 	.byte	W04
@@ -370,7 +369,7 @@ sSong425_Part1: @ 0x088A14FB
 	.byte	W04
 	.byte	EOT
 	.byte	W96
-	.byte	VOL , 1
+	.byte	VOL, 1
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -398,17 +397,17 @@ sSong425_Part1: @ 0x088A14FB
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part2
-sSong425_Part2: @ 0x088A1586
-	.byte	KEYSH , 0
-	.byte	VOICE , 60
-	.byte	PAN , 40
-	.byte	VOL , 49
-	.byte	N06, Fs2, 112
+
+mus_cable_car_3: @ 0x088A1586
+	.byte	KEYSH, 0
+	.byte	VOICE, 60
+	.byte	PAN, 40
+	.byte	VOL, 49
+	.byte	N06, Fs2, v112
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	Fs2, 80
+	.byte	Fs2, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -416,12 +415,12 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	An2, 112
+	.byte	An2, v112
 	.byte	W12
-	.byte	VOL , 25
+	.byte	VOL, 25
 	.byte	N24, Gn2
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -438,14 +437,14 @@ sSong425_Part2: @ 0x088A1586
 	.byte	49
 	.byte	N06, An2
 	.byte	W12
-	.byte	VOL , 49
+	.byte	VOL, 49
 	.byte	N06, Fs2
 	.byte	W12
 	.byte	N03
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	Fs2, 80
+	.byte	Fs2, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -453,12 +452,12 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	An2, 112
+	.byte	An2, v112
 	.byte	W12
-	.byte	VOL , 25
+	.byte	VOL, 25
 	.byte	N24, Gn2
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -479,7 +478,7 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	As2, 80
+	.byte	As2, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -487,12 +486,12 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cs3, 112
+	.byte	Cs3, v112
 	.byte	W12
-	.byte	VOL , 25
+	.byte	VOL, 25
 	.byte	N24, Bn2
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -515,7 +514,7 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	As2, 80
+	.byte	As2, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -523,12 +522,12 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cs3, 112
+	.byte	Cs3, v112
 	.byte	W12
-	.byte	VOL , 25
+	.byte	VOL, 25
 	.byte	N24, Bn2
 	.byte	W02
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	33
 	.byte	W03
@@ -549,9 +548,9 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W03
 	.byte	Fn3
 	.byte	W03
-	.byte	TIE , 66
+	.byte	TIE, Fs3
 	.byte	W48
-	.byte	VOL , 48
+	.byte	VOL, 48
 	.byte	W04
 	.byte	47
 	.byte	W04
@@ -640,84 +639,84 @@ sSong425_Part2: @ 0x088A1586
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part3
-sSong425_Part3: @ 0x088A1699
-	.byte	KEYSH , 0
-	.byte	VOICE , 127
-	.byte	PAN , 64
-	.byte	VOL , 34
-	.byte	N02, En4, 112
+
+mus_cable_car_4: @ 0x088A1699
+	.byte	KEYSH, 0
+	.byte	VOICE, 127
+	.byte	PAN, 64
+	.byte	VOL, 34
+	.byte	N02, En4, v112
 	.byte	W24
 	.byte	N02
 	.byte	W06
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W06
-	.byte	En4, 60
+	.byte	En4, v060
 	.byte	W06
-	.byte	En4, 112
-	.byte	W12
-	.byte	N02
-	.byte	W24
-	.byte	N03
-	.byte	W03
-	.byte	En4, 52
-	.byte	W03
-	.byte	N03
-	.byte	W03
-	.byte	N03
-	.byte	W03
-	.byte	N02, En4, 112
-	.byte	W12
-	.byte	En4, 96
-	.byte	W12
-	.byte	En4, 112
-	.byte	W06
-	.byte	En4, 64
-	.byte	W06
-	.byte	En4, 112
-	.byte	W06
-	.byte	En4, 60
-	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W12
 	.byte	N02
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	En4, 52
+	.byte	En4, v052
+	.byte	W03
+	.byte	N03
+	.byte	W03
+	.byte	N03
+	.byte	W03
+mus_cable_car_4_000:
+	.byte	N02, En4, v112
+	.byte	W12
+	.byte	En4, v096
+	.byte	W12
+	.byte	En4, v112
+	.byte	W06
+	.byte	En4, v064
+	.byte	W06
+	.byte	En4, v112
+	.byte	W06
+	.byte	En4, v060
+	.byte	W06
+	.byte	En4, v112
+	.byte	W12
+	.byte	N02
+	.byte	W24
+	.byte	N03
+	.byte	W03
+	.byte	En4, v052
 	.byte	W03
 	.byte	N03
 	.byte	W03
 	.byte	N03
 	.byte	W03
 	.byte	PEND
-	.byte	N02, En4, 112
+	.byte	N02, En4, v112
 	.byte	W24
 	.byte	N02
 	.byte	W06
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W06
-	.byte	En4, 60
+	.byte	En4, v060
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W12
 	.byte	N02
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W03
 	.byte	N03
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	PATT , 190, 22
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_cable_car_4_000
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -748,25 +747,25 @@ sSong425_Part3: @ 0x088A1699
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part4
-sSong425_Part4: @ 0x088A1720
-	.byte	KEYSH , 0
-	.byte	VOICE , 60
-	.byte	VOL , 77
-	.byte	MOD , 2
-	.byte	N08, Dn3, 112
+
+mus_cable_car_5: @ 0x088A1720
+	.byte	KEYSH, 0
+	.byte	VOICE, 60
+	.byte	VOL, 77
+	.byte	MOD, 2
+	.byte	N08, Dn3, v112
 	.byte	W08
-	.byte	Dn3, 36
+	.byte	Dn3, v036
 	.byte	W08
-	.byte	Fs3, 112
+	.byte	Fs3, v112
 	.byte	W08
 	.byte	N24, An3
 	.byte	W24
 	.byte	N08, En3
 	.byte	W08
-	.byte	En3, 36
+	.byte	En3, v036
 	.byte	W08
-	.byte	Gn3, 112
+	.byte	Gn3, v112
 	.byte	W08
 	.byte	N16, Cn4
 	.byte	W16
@@ -776,33 +775,33 @@ sSong425_Part4: @ 0x088A1720
 	.byte	W04
 	.byte	N72, An3
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W24
 	.byte	0
-	.byte	N08, An3, 36
+	.byte	N08, An3, v036
 	.byte	W08
-	.byte	Gn3, 112
+	.byte	Gn3, v112
 	.byte	W08
 	.byte	N04, An3
 	.byte	W04
-	.byte	An3, 36
+	.byte	An3, v036
 	.byte	W04
-	.byte	N08, Fs3, 112
+	.byte	N08, Fs3, v112
 	.byte	W08
-	.byte	Fs3, 36
+	.byte	Fs3, v036
 	.byte	W08
-	.byte	As3, 112
+	.byte	As3, v112
 	.byte	W08
 	.byte	N24, Cs4
 	.byte	W12
-	.byte	MOD , 4
+	.byte	MOD, 4
 	.byte	W12
 	.byte	0
 	.byte	N08, Gs3
 	.byte	W08
-	.byte	Gs3, 36
+	.byte	Gs3, v036
 	.byte	W08
-	.byte	Bn3, 112
+	.byte	Bn3, v112
 	.byte	W08
 	.byte	N16, En4
 	.byte	W16
@@ -812,28 +811,28 @@ sSong425_Part4: @ 0x088A1720
 	.byte	W04
 	.byte	N48, Cs4
 	.byte	W24
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W24
 	.byte	0
 	.byte	N04, En4
 	.byte	W04
-	.byte	En4, 36
+	.byte	En4, v036
 	.byte	W04
-	.byte	Dn4, 112
+	.byte	Dn4, v112
 	.byte	W04
-	.byte	Dn4, 36
+	.byte	Dn4, v036
 	.byte	W04
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W04
-	.byte	En4, 36
+	.byte	En4, v036
 	.byte	W04
-	.byte	N24, Fn4, 112
+	.byte	N24, Fn4, v112
 	.byte	W24
-	.byte	TIE , 78
+	.byte	TIE, Fs4
 	.byte	W48
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W24
-	.byte	VOL , 61
+	.byte	VOL, 61
 	.byte	W04
 	.byte	58
 	.byte	W04
@@ -889,7 +888,7 @@ sSong425_Part4: @ 0x088A1720
 	.byte	W04
 	.byte	EOT
 	.byte	W96
-	.byte	VOL , 1
+	.byte	VOL, 1
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -917,17 +916,17 @@ sSong425_Part4: @ 0x088A1720
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part5
-sSong425_Part5: @ 0x088A17F5
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	VOL , 36
-	.byte	PAN , 2
-	.byte	N06, Fs3, 112
+
+mus_cable_car_6: @ 0x088A17F5
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	VOL, 36
+	.byte	PAN, 2
+	.byte	N06, Fs3, v112
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	Fs3, 80
+	.byte	Fs3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -935,7 +934,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	An3, 112
+	.byte	An3, v112
 	.byte	W12
 	.byte	N24, Gn3
 	.byte	W24
@@ -947,7 +946,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	Fs3, 80
+	.byte	Fs3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -955,7 +954,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	An3, 112
+	.byte	An3, v112
 	.byte	W12
 	.byte	N24, Gn3
 	.byte	W24
@@ -965,7 +964,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	As3, 80
+	.byte	As3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -973,7 +972,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cs4, 112
+	.byte	Cs4, v112
 	.byte	W12
 	.byte	N24, Bn3
 	.byte	W24
@@ -985,7 +984,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	As3, 80
+	.byte	As3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -993,15 +992,15 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cs4, 112
+	.byte	Cs4, v112
 	.byte	W12
 	.byte	N24, Bn3
 	.byte	W24
 	.byte	N06, Gs3
 	.byte	W12
-	.byte	TIE , 70
+	.byte	TIE, As3
 	.byte	W48
-	.byte	VOL , 33
+	.byte	VOL, 33
 	.byte	W04
 	.byte	31
 	.byte	W04
@@ -1053,7 +1052,7 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W04
 	.byte	EOT
 	.byte	W96
-	.byte	VOL , 1
+	.byte	VOL, 1
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1081,17 +1080,17 @@ sSong425_Part5: @ 0x088A17F5
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part6
-sSong425_Part6: @ 0x088A18B0
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	PAN , 127
-	.byte	VOL , 34
-	.byte	N06, An3, 112
+
+mus_cable_car_7: @ 0x088A18B0
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	PAN, 127
+	.byte	VOL, 34
+	.byte	N06, An3, v112
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	An3, 80
+	.byte	An3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -1099,7 +1098,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cn4, 112
+	.byte	Cn4, v112
 	.byte	W12
 	.byte	N24, As3
 	.byte	W24
@@ -1111,7 +1110,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	An3, 80
+	.byte	An3, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -1119,7 +1118,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	Cn4, 112
+	.byte	Cn4, v112
 	.byte	W12
 	.byte	N24, As3
 	.byte	W24
@@ -1129,7 +1128,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W24
 	.byte	N03
 	.byte	W03
-	.byte	Cs4, 80
+	.byte	Cs4, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -1137,7 +1136,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W12
 	.byte	N24, Dn4
 	.byte	W24
@@ -1149,7 +1148,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W12
 	.byte	N03
 	.byte	W03
-	.byte	Cs4, 80
+	.byte	Cs4, v080
 	.byte	W03
 	.byte	N03
 	.byte	W06
@@ -1157,15 +1156,15 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W12
 	.byte	N24, Dn4
 	.byte	W24
 	.byte	N06, En4
 	.byte	W12
-	.byte	TIE , 78
+	.byte	TIE, Fs4
 	.byte	W48
-	.byte	VOL , 33
+	.byte	VOL, 33
 	.byte	W04
 	.byte	31
 	.byte	W04
@@ -1220,7 +1219,7 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W04
 	.byte	EOT
 	.byte	W96
-	.byte	VOL , 1
+	.byte	VOL, 1
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1248,16 +1247,16 @@ sSong425_Part6: @ 0x088A18B0
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part7
-sSong425_Part7: @ 0x088A196E
-	.byte	VOL , 78
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
+
+mus_cable_car_8: @ 0x088A196E
+	.byte	VOL, 78
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N96, Bn2, 112
+	.byte	N96, Bn2, v112
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1288,13 +1287,13 @@ sSong425_Part7: @ 0x088A196E
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.globl sSong425_Part8
-sSong425_Part8: @ 0x088A1999
-	.byte	KEYSH , 0
-	.byte	VOICE , 83
-	.byte	PAN , 64
-	.byte	VOL , 47
-	.byte	N06, Dn2, 112
+
+mus_cable_car_9: @ 0x088A1999
+	.byte	KEYSH, 0
+	.byte	VOICE, 83
+	.byte	PAN, 64
+	.byte	VOL, 47
+	.byte	N06, Dn2, v112
 	.byte	W24
 	.byte	An1
 	.byte	W24
@@ -1362,6 +1361,8 @@ sSong425_Part8: @ 0x088A1999
 	.byte	W96
 	.byte	W96
 	.byte	FINE
+
+	.align 2, 0
 	.globl mus_cable_car
 mus_cable_car: @ 0x088A19E8
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

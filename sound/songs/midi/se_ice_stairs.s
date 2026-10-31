@@ -1,17 +1,16 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong40_Part0
-sSong40_Part0: @ 0x08868BB4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 3
-	.byte	VOL , 90
-	.byte	BEND , 80
-	.byte	N03, En3, 112
+	.section .rodata
+
+se_ice_stairs_1: @ 0x08868BB4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 3
+	.byte	VOL, 90
+	.byte	BEND, 80
+	.byte	N03, En3, v112
 	.byte	W01
-	.byte	BEND , 102
+	.byte	BEND, 102
 	.byte	W01
 	.byte	126
 	.byte	W02
@@ -20,18 +19,19 @@ sSong40_Part0: @ 0x08868BB4
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.globl sSong40_Part1
-sSong40_Part1: @ 0x08868BCD
-	.byte	KEYSH , 0
-	.byte	VOICE , 4
-	.byte	VOL , 90
-	.byte	N03, Gs3, 96
+
+se_ice_stairs_2: @ 0x08868BCD
+	.byte	KEYSH, 0
+	.byte	VOICE, 4
+	.byte	VOL, 90
+	.byte	N03, Gs3, v096
 	.byte	W04
 	.byte	N12, Gs4
 	.byte	W02
 	.byte	W06
 	.byte	W06
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_ice_stairs
 se_ice_stairs: @ 0x08868BE0

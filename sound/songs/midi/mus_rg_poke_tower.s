@@ -1,30 +1,30 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong518_Part0
-sSong518_Part0: @ 0x088F3E3C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 67
-	.byte	VOICE , 17
-	.byte	PAN , 96
-	.byte	VOL , 68
-	.byte	BENDR , 12
-	.byte	LFOS , 44
+	.section .rodata
+
+mus_rg_poke_tower_1: @ 0x088F3E3C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 67
+	.byte	VOICE, 17
+	.byte	PAN, 96
+	.byte	VOL, 68
+	.byte	BENDR, 12
+	.byte	LFOS, 44
 	.byte	W24
-	.byte	N72, Cn6, 80
+	.byte	N72, Cn6, v080
 	.byte	W72
-	.byte	VOICE , 1
-	.byte	VOL , 45
-	.byte	N06, Gs4, 127
+mus_rg_poke_tower_1_B1:
+	.byte	VOICE, 1
+	.byte	VOL, 45
+	.byte	N06, Gs4, v127
 	.byte	W44
 	.byte	W02
 	.byte	N06
 	.byte	W48
 	.byte	Cn4
 	.byte	W02
-	.byte	VOICE , 1
-	.byte	VOL , 39
+	.byte	VOICE, 1
+	.byte	VOL, 39
 	.byte	W44
 	.byte	W02
 	.byte	N06, Cs4
@@ -66,9 +66,10 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	W48
 	.byte	N06
 	.byte	W02
+mus_rg_poke_tower_1_000:
 	.byte	W44
 	.byte	W02
-	.byte	N06, Gn3, 127
+	.byte	N06, Gn3, v127
 	.byte	W48
 	.byte	N06
 	.byte	W02
@@ -85,12 +86,11 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	W48
 	.byte	Fn3
 	.byte	W02
-	.byte	PATT , 138, 62
-	.byte	W15
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_1_000
 	.byte	W44
 	.byte	W02
-	.byte	N06, Gn3, 127
+	.byte	N06, Gn3, v127
 	.byte	W48
 	.byte	Cn4
 	.byte	W02
@@ -153,37 +153,37 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	N96, Ds4
 	.byte	W02
 	.byte	W96
-	.byte	VOICE , 58
-	.byte	MOD , 10
-	.byte	PAN , 34
-	.byte	BEND , 65
-	.byte	N06, Gn4, 68
+	.byte	VOICE, 58
+	.byte	MOD, 10
+	.byte	PAN, 34
+	.byte	BEND, 65
+	.byte	N06, Gn4, v068
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	Gs4, 80
+	.byte	Gs4, v080
 	.byte	W24
-	.byte	Gn4, 84
+	.byte	Gn4, v084
 	.byte	W24
-	.byte	Gn4, 100
+	.byte	Gn4, v100
 	.byte	W96
-	.byte	MOD , 13
-	.byte	PAN , 96
-	.byte	BEND , 65
-	.byte	N06, Gn4, 88
+	.byte	MOD, 13
+	.byte	PAN, 96
+	.byte	BEND, 65
+	.byte	N06, Gn4, v088
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	Gs4, 100
+	.byte	Gs4, v100
 	.byte	W24
-	.byte	Gn4, 104
+	.byte	Gn4, v104
 	.byte	W24
-	.byte	BEND , 64
-	.byte	N06, Gn4, 112
+	.byte	BEND, 64
+	.byte	N06, Gn4, v112
 	.byte	W96
-	.byte	VOICE , 1
-	.byte	MOD , 0
-	.byte	N24, Cn5, 100
+	.byte	VOICE, 1
+	.byte	MOD, 0
+	.byte	N24, Cn5, v100
 	.byte	W24
 	.byte	Fn5
 	.byte	W24
@@ -191,7 +191,8 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	W24
 	.byte	Cs5
 	.byte	W24
-	.byte	N24, Cn5, 100
+mus_rg_poke_tower_1_001:
+	.byte	N24, Cn5, v100
 	.byte	W24
 	.byte	Fn5
 	.byte	W24
@@ -200,10 +201,9 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	Cs5
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 38, 63
-	.byte	W15
-	.byte	GsM2
-	.byte	N24, Cn5, 100
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_1_001
+	.byte	N24, Cn5, v100
 	.byte	W24
 	.byte	Gs4
 	.byte	W24
@@ -211,45 +211,45 @@ sSong518_Part0: @ 0x088F3E3C
 	.byte	W24
 	.byte	Fn4
 	.byte	W24
-	.byte	TIE , 85
+	.byte	TIE, Cs5
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 79, 62
-	.byte	W15
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_1_B1
 	.byte	FINE
-	.globl sSong518_Part1
-sSong518_Part1: @ 0x088F3F4B
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	PAN , 64
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 90
-	.byte	N72, Cs6, 80
+
+mus_rg_poke_tower_2: @ 0x088F3F4B
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	PAN, 64
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 90
+	.byte	N72, Cs6, v080
 	.byte	W24
-	.byte	VOL , 85
-	.byte	MOD , 6
+	.byte	VOL, 85
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	74
 	.byte	W12
 	.byte	70
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N24, Fn5
 	.byte	W24
-	.byte	VOICE , 24
-	.byte	VOL , 90
-	.byte	BEND , 64
-	.byte	N12, Cs5, 96
+mus_rg_poke_tower_2_B1:
+	.byte	VOICE, 24
+	.byte	VOL, 90
+	.byte	BEND, 64
+	.byte	N12, Cs5, v096
 	.byte	W09
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W09
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -258,14 +258,14 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
-	.byte	N12, Cn5, 88
+	.byte	MOD, 0
+	.byte	N12, Cn5, v088
 	.byte	W06
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W18
-	.byte	VOICE , 24
-	.byte	MOD , 0
-	.byte	N06, Gs3, 127
+	.byte	VOICE, 24
+	.byte	MOD, 0
+	.byte	N06, Gs3, v127
 	.byte	W06
 	.byte	Gn3
 	.byte	W06
@@ -273,418 +273,419 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	W06
 	.byte	En3
 	.byte	W06
-	.byte	VOICE , 75
-	.byte	VOL , 90
-	.byte	N48, Gs3, 92
+	.byte	VOICE, 75
+	.byte	VOL, 90
+	.byte	N48, Gs3, v092
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W06
-	.byte	VOL , 73
+	.byte	VOL, 73
 	.byte	W06
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
-	.byte	N48, Cs4, 96
+	.byte	MOD, 0
+	.byte	N48, Cs4, v096
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W06
-	.byte	VOL , 73
+	.byte	VOL, 73
 	.byte	W06
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N24, Cn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	N96, Cs4
 	.byte	W03
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W15
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
-	.byte	VOICE , 24
-	.byte	VOL , 90
-	.byte	MOD , 0
-	.byte	N06, Gs3, 127
+	.byte	VOICE, 24
+	.byte	VOL, 90
+	.byte	MOD, 0
+	.byte	N06, Gs3, v127
 	.byte	W06
 	.byte	Gn3
 	.byte	W06
 	.byte	Fn3
 	.byte	W12
-	.byte	VOICE , 17
-	.byte	VOL , 90
-	.byte	N24, Gs4, 92
+	.byte	VOICE, 17
+	.byte	VOL, 90
+	.byte	N24, Gs4, v092
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cs5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N96, Cs5
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
 	.byte	90
-	.byte	MOD , 0
-	.byte	TIE , 89
+	.byte	MOD, 0
+	.byte	TIE, Fn5
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W18
 	.byte	EOT
-	.byte	VOICE , 75
-	.byte	VOL , 90
-	.byte	BEND , 55
-	.byte	N30, Cs4, 96
+	.byte	VOICE, 75
+	.byte	VOL, 90
+	.byte	BEND, 55
+	.byte	N30, Cs4, v096
 	.byte	W03
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W03
 	.byte	64
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N72, Gn3
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W36
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N96, Gn3
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N24, Cn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N96, Cn4
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
-	.byte	VOICE , 17
-	.byte	VOL , 90
-	.byte	MOD , 0
-	.byte	N24, Cs6, 68
+	.byte	VOICE, 17
+	.byte	VOL, 90
+	.byte	MOD, 0
+	.byte	N24, Cs6, v068
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fn5
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N96, Cs6
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
-	.byte	VOICE , 48
-	.byte	VOL , 90
-	.byte	MOD , 0
-	.byte	N24, Ds5, 60
+	.byte	VOICE, 48
+	.byte	VOL, 90
+	.byte	MOD, 0
+	.byte	N24, Ds5, v060
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, As4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, An4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N96, Ds5
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
-	.byte	VOICE , 75
-	.byte	VOL , 90
-	.byte	MOD , 0
-	.byte	N24, Fn4, 96
+	.byte	VOICE, 75
+	.byte	VOL, 90
+	.byte	MOD, 0
+	.byte	N24, Fn4, v096
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, As3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gs3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fs4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cs4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Bn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, An3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Ds4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Cs4
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Bn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, An3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Gn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Fn3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
 	.byte	N24, Ds3
 	.byte	W12
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W12
 	.byte	90
-	.byte	TIE , 61
+	.byte	TIE, Cs3
 	.byte	W24
-	.byte	VOL , 79
-	.byte	MOD , 7
+	.byte	VOL, 79
+	.byte	MOD, 7
 	.byte	W24
-	.byte	VOL , 72
+	.byte	VOL, 72
 	.byte	W24
 	.byte	68
 	.byte	W24
-	.byte	VOL , 62
+mus_rg_poke_tower_2_000:
+	.byte	VOL, 62
 	.byte	W24
 	.byte	56
 	.byte	W24
@@ -694,45 +695,45 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	W24
 	.byte	PEND
 	.byte	W96
-	.byte	EOT , 61
-	.byte	MOD , 0
+	.byte	EOT, Cs3
+	.byte	MOD, 0
 	.byte	W96
-	.byte	VOICE , 78
-	.byte	VOL , 90
-	.byte	MOD , 0
-	.byte	N96, Gs3, 32
+	.byte	VOICE, 78
+	.byte	VOL, 90
+	.byte	MOD, 0
+	.byte	N96, Gs3, v032
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N96, Cs4
 	.byte	W18
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W03
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 79
+	.byte	VOL, 79
 	.byte	W06
 	.byte	73
 	.byte	W06
 	.byte	68
 	.byte	W60
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N48, Cn4
 	.byte	W15
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -741,12 +742,12 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N48, Gs3
 	.byte	W15
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -755,12 +756,12 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N48, Fn3
 	.byte	W15
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -769,12 +770,12 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N48, Gs3
 	.byte	W15
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -783,44 +784,43 @@ sSong518_Part1: @ 0x088F3F4B
 	.byte	68
 	.byte	W12
 	.byte	90
-	.byte	MOD , 0
-	.byte	TIE , 73
+	.byte	MOD, 0
+	.byte	TIE, Cs4
 	.byte	W24
-	.byte	VOL , 79
-	.byte	MOD , 11
+	.byte	VOL, 79
+	.byte	MOD, 11
 	.byte	W24
-	.byte	VOL , 72
+	.byte	VOL, 72
 	.byte	W24
 	.byte	68
 	.byte	W24
-	.byte	PATT , 232, 65
-	.byte	W15
-	.byte	8
-	.byte	EOT , 73
-	.byte	GOTO , 109, 63
-	.byte	W15
-	.byte	GsM2
-	.byte	MOD , 0
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_2_000
+	.byte	EOT, Cs4
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_2_B1
+	.byte	MOD, 0
 	.byte	FINE
-	.globl sSong518_Part2
-sSong518_Part2: @ 0x088F4289
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	PAN , 32
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 63
+
+mus_rg_poke_tower_3: @ 0x088F4289
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	PAN, 32
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 63
 	.byte	W48
-	.byte	N48, Gs5, 80
+	.byte	N48, Gs5, v080
 	.byte	W48
-	.byte	VOICE , 24
-	.byte	VOL , 53
-	.byte	N06, Fn4, 127
+mus_rg_poke_tower_3_B1:
+	.byte	VOICE, 24
+	.byte	VOL, 53
+	.byte	N06, Fn4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
-	.byte	VOICE , 24
-	.byte	VOL , 48
+	.byte	VOICE, 24
+	.byte	VOL, 48
 	.byte	N06
 	.byte	W48
 	.byte	N06
@@ -849,26 +849,25 @@ sSong518_Part2: @ 0x088F4289
 	.byte	W36
 	.byte	N06
 	.byte	W48
-	.byte	N06, Cn4, 127
+mus_rg_poke_tower_3_000:
+	.byte	N06, Cn4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
 	.byte	PEND
-	.byte	N06, Cs4, 127
+mus_rg_poke_tower_3_001:
+	.byte	N06, Cs4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 203, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 196, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 196, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	N06, Cs4, 127
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_001
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_000
+	.byte	N06, Cs4, v127
 	.byte	W48
 	.byte	Dn4
 	.byte	W48
@@ -876,24 +875,24 @@ sSong518_Part2: @ 0x088F4289
 	.byte	W48
 	.byte	Cs4
 	.byte	W48
-	.byte	N06, Fn4, 127
+mus_rg_poke_tower_3_002:
+	.byte	N06, Fn4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 235, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 235, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	N06, Fn4, 127
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_002
+	.byte	N06, Fn4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
 	.byte	Gs4
 	.byte	W24
-	.byte	N06, Gn4, 127
+mus_rg_poke_tower_3_003:
+	.byte	N06, Gn4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
@@ -906,19 +905,18 @@ sSong518_Part2: @ 0x088F4289
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	PATT , 235, 66
-	.byte	W15
-	.byte	GsM2
-	.byte	N06, Fs4, 127
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_002
+	.byte	N06, Fs4, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
-	.byte	PATT , 4, 67
-	.byte	W15
-	.byte	GsM2
-	.byte	N06, Gs4, 127
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_003
+	.byte	N06, Gs4, v127
 	.byte	W96
-	.byte	N06, Gn3, 127
+mus_rg_poke_tower_3_004:
+	.byte	N06, Gn3, v127
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -929,10 +927,9 @@ sSong518_Part2: @ 0x088F4289
 	.byte	PEND
 	.byte	N06
 	.byte	W96
-	.byte	PATT , 39, 67
-	.byte	W15
-	.byte	GsM2
-	.byte	N06, Gn3, 127
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_004
+	.byte	N06, Gn3, v127
 	.byte	W48
 	.byte	Fn5
 	.byte	W12
@@ -942,30 +939,29 @@ sSong518_Part2: @ 0x088F4289
 	.byte	W12
 	.byte	En5
 	.byte	W12
-	.byte	VOICE , 14
-	.byte	N48, Fn4, 76
+	.byte	VOICE, 14
+	.byte	N48, Fn4, v076
 	.byte	W48
-	.byte	Fn4, 28
+	.byte	Fn4, v028
 	.byte	W48
-	.byte	N48, Fn4, 76
+mus_rg_poke_tower_3_005:
+	.byte	N48, Fn4, v076
 	.byte	W48
-	.byte	Fn4, 28
+	.byte	Fn4, v028
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 78, 67
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 78, 67
-	.byte	W15
-	.byte	GsM2
-	.byte	N48, Fn4, 76
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_005
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_3_005
+	.byte	N48, Fn4, v076
 	.byte	W48
-	.byte	Fn4, 32
+	.byte	Fn4, v032
 	.byte	W48
-	.byte	Fn4, 76
+	.byte	Fn4, v076
 	.byte	W48
-	.byte	VOICE , 24
-	.byte	N06, Fn4, 127
+	.byte	VOICE, 24
+	.byte	N06, Fn4, v127
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -973,30 +969,30 @@ sSong518_Part2: @ 0x088F4289
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	GOTO , 154, 66
-	.byte	W15
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_3_B1
 	.byte	FINE
-	.globl sSong518_Part3
-sSong518_Part3: @ 0x088F437C
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	PAN , 64
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 34
+
+mus_rg_poke_tower_4: @ 0x088F437C
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	PAN, 64
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 34
 	.byte	W96
-	.byte	VOL , 34
-	.byte	BEND , 64
-	.byte	N06, Fn1, 96
+mus_rg_poke_tower_4_B1:
+	.byte	VOL, 34
+	.byte	BEND, 64
+	.byte	N06, Fn1, v096
 	.byte	W48
 	.byte	N06
 	.byte	W24
 	.byte	N24, Gs1
 	.byte	W06
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1004,8 +1000,8 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W03
 	.byte	13
 	.byte	W06
-	.byte	MOD , 0
-	.byte	VOL , 34
+	.byte	MOD, 0
+	.byte	VOL, 34
 	.byte	N06, Fn1
 	.byte	W48
 	.byte	N06
@@ -1020,9 +1016,9 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W24
 	.byte	N24, Cn1
 	.byte	W06
-	.byte	MOD , 11
+	.byte	MOD, 11
 	.byte	W03
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1030,8 +1026,8 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W03
 	.byte	13
 	.byte	W06
-	.byte	MOD , 0
-	.byte	VOL , 34
+	.byte	MOD, 0
+	.byte	VOL, 34
 	.byte	N06, Cs2
 	.byte	W06
 	.byte	Cn2
@@ -1042,7 +1038,7 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W24
 	.byte	N24, Gs1
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1065,7 +1061,7 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W24
 	.byte	N24, Fn1
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1080,7 +1076,7 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W24
 	.byte	N24
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1089,7 +1085,7 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, Fn1, 127
+	.byte	N06, Fn1, v127
 	.byte	W48
 	.byte	Ds1
 	.byte	W48
@@ -1101,9 +1097,9 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W48
 	.byte	Gn1
 	.byte	W24
-	.byte	N24, Cn1, 96
+	.byte	N24, Cn1, v096
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1112,13 +1108,13 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, Cn2, 127
+	.byte	N06, Cn2, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
-	.byte	N24, Fn1, 96
+	.byte	N24, Fn1, v096
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1127,19 +1123,19 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, Cn2, 127
+	.byte	N06, Cn2, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
-	.byte	N24, Fn1, 120
+	.byte	N24, Fn1, v120
 	.byte	W24
-	.byte	N06, Dn2, 127
+	.byte	N06, Dn2, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
-	.byte	N24, Fn1, 120
+	.byte	N24, Fn1, v120
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1148,13 +1144,13 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, Cs2, 127
+	.byte	N06, Cs2, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
-	.byte	N24, Cs1, 96
+	.byte	N24, Cs1, v096
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1163,13 +1159,13 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, Ds2, 127
+	.byte	N06, Ds2, v127
 	.byte	W48
 	.byte	N06
 	.byte	W24
-	.byte	N24, Ds1, 96
+	.byte	N24, Ds1, v096
 	.byte	W09
-	.byte	VOL , 28
+	.byte	VOL, 28
 	.byte	W03
 	.byte	22
 	.byte	W03
@@ -1178,96 +1174,96 @@ sSong518_Part3: @ 0x088F437C
 	.byte	13
 	.byte	W06
 	.byte	34
-	.byte	N06, As1, 127
+	.byte	N06, As1, v127
 	.byte	W48
 	.byte	N06
 	.byte	W48
 	.byte	N48, Cn2
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N48
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N48, Cs2
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N48
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N48, Dn2
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N48
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W12
 	.byte	11
-	.byte	MOD , 16
+	.byte	MOD, 16
 	.byte	W12
-	.byte	VOL , 34
-	.byte	MOD , 0
+	.byte	VOL, 34
+	.byte	MOD, 0
 	.byte	N96, Ds2
 	.byte	W12
-	.byte	MOD , 6
-	.byte	BEND , 59
+	.byte	MOD, 6
+	.byte	BEND, 59
 	.byte	W06
 	.byte	55
 	.byte	W06
-	.byte	VOL , 22
-	.byte	BEND , 48
+	.byte	VOL, 22
+	.byte	BEND, 48
 	.byte	W06
 	.byte	43
 	.byte	W06
-	.byte	VOL , 17
-	.byte	MOD , 16
-	.byte	BEND , 39
+	.byte	VOL, 17
+	.byte	MOD, 16
+	.byte	BEND, 39
 	.byte	W06
 	.byte	36
 	.byte	W06
-	.byte	VOL , 11
-	.byte	BEND , 32
+	.byte	VOL, 11
+	.byte	BEND, 32
 	.byte	W06
 	.byte	28
 	.byte	W06
@@ -1281,145 +1277,145 @@ sSong518_Part3: @ 0x088F437C
 	.byte	W06
 	.byte	0
 	.byte	W12
-	.byte	MOD , 0
-	.byte	VOL , 34
-	.byte	BEND , 64
+	.byte	MOD, 0
+	.byte	VOL, 34
+	.byte	BEND, 64
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOL , 34
-	.byte	PAN , 0
-	.byte	N24, Cn5, 64
+	.byte	VOL, 34
+	.byte	PAN, 0
+	.byte	N24, Cn5, v064
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Fn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Ds5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Cs5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Fn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Ds5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Cs5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Fn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Ds5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Cs5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
 	.byte	N24, Cn5
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Gs4
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 127
+	.byte	PAN, 127
 	.byte	N24, Gn4
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 0
+	.byte	PAN, 0
 	.byte	N24, Fn4
 	.byte	W12
-	.byte	VOL , 22
+	.byte	VOL, 22
 	.byte	W06
 	.byte	11
 	.byte	W06
 	.byte	34
-	.byte	PAN , 64
-	.byte	TIE , 85
+	.byte	PAN, 64
+	.byte	TIE, Cs5
 	.byte	W12
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W12
-	.byte	VOL , 27
+	.byte	VOL, 27
 	.byte	W24
 	.byte	22
 	.byte	W24
@@ -1428,17 +1424,17 @@ sSong518_Part3: @ 0x088F437C
 	.byte	11
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 137, 67
-	.byte	W15
-	.byte	GsM2
-	.byte	MOD , 0
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_4_B1
+	.byte	MOD, 0
 	.byte	FINE
-	.globl sSong518_Part4
-sSong518_Part4: @ 0x088F45E2
-	.byte	KEYSH , 0
-	.byte	VOL , 55
-	.byte	PAN , 82
+
+mus_rg_poke_tower_5: @ 0x088F45E2
+	.byte	KEYSH, 0
+	.byte	VOL, 55
+	.byte	PAN, 82
 	.byte	W96
+mus_rg_poke_tower_5_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W96
@@ -1465,7 +1461,7 @@ sSong518_Part4: @ 0x088F45E2
 	.byte	W96
 	.byte	W96
 	.byte	W48
-	.byte	N06, Fn5, 60
+	.byte	N06, Fn5, v060
 	.byte	W12
 	.byte	En5
 	.byte	W12
@@ -1477,11 +1473,11 @@ sSong518_Part4: @ 0x088F45E2
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 73
+	.byte	VOICE, 73
 	.byte	W96
 	.byte	W48
-	.byte	MOD , 8
-	.byte	N06, Fn4, 80
+	.byte	MOD, 8
+	.byte	N06, Fn4, v080
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -1489,134 +1485,119 @@ sSong518_Part4: @ 0x088F45E2
 	.byte	W12
 	.byte	En4
 	.byte	W12
-	.byte	GOTO , 233, 69
-	.byte	W15
-	.byte	GsM2
-	.byte	MOD , 0
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_5_B1
+	.byte	MOD, 0
 	.byte	FINE
-	.globl sSong518_Part5
-sSong518_Part5: @ 0x088F4629
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	PAN , 64
-	.byte	VOL , 78
+
+mus_rg_poke_tower_6: @ 0x088F4629
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	PAN, 64
+	.byte	VOL, 78
 	.byte	W96
-	.byte	N24, Ds5, 120
+mus_rg_poke_tower_6_B1:
+	.byte	N24, Ds5, v120
 	.byte	W48
-	.byte	Ds5, 96
+	.byte	Ds5, v096
 	.byte	W24
-	.byte	Ds3, 124
+	.byte	Ds3, v124
 	.byte	W24
-	.byte	N24, Ds5, 120
+mus_rg_poke_tower_6_000:
+	.byte	N24, Ds5, v120
 	.byte	W24
-	.byte	Cs3, 96
+	.byte	Cs3, v096
 	.byte	W24
-	.byte	Ds5, 120
+	.byte	Ds5, v120
 	.byte	W48
 	.byte	PEND
-	.byte	N24, Ds5, 120
-	.byte	W48
-	.byte	N24
-	.byte	W24
-	.byte	Cs3, 96
-	.byte	W24
-	.byte	PEND
-	.byte	N24, Ds5, 120
-	.byte	W24
-	.byte	N24
-	.byte	W24
-	.byte	Dn5, 80
-	.byte	W24
-	.byte	Ds3, 96
-	.byte	W24
-	.byte	PEND
-	.byte	N24, Ds5, 120
+mus_rg_poke_tower_6_001:
+	.byte	N24, Ds5, v120
 	.byte	W48
 	.byte	N24
 	.byte	W24
-	.byte	Ds3, 96
+	.byte	Cs3, v096
 	.byte	W24
 	.byte	PEND
-	.byte	PATT , 60, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 71, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 94, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 60, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 71, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 94, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 60, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 71, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 94, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 60, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 71, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	N24, Ds5, 120
+mus_rg_poke_tower_6_002:
+	.byte	N24, Ds5, v120
 	.byte	W24
 	.byte	N24
 	.byte	W24
-	.byte	Dn5, 80
+	.byte	Dn5, v080
 	.byte	W24
-	.byte	Ds3, 100
+	.byte	Ds3, v096
 	.byte	W24
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 94, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 60, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 71, 70
-	.byte	W15
-	.byte	GsM2
-	.byte	PATT , 81, 70
-	.byte	W15
-	.byte	GsM2
+	.byte	PEND
+mus_rg_poke_tower_6_003:
+	.byte	N24, Ds5, v120
+	.byte	W48
+	.byte	N24
+	.byte	W24
+	.byte	Ds3, v096
+	.byte	W24
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_001
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_003
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_001
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_003
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_001
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_003
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_001
+	.byte	N24, Ds5, v120
+	.byte	W24
+	.byte	N24
+	.byte	W24
+	.byte	Dn5, v080
+	.byte	W24
+	.byte	Ds3, v100
+	.byte	W24
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_003
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_000
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_001
+	.byte	PATT
+	.4byte	mus_rg_poke_tower_6_002
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	GOTO , 50, 70
-	.byte	W15
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_poke_tower_6_B1
 	.byte	FINE
+
+	.align 2, 0
 	.globl mus_rg_poke_tower
 mus_rg_poke_tower: @ 0x088F46E4
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x08633DF4  @ tone
-	.4byte sSong518_Part0, sSong518_Part1, sSong518_Part2, sSong518_Part3, sSong518_Part4, sSong518_Part5  @ parts
+	.4byte voicegroup_rg_poke_tower  @ tone
+	.4byte mus_rg_poke_tower_1, mus_rg_poke_tower_2, mus_rg_poke_tower_3, mus_rg_poke_tower_4, mus_rg_poke_tower_5, mus_rg_poke_tower_6  @ parts

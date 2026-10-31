@@ -1,108 +1,107 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong130_Part0
-sSong130_Part0: @ 0x0886A990
-	.byte	KEYSH , 0
-	.byte	TEMPO , 125
-	.byte	VOICE , 10
-	.byte	BENDR , 12
-	.byte	VOL , 105
-	.byte	PAN , 63
-	.byte	BEND , 64
-	.byte	N09, En4, 112
+	.section .rodata
+
+se_m_string_shot2_1: @ 0x0886A990
+	.byte	KEYSH, 0
+	.byte	TEMPO, 125
+	.byte	VOICE, 10
+	.byte	BENDR, 12
+	.byte	VOL, 105
+	.byte	PAN, 63
+	.byte	BEND, 64
+	.byte	N09, En4, v112
 	.byte	W03
-	.byte	BEND , 70
+	.byte	BEND, 70
 	.byte	W03
 	.byte	76
 	.byte	W05
 	.byte	72
 	.byte	W01
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N09, Gn4
 	.byte	W03
-	.byte	BEND , 56
+	.byte	BEND, 56
 	.byte	W03
 	.byte	50
 	.byte	W06
-	.byte	PAN , 64
-	.byte	BEND , 53
+	.byte	PAN, 64
+	.byte	BEND, 53
 	.byte	N09, En4
 	.byte	W03
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W03
 	.byte	65
 	.byte	W05
 	.byte	61
 	.byte	W01
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N09, Gn4
 	.byte	W03
-	.byte	BEND , 45
+	.byte	BEND, 45
 	.byte	W03
 	.byte	39
 	.byte	W06
-	.byte	PAN , 64
-	.byte	BEND , 45
+	.byte	PAN, 64
+	.byte	BEND, 45
 	.byte	N09, En4
 	.byte	W03
-	.byte	BEND , 51
+	.byte	BEND, 51
 	.byte	W03
 	.byte	58
 	.byte	W05
 	.byte	54
 	.byte	W01
-	.byte	PAN , 80
-	.byte	N09, Gn4, 96
+	.byte	PAN, 80
+	.byte	N09, Gn4, v096
 	.byte	W03
-	.byte	BEND , 37
+	.byte	BEND, 37
 	.byte	W03
 	.byte	32
 	.byte	W06
-	.byte	PAN , 64
-	.byte	BEND , 32
-	.byte	N09, En4, 84
+	.byte	PAN, 64
+	.byte	BEND, 32
+	.byte	N09, En4, v084
 	.byte	W03
-	.byte	BEND , 38
+	.byte	BEND, 38
 	.byte	W03
 	.byte	45
 	.byte	W05
 	.byte	41
 	.byte	W01
-	.byte	PAN , 48
-	.byte	N09, Gn4, 60
+	.byte	PAN, 48
+	.byte	N09, Gn4, v060
 	.byte	W03
-	.byte	BEND , 24
+	.byte	BEND, 24
 	.byte	W03
 	.byte	19
 	.byte	W06
 	.byte	FINE
-	.globl sSong130_Part1
-sSong130_Part1: @ 0x0886A9FF
-	.byte	KEYSH , 0
-	.byte	VOICE , 5
-	.byte	VOL , 105
-	.byte	PAN , 73
-	.byte	N09, Cn3, 52
+
+se_m_string_shot2_2: @ 0x0886A9FF
+	.byte	KEYSH, 0
+	.byte	VOICE, 5
+	.byte	VOL, 105
+	.byte	PAN, 73
+	.byte	N09, Cn3, v052
 	.byte	W12
-	.byte	PAN , 57
+	.byte	PAN, 57
 	.byte	N09, Gn2
 	.byte	W12
-	.byte	PAN , 73
-	.byte	N09, Cn3, 52
+se_m_string_shot2_2_000:
+	.byte	PAN, 73
+	.byte	N09, Cn3, v052
 	.byte	W12
-	.byte	PAN , 58
+	.byte	PAN, 58
 	.byte	N09, Gn2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 16, 170
-	.byte	W06
-	.byte	GsM2
-	.byte	PATT , 16, 170
-	.byte	W06
-	.byte	GsM2
+	.byte	PATT
+	.4byte	se_m_string_shot2_2_000
+	.byte	PATT
+	.4byte	se_m_string_shot2_2_000
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_string_shot2
 se_m_string_shot2: @ 0x0886AA28

@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong391_Part0
-sSong391_Part0: @ 0x08881BA4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 90
-	.byte	VOL , 90
+	.section .rodata
+
+mus_too_bad_1: @ 0x08881BA4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 90
+	.byte	VOL, 90
 	.byte	W09
-	.byte	VOICE , 73
-	.byte	PAN , 65
-	.byte	N06, Dn3, 88
+	.byte	VOICE, 73
+	.byte	PAN, 65
+	.byte	N06, Dn3, v088
 	.byte	W06
 	.byte	Dn4
 	.byte	W09
@@ -36,9 +35,9 @@ sSong391_Part0: @ 0x08881BA4
 	.byte	W03
 	.byte	N60, Dn4
 	.byte	W09
-	.byte	MOD , 32
+	.byte	MOD, 32
 	.byte	W21
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -54,15 +53,15 @@ sSong391_Part0: @ 0x08881BA4
 	.byte	14
 	.byte	W12
 	.byte	FINE
-	.globl sSong391_Part1
-sSong391_Part1: @ 0x08881BE7
-	.byte	KEYSH , 0
-	.byte	VOL , 90
+
+mus_too_bad_2: @ 0x08881BE7
+	.byte	KEYSH, 0
+	.byte	VOL, 90
 	.byte	W09
-	.byte	VOICE , 73
-	.byte	PAN , 84
+	.byte	VOICE, 73
+	.byte	PAN, 84
 	.byte	W03
-	.byte	N06, An3, 88
+	.byte	N06, An3, v088
 	.byte	W06
 	.byte	An4
 	.byte	W06
@@ -82,9 +81,9 @@ sSong391_Part1: @ 0x08881BE7
 	.byte	W12
 	.byte	N60, An3
 	.byte	W12
-	.byte	MOD , 32
+	.byte	MOD, 32
 	.byte	W21
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -100,13 +99,13 @@ sSong391_Part1: @ 0x08881BE7
 	.byte	14
 	.byte	W12
 	.byte	FINE
-	.globl sSong391_Part2
-sSong391_Part2: @ 0x08881C1C
-	.byte	KEYSH , 0
+
+mus_too_bad_3: @ 0x08881C1C
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 2
-	.byte	VOL , 90
-	.byte	N09, Dn2, 112
+	.byte	VOICE, 2
+	.byte	VOL, 90
+	.byte	N09, Dn2, v112
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -121,7 +120,7 @@ sSong391_Part2: @ 0x08881C1C
 	.byte	N60, Dn2
 	.byte	W32
 	.byte	W01
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W06
 	.byte	79
 	.byte	W06
@@ -137,17 +136,17 @@ sSong391_Part2: @ 0x08881C1C
 	.byte	14
 	.byte	W12
 	.byte	FINE
-	.globl sSong391_Part3
-sSong391_Part3: @ 0x08881C46
-	.byte	KEYSH , 0
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
+
+mus_too_bad_4: @ 0x08881C46
+	.byte	KEYSH, 0
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
 	.byte	W24
-	.byte	VOICE , 90
-	.byte	VOL , 90
-	.byte	PAN , 16
+	.byte	VOICE, 90
+	.byte	VOL, 90
+	.byte	PAN, 16
 	.byte	W03
-	.byte	N06, Bn5, 52
+	.byte	N06, Bn5, v052
 	.byte	W21
 	.byte	W03
 	.byte	An5
@@ -159,14 +158,14 @@ sSong391_Part3: @ 0x08881C46
 	.byte	W01
 	.byte	W24
 	.byte	FINE
-	.globl sSong391_Part4
-sSong391_Part4: @ 0x08881C63
-	.byte	KEYSH , 0
+
+mus_too_bad_5: @ 0x08881C63
+	.byte	KEYSH, 0
 	.byte	W24
-	.byte	VOICE , 0
-	.byte	VOL , 90
+	.byte	VOICE, 0
+	.byte	VOL, 90
 	.byte	W03
-	.byte	N03, En3, 64
+	.byte	N03, En3, v064
 	.byte	W21
 	.byte	W03
 	.byte	Dn3
@@ -180,6 +179,7 @@ sSong391_Part4: @ 0x08881C63
 	.byte	W01
 	.byte	W24
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_too_bad
 mus_too_bad: @ 0x08881C7C

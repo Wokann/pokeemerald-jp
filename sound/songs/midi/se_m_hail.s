@@ -1,54 +1,53 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong242_Part0
-sSong242_Part0: @ 0x0886EE88
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 3
-	.byte	VOL , 100
-	.byte	PAN , 64
-	.byte	N01, Fn4, 112
+	.section .rodata
+
+se_m_hail_1: @ 0x0886EE88
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 3
+	.byte	VOL, 100
+	.byte	PAN, 64
+	.byte	N01, Fn4, v112
 	.byte	W04
-	.byte	PAN , 70
-	.byte	N02, Ds5, 40
+	.byte	PAN, 70
+	.byte	N02, Ds5, v040
 	.byte	W02
 	.byte	W02
-	.byte	PAN , 59
-	.byte	N01, Gn4, 112
+	.byte	PAN, 59
+	.byte	N01, Gn4, v112
 	.byte	W01
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	N01, Ds5
 	.byte	W03
 	.byte	W01
-	.byte	PAN , 70
-	.byte	N02, Ds5, 20
+	.byte	PAN, 70
+	.byte	N02, Ds5, v020
 	.byte	W03
-	.byte	PAN , 59
-	.byte	N01, Gn4, 64
+	.byte	PAN, 59
+	.byte	N01, Gn4, v064
 	.byte	W02
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	N01, Ds5
 	.byte	W03
-	.byte	PAN , 75
-	.byte	N02, Ds5, 20
+	.byte	PAN, 75
+	.byte	N02, Ds5, v020
 	.byte	W03
 	.byte	W01
-	.byte	PAN , 51
-	.byte	N01, Gn4, 64
+	.byte	PAN, 51
+	.byte	N01, Gn4, v064
 	.byte	W01
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	N01, Ds5
 	.byte	W04
 	.byte	FINE
-	.globl sSong242_Part1
-sSong242_Part1: @ 0x0886EECD
-	.byte	KEYSH , 0
-	.byte	VOICE , 4
-	.byte	VOL , 100
-	.byte	PAN , 64
-	.byte	N01, Dn4, 40
+
+se_m_hail_2: @ 0x0886EECD
+	.byte	KEYSH, 0
+	.byte	VOICE, 4
+	.byte	VOL, 100
+	.byte	PAN, 64
+	.byte	N01, Dn4, v040
 	.byte	W04
 	.byte	Bn3
 	.byte	W02
@@ -56,16 +55,17 @@ sSong242_Part1: @ 0x0886EECD
 	.byte	Dn4
 	.byte	W03
 	.byte	W01
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W05
 	.byte	Dn4
 	.byte	W03
-	.byte	Bn3, 12
+	.byte	Bn3, v012
 	.byte	W03
 	.byte	W02
 	.byte	Dn4
 	.byte	W04
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_hail
 se_m_hail: @ 0x0886EEEC

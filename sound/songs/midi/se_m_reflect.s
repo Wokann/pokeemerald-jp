@@ -1,240 +1,240 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong207_Part0
-sSong207_Part0: @ 0x0886D25C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 19
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 90
-	.byte	BEND , 70
-	.byte	N06, Gn6, 80
+	.section .rodata
+
+se_m_reflect_1: @ 0x0886D25C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 19
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 90
+	.byte	BEND, 70
+	.byte	N06, Gn6, v080
 	.byte	W01
-	.byte	BEND , 60
+	.byte	BEND, 60
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 74
-	.byte	BEND , 50
+	.byte	PAN, 69
+	.byte	VOL, 74
+	.byte	BEND, 50
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 60
-	.byte	BEND , 33
+	.byte	PAN, 58
+	.byte	VOL, 60
+	.byte	BEND, 33
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 20
-	.byte	BEND , 23
+	.byte	PAN, 64
+	.byte	VOL, 20
+	.byte	BEND, 23
 	.byte	W02
-	.byte	VOL , 90
-	.byte	BEND , 64
-	.byte	N06, Gn6, 72
+	.byte	VOL, 90
+	.byte	BEND, 64
+	.byte	N06, Gn6, v072
 	.byte	W01
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 74
-	.byte	BEND , 44
+	.byte	PAN, 69
+	.byte	VOL, 74
+	.byte	BEND, 44
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 60
-	.byte	BEND , 27
+	.byte	PAN, 58
+	.byte	VOL, 60
+	.byte	BEND, 27
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 20
-	.byte	BEND , 17
+	.byte	PAN, 64
+	.byte	VOL, 20
+	.byte	BEND, 17
 	.byte	W02
-	.byte	VOL , 90
-	.byte	BEND , 63
-	.byte	N06, Gn6, 68
+	.byte	VOL, 90
+	.byte	BEND, 63
+	.byte	N06, Gn6, v068
 	.byte	W01
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 74
-	.byte	BEND , 43
+	.byte	PAN, 69
+	.byte	VOL, 74
+	.byte	BEND, 43
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 60
-	.byte	BEND , 26
+	.byte	PAN, 58
+	.byte	VOL, 60
+	.byte	BEND, 26
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 20
-	.byte	BEND , 16
+	.byte	PAN, 64
+	.byte	VOL, 20
+	.byte	BEND, 16
 	.byte	W02
-	.byte	VOL , 90
-	.byte	BEND , 63
-	.byte	N06, Gn6, 60
+	.byte	VOL, 90
+	.byte	BEND, 63
+	.byte	N06, Gn6, v060
 	.byte	W01
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W01
-	.byte	PAN , 69
-	.byte	VOL , 74
-	.byte	BEND , 43
+	.byte	PAN, 69
+	.byte	VOL, 74
+	.byte	BEND, 43
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 60
-	.byte	BEND , 26
+	.byte	PAN, 58
+	.byte	VOL, 60
+	.byte	BEND, 26
 	.byte	W01
-	.byte	PAN , 64
-	.byte	VOL , 20
-	.byte	BEND , 16
+	.byte	PAN, 64
+	.byte	VOL, 20
+	.byte	BEND, 16
 	.byte	W02
-	.byte	VOL , 90
-	.byte	BEND , 62
-	.byte	N06, Gn6, 52
+	.byte	VOL, 90
+	.byte	BEND, 62
+	.byte	N06, Gn6, v052
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 52
+	.byte	PAN, 69
+	.byte	BEND, 52
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 74
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 74
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 60
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 60
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 20
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 20
+	.byte	BEND, 15
 	.byte	W02
-	.byte	PAN , 64
-	.byte	VOL , 90
-	.byte	BEND , 62
-	.byte	N06, Gn6, 48
+	.byte	PAN, 64
+	.byte	VOL, 90
+	.byte	BEND, 62
+	.byte	N06, Gn6, v048
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 52
+	.byte	PAN, 69
+	.byte	BEND, 52
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 74
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 74
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 60
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 60
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 20
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 20
+	.byte	BEND, 15
 	.byte	W02
-	.byte	VOL , 90
-	.byte	BEND , 62
-	.byte	N06, Gn6, 40
+	.byte	VOL, 90
+	.byte	BEND, 62
+	.byte	N06, Gn6, v040
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 51
+	.byte	PAN, 69
+	.byte	BEND, 51
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 74
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 74
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 60
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 60
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 20
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 20
+	.byte	BEND, 15
 	.byte	W02
-	.byte	PAN , 64
-	.byte	VOL , 90
-	.byte	BEND , 62
-	.byte	N06, Gn6, 32
+	.byte	PAN, 64
+	.byte	VOL, 90
+	.byte	BEND, 62
+	.byte	N06, Gn6, v032
 	.byte	W01
-	.byte	PAN , 69
-	.byte	BEND , 51
+	.byte	PAN, 69
+	.byte	BEND, 51
 	.byte	W01
-	.byte	PAN , 58
-	.byte	VOL , 74
-	.byte	BEND , 42
+	.byte	PAN, 58
+	.byte	VOL, 74
+	.byte	BEND, 42
 	.byte	W01
-	.byte	PAN , 72
-	.byte	VOL , 60
-	.byte	BEND , 25
+	.byte	PAN, 72
+	.byte	VOL, 60
+	.byte	BEND, 25
 	.byte	W01
-	.byte	PAN , 54
-	.byte	VOL , 20
-	.byte	BEND , 15
+	.byte	PAN, 54
+	.byte	VOL, 20
+	.byte	BEND, 15
 	.byte	W02
 	.byte	W06
 	.byte	FINE
-	.globl sSong207_Part1
-sSong207_Part1: @ 0x0886D374
-	.byte	KEYSH , 0
-	.byte	VOICE , 53
-	.byte	PAN , 64
-	.byte	VOL , 90
+
+se_m_reflect_2: @ 0x0886D374
+	.byte	KEYSH, 0
+	.byte	VOICE, 53
+	.byte	PAN, 64
+	.byte	VOL, 90
 	.byte	W02
-	.byte	N06, En6, 64
+	.byte	N06, En6, v064
 	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W02
 	.byte	60
 	.byte	W01
 	.byte	20
 	.byte	W01
 	.byte	90
-	.byte	N06, En6, 56
+	.byte	N06, En6, v056
 	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W02
-	.byte	VOL , 60
+se_m_reflect_2_000:
+	.byte	VOL, 60
 	.byte	W01
 	.byte	20
 	.byte	W01
 	.byte	90
-	.byte	N06, En6, 52
+	.byte	N06, En6, v052
 	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W02
 	.byte	PEND
-	.byte	PATT , 144, 211
-	.byte	W06
-	.byte	8
-	.byte	VOL , 60
+	.byte	PATT
+	.4byte	se_m_reflect_2_000
+	.byte	VOL, 60
 	.byte	W01
 	.byte	20
 	.byte	W01
 	.byte	90
-	.byte	N06, En6, 48
+	.byte	N06, En6, v048
 	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W02
 	.byte	60
 	.byte	W01
 	.byte	20
 	.byte	W01
 	.byte	90
-	.byte	N06, En6, 44
+	.byte	N06, En6, v044
 	.byte	W02
-	.byte	VOL , 74
-	.byte	W02
-	.byte	60
-	.byte	W01
-	.byte	20
-	.byte	W01
-	.byte	90
-	.byte	N06, En6, 40
-	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W02
 	.byte	60
 	.byte	W01
 	.byte	20
 	.byte	W01
 	.byte	90
-	.byte	N06, En6, 36
+	.byte	N06, En6, v040
 	.byte	W02
-	.byte	VOL , 74
+	.byte	VOL, 74
+	.byte	W02
+	.byte	60
+	.byte	W01
+	.byte	20
+	.byte	W01
+	.byte	90
+	.byte	N06, En6, v036
+	.byte	W02
+	.byte	VOL, 74
 	.byte	W02
 	.byte	60
 	.byte	W01
 	.byte	20
 	.byte	W05
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_reflect
 se_m_reflect: @ 0x0886D3DC

@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong392_Part0
-sSong392_Part0: @ 0x08881C98
-	.byte	KEYSH , 0
-	.byte	TEMPO , 90
+	.section .rodata
+
+mus_roulette_1: @ 0x08881C98
+	.byte	KEYSH, 0
+	.byte	TEMPO, 90
 	.byte	W48
-	.byte	VOICE , 38
-	.byte	VOL , 80
-	.byte	PAN , 58
-	.byte	N06, Dn1, 127
+	.byte	VOICE, 38
+	.byte	VOL, 80
+	.byte	PAN, 58
+	.byte	N06, Dn1, v127
 	.byte	W12
 	.byte	An1
 	.byte	W12
@@ -42,7 +41,7 @@ sSong392_Part0: @ 0x08881C98
 	.byte	W12
 	.byte	En1
 	.byte	W12
-	.byte	TEMPO , 85
+	.byte	TEMPO, 85
 	.byte	Fn1
 	.byte	W12
 	.byte	Cn2
@@ -51,32 +50,32 @@ sSong392_Part0: @ 0x08881C98
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
-	.byte	TEMPO , 80
+	.byte	TEMPO, 80
 	.byte	Fn1
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
-	.byte	TEMPO , 75
+	.byte	TEMPO, 75
 	.byte	Fn1
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
-	.byte	TEMPO , 70
+	.byte	TEMPO, 70
 	.byte	Fn1
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
-	.byte	TEMPO , 65
+	.byte	TEMPO, 65
 	.byte	Fn1
 	.byte	W12
 	.byte	Cn2
 	.byte	W12
-	.byte	TEMPO , 60
+	.byte	TEMPO, 60
 	.byte	Cn1
 	.byte	W12
 	.byte	Fn1
 	.byte	W12
-	.byte	TEMPO , 55
+	.byte	TEMPO, 55
 	.byte	Dn1
 	.byte	W12
 	.byte	Fs1
@@ -113,7 +112,8 @@ sSong392_Part0: @ 0x08881C98
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
-	.byte	N06, An1, 127
+mus_roulette_1_000:
+	.byte	N06, An1, v127
 	.byte	W12
 	.byte	En2
 	.byte	W12
@@ -130,43 +130,40 @@ sSong392_Part0: @ 0x08881C98
 	.byte	En2
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 19, 29
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 19, 29
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 19, 29
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 43, 29
-	.byte	W08
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_roulette_1_000
+mus_roulette_1_B1:
+	.byte	PATT
+	.4byte	mus_roulette_1_000
+	.byte	PATT
+	.4byte	mus_roulette_1_000
+	.byte	GOTO
+	.4byte	mus_roulette_1_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part1
-sSong392_Part1: @ 0x08881D3C
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	N06, Dn3, 92
+
+mus_roulette_2: @ 0x08881D3C
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	N06, Dn3, v092
 	.byte	W06
-	.byte	Fs3, 72
+	.byte	Fs3, v072
 	.byte	W06
-	.byte	An3, 40
+	.byte	An3, v040
 	.byte	W06
-	.byte	Cs4, 48
+	.byte	Cs4, v048
 	.byte	W06
-	.byte	En4, 56
+	.byte	En4, v056
 	.byte	W06
-	.byte	Gn4, 64
+	.byte	Gn4, v064
 	.byte	W06
-	.byte	Bn4, 68
+	.byte	Bn4, v068
 	.byte	W06
-	.byte	Dn5, 76
+	.byte	Dn5, v076
 	.byte	W06
-	.byte	N03, Dn5, 80
+	.byte	N03, Dn5, v080
 	.byte	W12
 	.byte	N12, Dn4
 	.byte	W12
@@ -254,7 +251,8 @@ sSong392_Part1: @ 0x08881D3C
 	.byte	W12
 	.byte	N12, Dn4
 	.byte	W12
-	.byte	N06, An4, 80
+mus_roulette_2_000:
+	.byte	N06, An4, v080
 	.byte	W12
 	.byte	N06
 	.byte	W36
@@ -263,7 +261,8 @@ sSong392_Part1: @ 0x08881D3C
 	.byte	Gn4
 	.byte	W24
 	.byte	PEND
-	.byte	N06, An4, 80
+mus_roulette_2_001:
+	.byte	N06, An4, v080
 	.byte	W12
 	.byte	N06
 	.byte	W60
@@ -276,39 +275,37 @@ sSong392_Part1: @ 0x08881D3C
 	.byte	Gn4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 222, 29
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 234, 29
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 249, 29
-	.byte	W08
-	.byte	GsM2
+mus_roulette_2_B1:
+	.byte	PATT
+	.4byte	mus_roulette_2_000
+	.byte	PATT
+	.4byte	mus_roulette_2_001
+	.byte	GOTO
+	.4byte	mus_roulette_2_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part2
-sSong392_Part2: @ 0x08881E0A
-	.byte	KEYSH , 0
-	.byte	VOICE , 17
-	.byte	VOL , 80
-	.byte	PAN , 54
+
+mus_roulette_3: @ 0x08881E0A
+	.byte	KEYSH, 0
+	.byte	VOICE, 17
+	.byte	VOL, 80
+	.byte	PAN, 54
 	.byte	W03
-	.byte	N06, En3, 80
+	.byte	N06, En3, v080
 	.byte	W06
-	.byte	Gn3, 64
+	.byte	Gn3, v064
 	.byte	W06
-	.byte	Bn3, 44
+	.byte	Bn3, v044
 	.byte	W06
-	.byte	Dn4, 52
+	.byte	Dn4, v052
 	.byte	W06
-	.byte	Fs4, 60
+	.byte	Fs4, v060
 	.byte	W06
-	.byte	An4, 64
+	.byte	An4, v064
 	.byte	W06
-	.byte	Cs5, 72
+	.byte	Cs5, v072
 	.byte	W06
-	.byte	N03, En5, 80
+	.byte	N03, En5, v080
 	.byte	W03
 	.byte	An4
 	.byte	W12
@@ -398,7 +395,8 @@ sSong392_Part2: @ 0x08881E0A
 	.byte	W12
 	.byte	N12, Gn3
 	.byte	W12
-	.byte	N06, En4, 80
+mus_roulette_3_000:
+	.byte	N06, En4, v080
 	.byte	W12
 	.byte	N06
 	.byte	W36
@@ -407,7 +405,8 @@ sSong392_Part2: @ 0x08881E0A
 	.byte	Cs4
 	.byte	W24
 	.byte	PEND
-	.byte	N06, En4, 80
+mus_roulette_3_001:
+	.byte	N06, En4, v080
 	.byte	W12
 	.byte	N06
 	.byte	W60
@@ -420,25 +419,23 @@ sSong392_Part2: @ 0x08881E0A
 	.byte	Dn4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 168, 30
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 180, 30
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 195, 30
-	.byte	W08
-	.byte	GsM2
+mus_roulette_3_B1:
+	.byte	PATT
+	.4byte	mus_roulette_3_000
+	.byte	PATT
+	.4byte	mus_roulette_3_001
+	.byte	GOTO
+	.4byte	mus_roulette_3_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part3
-sSong392_Part3: @ 0x08881ED4
-	.byte	KEYSH , 0
+
+mus_roulette_4: @ 0x08881ED4
+	.byte	KEYSH, 0
 	.byte	W48
-	.byte	VOICE , 4
-	.byte	VOL , 80
-	.byte	PAN , 64
-	.byte	N06, Dn5, 52
+	.byte	VOICE, 4
+	.byte	VOL, 80
+	.byte	PAN, 64
+	.byte	N06, Dn5, v052
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
@@ -502,7 +499,8 @@ sSong392_Part3: @ 0x08881ED4
 	.byte	W06
 	.byte	Dn4
 	.byte	W06
-	.byte	N06, Fn5, 52
+mus_roulette_4_000:
+	.byte	N06, Fn5, v052
 	.byte	W06
 	.byte	Dn5
 	.byte	W06
@@ -535,10 +533,10 @@ sSong392_Part3: @ 0x08881ED4
 	.byte	Fn4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 31, 31
-	.byte	W08
-	.byte	GsM2
-	.byte	N06, Gn5, 52
+	.byte	PATT
+	.4byte	mus_roulette_4_000
+mus_roulette_4_001:
+	.byte	N06, Gn5, v052
 	.byte	W06
 	.byte	En5
 	.byte	W06
@@ -571,10 +569,10 @@ sSong392_Part3: @ 0x08881ED4
 	.byte	Gn4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 71, 31
-	.byte	W08
-	.byte	GsM2
-	.byte	N06, An5, 52
+	.byte	PATT
+	.4byte	mus_roulette_4_001
+mus_roulette_4_002:
+	.byte	N06, An5, v052
 	.byte	W06
 	.byte	Fs5
 	.byte	W06
@@ -607,29 +605,26 @@ sSong392_Part3: @ 0x08881ED4
 	.byte	An4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 111, 31
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 111, 31
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 111, 31
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 151, 31
-	.byte	W08
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_roulette_4_002
+mus_roulette_4_B1:
+	.byte	PATT
+	.4byte	mus_roulette_4_002
+	.byte	PATT
+	.4byte	mus_roulette_4_002
+	.byte	GOTO
+	.4byte	mus_roulette_4_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part4
-sSong392_Part4: @ 0x08881FA8
-	.byte	KEYSH , 0
+
+mus_roulette_5: @ 0x08881FA8
+	.byte	KEYSH, 0
 	.byte	W48
-	.byte	VOICE , 5
-	.byte	VOL , 80
-	.byte	PAN , 112
+	.byte	VOICE, 5
+	.byte	VOL, 80
+	.byte	PAN, 112
 	.byte	W12
-	.byte	N06, Dn5, 32
+	.byte	N06, Dn5, v032
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
@@ -849,7 +844,8 @@ sSong392_Part4: @ 0x08881FA8
 	.byte	W06
 	.byte	An5
 	.byte	W06
-	.byte	N06, En5, 32
+mus_roulette_5_000:
+	.byte	N06, En5, v032
 	.byte	W06
 	.byte	An4
 	.byte	W06
@@ -882,7 +878,8 @@ sSong392_Part4: @ 0x08881FA8
 	.byte	An5
 	.byte	W06
 	.byte	PEND
-	.byte	N06, En5, 32
+mus_roulette_5_B1:
+	.byte	N06, En5, v032
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
@@ -914,21 +911,19 @@ sSong392_Part4: @ 0x08881FA8
 	.byte	W06
 	.byte	An5
 	.byte	W06
-	.byte	PATT , 144, 32
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 179, 32
-	.byte	W08
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_roulette_5_000
+	.byte	GOTO
+	.4byte	mus_roulette_5_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part5
-sSong392_Part5: @ 0x088820E1
-	.byte	KEYSH , 0
+
+mus_roulette_6: @ 0x088820E1
+	.byte	KEYSH, 0
 	.byte	W48
-	.byte	VOICE , 81
-	.byte	VOL , 80
-	.byte	N03, Dn2, 64
+	.byte	VOICE, 81
+	.byte	VOL, 80
+	.byte	N03, Dn2, v064
 	.byte	W06
 	.byte	N03
 	.byte	W06
@@ -1120,7 +1115,8 @@ sSong392_Part5: @ 0x088820E1
 	.byte	W06
 	.byte	Gn4
 	.byte	W06
-	.byte	N03, An2, 64
+mus_roulette_6_000:
+	.byte	N03, An2, v064
 	.byte	W06
 	.byte	N03
 	.byte	W06
@@ -1153,7 +1149,8 @@ sSong392_Part5: @ 0x088820E1
 	.byte	Fs3
 	.byte	W06
 	.byte	PEND
-	.byte	N03, An2, 64
+mus_roulette_6_001:
+	.byte	N03, An2, v064
 	.byte	W06
 	.byte	N03
 	.byte	W06
@@ -1186,109 +1183,103 @@ sSong392_Part5: @ 0x088820E1
 	.byte	An4
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 170, 33
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 205, 33
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 240, 33
-	.byte	W08
-	.byte	GsM2
+mus_roulette_6_B1:
+	.byte	PATT
+	.4byte	mus_roulette_6_000
+	.byte	PATT
+	.4byte	mus_roulette_6_001
+	.byte	GOTO
+	.4byte	mus_roulette_6_B1
 	.byte	W96
 	.byte	FINE
-	.globl sSong392_Part6
-sSong392_Part6: @ 0x08882201
-	.byte	KEYSH , 0
+
+mus_roulette_7: @ 0x08882201
+	.byte	KEYSH, 0
 	.byte	W48
-	.byte	VOICE , 0
-	.byte	VOL , 80
-	.byte	N06, Cn1, 120
+	.byte	VOICE, 0
+	.byte	VOL, 80
+	.byte	N06, Cn1, v120
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W12
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W12
-	.byte	Cn1, 120
+	.byte	Cn1, v120
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W06
-	.byte	Cn1, 120
+	.byte	Cn1, v120
 	.byte	W06
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W06
-	.byte	Cn1, 120
+	.byte	Cn1, v120
 	.byte	W06
-	.byte	N06, Cn1, 120
+mus_roulette_7_000:
+	.byte	N06, Cn1, v120
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W12
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W12
-	.byte	Cn1, 120
+	.byte	Cn1, v120
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W12
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W12
-	.byte	Fs1, 72
+	.byte	Fs1, v072
 	.byte	W06
-	.byte	Cn1, 120
-	.byte	W06
-	.byte	PEND
-	.byte	N06, Cn1, 120
-	.byte	W12
-	.byte	Fs1, 72
-	.byte	W12
-	.byte	Dn1, 112
-	.byte	W12
-	.byte	Fs1, 72
-	.byte	W12
-	.byte	Cn1, 120
-	.byte	W12
-	.byte	Fs1, 72
-	.byte	W06
-	.byte	Cn1, 120
-	.byte	W06
-	.byte	Dn1, 112
-	.byte	W12
-	.byte	Fs1, 72
-	.byte	W06
-	.byte	Cn1, 120
+	.byte	Cn1, v120
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 39, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 68, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 39, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 68, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 39, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 68, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	PATT , 39, 34
-	.byte	W08
-	.byte	GsM2
-	.byte	GOTO , 125, 34
-	.byte	W08
-	.byte	GsM2
+mus_roulette_7_001:
+	.byte	N06, Cn1, v120
+	.byte	W12
+	.byte	Fs1, v072
+	.byte	W12
+	.byte	Dn1, v112
+	.byte	W12
+	.byte	Fs1, v072
+	.byte	W12
+	.byte	Cn1, v120
+	.byte	W12
+	.byte	Fs1, v072
+	.byte	W06
+	.byte	Cn1, v120
+	.byte	W06
+	.byte	Dn1, v112
+	.byte	W12
+	.byte	Fs1, v072
+	.byte	W06
+	.byte	Cn1, v120
+	.byte	W06
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_roulette_7_000
+	.byte	PATT
+	.4byte	mus_roulette_7_001
+	.byte	PATT
+	.4byte	mus_roulette_7_000
+	.byte	PATT
+	.4byte	mus_roulette_7_001
+	.byte	PATT
+	.4byte	mus_roulette_7_000
+mus_roulette_7_B1:
+	.byte	PATT
+	.4byte	mus_roulette_7_001
+	.byte	PATT
+	.4byte	mus_roulette_7_000
+	.byte	GOTO
+	.4byte	mus_roulette_7_B1
 	.byte	W96
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_roulette
 mus_roulette: @ 0x08882290

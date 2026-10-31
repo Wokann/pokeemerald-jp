@@ -1,20 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong545_Part0
-sSong545_Part0: @ 0x08903598
-	.byte	KEYSH , 0
-	.byte	TEMPO , 62
-	.byte	VOICE , 60
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 36
-	.byte	VOL , 76
+	.section .rodata
+
+mus_rg_sevii_route_1: @ 0x08903598
+	.byte	KEYSH, 0
+	.byte	TEMPO, 62
+	.byte	VOICE, 60
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 36
+	.byte	VOL, 76
 	.byte	W24
-	.byte	N23, Gn3, 64
+	.byte	N23, Gn3, v064
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W03
 	.byte	62
 	.byte	W03
@@ -27,7 +26,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	76
 	.byte	N23
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W03
 	.byte	62
 	.byte	W03
@@ -43,7 +42,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	76
 	.byte	N23
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W03
 	.byte	62
 	.byte	W03
@@ -56,7 +55,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	76
 	.byte	N23
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W03
 	.byte	62
 	.byte	W03
@@ -71,7 +70,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	54
 	.byte	N23, An3
 	.byte	W06
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	W03
 	.byte	63
 	.byte	W03
@@ -79,14 +78,16 @@ sSong545_Part0: @ 0x08903598
 	.byte	W03
 	.byte	74
 	.byte	W09
-	.byte	VOL , 73
-	.byte	N32, Bn3, 64
+mus_rg_sevii_route_1_B1:
+	.byte	VOL, 73
+	.byte	N32, Bn3, v064
 	.byte	W36
 	.byte	An3
 	.byte	W36
 	.byte	N23, Gn3
 	.byte	W24
-	.byte	N32, Gn4, 64
+mus_rg_sevii_route_1_000:
+	.byte	N32, Gn4, v064
 	.byte	W36
 	.byte	N23, Fn4
 	.byte	W24
@@ -95,7 +96,8 @@ sSong545_Part0: @ 0x08903598
 	.byte	N23, Gn4
 	.byte	W24
 	.byte	PEND
-	.byte	N32, En4, 64
+mus_rg_sevii_route_1_001:
+	.byte	N32, En4, v064
 	.byte	W36
 	.byte	N11, Cn4
 	.byte	W12
@@ -120,19 +122,17 @@ sSong545_Part0: @ 0x08903598
 	.byte	W36
 	.byte	N23, Gn3
 	.byte	W24
-	.byte	PATT , 253, 53
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 11, 54
-	.byte	W16
-	.byte	GsM2
-	.byte	N17, Gn3, 64
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_1_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_1_001
+	.byte	N17, Gn3, v064
 	.byte	W18
 	.byte	N05, Bn3
 	.byte	W06
 	.byte	N44, Dn4
 	.byte	W24
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W06
 	.byte	64
 	.byte	W06
@@ -149,7 +149,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	W06
 	.byte	N68, Gn4
 	.byte	W24
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	W24
 	.byte	59
 	.byte	W06
@@ -168,7 +168,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	W16
 	.byte	N44, Cn3
 	.byte	W15
-	.byte	VOL , 64
+	.byte	VOL, 64
 	.byte	W09
 	.byte	59
 	.byte	W06
@@ -222,7 +222,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	W06
 	.byte	N68, Dn4
 	.byte	W24
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W06
 	.byte	65
 	.byte	W06
@@ -246,7 +246,7 @@ sSong545_Part0: @ 0x08903598
 	.byte	W06
 	.byte	N68, Gn4
 	.byte	W24
-	.byte	VOL , 66
+	.byte	VOL, 66
 	.byte	W06
 	.byte	60
 	.byte	W06
@@ -262,23 +262,22 @@ sSong545_Part0: @ 0x08903598
 	.byte	W06
 	.byte	22
 	.byte	W06
-	.byte	GOTO , 242, 53
-	.byte	W16
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_1_B1
 	.byte	FINE
-	.globl sSong545_Part1
-sSong545_Part1: @ 0x089036E5
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 78
-	.byte	PAN , 57
+
+mus_rg_sevii_route_2: @ 0x089036E5
+	.byte	KEYSH, 0
+	.byte	VOICE, 48
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 78
+	.byte	PAN, 57
 	.byte	W24
-	.byte	VOL , 80
-	.byte	N92, Cn4, 88
+	.byte	VOL, 80
+	.byte	N92, Cn4, v088
 	.byte	W24
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W05
 	.byte	71
 	.byte	W07
@@ -305,7 +304,7 @@ sSong545_Part1: @ 0x089036E5
 	.byte	80
 	.byte	N92, Dn4
 	.byte	W24
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W05
 	.byte	71
 	.byte	W07
@@ -329,22 +328,25 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W05
 	.byte	35
 	.byte	W07
-	.byte	PAN , 57
-	.byte	VOL , 62
-	.byte	N60, Gn4, 88
+mus_rg_sevii_route_2_B1:
+	.byte	PAN, 57
+	.byte	VOL, 62
+	.byte	N60, Gn4, v088
 	.byte	W64
 	.byte	N15, Dn4
 	.byte	W16
 	.byte	Gn4
 	.byte	W16
-	.byte	N60, Dn5, 88
+mus_rg_sevii_route_2_000:
+	.byte	N60, Dn5, v088
 	.byte	W64
 	.byte	N15, Fn5
 	.byte	W16
 	.byte	En5
 	.byte	W16
 	.byte	PEND
-	.byte	N68, Cn5, 88
+mus_rg_sevii_route_2_001:
+	.byte	N68, Cn5, v088
 	.byte	W72
 	.byte	N23, En5
 	.byte	W24
@@ -371,13 +373,11 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W16
 	.byte	Gn4
 	.byte	W16
-	.byte	PATT , 59, 55
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 69, 55
-	.byte	W16
-	.byte	GsM2
-	.byte	N17, Dn5, 88
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_2_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_2_001
+	.byte	N17, Dn5, v088
 	.byte	W18
 	.byte	N05, Cn5
 	.byte	W06
@@ -385,21 +385,21 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W72
 	.byte	N92
 	.byte	W96
-	.byte	VOICE , 1
-	.byte	VOL , 74
-	.byte	N15, Cn4, 127
+	.byte	VOICE, 1
+	.byte	VOL, 74
+	.byte	N15, Cn4, v127
 	.byte	W16
 	.byte	Bn3
 	.byte	W16
-	.byte	An3, 124
+	.byte	An3, v124
 	.byte	W16
 	.byte	N44, Fn3
 	.byte	W48
-	.byte	VOICE , 56
-	.byte	VOL , 74
-	.byte	PAN , 86
+	.byte	VOICE, 56
+	.byte	VOL, 74
+	.byte	PAN, 86
 	.byte	W12
-	.byte	N05, Fn4, 88
+	.byte	N05, Fn4, v088
 	.byte	W06
 	.byte	An4
 	.byte	W06
@@ -411,7 +411,7 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W06
 	.byte	N44, Fn5
 	.byte	W12
-	.byte	VOL , 70
+	.byte	VOL, 70
 	.byte	W06
 	.byte	64
 	.byte	W06
@@ -423,9 +423,9 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W06
 	.byte	40
 	.byte	W06
-	.byte	VOICE , 48
-	.byte	VOL , 62
-	.byte	PAN , 58
+	.byte	VOICE, 48
+	.byte	VOL, 62
+	.byte	PAN, 58
 	.byte	W12
 	.byte	N23, Dn5
 	.byte	W24
@@ -443,8 +443,8 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W16
 	.byte	N44, Dn5
 	.byte	W48
-	.byte	VOICE , 1
-	.byte	N15, Cn4, 127
+	.byte	VOICE, 1
+	.byte	N15, Cn4, v127
 	.byte	W16
 	.byte	Bn3
 	.byte	W16
@@ -468,9 +468,9 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W16
 	.byte	An4
 	.byte	W16
-	.byte	VOICE , 48
-	.byte	PAN , 43
-	.byte	N60, Bn4, 96
+	.byte	VOICE, 48
+	.byte	PAN, 43
+	.byte	N60, Bn4, v096
 	.byte	W64
 	.byte	N15, Gn4
 	.byte	W16
@@ -478,7 +478,7 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W16
 	.byte	N92, Dn5
 	.byte	W48
-	.byte	VOL , 56
+	.byte	VOL, 56
 	.byte	W06
 	.byte	52
 	.byte	W06
@@ -494,23 +494,22 @@ sSong545_Part1: @ 0x089036E5
 	.byte	W06
 	.byte	23
 	.byte	W06
-	.byte	GOTO , 46, 55
-	.byte	W16
-	.byte	8
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_2_B1
 	.byte	FINE
-	.globl sSong545_Part2
-sSong545_Part2: @ 0x08903810
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 4
-	.byte	VOL , 55
+
+mus_rg_sevii_route_3: @ 0x08903810
+	.byte	KEYSH, 0
+	.byte	VOICE, 48
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 4
+	.byte	VOL, 55
 	.byte	W24
-	.byte	PAN , 5
-	.byte	N23, Cn3, 64
+	.byte	PAN, 5
+	.byte	N23, Cn3, v064
 	.byte	W12
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W03
 	.byte	40
 	.byte	W03
@@ -523,7 +522,7 @@ sSong545_Part2: @ 0x08903810
 	.byte	53
 	.byte	N23
 	.byte	W12
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W03
 	.byte	40
 	.byte	W03
@@ -536,7 +535,7 @@ sSong545_Part2: @ 0x08903810
 	.byte	53
 	.byte	N23, Bn2
 	.byte	W12
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W03
 	.byte	40
 	.byte	W03
@@ -549,7 +548,7 @@ sSong545_Part2: @ 0x08903810
 	.byte	53
 	.byte	N23
 	.byte	W12
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W03
 	.byte	40
 	.byte	W03
@@ -562,7 +561,7 @@ sSong545_Part2: @ 0x08903810
 	.byte	32
 	.byte	N23, An2
 	.byte	W06
-	.byte	VOL , 37
+	.byte	VOL, 37
 	.byte	W03
 	.byte	42
 	.byte	W03
@@ -572,8 +571,9 @@ sSong545_Part2: @ 0x08903810
 	.byte	W03
 	.byte	53
 	.byte	W06
-	.byte	VOL , 53
-	.byte	N23, Gn2, 64
+mus_rg_sevii_route_3_B1:
+	.byte	VOL, 53
+	.byte	N23, Gn2, v064
 	.byte	W24
 	.byte	N11, Dn2
 	.byte	W12
@@ -609,7 +609,8 @@ sSong545_Part2: @ 0x08903810
 	.byte	W12
 	.byte	En3
 	.byte	W12
-	.byte	N11, Dn3, 64
+mus_rg_sevii_route_3_000:
+	.byte	N11, Dn3, v064
 	.byte	W12
 	.byte	Gn2
 	.byte	W12
@@ -660,10 +661,9 @@ sSong545_Part2: @ 0x08903810
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
-	.byte	PATT , 155, 56
-	.byte	W16
-	.byte	GsM2
-	.byte	N11, Dn3, 64
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_3_000
+	.byte	N11, Dn3, v064
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
@@ -677,8 +677,8 @@ sSong545_Part2: @ 0x08903810
 	.byte	W12
 	.byte	Bn3
 	.byte	W12
-	.byte	VOICE , 1
-	.byte	N15, Cn5, 68
+	.byte	VOICE, 1
+	.byte	N15, Cn5, v068
 	.byte	W16
 	.byte	Bn4
 	.byte	W16
@@ -692,8 +692,8 @@ sSong545_Part2: @ 0x08903810
 	.byte	W12
 	.byte	Fn2
 	.byte	W12
-	.byte	VOICE , 48
-	.byte	N23, An2, 64
+	.byte	VOICE, 48
+	.byte	N23, An2, v064
 	.byte	W24
 	.byte	N11, Fn2
 	.byte	W12
@@ -731,9 +731,9 @@ sSong545_Part2: @ 0x08903810
 	.byte	W12
 	.byte	Bn2
 	.byte	W12
-	.byte	VOICE , 1
-	.byte	PAN , 26
-	.byte	N15, Cn5, 76
+	.byte	VOICE, 1
+	.byte	PAN, 26
+	.byte	N15, Cn5, v076
 	.byte	W16
 	.byte	Bn4
 	.byte	W16
@@ -759,48 +759,47 @@ sSong545_Part2: @ 0x08903810
 	.byte	W16
 	.byte	N24, Bn5
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N24, Bn5, 48
+	.byte	PAN, 112
+	.byte	N24, Bn5, v048
 	.byte	W24
-	.byte	PAN , 24
-	.byte	N15, Bn5, 44
+	.byte	PAN, 24
+	.byte	N15, Bn5, v044
 	.byte	W16
-	.byte	Gn5, 100
+	.byte	Gn5, v100
 	.byte	W16
 	.byte	Bn5
 	.byte	W16
-	.byte	N23, Dn6, 88
+	.byte	N23, Dn6, v088
 	.byte	W24
-	.byte	PAN , 112
-	.byte	N11, Dn6, 48
+	.byte	PAN, 112
+	.byte	N11, Dn6, v048
 	.byte	W12
-	.byte	VOICE , 48
-	.byte	PAN , 23
+	.byte	VOICE, 48
+	.byte	PAN, 23
 	.byte	N23, Gn2
 	.byte	W24
-	.byte	N11, Dn2, 56
+	.byte	N11, Dn2, v056
 	.byte	W12
-	.byte	Gn2, 64
+	.byte	Gn2, v064
 	.byte	W12
-	.byte	Dn2, 72
+	.byte	Dn2, v072
 	.byte	W12
-	.byte	GOTO , 104, 56
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_3_B1
 	.byte	FINE
-	.globl sSong545_Part3
-sSong545_Part3: @ 0x0890398F
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 68
-	.byte	BEND , 64
+
+mus_rg_sevii_route_4: @ 0x0890398F
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 68
+	.byte	BEND, 64
 	.byte	W24
-	.byte	N80, Cn1, 120
+	.byte	N80, Cn1, v120
 	.byte	W24
-	.byte	VOL , 51
+	.byte	VOL, 51
 	.byte	W05
 	.byte	45
 	.byte	W07
@@ -823,12 +822,12 @@ sSong545_Part3: @ 0x0890398F
 	.byte	6
 	.byte	N06, Cs1
 	.byte	W05
-	.byte	VOL , 3
+	.byte	VOL, 3
 	.byte	W07
 	.byte	68
 	.byte	N72, Dn1
 	.byte	W24
-	.byte	VOL , 51
+	.byte	VOL, 51
 	.byte	W05
 	.byte	45
 	.byte	W07
@@ -852,11 +851,12 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W05
 	.byte	3
 	.byte	W07
-	.byte	VOL , 68
-	.byte	BEND , 58
-	.byte	N15, Gn1, 120
+mus_rg_sevii_route_4_B1:
+	.byte	VOL, 68
+	.byte	BEND, 58
+	.byte	N15, Gn1, v120
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W12
 	.byte	N06
 	.byte	W18
@@ -868,10 +868,10 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N12, Fs1
 	.byte	W12
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	N15, Fn1
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W12
 	.byte	N06
 	.byte	W18
@@ -915,7 +915,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N24, An1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -931,7 +931,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N24, An1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -947,12 +947,12 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N12, En2
 	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W06
 	.byte	64
 	.byte	N12, Cn2
 	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W06
 	.byte	64
 	.byte	N18, En1
@@ -977,7 +977,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W24
 	.byte	An1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -995,7 +995,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N24, An1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1011,7 +1011,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W12
 	.byte	N24, Gn1
 	.byte	W06
-	.byte	BEND , 74
+	.byte	BEND, 74
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1091,14 +1091,14 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N15, Dn1
 	.byte	W18
 	.byte	N06
 	.byte	W18
 	.byte	N24, Bn1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1108,7 +1108,7 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N12, En1
 	.byte	W06
-	.byte	BEND , 53
+	.byte	BEND, 53
 	.byte	W06
 	.byte	64
 	.byte	N06, Fs1
@@ -1133,37 +1133,39 @@ sSong545_Part3: @ 0x0890398F
 	.byte	W06
 	.byte	N12, An1
 	.byte	W12
-	.byte	GOTO , 219, 57
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_4_B1
 	.byte	FINE
-	.globl sSong545_Part4
-sSong545_Part4: @ 0x08903B3B
-	.byte	KEYSH , 0
-	.byte	VOICE , 92
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 57
-	.byte	BEND , 65
+
+mus_rg_sevii_route_5: @ 0x08903B3B
+	.byte	KEYSH, 0
+	.byte	VOICE, 92
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 57
+	.byte	BEND, 65
 	.byte	W24
-	.byte	N92, Cn4, 88
+	.byte	N92, Cn4, v088
 	.byte	W96
 	.byte	Dn4
 	.byte	W96
-	.byte	N60, Gn4, 88
+mus_rg_sevii_route_5_B1:
+	.byte	N60, Gn4, v088
 	.byte	W64
 	.byte	N15, Dn4
 	.byte	W16
 	.byte	Gn4
 	.byte	W16
-	.byte	N60, Dn5, 88
+mus_rg_sevii_route_5_000:
+	.byte	N60, Dn5, v088
 	.byte	W64
 	.byte	N15, Fn5
 	.byte	W16
 	.byte	En5
 	.byte	W16
 	.byte	PEND
-	.byte	N68, Cn5, 88
+mus_rg_sevii_route_5_001:
+	.byte	N68, Cn5, v088
 	.byte	W72
 	.byte	N23, En5
 	.byte	W24
@@ -1190,13 +1192,11 @@ sSong545_Part4: @ 0x08903B3B
 	.byte	W16
 	.byte	Gn4
 	.byte	W16
-	.byte	PATT , 87, 59
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 97, 59
-	.byte	W16
-	.byte	GsM2
-	.byte	N17, Dn5, 88
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_5_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_5_001
+	.byte	N17, Dn5, v088
 	.byte	W18
 	.byte	N05, Cn5
 	.byte	W06
@@ -1225,12 +1225,12 @@ sSong545_Part4: @ 0x08903B3B
 	.byte	W06
 	.byte	N44, Fn5
 	.byte	W12
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W12
-	.byte	VOL , 40
+	.byte	VOL, 40
 	.byte	W24
 	.byte	57
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	W12
 	.byte	N23, Dn5
 	.byte	W24
@@ -1280,30 +1280,30 @@ sSong545_Part4: @ 0x08903B3B
 	.byte	W16
 	.byte	N92, Dn5
 	.byte	W96
-	.byte	GOTO , 78, 59
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_5_B1
 	.byte	FINE
-	.globl sSong545_Part5
-sSong545_Part5: @ 0x08903BFC
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 37
+
+mus_rg_sevii_route_6: @ 0x08903BFC
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 37
 	.byte	W24
 	.byte	W96
 	.byte	W72
-	.byte	VOICE , 80
+	.byte	VOICE, 80
 	.byte	W21
-	.byte	N01, Gn2, 120
+	.byte	N01, Gn2, v120
 	.byte	W01
 	.byte	Bn2
 	.byte	W02
-	.byte	N06, Cs3, 120
+mus_rg_sevii_route_6_B1:
+	.byte	N06, Cs3, v120
 	.byte	W06
 	.byte	N03, Dn3
 	.byte	W06
@@ -1376,7 +1376,8 @@ sSong545_Part5: @ 0x08903BFC
 	.byte	W01
 	.byte	Gn2
 	.byte	W02
-	.byte	N06, Bn2, 120
+mus_rg_sevii_route_6_000:
+	.byte	N06, Bn2, v120
 	.byte	W06
 	.byte	N03, Cn3
 	.byte	W06
@@ -1525,10 +1526,9 @@ sSong545_Part5: @ 0x08903BFC
 	.byte	W01
 	.byte	Gn2
 	.byte	W02
-	.byte	PATT , 112, 60
-	.byte	W16
-	.byte	GsM2
-	.byte	N06, Fs3, 120
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_6_000
+	.byte	N06, Fs3, v120
 	.byte	W06
 	.byte	N03, Gn3
 	.byte	W06
@@ -1820,32 +1820,32 @@ sSong545_Part5: @ 0x08903BFC
 	.byte	W12
 	.byte	N01
 	.byte	W06
-	.byte	GOTO , 25, 60
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_6_B1
 	.byte	FINE
-	.globl sSong545_Part6
-sSong545_Part6: @ 0x08903E71
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	VOL , 42
-	.byte	PAN , 102
+
+mus_rg_sevii_route_7: @ 0x08903E71
+	.byte	KEYSH, 0
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	VOL, 42
+	.byte	PAN, 102
 	.byte	W24
-	.byte	N96, En2, 120
+	.byte	N96, En2, v120
 	.byte	W96
 	.byte	N92, Dn2
 	.byte	W72
-	.byte	VOICE , 24
+	.byte	VOICE, 24
 	.byte	W21
 	.byte	N01, Bn2
 	.byte	W01
 	.byte	Dn3
 	.byte	W02
-	.byte	N06, Fs3, 120
+mus_rg_sevii_route_7_B1:
+	.byte	N06, Fs3, v120
 	.byte	W06
 	.byte	N03, Gn3
 	.byte	W06
@@ -1917,7 +1917,8 @@ sSong545_Part6: @ 0x08903E71
 	.byte	W01
 	.byte	Cn3
 	.byte	W02
-	.byte	N06, Ds3, 120
+mus_rg_sevii_route_7_000:
+	.byte	N06, Ds3, v120
 	.byte	W06
 	.byte	N03, En3
 	.byte	W06
@@ -2066,10 +2067,9 @@ sSong545_Part6: @ 0x08903E71
 	.byte	W01
 	.byte	Cn3
 	.byte	W02
-	.byte	PATT , 231, 62
-	.byte	W16
-	.byte	GsM2
-	.byte	N06, As3, 120
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_7_000
+	.byte	N06, As3, v120
 	.byte	W06
 	.byte	N03, Bn3
 	.byte	W06
@@ -2361,22 +2361,21 @@ sSong545_Part6: @ 0x08903E71
 	.byte	W12
 	.byte	N01
 	.byte	W06
-	.byte	GOTO , 146, 62
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_7_B1
 	.byte	FINE
-	.globl sSong545_Part7
-sSong545_Part7: @ 0x089040EA
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 68
-	.byte	N06, Cn1, 120
+
+mus_rg_sevii_route_8: @ 0x089040EA
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 68
+	.byte	N06, Cn1, v120
 	.byte	W12
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W06
-	.byte	N24, Cn1, 120
+	.byte	N24, Cn1, v120
 	.byte	W36
 	.byte	N44
 	.byte	W48
@@ -2390,13 +2389,14 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W12
 	.byte	N06, Dn1
 	.byte	W06
-	.byte	Dn1, 127
+	.byte	Dn1, v127
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 44
+	.byte	Dn1, v044
 	.byte	W06
-	.byte	N12, Cn1, 120
+mus_rg_sevii_route_8_B1:
+	.byte	N12, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2404,13 +2404,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W36
 	.byte	N06, Dn1
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 40
+	.byte	Dn1, v040
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2422,13 +2422,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 84
+	.byte	Dn1, v084
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 40
+	.byte	Dn1, v040
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2438,13 +2438,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 84
+	.byte	Dn1, v084
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 40
+	.byte	Dn1, v040
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2456,27 +2456,27 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 48
+	.byte	Dn1, v048
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
 	.byte	N18
 	.byte	W36
-	.byte	N06, Dn1, 112
+	.byte	N06, Dn1, v112
 	.byte	W06
-	.byte	Dn1, 127
+	.byte	Dn1, v127
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	Dn1, 52
+	.byte	Dn1, v052
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2488,13 +2488,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 76
+	.byte	Dn1, v076
 	.byte	W06
-	.byte	Dn1, 56
+	.byte	Dn1, v056
 	.byte	W06
-	.byte	Dn1, 36
+	.byte	Dn1, v036
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2506,9 +2506,9 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W18
 	.byte	N06, Dn1
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2520,13 +2520,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Dn1
 	.byte	W06
-	.byte	Dn1, 88
+	.byte	Dn1, v088
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 48
+	.byte	Dn1, v048
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2540,11 +2540,11 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	Cn1
 	.byte	W06
-	.byte	Dn2, 127
+	.byte	Dn2, v127
 	.byte	W12
 	.byte	Fn1
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2556,13 +2556,13 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W12
 	.byte	N06, Dn1
 	.byte	W06
-	.byte	Dn1, 88
+	.byte	Dn1, v088
 	.byte	W06
-	.byte	Dn1, 60
+	.byte	Dn1, v060
 	.byte	W06
-	.byte	Dn1, 40
+	.byte	Dn1, v040
 	.byte	W06
-	.byte	N18, Cn1, 120
+	.byte	N18, Cn1, v120
 	.byte	W18
 	.byte	N18
 	.byte	W18
@@ -2576,9 +2576,9 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	N06, Dn1
 	.byte	W06
-	.byte	Dn1, 64
+	.byte	Dn1, v064
 	.byte	W06
-	.byte	N12, Fn1, 120
+	.byte	N12, Fn1, v120
 	.byte	W12
 	.byte	Cn1
 	.byte	W12
@@ -2606,11 +2606,11 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W18
 	.byte	N12
 	.byte	W12
-	.byte	N06, Dn1, 104
+	.byte	N06, Dn1, v104
 	.byte	W06
-	.byte	N05, Dn1, 124
+	.byte	N05, Dn1, v124
 	.byte	W06
-	.byte	N12, Cn1, 120
+	.byte	N12, Cn1, v120
 	.byte	W12
 	.byte	N18
 	.byte	W18
@@ -2686,22 +2686,22 @@ sSong545_Part7: @ 0x089040EA
 	.byte	W06
 	.byte	N12, Fn1
 	.byte	W12
-	.byte	GOTO , 19, 65
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_8_B1
 	.byte	FINE
-	.globl sSong545_Part8
-sSong545_Part8: @ 0x08904291
-	.byte	KEYSH , 0
-	.byte	VOICE , 127
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 37
+
+mus_rg_sevii_route_9: @ 0x08904291
+	.byte	KEYSH, 0
+	.byte	VOICE, 127
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 37
 	.byte	W24
-	.byte	N01, Cn5, 127
+mus_rg_sevii_route_9_000:
+	.byte	N01, Cn5, v127
 	.byte	W12
 	.byte	N01
 	.byte	W06
@@ -2714,7 +2714,8 @@ sSong545_Part8: @ 0x08904291
 	.byte	N01
 	.byte	W42
 	.byte	PEND
-	.byte	N01, Cn5, 127
+mus_rg_sevii_route_9_001:
+	.byte	N01, Cn5, v127
 	.byte	W12
 	.byte	N01
 	.byte	W06
@@ -2733,13 +2734,12 @@ sSong545_Part8: @ 0x08904291
 	.byte	N01
 	.byte	W06
 	.byte	PEND
-	.byte	PATT , 163, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 178, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	N01, Cn5, 127
+mus_rg_sevii_route_9_B1:
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_001
+	.byte	N01, Cn5, v127
 	.byte	W12
 	.byte	N01
 	.byte	W06
@@ -2751,7 +2751,7 @@ sSong545_Part8: @ 0x08904291
 	.byte	W06
 	.byte	N01
 	.byte	W18
-	.byte	N02, Cn5, 120
+	.byte	N02, Cn5, v120
 	.byte	W06
 	.byte	N02
 	.byte	W06
@@ -2759,16 +2759,14 @@ sSong545_Part8: @ 0x08904291
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	PATT , 178, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 163, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 178, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	N01, Cn5, 127
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_001
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_001
+mus_rg_sevii_route_9_002:
+	.byte	N01, Cn5, v127
 	.byte	W12
 	.byte	N01
 	.byte	W06
@@ -2782,83 +2780,84 @@ sSong545_Part8: @ 0x08904291
 	.byte	W06
 	.byte	N01
 	.byte	W06
-	.byte	N02, Cn5, 120
+	.byte	N02, Cn5, v120
 	.byte	W06
 	.byte	N02
 	.byte	W06
 	.byte	N02
 	.byte	W18
 	.byte	PEND
-	.byte	PATT , 178, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 248, 66
-	.byte	W16
-	.byte	GsM2
-	.byte	N02, Cn5, 120
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_001
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_002
+mus_rg_sevii_route_9_003:
+	.byte	N02, Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W12
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W12
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W18
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W30
 	.byte	PEND
-	.byte	N02, Cn5, 120
+mus_rg_sevii_route_9_004:
+	.byte	N02, Cn5, v120
 	.byte	W12
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W06
 	.byte	N02
 	.byte	W18
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W18
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	PEND
-	.byte	N02, Cn5, 120
+mus_rg_sevii_route_9_005:
+	.byte	N02, Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W12
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W12
 	.byte	PEND
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
 	.byte	N02
 	.byte	W18
@@ -2866,30 +2865,27 @@ sSong545_Part8: @ 0x08904291
 	.byte	W06
 	.byte	N02
 	.byte	W18
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v060
 	.byte	W06
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	PATT , 27, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 51, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 83, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	N02, Cn5, 120
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_003
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_004
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_9_005
+	.byte	N02, Cn5, v120
 	.byte	W12
-	.byte	Cn5, 64
+	.byte	Cn5, v064
 	.byte	W06
 	.byte	N02
 	.byte	W18
@@ -2897,70 +2893,63 @@ sSong545_Part8: @ 0x08904291
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	Cn5, v120
 	.byte	W06
-	.byte	Cn5, 60
-	.byte	W06
-	.byte	N02
+	.byte	Cn5, v060
 	.byte	W06
 	.byte	N02
 	.byte	W06
-	.byte	Cn5, 120
+	.byte	N02
 	.byte	W06
-	.byte	Cn5, 60
+	.byte	Cn5, v120
+	.byte	W06
+	.byte	Cn5, v060
 	.byte	W18
-	.byte	GOTO , 199, 66
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_9_B1
 	.byte	FINE
-	.globl sSong545_Part9
-sSong545_Part9: @ 0x089043BF
-	.byte	KEYSH , 0
-	.byte	VOICE , 126
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 40
+
+mus_rg_sevii_route_10: @ 0x089043BF
+	.byte	KEYSH, 0
+	.byte	VOICE, 126
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 40
 	.byte	W24
+mus_rg_sevii_route_10_000:
 	.byte	W24
-	.byte	N11, Gn5, 127
+	.byte	N11, Gn5, v127
 	.byte	W36
 	.byte	N05
 	.byte	W36
 	.byte	PEND
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+mus_rg_sevii_route_10_B1:
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
 	.byte	W24
-	.byte	N11, Gn5, 127
+	.byte	N11, Gn5, v127
 	.byte	W60
-	.byte	N12, Gn5, 120
+	.byte	N12, Gn5, v120
 	.byte	W12
-	.byte	PATT , 204, 67
-	.byte	W16
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_rg_sevii_route_10_000
 	.byte	W24
-	.byte	N11, Gn5, 127
+	.byte	N11, Gn5, v127
 	.byte	W60
-	.byte	N06, Fs5, 120
+	.byte	N06, Fs5, v120
 	.byte	N12, Gn5
 	.byte	W12
 	.byte	W72
@@ -2989,12 +2978,13 @@ sSong545_Part9: @ 0x089043BF
 	.byte	W36
 	.byte	N12
 	.byte	W12
-	.byte	GOTO , 217, 67
-	.byte	W16
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_rg_sevii_route_10_B1
 	.byte	FINE
+
+	.align 2, 0
 	.globl mus_rg_sevii_route
 mus_rg_sevii_route: @ 0x08904430
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb
-	.4byte 0x0863AB08  @ tone
-	.4byte sSong545_Part0, sSong545_Part1, sSong545_Part2, sSong545_Part3, sSong545_Part4, sSong545_Part5, sSong545_Part6, sSong545_Part7, sSong545_Part8, sSong545_Part9  @ parts
+	.4byte voicegroup_rg_sevii_route  @ tone
+	.4byte mus_rg_sevii_route_1, mus_rg_sevii_route_2, mus_rg_sevii_route_3, mus_rg_sevii_route_4, mus_rg_sevii_route_5, mus_rg_sevii_route_6, mus_rg_sevii_route_7, mus_rg_sevii_route_8, mus_rg_sevii_route_9, mus_rg_sevii_route_10  @ parts

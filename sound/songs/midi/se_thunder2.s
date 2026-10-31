@@ -1,19 +1,18 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong88_Part0
-sSong88_Part0: @ 0x088697EC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 110
-	.byte	VOICE , 18
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 110
-	.byte	BEND , 99
-	.byte	TIE , 50, 112
+	.section .rodata
+
+se_thunder2_1: @ 0x088697EC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 110
+	.byte	VOICE, 18
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 110
+	.byte	BEND, 99
+	.byte	TIE, Dn2, v112
 	.byte	W03
-	.byte	BEND , 75
+	.byte	BEND, 75
 	.byte	W03
 	.byte	64
 	.byte	W03
@@ -31,29 +30,30 @@ sSong88_Part0: @ 0x088697EC
 	.byte	W09
 	.byte	46
 	.byte	W09
-	.byte	VOL , 102
-	.byte	BEND , 39
+	.byte	VOL, 102
+	.byte	BEND, 39
 	.byte	W09
-	.byte	VOL , 97
-	.byte	BEND , 26
+	.byte	VOL, 97
+	.byte	BEND, 26
 	.byte	W09
-	.byte	VOL , 92
-	.byte	BEND , 19
+	.byte	VOL, 92
+	.byte	BEND, 19
 	.byte	W06
 	.byte	W03
-	.byte	VOL , 83
+	.byte	VOL, 83
 	.byte	W06
-	.byte	BEND , 12
+	.byte	BEND, 12
 	.byte	W03
-	.byte	VOL , 64
+	.byte	VOL, 64
 	.byte	W06
 	.byte	47
 	.byte	W06
 	.byte	EOT
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_thunder2
 se_thunder2: @ 0x08869830
 	.byte 0x01, 0x00, 0x03, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_2  @ tone
-	.4byte sSong88_Part0  @ parts
+	.4byte se_thunder2_1  @ parts

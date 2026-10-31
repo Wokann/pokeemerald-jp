@@ -95,7 +95,7 @@ def song_source_bounds(text, song_id, name):
     pointers = [v.strip() for line in re.findall(r"(?m)^\s*\.4byte\s+([^\n@]+)", tail) for v in line.split(",")]
     if len(pointers) != count + 1:
         fail(f"{name} has an inconsistent track pointer count")
-    parts = re.findall(r"(?m)^sSong" + str(song_id) + r"_Part0:\s*@\s*0x([0-9A-Fa-f]+)$", text)
+    parts = re.findall(r"(?m)^(?:sSong" + str(song_id) + r"_Part0|" + re.escape(name) + r"_1):\s*@\s*0x([0-9A-Fa-f]+)$", text)
     if song_id == 0:
         if parts:
             fail("dummy song unexpectedly has a track")

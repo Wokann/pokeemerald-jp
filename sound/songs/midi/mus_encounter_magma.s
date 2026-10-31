@@ -1,376 +1,376 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong441_Part0
-sSong441_Part0: @ 0x088AF99C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 74
-	.byte	VOICE , 127
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 52
-	.byte	N03, Fs5, 112
+	.section .rodata
+
+mus_encounter_magma_1: @ 0x088AF99C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 74
+	.byte	VOICE, 127
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 52
+	.byte	N03, Fs5, v112
 	.byte	W06
-	.byte	Fs5, 60
+	.byte	Fs5, v060
 	.byte	W06
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 112
+mus_encounter_magma_1_B1:
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v112
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W06
-	.byte	Fs5, 92
+	.byte	Fs5, v092
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W06
-	.byte	Fs5, 108
+	.byte	Fs5, v108
 	.byte	W12
-	.byte	Fs5, 96
+	.byte	Fs5, v096
 	.byte	W12
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 80
+	.byte	VOICE, 126
+	.byte	N12, An5, v080
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 112
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v112
 	.byte	W12
-	.byte	VOICE , 126
+	.byte	VOICE, 126
 	.byte	N12, An5
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 96
+	.byte	VOICE, 126
+	.byte	N12, An5, v096
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 80
+	.byte	VOICE, 126
+	.byte	N12, An5, v080
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 80
+	.byte	VOICE, 126
+	.byte	N12, An5, v080
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 112
+	.byte	VOICE, 126
+	.byte	N12, An5, v112
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 96
+	.byte	VOICE, 126
+	.byte	N12, An5, v096
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 80
+	.byte	VOICE, 126
+	.byte	N12, An5, v080
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 80
+	.byte	VOICE, 126
+	.byte	N12, An5, v080
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 104
+	.byte	VOICE, 126
+	.byte	N12, An5, v104
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 72
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v072
 	.byte	W06
-	.byte	Fs5, 48
+	.byte	Fs5, v048
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W06
-	.byte	Fs5, 64
+	.byte	Fs5, v064
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	N03, Fs5, 112
+mus_encounter_magma_1_000:
+	.byte	N03, Fs5, v112
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W06
-	.byte	Fs5, 64
+	.byte	Fs5, v064
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 84
+	.byte	VOICE, 126
+	.byte	N12, An5, v084
 	.byte	W12
 	.byte	PEND
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 112
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v112
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W12
-	.byte	Fs5, 68
+	.byte	Fs5, v068
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W03
 	.byte	N03
 	.byte	W03
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W06
-	.byte	Fs5, 64
+	.byte	Fs5, v064
 	.byte	W06
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W12
-	.byte	Fs5, 84
+	.byte	Fs5, v084
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	PATT , 212, 250
-	.byte	W10
-	.byte	GsM2
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_1_000
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v112
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W30
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 60
+	.byte	Fs5, v060
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	VOICE , 126
+	.byte	VOICE, 126
 	.byte	N12, An5
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W30
-	.byte	VOICE , 126
-	.byte	N12, An5, 112
+	.byte	VOICE, 126
+	.byte	N12, An5, v112
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 72
+	.byte	Fs5, v072
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 52
+	.byte	Fs5, v052
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 92
+	.byte	VOICE, 126
+	.byte	N12, An5, v092
 	.byte	W12
-	.byte	VOICE , 127
-	.byte	N03, Fs5, 112
+	.byte	VOICE, 127
+	.byte	N03, Fs5, v112
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 112
+	.byte	VOICE, 126
+	.byte	N12, An5, v112
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W06
-	.byte	Fs5, 56
+	.byte	Fs5, v056
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 60
+	.byte	Fs5, v060
 	.byte	W06
-	.byte	Fs5, 44
+	.byte	Fs5, v044
 	.byte	W06
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W12
-	.byte	VOICE , 126
+	.byte	VOICE, 126
 	.byte	N12, An5
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W06
-	.byte	Fs5, 80
+	.byte	Fs5, v080
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 112
+	.byte	VOICE, 126
+	.byte	N12, An5, v112
 	.byte	W12
-	.byte	VOICE , 127
+	.byte	VOICE, 127
 	.byte	N03, Fs5
 	.byte	W08
-	.byte	N01, Fs5, 64
+	.byte	N01, Fs5, v064
 	.byte	W08
-	.byte	Fs5, 88
+	.byte	Fs5, v088
 	.byte	W16
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W08
 	.byte	N01
 	.byte	W08
 	.byte	N03
 	.byte	W06
-	.byte	Fs5, 72
+	.byte	Fs5, v072
 	.byte	W06
-	.byte	VOICE , 126
-	.byte	N12, An5, 96
+	.byte	VOICE, 126
+	.byte	N12, An5, v096
 	.byte	W12
-	.byte	GOTO , 177, 249
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_1_B1
 	.byte	FINE
-	.globl sSong441_Part1
-sSong441_Part1: @ 0x088AFBDF
-	.byte	KEYSH , 0
-	.byte	VOICE , 60
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 54
-	.byte	N06, Dn5, 112
+
+mus_encounter_magma_2: @ 0x088AFBDF
+	.byte	KEYSH, 0
+	.byte	VOICE, 60
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 54
+	.byte	N06, Dn5, v112
 	.byte	W06
 	.byte	En5
 	.byte	W06
-	.byte	N06, Fn5, 112
+mus_encounter_magma_2_B1:
+	.byte	N06, Fn5, v112
 	.byte	W06
 	.byte	N03, En5
 	.byte	W06
@@ -438,8 +438,8 @@ sSong441_Part1: @ 0x088AFBDF
 	.byte	W12
 	.byte	Gn5
 	.byte	W84
-	.byte	VOICE , 60
-	.byte	VOL , 48
+	.byte	VOICE, 60
+	.byte	VOL, 48
 	.byte	N48, An3
 	.byte	W48
 	.byte	Bn3
@@ -448,17 +448,18 @@ sSong441_Part1: @ 0x088AFBDF
 	.byte	W48
 	.byte	Bn3
 	.byte	W48
-	.byte	VOL , 52
+	.byte	VOL, 52
 	.byte	N48, Dn4
 	.byte	W48
 	.byte	En4
 	.byte	W48
-	.byte	VOL , 56
+	.byte	VOL, 56
 	.byte	N48, Fn4
 	.byte	W48
 	.byte	Gn4
 	.byte	W48
-	.byte	N06, An4, 112
+mus_encounter_magma_2_000:
+	.byte	N06, An4, v112
 	.byte	W06
 	.byte	N03
 	.byte	W30
@@ -471,17 +472,16 @@ sSong441_Part1: @ 0x088AFBDF
 	.byte	W06
 	.byte	N03
 	.byte	W30
-	.byte	VOL , 46
+	.byte	VOL, 46
 	.byte	N24, Gs4
 	.byte	W24
 	.byte	Gn4
 	.byte	W24
 	.byte	N12, Fs4
 	.byte	W12
-	.byte	PATT , 102, 252
-	.byte	W10
-	.byte	GsM2
-	.byte	N03, An4, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_2_000
+	.byte	N03, An4, v112
 	.byte	W06
 	.byte	N03
 	.byte	W24
@@ -502,129 +502,129 @@ sSong441_Part1: @ 0x088AFBDF
 	.byte	W06
 	.byte	En5
 	.byte	W06
-	.byte	GOTO , 241, 251
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_2_B1
 	.byte	FINE
-	.globl sSong441_Part2
-sSong441_Part2: @ 0x088AFCA1
-	.byte	KEYSH , 0
-	.byte	VOICE , 38
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 72
+
+mus_encounter_magma_3: @ 0x088AFCA1
+	.byte	KEYSH, 0
+	.byte	VOICE, 38
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 72
 	.byte	W12
-	.byte	BEND , 64
-	.byte	N06, An1, 127
+mus_encounter_magma_3_B1:
+	.byte	BEND, 64
+	.byte	N06, An1, v127
 	.byte	W12
-	.byte	N03, An1, 112
+	.byte	N03, An1, v112
 	.byte	W12
-	.byte	N06, An1, 127
+	.byte	N06, An1, v127
 	.byte	W12
-	.byte	N03, An1, 112
+	.byte	N03, An1, v112
 	.byte	W12
-	.byte	N06, An0, 127
+	.byte	N06, An0, v127
 	.byte	W12
-	.byte	N03, An0, 112
+	.byte	N03, An0, v112
 	.byte	W12
-	.byte	N06, An0, 127
+	.byte	N06, An0, v127
 	.byte	W06
-	.byte	N03, Cs1, 112
+	.byte	N03, Cs1, v112
 	.byte	W06
 	.byte	N06, En1
 	.byte	W06
 	.byte	N03, An1
 	.byte	W06
-	.byte	BEND , 64
-	.byte	N06, Fn1, 127
+	.byte	BEND, 64
+	.byte	N06, Fn1, v127
 	.byte	W06
-	.byte	N03, Dn1, 80
+	.byte	N03, Dn1, v080
 	.byte	W06
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	N12, Dn1, 80
+	.byte	N12, Dn1, v080
 	.byte	W12
 	.byte	N06, An0
 	.byte	W12
-	.byte	BEND , 59
-	.byte	N09, Dn1, 127
+	.byte	BEND, 59
+	.byte	N09, Dn1, v127
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W06
-	.byte	N03, Dn1, 112
+	.byte	N03, Dn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	Cs1, 112
+	.byte	Cs1, v112
 	.byte	W06
-	.byte	Fn1, 96
+	.byte	Fn1, v096
 	.byte	W12
-	.byte	N24, Dn1, 127
+	.byte	N24, Dn1, v127
 	.byte	W06
-	.byte	BEND , 72
+	.byte	BEND, 72
 	.byte	W06
 	.byte	64
 	.byte	W36
-	.byte	N06, En2, 84
+	.byte	N06, En2, v084
 	.byte	W06
-	.byte	N03, Fn2, 112
+	.byte	N03, Fn2, v112
 	.byte	W06
-	.byte	N06, Cs2, 80
+	.byte	N06, Cs2, v080
 	.byte	W06
-	.byte	N03, Dn2, 112
+	.byte	N03, Dn2, v112
 	.byte	W06
-	.byte	N06, Gs1, 84
+	.byte	N06, Gs1, v084
 	.byte	W06
-	.byte	N03, An1, 112
+	.byte	N03, An1, v112
 	.byte	W06
-	.byte	N06, Fn1, 84
+	.byte	N06, Fn1, v084
 	.byte	W06
-	.byte	N03, Gn1, 112
+	.byte	N03, Gn1, v112
 	.byte	W06
-	.byte	N06, Fn1, 127
+	.byte	N06, Fn1, v127
 	.byte	W06
-	.byte	N03, Dn1, 80
+	.byte	N03, Dn1, v080
 	.byte	W06
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	N12, Dn1, 80
+	.byte	N12, Dn1, v080
 	.byte	W12
 	.byte	N06, An0
 	.byte	W12
-	.byte	Cs1, 127
+	.byte	Cs1, v127
 	.byte	W06
-	.byte	N03, Dn1, 80
+	.byte	N03, Dn1, v080
 	.byte	W06
-	.byte	Dn1, 112
+	.byte	Dn1, v112
 	.byte	W06
 	.byte	N06
 	.byte	W06
-	.byte	Dn1, 80
+	.byte	Dn1, v080
 	.byte	W06
-	.byte	Cs1, 112
+	.byte	Cs1, v112
 	.byte	W06
-	.byte	Fn1, 80
+	.byte	Fn1, v080
 	.byte	W12
-	.byte	N24, Dn1, 127
+	.byte	N24, Dn1, v127
 	.byte	W06
-	.byte	BEND , 72
+	.byte	BEND, 72
 	.byte	W06
 	.byte	64
 	.byte	W36
-	.byte	N06, Gn1, 96
+	.byte	N06, Gn1, v096
 	.byte	W06
-	.byte	Dn1, 84
+	.byte	Dn1, v084
 	.byte	W06
-	.byte	N03, Gn1, 112
+	.byte	N03, Gn1, v112
 	.byte	W06
 	.byte	N03
 	.byte	W06
@@ -632,161 +632,161 @@ sSong441_Part2: @ 0x088AFCA1
 	.byte	W12
 	.byte	Gs1
 	.byte	W12
-	.byte	VOL , 54
-	.byte	BEND , 64
-	.byte	N18, Dn1, 127
+	.byte	VOL, 54
+	.byte	BEND, 64
+	.byte	N18, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
-	.byte	W06
-	.byte	64
-	.byte	N09, Gs1, 108
-	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N15, Dn1, 127
+	.byte	N09, Gs1, v108
+	.byte	W06
+	.byte	BEND, 69
+	.byte	W06
+	.byte	64
+	.byte	N15, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N09, Gs1, 108
+	.byte	N09, Gs1, v108
 	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W06
-	.byte	VOL , 58
-	.byte	BEND , 64
-	.byte	N18, Dn1, 127
+	.byte	VOL, 58
+	.byte	BEND, 64
+	.byte	N18, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
-	.byte	W06
-	.byte	64
-	.byte	N09, Gs1, 108
-	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N15, Dn1, 127
+	.byte	N09, Gs1, v108
+	.byte	W06
+	.byte	BEND, 69
+	.byte	W06
+	.byte	64
+	.byte	N15, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N09, Gs1, 108
+	.byte	N09, Gs1, v108
 	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W06
-	.byte	VOL , 62
-	.byte	BEND , 64
-	.byte	N18, Dn1, 127
+	.byte	VOL, 62
+	.byte	BEND, 64
+	.byte	N18, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
-	.byte	W06
-	.byte	64
-	.byte	N09, Gs1, 108
-	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N15, Dn1, 127
+	.byte	N09, Gs1, v108
+	.byte	W06
+	.byte	BEND, 69
+	.byte	W06
+	.byte	64
+	.byte	N15, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N09, Gs1, 108
+	.byte	N09, Gs1, v108
 	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W06
-	.byte	VOL , 72
-	.byte	BEND , 64
-	.byte	N18, Dn1, 127
+	.byte	VOL, 72
+	.byte	BEND, 64
+	.byte	N18, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
-	.byte	W06
-	.byte	64
-	.byte	N09, Gs1, 108
-	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N15, Dn1, 127
+	.byte	N09, Gs1, v108
+	.byte	W06
+	.byte	BEND, 69
+	.byte	W06
+	.byte	64
+	.byte	N15, Dn1, v127
 	.byte	W18
-	.byte	N06, An1, 96
+	.byte	N06, An1, v096
 	.byte	W06
-	.byte	N12, Gs1, 112
+	.byte	N12, Gs1, v112
 	.byte	W06
-	.byte	BEND , 58
-	.byte	W06
-	.byte	64
-	.byte	N09, Gs1, 108
-	.byte	W06
-	.byte	BEND , 69
+	.byte	BEND, 58
 	.byte	W06
 	.byte	64
-	.byte	N03, Fs1, 127
+	.byte	N09, Gs1, v108
 	.byte	W06
-	.byte	Fs1, 112
+	.byte	BEND, 69
+	.byte	W06
+	.byte	64
+	.byte	N03, Fs1, v127
+	.byte	W06
+	.byte	Fs1, v112
 	.byte	W30
-	.byte	Fs1, 127
+	.byte	Fs1, v127
 	.byte	W06
-	.byte	Fs1, 112
+	.byte	Fs1, v112
 	.byte	W54
-	.byte	N03, Fs1, 127
+mus_encounter_magma_3_000:
+	.byte	N03, Fs1, v127
 	.byte	W06
-	.byte	Fs1, 112
+	.byte	Fs1, v112
 	.byte	W90
 	.byte	PEND
-	.byte	Fs1, 127
+	.byte	Fs1, v127
 	.byte	W06
-	.byte	Fs1, 112
+	.byte	Fs1, v112
 	.byte	W30
-	.byte	Fs1, 127
+	.byte	Fs1, v127
 	.byte	W06
-	.byte	Fs1, 112
+	.byte	Fs1, v112
 	.byte	W54
-	.byte	PATT , 78, 254
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 178, 252
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_encounter_magma_3_000
+	.byte	GOTO
+	.4byte	mus_encounter_magma_3_B1
 	.byte	FINE
-	.globl sSong441_Part3
-sSong441_Part3: @ 0x088AFE6D
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 63
-	.byte	PAN , 43
+
+mus_encounter_magma_4: @ 0x088AFE6D
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 63
+	.byte	PAN, 43
 	.byte	W12
-	.byte	N03, Fn2, 112
+mus_encounter_magma_4_B1:
+	.byte	N03, Fn2, v112
 	.byte	W03
 	.byte	N03
 	.byte	W03
@@ -872,7 +872,7 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	VOL , 36
+	.byte	VOL, 36
 	.byte	N03, Dn3
 	.byte	W18
 	.byte	N03
@@ -887,7 +887,7 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	W18
 	.byte	N03
 	.byte	W12
-	.byte	VOL , 42
+	.byte	VOL, 42
 	.byte	N03
 	.byte	W18
 	.byte	N03
@@ -902,7 +902,7 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	W18
 	.byte	N03
 	.byte	W12
-	.byte	VOL , 51
+	.byte	VOL, 51
 	.byte	N03
 	.byte	W18
 	.byte	N03
@@ -917,7 +917,7 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	W18
 	.byte	N03
 	.byte	W12
-	.byte	VOL , 60
+	.byte	VOL, 60
 	.byte	N03
 	.byte	W18
 	.byte	N03
@@ -932,7 +932,7 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	W18
 	.byte	N03
 	.byte	W12
-	.byte	VOL , 64
+	.byte	VOL, 64
 	.byte	W48
 	.byte	N06, An3
 	.byte	W06
@@ -961,23 +961,23 @@ sSong441_Part3: @ 0x088AFE6D
 	.byte	N12, Dn4
 	.byte	W12
 	.byte	W96
-	.byte	GOTO , 122, 254
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_4_B1
 	.byte	FINE
-	.globl sSong441_Part4
-sSong441_Part4: @ 0x088AFF47
-	.byte	KEYSH , 0
-	.byte	VOICE , 47
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 57
-	.byte	PAN , 95
+
+mus_encounter_magma_5: @ 0x088AFF47
+	.byte	KEYSH, 0
+	.byte	VOICE, 47
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 57
+	.byte	PAN, 95
 	.byte	W12
+mus_encounter_magma_5_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W48
-	.byte	N12, Bn2, 112
+	.byte	N12, Bn2, v112
 	.byte	W12
 	.byte	N06, Gn2
 	.byte	W12
@@ -1002,8 +1002,8 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	VOICE , 47
-	.byte	VOL , 36
+	.byte	VOICE, 47
+	.byte	VOL, 36
 	.byte	N06, Dn2
 	.byte	W18
 	.byte	N06
@@ -1018,7 +1018,7 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	W18
 	.byte	N06
 	.byte	W12
-	.byte	VOL , 44
+	.byte	VOL, 44
 	.byte	N06
 	.byte	W18
 	.byte	N06
@@ -1033,7 +1033,7 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	W18
 	.byte	N06
 	.byte	W12
-	.byte	VOL , 51
+	.byte	VOL, 51
 	.byte	N06
 	.byte	W18
 	.byte	N06
@@ -1048,7 +1048,7 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	W18
 	.byte	N06
 	.byte	W12
-	.byte	VOL , 58
+	.byte	VOL, 58
 	.byte	N06
 	.byte	W18
 	.byte	N06
@@ -1063,7 +1063,8 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	W18
 	.byte	N06
 	.byte	W12
-	.byte	N06, Fs2, 112
+mus_encounter_magma_5_000:
+	.byte	N06, Fs2, v112
 	.byte	W06
 	.byte	N03
 	.byte	W30
@@ -1084,37 +1085,36 @@ sSong441_Part4: @ 0x088AFF47
 	.byte	N12, Dn3
 	.byte	W12
 	.byte	PEND
-	.byte	N03, Fs2, 112
+mus_encounter_magma_5_001:
+	.byte	N03, Fs2, v112
 	.byte	W06
 	.byte	N03
 	.byte	W90
 	.byte	PEND
-	.byte	PATT , 189, 255
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 214, 255
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 84, 255
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_encounter_magma_5_000
+	.byte	PATT
+	.4byte	mus_encounter_magma_5_001
+	.byte	GOTO
+	.4byte	mus_encounter_magma_5_B1
 	.byte	FINE
-	.globl sSong441_Part5
-sSong441_Part5: @ 0x088AFFED
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 6
-	.byte	VOL , 36
-	.byte	N06, Dn3, 112
+
+mus_encounter_magma_6: @ 0x088AFFED
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 6
+	.byte	VOL, 36
+	.byte	N06, Dn3, v112
 	.byte	W06
 	.byte	An2
 	.byte	W06
-	.byte	BEND , 64
-	.byte	N06, An2, 112
+mus_encounter_magma_6_B1:
+	.byte	BEND, 64
+	.byte	N06, An2, v112
 	.byte	W06
 	.byte	N03
 	.byte	W06
@@ -1136,10 +1136,11 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W12
 	.byte	N12, En3
 	.byte	W12
-	.byte	VOL , 6
-	.byte	N96, Fn4, 112
+mus_encounter_magma_6_000:
+	.byte	VOL, 6
+	.byte	N96, Fn4, v112
 	.byte	W05
-	.byte	VOL , 8
+	.byte	VOL, 8
 	.byte	W07
 	.byte	9
 	.byte	W02
@@ -1223,11 +1224,10 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W03
 	.byte	N06, An3
 	.byte	W12
-	.byte	PATT , 35, 0
-	.byte	W11
-	.byte	GsM2
-	.byte	VOL , 36
-	.byte	N03, Gn4, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_6_000
+	.byte	VOL, 36
+	.byte	N03, Gn4, v112
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
@@ -1255,8 +1255,8 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W03
 	.byte	N06, Dn4
 	.byte	W12
-	.byte	BEND , 66
-	.byte	N03, Dn5, 92
+	.byte	BEND, 66
+	.byte	N03, Dn5, v092
 	.byte	W12
 	.byte	Fn5
 	.byte	W18
@@ -1272,7 +1272,8 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W06
 	.byte	An4
 	.byte	W12
-	.byte	N03, Dn5, 92
+mus_encounter_magma_6_001:
+	.byte	N03, Dn5, v092
 	.byte	W12
 	.byte	Fn5
 	.byte	W18
@@ -1309,10 +1310,10 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W06
 	.byte	An4
 	.byte	W12
-	.byte	PATT , 194, 0
-	.byte	W11
-	.byte	GsM2
-	.byte	N06, Fs2, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_6_001
+mus_encounter_magma_6_002:
+	.byte	N06, Fs2, v112
 	.byte	W06
 	.byte	N03
 	.byte	W30
@@ -1333,10 +1334,9 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W06
 	.byte	Gs2
 	.byte	W42
-	.byte	PATT , 238, 0
-	.byte	W11
-	.byte	GsM2
-	.byte	N03, Fs2, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_6_002
+	.byte	N03, Fs2, v112
 	.byte	W06
 	.byte	N03
 	.byte	W24
@@ -1357,25 +1357,25 @@ sSong441_Part5: @ 0x088AFFED
 	.byte	W06
 	.byte	Cs4
 	.byte	W06
-	.byte	GOTO , 4, 0
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_6_B1
 	.byte	FINE
-	.globl sSong441_Part6
-sSong441_Part6: @ 0x088B0129
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 36
-	.byte	N06, Dn4, 112
+
+mus_encounter_magma_7: @ 0x088B0129
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 36
+	.byte	N06, Dn4, v112
 	.byte	W06
 	.byte	En4
 	.byte	W06
-	.byte	N06, Fn4, 112
+mus_encounter_magma_7_B1:
+	.byte	N06, Fn4, v112
 	.byte	W06
 	.byte	N03, En4
 	.byte	W06
@@ -1397,10 +1397,10 @@ sSong441_Part6: @ 0x088B0129
 	.byte	W12
 	.byte	N12, Cs4
 	.byte	W12
-	.byte	VOL , 6
+	.byte	VOL, 6
 	.byte	N96, An4
 	.byte	W05
-	.byte	VOL , 8
+	.byte	VOL, 8
 	.byte	W07
 	.byte	9
 	.byte	W02
@@ -1483,10 +1483,10 @@ sSong441_Part6: @ 0x088B0129
 	.byte	W03
 	.byte	N06, Dn4
 	.byte	W12
-	.byte	VOL , 6
+	.byte	VOL, 6
 	.byte	N96, Cn5
 	.byte	W05
-	.byte	VOL , 8
+	.byte	VOL, 8
 	.byte	W07
 	.byte	9
 	.byte	W02
@@ -1569,7 +1569,8 @@ sSong441_Part6: @ 0x088B0129
 	.byte	W03
 	.byte	N06, Gn4
 	.byte	W12
-	.byte	N03, Dn5, 92
+mus_encounter_magma_7_000:
+	.byte	N03, Dn5, v092
 	.byte	W12
 	.byte	Fn5
 	.byte	W18
@@ -1586,7 +1587,8 @@ sSong441_Part6: @ 0x088B0129
 	.byte	An4
 	.byte	W12
 	.byte	PEND
-	.byte	N03, Dn5, 92
+mus_encounter_magma_7_001:
+	.byte	N03, Dn5, v092
 	.byte	W12
 	.byte	Fn5
 	.byte	W18
@@ -1607,13 +1609,12 @@ sSong441_Part6: @ 0x088B0129
 	.byte	An4
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 30, 2
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 49, 2
-	.byte	W11
-	.byte	GsM2
-	.byte	N06, En4, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_7_000
+	.byte	PATT
+	.4byte	mus_encounter_magma_7_001
+mus_encounter_magma_7_002:
+	.byte	N06, En4, v112
 	.byte	W06
 	.byte	N03
 	.byte	W30
@@ -1646,10 +1647,9 @@ sSong441_Part6: @ 0x088B0129
 	.byte	W06
 	.byte	Bn3
 	.byte	W06
-	.byte	PATT , 82, 2
-	.byte	W11
-	.byte	GsM2
-	.byte	N03, En4, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_7_002
+	.byte	N03, En4, v112
 	.byte	W06
 	.byte	N03
 	.byte	W24
@@ -1670,21 +1670,21 @@ sSong441_Part6: @ 0x088B0129
 	.byte	W06
 	.byte	En5
 	.byte	W06
-	.byte	GOTO , 64, 1
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_7_B1
 	.byte	FINE
-	.globl sSong441_Part7
-sSong441_Part7: @ 0x088B0299
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	PAN , 64
-	.byte	VOL , 56
+
+mus_encounter_magma_8: @ 0x088B0299
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	PAN, 64
+	.byte	VOL, 56
 	.byte	W12
+mus_encounter_magma_8_B1:
 	.byte	W96
 	.byte	W96
 	.byte	W24
-	.byte	N48, An2, 92
+	.byte	N48, An2, v092
 	.byte	W72
 	.byte	W96
 	.byte	W24
@@ -1694,8 +1694,9 @@ sSong441_Part7: @ 0x088B0299
 	.byte	W96
 	.byte	W96
 	.byte	W96
+mus_encounter_magma_8_000:
 	.byte	W24
-	.byte	N06, Cn1, 112
+	.byte	N06, Cn1, v112
 	.byte	W24
 	.byte	N06
 	.byte	W24
@@ -1703,43 +1704,42 @@ sSong441_Part7: @ 0x088B0299
 	.byte	W24
 	.byte	PEND
 	.byte	W24
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W24
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W24
 	.byte	N06
 	.byte	W24
-	.byte	PATT , 177, 2
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_encounter_magma_8_000
 	.byte	W24
-	.byte	N06, Cn1, 112
+	.byte	N06, Cn1, v112
 	.byte	W24
-	.byte	Cn1, 60
+	.byte	Cn1, v060
 	.byte	W24
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W24
-	.byte	GOTO , 162, 2
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_8_B1
 	.byte	FINE
-	.globl sSong441_Part8
-sSong441_Part8: @ 0x088B02DA
-	.byte	KEYSH , 0
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 34
+
+mus_encounter_magma_9: @ 0x088B02DA
+	.byte	KEYSH, 0
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 34
 	.byte	W12
+mus_encounter_magma_9_B1:
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 83
-	.byte	VOL , 41
-	.byte	BEND , 64
+	.byte	VOICE, 83
+	.byte	VOL, 41
+	.byte	BEND, 64
 	.byte	W24
-	.byte	N03, Gn2, 112
+	.byte	N03, Gn2, v112
 	.byte	W06
 	.byte	Dn3
 	.byte	W06
@@ -1789,9 +1789,9 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W12
-	.byte	VOICE , 29
-	.byte	VOL , 36
-	.byte	BEND , 64
+	.byte	VOICE, 29
+	.byte	VOL, 36
+	.byte	BEND, 64
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	N03
@@ -1806,10 +1806,10 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N24, Fn3
 	.byte	W06
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1817,7 +1817,7 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W18
 	.byte	N06, Cs3
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W06
 	.byte	N06, Dn3
 	.byte	W06
@@ -1833,10 +1833,10 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N24, Gn3
 	.byte	W06
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1844,8 +1844,8 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W18
 	.byte	N06, Cs3
 	.byte	W12
-	.byte	VOL , 36
-	.byte	BEND , 64
+	.byte	VOL, 36
+	.byte	BEND, 64
 	.byte	N06, Dn3
 	.byte	W06
 	.byte	N03
@@ -1860,10 +1860,10 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N24, Fn3
 	.byte	W06
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W06
 	.byte	64
 	.byte	W12
@@ -1871,7 +1871,7 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W18
 	.byte	N06, Cs3
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W06
 	.byte	N06, Dn3
 	.byte	W06
@@ -1905,7 +1905,7 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W06
 	.byte	N03
 	.byte	W06
-	.byte	VOL , 36
+	.byte	VOL, 36
 	.byte	N06, As2
 	.byte	W06
 	.byte	N03
@@ -1928,7 +1928,7 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W06
 	.byte	N36, Bn1
 	.byte	W12
-	.byte	BEND , 62
+	.byte	BEND, 62
 	.byte	W02
 	.byte	56
 	.byte	W03
@@ -1956,7 +1956,7 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W24
 	.byte	N72, As1
 	.byte	W12
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W05
 	.byte	61
 	.byte	W03
@@ -1994,24 +1994,24 @@ sSong441_Part8: @ 0x088B02DA
 	.byte	W03
 	.byte	10
 	.byte	W04
-	.byte	GOTO , 234, 2
-	.byte	W11
-	.byte	8
-	.byte	BEND , 64
+	.byte	GOTO
+	.4byte	mus_encounter_magma_9_B1
+	.byte	BEND, 64
 	.byte	FINE
-	.globl sSong441_Part9
-sSong441_Part9: @ 0x088B0429
-	.byte	KEYSH , 0
-	.byte	VOICE , 56
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 46
-	.byte	VOL , 46
-	.byte	N06, An4, 112
+
+mus_encounter_magma_10: @ 0x088B0429
+	.byte	KEYSH, 0
+	.byte	VOICE, 56
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 46
+	.byte	VOL, 46
+	.byte	N06, An4, v112
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
-	.byte	N03, Cn5, 112
+mus_encounter_magma_10_B1:
+	.byte	N03, Cn5, v112
 	.byte	W06
 	.byte	Bn4
 	.byte	W06
@@ -2083,7 +2083,8 @@ sSong441_Part9: @ 0x088B0429
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	N06, As3, 112
+mus_encounter_magma_10_000:
+	.byte	N06, As3, v112
 	.byte	W06
 	.byte	N03
 	.byte	W30
@@ -2092,7 +2093,7 @@ sSong441_Part9: @ 0x088B0429
 	.byte	N03
 	.byte	W54
 	.byte	PEND
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	N03
 	.byte	W06
 	.byte	N03
@@ -2103,10 +2104,9 @@ sSong441_Part9: @ 0x088B0429
 	.byte	W24
 	.byte	N12, Bn3
 	.byte	W12
-	.byte	PATT , 149, 4
-	.byte	W11
-	.byte	GsM2
-	.byte	N03, As3, 112
+	.byte	PATT
+	.4byte	mus_encounter_magma_10_000
+	.byte	N03, As3, v112
 	.byte	W06
 	.byte	N03
 	.byte	W24
@@ -2127,10 +2127,10 @@ sSong441_Part9: @ 0x088B0429
 	.byte	W06
 	.byte	Cs5
 	.byte	W06
-	.byte	GOTO , 59, 4
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_encounter_magma_10_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_encounter_magma
 mus_encounter_magma: @ 0x088B04D4

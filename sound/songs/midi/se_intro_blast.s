@@ -1,20 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong103_Part0
-sSong103_Part0: @ 0x08869C30
-	.byte	KEYSH , 0
-	.byte	TEMPO , 55
-	.byte	VOICE , 123
-	.byte	BENDR , 12
-	.byte	VOL , 100
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N60, Gs2, 52
+	.section .rodata
+
+se_intro_blast_1: @ 0x08869C30
+	.byte	KEYSH, 0
+	.byte	TEMPO, 55
+	.byte	VOICE, 123
+	.byte	BENDR, 12
+	.byte	VOL, 100
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N60, Gs2, v052
 	.byte	W06
 	.byte	W06
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W02
 	.byte	65
 	.byte	W04
@@ -60,7 +59,7 @@ sSong103_Part0: @ 0x08869C30
 	.byte	64
 	.byte	N72, Gs3
 	.byte	W04
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	W02
 	.byte	W01
 	.byte	65
@@ -78,55 +77,55 @@ sSong103_Part0: @ 0x08869C30
 	.byte	W02
 	.byte	73
 	.byte	W02
-	.byte	VOL , 98
+	.byte	VOL, 98
 	.byte	W01
-	.byte	BEND , 75
+	.byte	BEND, 75
 	.byte	W01
-	.byte	VOL , 96
+	.byte	VOL, 96
 	.byte	W01
-	.byte	BEND , 77
+	.byte	BEND, 77
 	.byte	W01
-	.byte	VOL , 92
+	.byte	VOL, 92
 	.byte	W02
-	.byte	BEND , 79
+	.byte	BEND, 79
 	.byte	W01
-	.byte	VOL , 92
+	.byte	VOL, 92
 	.byte	W01
-	.byte	BEND , 81
+	.byte	BEND, 81
 	.byte	W01
-	.byte	VOL , 85
+	.byte	VOL, 85
 	.byte	W01
-	.byte	BEND , 83
+	.byte	BEND, 83
 	.byte	W02
-	.byte	VOL , 81
+	.byte	VOL, 81
 	.byte	W01
-	.byte	BEND , 88
+	.byte	BEND, 88
 	.byte	W01
-	.byte	VOL , 74
+	.byte	VOL, 74
 	.byte	W01
-	.byte	BEND , 91
+	.byte	BEND, 91
 	.byte	W01
-	.byte	VOL , 66
+	.byte	VOL, 66
 	.byte	W02
-	.byte	BEND , 94
+	.byte	BEND, 94
 	.byte	W01
-	.byte	VOL , 62
+	.byte	VOL, 62
 	.byte	W01
-	.byte	BEND , 102
+	.byte	BEND, 102
 	.byte	W01
-	.byte	VOL , 56
+	.byte	VOL, 56
 	.byte	W01
-	.byte	BEND , 107
+	.byte	BEND, 107
 	.byte	W02
-	.byte	VOL , 50
+	.byte	VOL, 50
 	.byte	W01
-	.byte	BEND , 120
+	.byte	BEND, 120
 	.byte	W01
-	.byte	VOL , 42
+	.byte	VOL, 42
 	.byte	W01
-	.byte	BEND , 127
+	.byte	BEND, 127
 	.byte	W01
-	.byte	VOL , 34
+	.byte	VOL, 34
 	.byte	W02
 	.byte	W01
 	.byte	29
@@ -145,9 +144,10 @@ sSong103_Part0: @ 0x08869C30
 	.byte	5
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_intro_blast
 se_intro_blast: @ 0x08869CE4
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong103_Part0  @ parts
+	.4byte se_intro_blast_1  @ parts

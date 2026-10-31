@@ -1,33 +1,33 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong125_Part0
-sSong125_Part0: @ 0x0886A7CC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 110
-	.byte	VOICE , 24
-	.byte	VOL , 110
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	BEND , 64
+	.section .rodata
+
+se_m_bubble2_1: @ 0x0886A7CC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 110
+	.byte	VOICE, 24
+	.byte	VOL, 110
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	BEND, 64
 	.byte	W03
-	.byte	N09, Gn4, 127
+	.byte	N09, Gn4, v127
 	.byte	W02
-	.byte	BEND , 95
+	.byte	BEND, 95
 	.byte	W02
 	.byte	30
 	.byte	W17
 	.byte	FINE
-	.globl sSong125_Part1
-sSong125_Part1: @ 0x0886A7E5
-	.byte	KEYSH , 0
-	.byte	VOICE , 4
-	.byte	VOL , 110
-	.byte	PAN , 64
-	.byte	N01, Cn4, 44
+
+se_m_bubble2_2: @ 0x0886A7E5
+	.byte	KEYSH, 0
+	.byte	VOICE, 4
+	.byte	VOL, 110
+	.byte	PAN, 64
+	.byte	N01, Cn4, v044
 	.byte	W24
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_bubble2
 se_m_bubble2: @ 0x0886A7F4

@@ -1,39 +1,39 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong46_Part0
-sSong46_Part0: @ 0x08868D54
-	.byte	KEYSH , 0
-	.byte	TEMPO , 55
-	.byte	VOICE , 93
-	.byte	XCMD , 8 , 9
-	.byte	9 , 8
-	.byte	VOL , 90
-	.byte	N06, En5, 64
+	.section .rodata
+
+se_warp_out_1: @ 0x08868D54
+	.byte	KEYSH, 0
+	.byte	TEMPO, 55
+	.byte	VOICE, 93
+	.byte	XCMD, xIECV, 9
+	.byte	xIECL, 8
+	.byte	VOL, 90
+	.byte	N06, En5, v064
 	.byte	W03
 	.byte	W03
-	.byte	N03, En5, 16
+	.byte	N03, En5, v016
 	.byte	W03
-	.byte	N06, En5, 88
-	.byte	W03
-	.byte	W03
-	.byte	N03, En5, 16
-	.byte	W03
-	.byte	N06, En5, 112
+	.byte	N06, En5, v088
 	.byte	W03
 	.byte	W03
-	.byte	N03, En5, 16
+	.byte	N03, En5, v016
 	.byte	W03
-	.byte	N06, En5, 127
+	.byte	N06, En5, v112
 	.byte	W03
 	.byte	W03
-	.byte	N03, En5, 16
+	.byte	N03, En5, v016
+	.byte	W03
+	.byte	N06, En5, v127
+	.byte	W03
+	.byte	W03
+	.byte	N03, En5, v016
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_warp_out
 se_warp_out: @ 0x08868D88
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong46_Part0  @ parts
+	.4byte se_warp_out_1  @ parts

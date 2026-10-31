@@ -1,19 +1,19 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong447_Part0
-sSong447_Part0: @ 0x088B2F9C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 57
-	.byte	VOICE , 46
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 47
-	.byte	PAN , 32
+	.section .rodata
+
+mus_hall_of_fame_room_1: @ 0x088B2F9C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 57
+	.byte	VOICE, 46
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 47
+	.byte	PAN, 32
 	.byte	W24
-	.byte	PAN , 22
-	.byte	N04, As3, 112
+mus_hall_of_fame_room_1_B1:
+	.byte	PAN, 22
+	.byte	N04, As3, v112
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
@@ -25,7 +25,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Ds2
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Gn2
 	.byte	W04
 	.byte	As2
@@ -38,7 +38,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Ds4
 	.byte	W04
 	.byte	As3
@@ -51,7 +51,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Ds5
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, As4
 	.byte	W04
 	.byte	Gn4
@@ -76,7 +76,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An1
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Dn2
 	.byte	W04
 	.byte	Fs2
@@ -89,7 +89,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, An3
 	.byte	W04
 	.byte	Fs3
@@ -102,7 +102,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, An4
 	.byte	W04
 	.byte	Fs4
@@ -115,7 +115,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, As2
 	.byte	W04
 	.byte	Gn2
@@ -128,7 +128,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn2
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, As2
 	.byte	W04
 	.byte	Ds3
@@ -141,7 +141,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Ds4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Gn4
 	.byte	W04
 	.byte	As4
@@ -155,7 +155,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, Ds3
 	.byte	W04
 	.byte	Dn3
@@ -180,7 +180,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fn3
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, An3
 	.byte	W04
 	.byte	Cn4
@@ -193,7 +193,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fn4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Gn4
 	.byte	W04
 	.byte	Fn4
@@ -206,7 +206,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fn3
 	.byte	W04
 	.byte	Dn3
@@ -219,7 +219,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fn3
 	.byte	W04
 	.byte	Dn3
@@ -232,7 +232,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Cn4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, As3
 	.byte	W04
 	.byte	Gn3
@@ -245,7 +245,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fn4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Gn4
 	.byte	W04
 	.byte	An4
@@ -259,7 +259,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	Fn4
 	.byte	N04, Gn4
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, An4
 	.byte	W04
 	.byte	As4
@@ -284,7 +284,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Fn4
 	.byte	W04
 	.byte	Gn4
@@ -297,7 +297,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn5
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, As4
 	.byte	W04
 	.byte	Gn4
@@ -310,7 +310,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fn4
 	.byte	W04
 	.byte	As4
@@ -323,7 +323,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, En3
 	.byte	W04
 	.byte	Cs3
@@ -336,7 +336,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, An3
 	.byte	W04
 	.byte	Cs4
@@ -349,7 +349,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, An3
 	.byte	W04
 	.byte	Cs4
@@ -362,7 +362,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Cs5
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, En5
 	.byte	W04
 	.byte	Cs5
@@ -387,7 +387,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Cs5
 	.byte	W04
 	.byte	An4
@@ -400,7 +400,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Fs3
 	.byte	W04
 	.byte	An3
@@ -413,7 +413,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fs4
 	.byte	W04
 	.byte	En4
@@ -426,7 +426,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Gn3
 	.byte	W04
 	.byte	Ds3
@@ -439,7 +439,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Ds3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Gn3
 	.byte	W04
 	.byte	As3
@@ -452,7 +452,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Gn4
 	.byte	W04
 	.byte	Ds4
@@ -466,7 +466,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As2
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, Dn3
 	.byte	W04
 	.byte	Ds3
@@ -491,7 +491,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, An2
 	.byte	W04
 	.byte	Dn3
@@ -504,7 +504,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, An3
 	.byte	W04
 	.byte	Dn4
@@ -517,7 +517,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	An4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fs4
 	.byte	W04
 	.byte	Dn4
@@ -530,7 +530,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, As3
 	.byte	W04
 	.byte	Gn3
@@ -543,7 +543,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, As3
 	.byte	W04
 	.byte	Dn4
@@ -556,7 +556,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, An4
 	.byte	W04
 	.byte	Gn4
@@ -569,7 +569,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, Ds3
 	.byte	W04
 	.byte	Gn3
@@ -594,7 +594,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Cn4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, An3
 	.byte	W04
 	.byte	Gn3
@@ -607,7 +607,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, An3
 	.byte	W04
 	.byte	Cn4
@@ -620,7 +620,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, An4
 	.byte	W04
 	.byte	Gn4
@@ -633,7 +633,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Cn4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, As3
 	.byte	W04
 	.byte	Gn3
@@ -646,7 +646,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, As3
 	.byte	W04
 	.byte	Dn4
@@ -659,7 +659,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Dn5
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, As4
 	.byte	W04
 	.byte	Gn4
@@ -672,7 +672,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, Fn3
 	.byte	W04
 	.byte	Ds3
@@ -697,7 +697,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As2
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Dn3
 	.byte	W04
 	.byte	Fn3
@@ -710,7 +710,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Fn4
 	.byte	W04
 	.byte	Dn4
@@ -723,7 +723,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fn3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Dn4
 	.byte	W04
 	.byte	Fn4
@@ -736,7 +736,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	As3
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, An3
 	.byte	W04
 	.byte	Fs3
@@ -749,7 +749,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Cs4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, En4
 	.byte	W04
 	.byte	Fs4
@@ -762,7 +762,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Dn4
 	.byte	W04
 	.byte	An3
@@ -775,7 +775,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	PAN , 105
+	.byte	PAN, 105
 	.byte	N04, Fs4
 	.byte	W04
 	.byte	An4
@@ -800,7 +800,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	PAN , 96
+	.byte	PAN, 96
 	.byte	N04, Fs4
 	.byte	W04
 	.byte	An4
@@ -813,7 +813,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	PAN , 32
+	.byte	PAN, 32
 	.byte	N04, Dn4
 	.byte	W04
 	.byte	An3
@@ -826,7 +826,7 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	PAN , 22
+	.byte	PAN, 22
 	.byte	N04, Fs4
 	.byte	W04
 	.byte	An4
@@ -839,19 +839,18 @@ sSong447_Part0: @ 0x088B2F9C
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	GOTO , 171, 47
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_1_B1
 	.byte	FINE
-	.globl sSong447_Part1
-sSong447_Part1: @ 0x088B3360
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 75
-	.byte	VOL , 31
-	.byte	N04, En3, 112
+
+mus_hall_of_fame_room_2: @ 0x088B3360
+	.byte	KEYSH, 0
+	.byte	VOICE, 48
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 75
+	.byte	VOL, 31
+	.byte	N04, En3, v112
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
@@ -863,7 +862,8 @@ sSong447_Part1: @ 0x088B3360
 	.byte	W04
 	.byte	Cs4
 	.byte	W04
-	.byte	N96, Dn4, 112
+mus_hall_of_fame_room_2_B1:
+	.byte	N96, Dn4, v112
 	.byte	W96
 	.byte	Cs4
 	.byte	W96
@@ -873,11 +873,11 @@ sSong447_Part1: @ 0x088B3360
 	.byte	W08
 	.byte	N96, En4
 	.byte	W96
-	.byte	TIE , 77
+	.byte	TIE, Fn4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	TIE , 76
+	.byte	TIE, En4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
@@ -889,30 +889,30 @@ sSong447_Part1: @ 0x088B3360
 	.byte	W96
 	.byte	En4
 	.byte	W96
-	.byte	TIE , 77
+	.byte	TIE, Fn4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	TIE , 76
+	.byte	TIE, En4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 122, 51
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_2_B1
 	.byte	FINE
-	.globl sSong447_Part2
-sSong447_Part2: @ 0x088B33AC
-	.byte	KEYSH , 0
-	.byte	VOICE , 36
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 67
+
+mus_hall_of_fame_room_3: @ 0x088B33AC
+	.byte	KEYSH, 0
+	.byte	VOICE, 36
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 67
 	.byte	W24
-	.byte	N04, Dn1, 112
+mus_hall_of_fame_room_3_B1:
+	.byte	N04, Dn1, v112
 	.byte	W24
 	.byte	N04
 	.byte	W08
@@ -949,10 +949,9 @@ sSong447_Part2: @ 0x088B33AC
 	.byte	W08
 	.byte	N04
 	.byte	W08
-	.byte	PATT , 189, 51
-	.byte	W11
-	.byte	GsM2
-	.byte	N04, Dn1, 112
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_3_B1
+	.byte	N04, Dn1, v112
 	.byte	W24
 	.byte	N04
 	.byte	W08
@@ -972,16 +971,13 @@ sSong447_Part2: @ 0x088B33AC
 	.byte	W08
 	.byte	Dn1
 	.byte	W08
-	.byte	PATT , 189, 51
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 189, 51
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 189, 51
-	.byte	W11
-	.byte	GsM2
-	.byte	N08, Dn1, 112
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_3_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_3_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_3_B1
+	.byte	N08, Dn1, v112
 	.byte	W08
 	.byte	N04, An1
 	.byte	W08
@@ -1095,19 +1091,18 @@ sSong447_Part2: @ 0x088B33AC
 	.byte	W08
 	.byte	N48, Cs2
 	.byte	W48
-	.byte	GOTO , 189, 51
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_3_B1
 	.byte	FINE
-	.globl sSong447_Part3
-sSong447_Part3: @ 0x088B34B3
-	.byte	KEYSH , 0
-	.byte	VOICE , 48
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 53
-	.byte	VOL , 31
-	.byte	N04, As2, 112
+
+mus_hall_of_fame_room_4: @ 0x088B34B3
+	.byte	KEYSH, 0
+	.byte	VOICE, 48
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 53
+	.byte	VOL, 31
+	.byte	N04, As2, v112
 	.byte	W04
 	.byte	Bn2
 	.byte	W04
@@ -1119,9 +1114,10 @@ sSong447_Part3: @ 0x088B34B3
 	.byte	W04
 	.byte	Fs3
 	.byte	W04
-	.byte	PAN , 54
-	.byte	VOL , 31
-	.byte	N96, Gn3, 112
+mus_hall_of_fame_room_4_B1:
+	.byte	PAN, 54
+	.byte	VOL, 31
+	.byte	N96, Gn3, v112
 	.byte	W96
 	.byte	Fs3
 	.byte	W96
@@ -1129,17 +1125,17 @@ sSong447_Part3: @ 0x088B34B3
 	.byte	W96
 	.byte	An3
 	.byte	W96
-	.byte	TIE , 70
+	.byte	TIE, As3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	TIE , 69
+	.byte	TIE, An3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	VOICE , 60
-	.byte	PAN , 64
-	.byte	VOL , 50
+	.byte	VOICE, 60
+	.byte	PAN, 64
+	.byte	VOL, 50
 	.byte	N40, Gn3
 	.byte	W40
 	.byte	N08, Ds3
@@ -1222,21 +1218,20 @@ sSong447_Part3: @ 0x088B34B3
 	.byte	W08
 	.byte	N96, Cs4
 	.byte	W96
-	.byte	GOTO , 205, 52
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_4_B1
 	.byte	FINE
-	.globl sSong447_Part4
-sSong447_Part4: @ 0x088B355C
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 0
-	.byte	VOL , 34
-	.byte	N04, Gn2, 112
+
+mus_hall_of_fame_room_5: @ 0x088B355C
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 0
+	.byte	VOL, 34
+	.byte	N04, Gn2, v112
 	.byte	W04
 	.byte	An2
 	.byte	W04
@@ -1248,7 +1243,8 @@ sSong447_Part4: @ 0x088B355C
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
-	.byte	N96, Ds3, 112
+mus_hall_of_fame_room_5_B1:
+	.byte	N96, Ds3, v112
 	.byte	W96
 	.byte	Dn3
 	.byte	W96
@@ -1256,15 +1252,16 @@ sSong447_Part4: @ 0x088B355C
 	.byte	W96
 	.byte	Fn3
 	.byte	W96
-	.byte	TIE , 67
+	.byte	TIE, Gn3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	TIE , 66
+	.byte	TIE, Fs3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	N32, Ds3, 112
+mus_hall_of_fame_room_5_000:
+	.byte	N32, Ds3, v112
 	.byte	W32
 	.byte	N04, Gn3
 	.byte	W04
@@ -1297,10 +1294,9 @@ sSong447_Part4: @ 0x088B355C
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
-	.byte	PATT , 143, 53
-	.byte	W11
-	.byte	GsM2
-	.byte	N40, Fn3, 112
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_5_000
+	.byte	N40, Fn3, v112
 	.byte	W40
 	.byte	N08, Cn3
 	.byte	W08
@@ -1344,25 +1340,24 @@ sSong447_Part4: @ 0x088B355C
 	.byte	W08
 	.byte	N48, Fn3
 	.byte	W48
-	.byte	TIE , 66
+	.byte	TIE, Fs3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 123, 53
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_5_B1
 	.byte	FINE
-	.globl sSong447_Part5
-sSong447_Part5: @ 0x088B35FF
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 34
-	.byte	N04, Cs3, 112
+
+mus_hall_of_fame_room_6: @ 0x088B35FF
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 34
+	.byte	N04, Cs3, v112
 	.byte	W04
 	.byte	Dn3
 	.byte	W04
@@ -1374,7 +1369,8 @@ sSong447_Part5: @ 0x088B35FF
 	.byte	W04
 	.byte	An3
 	.byte	W04
-	.byte	N96, As3, 112
+mus_hall_of_fame_room_6_B1:
+	.byte	N96, As3, v112
 	.byte	W96
 	.byte	An3
 	.byte	W96
@@ -1382,11 +1378,11 @@ sSong447_Part5: @ 0x088B35FF
 	.byte	W96
 	.byte	Cn4
 	.byte	W96
-	.byte	TIE , 74
+	.byte	TIE, Dn4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	TIE , 73
+	.byte	TIE, Cs4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
@@ -1480,25 +1476,25 @@ sSong447_Part5: @ 0x088B35FF
 	.byte	W08
 	.byte	N48, As3
 	.byte	W48
-	.byte	TIE , 69
+	.byte	TIE, An3
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 30, 54
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_6_B1
 	.byte	FINE
-	.globl sSong447_Part6
-sSong447_Part6: @ 0x088B36AB
-	.byte	VOL , 80
-	.byte	KEYSH , 0
-	.byte	VOICE , 82
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
+
+mus_hall_of_fame_room_7: @ 0x088B36AB
+	.byte	VOL, 80
+	.byte	KEYSH, 0
+	.byte	VOICE, 82
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
 	.byte	W24
-	.byte	N04, Dn1, 112
+mus_hall_of_fame_room_7_B1:
+	.byte	N04, Dn1, v112
 	.byte	W24
 	.byte	N04
 	.byte	W08
@@ -1515,28 +1511,22 @@ sSong447_Part6: @ 0x088B36AB
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 187, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	N04, Dn1, 112
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_B1
+mus_hall_of_fame_room_7_000:
+	.byte	N04, Dn1, v112
 	.byte	W24
 	.byte	N04
 	.byte	W08
@@ -1553,31 +1543,24 @@ sSong447_Part6: @ 0x088B36AB
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 241, 54
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 187, 54
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	PATT
+	.4byte	mus_hall_of_fame_room_7_000
+	.byte	GOTO
+	.4byte	mus_hall_of_fame_room_7_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_hall_of_fame_room
 mus_hall_of_fame_room: @ 0x088B3730

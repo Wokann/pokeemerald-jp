@@ -20,6 +20,10 @@ mus_rg_teachy_tv_menu: @ 0x0890ECBC
     def test_last_song_stops_before_flash_pointer_copies(self):
         self.assertEqual(self.bounds(self.source()), (0x0890EC00, 0x0890ECBC, 0x0890ECD4))
 
+    def test_accepts_canonical_track_entry_label(self):
+        self.assertEqual(self.bounds(self.source().replace("sSong558_Part0", "mus_rg_teachy_tv_menu_1")),
+                         (0x0890EC00, 0x0890ECBC, 0x0890ECD4))
+
     def test_rejects_hidden_library_bytes(self):
         with self.assertRaisesRegex(SystemExit, "raw ROM bytes"):
             self.bounds(self.source() + '\t.incbin "baserom_jp.gba", 0x90ECD4, 0x80\n')

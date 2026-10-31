@@ -1,102 +1,97 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong446_Part0
-sSong446_Part0: @ 0x088B2B38
-	.byte	KEYSH , 0
-	.byte	TEMPO , 64
-	.byte	VOICE , 127
-	.byte	LFOS , 44
-	.byte	PAN , 68
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 46
+	.section .rodata
+
+mus_contest_results_1: @ 0x088B2B38
+	.byte	KEYSH, 0
+	.byte	TEMPO, 64
+	.byte	VOICE, 127
+	.byte	LFOS, 44
+	.byte	PAN, 68
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 46
 	.byte	W24
-	.byte	N02, Gn5, 112
+mus_contest_results_1_B1:
+	.byte	N02, Gn5, v112
 	.byte	W08
-	.byte	Gn5, 64
-	.byte	W08
-	.byte	N02
-	.byte	W08
-	.byte	Gn5, 112
-	.byte	W08
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W08
 	.byte	N02
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W08
-	.byte	Gn5, 64
-	.byte	W08
-	.byte	N02
-	.byte	W08
-	.byte	Gn5, 112
-	.byte	W08
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W08
 	.byte	N02
 	.byte	W08
-	.byte	PEND
-	.byte	N02, Gn5, 112
+	.byte	Gn5, v112
 	.byte	W08
-	.byte	Gn5, 64
-	.byte	W08
-	.byte	N02
-	.byte	W08
-	.byte	Gn5, 112
-	.byte	W08
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W08
 	.byte	N02
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W08
-	.byte	Gn5, 64
-	.byte	W04
-	.byte	Gn5, 60
-	.byte	W04
-	.byte	Gn5, 64
-	.byte	W08
-	.byte	Gn5, 112
-	.byte	W08
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W08
 	.byte	N02
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 73, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 107, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 73, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 107, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 73, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 107, 43
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 73, 43
-	.byte	W11
-	.byte	GsM2
+mus_contest_results_1_000:
+	.byte	N02, Gn5, v112
+	.byte	W08
+	.byte	Gn5, v064
+	.byte	W08
+	.byte	N02
+	.byte	W08
+	.byte	Gn5, v112
+	.byte	W08
+	.byte	Gn5, v064
+	.byte	W08
+	.byte	N02
+	.byte	W08
+	.byte	Gn5, v112
+	.byte	W08
+	.byte	Gn5, v064
+	.byte	W04
+	.byte	Gn5, v060
+	.byte	W04
+	.byte	Gn5, v064
+	.byte	W08
+	.byte	Gn5, v112
+	.byte	W08
+	.byte	Gn5, v064
+	.byte	W08
+	.byte	N02
+	.byte	W08
+	.byte	PEND
+	.byte	PATT
+	.4byte	mus_contest_results_1_B1
+	.byte	PATT
+	.4byte	mus_contest_results_1_000
+	.byte	PATT
+	.4byte	mus_contest_results_1_B1
+	.byte	PATT
+	.4byte	mus_contest_results_1_000
+	.byte	PATT
+	.4byte	mus_contest_results_1_B1
+	.byte	PATT
+	.4byte	mus_contest_results_1_000
+	.byte	GOTO
+	.4byte	mus_contest_results_1_B1
 	.byte	FINE
-	.globl sSong446_Part1
-sSong446_Part1: @ 0x088B2BB5
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 57
+
+mus_contest_results_2: @ 0x088B2BB5
+	.byte	KEYSH, 0
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 57
 	.byte	W24
-	.byte	N20, Bn3, 112
+mus_contest_results_2_B1:
+	.byte	N20, Bn3, v112
 	.byte	W24
 	.byte	N04, As3
 	.byte	W16
@@ -188,31 +183,31 @@ sSong446_Part1: @ 0x088B2BB5
 	.byte	W24
 	.byte	N08
 	.byte	W24
-	.byte	GOTO , 194, 43
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_contest_results_2_B1
 	.byte	FINE
-	.globl sSong446_Part2
-sSong446_Part2: @ 0x088B2C3B
-	.byte	KEYSH , 0
-	.byte	VOICE , 38
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 80
-	.byte	BEND , 16
-	.byte	N24, Bn0, 112
+
+mus_contest_results_3: @ 0x088B2C3B
+	.byte	KEYSH, 0
+	.byte	VOICE, 38
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 80
+	.byte	BEND, 16
+	.byte	N24, Bn0, v112
 	.byte	W04
-	.byte	BEND , 32
+	.byte	BEND, 32
 	.byte	W04
 	.byte	46
 	.byte	W04
 	.byte	64
 	.byte	W12
-	.byte	BEND , 64
-	.byte	N32, En1, 112
+mus_contest_results_3_B1:
+	.byte	BEND, 64
+	.byte	N32, En1, v112
 	.byte	W32
 	.byte	N08, Ds1
 	.byte	W08
@@ -222,7 +217,8 @@ sSong446_Part2: @ 0x088B2C3B
 	.byte	W40
 	.byte	N04
 	.byte	W08
-	.byte	N32, Ds1, 112
+mus_contest_results_3_000:
+	.byte	N32, Ds1, v112
 	.byte	W32
 	.byte	N08, Dn1
 	.byte	W08
@@ -237,7 +233,8 @@ sSong446_Part2: @ 0x088B2C3B
 	.byte	N04, Bn0
 	.byte	W08
 	.byte	PEND
-	.byte	N32, Cs1, 112
+mus_contest_results_3_001:
+	.byte	N32, Cs1, v112
 	.byte	W32
 	.byte	N04, Cn1
 	.byte	W08
@@ -252,7 +249,8 @@ sSong446_Part2: @ 0x088B2C3B
 	.byte	Ds1
 	.byte	W08
 	.byte	PEND
-	.byte	N24, Bn0, 112
+mus_contest_results_3_002:
+	.byte	N24, Bn0, v112
 	.byte	W24
 	.byte	N08, As0
 	.byte	W16
@@ -279,50 +277,47 @@ sSong446_Part2: @ 0x088B2C3B
 	.byte	W40
 	.byte	N04
 	.byte	W08
-	.byte	PATT , 104, 44
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 126, 44
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 146, 44
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 88, 44
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_contest_results_3_000
+	.byte	PATT
+	.4byte	mus_contest_results_3_001
+	.byte	PATT
+	.4byte	mus_contest_results_3_002
+	.byte	GOTO
+	.4byte	mus_contest_results_3_B1
 	.byte	FINE
-	.globl sSong446_Part3
-sSong446_Part3: @ 0x088B2CC9
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 66
-	.byte	VOL , 50
-	.byte	N24, Fs3, 112
+
+mus_contest_results_4: @ 0x088B2CC9
+	.byte	KEYSH, 0
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 66
+	.byte	VOL, 50
+	.byte	N24, Fs3, v112
 	.byte	W24
+mus_contest_results_4_B1:
 	.byte	W16
-	.byte	N08, Gs4, 112
+	.byte	N08, Gs4, v112
 	.byte	W08
 	.byte	N04, As4
 	.byte	W04
-	.byte	N08, As4, 32
+	.byte	N08, As4, v032
 	.byte	W12
-	.byte	N04, Bn4, 112
+	.byte	N04, Bn4, v112
 	.byte	W08
 	.byte	N16, As4
 	.byte	W16
-	.byte	N08, As4, 32
+	.byte	N08, As4, v032
 	.byte	W08
-	.byte	N24, Gs4, 112
+	.byte	N24, Gs4, v112
 	.byte	W24
 	.byte	N48, Fs4
 	.byte	W24
-	.byte	VOL , 48
-	.byte	MOD , 6
+	.byte	VOL, 48
+	.byte	MOD, 6
 	.byte	W01
-	.byte	VOL , 45
+	.byte	VOL, 45
 	.byte	W03
 	.byte	43
 	.byte	W01
@@ -345,19 +340,19 @@ sSong446_Part3: @ 0x088B2CC9
 	.byte	15
 	.byte	W03
 	.byte	49
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N08, Bn4
 	.byte	W08
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W40
 	.byte	W16
-	.byte	En4, 112
+	.byte	En4, v112
 	.byte	W08
 	.byte	N04, Fs4
 	.byte	W04
-	.byte	N08, Fs4, 32
+	.byte	N08, Fs4, v032
 	.byte	W12
-	.byte	N04, Gs4, 112
+	.byte	N04, Gs4, v112
 	.byte	W08
 	.byte	N08, Fs4
 	.byte	W16
@@ -365,8 +360,8 @@ sSong446_Part3: @ 0x088B2CC9
 	.byte	W32
 	.byte	N48, Ds4
 	.byte	W24
-	.byte	MOD , 7
-	.byte	VOL , 48
+	.byte	MOD, 7
+	.byte	VOL, 48
 	.byte	W01
 	.byte	45
 	.byte	W03
@@ -390,14 +385,14 @@ sSong446_Part3: @ 0x088B2CC9
 	.byte	W01
 	.byte	15
 	.byte	W03
-	.byte	MOD , 0
-	.byte	VOL , 49
+	.byte	MOD, 0
+	.byte	VOL, 49
 	.byte	N08, Fs4
 	.byte	W08
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W40
 	.byte	W16
-	.byte	N04, Gs4, 112
+	.byte	N04, Gs4, v112
 	.byte	W08
 	.byte	N08, As4
 	.byte	W16
@@ -409,64 +404,64 @@ sSong446_Part3: @ 0x088B2CC9
 	.byte	W08
 	.byte	As4
 	.byte	W08
-	.byte	As4, 32
+	.byte	As4, v032
 	.byte	W08
-	.byte	N04, Bn4, 112
+	.byte	N04, Bn4, v112
 	.byte	W08
 	.byte	W16
 	.byte	As4
 	.byte	W08
 	.byte	N08, Bn4
 	.byte	W08
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W08
-	.byte	N04, Cs5, 112
+	.byte	N04, Cs5, v112
 	.byte	W08
-	.byte	N08, Ds5, 100
+	.byte	N08, Ds5, v100
 	.byte	W08
-	.byte	Ds5, 32
+	.byte	Ds5, v032
 	.byte	W08
-	.byte	N04, Bn4, 96
+	.byte	N04, Bn4, v096
 	.byte	W04
-	.byte	N08, Bn4, 32
+	.byte	N08, Bn4, v032
 	.byte	W28
 	.byte	W16
-	.byte	En5, 100
+	.byte	En5, v100
 	.byte	W08
 	.byte	N04, Ds5
 	.byte	W04
-	.byte	N08, Ds5, 32
+	.byte	N08, Ds5, v032
 	.byte	W12
-	.byte	N04, Bn4, 112
+	.byte	N04, Bn4, v112
 	.byte	W08
 	.byte	Cn5
 	.byte	W04
-	.byte	N08, Cn5, 32
+	.byte	N08, Cn5, v032
 	.byte	W20
-	.byte	N04, Cs5, 112
+	.byte	N04, Cs5, v112
 	.byte	W04
-	.byte	N08, Cs5, 32
+	.byte	N08, Cs5, v032
 	.byte	W20
-	.byte	Bn4, 112
+	.byte	Bn4, v112
 	.byte	W08
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W88
-	.byte	GOTO , 217, 44
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_contest_results_4_B1
 	.byte	FINE
-	.globl sSong446_Part4
-sSong446_Part4: @ 0x088B2DB7
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 2
-	.byte	VOL , 46
+
+mus_contest_results_5: @ 0x088B2DB7
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 2
+	.byte	VOL, 46
 	.byte	W24
-	.byte	N20, En3, 112
+mus_contest_results_5_B1:
+	.byte	N20, En3, v112
 	.byte	W24
 	.byte	N04
 	.byte	W16
@@ -476,7 +471,8 @@ sSong446_Part4: @ 0x088B2DB7
 	.byte	W24
 	.byte	N08
 	.byte	W24
-	.byte	N08, As2, 112
+mus_contest_results_5_000:
+	.byte	N08, As2, v112
 	.byte	W24
 	.byte	N08
 	.byte	W24
@@ -485,7 +481,8 @@ sSong446_Part4: @ 0x088B2DB7
 	.byte	N08
 	.byte	W24
 	.byte	PEND
-	.byte	N08, Gs2, 112
+mus_contest_results_5_001:
+	.byte	N08, Gs2, v112
 	.byte	W24
 	.byte	N08
 	.byte	W24
@@ -494,7 +491,8 @@ sSong446_Part4: @ 0x088B2DB7
 	.byte	N08
 	.byte	W24
 	.byte	PEND
-	.byte	N24, An2, 112
+mus_contest_results_5_002:
+	.byte	N24, An2, v112
 	.byte	W24
 	.byte	N08, Gs2
 	.byte	W16
@@ -517,31 +515,28 @@ sSong446_Part4: @ 0x088B2DB7
 	.byte	W24
 	.byte	N08
 	.byte	W24
-	.byte	PATT , 213, 45
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 224, 45
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 235, 45
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 201, 45
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_contest_results_5_000
+	.byte	PATT
+	.4byte	mus_contest_results_5_001
+	.byte	PATT
+	.4byte	mus_contest_results_5_002
+	.byte	GOTO
+	.4byte	mus_contest_results_5_B1
 	.byte	FINE
-	.globl sSong446_Part5
-sSong446_Part5: @ 0x088B2E1B
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 45
+
+mus_contest_results_6: @ 0x088B2E1B
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 45
 	.byte	W24
-	.byte	N20, Gs3, 112
+mus_contest_results_6_B1:
+	.byte	N20, Gs3, v112
 	.byte	W24
 	.byte	N04
 	.byte	W16
@@ -551,7 +546,8 @@ sSong446_Part5: @ 0x088B2E1B
 	.byte	W24
 	.byte	Gs3
 	.byte	W24
-	.byte	N08, Cs3, 112
+mus_contest_results_6_000:
+	.byte	N08, Cs3, v112
 	.byte	W24
 	.byte	N08
 	.byte	W24
@@ -560,7 +556,8 @@ sSong446_Part5: @ 0x088B2E1B
 	.byte	N08
 	.byte	W24
 	.byte	PEND
-	.byte	N08, Bn2, 112
+mus_contest_results_6_001:
+	.byte	N08, Bn2, v112
 	.byte	W24
 	.byte	N08
 	.byte	W24
@@ -569,7 +566,8 @@ sSong446_Part5: @ 0x088B2E1B
 	.byte	N08
 	.byte	W24
 	.byte	PEND
-	.byte	N24, Cs3, 112
+mus_contest_results_6_002:
+	.byte	N24, Cs3, v112
 	.byte	W24
 	.byte	N08
 	.byte	W16
@@ -591,71 +589,68 @@ sSong446_Part5: @ 0x088B2E1B
 	.byte	W24
 	.byte	Gs3
 	.byte	W24
-	.byte	PATT , 58, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 69, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 80, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 45, 46
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_contest_results_6_000
+	.byte	PATT
+	.4byte	mus_contest_results_6_001
+	.byte	PATT
+	.4byte	mus_contest_results_6_002
+	.byte	GOTO
+	.4byte	mus_contest_results_6_B1
 	.byte	FINE
-	.globl sSong446_Part6
-sSong446_Part6: @ 0x088B2E7F
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 70
-	.byte	PAN , 64
-	.byte	N04, Dn1, 112
+
+mus_contest_results_7: @ 0x088B2E7F
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 70
+	.byte	PAN, 64
+	.byte	N04, Dn1, v112
 	.byte	W08
 	.byte	N04
 	.byte	W08
 	.byte	Cn1
 	.byte	W08
-	.byte	N04, Cn1, 112
+mus_contest_results_7_B1:
+	.byte	N04, Cn1, v112
 	.byte	W24
 	.byte	Dn1
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
 	.byte	Dn1
 	.byte	W24
 	.byte	PEND
-	.byte	N04, Cn1, 112
+mus_contest_results_7_000:
+	.byte	N04, Cn1, v112
 	.byte	W24
 	.byte	Dn1
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W08
-	.byte	Dn1, 88
+	.byte	Dn1, v088
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W08
 	.byte	N04
 	.byte	W16
 	.byte	Dn1
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 143, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	N04, Cn1, 112
+	.byte	PATT
+	.4byte	mus_contest_results_7_B1
+	.byte	N04, Cn1, v112
 	.byte	W24
 	.byte	Dn1
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W08
 	.byte	Dn1
 	.byte	W08
@@ -665,48 +660,45 @@ sSong446_Part6: @ 0x088B2E7F
 	.byte	W16
 	.byte	Dn1
 	.byte	W08
-	.byte	PATT , 143, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 160, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 143, 46
-	.byte	W11
-	.byte	GsM2
-	.byte	N04, Cn1, 112
+	.byte	PATT
+	.4byte	mus_contest_results_7_B1
+	.byte	PATT
+	.4byte	mus_contest_results_7_000
+	.byte	PATT
+	.4byte	mus_contest_results_7_B1
+	.byte	N04, Cn1, v112
 	.byte	W24
 	.byte	Dn1
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
 	.byte	Dn1
 	.byte	W08
-	.byte	Cn1, 88
+	.byte	Cn1, v088
 	.byte	W08
 	.byte	N04
 	.byte	W08
-	.byte	GOTO , 143, 46
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_contest_results_7_B1
 	.byte	FINE
-	.globl sSong446_Part7
-sSong446_Part7: @ 0x088B2EFA
-	.byte	KEYSH , 0
-	.byte	VOICE , 82
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 34
+
+mus_contest_results_8: @ 0x088B2EFA
+	.byte	KEYSH, 0
+	.byte	VOICE, 82
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 34
 	.byte	W24
+mus_contest_results_8_B1:
 	.byte	W16
-	.byte	N08, Gs4, 112
+	.byte	N08, Gs4, v112
 	.byte	W08
 	.byte	N04, As4
 	.byte	W16
@@ -735,7 +727,7 @@ sSong446_Part7: @ 0x088B2EFA
 	.byte	W48
 	.byte	N08, Fs4
 	.byte	W16
-	.byte	BEND , 65
+	.byte	BEND, 65
 	.byte	W32
 	.byte	W16
 	.byte	N04, Gs4
@@ -776,10 +768,10 @@ sSong446_Part7: @ 0x088B2EFA
 	.byte	W24
 	.byte	N08, Bn4
 	.byte	W96
-	.byte	GOTO , 12, 47
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_contest_results_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_contest_results
 mus_contest_results: @ 0x088B2F74

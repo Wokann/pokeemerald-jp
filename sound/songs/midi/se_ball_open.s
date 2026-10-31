@@ -1,53 +1,53 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong15_Part0
-sSong15_Part0: @ 0x0886868C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 45
-	.byte	VOICE , 86
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N02, Gn1, 100
+	.section .rodata
+
+se_ball_open_1: @ 0x0886868C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 45
+	.byte	VOICE, 86
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N02, Gn1, v100
 	.byte	W03
 	.byte	N05, Fn2
 	.byte	W03
 	.byte	W03
-	.byte	N06, Fn2, 52
+	.byte	N06, Fn2, v052
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong15_Part1
-sSong15_Part1: @ 0x088686A4
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 100
-	.byte	BENDR , 12
-	.byte	BEND , 64
-	.byte	N03, Gn3, 52
+
+se_ball_open_2: @ 0x088686A4
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 100
+	.byte	BENDR, 12
+	.byte	BEND, 64
+	.byte	N03, Gn3, v052
 	.byte	W03
-	.byte	Cn2, 112
+	.byte	Cn2, v112
 	.byte	W03
 	.byte	W03
-	.byte	Cn1, 92
+	.byte	Cn1, v092
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong15_Part2
-sSong15_Part2: @ 0x088686BB
-	.byte	KEYSH , 0
-	.byte	VOICE , 124
-	.byte	VOL , 100
-	.byte	N03, Gn3, 52
+
+se_ball_open_3: @ 0x088686BB
+	.byte	KEYSH, 0
+	.byte	VOICE, 124
+	.byte	VOL, 100
+	.byte	N03, Gn3, v052
 	.byte	W03
 	.byte	N06, Gs4
 	.byte	W03
 	.byte	W03
-	.byte	Gs4, 20
+	.byte	Gs4, v020
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_ball_open
 se_ball_open: @ 0x088686D0

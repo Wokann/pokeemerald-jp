@@ -1,28 +1,27 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong14_Part0
-sSong14_Part0: @ 0x08868610
-	.byte	KEYSH , 0
-	.byte	TEMPO , 45
-	.byte	VOICE , 125
-	.byte	VOL , 110
-	.byte	N03, Cn3, 100
+	.section .rodata
+
+se_super_effective_1: @ 0x08868610
+	.byte	KEYSH, 0
+	.byte	TEMPO, 45
+	.byte	VOICE, 125
+	.byte	VOL, 110
+	.byte	N03, Cn3, v100
 	.byte	W03
 	.byte	An2
 	.byte	W03
 	.byte	Cn3
 	.byte	W03
-	.byte	N06, Gn3, 72
+	.byte	N06, Gn3, v072
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 52
+	.byte	N03, Cn3, v052
 	.byte	W03
-	.byte	N06, Gn3, 48
+	.byte	N06, Gn3, v048
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 28
+	.byte	N03, Cn3, v028
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W03
@@ -32,47 +31,48 @@ sSong14_Part0: @ 0x08868610
 	.byte	N06, Gn3
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 12
+	.byte	N03, Cn3, v012
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.globl sSong14_Part1
-sSong14_Part1: @ 0x08868646
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 110
-	.byte	N03, Cn4, 127
+
+se_super_effective_2: @ 0x08868646
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 110
+	.byte	N03, Cn4, v127
 	.byte	W03
 	.byte	Cn3
 	.byte	W03
 	.byte	Cn4
 	.byte	W03
-	.byte	N06, Gn3, 88
+	.byte	N06, Gn3, v088
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 64
-	.byte	W03
-	.byte	N06, Gn3
-	.byte	W03
-	.byte	W03
-	.byte	N03, Cn3, 44
+	.byte	N03, Cn3, v064
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 28
+	.byte	N03, Cn3, v044
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W03
 	.byte	W03
-	.byte	N03, Cn3, 12
+	.byte	N03, Cn3, v028
+	.byte	W03
+	.byte	N06, Gn3
+	.byte	W03
+	.byte	W03
+	.byte	N03, Cn3, v012
 	.byte	W03
 	.byte	N06, Gn3
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_super_effective
 se_super_effective: @ 0x0886867C

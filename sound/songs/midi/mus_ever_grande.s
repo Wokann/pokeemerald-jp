@@ -1,16 +1,15 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong422_Part0
-sSong422_Part0: @ 0x0889F804
-	.byte	KEYSH , 0
-	.byte	TEMPO , 64
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	PAN , 94
-	.byte	VOL , 59
-	.byte	N04, Gn2, 112
+	.section .rodata
+
+mus_ever_grande_1: @ 0x0889F804
+	.byte	KEYSH, 0
+	.byte	TEMPO, 64
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	PAN, 94
+	.byte	VOL, 59
+	.byte	N04, Gn2, v112
 	.byte	W04
 	.byte	As2
 	.byte	W04
@@ -96,7 +95,8 @@ sSong422_Part0: @ 0x0889F804
 	.byte	W24
 	.byte	Fn2
 	.byte	W24
-	.byte	N20, As2, 112
+mus_ever_grande_1_B1:
+	.byte	N20, As2, v112
 	.byte	W24
 	.byte	N24, Fn2
 	.byte	W24
@@ -121,11 +121,11 @@ sSong422_Part0: @ 0x0889F804
 	.byte	W24
 	.byte	N16, Fn3
 	.byte	W16
-	.byte	N04, En3, 80
+	.byte	N04, En3, v080
 	.byte	W04
 	.byte	Ds3
 	.byte	W04
-	.byte	N24, Dn3, 112
+	.byte	N24, Dn3, v112
 	.byte	W24
 	.byte	N16, Ds3
 	.byte	W16
@@ -427,18 +427,17 @@ sSong422_Part0: @ 0x0889F804
 	.byte	W48
 	.byte	Cn4
 	.byte	W48
-	.byte	GOTO , 118, 248
-	.byte	W09
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_1_B1
 	.byte	FINE
-	.globl sSong422_Part1
-sSong422_Part1: @ 0x0889FA31
-	.byte	KEYSH , 0
-	.byte	VOICE , 24
-	.byte	LFOS , 44
-	.byte	PAN , 64
-	.byte	VOL , 81
-	.byte	N04, Fn3, 112
+
+mus_ever_grande_2: @ 0x0889FA31
+	.byte	KEYSH, 0
+	.byte	VOICE, 24
+	.byte	LFOS, 44
+	.byte	PAN, 64
+	.byte	VOL, 81
+	.byte	N04, Fn3, v112
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
@@ -450,7 +449,7 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	W04
 	.byte	Cs4
 	.byte	W04
-	.byte	TIE , 74
+	.byte	TIE, Dn4
 	.byte	W96
 	.byte	W40
 	.byte	EOT
@@ -472,7 +471,8 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	W48
 	.byte	Cn4
 	.byte	W48
-	.byte	N16, Dn4, 112
+mus_ever_grande_2_B1:
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Ds4
 	.byte	W08
@@ -484,12 +484,13 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	W08
 	.byte	Dn4
 	.byte	W16
-	.byte	TIE , 72
+	.byte	TIE, Cn4
 	.byte	W08
 	.byte	PEND
 	.byte	W96
 	.byte	EOT
-	.byte	N16, Dn4, 112
+mus_ever_grande_2_000:
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Ds4
 	.byte	W08
@@ -504,7 +505,8 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	Dn4
 	.byte	W08
 	.byte	PEND
-	.byte	N16, Cn4, 112
+mus_ever_grande_2_001:
+	.byte	N16, Cn4, v112
 	.byte	W16
 	.byte	N04, Dn4
 	.byte	W04
@@ -517,7 +519,8 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	Dn4
 	.byte	W24
 	.byte	PEND
-	.byte	N48, As3, 112
+mus_ever_grande_2_002:
+	.byte	N48, As3, v112
 	.byte	W48
 	.byte	N24, Cn4
 	.byte	W24
@@ -548,21 +551,17 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	W16
 	.byte	N56, Cn4
 	.byte	W56
-	.byte	PATT , 99, 250
-	.byte	W09
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_ever_grande_2_B1
 	.byte	W96
-	.byte	EOT , 72
-	.byte	PATT , 121, 250
-	.byte	W09
-	.byte	GsM2
-	.byte	PATT , 141, 250
-	.byte	W09
-	.byte	GsM2
-	.byte	PATT , 158, 250
-	.byte	W09
-	.byte	GsM2
-	.byte	N24, Dn4, 112
+	.byte	EOT, Cn4
+	.byte	PATT
+	.4byte	mus_ever_grande_2_000
+	.byte	PATT
+	.4byte	mus_ever_grande_2_001
+	.byte	PATT
+	.4byte	mus_ever_grande_2_002
+	.byte	N24, Dn4, v112
 	.byte	W24
 	.byte	N04, Fn4
 	.byte	W16
@@ -725,100 +724,100 @@ sSong422_Part1: @ 0x0889FA31
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	TIE , 80
+	.byte	TIE, Gs4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 99, 250
-	.byte	W09
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_2_B1
 	.byte	FINE
-	.globl sSong422_Part2
-sSong422_Part2: @ 0x0889FBC2
-	.byte	KEYSH , 0
-	.byte	VOICE , 35
-	.byte	BENDR , 12
-	.byte	LFOS , 44
-	.byte	VOL , 86
-	.byte	PAN , 64
+
+mus_ever_grande_3: @ 0x0889FBC2
+	.byte	KEYSH, 0
+	.byte	VOICE, 35
+	.byte	BENDR, 12
+	.byte	LFOS, 44
+	.byte	VOL, 86
+	.byte	PAN, 64
 	.byte	W24
-	.byte	N04, Cn1, 96
+	.byte	N04, Cn1, v096
 	.byte	W16
-	.byte	Cn1, 88
+	.byte	Cn1, v088
 	.byte	W08
-	.byte	Cn2, 112
+	.byte	Cn2, v112
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 96
+	.byte	Cn1, v096
 	.byte	W16
-	.byte	Cn1, 88
+	.byte	Cn1, v088
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W08
 	.byte	Gn1
 	.byte	W08
-	.byte	Cn2, 84
+	.byte	Cn2, v084
 	.byte	W08
-	.byte	Cn1, 96
+	.byte	Cn1, v096
 	.byte	W16
-	.byte	Cn1, 88
+	.byte	Cn1, v088
 	.byte	W08
-	.byte	Cn2, 112
+	.byte	Cn2, v112
 	.byte	W16
-	.byte	Cn1, 84
+	.byte	Cn1, v084
 	.byte	W08
-	.byte	Cn1, 96
+	.byte	Cn1, v096
 	.byte	W16
-	.byte	Cn1, 88
+	.byte	Cn1, v088
 	.byte	W08
-	.byte	Cn1, 112
+	.byte	Cn1, v112
 	.byte	W08
 	.byte	Dn1
 	.byte	W08
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W08
-	.byte	Fn1, 96
+	.byte	Fn1, v096
 	.byte	W08
-	.byte	Fn2, 112
+	.byte	Fn2, v112
 	.byte	W08
-	.byte	Fn1, 88
+	.byte	Fn1, v088
 	.byte	W08
-	.byte	N16, Fn2, 112
+	.byte	N16, Fn2, v112
 	.byte	W16
-	.byte	N04, Fn1, 84
+	.byte	N04, Fn1, v084
 	.byte	W08
-	.byte	N12, Fn1, 96
+	.byte	N12, Fn1, v096
 	.byte	W16
-	.byte	N04, Fn1, 88
+	.byte	N04, Fn1, v088
 	.byte	W08
-	.byte	Fn1, 112
+	.byte	Fn1, v112
 	.byte	W08
 	.byte	Cn2
 	.byte	W08
-	.byte	Fn2, 84
+	.byte	Fn2, v084
 	.byte	W08
-	.byte	Fn1, 96
+	.byte	Fn1, v096
 	.byte	W08
-	.byte	Fn2, 112
+	.byte	Fn2, v112
 	.byte	W08
-	.byte	Fn1, 88
+	.byte	Fn1, v088
 	.byte	W08
-	.byte	N16, Fn2, 112
+	.byte	N16, Fn2, v112
 	.byte	W16
-	.byte	N04, Fn1, 84
+	.byte	N04, Fn1, v084
 	.byte	W08
-	.byte	Fn1, 96
+	.byte	Fn1, v096
 	.byte	W16
-	.byte	Fn1, 88
+	.byte	Fn1, v088
 	.byte	W08
-	.byte	Fn1, 112
+	.byte	Fn1, v112
 	.byte	W08
 	.byte	Gn1
 	.byte	W08
-	.byte	An1, 84
+	.byte	An1, v084
 	.byte	W08
-	.byte	N04, As1, 112
+mus_ever_grande_3_B1:
+	.byte	N04, As1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -836,7 +835,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W16
 	.byte	N04
 	.byte	W08
-	.byte	N04, An1, 112
+mus_ever_grande_3_000:
+	.byte	N04, An1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -857,7 +857,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	An1
 	.byte	W08
 	.byte	PEND
-	.byte	N04, Gs1, 112
+mus_ever_grande_3_001:
+	.byte	N04, Gs1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -876,7 +877,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	N04, Gn1, 112
+mus_ever_grande_3_002:
+	.byte	N04, Gn1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -897,7 +899,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	Gn1
 	.byte	W08
 	.byte	PEND
-	.byte	N04, Fs1, 112
+mus_ever_grande_3_003:
+	.byte	N04, Fs1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -916,7 +919,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	N04, Fn1, 112
+mus_ever_grande_3_004:
+	.byte	N04, Fn1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -935,7 +939,8 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	N04, En1, 112
+mus_ever_grande_3_005:
+	.byte	N04, En1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -996,16 +1001,13 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W08
 	.byte	As1
 	.byte	W08
-	.byte	PATT , 88, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	PATT , 111, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	PATT , 132, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	N04, Fs1, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_3_000
+	.byte	PATT
+	.4byte	mus_ever_grande_3_001
+	.byte	PATT
+	.4byte	mus_ever_grande_3_002
+	.byte	N04, Fs1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1025,13 +1027,11 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W08
 	.byte	Fs1
 	.byte	W08
-	.byte	PATT , 176, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	PATT , 197, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	N04, Ds1, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_3_004
+	.byte	PATT
+	.4byte	mus_ever_grande_3_005
+	.byte	N04, Ds1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1051,10 +1051,9 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W08
 	.byte	Fn2
 	.byte	W08
-	.byte	PATT , 155, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	N04, Fs1, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_3_003
+	.byte	N04, Fs1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1074,10 +1073,9 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W08
 	.byte	Fs1
 	.byte	W08
-	.byte	PATT , 176, 252
-	.byte	W09
-	.byte	GsM2
-	.byte	N04, Fn1, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_3_004
+	.byte	N04, Fn1, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1335,26 +1333,26 @@ sSong422_Part2: @ 0x0889FBC2
 	.byte	W08
 	.byte	Cn2
 	.byte	W08
-	.byte	GOTO , 68, 252
-	.byte	W09
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_3_B1
 	.byte	FINE
-	.globl sSong422_Part3
-sSong422_Part3: @ 0x0889FE75
-	.byte	KEYSH , 0
-	.byte	VOICE , 14
-	.byte	LFOS , 44
-	.byte	PAN , 44
-	.byte	VOL , 68
+
+mus_ever_grande_4: @ 0x0889FE75
+	.byte	KEYSH, 0
+	.byte	VOICE, 14
+	.byte	LFOS, 44
+	.byte	PAN, 44
+	.byte	VOL, 68
 	.byte	W24
 	.byte	W96
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOL , 68
+mus_ever_grande_4_B1:
+	.byte	VOL, 68
 	.byte	W96
 	.byte	W24
-	.byte	N24, Fn3, 112
+	.byte	N24, Fn3, v112
 	.byte	W24
 	.byte	An3
 	.byte	W24
@@ -1370,13 +1368,13 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W24
 	.byte	N16, Cn4
 	.byte	W16
-	.byte	N24, Gn4, 108
+	.byte	N24, Gn4, v108
 	.byte	W24
-	.byte	N06, Cn4, 80
+	.byte	N06, Cn4, v080
 	.byte	W08
-	.byte	N24, Ds4, 104
+	.byte	N24, Ds4, v104
 	.byte	W24
-	.byte	As3, 112
+	.byte	As3, v112
 	.byte	W24
 	.byte	Fn4
 	.byte	W24
@@ -1384,7 +1382,7 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W24
 	.byte	N96, As4
 	.byte	W24
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	67
 	.byte	W03
@@ -1452,9 +1450,9 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W03
 	.byte	3
 	.byte	W04
-	.byte	VOICE , 56
+	.byte	VOICE, 56
 	.byte	W24
-	.byte	VOL , 68
+	.byte	VOL, 68
 	.byte	N08, An3
 	.byte	W08
 	.byte	Fn3
@@ -1469,13 +1467,13 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W08
 	.byte	N16, Fn4
 	.byte	W16
-	.byte	N04, En4, 80
+	.byte	N04, En4, v080
 	.byte	W04
-	.byte	Ds4, 76
+	.byte	Ds4, v076
 	.byte	W04
-	.byte	N96, Dn4, 112
+	.byte	N96, Dn4, v112
 	.byte	W24
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	64
 	.byte	W04
@@ -1575,28 +1573,28 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W16
 	.byte	N24, Gn4
 	.byte	W24
-	.byte	N08, Cn4, 88
+	.byte	N08, Cn4, v088
 	.byte	W08
-	.byte	N16, Fs4, 112
+	.byte	N16, Fs4, v112
 	.byte	W16
-	.byte	N04, Fn4, 64
+	.byte	N04, Fn4, v064
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	N24, Ds4, 112
+	.byte	N24, Ds4, v112
 	.byte	W24
 	.byte	N16, Fn4
 	.byte	W16
-	.byte	N04, Ds4, 72
+	.byte	N04, Ds4, v072
 	.byte	W04
-	.byte	Dn4, 64
+	.byte	Dn4, v064
 	.byte	W04
-	.byte	N24, Cn4, 112
+	.byte	N24, Cn4, v112
 	.byte	W24
 	.byte	W96
 	.byte	W96
 	.byte	W96
-	.byte	VOICE , 14
+	.byte	VOICE, 14
 	.byte	N24, Gs4
 	.byte	W24
 	.byte	Fs4
@@ -1616,7 +1614,8 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W24
 	.byte	Ds4
 	.byte	W24
-	.byte	N48, Fn4, 112
+mus_ever_grande_4_000:
+	.byte	N48, Fn4, v112
 	.byte	W48
 	.byte	Cs4
 	.byte	W48
@@ -1640,12 +1639,11 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W08
 	.byte	Cs4
 	.byte	W08
-	.byte	PATT , 194, 255
-	.byte	W09
-	.byte	GsM2
-	.byte	N48, Cs5, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_4_000
+	.byte	N48, Cs5, v112
 	.byte	W12
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	65
 	.byte	W03
@@ -1680,7 +1678,7 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	68
 	.byte	N48, Cn5
 	.byte	W12
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	65
 	.byte	W03
@@ -1715,7 +1713,7 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	68
 	.byte	N48, As4
 	.byte	W12
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	65
 	.byte	W03
@@ -1750,7 +1748,7 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	68
 	.byte	N48, Cn5
 	.byte	W12
-	.byte	VOL , 67
+	.byte	VOL, 67
 	.byte	W01
 	.byte	65
 	.byte	W03
@@ -1782,34 +1780,34 @@ sSong422_Part3: @ 0x0889FE75
 	.byte	W01
 	.byte	31
 	.byte	W03
-	.byte	GOTO , 132, 254
-	.byte	W09
-	.byte	8
-	.byte	VOL , 68
+	.byte	GOTO
+	.4byte	mus_ever_grande_4_B1
+	.byte	VOL, 68
 	.byte	FINE
-	.globl sSong422_Part4
-sSong422_Part4: @ 0x088A0080
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	PAN , 1
-	.byte	VOL , 37
+
+mus_ever_grande_5: @ 0x088A0080
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	PAN, 1
+	.byte	VOL, 37
 	.byte	W24
-	.byte	TIE , 63, 112
+	.byte	TIE, Ds3, v112
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	N48, Cn3, 112
+mus_ever_grande_5_000:
+	.byte	N48, Cn3, v112
 	.byte	W48
 	.byte	N48
 	.byte	W48
 	.byte	PEND
-	.byte	PATT , 150, 0
-	.byte	W10
-	.byte	GsM2
-	.byte	N16, Fn3, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_5_000
+mus_ever_grande_5_B1:
+	.byte	N16, Fn3, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1825,7 +1823,8 @@ sSong422_Part4: @ 0x088A0080
 	.byte	W08
 	.byte	W96
 	.byte	EOT
-	.byte	N16, Fn3, 112
+mus_ever_grande_5_001:
+	.byte	N16, Fn3, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -1840,7 +1839,8 @@ sSong422_Part4: @ 0x088A0080
 	.byte	N04
 	.byte	W08
 	.byte	PEND
-	.byte	N16, Fn3, 112
+mus_ever_grande_5_002:
+	.byte	N16, Fn3, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -1904,13 +1904,11 @@ sSong422_Part4: @ 0x088A0080
 	.byte	W08
 	.byte	Fn3
 	.byte	W08
-	.byte	PATT , 180, 0
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 197, 0
-	.byte	W10
-	.byte	GsM2
-	.byte	N48, Ds3, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_5_001
+	.byte	PATT
+	.4byte	mus_ever_grande_5_002
+	.byte	N48, Ds3, v112
 	.byte	W48
 	.byte	N24
 	.byte	W24
@@ -1938,7 +1936,8 @@ sSong422_Part4: @ 0x088A0080
 	.byte	W32
 	.byte	N24, Fn3
 	.byte	W24
-	.byte	N64, Fs3, 112
+mus_ever_grande_5_003:
+	.byte	N64, Fs3, v112
 	.byte	W64
 	.byte	N04
 	.byte	W24
@@ -1960,10 +1959,9 @@ sSong422_Part4: @ 0x088A0080
 	.byte	N56, Gs3
 	.byte	W56
 	.byte	W96
-	.byte	PATT , 60, 1
-	.byte	W10
-	.byte	GsM2
-	.byte	N24, Fs3, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_5_003
+	.byte	N24, Fs3, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -2038,21 +2036,20 @@ sSong422_Part4: @ 0x088A0080
 	.byte	W48
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 162, 0
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_5_B1
 	.byte	FINE
-	.globl sSong422_Part5
-sSong422_Part5: @ 0x088A01BD
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	PAN , 127
-	.byte	VOL , 37
+
+mus_ever_grande_6: @ 0x088A01BD
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	PAN, 127
+	.byte	VOL, 37
 	.byte	W24
-	.byte	TIE , 70, 112
+	.byte	TIE, As3, v112
 	.byte	W96
 	.byte	W96
 	.byte	EOT
@@ -2064,7 +2061,8 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	W48
 	.byte	An3
 	.byte	W48
-	.byte	N16, As3, 112
+mus_ever_grande_6_B1:
+	.byte	N16, As3, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -2076,11 +2074,12 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	W08
 	.byte	N04
 	.byte	W16
-	.byte	TIE , 69
+	.byte	TIE, An3
 	.byte	W08
 	.byte	W96
 	.byte	EOT
-	.byte	N16, Gs3, 112
+mus_ever_grande_6_000:
+	.byte	N16, Gs3, v112
 	.byte	W16
 	.byte	N04
 	.byte	W08
@@ -2158,10 +2157,9 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	W08
 	.byte	An3
 	.byte	W08
-	.byte	PATT , 239, 1
-	.byte	W10
-	.byte	GsM2
-	.byte	N16, Gn3, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_6_000
+	.byte	N16, Gn3, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -2197,7 +2195,8 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	W32
 	.byte	N24, An3
 	.byte	W24
-	.byte	N64, Cs4, 112
+mus_ever_grande_6_001:
+	.byte	N64, Cs4, v112
 	.byte	W64
 	.byte	N04
 	.byte	W24
@@ -2219,10 +2218,9 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	N56, Ds4
 	.byte	W56
 	.byte	W96
-	.byte	PATT , 126, 2
-	.byte	W10
-	.byte	GsM2
-	.byte	N24, Cs4, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_6_001
+	.byte	N24, Cs4, v112
 	.byte	W24
 	.byte	N24
 	.byte	W24
@@ -2296,235 +2294,204 @@ sSong422_Part5: @ 0x088A01BD
 	.byte	W08
 	.byte	N24
 	.byte	W24
-	.byte	TIE , 75
+	.byte	TIE, Ds4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 220, 1
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_6_B1
 	.byte	FINE
-	.globl sSong422_Part6
-sSong422_Part6: @ 0x088A0300
-	.byte	KEYSH , 0
-	.byte	VOICE , 127
-	.byte	PAN , 64
-	.byte	VOL , 54
+
+mus_ever_grande_7: @ 0x088A0300
+	.byte	KEYSH, 0
+	.byte	VOICE, 127
+	.byte	PAN, 64
+	.byte	VOL, 54
 	.byte	W24
-	.byte	N01, En5, 112
+mus_ever_grande_7_000:
+	.byte	N01, En5, v112
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	N01
 	.byte	W08
-	.byte	En5, 120
+	.byte	En5, v120
 	.byte	W08
-	.byte	En5, 96
+	.byte	En5, v096
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
-	.byte	En5, 112
+	.byte	En5, v112
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W04
-	.byte	En5, 72
+	.byte	En5, v072
 	.byte	W04
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
-	.byte	En5, 120
+	.byte	En5, v120
 	.byte	W08
-	.byte	En5, 96
+	.byte	En5, v096
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	PEND
-	.byte	N01, En5, 112
+mus_ever_grande_7_001:
+	.byte	N01, En5, v112
 	.byte	W08
-	.byte	En5, 64
-	.byte	W08
-	.byte	N01
-	.byte	W08
-	.byte	En5, 120
-	.byte	W08
-	.byte	En5, 96
-	.byte	W08
-	.byte	En5, 64
-	.byte	W08
-	.byte	En5, 112
-	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	N01
 	.byte	W08
-	.byte	En5, 120
+	.byte	En5, v120
 	.byte	W08
-	.byte	En5, 96
+	.byte	En5, v096
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
+	.byte	W08
+	.byte	En5, v112
+	.byte	W08
+	.byte	En5, v064
+	.byte	W08
+	.byte	N01
+	.byte	W08
+	.byte	En5, v120
+	.byte	W08
+	.byte	En5, v096
+	.byte	W08
+	.byte	En5, v064
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	N01, En5, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	N01, En5, v112
 	.byte	W08
-	.byte	En5, 64
-	.byte	W08
-	.byte	N01
-	.byte	W08
-	.byte	En5, 120
-	.byte	W08
-	.byte	En5, 96
-	.byte	W08
-	.byte	En5, 64
-	.byte	W08
-	.byte	En5, 112
-	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	N01
 	.byte	W08
-	.byte	En5, 120
+	.byte	En5, v120
 	.byte	W08
-	.byte	En5, 96
+	.byte	En5, v096
+	.byte	W08
+	.byte	En5, v064
+	.byte	W08
+	.byte	En5, v112
+	.byte	W08
+	.byte	En5, v064
+	.byte	W08
+	.byte	N01
+	.byte	W08
+	.byte	En5, v120
+	.byte	W08
+	.byte	En5, v096
 	.byte	W04
-	.byte	En5, 72
+	.byte	En5, v072
 	.byte	W04
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	N01, En5, 112
+mus_ever_grande_7_B1:
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	N01, En5, v112
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	N01
 	.byte	W08
-	.byte	En5, 120
+	.byte	En5, v120
 	.byte	W08
-	.byte	En5, 96
+	.byte	En5, v096
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
-	.byte	En5, 112
+	.byte	En5, v112
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
 	.byte	N01
 	.byte	W08
-	.byte	N03, En5, 120
+	.byte	N03, En5, v120
 	.byte	W08
-	.byte	N01, En5, 96
+	.byte	N01, En5, v096
 	.byte	W08
-	.byte	En5, 64
+	.byte	En5, v064
 	.byte	W08
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 9, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 49, 3
-	.byte	W10
-	.byte	GsM2
-	.byte	GOTO , 128, 3
-	.byte	W10
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	PATT
+	.4byte	mus_ever_grande_7_000
+	.byte	PATT
+	.4byte	mus_ever_grande_7_001
+	.byte	GOTO
+	.4byte	mus_ever_grande_7_B1
 	.byte	FINE
-	.globl sSong422_Part7
-sSong422_Part7: @ 0x088A0446
-	.byte	KEYSH , 0
-	.byte	VOICE , 83
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	PAN , 64
-	.byte	VOL , 45
+
+mus_ever_grande_8: @ 0x088A0446
+	.byte	KEYSH, 0
+	.byte	VOICE, 83
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	PAN, 64
+	.byte	VOL, 45
 	.byte	W24
-	.byte	BEND , 66
-	.byte	TIE , 74, 112
+	.byte	BEND, 66
+	.byte	TIE, Dn4, v112
 	.byte	W96
 	.byte	W40
 	.byte	EOT
@@ -2542,7 +2509,7 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W48
 	.byte	Bn3
 	.byte	W48
-	.byte	BEND , 64
+	.byte	BEND, 64
 	.byte	N48, Cn4
 	.byte	N08, Ds4
 	.byte	W08
@@ -2556,8 +2523,9 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W08
 	.byte	N08, Ds4
 	.byte	W08
-	.byte	BEND , 66
-	.byte	N16, Dn4, 112
+mus_ever_grande_8_B1:
+	.byte	BEND, 66
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Ds4
 	.byte	W08
@@ -2569,11 +2537,12 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W08
 	.byte	Dn4
 	.byte	W16
-	.byte	TIE , 72
+	.byte	TIE, Cn4
 	.byte	W08
 	.byte	W96
 	.byte	EOT
-	.byte	N16, Dn4, 112
+mus_ever_grande_8_000:
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Ds4
 	.byte	W08
@@ -2588,7 +2557,8 @@ sSong422_Part7: @ 0x088A0446
 	.byte	Dn4
 	.byte	W08
 	.byte	PEND
-	.byte	N16, Cn4, 112
+mus_ever_grande_8_001:
+	.byte	N16, Cn4, v112
 	.byte	W16
 	.byte	N04, Dn4
 	.byte	W04
@@ -2601,7 +2571,8 @@ sSong422_Part7: @ 0x088A0446
 	.byte	Dn4
 	.byte	W24
 	.byte	PEND
-	.byte	N48, As3, 112
+mus_ever_grande_8_002:
+	.byte	N48, As3, v112
 	.byte	W48
 	.byte	N24, Cn4
 	.byte	W24
@@ -2644,20 +2615,17 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W08
 	.byte	Dn4
 	.byte	W16
-	.byte	TIE , 72
+	.byte	TIE, Cn4
 	.byte	W08
 	.byte	W96
 	.byte	EOT
-	.byte	PATT , 155, 4
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 175, 4
-	.byte	W10
-	.byte	GsM2
-	.byte	PATT , 192, 4
-	.byte	W10
-	.byte	GsM2
-	.byte	N24, Dn4, 112
+	.byte	PATT
+	.4byte	mus_ever_grande_8_000
+	.byte	PATT
+	.4byte	mus_ever_grande_8_001
+	.byte	PATT
+	.4byte	mus_ever_grande_8_002
+	.byte	N24, Dn4, v112
 	.byte	W24
 	.byte	N04, Fn4
 	.byte	W16
@@ -2800,14 +2768,14 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W08
 	.byte	N24, Cs4
 	.byte	W24
-	.byte	TIE , 80
+	.byte	TIE, Gs4
 	.byte	W96
 	.byte	W96
 	.byte	EOT
-	.byte	GOTO , 132, 4
-	.byte	W10
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_ever_grande_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_ever_grande
 mus_ever_grande: @ 0x088A05DC

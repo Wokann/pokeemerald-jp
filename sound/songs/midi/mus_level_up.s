@@ -1,18 +1,17 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong367_Part0
-sSong367_Part0: @ 0x08879DD4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 87
-	.byte	VOICE , 46
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 90
-	.byte	PAN , 112
+	.section .rodata
+
+mus_level_up_1: @ 0x08879DD4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 87
+	.byte	VOICE, 46
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 90
+	.byte	PAN, 112
 	.byte	W08
-	.byte	N04, Bn3, 100
+	.byte	N04, Bn3, v100
 	.byte	W08
 	.byte	N04
 	.byte	W08
@@ -20,42 +19,42 @@ sSong367_Part0: @ 0x08879DD4
 	.byte	W08
 	.byte	N24, Gs4
 	.byte	W10
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W54
 	.byte	FINE
-	.globl sSong367_Part1
-sSong367_Part1: @ 0x08879DF3
-	.byte	KEYSH , 0
-	.byte	VOICE , 46
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 90
+
+mus_level_up_2: @ 0x08879DF3
+	.byte	KEYSH, 0
+	.byte	VOICE, 46
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 90
 	.byte	W08
-	.byte	PAN , 48
-	.byte	N04, En4, 100
+	.byte	PAN, 48
+	.byte	N04, En4, v100
 	.byte	W08
-	.byte	PAN , 80
+	.byte	PAN, 80
 	.byte	N04
 	.byte	W08
-	.byte	PAN , 48
+	.byte	PAN, 48
 	.byte	N04
 	.byte	W08
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	N24, Bn4
 	.byte	W10
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W54
 	.byte	FINE
-	.globl sSong367_Part2
-sSong367_Part2: @ 0x08879E16
-	.byte	KEYSH , 0
-	.byte	VOICE , 46
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 90
-	.byte	PAN , 16
+
+mus_level_up_3: @ 0x08879E16
+	.byte	KEYSH, 0
+	.byte	VOICE, 46
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 90
+	.byte	PAN, 16
 	.byte	W08
-	.byte	N04, Gs3, 68
+	.byte	N04, Gs3, v068
 	.byte	W08
 	.byte	N04
 	.byte	W08
@@ -63,34 +62,34 @@ sSong367_Part2: @ 0x08879E16
 	.byte	W08
 	.byte	N24, En4
 	.byte	W10
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W54
 	.byte	FINE
-	.globl sSong367_Part3
-sSong367_Part3: @ 0x08879E33
-	.byte	KEYSH , 0
-	.byte	VOICE , 84
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 90
+
+mus_level_up_4: @ 0x08879E33
+	.byte	KEYSH, 0
+	.byte	VOICE, 84
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 90
 	.byte	W08
-	.byte	N04, Bn3, 48
+	.byte	N04, Bn3, v048
 	.byte	W04
-	.byte	Bn3, 20
+	.byte	Bn3, v020
 	.byte	W04
-	.byte	Bn3, 48
+	.byte	Bn3, v048
 	.byte	W04
-	.byte	Bn3, 20
+	.byte	Bn3, v020
 	.byte	W04
-	.byte	Bn3, 48
+	.byte	Bn3, v048
 	.byte	W04
-	.byte	Bn3, 20
+	.byte	Bn3, v020
 	.byte	W04
-	.byte	N24, Gs4, 48
+	.byte	N24, Gs4, v048
 	.byte	W10
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W03
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W03
 	.byte	48
 	.byte	W03
@@ -102,31 +101,31 @@ sSong367_Part3: @ 0x08879E33
 	.byte	W36
 	.byte	W03
 	.byte	FINE
-	.globl sSong367_Part4
-sSong367_Part4: @ 0x08879E66
-	.byte	KEYSH , 0
-	.byte	VOICE , 85
-	.byte	XCMD , 8 , 8
-	.byte	9 , 8
-	.byte	VOL , 90
+
+mus_level_up_5: @ 0x08879E66
+	.byte	KEYSH, 0
+	.byte	VOICE, 85
+	.byte	XCMD, xIECV, 8
+	.byte	xIECL, 8
+	.byte	VOL, 90
 	.byte	W08
-	.byte	N04, En4, 48
+	.byte	N04, En4, v048
 	.byte	W04
-	.byte	En4, 20
+	.byte	En4, v020
 	.byte	W04
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W04
-	.byte	En4, 20
+	.byte	En4, v020
 	.byte	W04
-	.byte	En4, 48
+	.byte	En4, v048
 	.byte	W04
-	.byte	En4, 20
+	.byte	En4, v020
 	.byte	W04
-	.byte	N24, Bn4, 48
+	.byte	N24, Bn4, v048
 	.byte	W10
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W03
-	.byte	VOL , 71
+	.byte	VOL, 71
 	.byte	W03
 	.byte	48
 	.byte	W03
@@ -138,6 +137,7 @@ sSong367_Part4: @ 0x08879E66
 	.byte	W36
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_level_up
 mus_level_up: @ 0x08879E9C

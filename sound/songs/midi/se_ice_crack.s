@@ -1,37 +1,38 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong42_Part0
-sSong42_Part0: @ 0x08868C44
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 9
-	.byte	VOL , 100
-	.byte	BEND , 64
-	.byte	N01, Gn5, 88
+	.section .rodata
+
+se_ice_crack_1: @ 0x08868C44
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 9
+	.byte	VOL, 100
+	.byte	BEND, 64
+	.byte	N01, Gn5, v088
 	.byte	W01
 	.byte	N01
 	.byte	W02
-	.byte	Cn6, 72
+	.byte	Cn6, v072
 	.byte	W03
-	.byte	Cn6, 56
+	.byte	Cn6, v056
 	.byte	W03
 	.byte	FINE
-	.globl sSong42_Part1
-sSong42_Part1: @ 0x08868C5B
-	.byte	KEYSH , 0
-	.byte	VOICE , 122
-	.byte	VOL , 100
-	.byte	N01, Gn2, 112
+
+se_ice_crack_2: @ 0x08868C5B
+	.byte	KEYSH, 0
+	.byte	VOICE, 122
+	.byte	VOL, 100
+	.byte	N01, Gn2, v112
 	.byte	W02
-	.byte	VOICE , 123
+	.byte	VOICE, 123
 	.byte	W01
-	.byte	N01, Gs4, 96
+	.byte	N01, Gs4, v096
 	.byte	W03
-	.byte	Gs4, 112
+	.byte	Gs4, v112
 	.byte	W03
 	.byte	FINE
+
+	.align 2, 0
 	.globl se_ice_crack
 se_ice_crack: @ 0x08868C70
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

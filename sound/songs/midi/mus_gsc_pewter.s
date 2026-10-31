@@ -1,14 +1,13 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong357_Part0
-sSong357_Part0: @ 0x088731D0
-	.byte	KEYSH , 0
-	.byte	TEMPO , 64
-	.byte	VOICE , 1
-	.byte	VOL , 80
-	.byte	N06, En3, 112
+	.section .rodata
+
+mus_gsc_pewter_1: @ 0x088731D0
+	.byte	KEYSH, 0
+	.byte	TEMPO, 64
+	.byte	VOICE, 1
+	.byte	VOL, 80
+	.byte	N06, En3, v112
 	.byte	W24
 	.byte	N12
 	.byte	W36
@@ -35,7 +34,8 @@ sSong357_Part0: @ 0x088731D0
 	.byte	W24
 	.byte	N48
 	.byte	W72
-	.byte	N06, Gn3, 112
+mus_gsc_pewter_1_B1:
+	.byte	N06, Gn3, v112
 	.byte	W24
 	.byte	N12
 	.byte	W36
@@ -44,7 +44,8 @@ sSong357_Part0: @ 0x088731D0
 	.byte	N06
 	.byte	W12
 	.byte	PEND
-	.byte	N24, As3, 112
+mus_gsc_pewter_1_000:
+	.byte	N24, As3, v112
 	.byte	W36
 	.byte	N12, Gn3
 	.byte	W24
@@ -55,7 +56,8 @@ sSong357_Part0: @ 0x088731D0
 	.byte	As3
 	.byte	W12
 	.byte	PEND
-	.byte	N06, An3, 112
+mus_gsc_pewter_1_001:
+	.byte	N06, An3, v112
 	.byte	W24
 	.byte	N12, Fn3
 	.byte	W36
@@ -64,8 +66,9 @@ sSong357_Part0: @ 0x088731D0
 	.byte	Cn4
 	.byte	W12
 	.byte	PEND
+mus_gsc_pewter_1_002:
 	.byte	W12
-	.byte	N12, An3, 112
+	.byte	N12, An3, v112
 	.byte	W24
 	.byte	N06, Fn3
 	.byte	W12
@@ -74,7 +77,8 @@ sSong357_Part0: @ 0x088731D0
 	.byte	N06, An3
 	.byte	W12
 	.byte	PEND
-	.byte	N06, Cn4, 112
+mus_gsc_pewter_1_003:
+	.byte	N06, Cn4, v112
 	.byte	W24
 	.byte	N12
 	.byte	W36
@@ -85,15 +89,16 @@ sSong357_Part0: @ 0x088731D0
 	.byte	PEND
 	.byte	N24, Fn3
 	.byte	W36
-	.byte	N06, Bn3, 80
+	.byte	N06, Bn3, v080
 	.byte	W12
-	.byte	Dn4, 88
+	.byte	Dn4, v088
 	.byte	W12
 	.byte	N24, Cn4
 	.byte	W24
 	.byte	N06, Bn3
 	.byte	W12
-	.byte	N06, Gn3, 112
+mus_gsc_pewter_1_004:
+	.byte	N06, Gn3, v112
 	.byte	W24
 	.byte	N12, En3
 	.byte	W36
@@ -105,40 +110,35 @@ sSong357_Part0: @ 0x088731D0
 	.byte	W24
 	.byte	N48
 	.byte	W72
-	.byte	PATT , 248, 49
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 3, 50
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 18, 50
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 30, 50
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 44, 50
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, Fn3, 112
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_B1
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_002
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_003
+	.byte	N24, Fn3, v112
 	.byte	W36
-	.byte	N06, Bn3, 72
+	.byte	N06, Bn3, v072
 	.byte	W12
-	.byte	Dn4, 76
+	.byte	Dn4, v076
 	.byte	W12
-	.byte	N24, Cn4, 80
+	.byte	N24, Cn4, v080
 	.byte	W24
-	.byte	N06, Bn3, 112
+	.byte	N06, Bn3, v112
 	.byte	W12
-	.byte	PATT , 71, 50
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_004
 	.byte	W24
-	.byte	N48, Fn3, 112
+	.byte	N48, Fn3, v112
 	.byte	W48
 	.byte	N24, As3
 	.byte	W24
-	.byte	N12, An3, 112
+mus_gsc_pewter_1_005:
+	.byte	N12, An3, v112
 	.byte	W12
 	.byte	Cn3
 	.byte	W12
@@ -239,11 +239,10 @@ sSong357_Part0: @ 0x088731D0
 	.byte	W12
 	.byte	Gn3
 	.byte	W12
-	.byte	PATT , 144, 50
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_1_005
 	.byte	W12
-	.byte	N12, An3, 112
+	.byte	N12, An3, v112
 	.byte	W12
 	.byte	N06, Cn4
 	.byte	W12
@@ -312,16 +311,15 @@ sSong357_Part0: @ 0x088731D0
 	.byte	W48
 	.byte	N24, Gs3
 	.byte	W24
-	.byte	GOTO , 248, 49
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_gsc_pewter_1_B1
 	.byte	FINE
-	.globl sSong357_Part1
-sSong357_Part1: @ 0x08873371
-	.byte	KEYSH , 0
-	.byte	VOICE , 1
-	.byte	VOL , 80
-	.byte	N24, Cn2, 112
+
+mus_gsc_pewter_2: @ 0x08873371
+	.byte	KEYSH, 0
+	.byte	VOICE, 1
+	.byte	VOL, 80
+	.byte	N24, Cn2, v112
 	.byte	W36
 	.byte	N06, Gn2
 	.byte	W12
@@ -337,7 +335,8 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	N06, Gn2
 	.byte	W12
-	.byte	N24, Cn2, 112
+mus_gsc_pewter_2_000:
+	.byte	N24, Cn2, v112
 	.byte	W36
 	.byte	N06, Gn2
 	.byte	W12
@@ -349,14 +348,16 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	N48
 	.byte	W72
-	.byte	N24, Cn2, 112
+mus_gsc_pewter_2_B1:
+	.byte	N24, Cn2, v112
 	.byte	W36
 	.byte	N06, Gn2
 	.byte	W12
 	.byte	N24
 	.byte	W48
 	.byte	PEND
-	.byte	N24, Cs2, 112
+mus_gsc_pewter_2_001:
+	.byte	N24, Cs2, v112
 	.byte	W36
 	.byte	N06, Gn2
 	.byte	W12
@@ -367,14 +368,16 @@ sSong357_Part1: @ 0x08873371
 	.byte	N06, Gn2
 	.byte	W12
 	.byte	PEND
-	.byte	N24, Dn2, 112
+mus_gsc_pewter_2_002:
+	.byte	N24, Dn2, v112
 	.byte	W36
 	.byte	N06, An2
 	.byte	W12
 	.byte	N24
 	.byte	W48
 	.byte	PEND
-	.byte	N24, Dn2, 112
+mus_gsc_pewter_2_003:
+	.byte	N24, Dn2, v112
 	.byte	W36
 	.byte	N06, An2
 	.byte	W12
@@ -385,14 +388,16 @@ sSong357_Part1: @ 0x08873371
 	.byte	N06, An2
 	.byte	W12
 	.byte	PEND
-	.byte	N24, Fn2, 112
+mus_gsc_pewter_2_004:
+	.byte	N24, Fn2, v112
 	.byte	W36
 	.byte	N06, Cn3
 	.byte	W12
 	.byte	N24
 	.byte	W48
 	.byte	PEND
-	.byte	N24, Gn2, 112
+mus_gsc_pewter_2_005:
+	.byte	N24, Gn2, v112
 	.byte	W36
 	.byte	N06, Dn3
 	.byte	W12
@@ -403,39 +408,32 @@ sSong357_Part1: @ 0x08873371
 	.byte	N06, Dn3
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 141, 51
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_000
 	.byte	W24
-	.byte	N48, Dn2, 112
+	.byte	N48, Dn2, v112
 	.byte	W72
-	.byte	PATT , 157, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 167, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 183, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 193, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 209, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 219, 51
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 141, 51
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_B1
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_002
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_004
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_005
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_000
 	.byte	W24
-	.byte	N48, Dn2, 112
+	.byte	N48, Dn2, v112
 	.byte	W48
 	.byte	N24, En2
 	.byte	W24
-	.byte	N24, Fn2, 112
+mus_gsc_pewter_2_006:
+	.byte	N24, Fn2, v112
 	.byte	W36
 	.byte	N06, Cn3
 	.byte	W12
@@ -456,7 +454,8 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	N12, An2
 	.byte	W12
-	.byte	N24, En2, 112
+mus_gsc_pewter_2_007:
+	.byte	N24, En2, v112
 	.byte	W36
 	.byte	N06, Bn2
 	.byte	W12
@@ -476,7 +475,8 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	As2
 	.byte	W24
-	.byte	N24, Dn2, 112
+mus_gsc_pewter_2_008:
+	.byte	N24, Dn2, v112
 	.byte	W36
 	.byte	N06, An2
 	.byte	W12
@@ -522,10 +522,9 @@ sSong357_Part1: @ 0x08873371
 	.byte	W12
 	.byte	En2
 	.byte	W12
-	.byte	PATT , 32, 52
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, Fn2, 112
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_006
+	.byte	N24, Fn2, v112
 	.byte	W36
 	.byte	N06, An2
 	.byte	W12
@@ -535,11 +534,10 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	N12, Fn2
 	.byte	W12
-	.byte	PATT , 61, 52
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_007
 	.byte	W12
-	.byte	N12, En2, 112
+	.byte	N12, En2, v112
 	.byte	W24
 	.byte	Gn2
 	.byte	W24
@@ -547,10 +545,9 @@ sSong357_Part1: @ 0x08873371
 	.byte	W24
 	.byte	Cs2
 	.byte	W12
-	.byte	PATT , 86, 52
-	.byte	W07
-	.byte	GsM2
-	.byte	N24, Dn2, 112
+	.byte	PATT
+	.4byte	mus_gsc_pewter_2_008
+	.byte	N24, Dn2, v112
 	.byte	W36
 	.byte	N06, Gs2
 	.byte	W12
@@ -572,16 +569,15 @@ sSong357_Part1: @ 0x08873371
 	.byte	W48
 	.byte	N24, Gn1
 	.byte	W24
-	.byte	GOTO , 157, 51
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_gsc_pewter_2_B1
 	.byte	FINE
-	.globl sSong357_Part2
-sSong357_Part2: @ 0x088734DD
-	.byte	KEYSH , 0
-	.byte	VOICE , 1
-	.byte	VOL , 80
-	.byte	N06, Gn3, 112
+
+mus_gsc_pewter_3: @ 0x088734DD
+	.byte	KEYSH, 0
+	.byte	VOICE, 1
+	.byte	VOL, 80
+	.byte	N06, Gn3, v112
 	.byte	W24
 	.byte	N12
 	.byte	W36
@@ -605,23 +601,26 @@ sSong357_Part2: @ 0x088734DD
 	.byte	W24
 	.byte	N06, Cn4
 	.byte	W12
+mus_gsc_pewter_3_000:
 	.byte	W24
-	.byte	N48, Cn4, 112
+	.byte	N48, Cn4, v112
 	.byte	W48
 	.byte	N12, En4
 	.byte	W12
 	.byte	Fn4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Gn4, 112
+mus_gsc_pewter_3_B1:
+	.byte	N12, Gn4, v112
 	.byte	W24
 	.byte	Fn4
 	.byte	W24
 	.byte	En4
 	.byte	W48
 	.byte	PEND
+mus_gsc_pewter_3_001:
 	.byte	W12
-	.byte	N12, En4, 112
+	.byte	N12, En4, v112
 	.byte	W12
 	.byte	Fn4
 	.byte	W12
@@ -634,7 +633,8 @@ sSong357_Part2: @ 0x088734DD
 	.byte	En4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fn4, 112
+mus_gsc_pewter_3_002:
+	.byte	N12, Fn4, v112
 	.byte	W12
 	.byte	Dn4
 	.byte	W12
@@ -645,8 +645,9 @@ sSong357_Part2: @ 0x088734DD
 	.byte	Fn4
 	.byte	W12
 	.byte	PEND
+mus_gsc_pewter_3_003:
 	.byte	W12
-	.byte	N12, Cn4, 112
+	.byte	N12, Cn4, v112
 	.byte	W24
 	.byte	N06, An3
 	.byte	W12
@@ -657,15 +658,17 @@ sSong357_Part2: @ 0x088734DD
 	.byte	En4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fn4, 112
+mus_gsc_pewter_3_004:
+	.byte	N12, Fn4, v112
 	.byte	W24
 	.byte	En4
 	.byte	W24
 	.byte	Dn4
 	.byte	W48
 	.byte	PEND
+mus_gsc_pewter_3_005:
 	.byte	W12
-	.byte	N12, Dn4, 112
+	.byte	N12, Dn4, v112
 	.byte	W12
 	.byte	En4
 	.byte	W12
@@ -678,7 +681,8 @@ sSong357_Part2: @ 0x088734DD
 	.byte	Dn4
 	.byte	W12
 	.byte	PEND
-	.byte	N12, En4, 112
+mus_gsc_pewter_3_006:
+	.byte	N12, En4, v112
 	.byte	W12
 	.byte	Cn4
 	.byte	W12
@@ -689,32 +693,24 @@ sSong357_Part2: @ 0x088734DD
 	.byte	N06, Cn4
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 0, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 11, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 20, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 36, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 49, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 65, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 74, 53
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 90, 53
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_B1
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_002
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_004
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_005
+	.byte	PATT
+	.4byte	mus_gsc_pewter_3_006
 	.byte	W24
-	.byte	N48, Cn4, 112
+	.byte	N48, Cn4, v112
 	.byte	W48
 	.byte	N24, Dn4
 	.byte	W24
@@ -821,64 +817,66 @@ sSong357_Part2: @ 0x088734DD
 	.byte	W48
 	.byte	N24, Dn4
 	.byte	W24
-	.byte	GOTO , 11, 53
-	.byte	W07
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_gsc_pewter_3_B1
 	.byte	FINE
-	.globl sSong357_Part3
-sSong357_Part3: @ 0x0887361A
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	VOL , 80
-	.byte	N12, Fs2, 56
+
+mus_gsc_pewter_4: @ 0x0887361A
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	VOL, 80
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	N24, Fs2, 56
+	.byte	N24, Fs2, v056
 	.byte	W24
-	.byte	N12, En1, 84
+	.byte	N12, En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W12
-	.byte	As1, 84
+	.byte	As1, v084
 	.byte	W12
-	.byte	N12, Fs2, 56
+mus_gsc_pewter_4_000:
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	N24, En1, 84
+	.byte	N24, En1, v084
 	.byte	W24
-	.byte	N12, Fs2, 56
+	.byte	N12, Fs2, v056
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W12
-	.byte	As1, 84
+	.byte	As1, v084
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fs2, 56
+mus_gsc_pewter_4_001:
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	N24, Fs2, 56
+	.byte	N24, Fs2, v056
 	.byte	W24
-	.byte	N12, En1, 84
+	.byte	N12, En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W12
-	.byte	As1, 84
+	.byte	As1, v084
 	.byte	W12
 	.byte	PEND
-	.byte	N12, Fs2, 56
+mus_gsc_pewter_4_002:
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	N24, As1, 84
+	.byte	N24, As1, v084
 	.byte	W24
 	.byte	N12, En1
 	.byte	W12
@@ -889,77 +887,65 @@ sSong357_Part3: @ 0x0887361A
 	.byte	N12
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 103, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Fs2, 56
+mus_gsc_pewter_4_B1:
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_002
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W24
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W12
-	.byte	As1, 84
+	.byte	As1, v084
 	.byte	W12
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 79, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 55, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Fs2, 56
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_001
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_000
+	.byte	N12, Fs2, v056
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
-	.byte	N18, Fs2, 56
+	.byte	N18, Fs2, v056
 	.byte	W24
-	.byte	N12, En1, 84
+	.byte	N12, En1, v084
 	.byte	W12
-	.byte	Fs2, 56
+	.byte	Fs2, v056
 	.byte	W12
-	.byte	As1, 84
+	.byte	As1, v084
 	.byte	W12
-	.byte	PATT , 103, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 84
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_002
+mus_gsc_pewter_4_003:
+	.byte	N12, Cn1, v084
 	.byte	W12
 	.byte	As1
 	.byte	W12
@@ -974,7 +960,8 @@ sSong357_Part3: @ 0x0887361A
 	.byte	N24, En1
 	.byte	W24
 	.byte	PEND
-	.byte	N12, Cn1, 84
+mus_gsc_pewter_4_004:
+	.byte	N12, Cn1, v084
 	.byte	W12
 	.byte	As1
 	.byte	W12
@@ -991,10 +978,10 @@ sSong357_Part3: @ 0x0887361A
 	.byte	Cn1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 84
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+mus_gsc_pewter_4_005:
+	.byte	N12, Cn1, v084
 	.byte	W12
 	.byte	As1
 	.byte	W12
@@ -1004,32 +991,26 @@ sSong357_Part3: @ 0x0887361A
 	.byte	W12
 	.byte	N12
 	.byte	W12
-	.byte	En1, 72
+	.byte	En1, v072
 	.byte	W12
-	.byte	En1, 84
+	.byte	En1, v084
 	.byte	W12
 	.byte	As1
 	.byte	W12
 	.byte	PEND
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 255, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 255, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 255, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	N12, Cn1, 84
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_004
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_004
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_004
+	.byte	N12, Cn1, v084
 	.byte	W12
 	.byte	As1
 	.byte	W12
@@ -1043,25 +1024,20 @@ sSong357_Part3: @ 0x0887361A
 	.byte	W12
 	.byte	En1
 	.byte	W24
-	.byte	PATT , 23, 55
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 255, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 237, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	PATT , 255, 54
-	.byte	W07
-	.byte	GsM2
-	.byte	GOTO , 123, 54
-	.byte	W07
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_005
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_004
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_003
+	.byte	PATT
+	.4byte	mus_gsc_pewter_4_004
+	.byte	GOTO
+	.4byte	mus_gsc_pewter_4_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_gsc_pewter
 mus_gsc_pewter: @ 0x0887377C

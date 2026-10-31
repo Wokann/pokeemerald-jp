@@ -1,74 +1,73 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong157_Part0
-sSong157_Part0: @ 0x0886B58C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 110
-	.byte	VOICE , 2
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 40
-	.byte	BEND , 32
-	.byte	N10, An1, 127
+	.section .rodata
+
+se_m_wing_attack_1: @ 0x0886B58C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 110
+	.byte	VOICE, 2
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 40
+	.byte	BEND, 32
+	.byte	N10, An1, v127
 	.byte	W01
-	.byte	VOL , 52
-	.byte	PAN , 74
-	.byte	BEND , 48
+	.byte	VOL, 52
+	.byte	PAN, 74
+	.byte	BEND, 48
 	.byte	W01
-	.byte	VOL , 68
-	.byte	PAN , 64
-	.byte	BEND , 64
+	.byte	VOL, 68
+	.byte	PAN, 64
+	.byte	BEND, 64
 	.byte	W01
-	.byte	VOL , 82
-	.byte	PAN , 55
-	.byte	BEND , 72
+	.byte	VOL, 82
+	.byte	PAN, 55
+	.byte	BEND, 72
 	.byte	W01
-	.byte	VOL , 105
-	.byte	PAN , 64
-	.byte	BEND , 83
+	.byte	VOL, 105
+	.byte	PAN, 64
+	.byte	BEND, 83
 	.byte	W02
-	.byte	PAN , 74
-	.byte	BEND , 92
+	.byte	PAN, 74
+	.byte	BEND, 92
 	.byte	W01
-	.byte	PAN , 64
-	.byte	BEND , 102
+	.byte	PAN, 64
+	.byte	BEND, 102
 	.byte	W01
-	.byte	PAN , 55
-	.byte	BEND , 113
+	.byte	PAN, 55
+	.byte	BEND, 113
 	.byte	W01
-	.byte	PAN , 64
-	.byte	BEND , 127
+	.byte	PAN, 64
+	.byte	BEND, 127
 	.byte	W05
-	.byte	VOL , 40
-	.byte	BEND , 65
+	.byte	VOL, 40
+	.byte	BEND, 65
 	.byte	N06
 	.byte	W01
-	.byte	VOL , 52
-	.byte	PAN , 74
-	.byte	BEND , 102
+	.byte	VOL, 52
+	.byte	PAN, 74
+	.byte	BEND, 102
 	.byte	W01
-	.byte	VOL , 79
-	.byte	PAN , 64
-	.byte	BEND , 112
+	.byte	VOL, 79
+	.byte	PAN, 64
+	.byte	BEND, 112
 	.byte	W02
-	.byte	VOL , 105
-	.byte	PAN , 55
-	.byte	BEND , 127
+	.byte	VOL, 105
+	.byte	PAN, 55
+	.byte	BEND, 127
 	.byte	W01
-	.byte	PAN , 64
+	.byte	PAN, 64
 	.byte	W05
 	.byte	FINE
-	.globl sSong157_Part1
-sSong157_Part1: @ 0x0886B5ED
-	.byte	KEYSH , 0
-	.byte	VOICE , 27
-	.byte	PAN , 64
-	.byte	VOL , 52
-	.byte	N10, Gn2, 40
+
+se_m_wing_attack_2: @ 0x0886B5ED
+	.byte	KEYSH, 0
+	.byte	VOICE, 27
+	.byte	PAN, 64
+	.byte	VOL, 52
+	.byte	N10, Gn2, v040
 	.byte	W01
-	.byte	VOL , 69
+	.byte	VOL, 69
 	.byte	W01
 	.byte	83
 	.byte	W01
@@ -82,17 +81,18 @@ sSong157_Part1: @ 0x0886B5ED
 	.byte	W01
 	.byte	12
 	.byte	W06
-	.byte	VOICE , 25
-	.byte	VOL , 52
+	.byte	VOICE, 25
+	.byte	VOL, 52
 	.byte	N06, Gs4
 	.byte	W01
-	.byte	VOL , 81
+	.byte	VOL, 81
 	.byte	W01
 	.byte	105
 	.byte	W03
 	.byte	52
 	.byte	W05
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_wing_attack
 se_m_wing_attack: @ 0x0886B618

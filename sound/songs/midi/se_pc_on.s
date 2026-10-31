@@ -1,17 +1,16 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong4_Part0
-sSong4_Part0: @ 0x0886845C
-	.byte	KEYSH , 0
-	.byte	TEMPO , 72
-	.byte	VOICE , 4
-	.byte	XCMD , 8 , 10
-	.byte	9 , 8
-	.byte	VOL , 100
-	.byte	BEND , 53
-	.byte	N12, Cn6, 112
+	.section .rodata
+
+se_pc_on_1: @ 0x0886845C
+	.byte	KEYSH, 0
+	.byte	TEMPO, 72
+	.byte	VOICE, 4
+	.byte	XCMD, xIECV, 10
+	.byte	xIECL, 8
+	.byte	VOL, 100
+	.byte	BEND, 53
+	.byte	N12, Cn6, v112
 	.byte	W03
 	.byte	W03
 	.byte	W03
@@ -20,7 +19,7 @@ sSong4_Part0: @ 0x0886845C
 	.byte	W03
 	.byte	W03
 	.byte	W03
-	.byte	N04, Cn5, 80
+	.byte	N04, Cn5, v080
 	.byte	W03
 	.byte	W01
 	.byte	Cn4
@@ -38,16 +37,17 @@ sSong4_Part0: @ 0x0886845C
 	.byte	Cn4
 	.byte	W01
 	.byte	W03
-	.byte	Cn6, 100
+	.byte	Cn6, v100
 	.byte	W03
 	.byte	W01
-	.byte	Cn4, 80
+	.byte	Cn4, v080
 	.byte	W02
 	.byte	W03
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_pc_on
 se_pc_on: @ 0x08868494
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb
 	.4byte voicegroup_rs_sfx_1  @ tone
-	.4byte sSong4_Part0  @ parts
+	.4byte se_pc_on_1  @ parts

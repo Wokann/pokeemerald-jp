@@ -1,191 +1,155 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong445_Part0
-sSong445_Part0: @ 0x088B1A48
-	.byte	KEYSH , 0
-	.byte	TEMPO , 68
-	.byte	VOICE , 127
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 47
+	.section .rodata
+
+mus_sootopolis_1: @ 0x088B1A48
+	.byte	KEYSH, 0
+	.byte	TEMPO, 68
+	.byte	VOICE, 127
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 47
 	.byte	W12
-	.byte	N02, Gn5, 112
+mus_sootopolis_1_B1:
+	.byte	N02, Gn5, v112
 	.byte	W16
-	.byte	Gn5, 72
+	.byte	Gn5, v072
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W24
 	.byte	N02
 	.byte	W24
 	.byte	PEND
-	.byte	N02, Gn5, 112
+mus_sootopolis_1_000:
+	.byte	N02, Gn5, v112
 	.byte	W16
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W04
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W04
 	.byte	N02
 	.byte	W08
-	.byte	Gn5, 96
+	.byte	Gn5, v096
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W08
-	.byte	Gn5, 72
+	.byte	Gn5, v072
 	.byte	W08
-	.byte	Gn5, 84
+	.byte	Gn5, v084
 	.byte	W08
 	.byte	PEND
-	.byte	N02, Gn5, 112
+mus_sootopolis_1_001:
+	.byte	N02, Gn5, v112
 	.byte	W16
-	.byte	Gn5, 72
+	.byte	Gn5, v072
 	.byte	W08
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W16
-	.byte	Gn5, 64
+	.byte	Gn5, v064
 	.byte	W24
-	.byte	Gn5, 60
+	.byte	Gn5, v060
 	.byte	W08
 	.byte	PEND
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 128, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 87, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 100, 26
-	.byte	W11
-	.byte	GsM2
-	.byte	GOTO , 87, 26
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_001
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	PATT
+	.4byte	mus_sootopolis_1_000
+	.byte	GOTO
+	.4byte	mus_sootopolis_1_B1
 	.byte	FINE
-	.globl sSong445_Part1
-sSong445_Part1: @ 0x088B1B55
-	.byte	KEYSH , 0
-	.byte	VOICE , 73
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 45
+
+mus_sootopolis_2: @ 0x088B1B55
+	.byte	KEYSH, 0
+	.byte	VOICE, 73
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 45
 	.byte	W02
-	.byte	N04, Fs4, 112
+	.byte	N04, Fs4, v112
 	.byte	W04
 	.byte	Gs4
 	.byte	W02
 	.byte	As4
 	.byte	W04
-	.byte	VOICE , 73
-	.byte	N48, Bn4, 112
+mus_sootopolis_2_B1:
+	.byte	VOICE, 73
+	.byte	N48, Bn4, v112
 	.byte	W48
 	.byte	N08, Fs4
 	.byte	W08
@@ -199,13 +163,14 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W02
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	N60, Gs4, 112
+mus_sootopolis_2_000:
+	.byte	N60, Gs4, v112
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W12
-	.byte	VOL , 44
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -217,8 +182,8 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	9
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, En4
 	.byte	W04
 	.byte	Fs4
@@ -228,8 +193,8 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	PEND
 	.byte	N48, An4
 	.byte	W24
-	.byte	MOD , 7
-	.byte	VOL , 44
+	.byte	MOD, 7
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -241,42 +206,42 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	9
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, Bn4
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W12
-	.byte	An4, 112
+	.byte	An4, v112
 	.byte	W08
 	.byte	N16
 	.byte	W16
-	.byte	N04, An4, 32
+	.byte	N04, An4, v032
 	.byte	W08
-	.byte	Dn4, 112
+	.byte	Dn4, v112
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	Gs4, 112
+	.byte	Gs4, v112
 	.byte	W04
-	.byte	Gs4, 32
+	.byte	Gs4, v032
 	.byte	W04
-	.byte	N08, Fs4, 112
+	.byte	N08, Fs4, v112
 	.byte	W08
 	.byte	N16, Gs4
 	.byte	W16
 	.byte	N04, Dn4
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	N40, Bn4, 112
+	.byte	N40, Bn4, v112
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W16
 	.byte	0
 	.byte	N08, As4
 	.byte	W08
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N08, Fs4
 	.byte	W08
 	.byte	N02, Bn4
@@ -289,15 +254,14 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W02
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	PATT , 130, 27
-	.byte	W11
-	.byte	GsM2
-	.byte	N48, An4, 112
+	.byte	PATT
+	.4byte	mus_sootopolis_2_000
+	.byte	N48, An4, v112
 	.byte	W24
-	.byte	MOD , 7
-	.byte	VOL , 44
+	.byte	MOD, 7
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -309,40 +273,40 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	15
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, Bn4
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W12
-	.byte	An4, 112
+	.byte	An4, v112
 	.byte	W08
 	.byte	N16
 	.byte	W16
 	.byte	N04, Dn4
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	N24, Bn4, 112
+	.byte	N24, Bn4, v112
 	.byte	W24
-	.byte	VOICE , 58
-	.byte	VOL , 42
+	.byte	VOICE, 58
+	.byte	VOL, 42
 	.byte	N08, Fn3
 	.byte	W08
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	Dn4, 112
+	.byte	Dn4, v112
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	N02, Fn4, 112
+	.byte	N02, Fn4, v112
 	.byte	W02
 	.byte	N44, Fs4
 	.byte	W22
-	.byte	MOD , 6
-	.byte	VOL , 37
+	.byte	MOD, 6
+	.byte	VOL, 37
 	.byte	W04
 	.byte	34
 	.byte	W04
@@ -354,20 +318,20 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	13
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 43
-	.byte	N02, Dn5, 72
+	.byte	MOD, 0
+	.byte	VOL, 43
+	.byte	N02, Dn5, v072
 	.byte	W02
-	.byte	N12, Cs5, 76
+	.byte	N12, Cs5, v076
 	.byte	W12
-	.byte	N02, Cn5, 64
+	.byte	N02, Cn5, v064
 	.byte	W02
-	.byte	N04, Bn4, 68
+	.byte	N04, Bn4, v068
 	.byte	W08
-	.byte	N48, Fs4, 112
+	.byte	N48, Fs4, v112
 	.byte	W24
-	.byte	MOD , 6
-	.byte	VOL , 37
+	.byte	MOD, 6
+	.byte	VOL, 37
 	.byte	W04
 	.byte	34
 	.byte	W04
@@ -379,73 +343,73 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	13
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 43
+	.byte	MOD, 0
+	.byte	VOL, 43
 	.byte	N04, Fs3
 	.byte	W04
-	.byte	Fs3, 32
+	.byte	Fs3, v032
 	.byte	W04
-	.byte	Bn3, 112
+	.byte	Bn3, v112
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	Dn4, 112
+	.byte	Dn4, v112
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	N40, Fs4, 112
+	.byte	N40, Fs4, v112
 	.byte	W24
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W16
 	.byte	0
 	.byte	N04, En4
 	.byte	W04
-	.byte	En4, 32
+	.byte	En4, v032
 	.byte	W04
-	.byte	N16, Ds4, 112
+	.byte	N16, Ds4, v112
 	.byte	W16
 	.byte	N04, Fs4
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N16, En4, 112
+	.byte	N16, En4, v112
 	.byte	W16
 	.byte	N04, Dn4
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	Gs3, 112
+	.byte	Gs3, v112
 	.byte	W04
-	.byte	Gs3, 32
+	.byte	Gs3, v032
 	.byte	W12
-	.byte	Bn3, 112
+	.byte	Bn3, v112
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	N16, En4, 112
+	.byte	N16, En4, v112
 	.byte	W16
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	N40, En4, 112
+	.byte	N40, En4, v112
 	.byte	W24
-	.byte	MOD , 5
-	.byte	VOL , 40
+	.byte	MOD, 5
+	.byte	VOL, 40
 	.byte	W04
 	.byte	33
 	.byte	W04
 	.byte	26
 	.byte	W08
-	.byte	MOD , 0
-	.byte	VOL , 44
+	.byte	MOD, 0
+	.byte	VOL, 44
 	.byte	N04, Fs4
 	.byte	W08
 	.byte	En4
 	.byte	W04
-	.byte	En4, 32
+	.byte	En4, v032
 	.byte	W12
-	.byte	N08, Bn3, 112
+	.byte	N08, Bn3, v112
 	.byte	W08
 	.byte	W08
 	.byte	N04, Dn4
@@ -458,64 +422,64 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W14
 	.byte	N04, Fs4
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N08, Bn4, 88
+	.byte	N08, Bn4, v088
 	.byte	W08
-	.byte	N02, As4, 84
+	.byte	N02, As4, v084
 	.byte	W02
-	.byte	An4, 80
+	.byte	An4, v080
 	.byte	W02
-	.byte	Gs4, 76
+	.byte	Gs4, v076
 	.byte	W02
 	.byte	Gn4
 	.byte	W02
-	.byte	N08, Fs4, 88
+	.byte	N08, Fs4, v088
 	.byte	W08
-	.byte	N40, Dn4, 112
+	.byte	N40, Dn4, v112
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W16
 	.byte	0
 	.byte	N04, En4
 	.byte	W04
-	.byte	En4, 32
+	.byte	En4, v032
 	.byte	W04
-	.byte	N16, Dn4, 112
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	N02, Cs4, 112
+	.byte	N02, Cs4, v112
 	.byte	W02
 	.byte	N22, Dn4
 	.byte	W22
 	.byte	N24, Cs4
 	.byte	W08
-	.byte	VOL , 40
+	.byte	VOL, 40
 	.byte	W04
-	.byte	MOD , 5
-	.byte	VOL , 37
+	.byte	MOD, 5
+	.byte	VOL, 37
 	.byte	W04
 	.byte	34
 	.byte	W04
 	.byte	29
 	.byte	W04
-	.byte	VOICE , 1
-	.byte	MOD , 0
-	.byte	VOL , 41
+	.byte	VOICE, 1
+	.byte	MOD, 0
+	.byte	VOL, 41
 	.byte	N12, As3
 	.byte	W12
-	.byte	VOL , 62
-	.byte	N04, Dn4, 80
+	.byte	VOL, 62
+	.byte	N04, Dn4, v080
 	.byte	W04
-	.byte	En4, 92
+	.byte	En4, v092
 	.byte	W04
-	.byte	Fn4, 96
+	.byte	Fn4, v096
 	.byte	W04
 	.byte	W02
-	.byte	N36, Fs4, 112
+	.byte	N36, Fs4, v112
 	.byte	W36
 	.byte	W02
 	.byte	N04, Bn3
@@ -599,24 +563,24 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W12
 	.byte	N04, Bn4
 	.byte	W02
-	.byte	VOICE , 17
+	.byte	VOICE, 17
 	.byte	W02
 	.byte	N04, An4
 	.byte	W04
 	.byte	Gn4
 	.byte	W04
-	.byte	VOL , 57
+	.byte	VOL, 57
 	.byte	N56, Fs4
 	.byte	W56
 	.byte	N04, Gn4
 	.byte	W04
-	.byte	Gn4, 32
+	.byte	Gn4, v032
 	.byte	W04
-	.byte	Fs4, 112
+	.byte	Fs4, v112
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N56, An4, 112
+	.byte	N56, An4, v112
 	.byte	W56
 	.byte	N04
 	.byte	W08
@@ -626,17 +590,17 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W48
 	.byte	N04
 	.byte	W04
-	.byte	Cn5, 32
+	.byte	Cn5, v032
 	.byte	W04
-	.byte	Bn4, 112
+	.byte	Bn4, v112
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W04
-	.byte	An4, 112
+	.byte	An4, v112
 	.byte	W04
-	.byte	An4, 32
+	.byte	An4, v032
 	.byte	W04
-	.byte	N16, Bn4, 112
+	.byte	N16, Bn4, v112
 	.byte	W16
 	.byte	N02, Ds4
 	.byte	W08
@@ -658,52 +622,52 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W56
 	.byte	N04, An4
 	.byte	W04
-	.byte	An4, 32
+	.byte	An4, v032
 	.byte	W04
-	.byte	Gn4, 112
+	.byte	Gn4, v112
 	.byte	W04
-	.byte	Gn4, 32
+	.byte	Gn4, v032
 	.byte	W04
-	.byte	Fs4, 112
+	.byte	Fs4, v112
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N48, Dn5, 112
+	.byte	N48, Dn5, v112
 	.byte	W48
 	.byte	N04, Dn4
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	Fs4, 112
+	.byte	Fs4, v112
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N48, En4, 112
+	.byte	N48, En4, v112
 	.byte	W48
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W12
-	.byte	Dn4, 112
+	.byte	Dn4, v112
 	.byte	W04
-	.byte	Dn4, 32
+	.byte	Dn4, v032
 	.byte	W04
-	.byte	N16, Cs4, 112
+	.byte	N16, Cs4, v112
 	.byte	W16
 	.byte	N04, En3
 	.byte	W04
-	.byte	En3, 32
+	.byte	En3, v032
 	.byte	W04
-	.byte	N16, Dn4, 112
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Fs3
 	.byte	W04
-	.byte	Fs3, 32
+	.byte	Fs3, v032
 	.byte	W04
-	.byte	N12, En4, 112
+	.byte	N12, En4, v112
 	.byte	W12
-	.byte	VOICE , 24
-	.byte	VOL , 59
+	.byte	VOICE, 24
+	.byte	VOL, 59
 	.byte	N04, Bn4
 	.byte	W04
 	.byte	An4
@@ -712,48 +676,48 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W04
 	.byte	N56, Fs4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W32
 	.byte	0
 	.byte	N04, Gn4
 	.byte	W04
-	.byte	Gn4, 32
+	.byte	Gn4, v032
 	.byte	W04
-	.byte	Fs4, 112
+	.byte	Fs4, v112
 	.byte	W04
-	.byte	Fs4, 32
+	.byte	Fs4, v032
 	.byte	W04
-	.byte	N56, An4, 112
+	.byte	N56, An4, v112
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W32
 	.byte	0
 	.byte	N04
 	.byte	W04
-	.byte	An4, 32
+	.byte	An4, v032
 	.byte	W04
-	.byte	Bn4, 112
+	.byte	Bn4, v112
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W04
-	.byte	N40, Cn5, 112
+	.byte	N40, Cn5, v112
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W24
 	.byte	0
 	.byte	N04
 	.byte	W04
-	.byte	Cn5, 32
+	.byte	Cn5, v032
 	.byte	W04
-	.byte	Dn5, 112
+	.byte	Dn5, v112
 	.byte	W04
-	.byte	Dn5, 32
+	.byte	Dn5, v032
 	.byte	W04
-	.byte	En5, 112
+	.byte	En5, v112
 	.byte	W04
-	.byte	En5, 32
+	.byte	En5, v032
 	.byte	W04
-	.byte	N24, Fs5, 112
+	.byte	N24, Fs5, v112
 	.byte	W24
 	.byte	En5
 	.byte	W24
@@ -761,112 +725,112 @@ sSong445_Part1: @ 0x088B1B55
 	.byte	W24
 	.byte	N40, Gn5
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W16
 	.byte	0
 	.byte	N04, An5
 	.byte	W04
-	.byte	An5, 32
+	.byte	An5, v032
 	.byte	W04
-	.byte	Gn5, 112
+	.byte	Gn5, v112
 	.byte	W04
-	.byte	Gn5, 32
+	.byte	Gn5, v032
 	.byte	W04
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W04
-	.byte	Fs5, 32
+	.byte	Fs5, v032
 	.byte	W04
-	.byte	En5, 112
+	.byte	En5, v112
 	.byte	W04
-	.byte	En5, 32
+	.byte	En5, v032
 	.byte	W04
-	.byte	Dn5, 112
+	.byte	Dn5, v112
 	.byte	W04
-	.byte	Dn5, 32
+	.byte	Dn5, v032
 	.byte	W04
-	.byte	N40, Fs5, 112
+	.byte	N40, Fs5, v112
 	.byte	W16
-	.byte	MOD , 5
+	.byte	MOD, 5
 	.byte	W24
 	.byte	0
 	.byte	N04, Dn5
 	.byte	W04
-	.byte	Dn5, 32
+	.byte	Dn5, v032
 	.byte	W12
-	.byte	Fs5, 112
+	.byte	Fs5, v112
 	.byte	W04
-	.byte	Fs5, 32
+	.byte	Fs5, v032
 	.byte	W04
-	.byte	N40, En5, 112
+	.byte	N40, En5, v112
 	.byte	W24
-	.byte	MOD , 6
+	.byte	MOD, 6
 	.byte	W16
 	.byte	0
 	.byte	N04, Bn4
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W04
-	.byte	En5, 112
+	.byte	En5, v112
 	.byte	W04
-	.byte	En5, 32
+	.byte	En5, v032
 	.byte	W12
-	.byte	Bn4, 112
+	.byte	Bn4, v112
 	.byte	W04
-	.byte	Bn4, 32
+	.byte	Bn4, v032
 	.byte	W04
-	.byte	N16, Cs4, 112
+	.byte	N16, Cs4, v112
 	.byte	W16
 	.byte	N04, An3
 	.byte	W04
-	.byte	An3, 32
+	.byte	An3, v032
 	.byte	W04
-	.byte	N16, Dn4, 112
+	.byte	N16, Dn4, v112
 	.byte	W16
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Bn3, 32
+	.byte	Bn3, v032
 	.byte	W04
-	.byte	N16, En4, 112
+	.byte	N16, En4, v112
 	.byte	W16
 	.byte	N04, Gs3
 	.byte	W04
-	.byte	Gs3, 32
+	.byte	Gs3, v032
 	.byte	W04
-	.byte	N16, Fs4, 112
+	.byte	N16, Fs4, v112
 	.byte	W16
 	.byte	N04, Cs4
 	.byte	W04
-	.byte	Cs4, 32
+	.byte	Cs4, v032
 	.byte	W04
-	.byte	N16, Gs4, 112
+	.byte	N16, Gs4, v112
 	.byte	W16
 	.byte	N04, Cs4
 	.byte	W04
-	.byte	Cs4, 32
+	.byte	Cs4, v032
 	.byte	W04
-	.byte	N16, As4, 112
+	.byte	N16, As4, v112
 	.byte	W16
 	.byte	N04, Cs4
 	.byte	W04
-	.byte	Cs4, 32
+	.byte	Cs4, v032
 	.byte	W04
-	.byte	GOTO , 106, 27
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_2_B1
 	.byte	FINE
-	.globl sSong445_Part2
-sSong445_Part2: @ 0x088B1F45
-	.byte	KEYSH , 0
-	.byte	VOICE , 126
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 46
+
+mus_sootopolis_3: @ 0x088B1F45
+	.byte	KEYSH, 0
+	.byte	VOICE, 126
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 46
 	.byte	W12
+mus_sootopolis_3_B1:
 	.byte	W72
 	.byte	W72
 	.byte	W48
-	.byte	N16, En5, 112
+	.byte	N16, En5, v112
 	.byte	W24
 	.byte	W72
 	.byte	W72
@@ -908,22 +872,22 @@ sSong445_Part2: @ 0x088B1F45
 	.byte	W72
 	.byte	W72
 	.byte	W72
-	.byte	GOTO , 82, 31
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_3_B1
 	.byte	FINE
-	.globl sSong445_Part3
-sSong445_Part3: @ 0x088B1F87
-	.byte	KEYSH , 0
-	.byte	VOICE , 80
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 0
-	.byte	VOL , 37
+
+mus_sootopolis_4: @ 0x088B1F87
+	.byte	KEYSH, 0
+	.byte	VOICE, 80
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 0
+	.byte	VOL, 37
 	.byte	W12
-	.byte	N02, Fs2, 112
+mus_sootopolis_4_B1:
+	.byte	N02, Fs2, v112
 	.byte	W16
 	.byte	N04, Dn3
 	.byte	W24
@@ -934,7 +898,8 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	N02, Fs2
 	.byte	W08
 	.byte	PEND
-	.byte	N02, Fs2, 112
+mus_sootopolis_4_000:
+	.byte	N02, Fs2, v112
 	.byte	W16
 	.byte	N02
 	.byte	W08
@@ -949,7 +914,8 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	Fs2
 	.byte	W08
 	.byte	PEND
-	.byte	N02, Fs2, 112
+mus_sootopolis_4_001:
+	.byte	N02, Fs2, v112
 	.byte	W16
 	.byte	N04, Fs3
 	.byte	W24
@@ -972,16 +938,13 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	W08
 	.byte	En3
 	.byte	W08
-	.byte	PATT , 153, 31
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 170, 31
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 189, 31
-	.byte	W11
-	.byte	GsM2
-	.byte	N02, Fs2, 112
+	.byte	PATT
+	.4byte	mus_sootopolis_4_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_4_000
+	.byte	PATT
+	.4byte	mus_sootopolis_4_001
+	.byte	N02, Fs2, v112
 	.byte	W16
 	.byte	N02
 	.byte	W08
@@ -1019,7 +982,8 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	W08
 	.byte	An2
 	.byte	W08
-	.byte	N16, Bn2, 112
+mus_sootopolis_4_002:
+	.byte	N16, Bn2, v112
 	.byte	W16
 	.byte	N02, Gs2
 	.byte	W08
@@ -1112,10 +1076,9 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	W08
 	.byte	Fs2
 	.byte	W08
-	.byte	PATT , 27, 32
-	.byte	W11
-	.byte	GsM2
-	.byte	N02, Gn2, 112
+	.byte	PATT
+	.4byte	mus_sootopolis_4_002
+	.byte	N02, Gn2, v112
 	.byte	W16
 	.byte	N04, Bn2
 	.byte	W24
@@ -1379,22 +1342,22 @@ sSong445_Part3: @ 0x088B1F87
 	.byte	W08
 	.byte	Cs3
 	.byte	W08
-	.byte	GOTO , 153, 31
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_4_B1
 	.byte	FINE
-	.globl sSong445_Part4
-sSong445_Part4: @ 0x088B21EF
-	.byte	KEYSH , 0
-	.byte	VOICE , 81
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 127
-	.byte	VOL , 37
+
+mus_sootopolis_5: @ 0x088B21EF
+	.byte	KEYSH, 0
+	.byte	VOICE, 81
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 127
+	.byte	VOL, 37
 	.byte	W12
-	.byte	N02, Bn2, 112
+mus_sootopolis_5_B1:
+	.byte	N02, Bn2, v112
 	.byte	W16
 	.byte	N04, Fs3
 	.byte	W24
@@ -1405,7 +1368,8 @@ sSong445_Part4: @ 0x088B21EF
 	.byte	N02, Bn2
 	.byte	W08
 	.byte	PEND
-	.byte	N02, Bn2, 112
+mus_sootopolis_5_000:
+	.byte	N02, Bn2, v112
 	.byte	W16
 	.byte	N02
 	.byte	W08
@@ -1420,7 +1384,8 @@ sSong445_Part4: @ 0x088B21EF
 	.byte	Cs3
 	.byte	W08
 	.byte	PEND
-	.byte	N02, Bn2, 112
+mus_sootopolis_5_001:
+	.byte	N02, Bn2, v112
 	.byte	W16
 	.byte	N04, An3
 	.byte	W24
@@ -1443,16 +1408,13 @@ sSong445_Part4: @ 0x088B21EF
 	.byte	W08
 	.byte	Gs3
 	.byte	W08
-	.byte	PATT , 1, 34
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 18, 34
-	.byte	W11
-	.byte	GsM2
-	.byte	PATT , 37, 34
-	.byte	W11
-	.byte	GsM2
-	.byte	N02, Bn2, 112
+	.byte	PATT
+	.4byte	mus_sootopolis_5_B1
+	.byte	PATT
+	.4byte	mus_sootopolis_5_000
+	.byte	PATT
+	.4byte	mus_sootopolis_5_001
+	.byte	N02, Bn2, v112
 	.byte	W16
 	.byte	N02
 	.byte	W08
@@ -1856,36 +1818,36 @@ sSong445_Part4: @ 0x088B21EF
 	.byte	W08
 	.byte	As3
 	.byte	W08
-	.byte	GOTO , 1, 34
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_5_B1
 	.byte	FINE
-	.globl sSong445_Part5
-sSong445_Part5: @ 0x088B2463
-	.byte	KEYSH , 0
-	.byte	VOICE , 0
-	.byte	PAN , 64
-	.byte	VOL , 59
+
+mus_sootopolis_6: @ 0x088B2463
+	.byte	KEYSH, 0
+	.byte	VOICE, 0
+	.byte	PAN, 64
+	.byte	VOL, 59
 	.byte	W12
+mus_sootopolis_6_B1:
 	.byte	W72
+mus_sootopolis_6_000:
 	.byte	W24
-	.byte	N04, Fs2, 112
+	.byte	N04, Fs2, v112
 	.byte	W04
-	.byte	Fs2, 60
+	.byte	Fs2, v060
 	.byte	W04
 	.byte	N04
 	.byte	W08
-	.byte	Fs2, 64
+	.byte	Fs2, v064
 	.byte	W08
-	.byte	Fs2, 112
+	.byte	Fs2, v112
 	.byte	W24
 	.byte	PEND
 	.byte	W72
 	.byte	W72
 	.byte	W72
-	.byte	PATT , 109, 36
-	.byte	W11
-	.byte	GsM2
+	.byte	PATT
+	.4byte	mus_sootopolis_6_000
 	.byte	W72
 	.byte	W72
 	.byte	W72
@@ -1921,27 +1883,27 @@ sSong445_Part5: @ 0x088B2463
 	.byte	W72
 	.byte	W72
 	.byte	W72
-	.byte	GOTO , 108, 36
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_6_B1
 	.byte	FINE
-	.globl sSong445_Part6
-sSong445_Part6: @ 0x088B24AF
-	.byte	KEYSH , 0
-	.byte	VOICE , 82
-	.byte	LFOS , 44
-	.byte	XCMD , 8 , 18
-	.byte	8 , 16
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 58
-	.byte	N04, Gs1, 112
+
+mus_sootopolis_7: @ 0x088B24AF
+	.byte	KEYSH, 0
+	.byte	VOICE, 82
+	.byte	LFOS, 44
+	.byte	XCMD, xIECV, 18
+	.byte	xIECV, 16
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 58
+	.byte	N04, Gs1, v112
 	.byte	W06
 	.byte	Bn1
 	.byte	W02
 	.byte	Cs2
 	.byte	W04
-	.byte	N16, Bn1, 112
+mus_sootopolis_7_B1:
+	.byte	N16, Bn1, v112
 	.byte	W16
 	.byte	N04, Bn2
 	.byte	W24
@@ -1963,7 +1925,8 @@ sSong445_Part6: @ 0x088B24AF
 	.byte	W08
 	.byte	As1
 	.byte	W08
-	.byte	N16, Bn1, 112
+mus_sootopolis_7_000:
+	.byte	N16, Bn1, v112
 	.byte	W16
 	.byte	N04, Cs3
 	.byte	W24
@@ -2004,10 +1967,9 @@ sSong445_Part6: @ 0x088B24AF
 	.byte	W08
 	.byte	As1
 	.byte	W08
-	.byte	PATT , 229, 36
-	.byte	W11
-	.byte	GsM2
-	.byte	N16, Bn1, 112
+	.byte	PATT
+	.4byte	mus_sootopolis_7_000
+	.byte	N16, Bn1, v112
 	.byte	W16
 	.byte	N02, Fs1
 	.byte	W08
@@ -2373,26 +2335,26 @@ sSong445_Part6: @ 0x088B24AF
 	.byte	W08
 	.byte	Cs1
 	.byte	W08
-	.byte	GOTO , 200, 36
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_7_B1
 	.byte	FINE
-	.globl sSong445_Part7
-sSong445_Part7: @ 0x088B271B
-	.byte	KEYSH , 0
-	.byte	VOICE , 73
-	.byte	LFOS , 44
-	.byte	BENDR , 12
-	.byte	VOL , 45
-	.byte	PAN , 45
-	.byte	N04, Bn3, 112
+
+mus_sootopolis_8: @ 0x088B271B
+	.byte	KEYSH, 0
+	.byte	VOICE, 73
+	.byte	LFOS, 44
+	.byte	BENDR, 12
+	.byte	VOL, 45
+	.byte	PAN, 45
+	.byte	N04, Bn3, v112
 	.byte	W04
 	.byte	Cn4
 	.byte	W04
 	.byte	Cs4
 	.byte	W04
-	.byte	VOICE , 73
-	.byte	N48, Dn4, 112
+mus_sootopolis_8_B1:
+	.byte	VOICE, 73
+	.byte	N48, Dn4, v112
 	.byte	W48
 	.byte	N10, Bn3
 	.byte	W16
@@ -2400,9 +2362,9 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W08
 	.byte	N60, En4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W12
-	.byte	VOL , 44
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -2414,8 +2376,8 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W04
 	.byte	9
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, As3
 	.byte	W04
 	.byte	Bn3
@@ -2424,8 +2386,8 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W04
 	.byte	N48, Cs4
 	.byte	W24
-	.byte	MOD , 7
-	.byte	VOL , 44
+	.byte	MOD, 7
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -2437,8 +2399,8 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W04
 	.byte	9
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, Dn4
 	.byte	W16
 	.byte	Cs4
@@ -2457,36 +2419,36 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W08
 	.byte	N40, Dn4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W16
 	.byte	0
 	.byte	N08, Cs4
 	.byte	W08
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N08, Bn3
 	.byte	W16
 	.byte	N04, Fs3
 	.byte	W08
 	.byte	N40, En4
 	.byte	W24
-	.byte	MOD , 7
+	.byte	MOD, 7
 	.byte	W12
-	.byte	VOL , 44
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	N08, Dn4
 	.byte	W04
-	.byte	VOL , 30
+	.byte	VOL, 30
 	.byte	W04
 	.byte	25
 	.byte	N12, Cs4
 	.byte	W04
-	.byte	VOL , 16
+	.byte	VOL, 16
 	.byte	W04
 	.byte	9
 	.byte	W04
-	.byte	MOD , 0
-	.byte	VOL , 45
+	.byte	MOD, 0
+	.byte	VOL, 45
 	.byte	N04, An3
 	.byte	W04
 	.byte	As3
@@ -2495,8 +2457,8 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W04
 	.byte	N40, Cs4
 	.byte	W24
-	.byte	MOD , 7
-	.byte	VOL , 44
+	.byte	MOD, 7
+	.byte	VOL, 44
 	.byte	W04
 	.byte	40
 	.byte	W04
@@ -2505,10 +2467,10 @@ sSong445_Part7: @ 0x088B271B
 	.byte	25
 	.byte	W04
 	.byte	45
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N08, Bn3
 	.byte	W08
-	.byte	MOD , 0
+	.byte	MOD, 0
 	.byte	N04, Dn4
 	.byte	W16
 	.byte	Cs4
@@ -2516,306 +2478,306 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W24
 	.byte	N24, Dn4
 	.byte	W24
-	.byte	VOICE , 13
-	.byte	VOL , 39
-	.byte	N08, Fn3, 88
+	.byte	VOICE, 13
+	.byte	VOL, 39
+	.byte	N08, Fn3, v088
 	.byte	W08
-	.byte	N04, Bn3, 96
+	.byte	N04, Bn3, v096
 	.byte	W08
-	.byte	Dn4, 104
+	.byte	Dn4, v104
 	.byte	W08
 	.byte	W02
-	.byte	N02, Fs4, 48
+	.byte	N02, Fs4, v048
 	.byte	W02
 	.byte	N04, Bn3
 	.byte	W04
-	.byte	Fs4, 52
+	.byte	Fs4, v052
 	.byte	W04
-	.byte	Bn3, 56
+	.byte	Bn3, v056
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	Bn3, 60
+	.byte	Bn3, v060
 	.byte	W04
-	.byte	Fs4, 64
+	.byte	Fs4, v064
 	.byte	W04
-	.byte	Bn3, 68
+	.byte	Bn3, v068
 	.byte	W04
-	.byte	Fs4, 72
+	.byte	Fs4, v072
 	.byte	W04
-	.byte	Bn3, 80
+	.byte	Bn3, v080
 	.byte	W04
-	.byte	Fs4, 84
+	.byte	Fs4, v084
 	.byte	W04
-	.byte	Bn3, 92
+	.byte	Bn3, v092
 	.byte	W04
-	.byte	Fs4, 96
+	.byte	Fs4, v096
 	.byte	W04
 	.byte	Bn3
 	.byte	W04
-	.byte	Fs4, 104
+	.byte	Fs4, v104
 	.byte	W04
 	.byte	Bn3
 	.byte	W04
-	.byte	Fs4, 108
+	.byte	Fs4, v108
 	.byte	W04
-	.byte	Bn3, 112
-	.byte	W04
-	.byte	Fs4
-	.byte	W04
-	.byte	As3, 108
-	.byte	W04
-	.byte	Fs4, 104
-	.byte	W04
-	.byte	As3
-	.byte	W04
-	.byte	Fs4, 96
-	.byte	W04
-	.byte	As3
-	.byte	W04
-	.byte	Fs4, 92
-	.byte	W04
-	.byte	As3, 88
-	.byte	W04
-	.byte	Fs4, 84
-	.byte	W04
-	.byte	As3, 80
-	.byte	W04
-	.byte	Fs4, 76
-	.byte	W04
-	.byte	As3, 68
-	.byte	W04
-	.byte	Fs4, 64
-	.byte	W04
-	.byte	As3, 60
-	.byte	W04
-	.byte	Fs4, 56
-	.byte	W04
-	.byte	As3, 48
-	.byte	W04
-	.byte	Fs4, 44
-	.byte	W04
-	.byte	As3, 36
-	.byte	W04
-	.byte	Fs4, 48
-	.byte	W04
-	.byte	An3
-	.byte	W04
-	.byte	Fs4, 52
-	.byte	W04
-	.byte	An3, 56
+	.byte	Bn3, v112
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	An3, 60
+	.byte	As3, v108
 	.byte	W04
-	.byte	Fs4, 64
+	.byte	Fs4, v104
 	.byte	W04
-	.byte	An3, 68
+	.byte	As3
 	.byte	W04
-	.byte	Fs4, 72
+	.byte	Fs4, v096
 	.byte	W04
-	.byte	An3, 80
+	.byte	As3
 	.byte	W04
-	.byte	Fs4, 84
+	.byte	Fs4, v092
 	.byte	W04
-	.byte	An3, 92
+	.byte	As3, v088
 	.byte	W04
-	.byte	Fs4, 96
+	.byte	Fs4, v084
+	.byte	W04
+	.byte	As3, v080
+	.byte	W04
+	.byte	Fs4, v076
+	.byte	W04
+	.byte	As3, v068
+	.byte	W04
+	.byte	Fs4, v064
+	.byte	W04
+	.byte	As3, v060
+	.byte	W04
+	.byte	Fs4, v056
+	.byte	W04
+	.byte	As3, v048
+	.byte	W04
+	.byte	Fs4, v044
+	.byte	W04
+	.byte	As3, v036
+	.byte	W04
+	.byte	Fs4, v048
 	.byte	W04
 	.byte	An3
 	.byte	W04
-	.byte	Fs4, 104
+	.byte	Fs4, v052
+	.byte	W04
+	.byte	An3, v056
+	.byte	W04
+	.byte	Fs4
+	.byte	W04
+	.byte	An3, v060
+	.byte	W04
+	.byte	Fs4, v064
+	.byte	W04
+	.byte	An3, v068
+	.byte	W04
+	.byte	Fs4, v072
+	.byte	W04
+	.byte	An3, v080
+	.byte	W04
+	.byte	Fs4, v084
+	.byte	W04
+	.byte	An3, v092
+	.byte	W04
+	.byte	Fs4, v096
 	.byte	W04
 	.byte	An3
 	.byte	W04
-	.byte	Fs4, 108
+	.byte	Fs4, v104
 	.byte	W04
-	.byte	An3, 112
+	.byte	An3
+	.byte	W04
+	.byte	Fs4, v108
+	.byte	W04
+	.byte	An3, v112
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	Gs3, 108
+	.byte	Gs3, v108
 	.byte	W04
-	.byte	En4, 104
-	.byte	W04
-	.byte	Gs3
-	.byte	W04
-	.byte	En4, 96
+	.byte	En4, v104
 	.byte	W04
 	.byte	Gs3
 	.byte	W04
-	.byte	En4, 92
+	.byte	En4, v096
 	.byte	W04
-	.byte	Gs3, 88
+	.byte	Gs3
 	.byte	W04
-	.byte	En4, 84
+	.byte	En4, v092
 	.byte	W04
-	.byte	Gs3, 80
+	.byte	Gs3, v088
 	.byte	W04
-	.byte	En4, 76
+	.byte	En4, v084
 	.byte	W04
-	.byte	Gs3, 68
+	.byte	Gs3, v080
 	.byte	W04
-	.byte	En4, 64
+	.byte	En4, v076
 	.byte	W04
-	.byte	Gs3, 60
+	.byte	Gs3, v068
 	.byte	W04
-	.byte	En4, 56
+	.byte	En4, v064
 	.byte	W04
-	.byte	Gs3, 48
+	.byte	Gs3, v060
 	.byte	W04
-	.byte	En4, 44
+	.byte	En4, v056
 	.byte	W04
-	.byte	Gs3, 36
+	.byte	Gs3, v048
 	.byte	W04
-	.byte	En4, 48
+	.byte	En4, v044
+	.byte	W04
+	.byte	Gs3, v036
+	.byte	W04
+	.byte	En4, v048
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	En4, 52
+	.byte	En4, v052
 	.byte	W04
-	.byte	Gn3, 56
+	.byte	Gn3, v056
 	.byte	W04
 	.byte	En4
 	.byte	W04
-	.byte	Gn3, 60
+	.byte	Gn3, v060
 	.byte	W04
-	.byte	En4, 64
+	.byte	En4, v064
 	.byte	W04
-	.byte	Gn3, 68
+	.byte	Gn3, v068
 	.byte	W04
-	.byte	En4, 72
+	.byte	En4, v072
 	.byte	W04
-	.byte	Gn3, 80
+	.byte	Gn3, v080
 	.byte	W04
-	.byte	En4, 84
+	.byte	En4, v084
 	.byte	W04
-	.byte	Gn3, 92
+	.byte	Gn3, v092
 	.byte	W04
-	.byte	En4, 96
-	.byte	W04
-	.byte	Gn3
-	.byte	W04
-	.byte	En4, 104
+	.byte	En4, v096
 	.byte	W04
 	.byte	Gn3
 	.byte	W04
-	.byte	En4, 108
+	.byte	En4, v104
 	.byte	W04
-	.byte	Gn3, 112
+	.byte	Gn3
 	.byte	W04
-	.byte	Dn4
+	.byte	En4, v108
 	.byte	W04
-	.byte	An3, 108
-	.byte	W04
-	.byte	Dn4, 104
-	.byte	W04
-	.byte	An3
-	.byte	W04
-	.byte	Dn4, 96
-	.byte	W04
-	.byte	An3
-	.byte	W04
-	.byte	Dn4, 92
-	.byte	W04
-	.byte	An3, 88
-	.byte	W04
-	.byte	Dn4, 84
-	.byte	W04
-	.byte	An3, 80
-	.byte	W04
-	.byte	Dn4, 76
-	.byte	W04
-	.byte	An3, 68
-	.byte	W04
-	.byte	Dn4, 64
-	.byte	W04
-	.byte	An3, 60
-	.byte	W04
-	.byte	Dn4, 56
-	.byte	W04
-	.byte	An3, 48
-	.byte	W04
-	.byte	Dn4, 44
-	.byte	W04
-	.byte	An3, 36
-	.byte	W04
-	.byte	Dn4, 48
-	.byte	W04
-	.byte	Gs3
-	.byte	W04
-	.byte	Dn4, 52
-	.byte	W04
-	.byte	Gs3, 56
+	.byte	Gn3, v112
 	.byte	W04
 	.byte	Dn4
 	.byte	W04
-	.byte	Gs3, 60
+	.byte	An3, v108
 	.byte	W04
-	.byte	Dn4, 64
+	.byte	Dn4, v104
 	.byte	W04
-	.byte	Gs3, 68
+	.byte	An3
 	.byte	W04
-	.byte	Dn4, 72
+	.byte	Dn4, v096
 	.byte	W04
-	.byte	Gs3, 80
+	.byte	An3
 	.byte	W04
-	.byte	Dn4, 84
+	.byte	Dn4, v092
 	.byte	W04
-	.byte	Gs3, 92
+	.byte	An3, v088
 	.byte	W04
-	.byte	Dn4, 96
+	.byte	Dn4, v084
+	.byte	W04
+	.byte	An3, v080
+	.byte	W04
+	.byte	Dn4, v076
+	.byte	W04
+	.byte	An3, v068
+	.byte	W04
+	.byte	Dn4, v064
+	.byte	W04
+	.byte	An3, v060
+	.byte	W04
+	.byte	Dn4, v056
+	.byte	W04
+	.byte	An3, v048
+	.byte	W04
+	.byte	Dn4, v044
+	.byte	W04
+	.byte	An3, v036
+	.byte	W04
+	.byte	Dn4, v048
 	.byte	W04
 	.byte	Gs3
 	.byte	W04
-	.byte	Dn4, 104
+	.byte	Dn4, v052
+	.byte	W04
+	.byte	Gs3, v056
+	.byte	W04
+	.byte	Dn4
+	.byte	W04
+	.byte	Gs3, v060
+	.byte	W04
+	.byte	Dn4, v064
+	.byte	W04
+	.byte	Gs3, v068
+	.byte	W04
+	.byte	Dn4, v072
+	.byte	W04
+	.byte	Gs3, v080
+	.byte	W04
+	.byte	Dn4, v084
+	.byte	W04
+	.byte	Gs3, v092
+	.byte	W04
+	.byte	Dn4, v096
 	.byte	W04
 	.byte	Gs3
 	.byte	W04
-	.byte	Dn4, 108
+	.byte	Dn4, v104
 	.byte	W04
-	.byte	Gs3, 112
+	.byte	Gs3
+	.byte	W04
+	.byte	Dn4, v108
+	.byte	W04
+	.byte	Gs3, v112
 	.byte	W04
 	.byte	Fs4
 	.byte	W04
-	.byte	As3, 108
+	.byte	As3, v108
 	.byte	W04
-	.byte	Fs4, 104
-	.byte	W04
-	.byte	As3
-	.byte	W04
-	.byte	Fs4, 96
+	.byte	Fs4, v104
 	.byte	W04
 	.byte	As3
 	.byte	W04
-	.byte	Fs4, 92
+	.byte	Fs4, v096
 	.byte	W04
-	.byte	As3, 88
+	.byte	As3
 	.byte	W04
-	.byte	Fs4, 84
+	.byte	Fs4, v092
 	.byte	W04
-	.byte	As3, 80
+	.byte	As3, v088
 	.byte	W04
-	.byte	Fs4, 76
+	.byte	Fs4, v084
 	.byte	W04
-	.byte	As3, 68
+	.byte	As3, v080
 	.byte	W04
-	.byte	VOICE , 1
-	.byte	N04, Fs4, 64
+	.byte	Fs4, v076
 	.byte	W04
-	.byte	As3, 60
+	.byte	As3, v068
 	.byte	W04
-	.byte	Fs4, 56
+	.byte	VOICE, 1
+	.byte	N04, Fs4, v064
 	.byte	W04
-	.byte	As3, 48
+	.byte	As3, v060
 	.byte	W04
-	.byte	Fs4, 44
+	.byte	Fs4, v056
 	.byte	W04
-	.byte	As3, 36
+	.byte	As3, v048
 	.byte	W04
-	.byte	VOL , 44
-	.byte	N16, Bn3, 112
+	.byte	Fs4, v044
+	.byte	W04
+	.byte	As3, v036
+	.byte	W04
+	.byte	VOL, 44
+	.byte	N16, Bn3, v112
 	.byte	W16
 	.byte	N04, Fs3
 	.byte	W08
@@ -2913,7 +2875,7 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W24
 	.byte	N12, As4
 	.byte	W12
-	.byte	VOICE , 17
+	.byte	VOICE, 17
 	.byte	W12
 	.byte	N04, An4
 	.byte	W10
@@ -3132,10 +3094,10 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W04
 	.byte	Fs5
 	.byte	W04
-	.byte	GOTO , 47, 39
-	.byte	W11
-	.byte	GsM2
+	.byte	GOTO
+	.4byte	mus_sootopolis_8_B1
 	.byte	FINE
+
 	.align 2, 0
 	.globl mus_sootopolis
 mus_sootopolis: @ 0x088B2B10

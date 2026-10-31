@@ -1,62 +1,61 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong145_Part0
-sSong145_Part0: @ 0x0886AFC4
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 29
-	.byte	BENDR , 12
-	.byte	PAN , 64
-	.byte	VOL , 110
-	.byte	BEND , 64
-	.byte	N48, Cn4, 127
+	.section .rodata
+
+se_m_flame_wheel2_1: @ 0x0886AFC4
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 29
+	.byte	BENDR, 12
+	.byte	PAN, 64
+	.byte	VOL, 110
+	.byte	BEND, 64
+	.byte	N48, Cn4, v127
 	.byte	W06
-	.byte	PAN , 68
+	.byte	PAN, 68
 	.byte	W03
-	.byte	BEND , 66
+	.byte	BEND, 66
 	.byte	W03
-	.byte	PAN , 74
+	.byte	PAN, 74
 	.byte	W03
-	.byte	BEND , 69
+	.byte	BEND, 69
 	.byte	W03
-	.byte	VOL , 98
-	.byte	PAN , 68
+	.byte	VOL, 98
+	.byte	PAN, 68
 	.byte	W03
-	.byte	BEND , 67
+	.byte	BEND, 67
 	.byte	W03
-	.byte	VOL , 88
-	.byte	PAN , 64
+	.byte	VOL, 88
+	.byte	PAN, 64
 	.byte	W03
-	.byte	BEND , 59
+	.byte	BEND, 59
 	.byte	W03
-	.byte	VOL , 68
-	.byte	PAN , 59
+	.byte	VOL, 68
+	.byte	PAN, 59
 	.byte	W03
 	.byte	71
-	.byte	BEND , 55
+	.byte	BEND, 55
 	.byte	W03
-	.byte	VOL , 44
-	.byte	PAN , 64
+	.byte	VOL, 44
+	.byte	PAN, 64
 	.byte	W03
-	.byte	BEND , 49
+	.byte	BEND, 49
 	.byte	W03
-	.byte	VOL , 13
-	.byte	BEND , 40
+	.byte	VOL, 13
+	.byte	BEND, 40
 	.byte	W03
 	.byte	24
 	.byte	W03
 	.byte	FINE
-	.globl sSong145_Part1
-sSong145_Part1: @ 0x0886B00B
-	.byte	KEYSH , 0
-	.byte	VOICE , 27
-	.byte	PAN , 64
-	.byte	VOL , 110
-	.byte	N48, Gn2, 32
+
+se_m_flame_wheel2_2: @ 0x0886B00B
+	.byte	KEYSH, 0
+	.byte	VOICE, 27
+	.byte	PAN, 64
+	.byte	VOL, 110
+	.byte	N48, Gn2, v032
 	.byte	W18
-	.byte	VOL , 98
+	.byte	VOL, 98
 	.byte	W06
 	.byte	88
 	.byte	W06
@@ -67,6 +66,7 @@ sSong145_Part1: @ 0x0886B00B
 	.byte	13
 	.byte	W06
 	.byte	FINE
+
 	.align 2, 0
 	.globl se_m_flame_wheel2
 se_m_flame_wheel2: @ 0x0886B024

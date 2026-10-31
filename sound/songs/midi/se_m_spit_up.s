@@ -1,61 +1,62 @@
 .include "sound/MPlayDef.s"
-	.section .rodata
-	.include "asm/macros.inc"
 
-	.globl sSong232_Part0
-sSong232_Part0: @ 0x0886E5BC
-	.byte	KEYSH , 0
-	.byte	TEMPO , 75
-	.byte	VOICE , 65
-	.byte	BENDR , 12
-	.byte	VOL , 110
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N03, Gn3, 112
+	.section .rodata
+
+se_m_spit_up_1: @ 0x0886E5BC
+	.byte	KEYSH, 0
+	.byte	TEMPO, 75
+	.byte	VOICE, 65
+	.byte	BENDR, 12
+	.byte	VOL, 110
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N03, Gn3, v112
 	.byte	W01
-	.byte	PAN , 57
-	.byte	BEND , 47
+	.byte	PAN, 57
+	.byte	BEND, 47
 	.byte	W01
-	.byte	PAN , 72
-	.byte	BEND , 28
+	.byte	PAN, 72
+	.byte	BEND, 28
 	.byte	W01
 	.byte	W01
-	.byte	PAN , 64
-	.byte	BEND , 64
+	.byte	PAN, 64
+	.byte	BEND, 64
 	.byte	N03, Gn4
 	.byte	W02
-	.byte	PAN , 57
-	.byte	BEND , 79
+	.byte	PAN, 57
+	.byte	BEND, 79
 	.byte	W01
-	.byte	PAN , 72
-	.byte	BEND , 92
+	.byte	PAN, 72
+	.byte	BEND, 92
 	.byte	W02
-	.byte	PAN , 64
-	.byte	BEND , 64
-	.byte	N03, Gn4, 64
+	.byte	PAN, 64
+	.byte	BEND, 64
+	.byte	N03, Gn4, v064
 	.byte	W01
-	.byte	PAN , 57
-	.byte	BEND , 79
+	.byte	PAN, 57
+	.byte	BEND, 79
 	.byte	W02
-	.byte	PAN , 72
-	.byte	BEND , 92
+	.byte	PAN, 72
+	.byte	BEND, 92
 	.byte	W03
 	.byte	FINE
-	.globl sSong232_Part1
-sSong232_Part1: @ 0x0886E5FD
-	.byte	KEYSH , 0
-	.byte	VOICE , 57
-	.byte	VOL , 110
-	.byte	N03, En3, 52
+
+se_m_spit_up_2: @ 0x0886E5FD
+	.byte	KEYSH, 0
+	.byte	VOICE, 57
+	.byte	VOL, 110
+	.byte	N03, En3, v052
 	.byte	W03
 	.byte	W01
 	.byte	N03
 	.byte	W02
 	.byte	W03
-	.byte	En3, 32
+	.byte	En3, v032
 	.byte	W03
 	.byte	W03
 	.byte	FINE
+
+	.align 2, 0
 	.globl se_m_spit_up
 se_m_spit_up: @ 0x0886E610
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
