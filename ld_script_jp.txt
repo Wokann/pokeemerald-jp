@@ -9245,7 +9245,6 @@ SECTIONS {
         sBattleEnvironmentTable = .;
         src/battle_bg.o(.rodata.battle_bg_environment_data);
         src/battle_main.o(.rodata.battle_main_init_data);
-        gUnknown_82EBAEF8 = .;
         src/battle_main.o(.rodata.battle_main_oam_data);
         src/battle_main.o(.rodata.battle_main_anim_data);
         src/battle_main.o(.rodata.battle_main_type_data);
@@ -9646,9 +9645,7 @@ SECTIONS {
         src/strings.o(.rodata.strings_fishing_messages);
         src/field_player_avatar_tail.o(.rodata.field_player_avatar_spin_directions);
         src/event_object_movement.o(.rodata.event_object_movement_reflection_palette_data);
-        gUnknown_846FA28 = .;
         src/event_object_movement.o(.rodata.event_object_movement_camera_data);
-        gUnknown_846FA40 = .;
         src/event_object_movement.o(.rodata.event_object_movement_camera_function_data);
         src/event_object_movement.o(.rodata.object_event_graphics_player_data);
         src/event_object_movement.o(.rodata.object_event_graphics_player_extended_data);
@@ -9671,10 +9668,7 @@ SECTIONS {
         src/event_object_movement.o(.rodata.object_event_graphics_field_effect_palettes);
         src/event_object_movement.o(.rodata.object_event_graphics_field_effect_extended_data);
         src/event_object_movement.o(.rodata.object_event_graphics_special_object_extended_data);
-        gUnknown_84DD88C = .;
         src/event_object_movement.o(.rodata.event_object_movement_core_data);
-        gUnknown_84DD9D0 = gUnknown_84DD88C + 0x144;
-        gUnknown_84DDA21 = gUnknown_84DD88C + 0x195;
         src/event_object_movement.o(.rodata.event_object_movement_object_event_graphics_info_pointers);
         src/event_object_movement.o(.rodata.event_object_movement_field_effect_object_template_pointers);
         src/event_object_movement.o(.rodata.event_object_movement_object_event_pic_tables);
@@ -10401,7 +10395,6 @@ SECTIONS {
         src/pokeblock.o(.rodata.pokeblock_case_affine_anim_data);
         src/pokeblock.o(.rodata.pokeblock_case_graphics_data);
         src/pokeblock.o(.rodata.pokeblock_case_favorite_data);
-        gUnknown_8592194 = .;
         src/pokeblock.o(.rodata.pokeblock_window_template_data);
         src/fldeff_flash.o(.rodata.fldeff_flash_cave_transition_data);
         src/time_events.o(.rodata.time_events_shoal_tide_data);
@@ -10460,7 +10453,6 @@ SECTIONS {
         src/battle_transition.o(.rodata.battle_transition_palette_data);
         src/battle_transition.o(.rodata.battle_transition_tilemap_data);
         src/battle_transition.o(.rodata.battle_transition_frontier_state_data);
-        gUnknown_85A9544 = .;
         src/battle_controller_link_partner.o(.rodata.link_partner_commands_data);
         src/battle_message.o(.rodata.battle_message_text_data);
         src/battle_message.o(.rodata.battle_message_region_text_data);

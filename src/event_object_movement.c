@@ -1259,8 +1259,6 @@ void CopyObjectGraphicsInfoToSpriteTemplate(u16 graphicsId, void (*callback)(str
 void SetPlayerAvatarEventObjectIdAndObjectId(u8 objectEventId, u8 spriteId);
 u8 GetNumBattlePyramidEventObjects(void);
 void SpriteCB_VirtualObject(struct Sprite *sprite);
-extern const u8 gUnknown_84DDA21[NUM_MOVEMENT_TYPES];
-extern const bool8 gUnknown_84DD9D0[NUM_MOVEMENT_TYPES];
 void LoadObjectEventPaletteSet(u16 *paletteTags);
 u8 sub_0808E264(const struct SpritePalette *spritePalette);
 void MoveEventObjectToMapCoords(struct ObjectEvent *objectEvent, s16 x, s16 y);
@@ -1923,10 +1921,10 @@ u8 InitEventObjectStateFromTemplate(const struct ObjectEventTemplate *template, 
     objectEvent->trainerType = template->trainerType;
     objectEvent->mapNum = mapNum;
     objectEvent->trainerRange_berryTreeId = template->trainerRange_berryTreeId;
-    objectEvent->previousMovementDirection = gUnknown_84DDA21[template->movementType];
+    objectEvent->previousMovementDirection = gInitialMovementTypeFacingDirections[template->movementType];
     SetEventObjectDirection(objectEvent, objectEvent->previousMovementDirection);
     SetEventObjectDynamicGraphicsId(objectEvent);
-    if (gUnknown_84DD9D0[objectEvent->movementType])
+    if (sMovementTypeHasRange[objectEvent->movementType])
     {
         if (objectEvent->range.rangeX == 0)
             objectEvent->range.rangeX++;
@@ -5187,7 +5185,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_GoSpeed0(struct ObjectEvent 
         "	bl ObjectEventSetSingleMovement\n\t"
         "	b _080919F4\n\t"
         "	.align 2, 0\n\t"
-        "_08091968: .4byte gUnknown_84DDA21\n\t"
+        "_08091968: .4byte gInitialMovementTypeFacingDirections\n\t"
         "_0809196C:\n\t"
         "	ldr r1, _08091A10\n\t"
         "	ldrb r0, [r4, #6]\n\t"
@@ -5265,7 +5263,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_GoSpeed0(struct ObjectEvent 
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091A10: .4byte gUnknown_84DDA21\n\t"
+        "_08091A10: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5358,7 +5356,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_GoSpeed1(struct ObjectEvent 
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091AC8: .4byte gUnknown_84DDA21\n\t"
+        "_08091AC8: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5451,7 +5449,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_GoSpeed2(struct ObjectEvent 
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091B80: .4byte gUnknown_84DDA21\n\t"
+        "_08091B80: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5544,7 +5542,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_Slide(struct ObjectEvent *ob
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091C38: .4byte gUnknown_84DDA21\n\t"
+        "_08091C38: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5584,7 +5582,7 @@ __attribute__((naked)) bool8 cph_IM_DIFFERENT(struct ObjectEvent *objectEvent, s
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091C80: .4byte gUnknown_84DDA21\n\t"
+        "_08091C80: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5677,7 +5675,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_GoSpeed4(struct ObjectEvent 
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091D38: .4byte gUnknown_84DDA21\n\t"
+        "_08091D38: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5777,7 +5775,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_Jump(struct ObjectEvent *obj
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08091E00: .4byte gUnknown_84DDA21\n\t"
+        "_08091E00: .4byte gInitialMovementTypeFacingDirections\n\t"
         ".syntax divided\n\t"
     );
 }

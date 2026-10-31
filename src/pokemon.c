@@ -13056,8 +13056,8 @@ __attribute__((naked)) void sub_0806C9E8(void)
         "_0806CA28: .4byte gStatNamesTable\n\t"
         "_0806CA2C: .4byte sStatsToRaise\n\t"
         "_0806CA30: .4byte gBattleTextBuff2\n\t"
-        "_0806CA34: .4byte gUnknown_85A9544 + 0x1333\n\t"
-        "_0806CA38: .4byte gUnknown_85A9544 + 0x1350\n\t"
+        "_0806CA34: .4byte gText_StatRose\n\t"
+        "_0806CA38: .4byte gText_DefendersStatRose\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -13176,9 +13176,9 @@ __attribute__((naked)) void sub_0806CA3C(void)
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_0806CB20: .4byte gBattlerInMenuId\n\t"
-        "_0806CB24: .4byte gUnknown_85A9544 + 0x7F5\n\t"
+        "_0806CB24: .4byte gText_PkmnGettingPumped\n\t"
         "_0806CB28: .4byte gBattlerAttacker\n\t"
-        "_0806CB2C: .4byte gUnknown_85A9544 + 0x7D1\n\t"
+        "_0806CB2C: .4byte gText_PkmnShroudedInMist\n\t"
         "_0806CB30: .4byte gDisplayedStringBattle\n\t"
         ".syntax divided\n\t"
     );
@@ -16791,7 +16791,7 @@ __attribute__((naked)) void SetMonPreventsSwitchingString()
         "_0806E4B8: .4byte gBattlerPartyIndexes\n\t"
         "_0806E4BC: .4byte gBattleTextBuff2\n\t"
         "_0806E4C0: .4byte gBattlerInMenuId\n\t"
-        "_0806E4C4: .4byte gUnknown_85A9544 + 0x129B\n\t"
+        "_0806E4C4: .4byte gText_PkmnsXPreventsSwitching\n\t"
         "_0806E4C8: .4byte gStringVar4\n\t"
         ".syntax divided\n\t"
     );
