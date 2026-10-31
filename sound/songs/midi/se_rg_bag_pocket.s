@@ -33,7 +33,7 @@ sSong253_Part1: @ 0x0886F580
 	.byte	N02, Bn3
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F59A, 0x2
+	.align 2, 0
 	.globl se_rg_bag_pocket
 se_rg_bag_pocket: @ 0x0886F59C
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

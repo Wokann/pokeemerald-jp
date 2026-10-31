@@ -630,7 +630,7 @@ sSong410_Part6: @ 0x08893425
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8934E5, 0x3
+	.align 2, 0
 	.globl mus_help
 mus_help: @ 0x088934E8
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

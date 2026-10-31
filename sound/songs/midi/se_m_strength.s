@@ -52,7 +52,7 @@ sSong214_Part1: @ 0x0886D90D
 	.byte	Cn3, 20
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D931, 0x3
+	.align 2, 0
 	.globl se_m_strength
 se_m_strength: @ 0x0886D934
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1669,7 +1669,7 @@ sSong359_Part7: @ 0x0887490E
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x874A1F, 0x1
+	.align 2, 0
 	.globl mus_route101
 mus_route101: @ 0x08874A20
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

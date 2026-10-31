@@ -1740,7 +1740,7 @@ sSong381_Part7: @ 0x0887E956
 	.byte	W07
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87EA5E, 0x2
+	.align 2, 0
 	.globl mus_abandoned_ship
 mus_abandoned_ship: @ 0x0887EA60
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

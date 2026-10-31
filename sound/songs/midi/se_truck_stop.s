@@ -88,7 +88,7 @@ sSong50_Part2: @ 0x08868F00
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868F13, 0x1
+	.align 2, 0
 	.globl se_truck_stop
 se_truck_stop: @ 0x08868F14
 	.byte 0x03, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

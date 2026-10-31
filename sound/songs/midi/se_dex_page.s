@@ -25,7 +25,7 @@ sSong109_Part0: @ 0x0886A054
 	.byte	Cn6, 20
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A079, 0x3
+	.align 2, 0
 	.globl se_dex_page
 se_dex_page: @ 0x0886A07C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

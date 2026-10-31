@@ -4490,7 +4490,7 @@ sSong519_Part8: @ 0x088F5D69
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8F5DD6, 0x2
+	.align 2, 0
 	.globl mus_rg_silph
 mus_rg_silph: @ 0x088F5DD8
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

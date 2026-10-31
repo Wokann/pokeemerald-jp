@@ -106,7 +106,7 @@ sSong147_Part1: @ 0x0886B17E
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B19A, 0x2
+	.align 2, 0
 	.globl se_m_fire_punch
 se_m_fire_punch: @ 0x0886B19C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

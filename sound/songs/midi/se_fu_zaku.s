@@ -25,7 +25,7 @@ sSong37_Part0: @ 0x08868B14
 	.byte	N02, An2, 48
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868B37, 0x1
+	.align 2, 0
 	.globl se_fu_zaku
 se_fu_zaku: @ 0x08868B38
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

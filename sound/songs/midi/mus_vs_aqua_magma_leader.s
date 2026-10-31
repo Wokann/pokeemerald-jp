@@ -2830,7 +2830,7 @@ sSong483_Part7: @ 0x088D2F9B
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D311F, 0x1
+	.align 2, 0
 	.globl mus_vs_aqua_magma_leader
 mus_vs_aqua_magma_leader: @ 0x088D3120
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

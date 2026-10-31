@@ -2286,7 +2286,7 @@ sSong355_Part7: @ 0x08872DCB
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x872ED5, 0x3
+	.align 2, 0
 	.globl mus_victory_league
 mus_victory_league: @ 0x08872ED8
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -33,7 +33,7 @@ sSong48_Part0: @ 0x08868DC0
 	.byte	VOL , 7
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868DEE, 0x2
+	.align 2, 0
 	.globl se_rotating_gate
 se_rotating_gate: @ 0x08868DF0
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

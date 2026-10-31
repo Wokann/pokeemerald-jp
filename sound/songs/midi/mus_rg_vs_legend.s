@@ -3577,7 +3577,7 @@ sSong553_Part7: @ 0x0890CBAA
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x90CC11, 0x3
+	.align 2, 0
 	.globl mus_rg_vs_legend
 mus_rg_vs_legend: @ 0x0890CC14
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

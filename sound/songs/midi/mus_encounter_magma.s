@@ -2131,7 +2131,7 @@ sSong441_Part9: @ 0x088B0429
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B04D1, 0x3
+	.align 2, 0
 	.globl mus_encounter_magma
 mus_encounter_magma: @ 0x088B04D4
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

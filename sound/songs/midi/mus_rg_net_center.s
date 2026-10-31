@@ -1844,7 +1844,7 @@ sSong540_Part9: @ 0x089008A8
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x9008CD, 0x3
+	.align 2, 0
 	.globl mus_rg_net_center
 mus_rg_net_center: @ 0x089008D0
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

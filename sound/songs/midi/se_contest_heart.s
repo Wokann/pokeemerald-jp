@@ -15,7 +15,7 @@ sSong96_Part0: @ 0x08869A40
 	.byte	W04
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869A53, 0x1
+	.align 2, 0
 	.globl se_contest_heart
 se_contest_heart: @ 0x08869A54
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -136,7 +136,7 @@ sSong203_Part0: @ 0x0886CFC0
 	.byte	102
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D093, 0x1
+	.align 2, 0
 	.globl se_m_teleport
 se_m_teleport: @ 0x0886D094
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

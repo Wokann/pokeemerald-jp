@@ -44,7 +44,7 @@ sSong39_Part0: @ 0x08868B68
 	.byte	W01
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868BA7, 0x1
+	.align 2, 0
 	.globl se_lavaridge_fall_warp
 se_lavaridge_fall_warp: @ 0x08868BA8
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

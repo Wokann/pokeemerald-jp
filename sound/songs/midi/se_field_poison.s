@@ -21,7 +21,7 @@ sSong79_Part0: @ 0x08869580
 	.byte	N02
 	.byte	W05
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869599, 0x3
+	.align 2, 0
 	.globl se_field_poison
 se_field_poison: @ 0x0886959C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

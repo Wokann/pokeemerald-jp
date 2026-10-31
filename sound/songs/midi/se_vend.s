@@ -17,7 +17,7 @@ sSong106_Part0: @ 0x08869EF0
 	.byte	N02, En3, 127
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869F06, 0x2
+	.align 2, 0
 	.globl se_vend
 se_vend: @ 0x08869F08
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

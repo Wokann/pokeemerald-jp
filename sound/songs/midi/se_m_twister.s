@@ -178,7 +178,7 @@ sSong235_Part1: @ 0x0886E982
 	.byte	W05
 	.byte	EOT
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E9AF, 0x1
+	.align 2, 0
 	.globl se_m_twister
 se_m_twister: @ 0x0886E9B0
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

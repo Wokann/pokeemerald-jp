@@ -272,7 +272,7 @@ sSong112_Part1: @ 0x0886A251
 	.byte	N02, Ds5, 60
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A343, 0x1
+	.align 2, 0
 	.globl se_dex_search
 se_dex_search: @ 0x0886A344
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

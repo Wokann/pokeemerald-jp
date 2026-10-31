@@ -43,7 +43,7 @@ sSong154_Part0: @ 0x0886B48C
 	.byte	PAN , 64
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B4C9, 0x3
+	.align 2, 0
 	.globl se_m_blizzard2
 se_m_blizzard2: @ 0x0886B4CC
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1844,7 +1844,7 @@ sSong515_Part9: @ 0x088F21D4
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8F21F9, 0x3
+	.align 2, 0
 	.globl mus_rg_poke_center
 mus_rg_poke_center: @ 0x088F21FC
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

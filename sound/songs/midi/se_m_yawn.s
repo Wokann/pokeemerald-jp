@@ -95,7 +95,7 @@ sSong237_Part1: @ 0x0886EB04
 	.byte	23
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86EB21, 0x3
+	.align 2, 0
 	.globl se_m_yawn
 se_m_yawn: @ 0x0886EB24
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

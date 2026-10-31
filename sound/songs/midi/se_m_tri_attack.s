@@ -67,7 +67,7 @@ sSong220_Part1: @ 0x0886DEB2
 	.byte	Gs2
 	.byte	W10
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DEC9, 0x3
+	.align 2, 0
 	.globl se_m_tri_attack
 se_m_tri_attack: @ 0x0886DECC
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

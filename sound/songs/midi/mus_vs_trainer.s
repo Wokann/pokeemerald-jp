@@ -3266,7 +3266,7 @@ sSong476_Part7: @ 0x088CDA7A
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8CDC89, 0x3
+	.align 2, 0
 	.globl mus_vs_trainer
 mus_vs_trainer: @ 0x088CDC8C
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -68,7 +68,7 @@ sSong198_Part1: @ 0x0886CBE9
 	.byte	Gn3
 	.byte	W05
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86CC0D, 0x3
+	.align 2, 0
 	.globl se_m_brick_break
 se_m_brick_break: @ 0x0886CC10
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

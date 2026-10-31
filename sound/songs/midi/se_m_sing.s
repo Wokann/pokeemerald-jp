@@ -207,7 +207,7 @@ sSong172_Part2: @ 0x0886BDD9
 	.byte	MOD , 0
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86BE3B, 0x1
+	.align 2, 0
 	.globl se_m_sing
 se_m_sing: @ 0x0886BE3C
 	.byte 0x03, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -395,7 +395,7 @@ sSong389_Part6: @ 0x088819D2
 	.byte	N24, Bn2, 92
 	.byte	W48
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x881A3D, 0x3
+	.align 2, 0
 	.globl mus_slots_jackpot
 mus_slots_jackpot: @ 0x08881A40
 	.byte 0x07, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

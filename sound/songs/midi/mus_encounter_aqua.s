@@ -2749,7 +2749,7 @@ sSong419_Part9: @ 0x0889E2EA
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x89E49E, 0x2
+	.align 2, 0
 	.globl mus_encounter_aqua
 mus_encounter_aqua: @ 0x0889E4A0
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

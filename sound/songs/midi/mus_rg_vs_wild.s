@@ -3415,7 +3415,7 @@ sSong510_Part7: @ 0x088ED5D6
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8ED63D, 0x3
+	.align 2, 0
 	.globl mus_rg_vs_wild
 mus_rg_vs_wild: @ 0x088ED640
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

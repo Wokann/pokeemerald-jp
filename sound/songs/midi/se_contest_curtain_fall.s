@@ -63,7 +63,7 @@ sSong98_Part1: @ 0x08869AE8
 	.byte	BEND , 9
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869B1F, 0x1
+	.align 2, 0
 	.globl se_contest_curtain_fall
 se_contest_curtain_fall: @ 0x08869B20
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

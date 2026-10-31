@@ -3138,7 +3138,7 @@ sSong412_Part8: @ 0x08895B99
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x895C77, 0x1
+	.align 2, 0
 	.globl mus_victory_trainer
 mus_victory_trainer: @ 0x08895C78
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

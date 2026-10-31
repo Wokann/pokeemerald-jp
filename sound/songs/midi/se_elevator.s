@@ -39,7 +39,7 @@ sSong89_Part1: @ 0x08869856
 	.byte	W24
 	.byte	EOT
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86986A, 0x2
+	.align 2, 0
 	.globl se_elevator
 se_elevator: @ 0x0886986C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

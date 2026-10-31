@@ -303,7 +303,7 @@ sSong371_Part6: @ 0x0887A4E1
 	.byte	W48
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87A521, 0x3
+	.align 2, 0
 	.globl mus_evolved
 mus_evolved: @ 0x0887A524
 	.byte 0x07, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

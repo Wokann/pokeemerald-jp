@@ -44,7 +44,7 @@ sSong91_Part1: @ 0x088698CB
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8698E5, 0x3
+	.align 2, 0
 	.globl se_exp_max
 se_exp_max: @ 0x088698E8
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

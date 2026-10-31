@@ -3930,7 +3930,7 @@ sSong457_Part8: @ 0x088BB5C1
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8BB90A, 0x2
+	.align 2, 0
 	.globl mus_b_frontier
 mus_b_frontier: @ 0x088BB90C
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

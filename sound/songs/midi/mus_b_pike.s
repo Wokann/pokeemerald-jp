@@ -3719,7 +3719,7 @@ sSong468_Part9: @ 0x088C49B3
 	.byte	W12
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8C4AB6, 0x2
+	.align 2, 0
 	.globl mus_b_pike
 mus_b_pike: @ 0x088C4AB8
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -43,7 +43,7 @@ sSong133_Part0: @ 0x0886AAFC
 	.byte	PAN , 64
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AB39, 0x3
+	.align 2, 0
 	.globl se_m_gust2
 se_m_gust2: @ 0x0886AB3C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

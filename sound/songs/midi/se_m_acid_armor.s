@@ -173,7 +173,7 @@ sSong218_Part0: @ 0x0886DC50
 	.byte	N01, Cn2, 52
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DD5F, 0x1
+	.align 2, 0
 	.globl se_m_acid_armor
 se_m_acid_armor: @ 0x0886DD60
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

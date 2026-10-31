@@ -1095,7 +1095,7 @@ sSong397_Part4: @ 0x08884BC5
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x884CBD, 0x3
+	.align 2, 0
 	.globl mus_encounter_rich
 mus_encounter_rich: @ 0x08884CC0
 	.byte 0x05, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

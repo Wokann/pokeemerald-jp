@@ -1394,7 +1394,7 @@ sSong438_Part7: @ 0x088AE353
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8AE4A2, 0x2
+	.align 2, 0
 	.globl mus_sealed_chamber
 mus_sealed_chamber: @ 0x088AE4A4
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

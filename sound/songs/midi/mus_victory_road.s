@@ -4000,7 +4000,7 @@ sSong429_Part9: @ 0x088A59FB
 	.byte	W10
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A5A82, 0x2
+	.align 2, 0
 	.globl mus_victory_road
 mus_victory_road: @ 0x088A5A84
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

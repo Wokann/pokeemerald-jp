@@ -103,7 +103,7 @@ sSong130_Part1: @ 0x0886A9FF
 	.byte	W06
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AA27, 0x1
+	.align 2, 0
 	.globl se_m_string_shot2
 se_m_string_shot2: @ 0x0886AA28
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

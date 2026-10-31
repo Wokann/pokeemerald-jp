@@ -2068,7 +2068,7 @@ sSong474_Part7: @ 0x088CB896
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8CB97F, 0x1
+	.align 2, 0
 	.globl mus_vs_wild
 mus_vs_wild: @ 0x088CB980
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

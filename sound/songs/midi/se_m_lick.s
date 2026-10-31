@@ -100,7 +100,7 @@ sSong188_Part0: @ 0x0886C674
 	.byte	BEND , 75
 	.byte	W05
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C719, 0x3
+	.align 2, 0
 	.globl se_m_lick
 se_m_lick: @ 0x0886C71C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

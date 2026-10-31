@@ -11,7 +11,7 @@ sSong11_Part0: @ 0x08868578
 	.byte	N96, Cn3, 127
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868585, 0x3
+	.align 2, 0
 	.globl se_bike_bell
 se_bike_bell: @ 0x08868588
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

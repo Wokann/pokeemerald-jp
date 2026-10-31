@@ -9093,7 +9093,7 @@ sSong413_Part9: @ 0x088986B1
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x898A7B, 0x1
+	.align 2, 0
 	.globl mus_title
 mus_title: @ 0x08898A7C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

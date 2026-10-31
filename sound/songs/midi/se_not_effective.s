@@ -24,7 +24,7 @@ sSong12_Part1: @ 0x088685A5
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8685B2, 0x2
+	.align 2, 0
 	.globl se_not_effective
 se_not_effective: @ 0x088685B4
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

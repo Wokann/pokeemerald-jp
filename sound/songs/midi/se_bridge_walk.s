@@ -17,7 +17,7 @@ sSong71_Part0: @ 0x088693A0
 	.byte	Gn3
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8693B6, 0x2
+	.align 2, 0
 	.globl se_bridge_walk
 se_bridge_walk: @ 0x088693B8
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

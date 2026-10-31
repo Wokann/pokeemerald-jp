@@ -138,7 +138,7 @@ sSong367_Part4: @ 0x08879E66
 	.byte	W36
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x879E99, 0x3
+	.align 2, 0
 	.globl mus_level_up
 mus_level_up: @ 0x08879E9C
 	.byte 0x05, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

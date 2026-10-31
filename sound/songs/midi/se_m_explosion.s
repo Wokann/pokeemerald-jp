@@ -86,7 +86,7 @@ sSong178_Part1: @ 0x0886C177
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C191, 0x3
+	.align 2, 0
 	.globl se_m_explosion
 se_m_explosion: @ 0x0886C194
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

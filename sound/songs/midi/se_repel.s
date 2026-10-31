@@ -26,7 +26,7 @@ sSong47_Part0: @ 0x08868D94
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868DB3, 0x1
+	.align 2, 0
 	.globl se_repel
 se_repel: @ 0x08868DB4
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

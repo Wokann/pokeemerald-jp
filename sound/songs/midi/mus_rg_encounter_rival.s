@@ -1462,7 +1462,7 @@ sSong527_Part8: @ 0x088FBE43
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FBE79, 0x3
+	.align 2, 0
 	.globl mus_rg_encounter_rival
 mus_rg_encounter_rival: @ 0x088FBE7C
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

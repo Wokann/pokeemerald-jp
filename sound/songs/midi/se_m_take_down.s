@@ -66,7 +66,7 @@ sSong152_Part0: @ 0x0886B3A8
 	.byte	127
 	.byte	W16
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B402, 0x2
+	.align 2, 0
 	.globl se_m_take_down
 se_m_take_down: @ 0x0886B404
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -33,7 +33,7 @@ sSong160_Part0: @ 0x0886B7F4
 	.byte	VOL , 11
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B825, 0x3
+	.align 2, 0
 	.globl se_m_razor_wind2
 se_m_razor_wind2: @ 0x0886B828
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

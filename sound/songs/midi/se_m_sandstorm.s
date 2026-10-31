@@ -165,7 +165,7 @@ sSong219_Part1: @ 0x0886DE02
 	.byte	N02, Dn3, 20
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DE59, 0x3
+	.align 2, 0
 	.globl se_m_sandstorm
 se_m_sandstorm: @ 0x0886DE5C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

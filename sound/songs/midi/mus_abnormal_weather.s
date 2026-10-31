@@ -1111,7 +1111,7 @@ sSong443_Part5: @ 0x088B1592
 	.byte	8
 	.byte	MOD , 0
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B1756, 0x2
+	.align 2, 0
 	.globl mus_abnormal_weather
 mus_abnormal_weather: @ 0x088B1758
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

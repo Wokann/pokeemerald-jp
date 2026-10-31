@@ -53,7 +53,7 @@ sSong258_Part0: @ 0x0886F73C
 	.byte	N04, Dn4, 4
 	.byte	W18
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F79B, 0x1
+	.align 2, 0
 	.globl se_rg_help_close
 se_rg_help_close: @ 0x0886F79C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

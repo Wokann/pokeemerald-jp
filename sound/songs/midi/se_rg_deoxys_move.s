@@ -169,7 +169,7 @@ sSong260_Part2: @ 0x0886F863
 	.byte	An4
 	.byte	W16
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F8C1, 0x3
+	.align 2, 0
 	.globl se_rg_deoxys_move
 se_rg_deoxys_move: @ 0x0886F8C4
 	.byte 0x03, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

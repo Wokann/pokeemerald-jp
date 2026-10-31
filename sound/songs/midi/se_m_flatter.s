@@ -38,7 +38,7 @@ sSong229_Part0: @ 0x0886E3E0
 	.byte	BEND , 49
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E41A, 0x2
+	.align 2, 0
 	.globl se_m_flatter
 se_m_flatter: @ 0x0886E41C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

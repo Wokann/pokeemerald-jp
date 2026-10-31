@@ -2962,7 +2962,7 @@ sSong448_Part7: @ 0x088B43EE
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B460F, 0x1
+	.align 2, 0
 	.globl mus_trick_house
 mus_trick_house: @ 0x088B4610
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

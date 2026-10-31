@@ -679,7 +679,7 @@ sSong435_Part3: @ 0x088AC199
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8AC23A, 0x2
+	.align 2, 0
 	.globl mus_school
 mus_school: @ 0x088AC23C
 	.byte 0x04, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

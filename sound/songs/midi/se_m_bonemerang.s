@@ -28,7 +28,7 @@ sSong187_Part0: @ 0x0886C63C
 	.byte	N01, Cn5
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C665, 0x3
+	.align 2, 0
 	.globl se_m_bonemerang
 se_m_bonemerang: @ 0x0886C668
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

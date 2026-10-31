@@ -114,7 +114,7 @@ sSong263_Part1: @ 0x0886F9FD
 	.byte	Dn5
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86FA57, 0x1
+	.align 2, 0
 	.globl se_pokenav_call
 se_pokenav_call: @ 0x0886FA58
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

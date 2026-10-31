@@ -12769,7 +12769,7 @@ sSong502_Part8: @ 0x088E3C66
 	.byte	W96
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8E4182, 0x2
+	.align 2, 0
 	.globl mus_rg_credits
 mus_rg_credits: @ 0x088E4184
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

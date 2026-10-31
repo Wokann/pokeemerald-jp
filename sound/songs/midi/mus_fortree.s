@@ -1727,7 +1727,7 @@ sSong382_Part7: @ 0x0887F264
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87F393, 0x1
+	.align 2, 0
 	.globl mus_fortree
 mus_fortree: @ 0x0887F394
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

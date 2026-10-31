@@ -845,7 +845,7 @@ sSong424_Part8: @ 0x088A12C9
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A1371, 0x3
+	.align 2, 0
 	.globl mus_victory_aqua_magma
 mus_victory_aqua_magma: @ 0x088A1374
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

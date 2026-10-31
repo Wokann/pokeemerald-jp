@@ -174,7 +174,7 @@ sSong240_Part1: @ 0x0886EDED
 	.byte	64
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86EE1A, 0x2
+	.align 2, 0
 	.globl se_m_heat_wave
 se_m_heat_wave: @ 0x0886EE1C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

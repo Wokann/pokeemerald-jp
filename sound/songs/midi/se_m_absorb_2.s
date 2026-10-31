@@ -123,7 +123,7 @@ sSong179_Part1: @ 0x0886C203
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C24F, 0x1
+	.align 2, 0
 	.globl se_m_absorb_2
 se_m_absorb_2: @ 0x0886C250
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1289,7 +1289,7 @@ sSong392_Part6: @ 0x08882201
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x88228E, 0x2
+	.align 2, 0
 	.globl mus_roulette
 mus_roulette: @ 0x08882290
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

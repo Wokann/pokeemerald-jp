@@ -35,7 +35,7 @@ sSong83_Part0: @ 0x0886968C
 	.byte	GsM2
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8696B9, 0x3
+	.align 2, 0
 	.globl se_downpour
 se_downpour: @ 0x088696BC
 	.byte 0x01, 0x00, 0x02, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -8345,7 +8345,7 @@ sSong509_Part9: @ 0x088EC235
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8EC4C3, 0x1
+	.align 2, 0
 	.globl mus_rg_vs_trainer
 mus_rg_vs_trainer: @ 0x088EC4C4
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

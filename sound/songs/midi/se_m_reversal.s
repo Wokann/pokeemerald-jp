@@ -304,7 +304,7 @@ sSong217_Part1: @ 0x0886DBBB
 	.byte	31
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DC3E, 0x2
+	.align 2, 0
 	.globl se_m_reversal
 se_m_reversal: @ 0x0886DC40
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

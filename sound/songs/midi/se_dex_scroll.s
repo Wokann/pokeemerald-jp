@@ -17,7 +17,7 @@ sSong108_Part0: @ 0x0886A02C
 	.byte	Gn4, 20
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A045, 0x3
+	.align 2, 0
 	.globl se_dex_scroll
 se_dex_scroll: @ 0x0886A048
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

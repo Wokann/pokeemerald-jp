@@ -17,7 +17,7 @@ sSong10_Part0: @ 0x08868554
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86856B, 0x1
+	.align 2, 0
 	.globl se_ledge
 se_ledge: @ 0x0886856C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

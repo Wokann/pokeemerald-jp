@@ -1605,7 +1605,7 @@ sSong366_Part8: @ 0x08879D61
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x879DA6, 0x2
+	.align 2, 0
 	.globl mus_petalburg_woods
 mus_petalburg_woods: @ 0x08879DA8
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

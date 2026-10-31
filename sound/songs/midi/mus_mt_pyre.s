@@ -2468,7 +2468,7 @@ sSong432_Part9: @ 0x088A7C34
 	.byte	W10
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A7E4B, 0x1
+	.align 2, 0
 	.globl mus_mt_pyre
 mus_mt_pyre: @ 0x088A7E4C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

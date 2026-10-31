@@ -244,7 +244,7 @@ sSong208_Part1: @ 0x0886D514
 	.byte	24
 	.byte	W05
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D57B, 0x1
+	.align 2, 0
 	.globl se_m_barrier
 se_m_barrier: @ 0x0886D57C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

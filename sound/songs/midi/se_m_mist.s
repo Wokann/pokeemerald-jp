@@ -65,7 +65,7 @@ sSong168_Part0: @ 0x0886BB44
 	.byte	BEND , 26
 	.byte	W08
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86BBAF, 0x1
+	.align 2, 0
 	.globl se_m_mist
 se_m_mist: @ 0x0886BBB0
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

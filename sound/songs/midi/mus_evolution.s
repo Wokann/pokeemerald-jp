@@ -912,7 +912,7 @@ sSong377_Part6: @ 0x0887D2F7
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87D45A, 0x2
+	.align 2, 0
 	.globl mus_evolution
 mus_evolution: @ 0x0887D45C
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

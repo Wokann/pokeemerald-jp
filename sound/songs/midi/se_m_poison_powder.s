@@ -29,7 +29,7 @@ sSong169_Part0: @ 0x0886BBBC
 	.byte	PAN , 43
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86BBE9, 0x3
+	.align 2, 0
 	.globl se_m_poison_powder
 se_m_poison_powder: @ 0x0886BBEC
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

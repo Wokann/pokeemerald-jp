@@ -3138,7 +3138,7 @@ sSong522_Part8: @ 0x088F8435
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8F8513, 0x1
+	.align 2, 0
 	.globl mus_rg_victory_trainer
 mus_rg_victory_trainer: @ 0x088F8514
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -129,7 +129,7 @@ sSong256_Part1: @ 0x0886F687
 	.byte	VOL , 0
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F6BA, 0x2
+	.align 2, 0
 	.globl se_rg_ss_anne_horn
 se_rg_ss_anne_horn: @ 0x0886F6BC
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

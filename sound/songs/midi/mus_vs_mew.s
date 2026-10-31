@@ -3845,7 +3845,7 @@ sSong472_Part7: @ 0x088CABFC
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8CAC63, 0x1
+	.align 2, 0
 	.globl mus_vs_mew
 mus_vs_mew: @ 0x088CAC64
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

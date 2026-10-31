@@ -39,7 +39,7 @@ sSong205_Part0: @ 0x0886D180
 	.byte	VOL , 0
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D1BE, 0x2
+	.align 2, 0
 	.globl se_m_sketch
 se_m_sketch: @ 0x0886D1C0
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

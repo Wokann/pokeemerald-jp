@@ -55,7 +55,7 @@ sSong264_Part1: @ 0x0886FA83
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86FAB6, 0x2
+	.align 2, 0
 	.globl se_pokenav_hang_up
 se_pokenav_hang_up: @ 0x0886FAB8
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

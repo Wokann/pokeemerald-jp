@@ -48,7 +48,7 @@ sSong193_Part0: @ 0x0886C9D4
 	.byte	BEND , 12
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86CA1D, 0x3
+	.align 2, 0
 	.globl se_m_swagger
 se_m_swagger: @ 0x0886CA20
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

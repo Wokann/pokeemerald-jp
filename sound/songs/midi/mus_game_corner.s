@@ -4153,7 +4153,7 @@ sSong426_Part9: @ 0x088A2F81
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A310A, 0x2
+	.align 2, 0
 	.globl mus_game_corner
 mus_game_corner: @ 0x088A310C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

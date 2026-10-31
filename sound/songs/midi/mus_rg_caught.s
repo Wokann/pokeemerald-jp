@@ -838,7 +838,7 @@ sSong534_Part6: @ 0x088FDBC6
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FDC6A, 0x2
+	.align 2, 0
 	.globl mus_rg_caught
 mus_rg_caught: @ 0x088FDC6C
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

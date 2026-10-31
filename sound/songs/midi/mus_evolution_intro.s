@@ -56,7 +56,7 @@ sSong376_Part3: @ 0x0887CEDC
 	.byte	N48, Bn2, 100
 	.byte	W48
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87CEE9, 0x3
+	.align 2, 0
 	.globl mus_evolution_intro
 mus_evolution_intro: @ 0x0887CEEC
 	.byte 0x04, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

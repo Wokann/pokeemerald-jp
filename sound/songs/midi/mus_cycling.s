@@ -4603,7 +4603,7 @@ sSong403_Part8: @ 0x0888BDEB
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x88BF5F, 0x1
+	.align 2, 0
 	.globl mus_cycling
 mus_cycling: @ 0x0888BF60
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

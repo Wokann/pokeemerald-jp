@@ -74,7 +74,7 @@ sSong132_Part0: @ 0x0886AA80
 	.byte	W06
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AAEF, 0x1
+	.align 2, 0
 	.globl se_m_gust
 se_m_gust: @ 0x0886AAF0
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

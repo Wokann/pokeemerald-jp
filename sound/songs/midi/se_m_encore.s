@@ -29,7 +29,7 @@ sSong222_Part0: @ 0x0886DF74
 	.byte	48
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DF9A, 0x2
+	.align 2, 0
 	.globl se_m_encore
 se_m_encore: @ 0x0886DF9C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

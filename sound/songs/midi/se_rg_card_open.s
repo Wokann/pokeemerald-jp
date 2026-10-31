@@ -78,7 +78,7 @@ sSong251_Part1: @ 0x0886F509
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F51D, 0x3
+	.align 2, 0
 	.globl se_rg_card_open
 se_rg_card_open: @ 0x0886F520
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -21,7 +21,7 @@ sSong90_Part0: @ 0x0886987C
 	.byte	W06
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86989B, 0x1
+	.align 2, 0
 	.globl se_low_health
 se_low_health: @ 0x0886989C
 	.byte 0x01, 0x00, 0x03, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -2559,7 +2559,7 @@ sSong421_Part9: @ 0x0889F62A
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x89F7D3, 0x1
+	.align 2, 0
 	.globl mus_encounter_brendan
 mus_encounter_brendan: @ 0x0889F7D4
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

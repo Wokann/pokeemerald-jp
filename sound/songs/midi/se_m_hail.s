@@ -66,7 +66,7 @@ sSong242_Part1: @ 0x0886EECD
 	.byte	Dn4
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86EEEB, 0x1
+	.align 2, 0
 	.globl se_m_hail
 se_m_hail: @ 0x0886EEEC
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

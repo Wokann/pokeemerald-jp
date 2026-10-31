@@ -2915,7 +2915,7 @@ sSong408_Part5: @ 0x08891E5F
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x892197, 0x1
+	.align 2, 0
 	.globl mus_lilycove
 mus_lilycove: @ 0x08892198
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

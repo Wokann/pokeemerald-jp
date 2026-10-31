@@ -6389,7 +6389,7 @@ sSong406_Part8: @ 0x088907CE
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x890933, 0x1
+	.align 2, 0
 	.globl mus_mt_chimney
 mus_mt_chimney: @ 0x08890934
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

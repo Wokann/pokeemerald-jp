@@ -5168,7 +5168,7 @@ sSong486_Part9: @ 0x088D611C
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D6173, 0x1
+	.align 2, 0
 	.globl mus_rg_rocket_hideout
 mus_rg_rocket_hideout: @ 0x088D6174
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1559,7 +1559,7 @@ sSong416_Part7: @ 0x0889B0FE
 	.byte	W09
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x89B24E, 0x2
+	.align 2, 0
 	.globl mus_encounter_intense
 mus_encounter_intense: @ 0x0889B250
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

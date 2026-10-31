@@ -1849,7 +1849,7 @@ sSong487_Part6: @ 0x088D6982
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D6B7D, 0x3
+	.align 2, 0
 	.globl mus_rg_gym
 mus_rg_gym: @ 0x088D6B80
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

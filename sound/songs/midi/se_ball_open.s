@@ -48,7 +48,7 @@ sSong15_Part2: @ 0x088686BB
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8686CE, 0x2
+	.align 2, 0
 	.globl se_ball_open
 se_ball_open: @ 0x088686D0
 	.byte 0x03, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

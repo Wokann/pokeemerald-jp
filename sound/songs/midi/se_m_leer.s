@@ -73,7 +73,7 @@ sSong192_Part1: @ 0x0886C9AB
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C9C3, 0x1
+	.align 2, 0
 	.globl se_m_leer
 se_m_leer: @ 0x0886C9C4
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

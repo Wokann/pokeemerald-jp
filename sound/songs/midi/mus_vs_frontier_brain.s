@@ -7947,7 +7947,7 @@ sSong471_Part9: @ 0x088C95C9
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8C97A5, 0x3
+	.align 2, 0
 	.globl mus_vs_frontier_brain
 mus_vs_frontier_brain: @ 0x088C97A8
 	.byte 0x0A, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

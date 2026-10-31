@@ -1,6 +1,9 @@
 #include "gba/gba.h"
 #include "gba/flash_internal.h"
 
+// JP retains the three alignment bytes after the library signature.
+static const char AgbLibFlashVersion[16] __attribute__((section(".rodata.agb_flash_version"))) = "FLASH1M_V103";
+
 static const struct FlashSetupInfo *const sSetupInfos[] __attribute__((section(".rodata.agb_flash_setup_infos"))) =
 {
     &MX29L010,

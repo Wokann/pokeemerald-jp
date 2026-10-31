@@ -2690,7 +2690,7 @@ sSong547_Part8: @ 0x089064D7
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x90653D, 0x3
+	.align 2, 0
 	.globl mus_rg_sevii_123
 mus_rg_sevii_123: @ 0x08906540
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -2512,7 +2512,7 @@ sSong431_Part8: @ 0x088A70AE
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A719A, 0x2
+	.align 2, 0
 	.globl mus_sailing
 mus_sailing: @ 0x088A719C
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

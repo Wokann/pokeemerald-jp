@@ -2709,7 +2709,7 @@ sSong539_Part7: @ 0x088FFC54
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FFE71, 0x3
+	.align 2, 0
 	.globl mus_rg_union_room
 mus_rg_union_room: @ 0x088FFE74
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

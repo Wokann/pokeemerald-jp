@@ -1977,7 +1977,7 @@ sSong503_Part7: @ 0x088E4BD4
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8E4C09, 0x3
+	.align 2, 0
 	.globl mus_rg_route1
 mus_rg_route1: @ 0x088E4C0C
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

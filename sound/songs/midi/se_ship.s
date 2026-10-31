@@ -65,7 +65,7 @@ sSong19_Part0: @ 0x0886879C
 	.byte	W22
 	.byte	EOT
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8687E1, 0x3
+	.align 2, 0
 	.globl se_ship
 se_ship: @ 0x088687E4
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

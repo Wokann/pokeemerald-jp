@@ -98,7 +98,7 @@ sSong231_Part1: @ 0x0886E567
 	.byte	18
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E5AB, 0x1
+	.align 2, 0
 	.globl se_m_grasswhistle
 se_m_grasswhistle: @ 0x0886E5AC
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

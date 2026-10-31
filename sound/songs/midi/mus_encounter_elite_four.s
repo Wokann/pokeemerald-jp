@@ -2304,7 +2304,7 @@ sSong450_Part8: @ 0x088B5620
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B579F, 0x1
+	.align 2, 0
 	.globl mus_encounter_elite_four
 mus_encounter_elite_four: @ 0x088B57A0
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

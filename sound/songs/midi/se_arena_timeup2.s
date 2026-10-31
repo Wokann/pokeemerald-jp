@@ -38,7 +38,7 @@ sSong266_Part1: @ 0x0886FB18
 	.byte	W12
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86FB2F, 0x1
+	.align 2, 0
 	.globl se_arena_timeup2
 se_arena_timeup2: @ 0x0886FB30
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

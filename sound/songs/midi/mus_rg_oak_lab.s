@@ -1226,7 +1226,7 @@ sSong513_Part5: @ 0x088F0CFD
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8F0E0F, 0x1
+	.align 2, 0
 	.globl mus_rg_oak_lab
 mus_rg_oak_lab: @ 0x088F0E10
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

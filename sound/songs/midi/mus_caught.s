@@ -838,7 +838,7 @@ sSong352_Part6: @ 0x08870E7E
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x870F22, 0x2
+	.align 2, 0
 	.globl mus_caught
 mus_caught: @ 0x08870F24
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

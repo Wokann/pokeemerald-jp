@@ -57,7 +57,7 @@ sSong241_Part0: @ 0x0886EE2C
 	.byte	VOL , 11
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86EE7B, 0x1
+	.align 2, 0
 	.globl se_m_uproar
 se_m_uproar: @ 0x0886EE7C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

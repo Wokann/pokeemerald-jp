@@ -3136,7 +3136,7 @@ sSong445_Part7: @ 0x088B271B
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B2B0D, 0x3
+	.align 2, 0
 	.globl mus_sootopolis
 mus_sootopolis: @ 0x088B2B10
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

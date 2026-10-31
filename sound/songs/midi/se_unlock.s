@@ -44,7 +44,7 @@ sSong44_Part1: @ 0x08868CFA
 	.byte	N02
 	.byte	W18
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868D09, 0x3
+	.align 2, 0
 	.globl se_unlock
 se_unlock: @ 0x08868D0C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

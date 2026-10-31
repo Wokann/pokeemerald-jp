@@ -666,7 +666,7 @@ sSong495_Part6: @ 0x088DB52F
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8DB5B1, 0x3
+	.align 2, 0
 	.globl mus_rg_encounter_rocket
 mus_rg_encounter_rocket: @ 0x088DB5B4
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

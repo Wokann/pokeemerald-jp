@@ -26,7 +26,7 @@ sSong265_Part1: @ 0x0886FAD9
 	.byte	W12
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86FAEA, 0x2
+	.align 2, 0
 	.globl se_arena_timeup1
 se_arena_timeup1: @ 0x0886FAEC
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

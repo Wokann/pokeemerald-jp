@@ -92,7 +92,7 @@ sSong221_Part1: @ 0x0886DF53
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DF63, 0x1
+	.align 2, 0
 	.globl se_m_tri_attack2
 se_m_tri_attack2: @ 0x0886DF64
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

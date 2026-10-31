@@ -23,7 +23,7 @@ sSong75_Part0: @ 0x088694A4
 	.byte	N01, Cn4, 72
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8694C7, 0x1
+	.align 2, 0
 	.globl se_balloon_blue
 se_balloon_blue: @ 0x088694C8
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

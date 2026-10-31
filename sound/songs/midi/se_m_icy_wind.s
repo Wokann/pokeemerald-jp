@@ -40,7 +40,7 @@ sSong137_Part1: @ 0x0886AC4C
 	.byte	PAN , 57
 	.byte	W14
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AC66, 0x2
+	.align 2, 0
 	.globl se_m_icy_wind
 se_m_icy_wind: @ 0x0886AC68
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1975,7 +1975,7 @@ sSong358_Part2: @ 0x08873DC1
 	.byte	GsM2
 	.byte	W48
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x874151, 0x3
+	.align 2, 0
 	.globl mus_c_vs_legend_beast
 mus_c_vs_legend_beast: @ 0x08874154
 	.byte 0x03, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

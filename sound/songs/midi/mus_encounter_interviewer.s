@@ -1016,7 +1016,7 @@ sSong453_Part8: @ 0x088B689D
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B692F, 0x1
+	.align 2, 0
 	.globl mus_encounter_interviewer
 mus_encounter_interviewer: @ 0x088B6930
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1226,7 +1226,7 @@ sSong428_Part8: @ 0x088A464A
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A46E5, 0x3
+	.align 2, 0
 	.globl mus_safari_zone
 mus_safari_zone: @ 0x088A46E8
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

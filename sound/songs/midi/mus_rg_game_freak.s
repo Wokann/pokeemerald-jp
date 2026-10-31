@@ -2046,7 +2046,7 @@ sSong533_Part4: @ 0x088FD683
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FD831, 0x3
+	.align 2, 0
 	.globl mus_rg_game_freak
 mus_rg_game_freak: @ 0x088FD834
 	.byte 0x05, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

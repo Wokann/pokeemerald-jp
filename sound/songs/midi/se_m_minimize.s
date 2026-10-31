@@ -136,7 +136,7 @@ sSong204_Part0: @ 0x0886D0A0
 	.byte	46
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D173, 0x1
+	.align 2, 0
 	.globl se_m_minimize
 se_m_minimize: @ 0x0886D174
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

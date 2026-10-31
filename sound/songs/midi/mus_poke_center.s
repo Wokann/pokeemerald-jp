@@ -2285,7 +2285,7 @@ sSong400_Part8: @ 0x08887527
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8876A9, 0x3
+	.align 2, 0
 	.globl mus_poke_center
 mus_poke_center: @ 0x088876AC
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

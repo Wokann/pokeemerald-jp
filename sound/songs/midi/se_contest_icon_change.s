@@ -16,7 +16,7 @@ sSong99_Part0: @ 0x08869B30
 	.byte	Gn4, 64
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869B46, 0x2
+	.align 2, 0
 	.globl se_contest_icon_change
 se_contest_icon_change: @ 0x08869B48
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

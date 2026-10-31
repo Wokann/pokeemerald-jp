@@ -2029,7 +2029,7 @@ sSong398_Part9: @ 0x088856C8
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x88576E, 0x2
+	.align 2, 0
 	.globl mus_verdanturf
 mus_verdanturf: @ 0x08885770
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

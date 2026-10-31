@@ -131,7 +131,7 @@ sSong267_Part2: @ 0x0886FBD7
 	.byte	W12
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86FC03, 0x1
+	.align 2, 0
 	.globl se_pike_curtain_close
 se_pike_curtain_close: @ 0x0886FC04
 	.byte 0x03, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

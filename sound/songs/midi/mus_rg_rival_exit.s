@@ -1383,7 +1383,7 @@ sSong528_Part8: @ 0x088FC61B
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FC64D, 0x3
+	.align 2, 0
 	.globl mus_rg_rival_exit
 mus_rg_rival_exit: @ 0x088FC650
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

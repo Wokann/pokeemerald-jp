@@ -58,7 +58,7 @@ sSong148_Part0: @ 0x0886B1AC
 	.byte	N01, Cn2
 	.byte	W08
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B20B, 0x1
+	.align 2, 0
 	.globl se_m_toxic
 se_m_toxic: @ 0x0886B20C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

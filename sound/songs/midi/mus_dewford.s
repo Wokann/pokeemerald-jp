@@ -2675,7 +2675,7 @@ sSong427_Part9: @ 0x088A3E17
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A3F55, 0x3
+	.align 2, 0
 	.globl mus_dewford
 mus_dewford: @ 0x088A3F58
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

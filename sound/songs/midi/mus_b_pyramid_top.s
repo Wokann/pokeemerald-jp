@@ -806,7 +806,7 @@ sSong462_Part6: @ 0x088BEFBE
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8BF05A, 0x2
+	.align 2, 0
 	.globl mus_b_pyramid_top
 mus_b_pyramid_top: @ 0x088BF05C
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

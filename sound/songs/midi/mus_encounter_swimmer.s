@@ -880,7 +880,7 @@ sSong385_Part7: @ 0x08880A38
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x880AAA, 0x2
+	.align 2, 0
 	.globl mus_encounter_swimmer
 mus_encounter_swimmer: @ 0x08880AAC
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -21,7 +21,7 @@ sSong21_Part0: @ 0x08868838
 	.byte	Gn6, 24
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868855, 0x3
+	.align 2, 0
 	.globl se_pin
 se_pin: @ 0x08868858
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

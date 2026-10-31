@@ -23,7 +23,7 @@ sSong134_Part0: @ 0x0886AB48
 	.byte	N02, Cn6, 96
 	.byte	W15
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AB6D, 0x3
+	.align 2, 0
 	.globl se_m_double_slap
 se_m_double_slap: @ 0x0886AB70
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

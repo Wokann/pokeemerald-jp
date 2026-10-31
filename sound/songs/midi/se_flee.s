@@ -35,7 +35,7 @@ sSong17_Part0: @ 0x08868738
 	.byte	Fs3, 28
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868772, 0x2
+	.align 2, 0
 	.globl se_flee
 se_flee: @ 0x08868774
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

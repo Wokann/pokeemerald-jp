@@ -3957,7 +3957,7 @@ sSong411_Part9: @ 0x088949E2
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x894AEA, 0x2
+	.align 2, 0
 	.globl mus_underwater
 mus_underwater: @ 0x08894AEC
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

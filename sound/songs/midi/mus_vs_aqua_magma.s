@@ -3449,7 +3449,7 @@ sSong475_Part7: @ 0x088CCA44
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8CCBE6, 0x2
+	.align 2, 0
 	.globl mus_vs_aqua_magma
 mus_vs_aqua_magma: @ 0x088CCBE8
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

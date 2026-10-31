@@ -126,7 +126,7 @@ sSong387_Part4: @ 0x0888146F
 	.byte	N04, An3, 20
 	.byte	W16
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8814AF, 0x1
+	.align 2, 0
 	.globl mus_obtain_berry
 mus_obtain_berry: @ 0x088814B0
 	.byte 0x05, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1727,7 +1727,7 @@ sSong393_Part6: @ 0x08882A0E
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x882B16, 0x2
+	.align 2, 0
 	.globl mus_link_contest_p1
 mus_link_contest_p1: @ 0x08882B18
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

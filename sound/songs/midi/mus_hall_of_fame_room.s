@@ -1578,7 +1578,7 @@ sSong447_Part6: @ 0x088B36AB
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B372D, 0x3
+	.align 2, 0
 	.globl mus_hall_of_fame_room
 mus_hall_of_fame_room: @ 0x088B3730
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

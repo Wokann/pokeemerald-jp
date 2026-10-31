@@ -132,7 +132,7 @@ sSong184_Part0: @ 0x0886C4B4
 	.byte	BEND , 57
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C591, 0x3
+	.align 2, 0
 	.globl se_m_supersonic
 se_m_supersonic: @ 0x0886C594
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

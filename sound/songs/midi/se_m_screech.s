@@ -80,7 +80,7 @@ sSong181_Part1: @ 0x0886C306
 	.byte	BEND , 64
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C323, 0x1
+	.align 2, 0
 	.globl se_m_screech
 se_m_screech: @ 0x0886C324
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

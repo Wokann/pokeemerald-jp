@@ -5386,7 +5386,7 @@ sSong433_Part9: @ 0x088A9A8E
 	.byte	W10
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A9C87, 0x1
+	.align 2, 0
 	.globl mus_slateport
 mus_slateport: @ 0x088A9C88
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

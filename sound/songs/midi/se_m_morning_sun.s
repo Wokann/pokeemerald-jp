@@ -103,7 +103,7 @@ sSong228_Part1: @ 0x0886E391
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E3CF, 0x1
+	.align 2, 0
 	.globl se_m_morning_sun
 se_m_morning_sun: @ 0x0886E3D0
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

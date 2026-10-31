@@ -38,7 +38,7 @@ sSong166_Part0: @ 0x0886BAB8
 	.byte	VOL , 110
 	.byte	W14
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86BAF5, 0x3
+	.align 2, 0
 	.globl se_m_horn_attack
 se_m_horn_attack: @ 0x0886BAF8
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

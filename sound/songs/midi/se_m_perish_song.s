@@ -254,7 +254,7 @@ sSong173_Part2: @ 0x0886BF10
 	.byte	VOL , 10
 	.byte	W21
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86BF8B, 0x1
+	.align 2, 0
 	.globl se_m_perish_song
 se_m_perish_song: @ 0x0886BF8C
 	.byte 0x03, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -54,7 +54,7 @@ sSong111_Part1: @ 0x0886A11D
 	.byte	Gn3, 32
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A146, 0x2
+	.align 2, 0
 	.globl se_pokenav_off
 se_pokenav_off: @ 0x0886A148
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

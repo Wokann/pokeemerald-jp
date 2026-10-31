@@ -304,7 +304,7 @@ sSong234_Part1: @ 0x0886E80D
 	.byte	VOL , 12
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E8B2, 0x2
+	.align 2, 0
 	.globl se_m_earthquake
 se_m_earthquake: @ 0x0886E8B4
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -2808,7 +2808,7 @@ sSong422_Part7: @ 0x088A0446
 	.byte	W10
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8A05DB, 0x1
+	.align 2, 0
 	.globl mus_ever_grande
 mus_ever_grande: @ 0x088A05DC
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

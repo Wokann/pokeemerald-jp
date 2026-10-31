@@ -570,7 +570,7 @@ sSong356_Part2: @ 0x088730F0
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8731BB, 0x1
+	.align 2, 0
 	.globl mus_c_comm_center
 mus_c_comm_center: @ 0x088731BC
 	.byte 0x03, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

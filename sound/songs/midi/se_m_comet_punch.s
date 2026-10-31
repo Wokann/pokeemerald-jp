@@ -43,7 +43,7 @@ sSong139_Part1: @ 0x0886AD26
 	.byte	PAN , 56
 	.byte	W18
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AD3D, 0x3
+	.align 2, 0
 	.globl se_m_comet_punch
 se_m_comet_punch: @ 0x0886AD40
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

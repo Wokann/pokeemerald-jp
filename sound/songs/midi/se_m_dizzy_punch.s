@@ -50,7 +50,7 @@ sSong176_Part0: @ 0x0886C06C
 	.byte	W14
 	.byte	VOL , 90
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C0BE, 0x2
+	.align 2, 0
 	.globl se_m_dizzy_punch
 se_m_dizzy_punch: @ 0x0886C0C0
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

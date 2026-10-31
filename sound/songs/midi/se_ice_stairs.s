@@ -32,7 +32,7 @@ sSong40_Part1: @ 0x08868BCD
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868BDD, 0x3
+	.align 2, 0
 	.globl se_ice_stairs
 se_ice_stairs: @ 0x08868BE0
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

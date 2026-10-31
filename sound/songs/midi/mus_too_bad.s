@@ -180,7 +180,7 @@ sSong391_Part4: @ 0x08881C63
 	.byte	W01
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x881C7B, 0x1
+	.align 2, 0
 	.globl mus_too_bad
 mus_too_bad: @ 0x08881C7C
 	.byte 0x05, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -219,7 +219,7 @@ sSong158_Part1: @ 0x0886B71C
 	.byte	W03
 	.byte	55
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B77A, 0x2
+	.align 2, 0
 	.globl se_m_fly
 se_m_fly: @ 0x0886B77C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -218,7 +218,7 @@ sSong246_Part1: @ 0x0886F312
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F34E, 0x2
+	.align 2, 0
 	.globl se_m_haze
 se_m_haze: @ 0x0886F350
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

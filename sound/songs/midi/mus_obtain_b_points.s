@@ -538,7 +538,7 @@ sSong459_Part8: @ 0x088BC834
 	.byte	N02, Cn5, 80
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8BC8A2, 0x2
+	.align 2, 0
 	.globl mus_obtain_b_points
 mus_obtain_b_points: @ 0x088BC8A4
 	.byte 0x09, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

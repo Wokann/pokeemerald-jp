@@ -179,7 +179,7 @@ sSong191_Part1: @ 0x0886C92A
 	.byte	W12
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C946, 0x2
+	.align 2, 0
 	.globl se_m_swords_dance
 se_m_swords_dance: @ 0x0886C948
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

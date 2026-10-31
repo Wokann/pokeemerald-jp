@@ -35,7 +35,7 @@ sSong61_Part0: @ 0x08869170
 	.byte	BEND , 55
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8691A3, 0x1
+	.align 2, 0
 	.globl se_ball_throw
 se_ball_throw: @ 0x088691A4
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

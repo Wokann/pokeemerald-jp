@@ -31,7 +31,7 @@ sSong46_Part0: @ 0x08868D54
 	.byte	N03, En5, 16
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868D86, 0x2
+	.align 2, 0
 	.globl se_warp_out
 se_warp_out: @ 0x08868D88
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

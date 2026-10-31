@@ -1727,7 +1727,7 @@ sSong479_Part7: @ 0x088D01DD
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D02BE, 0x2
+	.align 2, 0
 	.globl mus_vs_regi
 mus_vs_regi: @ 0x088D02C0
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

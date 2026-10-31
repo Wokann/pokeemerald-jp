@@ -3616,7 +3616,7 @@ sSong361_Part7: @ 0x08876669
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x876831, 0x3
+	.align 2, 0
 	.globl mus_route120
 mus_route120: @ 0x08876834
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

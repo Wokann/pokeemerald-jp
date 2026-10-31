@@ -467,7 +467,7 @@ sSong488_Part3: @ 0x088D6DBE
 	.byte	23
 	.byte	W36
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D6E16, 0x2
+	.align 2, 0
 	.globl mus_rg_jigglypuff
 mus_rg_jigglypuff: @ 0x088D6E18
 	.byte 0x04, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

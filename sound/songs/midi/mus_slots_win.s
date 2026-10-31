@@ -210,7 +210,7 @@ sSong390_Part6: @ 0x08881B4A
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x881B7D, 0x3
+	.align 2, 0
 	.globl mus_slots_win
 mus_slots_win: @ 0x08881B80
 	.byte 0x07, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

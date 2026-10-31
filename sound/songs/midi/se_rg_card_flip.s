@@ -19,7 +19,7 @@ sSong249_Part0: @ 0x0886F43C
 	.byte	W21
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F459, 0x3
+	.align 2, 0
 	.globl se_rg_card_flip
 se_rg_card_flip: @ 0x0886F45C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

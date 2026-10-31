@@ -3452,7 +3452,7 @@ sSong465_Part6: @ 0x088C1B5F
 	.byte	W12
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8C1D7F, 0x1
+	.align 2, 0
 	.globl mus_b_tower
 mus_b_tower: @ 0x088C1D80
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

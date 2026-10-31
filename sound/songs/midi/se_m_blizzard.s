@@ -74,7 +74,7 @@ sSong153_Part0: @ 0x0886B410
 	.byte	W06
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B47F, 0x1
+	.align 2, 0
 	.globl se_m_blizzard
 se_m_blizzard: @ 0x0886B480
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -20,7 +20,7 @@ sSong51_Part0: @ 0x08868F28
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868F3F, 0x1
+	.align 2, 0
 	.globl se_truck_unload
 se_truck_unload: @ 0x08868F40
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

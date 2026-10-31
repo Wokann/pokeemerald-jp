@@ -251,7 +251,7 @@ sSong239_Part1: @ 0x0886ECD2
 	.byte	N02
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86ED17, 0x1
+	.align 2, 0
 	.globl se_m_stat_increase
 se_m_stat_increase: @ 0x0886ED18
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

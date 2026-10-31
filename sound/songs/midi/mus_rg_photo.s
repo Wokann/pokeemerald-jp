@@ -217,7 +217,7 @@ sSong532_Part4: @ 0x088FCF16
 	.byte	W24
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FCF2E, 0x2
+	.align 2, 0
 	.globl mus_rg_photo
 mus_rg_photo: @ 0x088FCF30
 	.byte 0x05, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

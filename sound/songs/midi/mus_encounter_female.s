@@ -1214,7 +1214,7 @@ sSong407_Part8: @ 0x08890EE7
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x890FA3, 0x1
+	.align 2, 0
 	.globl mus_encounter_female
 mus_encounter_female: @ 0x08890FA4
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

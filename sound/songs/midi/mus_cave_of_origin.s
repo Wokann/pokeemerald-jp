@@ -1875,7 +1875,7 @@ sSong386_Part8: @ 0x08881397
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8813CD, 0x3
+	.align 2, 0
 	.globl mus_cave_of_origin
 mus_cave_of_origin: @ 0x088813D0
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -2690,7 +2690,7 @@ sSong526_Part8: @ 0x088FB5D7
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FB63D, 0x3
+	.align 2, 0
 	.globl mus_rg_pewter
 mus_rg_pewter: @ 0x088FB640
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

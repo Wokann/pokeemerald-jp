@@ -1650,7 +1650,7 @@ sSong517_Part6: @ 0x088F3C0B
 	.byte	MOD , 0
 	.byte	W72
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8F3E17, 0x1
+	.align 2, 0
 	.globl mus_rg_surf
 mus_rg_surf: @ 0x088F3E18
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

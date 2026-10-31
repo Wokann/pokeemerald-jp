@@ -2717,7 +2717,7 @@ sSong375_Part6: @ 0x0887CD0C
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87CE76, 0x2
+	.align 2, 0
 	.globl mus_oceanic_museum
 mus_oceanic_museum: @ 0x0887CE78
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

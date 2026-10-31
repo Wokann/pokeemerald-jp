@@ -760,7 +760,7 @@ sSong351_Part3: @ 0x08870A2F
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x870AEE, 0x2
+	.align 2, 0
 	.globl mus_gsc_route38
 mus_gsc_route38: @ 0x08870AF0
 	.byte 0x04, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

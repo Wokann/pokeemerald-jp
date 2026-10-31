@@ -19,7 +19,7 @@ sSong38_Part0: @ 0x08868B44
 	.byte	W01
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868B5B, 0x1
+	.align 2, 0
 	.globl se_contest_condition_lose
 se_contest_condition_lose: @ 0x08868B5C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

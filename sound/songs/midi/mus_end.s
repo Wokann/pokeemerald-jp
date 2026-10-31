@@ -2,8 +2,6 @@
 	.section .rodata
 	.include "asm/macros.inc"
 
-		.globl gUnknown_88BA568
-	.set gUnknown_88BA568, mus_end  @ 0x088BA568
 	.globl sSong456_Part0
 sSong456_Part0: @ 0x088BA074
 	.byte	KEYSH , 0
@@ -906,7 +904,7 @@ sSong456_Part1: @ 0x088BA399
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8BA565, 0x3
+	.align 2, 0
 	.globl mus_end
 mus_end: @ 0x088BA568
 	.byte 0x02, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

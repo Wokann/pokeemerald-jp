@@ -2662,7 +2662,7 @@ sSong542_Part7: @ 0x08901A5E
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x901C7B, 0x1
+	.align 2, 0
 	.globl mus_rg_berry_pick
 mus_rg_berry_pick: @ 0x08901C7C
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

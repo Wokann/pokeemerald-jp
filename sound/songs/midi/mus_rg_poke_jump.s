@@ -2708,7 +2708,7 @@ sSong538_Part7: @ 0x088FECDA
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FEEF7, 0x1
+	.align 2, 0
 	.globl mus_rg_poke_jump
 mus_rg_poke_jump: @ 0x088FEEF8
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

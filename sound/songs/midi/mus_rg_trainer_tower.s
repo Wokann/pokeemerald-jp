@@ -1849,7 +1849,7 @@ sSong556_Part6: @ 0x0890E1A2
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x90E39D, 0x3
+	.align 2, 0
 	.globl mus_rg_trainer_tower
 mus_rg_trainer_tower: @ 0x0890E3A0
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

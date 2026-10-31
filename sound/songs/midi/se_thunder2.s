@@ -51,7 +51,7 @@ sSong88_Part0: @ 0x088697EC
 	.byte	W06
 	.byte	EOT
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86982E, 0x2
+	.align 2, 0
 	.globl se_thunder2
 se_thunder2: @ 0x08869830
 	.byte 0x01, 0x00, 0x03, 0xB2  @ trackCount, blockCount, priority, reverb

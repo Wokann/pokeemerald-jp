@@ -79,7 +79,7 @@ sSong206_Part1: @ 0x0886D239
 	.byte	W04
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D24B, 0x1
+	.align 2, 0
 	.globl se_m_swift
 se_m_swift: @ 0x0886D24C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

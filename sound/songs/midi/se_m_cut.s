@@ -72,7 +72,7 @@ sSong128_Part1: @ 0x0886A916
 	.byte	N24, Gs3
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A929, 0x3
+	.align 2, 0
 	.globl se_m_cut
 se_m_cut: @ 0x0886A92C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

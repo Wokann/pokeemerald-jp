@@ -26,7 +26,7 @@ sSong262_Part0: @ 0x0886F994
 	.byte	W03
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F9B7, 0x1
+	.align 2, 0
 	.globl se_rg_poke_jump_failure
 se_rg_poke_jump_failure: @ 0x0886F9B8
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

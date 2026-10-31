@@ -818,7 +818,7 @@ sSong464_Part6: @ 0x088C09D3
 	.byte	1
 	.byte	W48
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8C0A49, 0x3
+	.align 2, 0
 	.globl mus_rayquaza_appears
 mus_rayquaza_appears: @ 0x088C0A4C
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

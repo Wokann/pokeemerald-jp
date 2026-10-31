@@ -2487,7 +2487,7 @@ sSong525_Part8: @ 0x088FA70E
 	.byte	W15
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8FA74D, 0x3
+	.align 2, 0
 	.globl mus_rg_vermillion
 mus_rg_vermillion: @ 0x088FA750
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

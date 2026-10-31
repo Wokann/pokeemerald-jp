@@ -41,7 +41,7 @@ sSong155_Part0: @ 0x0886B4D8
 	.byte	Gn5, 64
 	.byte	W10
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86B513, 0x1
+	.align 2, 0
 	.globl se_m_scratch
 se_m_scratch: @ 0x0886B514
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

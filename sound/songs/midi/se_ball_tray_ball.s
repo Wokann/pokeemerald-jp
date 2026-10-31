@@ -19,7 +19,7 @@ sSong115_Part0: @ 0x0886A430
 	.byte	VOL , 28
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A44A, 0x2
+	.align 2, 0
 	.globl se_ball_tray_ball
 se_ball_tray_ball: @ 0x0886A44C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

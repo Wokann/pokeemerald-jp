@@ -1062,7 +1062,7 @@ sSong357_Part3: @ 0x0887361A
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x873779, 0x3
+	.align 2, 0
 	.globl mus_gsc_pewter
 mus_gsc_pewter: @ 0x0887377C
 	.byte 0x04, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

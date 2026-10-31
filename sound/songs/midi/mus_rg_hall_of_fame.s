@@ -1921,7 +1921,7 @@ sSong498_Part8: @ 0x088DC869
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8DC8CF, 0x1
+	.align 2, 0
 	.globl mus_rg_hall_of_fame
 mus_rg_hall_of_fame: @ 0x088DC8D0
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

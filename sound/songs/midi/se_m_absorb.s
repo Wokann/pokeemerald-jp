@@ -44,7 +44,7 @@ sSong180_Part0: @ 0x0886C260
 	.byte	BEND , 127
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C2A7, 0x1
+	.align 2, 0
 	.globl se_m_absorb
 se_m_absorb: @ 0x0886C2A8
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

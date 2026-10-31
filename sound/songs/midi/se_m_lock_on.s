@@ -40,7 +40,7 @@ sSong210_Part0: @ 0x0886D5F8
 	.byte	N06, Bn3, 100
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86D639, 0x3
+	.align 2, 0
 	.globl se_m_lock_on
 se_m_lock_on: @ 0x0886D63C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

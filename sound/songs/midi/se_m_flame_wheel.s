@@ -86,7 +86,7 @@ sSong144_Part1: @ 0x0886AF8B
 	.byte	W03
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AFB2, 0x2
+	.align 2, 0
 	.globl se_m_flame_wheel
 se_m_flame_wheel: @ 0x0886AFB4
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

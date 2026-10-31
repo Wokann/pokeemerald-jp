@@ -27,7 +27,7 @@ sSong194_Part0: @ 0x0886CA2C
 	.byte	En6, 60
 	.byte	W04
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86CA57, 0x1
+	.align 2, 0
 	.globl se_m_swagger2
 se_m_swagger2: @ 0x0886CA58
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

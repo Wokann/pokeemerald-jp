@@ -636,7 +636,7 @@ sSong388_Part6: @ 0x088817D7
 	.byte	N72, An2, 92
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x881813, 0x1
+	.align 2, 0
 	.globl mus_awaken_legend
 mus_awaken_legend: @ 0x08881814
 	.byte 0x07, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

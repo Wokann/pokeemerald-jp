@@ -3414,7 +3414,7 @@ sSong552_Part7: @ 0x0890B8F4
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x90B95B, 0x1
+	.align 2, 0
 	.globl mus_rg_vs_mewtwo
 mus_rg_vs_mewtwo: @ 0x0890B95C
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

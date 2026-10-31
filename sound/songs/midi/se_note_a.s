@@ -27,7 +27,7 @@ sSong67_Part1: @ 0x088692DC
 	.byte	N06, En6, 32
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8692EE, 0x2
+	.align 2, 0
 	.globl se_note_a
 se_note_a: @ 0x088692F0
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

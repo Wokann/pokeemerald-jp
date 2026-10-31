@@ -2088,7 +2088,7 @@ sSong373_Part5: @ 0x0887B045
 	.byte	W07
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x87B171, 0x3
+	.align 2, 0
 	.globl mus_lilycove_museum
 mus_lilycove_museum: @ 0x0887B174
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

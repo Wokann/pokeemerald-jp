@@ -2520,7 +2520,7 @@ sSong506_Part9: @ 0x088E7027
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8E7129, 0x3
+	.align 2, 0
 	.globl mus_rg_route11
 mus_rg_route11: @ 0x088E712C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

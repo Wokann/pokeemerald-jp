@@ -41,7 +41,7 @@ sSong20_Part0: @ 0x088687F0
 	.byte	BEND , 27
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868829, 0x3
+	.align 2, 0
 	.globl se_bang
 se_bang: @ 0x0886882C
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

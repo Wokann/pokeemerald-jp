@@ -2344,7 +2344,7 @@ sSong482_Part7: @ 0x088D2151
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D2285, 0x3
+	.align 2, 0
 	.globl mus_vs_elite_four
 mus_vs_elite_four: @ 0x088D2288
 	.byte 0x08, 0x00, 0x01, 0xB2  @ trackCount, blockCount, priority, reverb

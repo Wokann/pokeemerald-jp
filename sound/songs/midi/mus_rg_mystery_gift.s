@@ -779,7 +779,7 @@ sSong541_Part6: @ 0x08900D21
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x900D4E, 0x2
+	.align 2, 0
 	.globl mus_rg_mystery_gift
 mus_rg_mystery_gift: @ 0x08900D50
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

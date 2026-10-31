@@ -543,7 +543,7 @@ sSong444_Part2: @ 0x088B1989
 	.byte	GsM2
 	.byte	MOD , 0
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8B1A32, 0x2
+	.align 2, 0
 	.globl mus_weather_groudon
 mus_weather_groudon: @ 0x088B1A34
 	.byte 0x03, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

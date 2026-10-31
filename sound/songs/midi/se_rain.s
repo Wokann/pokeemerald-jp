@@ -36,7 +36,7 @@ sSong85_Part0: @ 0x08869708
 	.byte	GsM2
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869736, 0x2
+	.align 2, 0
 	.globl se_rain
 se_rain: @ 0x08869738
 	.byte 0x01, 0x00, 0x02, 0xB2  @ trackCount, blockCount, priority, reverb

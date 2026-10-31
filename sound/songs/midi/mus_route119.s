@@ -5387,7 +5387,7 @@ sSong402_Part8: @ 0x0888A5D4
 	.byte	W08
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x88A779, 0x3
+	.align 2, 0
 	.globl mus_route119
 mus_route119: @ 0x0888A77C
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

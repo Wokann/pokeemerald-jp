@@ -25,7 +25,7 @@ sSong100_Part0: @ 0x08869B54
 	.byte	BEND , 127
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869B7A, 0x2
+	.align 2, 0
 	.globl se_contest_icon_clear
 se_contest_icon_clear: @ 0x08869B7C
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

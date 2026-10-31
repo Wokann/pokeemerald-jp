@@ -33,7 +33,7 @@ sSong126_Part0: @ 0x0886A804
 	.byte	77
 	.byte	W05
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A831, 0x3
+	.align 2, 0
 	.globl se_m_bubble3
 se_m_bubble3: @ 0x0886A834
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

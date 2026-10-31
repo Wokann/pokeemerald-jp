@@ -591,7 +591,8 @@ __attribute__((naked)) void *_sbrk(int incr)
         "pop {r4, r5, r6, pc}\n\t"
         ".align 2, 0\n\t"
         "_0829BBBC: .4byte gUnknown_3001AA0\n\t"
-        "_0829BBC0: .4byte gUnknown_88BA568\n\t"
+        // JP newlib end-marker literal coincides with this real song header.
+        "_0829BBC0: .4byte mus_end\n\t"
         "_0829BBC4: .4byte gSbrkHeapStackCollision\n\t"
         ".syntax divided\n\t"
     );

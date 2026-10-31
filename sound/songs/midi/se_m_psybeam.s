@@ -112,7 +112,7 @@ sSong189_Part1: @ 0x0886C78F
 	.byte	38
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86C7BB, 0x1
+	.align 2, 0
 	.globl se_m_psybeam
 se_m_psybeam: @ 0x0886C7BC
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

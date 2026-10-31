@@ -3285,7 +3285,7 @@ sSong490_Part9: @ 0x088D88F3
 	.byte	W13
 	.byte	8
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D898B, 0x1
+	.align 2, 0
 	.globl mus_rg_title
 mus_rg_title: @ 0x088D898C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

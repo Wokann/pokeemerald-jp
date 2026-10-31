@@ -1813,7 +1813,7 @@ sSong363_Part6: @ 0x08877B94
 	.byte	W07
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x877BE1, 0x3
+	.align 2, 0
 	.globl mus_oldale
 mus_oldale: @ 0x08877BE4
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

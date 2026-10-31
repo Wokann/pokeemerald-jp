@@ -52,7 +52,7 @@ sSong248_Part1: @ 0x0886F3FF
 	.byte	BEND , 127
 	.byte	W09
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86F429, 0x3
+	.align 2, 0
 	.globl se_rg_door
 se_rg_door: @ 0x0886F42C
 	.byte 0x02, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -1413,7 +1413,7 @@ sSong504_Part5: @ 0x088E5338
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8E5479, 0x3
+	.align 2, 0
 	.globl mus_rg_route24
 mus_rg_route24: @ 0x088E547C
 	.byte 0x06, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

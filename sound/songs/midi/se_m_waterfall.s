@@ -105,7 +105,7 @@ sSong216_Part1: @ 0x0886DA1D
 	.byte	Gn2
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86DA41, 0x3
+	.align 2, 0
 	.globl se_m_waterfall
 se_m_waterfall: @ 0x0886DA44
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

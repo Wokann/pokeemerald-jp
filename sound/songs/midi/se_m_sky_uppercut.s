@@ -71,7 +71,7 @@ sSong238_Part1: @ 0x0886EB81
 	.byte	W06
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86EB97, 0x1
+	.align 2, 0
 	.globl se_m_sky_uppercut
 se_m_sky_uppercut: @ 0x0886EB98
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

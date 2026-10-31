@@ -2556,7 +2556,7 @@ sSong415_Part9: @ 0x0889A76F
 	.byte	W09
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x89A919, 0x3
+	.align 2, 0
 	.globl mus_encounter_may
 mus_encounter_may: @ 0x0889A91C
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

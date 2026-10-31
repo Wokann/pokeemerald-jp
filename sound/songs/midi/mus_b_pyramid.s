@@ -6119,7 +6119,7 @@ sSong461_Part9: @ 0x088BEB5F
 	.byte	W11
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8BEC63, 0x1
+	.align 2, 0
 	.globl mus_b_pyramid
 mus_b_pyramid: @ 0x088BEC64
 	.byte 0x0A, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

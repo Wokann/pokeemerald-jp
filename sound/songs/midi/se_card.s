@@ -75,7 +75,7 @@ sSong54_Part1: @ 0x08868FE6
 	.byte	N02, Cn4
 	.byte	W20
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869012, 0x2
+	.align 2, 0
 	.globl se_card
 se_card: @ 0x08869014
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

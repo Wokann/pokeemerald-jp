@@ -2657,7 +2657,7 @@ sSong491_Part8: @ 0x088D9816
 	.byte	W13
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D985F, 0x1
+	.align 2, 0
 	.globl mus_rg_cinnabar
 mus_rg_cinnabar: @ 0x088D9860
 	.byte 0x09, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -12,7 +12,7 @@ sSong18_Part0: @ 0x08868780
 	.byte	W12
 	.byte	VOL , 0
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86878F, 0x1
+	.align 2, 0
 	.globl se_sliding_door
 se_sliding_door: @ 0x08868790
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

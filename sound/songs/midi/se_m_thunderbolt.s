@@ -85,7 +85,7 @@ sSong118_Part1: @ 0x0886A514
 	.byte	N02, En3, 16
 	.byte	W24
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A539, 0x3
+	.align 2, 0
 	.globl se_m_thunderbolt
 se_m_thunderbolt: @ 0x0886A53C
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

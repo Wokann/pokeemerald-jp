@@ -742,7 +742,7 @@ sSong554_Part6: @ 0x0890CFA1
 	.byte	W16
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x90D056, 0x2
+	.align 2, 0
 	.globl mus_rg_encounter_gym_leader
 mus_rg_encounter_gym_leader: @ 0x0890D058
 	.byte 0x07, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

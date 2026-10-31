@@ -2124,7 +2124,7 @@ sSong507_Part7: @ 0x088E7B8F
 	.byte	W14
 	.byte	GsM2
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8E7E6B, 0x1
+	.align 2, 0
 	.globl mus_rg_victory_road
 mus_rg_victory_road: @ 0x088E7E6C
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

@@ -145,7 +145,7 @@ sSong103_Part0: @ 0x08869C30
 	.byte	5
 	.byte	W03
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x869CE2, 0x2
+	.align 2, 0
 	.globl se_intro_blast
 se_intro_blast: @ 0x08869CE4
 	.byte 0x01, 0x00, 0x05, 0xB2  @ trackCount, blockCount, priority, reverb

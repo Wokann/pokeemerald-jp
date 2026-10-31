@@ -2671,7 +2671,7 @@ sSong485_Part7: @ 0x088D432F
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x8D454D, 0x3
+	.align 2, 0
 	.globl mus_rg_game_corner
 mus_rg_game_corner: @ 0x088D4550
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

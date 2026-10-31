@@ -18,7 +18,7 @@ sSong35_Part0: @ 0x08868ACC
 	.byte	Gs4, 88
 	.byte	W02
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x868AE3, 0x1
+	.align 2, 0
 	.globl se_switch
 se_switch: @ 0x08868AE4
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

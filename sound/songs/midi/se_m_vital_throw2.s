@@ -76,7 +76,7 @@ sSong123_Part1: @ 0x0886A76D
 	.byte	N03
 	.byte	W12
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86A787, 0x1
+	.align 2, 0
 	.globl se_m_vital_throw2
 se_m_vital_throw2: @ 0x0886A788
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

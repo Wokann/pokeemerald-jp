@@ -96,7 +96,7 @@ sSong141_Part1: @ 0x0886AE80
 	.byte	25
 	.byte	W23
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86AEAA, 0x2
+	.align 2, 0
 	.globl se_m_mega_kick2
 se_m_mega_kick2: @ 0x0886AEAC
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

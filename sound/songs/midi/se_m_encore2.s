@@ -149,7 +149,7 @@ sSong223_Part0: @ 0x0886DFA8
 	.byte	W02
 	.byte	EOT , 60
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E071, 0x3
+	.align 2, 0
 	.globl se_m_encore2
 se_m_encore2: @ 0x0886E074
 	.byte 0x01, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb

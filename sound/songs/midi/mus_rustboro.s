@@ -3324,7 +3324,7 @@ sSong399_Part7: @ 0x0888688E
 	.byte	GsM2
 	.byte	W96
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x886A6B, 0x1
+	.align 2, 0
 	.globl mus_rustboro
 mus_rustboro: @ 0x08886A6C
 	.byte 0x08, 0x00, 0x00, 0xB2  @ trackCount, blockCount, priority, reverb

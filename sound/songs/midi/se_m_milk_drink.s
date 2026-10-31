@@ -97,7 +97,7 @@ sSong225_Part1: @ 0x0886E1E1
 	.byte	W05
 	.byte	W06
 	.byte	FINE
-	.incbin "baserom_jp.gba", 0x86E1F6, 0x2
+	.align 2, 0
 	.globl se_m_milk_drink
 se_m_milk_drink: @ 0x0886E1F8
 	.byte 0x02, 0x00, 0x04, 0xB2  @ trackCount, blockCount, priority, reverb
