@@ -11180,7 +11180,8 @@ SECTIONS {
         src/agb_flash_le.o(.rodata.agb_flash_le_data);
         src/siirtc.o(.rodata.siirtc_version);
         src/siirtc.o(.rodata.siirtc_pointer_copies);
-        src/librfu_rodata.o(.rodata);
+        src/librfu_rfu.o(.rodata.librfu_rfu_data);
+        src/librfu_sio32id.o(.rodata.librfu_sio32id_data);
         src/libisagbprn_rodata.o(.rodata);
         asm/libgcc.o(.rodata.__clz_tab_divdi3);
         asm/libgcc.o(.rodata.__clz_tab_udivdi3);

@@ -15,10 +15,13 @@ struct RfuSIO32Id
     u16 lastId;
 };
 
-// JP keeps these objects in the original RFU data regions. Bind the
-// upstream names to those existing symbols without moving their storage.
+// JP retains the fixed RAM allocation used by the existing library code.
 extern COMMON_DATA struct RfuSIO32Id gRfuSIO32Id __asm__("gUnknown_3007640");
-extern const u16 Sio32ConnectionData[] __asm__("gUnknown_890EEDC");
+
+#define LIBRFU_SIO32ID_DATA __attribute__((section(".rodata.librfu_sio32id_data"), aligned(1)))
+static const u16 Sio32ConnectionData[] LIBRFU_SIO32ID_DATA = { 0x494e, 0x544e, 0x4e45, 0x4f44 };
+static const char Sio32IDLib_Var[16] LIBRFU_SIO32ID_DATA = "Sio32ID_030820";
+#undef LIBRFU_SIO32ID_DATA
 
 s32 AgbRFU_checkID(u8 maxTries)
 {

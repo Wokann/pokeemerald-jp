@@ -1,6 +1,70 @@
 #include "global.h"
 #include "librfu.h"
 
+#define LIBRFU_RFU_DATA __attribute__((section(".rodata.librfu_rfu_data"), aligned(1)))
+
+struct LLSFStruct
+{
+    u8 frameSize;
+    u8 recvFirstShift;
+    u8 connSlotFlagShift;
+    u8 slotStateShift;
+    u8 ackShift;
+    u8 phaseShift;
+    u8 nShift;
+    u8 recvFirstMask;
+    u8 connSlotFlagMask;
+    u8 slotStateMask;
+    u8 ackMask;
+    u8 phaseMask;
+    u8 nMask;
+    u16 framesMask;
+};
+
+static const struct LLSFStruct llsf_struct[2] LIBRFU_RFU_DATA = {
+    [MODE_CHILD] = {
+        .frameSize = 2,
+        .recvFirstShift = 14,
+        .connSlotFlagShift = 0,
+        .slotStateShift = 10,
+        .ackShift = 9,
+        .phaseShift = 5,
+        .nShift = 7,
+        .recvFirstMask = 2,
+        .connSlotFlagMask = 0,
+        .slotStateMask = 15,
+        .ackMask = 1,
+        .phaseMask = 3,
+        .nMask = 3,
+        .framesMask = 0x1f
+    },
+    [MODE_PARENT] = {
+        .frameSize = 3,
+        .recvFirstShift = 22,
+        .connSlotFlagShift = 18,
+        .slotStateShift = 14,
+        .ackShift = 13,
+        .phaseShift = 9,
+        .nShift = 11,
+        .recvFirstMask = 3,
+        .connSlotFlagMask = 15,
+        .slotStateMask = 15,
+        .ackMask = 1,
+        .phaseMask = 3,
+        .nMask = 3,
+        .framesMask = 0x7f
+    }
+};
+
+// JP stores the two SDK signatures in twelve-byte ROM slots.
+#define xstr(s) str(s)
+#define str(s) #s
+static const char version_string[12] LIBRFU_RFU_DATA = "RFU_V" xstr(LIBRFU_VERSION);
+static const char str_checkMbootLL[12] LIBRFU_RFU_DATA = "RFU-MBOOT";
+#undef xstr
+#undef str
+#undef LIBRFU_RFU_DATA
+
 __attribute__((naked)) u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p, bool8 copyInterruptToRam)
 {
     __asm__(".syntax unified\n\t"
@@ -573,7 +637,7 @@ __attribute__((naked)) void sub_082927D4(void)
         "	ldr r3, _082927E0\n\t"
         "	b _082927EE\n\t"
         "	.align 2, 0\n\t"
-        "_082927DC: .4byte gUnknown_890EED0\n\t"
+        "_082927DC: .4byte str_checkMbootLL\n\t"
         "_082927E0: .4byte 0x03000000 + 0xF0\n\t"
         "_082927E4:\n\t"
         "	ldrb r0, [r3]\n\t"
@@ -3797,7 +3861,7 @@ __attribute__((naked)) void rfu_STC_setSendData_org(void)
         "	adds r1, #0xf\n\t"
         "	b _08293E86\n\t"
         "	.align 2, 0\n\t"
-        "_08293E78: .4byte gUnknown_890EEA4\n\t"
+        "_08293E78: .4byte llsf_struct\n\t"
         "_08293E7C:\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08293E88\n\t"
@@ -4908,7 +4972,7 @@ __attribute__((naked)) void rfu_STC_NI_constructLLSF(void)
         "	b _082946B4\n\t"
         "	.align 2, 0\n\t"
         "_08294664: .4byte gRfuLinkStatus\n\t"
-        "_08294668: .4byte gUnknown_890EEA4\n\t"
+        "_08294668: .4byte llsf_struct\n\t"
         "_0829466C: .4byte 0x00008022\n\t"
         "_08294670:\n\t"
         "	ldr r0, _0829469C\n\t"
@@ -5171,7 +5235,7 @@ __attribute__((naked)) void rfu_STC_UNI_constructLLSF(void)
         "	b _08294864\n\t"
         "	.align 2, 0\n\t"
         "_0829484C: .4byte gRfuLinkStatus\n\t"
-        "_08294850: .4byte gUnknown_890EEA4\n\t"
+        "_08294850: .4byte llsf_struct\n\t"
         "_08294854: .4byte gUnknown_3007638\n\t"
         "_08294858:\n\t"
         "	movs r0, #0x10\n\t"
@@ -5527,7 +5591,7 @@ __attribute__((naked)) void rfu_STC_analyzeLLSF(void)
         "	b _08294CC6\n\t"
         "	.align 2, 0\n\t"
         "_08294ACC: .4byte gRfuLinkStatus\n\t"
-        "_08294AD0: .4byte gUnknown_890EEA4\n\t"
+        "_08294AD0: .4byte llsf_struct\n\t"
         "_08294AD4:\n\t"
         "	movs r5, #0\n\t"
         "	movs r4, #0\n\t"
