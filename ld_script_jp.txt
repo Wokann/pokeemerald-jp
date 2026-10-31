@@ -10062,6 +10062,8 @@ SECTIONS {
         src/easy_chat.o(.rodata.easy_chat_group_pokemon_national_data);
         src/easy_chat.o(.rodata.easy_chat_groups_data);
         src/easy_chat.o(.rodata.easy_chat_words_by_letter_data);
+        src/strings.o(.rodata.easy_chat_group_names_data);
+        . = ALIGN(4);
         src/easy_chat.o(.rodata.easy_chat_group_names_data);
         src/strings.o(.rodata.strings_question_marks);
         src/easy_chat.o(.rodata.easy_chat_restricted_word_species_data);

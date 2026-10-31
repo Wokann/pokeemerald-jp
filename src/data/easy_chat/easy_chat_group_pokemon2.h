@@ -1,7 +1,7 @@
 #include "constants/species.h"
 
-// JP-only: the National Dex Easy Chat group has no US counterpart.
-const u16 gEasyChatGroup_PokemonNational[] EASY_CHAT_GROUP_POKEMON_NATIONAL_DATA = {
+// Retain the JP kana order and two trailing alignment bytes.
+const u16 gEasyChatGroup_Pokemon2[] EASY_CHAT_GROUP_POKEMON_NATIONAL_DATA = {
     SPECIES_EKANS,
     SPECIES_ARBOK,
     SPECIES_SEAKING,
@@ -255,4 +255,4 @@ const u16 gEasyChatGroup_PokemonNational[] EASY_CHAT_GROUP_POKEMON_NATIONAL_DATA
     SPECIES_MACHOP,
 };
 
-const u8 sEasyChatGroupPokemonNationalPadding[] EASY_CHAT_GROUP_POKEMON_NATIONAL_DATA = {0, 0};
+const u8 sEasyChatGroupPokemon2Padding[] EASY_CHAT_GROUP_POKEMON_NATIONAL_DATA = {0, 0};
