@@ -241,6 +241,14 @@ C_OBJECTS += $(C_BUILDDIR)/libisagbprn_a.o $(C_BUILDDIR)/libisagbprn_putc.o $(C_
 C_OBJECTS += $(C_BUILDDIR)/field_player_avatar_tail.o
 C_OBJECTS += $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o
 
+C_DEPFILES := $(C_OBJECTS:.o=.d)
+C_SDK_HEADERS := $(wildcard tools/agbcc/include/*.h tools/agbcc/include/*/*.h)
+C_DEFAULT_CPP_OBJECTS := $(filter-out $(C_BUILDDIR)/libc/%,$(C_OBJECTS))
+
+$(C_OBJECTS): Makefile
+# Track the compiler's public headers as well as the project include graph.
+$(C_DEFAULT_CPP_OBJECTS): $(C_SDK_HEADERS)
+
 # Generate world and facility encounters and slot constants from the shared JSON.
 JP_GENERATED_WILD_ENCOUNTER_HEADERS := src/data/wild_encounters.h include/constants/wild_encounter.h
 
@@ -8099,3 +8107,31 @@ $(C_BUILDDIR)/berry_fix_graphics.d: src/berry_fix_graphics.c Makefile | tools
 
 $(C_BUILDDIR)/graphics.o: src/data/graphics/berry_fix.h
 $(C_BUILDDIR)/berry_fix_graphics.o: src/berry_fix_graphics.c include/graphics.h Makefile
+
+# Complete C dependency coverage; existing module-specific rules take precedence.
+$(C_BUILDDIR)/%.d: src/%.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+$(C_BUILDDIR)/libisagbprn_a.d $(C_BUILDDIR)/libisagbprn_putc.d $(C_BUILDDIR)/libisagbprn_b.d: src/libisagbprn.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+$(C_BUILDDIR)/field_player_avatar_tail.d: src/field_player_avatar.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+$(C_BUILDDIR)/pokenav_conditions_gfx_tail.d: src/pokenav_conditions_gfx.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+# Preserve the original newlib preprocessing environment for its dependencies.
+$(C_BUILDDIR)/libc/%.d: src/libc/%.c Makefile | tools
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(patsubst %.d,%.o,$@) -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
+
+$(C_BUILDDIR)/libc/mprec.d: src/libc/mprec.c Makefile | tools
+	@mkdir -p $(dir $@)
+	cpp -M -MT $(patsubst %.d,%.o,$@) -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -I tools/agbcc-src/libc/stdlib -D__IEEE_LITTLE_ENDIAN -nostdinc -undef -x c $< > $@
+
+-include $(filter-out $(MAKEFILE_LIST),$(C_DEPFILES))
