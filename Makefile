@@ -7689,6 +7689,14 @@ $(C_BUILDDIR)/libc/libc_rest_2.d: src/libc/libc_rest_2.c Makefile
 
 -include $(C_BUILDDIR)/libc/libc_rest_2.d
 
+$(C_BUILDDIR)/battle_tower.d: src/battle_tower.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_tower.d
+
+$(C_BUILDDIR)/battle_tower.o: Makefile charmap.txt
+
 $(C_BUILDDIR)/apprentice.d: src/apprentice.c Makefile | tools
 	@mkdir -p $(dir $@)
 	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<

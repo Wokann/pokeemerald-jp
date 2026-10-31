@@ -45164,7 +45164,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "e783c3b517eca4b69172a32c04043626ab98f0dd01eaadbab94bb0f94e75c2c3"
+            "makefile_sha256": "524dbe82da4bb30dff0e4537a850541b32d6cbab1e09eb4cba10c1ccc4193180"
           }
         },
         {
@@ -45599,7 +45599,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "e783c3b517eca4b69172a32c04043626ab98f0dd01eaadbab94bb0f94e75c2c3"
+          "sha256": "524dbe82da4bb30dff0e4537a850541b32d6cbab1e09eb4cba10c1ccc4193180"
         },
         {
           "path": "asm/macros.inc",
@@ -161824,7 +161824,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -171620,7 +171620,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -181218,7 +181218,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -190251,7 +190251,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -200537,7 +200537,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -264857,7 +264857,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -276083,7 +276083,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -365674,7 +365674,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -378233,7 +378233,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -381991,7 +381991,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -385528,7 +385528,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -389178,7 +389178,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -393075,7 +393075,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -396521,7 +396521,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -400104,7 +400104,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -405923,7 +405923,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -414314,7 +414314,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -418690,7 +418690,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/berry.c",
@@ -463304,7 +463304,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "e68195bd82a327e9c8957d0ebe05e99a3e50adbc4575c7c0bcf5b5c18f91f140"
+          "sha256": "dd35b166d0ea1fb63e7e41b96fc463b08573947662c2a996f5d3d974a1941a6a"
         },
         {
           "path": "src/data/script_menu.h",
