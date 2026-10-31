@@ -37,7 +37,43 @@ extern void Task_PCTurnOnEffect(u8 taskId);
 #include "battle.h"
 #include "string_util.h"
 #include "strings.h"
-#include "data/field_specials.h"
+// JP Trainer Fan Club tables kept in their original ROM order.
+
+#define FIELD_SPECIALS_FAN_CLUB_DATA __attribute__((section(".rodata.field_specials_fan_club_data"), aligned(1)))
+
+const u8 sFanClubCounterIncrements[4] FIELD_SPECIALS_FAN_CLUB_DATA =
+{
+    [FANCOUNTER_DEFEATED_DRAKE]    = 2,
+    [FANCOUNTER_BATTLED_AT_BASE]   = 1,
+    [FANCOUNTER_FINISHED_CONTEST]  = 2,
+    [FANCOUNTER_USED_BATTLE_TOWER] = 1,
+};
+
+const u8 sFanClubGainOrder[NUM_TRAINER_FAN_CLUB_MEMBERS] FIELD_SPECIALS_FAN_CLUB_DATA =
+{
+    FANCLUB_MEMBER1,
+    FANCLUB_MEMBER2,
+    FANCLUB_MEMBER3,
+    FANCLUB_MEMBER4,
+    FANCLUB_MEMBER5,
+    FANCLUB_MEMBER6,
+    FANCLUB_MEMBER7,
+    FANCLUB_MEMBER8,
+};
+
+const u8 sFanClubLossOrder[NUM_TRAINER_FAN_CLUB_MEMBERS] FIELD_SPECIALS_FAN_CLUB_DATA =
+{
+    FANCLUB_MEMBER1,
+    FANCLUB_MEMBER6,
+    FANCLUB_MEMBER7,
+    FANCLUB_MEMBER4,
+    FANCLUB_MEMBER3,
+    FANCLUB_MEMBER5,
+    FANCLUB_MEMBER8,
+    FANCLUB_MEMBER2,
+};
+
+#undef FIELD_SPECIALS_FAN_CLUB_DATA
 #include "window.h"
 #include "list_menu.h"
 #include "constants/moves.h"
