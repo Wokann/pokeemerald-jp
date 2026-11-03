@@ -223,9 +223,10 @@ $(foreach ray_scene_asset,$(JP_RAYQUAZA_SCENE_DATA),$(eval $(ray_scene_asset) :=
 ASFILE := $(wildcard asm/*.s)
 AS_OBJS := $(patsubst asm/%.s,$(OBJ_DIR)/asm/%.o,$(ASFILE))
 # Assembly files that live under src/ like US pokeemerald
-# (crt0.s, libgcnmultiboot.s, m4a_1.s).
-C_ASM_SRCS := $(wildcard src/crt0.s src/libgcnmultiboot.s src/m4a_1.s)
+# (rom_header.s, crt0.s, libgcnmultiboot.s, m4a_1.s).
+C_ASM_SRCS := $(wildcard src/rom_header.s src/crt0.s src/libgcnmultiboot.s src/m4a_1.s)
 C_ASM_OBJS := $(patsubst src/%.s,$(OBJ_DIR)/src/%.o,$(C_ASM_SRCS))
+C_ASM_PREPROC_OBJS := $(OBJ_DIR)/src/rom_header.o $(OBJ_DIR)/src/crt0.o
 # Modules fully converted and wired into the build.  Add a module here
 # once every function in its asm file has been converted to C (or the
 # asm file has been split so the C functions fill a contiguous ROM
@@ -1542,9 +1543,15 @@ $(AS_OBJS): $(OBJ_DIR)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(C_ASM_OBJS): $(OBJ_DIR)/src/%.o: src/%.s
+$(filter-out $(C_ASM_PREPROC_OBJS),$(C_ASM_OBJS)): $(OBJ_DIR)/src/%.o: src/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
+
+$(C_ASM_PREPROC_OBJS): $(OBJ_DIR)/src/%.o: src/%.s Makefile $(PREPROC) charmap.txt constants/gba_constants.inc
+	@mkdir -p $(dir $@)
+	@set -o pipefail; $(PREPROC) -i $< charmap.txt < $< | $(AS) $(ASFLAGS) -o $@ -
+
+$(C_BUILDDIR)/rom_header_gf.o: src/rom_header_gf.c Makefile
 
 $(SONG_OBJS): $(OBJ_DIR)/sound/songs/midi/%.o: sound/songs/midi/%.s
 	@mkdir -p $(dir $@)

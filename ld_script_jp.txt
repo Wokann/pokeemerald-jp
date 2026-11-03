@@ -1,3 +1,5 @@
+ENTRY(Start)
+
 LoadWallyZigzagoon = PutZigzagoonInPlayerParty;
 BattleGfxSfxDummy2 = sub_0805DB50;
 BattleGfxSfxDummy3 = sub_0805DBFC;
@@ -450,8 +452,6 @@ GetOpposingLinkMultiBattlerId = sub_0806EA10;
 RunTurnActionsFunctions = RunBattleScriptCommands + 0x2C;
 AddValToTilemapBuffer = sub_081999D4;
 UnpackSelectedBattleAnimPalettes = UnpackSelectedBattlePalettes;
-RomHeaderGameCode = ABSOLUTE(0x080000AC);
-RomHeaderSoftwareVersion = ABSOLUTE(0x080000BC);
 PlayCry1 = PlayCry_Normal;
 PlayCry3 = PlayCry_ByMode;
 PlayCry4 = PlayCry_ReleaseDouble;
@@ -1220,7 +1220,9 @@ SECTIONS {
     .text :
     ALIGN(4)
     {
-  src/crt0.o(.text);
+        src/rom_header.o(.text);
+        src/rom_header_gf.o(.text.consts);
+        src/crt0.o(.text);
         src/main.o(.text);
         src/malloc.o(.text);
         src/dma3_manager.o(.text);
