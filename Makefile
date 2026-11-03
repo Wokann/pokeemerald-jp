@@ -1200,9 +1200,6 @@ $(C_BUILDDIR)/lilycove_lady.o: CC1 = $(PREPROC) -i src/lilycove_lady.c charmap.t
 $(C_BUILDDIR)/apprentice.o: CC1 = $(PREPROC) -i src/apprentice.c charmap.txt | $(CC)
 $(C_BUILDDIR)/battle_tower.o: CC1 = $(PREPROC) -i src/battle_tower.c charmap.txt | $(CC)
 $(C_BUILDDIR)/braille.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/libc/libc_rest_1b3.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/libc/libc_rest_2.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/libc/libc_rest_0.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/mystery_gift_client.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/librfu_sio32id.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/berry_fix_program.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1255,6 +1252,11 @@ $(C_BUILDDIR)/libc/%.o: src/libc/%.c
 	@set -o pipefail; { cpp -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -P -x c $< | tools/agbcc/bin/old_agbcc -O2 -fno-builtin -ffunction-sections -o - -; } > $(C_BUILDDIR)/libc/$*.gen.s
 	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/libc/$*.gen.s | $(AS) $(ASFLAGS) -o $@ -
 	@rm -f $(C_BUILDDIR)/libc/$*.gen.s
+
+# Use the same SDK include context for generated libc dependencies.
+$(C_BUILDDIR)/libc/%.d: src/libc/%.c Makefile
+	@mkdir -p $(dir $@)
+	@cpp -M -MT $(C_BUILDDIR)/libc/$*.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
 
 # The JP AGBPrint library was built unoptimised (-O0); AGBPutc lives in its
 # own object compiled from the unified source with -O2 because agbcc's -O0 naked-asm handling would
@@ -7708,22 +7710,6 @@ $(C_BUILDDIR)/libc/stdlib/mallocr.d: src/libc/stdlib/mallocr.c Makefile
 	cpp -M -MT $(C_BUILDDIR)/libc/stdlib/mallocr.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
 
 -include $(C_BUILDDIR)/libc/stdlib/mallocr.d
-
-$(C_BUILDDIR)/libc/libc_rest_0.o: src/libc/libc_rest_0.c Makefile tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
-
-$(C_BUILDDIR)/libc/libc_rest_0.d: src/libc/libc_rest_0.c Makefile
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(C_BUILDDIR)/libc/libc_rest_0.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
--include $(C_BUILDDIR)/libc/libc_rest_0.d
-
-$(C_BUILDDIR)/libc/libc_rest_2.o: src/libc/libc_rest_2.c Makefile tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
-
-$(C_BUILDDIR)/libc/libc_rest_2.d: src/libc/libc_rest_2.c Makefile
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(C_BUILDDIR)/libc/libc_rest_2.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
--include $(C_BUILDDIR)/libc/libc_rest_2.d
 
 $(C_BUILDDIR)/battle_tower.d: src/battle_tower.c Makefile | tools
 	@mkdir -p $(dir $@)
