@@ -1,4 +1,11 @@
-__attribute__((naked)) int __sfvwrite(void *fp, void *buf)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+struct __suio;
+
+__attribute__((naked)) int __sfvwrite(FILE *fp, struct __suio *buf)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"

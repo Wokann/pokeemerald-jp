@@ -1,4 +1,9 @@
-__attribute__((naked)) int _fwalk(void *ptr, void (*fn)(void *))
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+__attribute__((naked)) int _fwalk(struct _reent *ptr, int (*fn)(FILE *))
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

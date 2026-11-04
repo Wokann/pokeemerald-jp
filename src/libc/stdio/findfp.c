@@ -1,4 +1,9 @@
-__attribute__((naked)) void sub_08299F9C(void *fp, int a, int b, void *ptr)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+__attribute__((naked)) void std(FILE *fp, int flags, int file, struct _reent *ptr)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -31,7 +36,7 @@ __attribute__((naked)) void sub_08299F9C(void *fp, int a, int b, void *ptr)
     );
 }
 
-__attribute__((naked)) void *__sfmoreglue(void *ptr, int n)
+__attribute__((naked)) struct _glue *__sfmoreglue(struct _reent *ptr, int n)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -63,7 +68,7 @@ __attribute__((naked)) void *__sfmoreglue(void *ptr, int n)
     );
 }
 
-__attribute__((naked)) void *__sfp(void *ptr)
+__attribute__((naked)) FILE *__sfp(struct _reent *ptr)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -133,7 +138,7 @@ __attribute__((naked)) void *__sfp(void *ptr)
     );
 }
 
-__attribute__((naked)) void _cleanup_r(void *ptr)
+__attribute__((naked)) void _cleanup_r(struct _reent *ptr)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -162,7 +167,7 @@ __attribute__((naked)) void _cleanup(void)
     );
 }
 
-__attribute__((naked)) void __sinit(void *ptr)
+__attribute__((naked)) void __sinit(struct _reent *ptr)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -179,21 +184,21 @@ __attribute__((naked)) void __sinit(void *ptr)
         "movs r1, #4\n\t"
         "movs r2, #0\n\t"
         "adds r3, r5, #0\n\t"
-        "bl sub_08299F9C\n\t"
+        "bl std\n\t"
         "movs r1, #0x8f\n\t"
         "lsls r1, r1, #2\n\t"
         "adds r0, r5, r1\n\t"
         "movs r1, #9\n\t"
         "movs r2, #1\n\t"
         "adds r3, r5, #0\n\t"
-        "bl sub_08299F9C\n\t"
+        "bl std\n\t"
         "movs r1, #0xa5\n\t"
         "lsls r1, r1, #2\n\t"
         "adds r0, r5, r1\n\t"
         "movs r1, #0xa\n\t"
         "movs r2, #2\n\t"
         "adds r3, r5, #0\n\t"
-        "bl sub_08299F9C\n\t"
+        "bl std\n\t"
         "movs r0, #0xec\n\t"
         "lsls r0, r0, #1\n\t"
         "adds r1, r5, r0\n\t"

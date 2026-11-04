@@ -1,14 +1,18 @@
-extern int gUnknown_300764C;
-extern int _close(int fd);
+#include <reent.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+#undef errno
+extern int errno;
 
 
-int _close_r(void *ptr, int fd)
+int _close_r(struct _reent *ptr, int fd)
 {
     int ret;
 
-    gUnknown_300764C = 0;
+    errno = 0;
     ret = _close(fd);
-    if (ret == -1 && gUnknown_300764C != 0)
-        *(int *)ptr = gUnknown_300764C;
+    if (ret == -1 && errno != 0)
+        ptr->_errno = errno;
     return ret;
 }

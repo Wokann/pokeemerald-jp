@@ -1,14 +1,18 @@
-extern int gUnknown_300764C;
-extern int _write(int fd, char *ptr, int len);
+#include <reent.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+#undef errno
+extern int errno;
 
 
-int _write_r(void *ptr, int fd, char *buf, int len)
+_ssize_t _write_r(struct _reent *ptr, int fd, const void *buf, size_t len)
 {
     int ret;
 
-    gUnknown_300764C = 0;
+    errno = 0;
     ret = _write(fd, buf, len);
-    if (ret == -1 && gUnknown_300764C != 0)
-        *(int *)ptr = gUnknown_300764C;
+    if (ret == -1 && errno != 0)
+        ptr->_errno = errno;
     return ret;
 }

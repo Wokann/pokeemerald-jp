@@ -1,4 +1,9 @@
-__attribute__((naked)) int __swsetup(void)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+__attribute__((naked)) int __swsetup(FILE *fp)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, lr}\n\t"

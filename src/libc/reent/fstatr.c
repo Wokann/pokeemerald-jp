@@ -1,14 +1,18 @@
-extern int gUnknown_300764C;
-extern int _fstat(int fd, void *st);
+#include <reent.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+#undef errno
+extern int errno;
 
 
-int _fstat_r(void *ptr, int fd, void *st)
+int _fstat_r(struct _reent *ptr, int fd, struct stat *st)
 {
     int ret;
 
-    gUnknown_300764C = 0;
+    errno = 0;
     ret = _fstat(fd, st);
-    if (ret == -1 && gUnknown_300764C != 0)
-        *(int *)ptr = gUnknown_300764C;
+    if (ret == -1 && errno != 0)
+        ptr->_errno = errno;
     return ret;
 }

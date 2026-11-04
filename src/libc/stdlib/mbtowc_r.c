@@ -1,4 +1,11 @@
-__attribute__((naked)) int _mbtowc_r(void *reent, int *wc, const char *s, int n)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+struct __suio;
+
+__attribute__((naked)) int _mbtowc_r(struct _reent *ptr, wchar_t *wc, const char *s, size_t n, int *state)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

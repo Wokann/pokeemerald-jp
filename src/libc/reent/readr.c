@@ -1,14 +1,18 @@
-extern int gUnknown_300764C;
-extern int _read(int fd, void *ptr, unsigned int len);
+#include <reent.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+#undef errno
+extern int errno;
 
 
-int _read_r(void *ptr, int fd, void *buf, int len)
+_ssize_t _read_r(struct _reent *ptr, int fd, void *buf, size_t len)
 {
     int ret;
 
-    gUnknown_300764C = 0;
+    errno = 0;
     ret = _read(fd, buf, len);
-    if (ret == -1 && gUnknown_300764C != 0)
-        *(int *)ptr = gUnknown_300764C;
+    if (ret == -1 && errno != 0)
+        ptr->_errno = errno;
     return ret;
 }

@@ -7,60 +7,59 @@ const char gSbrkHeapStackCollision[36] LIBC_SYSCALLS_DATA = "_sbrk: Heap and sta
 
 #undef LIBC_SYSCALLS_DATA
 
-// Preserve the JP ARM monitor ABI and fixed runtime state.
+#include <reent.h>
+#include <errno.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <sys/time.h>
+#include <sys/times.h>
 
-struct RedbootFileHandle
+#define FILE_HANDLE_OFFSET 0x20
+#define MAX_OPEN_FILES 20
+
+typedef struct
 {
-    void *handle;
-    int offset;
-};
+    int handle;
+    int pos;
+} poslog;
 
-struct RedbootStream
-{
-    char unused[14];
-    short fd;
-};
+#define LIBC_MONITOR_RUNTIME_DATA __attribute__((section(".iwram.libc_monitor_runtime"), aligned(4)))
 
-struct RedbootReent
-{
-    int err;
-    struct RedbootStream *stdin;
-    struct RedbootStream *stdout;
-    struct RedbootStream *stderr;
-};
+// JP inline assembly references these SDK runtime objects by symbol.
+char *heap_end LIBC_MONITOR_RUNTIME_DATA = 0;
+int monitor_stdin LIBC_MONITOR_RUNTIME_DATA = 0;
+int monitor_stdout LIBC_MONITOR_RUNTIME_DATA = 0;
+int monitor_stderr LIBC_MONITOR_RUNTIME_DATA = 0;
+poslog openfiles[MAX_OPEN_FILES] LIBC_MONITOR_RUNTIME_DATA = {0};
 
-extern struct RedbootReent *_impure_ptr;
-extern void *gUnknown_3001AA4;
-extern void *gUnknown_3001AA8;
-extern void *gUnknown_3001AAC;
-extern int gUnknown_300764C;
+LIBC_INIT_ASSERT(sizeof(poslog) == 8, LibcMonitorPoslogJpSize);
+LIBC_INIT_ASSERT(sizeof(openfiles) == 0xA0, LibcMonitorOpenFilesJpSize);
 
-int *__errno(void);
+#undef LIBC_MONITOR_RUNTIME_DATA
 
-extern struct RedbootFileHandle gUnknown_3001AB0[];
-
-int sub_0829B7CC(void *fd)
+int findslot(int fd)
 {
     int i;
 
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < MAX_OPEN_FILES; i++)
     {
-        if (gUnknown_3001AB0[i].handle == fd)
+        if (openfiles[i].handle == fd)
             break;
     }
     return i;
 }
 
 
-void *sub_0829B7EC(int fd)
+int remap_handle(int fd)
 {
-    if (fd == _impure_ptr->stdin->fd)
-        return gUnknown_3001AA4;
-    if (fd == _impure_ptr->stdout->fd)
-        return gUnknown_3001AA8;
-    if (fd == _impure_ptr->stderr->fd)
-        return gUnknown_3001AAC;
-    return (void *)(long)(fd - 0x20);
+    if (fd == _impure_ptr->_stdin->_file)
+        return monitor_stdin;
+    if (fd == _impure_ptr->_stdout->_file)
+        return monitor_stdout;
+    if (fd == _impure_ptr->_stderr->_file)
+        return monitor_stderr;
+    return fd - FILE_HANDLE_OFFSET;
 }
 
 
@@ -117,16 +116,16 @@ __attribute__((naked)) void initialise_monitor_handles(void)
         "pop {r4, r5, pc}\n\t"
         ".align 2, 0\n\t"
         "_0829B894: .4byte gArmMonitorTerminalName\n\t"
-        "_0829B898: .4byte gUnknown_3001AA4\n\t"
-        "_0829B89C: .4byte gUnknown_3001AA8\n\t"
-        "_0829B8A0: .4byte gUnknown_3001AAC\n\t"
-        "_0829B8A4: .4byte gUnknown_3001AB0\n\t"
+        "_0829B898: .4byte monitor_stdin\n\t"
+        "_0829B89C: .4byte monitor_stdout\n\t"
+        "_0829B8A0: .4byte monitor_stderr\n\t"
+        "_0829B8A4: .4byte openfiles\n\t"
         ".syntax divided\n\t"
     );
 }
 
 
-__attribute__((naked)) int sub_0829B8A8(void)
+__attribute__((naked)) int get_errno(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -144,19 +143,19 @@ __attribute__((naked)) int sub_0829B8A8(void)
 }
 
 
-int sub_0829B8BC(int err)
+int error(int err)
 {
     int *errnoPtr = __errno();
 
-    *errnoPtr = sub_0829B8A8();
+    *errnoPtr = get_errno();
     return err;
 }
 
 
-int sub_0829B8D0(int err)
+int wrap(int err)
 {
     if (err == -1)
-        return sub_0829B8BC(err);
+        return error(err);
     return err;
 }
 
@@ -169,7 +168,7 @@ __attribute__((naked)) int _swiread(int fd, void *ptr, unsigned int len)
         "sub sp, #0xc\n\t"
         "adds r4, r1, #0\n\t"
         "adds r5, r2, #0\n\t"
-        "bl sub_0829B7EC\n\t"
+        "bl remap_handle\n\t"
         "str r0, [sp]\n\t"
         "str r4, [sp, #4]\n\t"
         "str r5, [sp, #8]\n\t"
@@ -186,7 +185,7 @@ __attribute__((naked)) int _swiread(int fd, void *ptr, unsigned int len)
 }
 
 // agbcc materializes the _swiread result in r2 before testing it; JP tests r0.
-__attribute__((naked)) int _read(int fd, void *ptr, unsigned int len)
+__attribute__((naked)) int _read(int fd, void *ptr, size_t len)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -194,8 +193,8 @@ __attribute__((naked)) int _read(int fd, void *ptr, unsigned int len)
         "adds r4, r0, #0\n\t"
         "adds r5, r1, #0\n\t"
         "adds r7, r2, #0\n\t"
-        "bl sub_0829B7EC\n\t"
-        "bl sub_0829B7CC\n\t"
+        "bl remap_handle\n\t"
+        "bl findslot\n\t"
         "adds r6, r0, #0\n\t"
         "adds r0, r4, #0\n\t"
         "adds r1, r5, #0\n\t"
@@ -205,7 +204,7 @@ __attribute__((naked)) int _read(int fd, void *ptr, unsigned int len)
         "bge _0829B936\n\t"
         "movs r0, #1\n\t"
         "rsbs r0, r0, #0\n\t"
-        "bl sub_0829B8BC\n\t"
+        "bl error\n\t"
         "b _0829B94C\n\t"
         "_0829B936:\n\t"
         "subs r2, r7, r0\n\t"
@@ -223,7 +222,7 @@ __attribute__((naked)) int _read(int fd, void *ptr, unsigned int len)
         "_0829B94C:\n\t"
         "pop {r4, r5, r6, r7, pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829B950: .4byte gUnknown_3001AB0\n\t"
+        "_0829B950: .4byte openfiles\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -240,9 +239,9 @@ __attribute__((naked)) int _swilseek(int fd, long ptr, int dir)
         "mov r8, r0\n\t"
         "adds r5, r1, #0\n\t"
         "adds r4, r2, #0\n\t"
-        "bl sub_0829B7EC\n\t"
+        "bl remap_handle\n\t"
         "adds r7, r0, #0\n\t"
-        "bl sub_0829B7CC\n\t"
+        "bl findslot\n\t"
         "adds r6, r0, #0\n\t"
         "cmp r4, #1\n\t"
         "bne _0829B98A\n\t"
@@ -271,7 +270,7 @@ __attribute__((naked)) int _swilseek(int fd, long ptr, int dir)
         "adds r5, r5, r2\n\t"
         "_0829B99C:\n\t"
         "mov r0, r8\n\t"
-        "bl sub_0829B7EC\n\t"
+        "bl remap_handle\n\t"
         "str r0, [sp]\n\t"
         "str r5, [sp, #4]\n\t"
         "movs r3, #0xa\n\t"
@@ -300,15 +299,15 @@ __attribute__((naked)) int _swilseek(int fd, long ptr, int dir)
         "mov r8, r3\n\t"
         "pop {r4, r5, r6, r7, pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829B9D4: .4byte gUnknown_3001AB0\n\t"
+        "_0829B9D4: .4byte openfiles\n\t"
         ".syntax divided\n\t"
     );
 }
 
 
-int _lseek(int fd, long ptr, int dir)
+off_t _lseek(int fd, off_t ptr, int dir)
 {
-    return sub_0829B8D0(_swilseek(fd, ptr, dir));
+    return wrap(_swilseek(fd, ptr, dir));
 }
 
 
@@ -320,7 +319,7 @@ __attribute__((naked)) int _swiwrite(int fd, char *ptr, int len)
         "sub sp, #0xc\n\t"
         "adds r4, r1, #0\n\t"
         "adds r5, r2, #0\n\t"
-        "bl sub_0829B7EC\n\t"
+        "bl remap_handle\n\t"
         "str r0, [sp]\n\t"
         "str r4, [sp, #4]\n\t"
         "str r5, [sp, #8]\n\t"
@@ -337,7 +336,7 @@ __attribute__((naked)) int _swiwrite(int fd, char *ptr, int len)
 }
 
 // agbcc materializes the _swiwrite result in r2; JP branches directly on r0.
-__attribute__((naked)) int _write(int fd, char *ptr, int len)
+__attribute__((naked)) int _write(int fd, const void *ptr, size_t len)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -345,8 +344,8 @@ __attribute__((naked)) int _write(int fd, char *ptr, int len)
         "adds r4, r0, #0\n\t"
         "adds r5, r1, #0\n\t"
         "adds r6, r2, #0\n\t"
-        "bl sub_0829B7EC\n\t"
-        "bl sub_0829B7CC\n\t"
+        "bl remap_handle\n\t"
+        "bl findslot\n\t"
         "adds r7, r0, #0\n\t"
         "adds r0, r4, #0\n\t"
         "adds r1, r5, #0\n\t"
@@ -360,7 +359,7 @@ __attribute__((naked)) int _write(int fd, char *ptr, int len)
         "bne _0829BA38\n\t"
         "_0829BA30:\n\t"
         "adds r0, r1, #0\n\t"
-        "bl sub_0829B8BC\n\t"
+        "bl error\n\t"
         "b _0829BA4E\n\t"
         "_0829BA38:\n\t"
         "subs r2, r6, r0\n\t"
@@ -378,7 +377,7 @@ __attribute__((naked)) int _write(int fd, char *ptr, int len)
         "_0829BA4E:\n\t"
         "pop {r4, r5, r6, r7, pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829BA50: .4byte gUnknown_3001AB0\n\t"
+        "_0829BA50: .4byte openfiles\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -398,7 +397,7 @@ __attribute__((naked)) int _swiopen(const char *path, int flags, int mode)
         "movs r6, #1\n\t"
         "rsbs r6, r6, #0\n\t"
         "adds r0, r6, #0\n\t"
-        "bl sub_0829B7CC\n\t"
+        "bl findslot\n\t"
         "mov r8, r0\n\t"
         "cmp r0, #0x14\n\t"
         "bne _0829BA76\n\t"
@@ -461,10 +460,10 @@ __attribute__((naked)) int _swiopen(const char *path, int flags, int mode)
         "adds r0, #0x20\n\t"
         "b _0829BAEA\n\t"
         ".align 2, 0\n\t"
-        "_0829BAE0: .4byte gUnknown_3001AB0\n\t"
+        "_0829BAE0: .4byte openfiles\n\t"
         "_0829BAE4:\n\t"
         "adds r0, r3, #0\n\t"
-        "bl sub_0829B8BC\n\t"
+        "bl error\n\t"
         "_0829BAEA:\n\t"
         "add sp, #0xc\n\t"
         "pop {r3}\n\t"
@@ -483,7 +482,7 @@ __attribute__((naked)) int _open(const char *path, int flags, int mode)
         "push {lr}\n\t"
         "ldr r1, [sp, #4]\n\t"
         "bl _swiopen\n\t"
-        "bl sub_0829B8D0\n\t"
+        "bl wrap\n\t"
         "pop {r3}\n\t"
         "add sp, #0xc\n\t"
         "bx r3\n\t"
@@ -498,9 +497,9 @@ __attribute__((naked)) int _swiclose(int fd)
         ".code 16\n\t"
         "push {lr}\n\t"
         "sub sp, #4\n\t"
-        "bl sub_0829B7EC\n\t"
+        "bl remap_handle\n\t"
         "str r0, [sp]\n\t"
-        "bl sub_0829B7CC\n\t"
+        "bl findslot\n\t"
         "adds r1, r0, #0\n\t"
         "cmp r1, #0x14\n\t"
         "beq _0829BB28\n\t"
@@ -520,7 +519,7 @@ __attribute__((naked)) int _swiclose(int fd)
         "add sp, #4\n\t"
         "pop {pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829BB38: .4byte gUnknown_3001AB0\n\t"
+        "_0829BB38: .4byte openfiles\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -528,7 +527,7 @@ __attribute__((naked)) int _swiclose(int fd)
 
 int _close(int fd)
 {
-    return sub_0829B8D0(_swiclose(fd));
+    return wrap(_swiclose(fd));
 }
 
 
@@ -586,7 +585,7 @@ int _getpid(void)
 }
 
 // The JP heap bound check reads sp directly; standard C cannot preserve that ABI sequence.
-__attribute__((naked)) void *_sbrk(int incr)
+__attribute__((naked)) void *_sbrk(size_t incr)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -615,7 +614,7 @@ __attribute__((naked)) void *_sbrk(int incr)
         "adds r0, r5, #0\n\t"
         "pop {r4, r5, r6, pc}\n\t"
         ".align 2, 0\n\t"
-        "_0829BBBC: .4byte gUnknown_3001AA0\n\t"
+        "_0829BBBC: .4byte heap_end\n\t"
         // JP newlib end-marker literal coincides with this real song header.
         "_0829BBC0: .4byte mus_end\n\t"
         "_0829BBC4: .4byte gSbrkHeapStackCollision\n\t"
@@ -624,14 +623,14 @@ __attribute__((naked)) void *_sbrk(int incr)
 }
 
 
-int _fstat(int fd, void *st)
+int _fstat(int fd, struct stat *st)
 {
     *(int *)((char *)st + 4) = 0x2000;
     return 0;
 }
 
 
-int _unlink(char *path)
+int _unlink(const char *path)
 {
     return -1;
 }

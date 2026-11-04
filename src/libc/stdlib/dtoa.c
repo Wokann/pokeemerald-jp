@@ -1,3 +1,10 @@
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+struct __suio;
+
 #include "../rom_init.h"
 
 #define LIBC_DTOA_DATA __attribute__((section(".rodata.libc_dtoa_data"), aligned(4)))
@@ -8,7 +15,7 @@ const char gDtoaZero[4] LIBC_DTOA_DATA = "0";
 
 #undef LIBC_DTOA_DATA
 
-__attribute__((naked)) int sub_082990B4(void)
+__attribute__((naked)) int quorem(struct _Bigint *b, struct _Bigint *s)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -197,7 +204,7 @@ __attribute__((naked)) int sub_082990B4(void)
     );
 }
 
-__attribute__((naked)) void *_dtoa_r(void)
+__attribute__((naked)) char *_dtoa_r(struct _reent *ptr, double value, int mode, int ndigits, int *decpt, int *sign, char **rve)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -1575,7 +1582,7 @@ __attribute__((naked)) void *_dtoa_r(void)
         "_08299D1C:\n\t"
         "	ldr r0, [sp, #0x5c]\n\t"
         "	ldr r1, [sp, #0x68]\n\t"
-        "	bl sub_082990B4\n\t"
+        "	bl quorem\n\t"
         "	adds r7, r0, #0\n\t"
         "	adds r7, #0x30\n\t"
         "	ldr r0, [sp, #0x5c]\n\t"
@@ -1705,7 +1712,7 @@ __attribute__((naked)) void *_dtoa_r(void)
         "_08299E12:\n\t"
         "	ldr r0, [sp, #0x5c]\n\t"
         "	ldr r1, [sp, #0x68]\n\t"
-        "	bl sub_082990B4\n\t"
+        "	bl quorem\n\t"
         "	adds r7, r0, #0\n\t"
         "	adds r7, #0x30\n\t"
         "	mov r2, sb\n\t"

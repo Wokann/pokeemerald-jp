@@ -1,14 +1,18 @@
-extern int gUnknown_300764C;
-extern int _lseek(int fd, long ptr, int dir);
+#include <reent.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+#undef errno
+extern int errno;
 
 
-int _lseek_r(void *ptr, int fd, long off, int dir)
+_off_t _lseek_r(struct _reent *ptr, int fd, _off_t off, int dir)
 {
     int ret;
 
-    gUnknown_300764C = 0;
+    errno = 0;
     ret = _lseek(fd, off, dir);
-    if (ret == -1 && gUnknown_300764C != 0)
-        *(int *)ptr = gUnknown_300764C;
+    if (ret == -1 && errno != 0)
+        ptr->_errno = errno;
     return ret;
 }

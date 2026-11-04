@@ -1,4 +1,9 @@
-__attribute__((naked)) int vsprintf(char *s, const char *fmt, void *ap)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+__attribute__((naked)) int vsprintf(char *s, const char *fmt, __VALIST ap)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

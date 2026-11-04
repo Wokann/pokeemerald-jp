@@ -1,4 +1,9 @@
-__attribute__((naked)) int fflush(void *fp)
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+__attribute__((naked)) int fflush(FILE *fp)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

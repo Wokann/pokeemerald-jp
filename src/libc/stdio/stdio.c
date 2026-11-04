@@ -1,7 +1,7 @@
-extern int _read_r(void *reent, int fd, char *buf, int len);
-extern int _lseek_r(void *reent, int fd, int offset, int whence);
-extern int _write_r(void *reent, int fd, char *buf, int len);
-extern int _close_r(void *reent, int fd);
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
 
 int __sread(void *cookie, char *buf, int len)
 {

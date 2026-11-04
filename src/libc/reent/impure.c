@@ -1,7 +1,12 @@
 #include "../rom_init.h"
 #include <reent.h>
 
-extern struct _reent impure_data;
+#define LIBC_REENT_RUNTIME_DATA __attribute__((section(".ewram.libc_reent_runtime"), aligned(4)))
+
+struct _reent impure_data LIBC_REENT_RUNTIME_DATA = _REENT_INIT(impure_data);
+struct _reent *_impure_ptr LIBC_REENT_RUNTIME_DATA = &impure_data;
+
+#undef LIBC_REENT_RUNTIME_DATA
 
 // JP retains the newlib initializer image in ROM; runtime storage remains NOLOAD EWRAM.
 #define LIBC_REENT_INIT_DATA __attribute__((section(".rodata.libc_reent_init"), aligned(4)))

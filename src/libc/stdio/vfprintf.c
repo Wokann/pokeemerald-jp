@@ -1,3 +1,10 @@
+#include <reent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdarg.h>
+
+struct __suio;
+
 #include "../rom_init.h"
 
 #define LIBC_VFPRINTF_DATA __attribute__((section(".rodata.libc_vfprintf_data"), aligned(4)))
@@ -17,7 +24,7 @@ LIBC_INIT_ASSERT(sizeof(gVfprintfBlanks) == 16, LibcVfprintfPadJpSize);
 
 #undef LIBC_VFPRINTF_DATA
 
-__attribute__((naked)) int sub_08297E9C(void *fp, void *ap)
+__attribute__((naked)) int __sprint(FILE *fp, struct __suio *ap)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -41,7 +48,7 @@ __attribute__((naked)) int sub_08297E9C(void *fp, void *ap)
     );
 }
 
-__attribute__((naked)) int sub_08297EBC(void *fp)
+__attribute__((naked)) int __sbprintf(FILE *fp, const char *fmt, __VALIST ap)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -106,7 +113,7 @@ __attribute__((naked)) int sub_08297EBC(void *fp)
     );
 }
 
-__attribute__((naked)) int vfprintf(void *fp, const char *fmt, void *ap)
+__attribute__((naked)) int vfprintf(FILE *fp, const char *fmt, __VALIST ap)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -123,7 +130,7 @@ __attribute__((naked)) int vfprintf(void *fp, const char *fmt, void *ap)
     );
 }
 
-__attribute__((naked)) int sub_08298EA4(void)
+__attribute__((naked)) char *cvt(struct _reent *ptr, double value, int ndigits, int flags, char *sign, int *decpt, int ch, int *length)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -258,7 +265,7 @@ __attribute__((naked)) int sub_08298EA4(void)
     );
 }
 
-__attribute__((naked)) int sub_08298F98(void)
+__attribute__((naked)) int exponent(char *p, int exp, int fmtch)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -325,7 +332,7 @@ __attribute__((naked)) int sub_08298F98(void)
     );
 }
 
-__attribute__((naked)) int _vfprintf_r(void)
+__attribute__((naked)) int _vfprintf_r(struct _reent *ptr, FILE *fp, const char *fmt, __VALIST ap)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -397,7 +404,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	adds r0, r2, #0\n\t"
         "	adds r1, r4, #0\n\t"
         "	mov r2, sl\n\t"
-        "	bl sub_08297EBC\n\t"
+        "	bl __sbprintf\n\t"
         "	bl _08298E94\n\t"
         "_08297FD8:\n\t"
         "	str r4, [sp, #0x1e4]\n\t"
@@ -463,7 +470,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298060\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0829805E\n\t"
         "	bl _08298E80\n\t"
@@ -900,7 +907,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r1, [sp, #0x1fc]\n\t"
         "	ldr r2, [sp, #0x200]\n\t"
         "	adds r3, r6, #0\n\t"
-        "	bl sub_08298EA4\n\t"
+        "	bl cvt\n\t"
         "	mov r8, r0\n\t"
         "	ldr r4, [sp, #0x1e8]\n\t"
         "	cmp r4, #0x67\n\t"
@@ -938,7 +945,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	str r1, [r0]\n\t"
         "	add r0, sp, #0x14\n\t"
         "	ldr r2, [sp, #0x1e8]\n\t"
-        "	bl sub_08298F98\n\t"
+        "	bl exponent\n\t"
         "	str r0, [sp, #0x204]\n\t"
         "	add r0, sp, #0x1d8\n\t"
         "	ldr r0, [r0]\n\t"
@@ -1419,7 +1426,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _082987E6\n\t"
@@ -1449,7 +1456,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0829881E\n\t"
@@ -1508,7 +1515,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "_08298884:\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298892\n\t"
@@ -1546,7 +1553,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _082988DA\n\t"
@@ -1574,7 +1581,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0829890E\n\t"
@@ -1606,7 +1613,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0829894A\n\t"
@@ -1633,7 +1640,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _0829897E\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	str r3, [sp, #0x21c]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	ldr r3, [sp, #0x21c]\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0829897C\n\t"
@@ -1695,7 +1702,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _082989F4\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _082989F2\n\t"
         "	b _08298E80\n\t"
@@ -1728,7 +1735,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298A32\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298A30\n\t"
         "	b _08298E80\n\t"
@@ -1760,7 +1767,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298A6E\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298A6A\n\t"
         "	b _08298E80\n\t"
@@ -1803,7 +1810,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298AC2\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298AC0\n\t"
         "	b _08298E80\n\t"
@@ -1825,7 +1832,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298AEC\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298AEA\n\t"
         "	b _08298E80\n\t"
@@ -1855,7 +1862,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298B26\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298B22\n\t"
         "	b _08298E80\n\t"
@@ -1880,7 +1887,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298B52\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298B50\n\t"
         "	b _08298E80\n\t"
@@ -1924,7 +1931,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298BAA\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298BA8\n\t"
         "	b _08298E80\n\t"
@@ -1955,7 +1962,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298BE6\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298BE2\n\t"
         "	b _08298E80\n\t"
@@ -1980,7 +1987,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298C12\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298C10\n\t"
         "	b _08298E80\n\t"
@@ -2019,7 +2026,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298C5C\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298C5A\n\t"
         "	b _08298E80\n\t"
@@ -2044,7 +2051,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298C8C\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298C8A\n\t"
         "	b _08298E80\n\t"
@@ -2092,7 +2099,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #7\n\t"
         "	ble _08298CE6\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298CE4\n\t"
         "	b _08298E80\n\t"
@@ -2143,7 +2150,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298D4E\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08298D4A\n\t"
         "	b _08298E80\n\t"
@@ -2189,7 +2196,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "_08298D92:\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "	add r5, sp, #0x28\n\t"
@@ -2214,7 +2221,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
         "_08298DBC:\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "	add r5, sp, #0x28\n\t"
@@ -2248,7 +2255,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298E0A\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "	add r5, sp, #0x28\n\t"
@@ -2271,7 +2278,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	ble _08298E32\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "_08298E32:\n\t"
@@ -2290,7 +2297,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	beq _08298E56\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
         "	mov r1, sb\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "_08298E56:\n\t"
@@ -2307,7 +2314,7 @@ __attribute__((naked)) int _vfprintf_r(void)
         "	cmp r0, #0\n\t"
         "	beq _08298E7A\n\t"
         "	ldr r0, [sp, #0x1e0]\n\t"
-        "	bl sub_08297E9C\n\t"
+        "	bl __sprint\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08298E80\n\t"
         "_08298E7A:\n\t"
