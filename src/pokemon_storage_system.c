@@ -58,12 +58,12 @@ bool8 MonPlaceChange_Grab(void);
 bool8 MonPlaceChange_Place(void);
 bool8 MonPlaceChange_Shift(void);
 
-extern u8 sCurrentBoxOption;
-extern u8 gUnknown_20399A0;
+static u8 sCurrentBoxOption __attribute__((section(".bss.sCurrentBoxOption"), aligned(1), used)) = 0;
+static u8 sPreviousBoxOption __attribute__((section(".bss.sPreviousBoxOption"), aligned(1), used)) = 0;
 u8 GetCurrentBoxOption(void);
 void EnterPokeStorage(u8 boxOption);
-extern bool8 gUnknown_20399AC;
-extern u8 gUnknown_20399AE;
+static bool8 sInPartyMenu __attribute__((section(".bss.sInPartyMenu"), aligned(1), used)) = 0;
+static u8 sDepositBoxId __attribute__((section(".bss.sDepositBoxId"), aligned(1), used)) = 0;
 static const struct WindowTemplate sWindowTemplate_MultiMove;
 static const u32 sItemInfoFrame_Gfx[];
 static const u16 sPartySlotFilled_Tilemap[];
@@ -84,7 +84,7 @@ static const struct SpriteTemplate sSpriteTemplate_DisplayMon;
 static const struct Wallpaper sWallpapers[];
 static const struct Wallpaper sWaldaWallpapers[];
 static const u32 *const sWaldaWallpaperIcons[];
-extern u8 gUnknown_3000F78[];
+static u32 sItemIconGfxBuffer[98] __attribute__((section(".bss.sItemIconGfxBuffer"), aligned(4), used)) = {0};
 static const struct SpriteTemplate sSpriteTemplate_ItemIcon;
 static const u8 *const sMenuTexts[];
 struct UnkUtil;
@@ -757,7 +757,7 @@ struct RestrictedReleaseMove
     u16 move;
 };
 
-extern struct PokemonStorageSystemData *sStorage;
+static struct PokemonStorageSystemData *sStorage __attribute__((section(".bss.sStorage"), aligned(4), used)) = NULL;
 
 extern const u8 *ItemId_GetName(u16 itemId);
 extern const u8 gText_EggNickname[];
@@ -766,26 +766,28 @@ extern void MultiMove_Free(void);
 void RemoveMenu(void);
 extern void PrintTextArray(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineHeight, u8 itemCount, const void *texts);
 extern u8 sub_081984F0(u8 windowId, u8 fontId, u8 x, u8 y, u8 itemCount, u8 initialCursorPos);
-extern struct MultiMove *sMultiMove;
-extern struct TilemapUtil *sTilemapUtil;
-extern struct ChooseBoxMenu *gUnknown_20399A4;
-extern u16 gUnknown_2039A28;
+static struct MultiMove *sMultiMove __attribute__((section(".bss.sMultiMove"), aligned(4), used)) = NULL;
+static struct TilemapUtil *sTilemapUtil __attribute__((section(".bss.sTilemapUtil"), aligned(4), used)) = NULL;
+static struct ChooseBoxMenu *sChooseBoxMenu __attribute__((section(".bss.sChooseBoxMenu"), aligned(4), used)) = NULL;
+static u16 sNumTilemapUtilIds __attribute__((section(".bss.sNumTilemapUtilIds"), aligned(2), used)) = 0;
 static const struct TilemapDimensions sTilemapDimensions[][4];
 static const struct RestrictedReleaseMove sRestrictedReleaseMoves[];
 
-#define sNumTilemapUtilIds gUnknown_2039A28
-extern struct UnkUtil *sUnkUtil;
-extern struct Pokemon sSavedMovingMon;
-extern s8 sCursorArea;
-extern s8 sCursorPosition;
-extern bool8 gUnknown_2039A1D;
-extern u8 gUnknown_2039A1C;
-extern u8 gUnknown_20399AF;
-extern bool8 sIsMonBeingMoved;
-extern u8 sLastUsedBox;
-extern u16 sMovingItemId;
-extern u8 sSavedCursorPosition;
-extern u8 sMovingMonOrigBoxId;
+static struct UnkUtil *sUnkUtil __attribute__((section(".bss.sUnkUtil"), aligned(4), used)) = NULL;
+static struct Pokemon sSavedMovingMon __attribute__((section(".bss.sSavedMovingMon"), aligned(4), used)) = {0};
+static s8 sCursorArea __attribute__((section(".bss.sCursorArea"), aligned(1), used)) = 0;
+static s8 sCursorPosition __attribute__((section(".bss.sCursorPosition"), aligned(1), used)) = 0;
+static bool8 sAutoActionOn __attribute__((section(".bss.sAutoActionOn"), aligned(1), used)) = 0;
+static u8 sMovingMonOrigBoxPos __attribute__((section(".bss.sMovingMonOrigBoxPos"), aligned(1), used)) = 0;
+static u8 sWhichToReshow __attribute__((section(".bss.sWhichToReshow"), aligned(1), used)) = 0;
+static bool8 sIsMonBeingMoved __attribute__((section(".bss.sIsMonBeingMoved"), aligned(1), used)) = 0;
+static u8 sLastUsedBox __attribute__((section(".bss.sLastUsedBox"), aligned(1), used)) = 0;
+static u16 sMovingItemId __attribute__((section(".bss.sMovingItemId"), aligned(2), used)) = 0;
+static u8 sSavedCursorPosition __attribute__((section(".bss.sSavedCursorPosition"), aligned(1), used)) = 0;
+static u8 sMovingMonOrigBoxId __attribute__((section(".bss.sMovingMonOrigBoxId"), aligned(1), used)) = 0;
+
+STATIC_ASSERT(sizeof(sSavedMovingMon) == 100, StorageSavedMovingMonJpSize);
+STATIC_ASSERT(sizeof(sItemIconGfxBuffer) == 392, StorageItemIconGfxBufferJpSize);
 extern void UpdateCloseBoxButtonFlash(void);
 extern void UpdateCloseBoxButtonTilemap(bool8 state);
 extern void UnkUtil_Run(void);
@@ -1194,7 +1196,7 @@ void FieldCb_ReturnToPcMenu(void)
     SetVBlankCallback(NULL);
     taskId = CreateTask(Task_PokemonStorageSystemPC, 80);
     gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = gUnknown_20399A0;
+    gTasks[taskId].data[1] = sPreviousBoxOption;
     Task_PokemonStorageSystemPC(taskId);
     SetVBlankCallback(vblankCb);
     FadeInFromBlack();
@@ -1212,7 +1214,7 @@ void sub_080C6E88(u8 whichMenu, s16 *windowIdPtr)
 
 void CB2_ExitPokeStorage(void)
 {
-    gUnknown_20399A0 = GetCurrentBoxOption();
+    sPreviousBoxOption = GetCurrentBoxOption();
     gFieldCallback = FieldCb_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
 }
@@ -1289,7 +1291,7 @@ void sub_080C7080(struct ChooseBoxMenu *menu, u16 tileTag, u16 paletteTag, u8 su
         LoadSpritePalette(&palette);
 
     LoadSpriteSheets(sheets);
-    gUnknown_20399A4 = menu;
+    sChooseBoxMenu = menu;
     menu->tileTag = tileTag;
     menu->paletteTag = paletteTag;
     menu->subpriority = subpriority;
@@ -1298,11 +1300,11 @@ void sub_080C7080(struct ChooseBoxMenu *menu, u16 tileTag, u16 paletteTag, u8 su
 
 void sub_080C7128(void)
 {
-    if (gUnknown_20399A4->loadedPalette)
-        FreeSpritePaletteByTag(gUnknown_20399A4->paletteTag);
+    if (sChooseBoxMenu->loadedPalette)
+        FreeSpritePaletteByTag(sChooseBoxMenu->paletteTag);
 
-    FreeSpriteTilesByTag(gUnknown_20399A4->tileTag);
-    FreeSpriteTilesByTag(gUnknown_20399A4->tileTag + 1);
+    FreeSpriteTilesByTag(sChooseBoxMenu->tileTag);
+    FreeSpriteTilesByTag(sChooseBoxMenu->tileTag + 1);
 }
 
 void sub_080C716C(u8 boxId)
@@ -1323,7 +1325,7 @@ bool8 HandleBoxChooseSelectionInput(void)
     if (gMain.newKeys & A_BUTTON)
     {
         PlaySE(SE_SELECT);
-        return gUnknown_20399A4->curBox;
+        return sChooseBoxMenu->curBox;
     }
     if (gMain.newKeys & DPAD_LEFT)
     {
@@ -1355,45 +1357,45 @@ void sub_080C71F0(u8 boxId)
         u8 text[4];
 
         memcpy(text, sText_OutOf30, sizeof(text));
-        gUnknown_20399A4->curBox = boxId;
-        template.tileTag = gUnknown_20399A4->tileTag;
-        template.paletteTag = gUnknown_20399A4->paletteTag;
+        sChooseBoxMenu->curBox = boxId;
+        template.tileTag = sChooseBoxMenu->tileTag;
+        template.paletteTag = sChooseBoxMenu->paletteTag;
 
         spriteId = CreateSprite(&template, 160, 96, 0);
-        gUnknown_20399A4->menuSprite = &gSprites[spriteId];
+        sChooseBoxMenu->menuSprite = &gSprites[spriteId];
 
         oamData.shape = SPRITE_SHAPE(8x32);
         oamData.size = SPRITE_SIZE(8x32);
-        template.tileTag = gUnknown_20399A4->tileTag + 1;
+        template.tileTag = sChooseBoxMenu->tileTag + 1;
         template.anims = (const union AnimCmd *const *)sAnims_ChooseBoxMenu;
-        for (i = 0; i < ARRAY_COUNT(gUnknown_20399A4->menuSideSprites); i++)
+        for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->menuSideSprites); i++)
         {
             u16 anim;
 
-            spriteId = CreateSprite(&template, 124, 80, gUnknown_20399A4->subpriority);
-            gUnknown_20399A4->menuSideSprites[i] = &gSprites[spriteId];
+            spriteId = CreateSprite(&template, 124, 80, sChooseBoxMenu->subpriority);
+            sChooseBoxMenu->menuSideSprites[i] = &gSprites[spriteId];
             anim = 0;
             if (i & 2)
             {
-                gUnknown_20399A4->menuSideSprites[i]->x = 196;
+                sChooseBoxMenu->menuSideSprites[i]->x = 196;
                 anim = 2;
             }
             if (i & 1)
             {
-                gUnknown_20399A4->menuSideSprites[i]->y = 112;
-                gUnknown_20399A4->menuSideSprites[i]->oam.size = 0;
+                sChooseBoxMenu->menuSideSprites[i]->y = 112;
+                sChooseBoxMenu->menuSideSprites[i]->oam.size = 0;
                 anim++;
             }
-            StartSpriteAnim(gUnknown_20399A4->menuSideSprites[i], anim);
+            StartSpriteAnim(sChooseBoxMenu->menuSideSprites[i], anim);
         }
 
-        for (i = 0; i < ARRAY_COUNT(gUnknown_20399A4->arrowSprites); i++)
+        for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
         {
-            gUnknown_20399A4->arrowSprites[i] = sub_080CCB64(72 * i + 124, 88, i, 0, gUnknown_20399A4->subpriority);
-            if (gUnknown_20399A4->arrowSprites[i])
+            sChooseBoxMenu->arrowSprites[i] = sub_080CCB64(72 * i + 124, 88, i, 0, sChooseBoxMenu->subpriority);
+            if (sChooseBoxMenu->arrowSprites[i])
             {
-                gUnknown_20399A4->arrowSprites[i]->data[0] = (i == 0 ? -1 : 1);
-                gUnknown_20399A4->arrowSprites[i]->callback = sub_080C7590;
+                sChooseBoxMenu->arrowSprites[i]->data[0] = (i == 0 ? -1 : 1);
+                sChooseBoxMenu->arrowSprites[i]->callback = sub_080C7590;
             }
         }
 
@@ -1406,32 +1408,32 @@ void sub_080C73D0(void)
 {
     u16 i;
 
-    if (gUnknown_20399A4->menuSprite)
+    if (sChooseBoxMenu->menuSprite)
     {
-        DestroySprite(gUnknown_20399A4->menuSprite);
-        gUnknown_20399A4->menuSprite = NULL;
+        DestroySprite(sChooseBoxMenu->menuSprite);
+        sChooseBoxMenu->menuSprite = NULL;
     }
 
-    for (i = 0; i < ARRAY_COUNT(gUnknown_20399A4->menuSideSprites); i++)
+    for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->menuSideSprites); i++)
     {
-        if (gUnknown_20399A4->menuSideSprites[i])
+        if (sChooseBoxMenu->menuSideSprites[i])
         {
-            DestroySprite(gUnknown_20399A4->menuSideSprites[i]);
-            gUnknown_20399A4->menuSideSprites[i] = NULL;
+            DestroySprite(sChooseBoxMenu->menuSideSprites[i]);
+            sChooseBoxMenu->menuSideSprites[i] = NULL;
         }
     }
 
-    for (i = 0; i < ARRAY_COUNT(gUnknown_20399A4->arrowSprites); i++)
+    for (i = 0; i < ARRAY_COUNT(sChooseBoxMenu->arrowSprites); i++)
     {
-        if (gUnknown_20399A4->arrowSprites[i])
-            DestroySprite(gUnknown_20399A4->arrowSprites[i]);
+        if (sChooseBoxMenu->arrowSprites[i])
+            DestroySprite(sChooseBoxMenu->arrowSprites[i]);
     }
 }
 
 void sub_080C743C(void)
 {
-    if (++gUnknown_20399A4->curBox > 13)
-        gUnknown_20399A4->curBox = 0;
+    if (++sChooseBoxMenu->curBox > 13)
+        sChooseBoxMenu->curBox = 0;
 
     sub_080C74A0();
 }
@@ -1454,7 +1456,7 @@ __attribute__((naked)) void sub_080C7470(void)
         "	subs r1, r0, #1\n\t"
         "	b _080C748E\n\t"
         "	.align 2, 0\n\t"
-        "_080C7488: .4byte gUnknown_20399A4\n\t"
+        "_080C7488: .4byte sChooseBoxMenu\n\t"
         "_080C748C:\n\t"
         "	movs r1, #0xd\n\t"
         "_080C748E:\n\t"
@@ -1472,23 +1474,23 @@ __attribute__((naked)) void sub_080C7470(void)
 
 void sub_080C74A0(void)
 {
-    u8 numMons = CountMonsInBox(gUnknown_20399A4->curBox);
-    u8 *str = StringCopy(gUnknown_20399A4->boxName, GetBoxNamePtr(gUnknown_20399A4->curBox));
+    u8 numMons = CountMonsInBox(sChooseBoxMenu->curBox);
+    u8 *str = StringCopy(sChooseBoxMenu->boxName, GetBoxNamePtr(sChooseBoxMenu->curBox));
 
-    while (str < gUnknown_20399A4->boxName + 8)
+    while (str < sChooseBoxMenu->boxName + 8)
         *str++ = 0;
     *str = EOS;
 
-    sub_080C7528(gUnknown_20399A4->boxName, 0, 1);
-    ConvertIntToDecimalStringN(gUnknown_20399A4->boxName, numMons, 1, 2);
-    sub_080C7528(gUnknown_20399A4->boxName, 3, 3);
+    sub_080C7528(sChooseBoxMenu->boxName, 0, 1);
+    ConvertIntToDecimalStringN(sChooseBoxMenu->boxName, numMons, 1, 2);
+    sub_080C7528(sChooseBoxMenu->boxName, 3, 3);
 }
 
 void sub_080C7528(u8 *str, u16 x, u16 y)
 {
     sub_080C6738(str,
-                 (void *)(0x06010000 + (GetSpriteTileStartByTag(gUnknown_20399A4->tileTag) << 5) + (y << 8) + (x << 5)),
-                 0x100, 4, 0xF, 0xE, gUnknown_20399A4->unused2);
+                 (void *)(0x06010000 + (GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) << 5) + (y << 8) + (x << 5)),
+                 0x100, 4, 0xF, 0xE, sChooseBoxMenu->unused2);
 }
 
 void sub_080C7590(struct Sprite *sprite)
@@ -1597,8 +1599,8 @@ void sub_080C7734(void)
 void sub_080C77B8(void)
 {
     ClearSavedCursorPos();
-    gUnknown_20399AC = (sStorage->boxOption == 1);
-    gUnknown_20399AE = 0;
+    sInPartyMenu = (sStorage->boxOption == 1);
+    sDepositBoxId = 0;
 }
 
 void sub_080C77E8(void)
@@ -1628,7 +1630,7 @@ void Task_InitPokeStorage(u8 taskId)
         sub_080C7734();
         if (sStorage->isReopening)
         {
-            switch (gUnknown_20399AF)
+            switch (sWhichToReshow)
             {
             case 1:
                 sub_080CE00C();
@@ -1755,7 +1757,7 @@ void Cb_ReshowPSS(void)
     case 1:
         if (!UpdatePaletteFade())
         {
-            if (gUnknown_20399AF == 2 && gSpecialVar_ItemId != 0)
+            if (sWhichToReshow == 2 && gSpecialVar_ItemId != 0)
             {
                 PrintStorageActionText(28);
                 sStorage->state++;
@@ -1974,7 +1976,7 @@ void Cb_MainPSS(void)
         if (!ScrollToBox())
         {
             SetCurrentBox(sStorage->newCurrBoxId);
-            if (!gUnknown_20399AC && !IsMonBeingMoved())
+            if (!sInPartyMenu && !IsMonBeingMoved())
             {
                 sub_080CD888();
                 BoxSetMosaic();
@@ -2255,7 +2257,7 @@ void Cb_MoveMon(void)
     case 1:
         if (!DoMonPlaceChange())
         {
-            if (gUnknown_20399AC)
+            if (sInPartyMenu)
                 SetPSSCallback(sub_080C8F0C);
             else
                 SetPSSCallback(Cb_MainPSS);
@@ -2275,7 +2277,7 @@ void Cb_PlaceMon(void)
     case 1:
         if (!DoMonPlaceChange())
         {
-            if (gUnknown_20399AC)
+            if (sInPartyMenu)
                 SetPSSCallback(sub_080C8F0C);
             else
                 SetPSSCallback(Cb_MainPSS);
@@ -2364,7 +2366,7 @@ void Cb_DepositMenu(void)
     case 0:
         PrintStorageActionText(6);
         sub_080C7080(&sStorage->chooseBoxMenu, 10, 0xDAC7, 3, FALSE);
-        sub_080C716C(gUnknown_20399AE);
+        sub_080C716C(sDepositBoxId);
         sStorage->state++;
         break;
     case 1:
@@ -2382,7 +2384,7 @@ void Cb_DepositMenu(void)
         default:
             if (TryStorePartyMonInBox(boxId))
             {
-                gUnknown_20399AE = boxId;
+                sDepositBoxId = boxId;
                 ClearBottomWindow();
                 sub_080C717C();
                 sub_080C7128();
@@ -2483,7 +2485,7 @@ void Cb_ReleaseMon(void)
         if (gMain.newKeys & (A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
-            if (gUnknown_20399AC)
+            if (sInPartyMenu)
             {
                 CompactPartySlots();
                 sub_080CB1C4();
@@ -2591,7 +2593,7 @@ void Cb_TakeItemForMoving(void)
         break;
     case 1:
         StartCursorAnim(2);
-        Item_FromMonToMoving(gUnknown_20399AC ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
+        Item_FromMonToMoving(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
         sStorage->state++;
         break;
     case 2:
@@ -2621,7 +2623,7 @@ void Cb_GiveMovingItemToMon(void)
         break;
     case 1:
         StartCursorAnim(2);
-        Item_GiveMovingToMon(gUnknown_20399AC ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
+        Item_GiveMovingToMon(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
         sStorage->state++;
         break;
     case 2:
@@ -2662,7 +2664,7 @@ void Cb_ItemToBag(void)
         else
         {
             PlaySE(SE_SELECT);
-            Item_TakeMons(gUnknown_20399AC ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
+            Item_TakeMons(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
             sStorage->state = 1;
         }
         break;
@@ -2713,7 +2715,7 @@ void Cb_SwitchSelectedItem(void)
         break;
     case 1:
         StartCursorAnim(2);
-        Item_SwitchMonsWithMoving(gUnknown_20399AC ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
+        Item_SwitchMonsWithMoving(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
         sStorage->state++;
         break;
     case 2:
@@ -3069,7 +3071,7 @@ void Cb_NameBox(void)
     case 1:
         if (!UpdatePaletteFade())
         {
-            gUnknown_20399AF = 1;
+            sWhichToReshow = 1;
             sStorage->screenChangeType = 2;
             SetPSSCallback((void (*)(void))Cb_ChangeScreen);
         }
@@ -3089,7 +3091,7 @@ void Cb_ShowMonSummary(void)
     case 1:
         if (!UpdatePaletteFade())
         {
-            gUnknown_20399AF = 0;
+            sWhichToReshow = 0;
             sStorage->screenChangeType = 1;
             SetPSSCallback((void (*)(void))Cb_ChangeScreen);
         }
@@ -3108,7 +3110,7 @@ void Cb_GiveItemFromBag(void)
     case 1:
         if (!UpdatePaletteFade())
         {
-            gUnknown_20399AF = 2;
+            sWhichToReshow = 2;
             sStorage->screenChangeType = 3;
             SetPSSCallback((void (*)(void))Cb_ChangeScreen);
         }
@@ -3288,7 +3290,7 @@ void GiveChosenBagItem(void)
     {
         u8 pos = GetCursorPosition();
 
-        if (gUnknown_20399AC)
+        if (sInPartyMenu)
             SetMonData(&gPlayerParty[pos], MON_DATA_HELD_ITEM, &itemId);
         else
             SetCurrentBoxMonData(pos, MON_DATA_HELD_ITEM, &itemId);
@@ -3545,7 +3547,7 @@ void sub_080C9F68(void)
     sub_080D2010(1, 10, 0);
     sub_080D2010(2, 21, 0);
     sub_080CA2D8();
-    if (gUnknown_20399AC)
+    if (sInPartyMenu)
     {
         UpdateCloseBoxButtonTilemap(TRUE);
         CreatePartyMonsSprites(TRUE);
@@ -3585,7 +3587,7 @@ bool8 ShowPartyMenu(void)
     sub_080CB364(8);
     if (++sStorage->partyMenuMoveTimer == 20)
     {
-        gUnknown_20399AC = TRUE;
+        sInPartyMenu = TRUE;
         return FALSE;
     }
     else
@@ -3618,7 +3620,7 @@ bool8 HidePartyMenu(void)
         }
         else
         {
-            gUnknown_20399AC = FALSE;
+            sInPartyMenu = FALSE;
             DestroyAllPartyMonIcons();
             CompactPartySlots();
             sub_080D204C(2, 0, 0, 9, 2);
@@ -3859,7 +3861,7 @@ void sub_080CA720(void)
 {
     if (!IsCursorOnBoxTitle())
     {
-        if (gUnknown_20399AC)
+        if (sInPartyMenu)
             sub_080D062C(CURSOR_AREA_IN_PARTY, GetCursorPosition());
         else
             sub_080D062C(CURSOR_AREA_IN_BOX, GetCursorPosition());
@@ -5135,8 +5137,8 @@ void sub_080CCBE8(void)
     sCursorPosition = 0;
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
-    gUnknown_2039A1C = 0;
-    gUnknown_2039A1D = FALSE;
+    sMovingMonOrigBoxPos = 0;
+    sAutoActionOn = FALSE;
     ClearSavedCursorPos();
     sub_080CF490();
     sStorage->cursorPrevHorizPos = 1;
@@ -5681,7 +5683,7 @@ void SetMovedMonData(u8 boxId, u8 position)
 
     PurgeMonOrBoxMon(boxId, position);
     sMovingMonOrigBoxId = boxId;
-    gUnknown_2039A1C = position;
+    sMovingMonOrigBoxPos = position;
 }
 
 void SetPlacedMonData(u8 boxId, u8 position)
@@ -5716,7 +5718,7 @@ void SetShiftedMonData(u8 boxId, u8 position)
     sStorage->movingMon = sStorage->tempMon;
     SetCursorMonData(&sStorage->movingMon, MODE_PARTY);
     sMovingMonOrigBoxId = boxId;
-    gUnknown_2039A1C = position;
+    sMovingMonOrigBoxPos = position;
 }
 
 bool8 TryStorePartyMonInBox(u8 boxId)
@@ -6373,7 +6375,7 @@ bool8 InBoxInput_Normal(void)
 
         if ((JOY_NEW(A_BUTTON)) && SetSelectionMenuTexts())
         {
-            if (!gUnknown_2039A1D)
+            if (!sAutoActionOn)
                 return INPUT_IN_MENU;
 
             if (sStorage->boxOption != OPTION_MOVE_MONS || sIsMonBeingMoved == TRUE)
@@ -6661,7 +6663,7 @@ bool8 HandleInput_InParty(void)
             }
             else if (SetSelectionMenuTexts())
             {
-                if (!gUnknown_2039A1D)
+                if (!sAutoActionOn)
                     return INPUT_IN_MENU;
 
                 switch (sub_080CF814(0))
@@ -7108,7 +7110,7 @@ void sub_080CF490(void)
     if (spriteId != MAX_SPRITES)
     {
         sStorage->cursorSprite = &gSprites[spriteId];
-        sStorage->cursorSprite->oam.paletteNum = sStorage->cursorPalNums[gUnknown_2039A1D];
+        sStorage->cursorSprite->oam.paletteNum = sStorage->cursorPalNums[sAutoActionOn];
         sStorage->cursorSprite->oam.priority = 1;
         if (sIsMonBeingMoved)
             StartSpriteAnim(sStorage->cursorSprite, 3);
@@ -7144,8 +7146,8 @@ void sub_080CF490(void)
 }
 void sub_080CF640(void)
 {
-    gUnknown_2039A1D = !gUnknown_2039A1D;
-    sStorage->cursorSprite->oam.paletteNum = sStorage->cursorPalNums[gUnknown_2039A1D];
+    sAutoActionOn = !sAutoActionOn;
+    sStorage->cursorSprite->oam.paletteNum = sStorage->cursorPalNums[sAutoActionOn];
 }
 
 u8 GetCursorPosition(void)
@@ -7815,7 +7817,7 @@ void sub_080D0500(void)
 
     if (sStorage->boxOption == OPTION_MOVE_ITEMS)
     {
-        spriteSheet.data = gUnknown_3000F78;
+        spriteSheet.data = sItemIconGfxBuffer;
         spriteSheet.size = 0x200;
         spriteTemplate = sSpriteTemplate_ItemIcon;
 
