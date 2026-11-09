@@ -24,20 +24,22 @@ u8 TryWriteSector(u8, u8 *);
 u8 HandleWriteSector(u16, const struct SaveSectorLocation *);
 u8 HandleReplaceSector(u16, const struct SaveSectorLocation *);
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt / sym_ewram_jp.txt).
-extern IWRAM_DATA u16 gLastWrittenSector;
-extern IWRAM_DATA u32 gLastSaveCounter;
-extern IWRAM_DATA u16 gLastKnownGoodSector;
-extern IWRAM_DATA u32 gDamagedSaveSectors;
-extern IWRAM_DATA u32 gSaveCounter;
-extern IWRAM_DATA struct SaveSector *gReadWriteSector;
-extern IWRAM_DATA u16 gIncrementalSectorId;
-extern IWRAM_DATA u16 gSaveFileStatus;
-extern IWRAM_DATA MainCallback gGameContinueCallback;
-extern IWRAM_DATA struct SaveSectorLocation gRamSaveSectorLocations[NUM_SECTORS_PER_SLOT];
-extern IWRAM_DATA u16 gSaveAttemptStatus;
-extern EWRAM_DATA struct SaveSector gSaveDataBuffer;
+u16 gLastWrittenSector __attribute__((section(".bss.gLastWrittenSector"), aligned(2), used)) = 0;
+u32 gLastSaveCounter __attribute__((section(".bss.gLastSaveCounter"), aligned(4), used)) = 0;
+u16 gLastKnownGoodSector __attribute__((section(".bss.gLastKnownGoodSector"), aligned(2), used)) = 0;
+u32 gDamagedSaveSectors __attribute__((section(".bss.gDamagedSaveSectors"), aligned(4), used)) = 0;
+u32 gSaveCounter __attribute__((section(".bss.gSaveCounter"), aligned(4), used)) = 0;
+struct SaveSector *gReadWriteSector __attribute__((section(".bss.gReadWriteSector"), aligned(4), used)) = NULL;
+u16 gIncrementalSectorId __attribute__((section(".bss.gIncrementalSectorId"), aligned(2), used)) = 0;
+u16 gSaveFileStatus __attribute__((section(".bss.gSaveFileStatus"), aligned(2), used)) = 0;
+MainCallback gGameContinueCallback __attribute__((section(".bss.gGameContinueCallback"), aligned(4), used)) = NULL;
+struct SaveSectorLocation gRamSaveSectorLocations[NUM_SECTORS_PER_SLOT] __attribute__((section(".bss.gRamSaveSectorLocations"), aligned(4), used)) = {0};
+u16 gSaveAttemptStatus __attribute__((section(".bss.gSaveAttemptStatus"), aligned(2), used)) = 0;
+struct SaveSector gSaveDataBuffer __attribute__((section(".bss.gSaveDataBuffer"), aligned(4), used)) = {0};
 extern IWRAM_DATA u8 gSoftResetDisabled;
+
+STATIC_ASSERT(sizeof(gSaveDataBuffer) == SECTOR_SIZE, SaveSectorBufferJpSize);
+STATIC_ASSERT(sizeof(gRamSaveSectorLocations) == 112, SaveSectorLocationsJpSize);
 
 // Keep the JP ROM's byte-exact sector layout at 0x085ACA08 explicit.
 SAVE_SLOT_LAYOUT static const struct
