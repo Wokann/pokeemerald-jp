@@ -7,10 +7,27 @@
 #define DAILY_FLAGS_SIZE    (NUM_DAILY_FLAGS / 8)
 #define TEMP_VARS_SIZE      (NUM_TEMP_VARS * 2)      // 1/2 var per byte
 
-// gSpecialVars is a ROM table (ld_script_jp.txt ABSOLUTE 0x081DAF34);
-// sSpecialFlags lives in EWRAM (sym_ewram_jp.txt 0x0203729C).
+u16 gSpecialVar_0x8000 __attribute__((section(".bss.gSpecialVar_0x8000"), aligned(2))) = 0;
+u16 gSpecialVar_0x8001 __attribute__((section(".bss.gSpecialVar_0x8001"), aligned(2))) = 0;
+u16 gSpecialVar_0x8002 __attribute__((section(".bss.gSpecialVar_0x8002"), aligned(2))) = 0;
+u16 gSpecialVar_0x8003 __attribute__((section(".bss.gSpecialVar_0x8003"), aligned(2))) = 0;
+u16 gSpecialVar_0x8004 __attribute__((section(".bss.gSpecialVar_0x8004"), aligned(2))) = 0;
+u16 gSpecialVar_0x8005 __attribute__((section(".bss.gSpecialVar_0x8005"), aligned(2))) = 0;
+u16 gSpecialVar_0x8006 __attribute__((section(".bss.gSpecialVar_0x8006"), aligned(2))) = 0;
+u16 gSpecialVar_0x8007 __attribute__((section(".bss.gSpecialVar_0x8007"), aligned(2))) = 0;
+u16 gSpecialVar_0x8008 __attribute__((section(".bss.gSpecialVar_0x8008"), aligned(2))) = 0;
+u16 gSpecialVar_0x8009 __attribute__((section(".bss.gSpecialVar_0x8009"), aligned(2))) = 0;
+u16 gSpecialVar_0x800A __attribute__((section(".bss.gSpecialVar_0x800A"), aligned(2))) = 0;
+u16 gSpecialVar_0x800B __attribute__((section(".bss.gSpecialVar_0x800B"), aligned(2))) = 0;
+u16 gSpecialVar_Result __attribute__((section(".bss.gSpecialVar_Result"), aligned(2))) = 0;
+u16 gSpecialVar_LastTalked __attribute__((section(".bss.gSpecialVar_LastTalked"), aligned(2))) = 0;
+u16 gSpecialVar_Facing __attribute__((section(".bss.gSpecialVar_Facing"), aligned(2))) = 0;
+u16 gSpecialVar_MonBoxId __attribute__((section(".bss.gSpecialVar_MonBoxId"), aligned(2))) = 0;
+u16 gSpecialVar_MonBoxPos __attribute__((section(".bss.gSpecialVar_MonBoxPos"), aligned(2))) = 0;
+u16 gSpecialVar_Unused_0x8014 __attribute__((section(".bss.gSpecialVar_Unused_0x8014"), aligned(2))) = 0;
+static u8 sSpecialFlags[SPECIAL_FLAGS_SIZE] __attribute__((section(".bss.sSpecialFlags"))) = {0};
+
 extern u16 *const gSpecialVars[];
-extern u8 sSpecialFlags[SPECIAL_FLAGS_SIZE];
 
 void InitEventData(void)
 {
