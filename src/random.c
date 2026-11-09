@@ -1,11 +1,11 @@
 #include "global.h"
 #include "random.h"
 
-// EWRAM @ 0x02024660 / 0x02024664, IWRAM @ 0x03005AE0 / 0x03005AE4
-extern u8 sUnknown;
-extern u32 sRandCount;
-extern u32 gRngValue;
-extern u32 gRng2Value;
+static u8 sUnknown __attribute__((section(".bss.sUnknown"), aligned(1), used)) = 0;
+static u32 sRandCount __attribute__((section(".bss.sRandCount"), aligned(4), used)) = 0;
+u32 gRngValue __attribute__((section(".bss.gRngValue"), aligned(4), used)) = 0;
+u32 gRng2Value __attribute__((section(".bss.gRng2Value"), aligned(4), used)) = 0;
+
 
 u16 Random(void)
 {
