@@ -94,22 +94,22 @@ static const u8 *GetTrainerCantBattleSpeech(void);
 
 // JP: these live in the JP EWRAM section (0x02038868-0x0203889C);
 // wired via ld_script_jp.txt
-extern EWRAM_DATA u16 sTrainerBattleMode;
-extern EWRAM_DATA u16 gTrainerBattleOpponent_A;
-extern EWRAM_DATA u16 gTrainerBattleOpponent_B;
-extern EWRAM_DATA u16 gPartnerTrainerId;
-extern EWRAM_DATA u16 sTrainerObjectEventLocalId;
-extern EWRAM_DATA u8 *sTrainerAIntroSpeech;
-extern EWRAM_DATA u8 *sTrainerBIntroSpeech;
-extern EWRAM_DATA u8 *sTrainerADefeatSpeech;
-extern EWRAM_DATA u8 *sTrainerBDefeatSpeech;
-extern EWRAM_DATA u8 *sTrainerVictorySpeech;
-extern EWRAM_DATA u8 *sTrainerCannotBattleSpeech;
-extern EWRAM_DATA u8 *sTrainerBattleEndScript;
-extern EWRAM_DATA u8 *sTrainerABattleScriptRetAddr;
-extern EWRAM_DATA u8 *sTrainerBBattleScriptRetAddr;
-extern EWRAM_DATA bool8 sShouldCheckTrainerBScript;
-extern EWRAM_DATA u8 sNoOfPossibleTrainerRetScripts;
+u16 sTrainerBattleMode __attribute__((section(".bss.sTrainerBattleMode"), aligned(2))) = 0;
+u16 gTrainerBattleOpponent_A __attribute__((section(".bss.gTrainerBattleOpponent_A"), aligned(2))) = 0;
+u16 gTrainerBattleOpponent_B __attribute__((section(".bss.gTrainerBattleOpponent_B"), aligned(2))) = 0;
+u16 gPartnerTrainerId __attribute__((section(".bss.gPartnerTrainerId"), aligned(2))) = 0;
+u16 sTrainerObjectEventLocalId __attribute__((section(".bss.sTrainerObjectEventLocalId"), aligned(2))) = 0;
+u8 *sTrainerAIntroSpeech __attribute__((section(".bss.sTrainerAIntroSpeech"), aligned(4))) = NULL;
+u8 *sTrainerBIntroSpeech __attribute__((section(".bss.sTrainerBIntroSpeech"), aligned(4))) = NULL;
+u8 *sTrainerADefeatSpeech __attribute__((section(".bss.sTrainerADefeatSpeech"), aligned(4))) = NULL;
+u8 *sTrainerBDefeatSpeech __attribute__((section(".bss.sTrainerBDefeatSpeech"), aligned(4))) = NULL;
+u8 *sTrainerVictorySpeech __attribute__((section(".bss.sTrainerVictorySpeech"), aligned(4))) = NULL;
+u8 *sTrainerCannotBattleSpeech __attribute__((section(".bss.sTrainerCannotBattleSpeech"), aligned(4))) = NULL;
+u8 *sTrainerBattleEndScript __attribute__((section(".bss.sTrainerBattleEndScript"), aligned(4))) = NULL;
+u8 *sTrainerABattleScriptRetAddr __attribute__((section(".bss.sTrainerABattleScriptRetAddr"), aligned(4))) = NULL;
+u8 *sTrainerBBattleScriptRetAddr __attribute__((section(".bss.sTrainerBBattleScriptRetAddr"), aligned(4))) = NULL;
+bool8 sShouldCheckTrainerBScript __attribute__((section(".bss.sShouldCheckTrainerBScript"), aligned(1))) = 0;
+u8 sNoOfPossibleTrainerRetScripts __attribute__((section(".bss.sNoOfPossibleTrainerRetScripts"), aligned(1))) = 0;
 
 #define BATTLE_SETUP_CORE_DATA __attribute__((section(".rodata.battle_setup_core_data")))
 #define BATTLE_SETUP_REMATCH_DATA __attribute__((section(".rodata.battle_setup_rematch_data")))
