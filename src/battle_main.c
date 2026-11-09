@@ -8156,7 +8156,7 @@ __attribute__((naked)) void SetAllPlayersBerryData(void)
         "	.align 2, 0\n\t"
         "_08036C38: .4byte gLinkPlayers\n\t"
         "_08036C3C: .4byte gEnigmaBerries\n\t"
-        "_08036C40: .4byte gUnknown_2022080\n\t"
+        "_08036C40: .4byte gBlockRecvBuffer + 4\n\t"
         "_08036C44:\n\t"
         "	movs r5, #0\n\t"
         "	ldr r4, _08036D04\n\t"
@@ -8259,7 +8259,7 @@ __attribute__((naked)) void SetAllPlayersBerryData(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08036D04: .4byte gEnigmaBerries\n\t"
-        "_08036D08: .4byte gUnknown_2022080\n\t"
+        "_08036D08: .4byte gBlockRecvBuffer + 4\n\t"
         ".syntax divided\n\t"
     );
 }

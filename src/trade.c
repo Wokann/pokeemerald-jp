@@ -195,7 +195,6 @@ static void PrintPartyLevelsAndGenders(u8 whichParty);
 static void DoQueuedActions(void);
 static void PrintPartyNicknames(u8 whichParty);
 static bool8 LoadUISpriteGfx(void);
-extern u8 gUnknown_20226A8[];
 extern u8 gStringVar1[0x14];
 extern u8 gStringVar2[0x14];
 extern u8 gStringVar3[0x14];
@@ -3552,9 +3551,9 @@ void CB2_InGameTrade(void)
     case 0:
         gSelectedTradeMonPositions[TRADE_PLAYER] = gSpecialVar_0x8005;
         gSelectedTradeMonPositions[TRADE_PARTNER] = 6;
-        StringCopy(gUnknown_20226A8, gSaveBlock2Ptr->playerName);
+        StringCopy(gLinkPlayers[0].name, gSaveBlock2Ptr->playerName);
         GetMonData3(&gEnemyParty[0], MON_DATA_OT_NAME, otName);
-        StringCopy(gUnknown_20226A8 + 0x1C, otName);
+        StringCopy(gLinkPlayers[1].name, otName);
         gUnknown_2031F40 = AllocZeroed(sizeof(*gUnknown_2031F40));
         AllocateMonSpritesGfx();
         ResetTasks();

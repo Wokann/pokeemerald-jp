@@ -52,46 +52,79 @@ struct LinkTestBGInfo
     u32 unused;
 };
 
-// Link data lives at fixed JP addresses (sym_ewram_jp.txt, sym_iwram_jp.txt,
-// ld_script_jp.txt), so the C source only carries extern declarations.
-// The COMMON_DATA/EWRAM_DATA globals are declared in include/link.h.
-extern struct BlockTransfer sBlockSend;
-extern struct BlockTransfer sBlockRecv[MAX_LINK_PLAYERS];
-extern u32 sBlockSendDelayCounter;
-extern bool32 sDummy1; // Never read
-extern bool8 sDummy2; // Never assigned, read in unused function
-extern u32 sPlayerDataExchangeStatus;
-extern bool32 sDummy3; // Never read
-extern u8 sLinkTestLastBlockSendPos;
-extern u8 sLinkTestLastBlockRecvPos[MAX_LINK_PLAYERS];
-extern u8 sNumVBlanksWithoutSerialIntr;
-extern bool8 sSendBufferEmpty;
-extern u16 sSendNonzeroCheck;
-extern u16 sRecvNonzeroCheck;
-extern u8 sChecksumAvailable;
-extern u8 sHandshakePlayerCount;
-
-extern u32 gLinkFiller1;
-extern u32 gLinkFiller2;
-extern u32 gLinkFiller3;
-extern u32 gLinkFiller4;
-extern u32 gLinkFiller5;
-extern bool8 gLinkDummy1;
-extern bool8 gLinkDummy2;
-
-extern u8 sLinkTestDebugValuesEnabled;
-extern u8 sDummyFlag;
-extern bool8 sLinkOpen;
-extern u16 sTimeOutCounter;
-extern struct LinkPlayer sSavedLinkPlayers[MAX_RFU_PLAYERS];
-extern struct {
+static struct BlockTransfer sBlockSend __attribute__((section(".bss.sBlockSend"), aligned(4), used)) = {0};
+static struct BlockTransfer sBlockRecv[MAX_LINK_PLAYERS] __attribute__((section(".bss.sBlockRecv"), aligned(4), used)) = {0};
+static u32 sBlockSendDelayCounter __attribute__((section(".bss.sBlockSendDelayCounter"), aligned(4), used)) = 0;
+static bool32 sDummy1 __attribute__((section(".bss.sDummy1"), aligned(4), used)) = 0;
+static bool8 sDummy2 __attribute__((section(".bss.sDummy2"), aligned(1), used)) = 0;
+static u32 sPlayerDataExchangeStatus __attribute__((section(".bss.sPlayerDataExchangeStatus"), aligned(4), used)) = 0;
+static bool32 sDummy3 __attribute__((section(".bss.sDummy3"), aligned(4), used)) = 0;
+static u8 sLinkTestLastBlockSendPos __attribute__((section(".bss.sLinkTestLastBlockSendPos"), aligned(1), used)) = 0;
+static u8 sLinkTestLastBlockRecvPos[MAX_LINK_PLAYERS] __attribute__((section(".bss.sLinkTestLastBlockRecvPos"), aligned(4), used)) = {0};
+static u8 sNumVBlanksWithoutSerialIntr __attribute__((section(".bss.sNumVBlanksWithoutSerialIntr"), aligned(1), used)) = 0;
+static bool8 sSendBufferEmpty __attribute__((section(".bss.sSendBufferEmpty"), aligned(1), used)) = 0;
+static u16 sSendNonzeroCheck __attribute__((section(".bss.sSendNonzeroCheck"), aligned(2), used)) = 0;
+static u16 sRecvNonzeroCheck __attribute__((section(".bss.sRecvNonzeroCheck"), aligned(2), used)) = 0;
+static u8 sChecksumAvailable __attribute__((section(".bss.sChecksumAvailable"), aligned(1), used)) = 0;
+static u8 sHandshakePlayerCount __attribute__((section(".bss.sHandshakePlayerCount"), aligned(1), used)) = 0;
+u16 gLinkPartnersHeldKeys[6] __attribute__((section(".bss.gLinkPartnersHeldKeys"), aligned(4), used)) = {0};
+u32 gLinkDebugSeed __attribute__((section(".bss.gLinkDebugSeed"), aligned(4), used)) = 0;
+struct LinkPlayerBlock gLocalLinkPlayerBlock __attribute__((section(".bss.gLocalLinkPlayerBlock"), aligned(4), used)) = {0};
+bool8 gLinkErrorOccurred __attribute__((section(".bss.gLinkErrorOccurred"), aligned(1), used)) = 0;
+u32 gLinkDebugFlags __attribute__((section(".bss.gLinkDebugFlags"), aligned(4), used)) = 0;
+bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS] __attribute__((section(".bss.gRemoteLinkPlayersNotReceived"), aligned(4), used)) = {0};
+u8 gBlockReceivedStatus[MAX_LINK_PLAYERS] __attribute__((section(".bss.gBlockReceivedStatus"), aligned(4), used)) = {0};
+u16 gLinkHeldKeys __attribute__((section(".bss.gLinkHeldKeys"), aligned(2), used)) = 0;
+u16 ALIGNED(4) gRecvCmds[MAX_RFU_PLAYERS][CMD_LENGTH] __attribute__((section(".bss.gRecvCmds"), aligned(4), used)) = {0};
+u32 gLinkStatus __attribute__((section(".bss.gLinkStatus"), aligned(4), used)) = 0;
+bool8 gLinkDummy1 __attribute__((section(".bss.gLinkDummy1"), aligned(1), used)) = 0;
+bool8 gLinkDummy2 __attribute__((section(".bss.gLinkDummy2"), aligned(1), used)) = 0;
+bool8 gReadyToExitStandby[MAX_LINK_PLAYERS] __attribute__((section(".bss.gReadyToExitStandby"), aligned(4), used)) = {0};
+bool8 gReadyToCloseLink[MAX_LINK_PLAYERS] __attribute__((section(".bss.gReadyToCloseLink"), aligned(4), used)) = {0};
+u16 gReadyCloseLinkType __attribute__((section(".bss.gReadyCloseLinkType"), aligned(2), used)) = 0;
+u8 gSuppressLinkErrorMessage __attribute__((section(".bss.gSuppressLinkErrorMessage"), aligned(1), used)) = 0;
+bool8 gWirelessCommType __attribute__((section(".bss.gWirelessCommType"), aligned(1), used)) = 0;
+bool8 gSavedLinkPlayerCount __attribute__((section(".bss.gSavedLinkPlayerCount"), aligned(1), used)) = 0;
+u16 gSendCmd[CMD_LENGTH] __attribute__((section(".bss.gSendCmd"), aligned(4), used)) = {0};
+u8 gSavedMultiplayerId __attribute__((section(".bss.gSavedMultiplayerId"), aligned(1), used)) = 0;
+bool8 gReceivedRemoteLinkPlayers __attribute__((section(".bss.gReceivedRemoteLinkPlayers"), aligned(1), used)) = 0;
+struct LinkTestBGInfo gLinkTestBGInfo __attribute__((section(".bss.gLinkTestBGInfo"), aligned(4), used)) = {0};
+void (*gLinkCallback)(void) __attribute__((section(".bss.gLinkCallback"), aligned(4), used)) = NULL;
+u8 gShouldAdvanceLinkState __attribute__((section(".bss.gShouldAdvanceLinkState"), aligned(1), used)) = 0;
+u16 gLinkTestBlockChecksums[MAX_LINK_PLAYERS] __attribute__((section(".bss.gLinkTestBlockChecksums"), aligned(4), used)) = {0};
+u8 gBlockRequestType __attribute__((section(".bss.gBlockRequestType"), aligned(1), used)) = 0;
+u8 gLastSendQueueCount __attribute__((section(".bss.gLastSendQueueCount"), aligned(1), used)) = 0;
+struct Link gLink __attribute__((section(".bss.gLink"), aligned(4), used)) = {0};
+u8 gLastRecvQueueCount __attribute__((section(".bss.gLastRecvQueueCount"), aligned(1), used)) = 0;
+u16 gLinkSavedIme __attribute__((section(".bss.gLinkSavedIme"), aligned(2), used)) = 0;
+static u8 sLinkTestDebugValuesEnabled __attribute__((section(".bss.sLinkTestDebugValuesEnabled"), aligned(1), used)) = 0;
+static u8 sDummyFlag __attribute__((section(".bss.sDummyFlag"), aligned(1), used)) = FALSE;
+u32 gBerryBlenderKeySendAttempts __attribute__((section(".bss.gBerryBlenderKeySendAttempts"), aligned(4), used)) = 0;
+u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2] __attribute__((section(".bss.gBlockRecvBuffer"), aligned(4), used)) = {};
+u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE] __attribute__((section(".bss.gBlockSendBuffer"), aligned(4), used)) = {};
+static bool8 sLinkOpen __attribute__((section(".bss.sLinkOpen"), aligned(1), used)) = FALSE;
+u16 gLinkType __attribute__((section(".bss.gLinkType"), aligned(2), used)) = 0;
+static u16 sTimeOutCounter __attribute__((section(".bss.sTimeOutCounter"), aligned(2), used)) = 0;
+struct LinkPlayer gLocalLinkPlayer __attribute__((section(".bss.gLocalLinkPlayer"), aligned(4), used)) = {};
+struct LinkPlayer gLinkPlayers[MAX_RFU_PLAYERS] __attribute__((section(".bss.gLinkPlayers"), aligned(4), used)) = {};
+static struct LinkPlayer sSavedLinkPlayers[MAX_RFU_PLAYERS] __attribute__((section(".bss.sSavedLinkPlayers"), aligned(4), used)) = {};
+static struct {
     u32 status;
     u8 lastRecvQueueCount;
     u8 lastSendQueueCount;
     bool8 disconnected;
-} sLinkErrorBuffer;
-extern u16 sReadyCloseLinkAttempts; // never read
-extern void *sLinkErrorBgTilemapBuffer;
+} sLinkErrorBuffer __attribute__((section(".bss.sLinkErrorBuffer"), aligned(4), used)) = {};
+static u16 sReadyCloseLinkAttempts __attribute__((section(".bss.sReadyCloseLinkAttempts"), aligned(2), used)) = 0;
+static void *sLinkErrorBgTilemapBuffer __attribute__((section(".bss.sLinkErrorBgTilemapBuffer"), aligned(4), used)) = NULL;
+
+STATIC_ASSERT(sizeof(sBlockSend) == 12, LinkBlockTransferJpSize);
+STATIC_ASSERT(sizeof(gLink) == 4032, LinkRuntimeJpSize);
+STATIC_ASSERT(sizeof(gRecvCmds) == 80, LinkReceiveCommandsJpSize);
+STATIC_ASSERT(sizeof(gBlockRecvBuffer) == 1280, LinkBlockReceiveBufferJpSize);
+STATIC_ASSERT(sizeof(gLinkPlayers) == 140, LinkPlayersJpSize);
+STATIC_ASSERT(offsetof(struct LinkPlayer, name) == 8, LinkPlayerNameJpOffset);
+STATIC_ASSERT(offsetof(struct Link, handshakeBuffer) == 4, LinkHandshakeBufferJpOffset);
+
 u32 GetRfuRecvQueueLength(void);
 
 void InitLocalLinkPlayer(void);

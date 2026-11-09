@@ -2397,7 +2397,7 @@ __attribute__((naked)) void PutBattleUpdateOnTheAir(u8 opponentLinkPlayerId, u16
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080ED77C: .4byte gUnknown_20226A8\n\t"
+        "_080ED77C: .4byte gLinkPlayers + 8\n\t"
         "_080ED780: .4byte gGameLanguage\n\t"
         ".syntax divided\n\t"
     );

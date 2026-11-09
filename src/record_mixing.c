@@ -2600,7 +2600,7 @@ __attribute__((naked)) void ReceiveGiftItem(void)
         "	.align 2, 0\n\t"
         "_080E77B8: .4byte 0x00004001\n\t"
         "_080E77BC: .4byte gStringVar1\n\t"
-        "_080E77C0: .4byte gUnknown_20226A8\n\t"
+        "_080E77C0: .4byte gLinkPlayers + 8\n\t"
         "_080E77C4: .4byte SPECIAL_SpawnCameraObject\n\t"
         "_080E77C8: .4byte 0x000008B3\n\t"
         "_080E77CC:\n\t"
