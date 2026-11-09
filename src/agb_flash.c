@@ -1,23 +1,21 @@
 #include "gba/gba.h"
 #include "gba/flash_internal.h"
 
-// JP ROM-resident RAM (bound in sym_iwram_jp.txt; the C object's own
-// bss/COMMON sections are not placed by the linker).
-extern IWRAM_DATA u8 sTimerNum;
-extern IWRAM_DATA u16 sTimerCount;
-extern IWRAM_DATA vu16 *sTimerReg;
-extern IWRAM_DATA u16 sFlashSavedIme;
+static u8 sTimerNum __attribute__((section(".bss.sTimerNum"), aligned(1), used)) = 0;
+static u16 sTimerCount __attribute__((section(".bss.sTimerCount"), aligned(2), used)) = 0;
+static vu16 *sTimerReg __attribute__((section(".bss.sTimerReg"), aligned(4), used)) = NULL;
+static u16 sSavedIme __attribute__((section(".bss.sSavedIme"), aligned(2), used)) = 0;
 
-extern IWRAM_DATA u8 gFlashTimeoutFlag;
-extern IWRAM_DATA u8 (*PollFlashStatus)(u8 *);
-extern IWRAM_DATA u16 (*WaitForFlashWrite)(u8 phase, u8 *addr, u8 lastData);
-extern IWRAM_DATA u16 (*ProgramFlashSector)(u16 sectorNum, u8 *src);
-extern IWRAM_DATA const struct FlashType *gFlash;
-extern IWRAM_DATA u16 (*ProgramFlashByte)(u16 sectorNum, u32 offset, u8 data);
-extern IWRAM_DATA u16 gFlashNumRemainingBytes;
-extern IWRAM_DATA u16 (*EraseFlashChip)();
-extern IWRAM_DATA u16 (*EraseFlashSector)(u16 sectorNum);
-extern IWRAM_DATA const u16 *gFlashMaxTime;
+u8 gFlashTimeoutFlag __attribute__((section(".bss.gFlashTimeoutFlag"), aligned(1), used)) = 0;
+u8 (*PollFlashStatus)(u8 *) __attribute__((section(".bss.PollFlashStatus"), aligned(4), used)) = NULL;
+u16 (*WaitForFlashWrite)(u8 phase, u8 *addr, u8 lastData) __attribute__((section(".bss.WaitForFlashWrite"), aligned(4), used)) = NULL;
+u16 (*ProgramFlashSector)(u16 sectorNum, u8 *src) __attribute__((section(".bss.ProgramFlashSector"), aligned(4), used)) = NULL;
+const struct FlashType *gFlash __attribute__((section(".bss.gFlash"), aligned(4), used)) = NULL;
+u16 (*ProgramFlashByte)(u16 sectorNum, u32 offset, u8 data) __attribute__((section(".bss.ProgramFlashByte"), aligned(4), used)) = NULL;
+u16 gFlashNumRemainingBytes __attribute__((section(".bss.gFlashNumRemainingBytes"), aligned(2), used)) = 0;
+u16 (*EraseFlashChip)() __attribute__((section(".bss.EraseFlashChip"), aligned(4), used)) = NULL;
+u16 (*EraseFlashSector)(u16 sectorNum) __attribute__((section(".bss.EraseFlashSector"), aligned(4), used)) = NULL;
+const u16 *gFlashMaxTime __attribute__((section(".bss.gFlashMaxTime"), aligned(4), used)) = NULL;
 
 void SetReadFlash1(u16 *dest);
 
@@ -84,7 +82,7 @@ u16 SetFlashTimerIntr(u8 timerNum, void (**intrFunc)(void))
 void StartFlashTimer(u8 phase)
 {
     const u16 *maxTime = &gFlashMaxTime[phase * 3];
-    sFlashSavedIme = REG_IME;
+    sSavedIme = REG_IME;
     REG_IME = 0;
     sTimerReg[1] = 0;
     REG_IE |= (INTR_FLAG_TIMER0 << sTimerNum);
@@ -102,7 +100,7 @@ void StopFlashTimer(void)
     *sTimerReg++ = 0;
     *sTimerReg-- = 0;
     REG_IE &= ~(INTR_FLAG_TIMER0 << sTimerNum);
-    REG_IME = sFlashSavedIme;
+    REG_IME = sSavedIme;
 }
 
 u8 ReadFlash1(u8 *addr)
