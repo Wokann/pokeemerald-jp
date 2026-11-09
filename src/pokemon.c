@@ -11,6 +11,18 @@
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 
+static u8 sLearningMoveTableID __attribute__((section(".bss.sLearningMoveTableID"), aligned(1), used)) = 0;
+u8 gPlayerPartyCount __attribute__((section(".bss.gPlayerPartyCount"), aligned(1), used)) = 0;
+u8 gEnemyPartyCount __attribute__((section(".bss.gEnemyPartyCount"), aligned(1), used)) = 0;
+struct Pokemon gPlayerParty[PARTY_SIZE] __attribute__((section(".bss.gPlayerParty"), aligned(4), used)) = {0};
+struct Pokemon gEnemyParty[PARTY_SIZE] __attribute__((section(".bss.gEnemyParty"), aligned(4), used)) = {0};
+struct SpriteTemplate gMultiuseSpriteTemplate __attribute__((section(".bss.gMultiuseSpriteTemplate"), aligned(4), used)) = {0};
+static struct MonSpritesGfxManager *sMonSpritesGfxManagers[MON_SPR_GFX_MANAGERS_COUNT] __attribute__((section(".bss.sMonSpritesGfxManagers"), aligned(4), used)) = {NULL};
+STATIC_ASSERT(sizeof(struct MonSpritesGfxManager) == 20, PokemonSpriteManagerRecordJpSize);
+STATIC_ASSERT(sizeof(gPlayerParty) == 600, PokemonPlayerPartyJpSize);
+STATIC_ASSERT(sizeof(gEnemyParty) == 600, PokemonEnemyPartyJpSize);
+STATIC_ASSERT(sizeof(sMonSpritesGfxManagers) == 8, PokemonSpriteManagersJpSize);
+
 // This JP-only unused text has no established runtime purpose.
 static const u8 sUnusedGameFreakName[6] __attribute__((section(".rodata.pokemon_unused_game_freak_name"), aligned(1))) = _("ゲーフリ");
 
@@ -5248,7 +5260,7 @@ __attribute__((naked)) u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firs
         "	movs r0, #0\n\t"
         "	b _08068F44\n\t"
         "	.align 2, 0\n\t"
-        "_08068EDC: .4byte gUnknown_202418C\n\t"
+        "_08068EDC: .4byte sLearningMoveTableID\n\t"
         "_08068EE0: .4byte gLevelUpLearnsets\n\t"
         "_08068EE4: .4byte 0x0000FFFF\n\t"
         "_08068EE8:\n\t"
@@ -5311,7 +5323,7 @@ __attribute__((naked)) u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firs
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
         "_08068F54: .4byte gLevelUpLearnsets\n\t"
-        "_08068F58: .4byte gUnknown_202418C\n\t"
+        "_08068F58: .4byte sLearningMoveTableID\n\t"
         "_08068F5C: .4byte gMoveToLearn\n\t"
         "_08068F60: .4byte SPECIAL_TryGetWallpaperWithWaldaPhrase\n\t"
         ".syntax divided\n\t"
@@ -6971,7 +6983,7 @@ __attribute__((naked)) void SetMultiuseSpriteTemplateToPokemon(u16 speciesTag, u
         "	ldr r2, [r0, #0xc]\n\t"
         "	b _08069C08\n\t"
         "	.align 2, 0\n\t"
-        "_08069BEC: .4byte gUnknown_2024658\n\t"
+        "_08069BEC: .4byte sMonSpritesGfxManagers\n\t"
         "_08069BF0: .4byte gMultiuseSpriteTemplate\n\t"
         "_08069BF4:\n\t"
         "	ldr r0, [r1, #4]\n\t"
@@ -18015,7 +18027,7 @@ __attribute__((naked)) void sub_0806EC80(void)
     );
 }
 
-__attribute__((naked)) void sub_0806ED30(void)
+__attribute__((naked)) struct MonSpritesGfxManager *CreateMonSpritesGfxManager(u8 managerId, u8 mode)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -18257,12 +18269,12 @@ __attribute__((naked)) void sub_0806ED30(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0806EEFC: .4byte gUnknown_2024658\n\t"
+        "_0806EEFC: .4byte sMonSpritesGfxManagers\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_0806EF00(void)
+__attribute__((naked)) void DestroyMonSpritesGfxManager(u8 managerId)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -18286,7 +18298,7 @@ __attribute__((naked)) void sub_0806EF00(void)
         "	bl memset\n\t"
         "	b _0806EF74\n\t"
         "	.align 2, 0\n\t"
-        "_0806EF28: .4byte gUnknown_2024658\n\t"
+        "_0806EF28: .4byte sMonSpritesGfxManagers\n\t"
         "_0806EF2C:\n\t"
         "	ldr r0, [r4, #0x10]\n\t"
         "	cmp r0, #0\n\t"
@@ -18331,7 +18343,7 @@ __attribute__((naked)) void sub_0806EF00(void)
     );
 }
 
-__attribute__((naked)) void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpecies, u16 newSpecies)
+__attribute__((naked)) u8 *MonSpritesGfxManager_GetSpritePtr(u8 managerId, u8 spriteNum)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -18352,7 +18364,7 @@ __attribute__((naked)) void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpeci
         "	movs r0, #0\n\t"
         "	b _0806EFB4\n\t"
         "	.align 2, 0\n\t"
-        "_0806EF9C: .4byte gUnknown_2024658\n\t"
+        "_0806EF9C: .4byte sMonSpritesGfxManagers\n\t"
         "_0806EFA0:\n\t"
         "	ldrb r0, [r1]\n\t"
         "	lsls r0, r0, #0x1c\n\t"

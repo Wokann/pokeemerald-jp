@@ -1305,7 +1305,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -4680,7 +4680,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/sprite.h",
@@ -13742,7 +13742,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -16955,7 +16955,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -19978,7 +19978,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -23196,7 +23196,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -25675,7 +25675,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -28539,7 +28539,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -31636,7 +31636,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -34514,7 +34514,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -36801,7 +36801,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -38949,7 +38949,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -41285,7 +41285,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -43827,7 +43827,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -46674,7 +46674,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -46864,7 +46864,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -49058,7 +49058,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -53469,7 +53469,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -61454,7 +61454,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -74077,7 +74077,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -89586,7 +89586,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -92758,7 +92758,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/script_pokemon_util.c",
@@ -104670,7 +104670,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -116493,7 +116493,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -124637,7 +124637,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -132025,7 +132025,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -132240,7 +132240,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -139603,7 +139603,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -139818,7 +139818,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -146868,7 +146868,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -147088,7 +147088,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -152032,7 +152032,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -152257,7 +152257,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -161639,7 +161639,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -161824,7 +161824,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -161889,7 +161889,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -171430,7 +171430,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -171620,7 +171620,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -171695,7 +171695,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -181003,7 +181003,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -181218,7 +181218,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -181288,7 +181288,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -190056,7 +190056,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -190251,7 +190251,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -190321,7 +190321,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -200322,7 +200322,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -200537,7 +200537,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -200612,7 +200612,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -212352,7 +212352,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -212637,7 +212637,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/roulette.c",
@@ -223467,7 +223467,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -223747,7 +223747,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -234334,7 +234334,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -234624,7 +234624,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -246755,7 +246755,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -246995,7 +246995,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -264667,7 +264667,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -264857,7 +264857,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -264942,7 +264942,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/post_battle_event_funcs.c",
@@ -275898,7 +275898,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -276083,7 +276083,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -276178,7 +276178,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/pokemon_size_record.c",
@@ -286145,7 +286145,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -286420,7 +286420,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/post_battle_event_funcs.c",
@@ -294877,7 +294877,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -295147,7 +295147,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/safari_zone.c",
@@ -301141,7 +301141,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -301396,7 +301396,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -307499,7 +307499,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -307789,7 +307789,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -313301,7 +313301,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -313571,7 +313571,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -319638,7 +319638,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -319918,7 +319918,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -325550,7 +325550,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -325820,7 +325820,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -331019,7 +331019,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -331299,7 +331299,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -337643,7 +337643,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -337918,7 +337918,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -345827,7 +345827,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -346147,7 +346147,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/record_mixing.c",
@@ -352929,7 +352929,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -353214,7 +353214,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -357076,7 +357076,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -357386,7 +357386,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -360920,7 +360920,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -361200,7 +361200,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/safari_zone.c",
@@ -365474,7 +365474,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -365674,7 +365674,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -365759,7 +365759,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -370304,7 +370304,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -370589,7 +370589,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -374028,7 +374028,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -374313,7 +374313,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -378028,7 +378028,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -378233,7 +378233,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -378323,7 +378323,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -381766,7 +381766,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -381991,7 +381991,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -382081,7 +382081,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -385308,7 +385308,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -385528,7 +385528,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -385618,7 +385618,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -388953,7 +388953,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -389178,7 +389178,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -389268,7 +389268,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -392850,7 +392850,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -393075,7 +393075,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -393165,7 +393165,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -396291,7 +396291,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -396521,7 +396521,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -396611,7 +396611,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -399879,7 +399879,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -400104,7 +400104,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -400194,7 +400194,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -405698,7 +405698,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -405923,7 +405923,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -406013,7 +406013,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -414109,7 +414109,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -414314,7 +414314,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -414409,7 +414409,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -418485,7 +418485,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -418690,7 +418690,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/berry.c",
@@ -418775,7 +418775,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -422024,7 +422024,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_icon.h",
@@ -426024,7 +426024,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -426259,7 +426259,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",
@@ -431453,7 +431453,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -431703,7 +431703,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -433465,7 +433465,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -433715,7 +433715,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -436197,7 +436197,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -436447,7 +436447,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -439610,7 +439610,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -439860,7 +439860,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -444486,7 +444486,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -444746,7 +444746,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -446799,7 +446799,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -447059,7 +447059,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -449415,7 +449415,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -449675,7 +449675,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -452234,7 +452234,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -452494,7 +452494,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -454883,7 +454883,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -455143,7 +455143,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -457047,7 +457047,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -457307,7 +457307,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/rotating_gate.c",
@@ -463129,7 +463129,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_storage_system.h",
@@ -463304,7 +463304,7 @@
         {
           "path": "src/battle_tower.c",
           "selector": "file",
-          "sha256": "d66f4e827e8f97a4437517bfa96136b5238a6663006525992af19f01cb61d5d7"
+          "sha256": "bcf5c9b4e769e5eb9764794fab59b44020a4e6e1dda98728f0ed7a61a738a049"
         },
         {
           "path": "src/data/script_menu.h",
@@ -470830,7 +470830,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -471180,7 +471180,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/record_mixing.c",
@@ -477057,7 +477057,7 @@
         {
           "path": "include/pokemon.h",
           "selector": "file",
-          "sha256": "1d6e3a29a24f2a910c642b99b56e58e78814b647600bf5c7e9e0cda21d97c396"
+          "sha256": "e6bb02b1dd84355ac9eb3dcee8a4fd0050b4174e757f7eeffb4a627c66baec04"
         },
         {
           "path": "include/pokemon_animation.h",
@@ -477397,7 +477397,7 @@
         {
           "path": "src/pokemon.c",
           "selector": "file",
-          "sha256": "1cf320ac2c5daa8c9a6739375127bc4fd8ee47dc6ea4492c1fe42bb98d564240"
+          "sha256": "aac911f6dee5c309a0f15ac636dd88a987300d860e097576f9f5ed5e7af182a0"
         },
         {
           "path": "src/scrcmd.c",

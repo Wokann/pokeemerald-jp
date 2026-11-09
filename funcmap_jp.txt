@@ -2791,7 +2791,7 @@ pokemon.s
 0806ebe4 InitMonSpritesGfx_Battle InitMonSpritesGfx_Battle
 0806ec80 InitMonSpritesGfx_FullParty InitMonSpritesGfx_FullParty
 0806ed30 CreateMonSpritesGfxManager CreateMonSpritesGfxManager
-0806ef00 pokemon.s sub_0806EF00_jp
+0806ef00 pokemon.s DestroyMonSpritesGfxManager
 0806ef7c MonSpritesGfxManager_GetSpritePtr MonSpritesGfxManager_GetSpritePtr
 trig.s
 0806efb8 Sin Sin
