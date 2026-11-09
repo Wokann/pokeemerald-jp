@@ -8,8 +8,9 @@
 static void CopyValue16Bit(void);
 static void CopyValue32Bit(void);
 
-// This stop flag is owned by the JP EWRAM symbol layout.
-extern bool8 gUnknown_20397E4;
+u16 gScanlineEffectRegBuffers[2][0x3C0] __attribute__((section(".bss.gScanlineEffectRegBuffers"), aligned(4))) = {0};
+struct ScanlineEffect gScanlineEffect __attribute__((section(".bss.gScanlineEffect"), aligned(4))) = {0};
+static bool8 sShouldStopWaveTask __attribute__((section(".bss.sShouldStopWaveTask"))) = FALSE;
 
 void ScanlineEffect_Stop(void)
 {
@@ -69,7 +70,7 @@ void ScanlineEffect_InitHBlankDmaTransfer(void)
     {
         gScanlineEffect.state = 0;
         DmaStop(0);
-        gUnknown_20397E4 = TRUE;
+        sShouldStopWaveTask = TRUE;
     }
     else
     {
@@ -111,7 +112,7 @@ static void TaskFunc_UpdateWavePerFrame(u8 taskId)
     int i;
     int offset;
 
-    if (gUnknown_20397E4)
+    if (sShouldStopWaveTask)
     {
         DestroyTask(taskId);
         gScanlineEffect.waveTaskId = TASK_NONE;
@@ -215,7 +216,7 @@ u8 ScanlineEffect_InitWave(u8 startLine, u8 endLine, u8 frequency, u8 amplitude,
     gTasks[taskId].tApplyBattleBgOffsets = applyBattleBgOffsets;
 
     gScanlineEffect.waveTaskId = taskId;
-    gUnknown_20397E4 = FALSE;
+    sShouldStopWaveTask = FALSE;
 
     GenerateWave(&gScanlineEffectRegBuffers[0][320], frequency, amplitude, endLine - startLine);
 
