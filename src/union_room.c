@@ -193,21 +193,22 @@ enum {
     LG_STATE_SHUTDOWN = 23,
 };
 
-// JP: RAM data bound via sym_*_jp.txt (JP uses fixed IWRAM/EWRAM addresses
-// instead of US COMMON_DATA / EWRAM_DATA definitions).
-extern EWRAM_DATA u8 gPlayerCurrActivity;
-extern EWRAM_DATA u8 sPlayerActivityGroupSize;
-extern EWRAM_DATA u8 sUnionRoomPlayerName[12];
-extern EWRAM_DATA union
+static u8 sUnionRoomPlayerName[RFU_USER_NAME_LENGTH] __attribute__((section(".bss.sUnionRoomPlayerName"), aligned(1), used)) = {};
+u8 gPlayerCurrActivity __attribute__((section(".bss.gPlayerCurrActivity"), aligned(1), used)) = 0;
+static u8 sPlayerActivityGroupSize __attribute__((section(".bss.sPlayerActivityGroupSize"), aligned(1), used)) = 0;
+static union
 {
     struct WirelessLink_Leader *leader;
     struct WirelessLink_Group *group;
     struct WirelessLink_URoom *uRoom;
-} sWirelessLinkMain;
-extern IWRAM_DATA struct WirelessLink_Leader *sLeader;
-extern IWRAM_DATA struct WirelessLink_Group *sGroup;
-extern IWRAM_DATA struct WirelessLink_URoom *sURoom;
-extern EWRAM_DATA struct UnionRoomTrade sUnionRoomTrade;
+} sWirelessLinkMain __attribute__((section(".bss.sWirelessLinkMain"), aligned(4), used)) = {};
+struct RfuGameCompatibilityData gRfuPartnerCompatibilityData __attribute__((section(".bss.gRfuPartnerCompatibilityData"), aligned(4), used)) = {};
+u16 gUnionRoomOfferedSpecies __attribute__((section(".bss.gUnionRoomOfferedSpecies"), aligned(2), used)) = 0;
+u8 gUnionRoomRequestedMonType __attribute__((section(".bss.gUnionRoomRequestedMonType"), aligned(1), used)) = 0;
+static struct UnionRoomTrade sUnionRoomTrade __attribute__((section(".bss.sUnionRoomTrade"), aligned(4), used)) = {};
+static struct WirelessLink_Leader *sLeader __attribute__((section(".bss.sLeader"), aligned(4), used)) = NULL;
+static struct WirelessLink_Group *sGroup __attribute__((section(".bss.sGroup"), aligned(4), used)) = NULL;
+static struct WirelessLink_URoom *sURoom __attribute__((section(".bss.sURoom"), aligned(4), used)) = NULL;
 
 static const u8 sText_1PlayerNeeded[];
 static const u8 sText_2PlayersNeeded[];

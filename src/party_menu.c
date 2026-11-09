@@ -207,7 +207,7 @@ STATIC_ASSERT(sizeof(gPartyMenu) == 20, PartyMenuRuntimeJpSize);
 STATIC_ASSERT(offsetof(struct PartyMenu, data) == 14, PartyMenuDataJpOffset);
 STATIC_ASSERT(sizeof(gBattlePartyCurrentOrder) == 3, BattlePartyCurrentOrderJpSize);
 u8 CurrentBattlePyramidLocation(void);
-struct RfuGameCompatibilityData gRfuPartnerCompatibilityData;
+extern struct RfuGameCompatibilityData gRfuPartnerCompatibilityData;
 extern u16 gUnionRoomOfferedSpecies;
 extern u8 gUnionRoomRequestedMonType;
 bool32 InUnionRoom(void);

@@ -1495,7 +1495,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -20168,7 +20168,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -31816,7 +31816,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -53654,7 +53654,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -61674,7 +61674,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -74297,7 +74297,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -89816,7 +89816,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -104930,7 +104930,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -116718,7 +116718,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokenav_match_call_data.c",
@@ -124842,7 +124842,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -132235,7 +132235,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -139813,7 +139813,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -140646,7 +140646,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -147083,7 +147083,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -152252,7 +152252,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -153977,7 +153977,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -161884,7 +161884,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -163329,7 +163329,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -171690,7 +171690,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -173171,7 +173171,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -181283,7 +181283,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -181338,7 +181338,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "src/util.c",
@@ -190316,7 +190316,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -191885,7 +191885,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -200607,7 +200607,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -203084,7 +203084,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -212632,7 +212632,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -214302,7 +214302,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -223742,7 +223742,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -225445,7 +225445,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -234619,7 +234619,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -235986,7 +235986,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -246990,7 +246990,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -248342,7 +248342,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/berry_blender.inc",
@@ -264937,7 +264937,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -266374,7 +266374,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -276173,7 +276173,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -277444,7 +277444,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -286415,7 +286415,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -287898,7 +287898,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -295142,7 +295142,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -301391,7 +301391,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -307784,7 +307784,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -313566,7 +313566,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -319913,7 +319913,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -325815,7 +325815,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -331294,7 +331294,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -337913,7 +337913,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -346142,7 +346142,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -353209,7 +353209,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -357381,7 +357381,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -357431,7 +357431,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "src/union_room_player_avatar.c",
@@ -361195,7 +361195,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -365754,7 +365754,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -367126,7 +367126,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/apprentice.inc",
@@ -370584,7 +370584,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -374308,7 +374308,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -378318,7 +378318,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -382076,7 +382076,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -385613,7 +385613,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -389263,7 +389263,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -393160,7 +393160,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -396606,7 +396606,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -400189,7 +400189,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -406008,7 +406008,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -407841,7 +407841,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "data/scripts/cable_club.inc",
@@ -414404,7 +414404,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -418770,7 +418770,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -422299,7 +422299,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/scrcmd.c",
@@ -422364,7 +422364,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -426254,7 +426254,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -431698,7 +431698,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -433710,7 +433710,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -436442,7 +436442,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -439855,7 +439855,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -444741,7 +444741,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -447054,7 +447054,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -449670,7 +449670,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -452489,7 +452489,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -455138,7 +455138,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -457302,7 +457302,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -471175,7 +471175,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -477392,7 +477392,7 @@
         {
           "path": "src/party_menu.c",
           "selector": "file",
-          "sha256": "0dda2757ce8fb5dca47e1a053ed98a1e4ed96583b3bb2c003bd6cc71c4c6e280"
+          "sha256": "804dbf3a76edd06546f5baf1b5ace85788c28fa43d44e92428d4ff821894f6a2"
         },
         {
           "path": "src/pokemon.c",
@@ -477447,7 +477447,7 @@
         {
           "path": "src/union_room.c",
           "selector": "file",
-          "sha256": "7ceb34fb8831624ffc062b1ebf36980afad0649f68ab84913f312f8f85e2c6b7"
+          "sha256": "3318d7c60bf3bcdef350f146bb85bdb7384f52da12ac4f6cffe64032c0f5d02e"
         },
         {
           "path": "src/union_room_player_avatar.c",
