@@ -61,9 +61,8 @@ static bool8 IsAbilityAllowingEncounter(u8 level);
 
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 
-// JP state/data live at fixed addresses supplied by ld_script_jp.txt.
-extern u8 sWildEncountersDisabled;           // 0x020388A0
-extern u32 sFeebasRngValue;                  // 0x020388A4
+static u8 sWildEncountersDisabled __attribute__((section(".bss.sWildEncountersDisabled"), aligned(1), used)) = 0;
+static u32 sFeebasRngValue __attribute__((section(".bss.sFeebasRngValue"), aligned(4), used)) = 0;
 extern const struct WildPokemonHeader gBattlePikeWildMonHeaders[];
 extern const struct WildPokemonHeader gBattlePyramidWildMonHeaders[];
 

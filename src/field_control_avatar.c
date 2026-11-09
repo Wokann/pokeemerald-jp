@@ -35,10 +35,8 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
-// JP: these live at 0x02037274 / 0x02037276; gSelectedObjectEvent is shared
-// (0x03005B50) and declared in global.fieldmap.h.
-extern EWRAM_DATA u8 sWildEncounterImmunitySteps;
-extern EWRAM_DATA u16 sPrevMetatileBehavior;
+static u8 sWildEncounterImmunitySteps __attribute__((section(".bss.sWildEncounterImmunitySteps"), aligned(1), used)) = 0;
+static u16 sPrevMetatileBehavior __attribute__((section(".bss.sPrevMetatileBehavior"), aligned(2), used)) = 0;
 
 static void GetPlayerPosition(struct MapPosition *);
 static void GetInFrontOfPlayerPosition(struct MapPosition *);
