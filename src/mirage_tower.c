@@ -54,6 +54,14 @@ struct FallAnim_Fossil
     u16 disintegrateIdx;
 };
 
+static u8 *sMirageTowerGfxBuffer __attribute__((section(".bss.sMirageTowerGfxBuffer"), aligned(4), used)) = NULL;
+static u8 *sMirageTowerTilemapBuffer __attribute__((section(".bss.sMirageTowerTilemapBuffer"), aligned(4), used)) = NULL;
+static struct FallAnim_Fossil *sFallingFossil __attribute__((section(".bss.sFallingFossil"), aligned(4), used)) = NULL;
+static struct FallAnim_Tower *sFallingTower __attribute__((section(".bss.sFallingTower"), aligned(4), used)) = NULL;
+static struct BgRegOffsets *sBgShakeOffsets __attribute__((section(".bss.sBgShakeOffsets"), aligned(4), used)) = NULL;
+static struct MirageTowerPulseBlend *sMirageTowerPulseBlend __attribute__((section(".bss.sMirageTowerPulseBlend"), aligned(4), used)) = NULL;
+static u16 sDisintegrationEffectScratch[8] __attribute__((section(".bss.sDisintegrationEffectScratch"), aligned(2), used)) = {0};
+
 #define TAG_CEILING_CRUMBLE 4000
 
 // JP sMirageTower_Gfx is 0x920 bytes (73 tiles).
@@ -251,14 +259,6 @@ static const struct SpriteTemplate sSpriteTemplate_CeilingCrumbleLarge =
     .callback = SpriteCB_CeilingCrumble
 };
 
-// JP state variables live at fixed addresses supplied by ld_script_jp.txt.
-extern u8 *sMirageTowerGfxBuffer;        // 0x0203CBD0
-extern u8 *sMirageTowerTilemapBuffer;    // 0x0203CBD4
-extern struct FallAnim_Fossil *sFallingFossil;   // 0x0203CBD8
-extern struct FallAnim_Tower *sFallingTower;     // 0x0203CBDC
-extern struct BgRegOffsets *sBgShakeOffsets;     // 0x0203CBE0
-extern struct MirageTowerPulseBlend *sMirageTowerPulseBlend; // 0x0203CBE4
-extern u16 gUnknown_30012A0[8];                  // 0x030012A0
 
 void SpriteCB_FallingFossil(struct Sprite *sprite)
 {
@@ -289,27 +289,27 @@ void UpdateDisintegrationEffect(u8 *dest, u16 counter, u8 bits, u8 size, bool8 m
     u8 flag, tileMask;
 
     height = counter / size;
-    gUnknown_30012A0[0] = height;
+    sDisintegrationEffectScratch[0] = height;
 
     width = counter % size;
-    gUnknown_30012A0[1] = width;
+    sDisintegrationEffectScratch[1] = width;
 
     row = height & 7;
     col = width & 7;
-    gUnknown_30012A0[2] = height & 7;
-    gUnknown_30012A0[3] = width & 7;
+    sDisintegrationEffectScratch[2] = height & 7;
+    sDisintegrationEffectScratch[3] = width & 7;
 
     widthTiles = width / 8;
     heightTiles = height / 8;
-    gUnknown_30012A0[4] = width / 8;
-    gUnknown_30012A0[5] = height / 8;
+    sDisintegrationEffectScratch[4] = width / 8;
+    sDisintegrationEffectScratch[5] = height / 8;
 
     var = (size / 8) * (heightTiles * 64) + (widthTiles * 64);
-    gUnknown_30012A0[6] = var;
+    sDisintegrationEffectScratch[6] = var;
 
     baseOffset = var + ((row * 8) + col);
     baseOffset /= 2;
-    gUnknown_30012A0[7] = var + ((row * 8) + col);
+    sDisintegrationEffectScratch[7] = var + ((row * 8) + col);
 
     flag = ((counter % 2) ^ 1);
     tileMask = (bits << (flag << 2)) | 15 << (((flag ^ 1) << 2));

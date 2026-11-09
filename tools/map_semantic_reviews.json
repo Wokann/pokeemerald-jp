@@ -76538,7 +76538,7 @@
         {
           "path": "src/mirage_tower.c",
           "selector": "file",
-          "sha256": "ded049b488ca06999ed917418f4df2e20e33454308bc336e0a889860a16f01b4"
+          "sha256": "ddd72d8d608c84e1030026df4f62354d32a30b0c4103ad373c966a950c2450ec"
         },
         {
           "path": "src/script_pokemon_util.c",
@@ -337903,7 +337903,7 @@
         {
           "path": "src/mirage_tower.c",
           "selector": "file",
-          "sha256": "ded049b488ca06999ed917418f4df2e20e33454308bc336e0a889860a16f01b4"
+          "sha256": "ddd72d8d608c84e1030026df4f62354d32a30b0c4103ad373c966a950c2450ec"
         },
         {
           "path": "src/overworld.c",
