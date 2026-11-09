@@ -44,7 +44,7 @@ static const u32 sLogoCenter_Gfx[] FRONTIER_CIRCLES_DATA = INCGFX_U32("graphics/
 static const u32 sLogoCenter_Tilemap[] FRONTIER_CIRCLES_DATA = INCGFX_U32("graphics/battle_transitions/frontier_logo_center.bin", ".lz");
 static const u32 sLogoCircles_Gfx[] FRONTIER_CIRCLES_DATA = INCGFX_U32("graphics/battle_transitions/frontier_logo_circles.png", ".4bpp.lz");
 static const u16 sLogo_Pal[] FRONTIER_CIRCLES_DATA = INCGFX_U16("graphics/battle_transitions/frontier_logo_circles.png", ".gbapal");
-const u8 sFiller[0x1C0] FRONTIER_CIRCLES_DATA = {0};
+static const u8 sFiller[0x1C0] FRONTIER_CIRCLES_DATA = {0};
 
 const struct OamData sOamData_LogoCircles FRONTIER_CIRCLES_DATA =
 {

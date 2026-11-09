@@ -26,12 +26,12 @@ struct ConnectionFlags
 };
 
 // JP: these live in the JP EWRAM/data sections; wired via ld_script_jp.txt
-extern EWRAM_DATA u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE];
-extern EWRAM_DATA struct MapHeader gMapHeader;
-extern EWRAM_DATA struct Camera gCamera;
-extern EWRAM_DATA struct ConnectionFlags sMapConnectionFlags;
-extern EWRAM_DATA u32 sFiller;
-extern COMMON_DATA struct BackupMapLayout gBackupMapLayout;
+static u16 sBackupMapData[MAX_MAP_DATA_SIZE] __attribute__((section(".bss.sBackupMapData"), aligned(4))) = {0};
+struct MapHeader gMapHeader __attribute__((section(".bss.gMapHeader"), aligned(4))) = {0};
+struct Camera gCamera __attribute__((section(".bss.gCamera"), aligned(4))) = {0};
+static struct ConnectionFlags sMapConnectionFlags __attribute__((section(".bss.sMapConnectionFlags"), aligned(4))) = {0};
+static u32 sFiller __attribute__((section(".bss.sFiller"), aligned(4), used)) = 0;
+struct BackupMapLayout gBackupMapLayout __attribute__((section(".bss.gBackupMapLayout"), aligned(4))) = {0};
 static const struct ConnectionFlags sDummyConnectionFlags __attribute__((section(".rodata.fieldmap_constants"), aligned(1))) = {0};
 STATIC_ASSERT(sizeof(struct ConnectionFlags) == 4, MapConnectionFlagsJpCopyLayout);
 
