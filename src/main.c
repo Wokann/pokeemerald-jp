@@ -59,21 +59,35 @@ const IntrFunc gIntrTableTemplate[] MAIN_CORE_DATA =
 
 #define INTR_COUNT ((int)(sizeof(gIntrTableTemplate) / sizeof(IntrFunc)))
 
-extern u16 sUnusedVar; // Never read
+u16 sUnusedVar __attribute__((section(".bss.sUnusedVar"), aligned(4))) = 0; // Never read
 
-extern u16 gKeyRepeatStartDelay;
-extern bool8 gLinkTransferringData;
-extern struct Main gMain;
-extern u16 gKeyRepeatContinueDelay;
-extern bool8 gSoftResetDisabled;
-extern IntrFunc gIntrTable[INTR_COUNT];
-extern u8 gLinkVSyncDisabled;
-extern u32 IntrMain_Buffer[0x200];
-extern s8 gPcmDmaCounter;
+u16 gKeyRepeatStartDelay __attribute__((section(".bss.gKeyRepeatStartDelay"), aligned(4))) = 0;
+bool8 gLinkTransferringData __attribute__((section(".bss.gLinkTransferringData"), aligned(4))) = 0;
+struct Main gMain __attribute__((section(".bss.gMain"), aligned(4))) = {0};
+u16 gKeyRepeatContinueDelay __attribute__((section(".bss.gKeyRepeatContinueDelay"), aligned(4))) = 0;
+bool8 gSoftResetDisabled __attribute__((section(".bss.gSoftResetDisabled"), aligned(4))) = 0;
+IntrFunc gIntrTable[INTR_COUNT] __attribute__((section(".bss.gIntrTable"), aligned(4))) = {0};
+u8 gLinkVSyncDisabled __attribute__((section(".bss.gLinkVSyncDisabled"), aligned(4))) = 0;
+u32 IntrMain_Buffer[0x200] __attribute__((section(".bss.IntrMain_Buffer"), aligned(4))) = {0};
+s8 gPcmDmaCounter __attribute__((section(".bss.gPcmDmaCounter"), aligned(4))) = 0;
 
-extern u16 sTrainerId;
+u16 sTrainerId __attribute__((section(".bss.sTrainerId"), aligned(4))) = 0;
 
-//EWRAM_DATA void (**gFlashTimerIntrFunc)(void) = NULL;
+
+// JP startup keeps these objects in fixed NOLOAD RAM slots.
+typedef char MainRuntimeSize_sUnusedVar[(sizeof(sUnusedVar) == 0x2) ? 1 : -1];
+typedef char MainRuntimeSize_gKeyRepeatStartDelay[(sizeof(gKeyRepeatStartDelay) == 0x2) ? 1 : -1];
+typedef char MainRuntimeSize_gLinkTransferringData[(sizeof(gLinkTransferringData) == 0x1) ? 1 : -1];
+typedef char MainRuntimeSize_gMain[(sizeof(gMain) == 0x43c) ? 1 : -1];
+typedef char MainRuntimeSize_gKeyRepeatContinueDelay[(sizeof(gKeyRepeatContinueDelay) == 0x2) ? 1 : -1];
+typedef char MainRuntimeSize_gSoftResetDisabled[(sizeof(gSoftResetDisabled) == 0x1) ? 1 : -1];
+typedef char MainRuntimeSize_gIntrTable[(sizeof(gIntrTable) == 0x38) ? 1 : -1];
+typedef char MainRuntimeSize_gLinkVSyncDisabled[(sizeof(gLinkVSyncDisabled) == 0x1) ? 1 : -1];
+typedef char MainRuntimeSize_IntrMain_Buffer[(sizeof(IntrMain_Buffer) == 0x800) ? 1 : -1];
+typedef char MainRuntimeSize_gPcmDmaCounter[(sizeof(gPcmDmaCounter) == 0x1) ? 1 : -1];
+typedef char MainRuntimeSize_sTrainerId[(sizeof(sTrainerId) == 0x2) ? 1 : -1];
+typedef char MainStateJpOffset[((u32)&((struct Main *)0)->state == 0x438) ? 1 : -1];
+
 
 static void UpdateLinkAndCallCallbacks(void);
 static void InitMainCallbacks(void);

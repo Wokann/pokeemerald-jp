@@ -2606,7 +2606,7 @@ __attribute__((naked)) void sub_0809FDEC(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809FE0C: .4byte gUnknown_3002798\n\t"
+        "_0809FE0C: .4byte gMain + 0x438\n\t"
         "_0809FE10: .4byte sub_0809FE28 + 1\n\t"
         "_0809FE14: .4byte sub_0809FE18 + 1\n\t"
         ".syntax divided\n\t"
