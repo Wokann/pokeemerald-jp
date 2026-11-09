@@ -45,22 +45,17 @@ void SetWallyMonData(u8 monId);
 
 extern void SetCB2ToReshowScreenAfterMenu(u8 cursorPosition, u8 baseTileNum);
 extern void nullsub_35(void);
-extern bool8 gUnknown_202415D;
 extern u8 *StringCopy10(u8 *dest, const u8 *src);
 extern void sub_0805D3C8(struct Sprite *sprite);
 extern void sub_0805E7B8(u8 affineMode);
 extern void sub_0814FA04(const u8 *text, u8 windowId);
 extern void TryGetStatusString(const u8 *text);
-extern u16 gUnknown_2022D0A[][0x100];
-extern u8 gUnknown_3005ADC[];
 extern void sub_08172CD4(u8 battler, struct Pokemon *mon);
 extern void sub_08076320(u8 battler);
 extern void c3_0802FDF4(u8 taskId);
 extern void sub_0805C81C(struct Sprite *sprite);
 extern void sub_0805D330(struct Sprite *sprite);
 extern void sub_080583C0(void);
-extern u8 gUnknown_2024158[];
-extern u8 gUnknown_2022D0C[][0x200];
 
 static void (*const sWallyBufferCommands[CONTROLLER_CMDS_COUNT])(void);
 
@@ -159,7 +154,7 @@ void WallyHandleChosenMonReturnValue(void)
 
 void CompleteOnFinishedAnimation(void)
 {
-    if (!gUnknown_202415D)
+    if (!gDoingBattleAnim)
         WallyBufferExecCompleted();
 }
 
@@ -195,17 +190,17 @@ void sub_08168454(void)
 
     if (!gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].ballAnimActive
         && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(gActiveBattler)].ballAnimActive
-        && gSprites[gUnknown_3005ADC[gActiveBattler]].callback == SpriteCallbackDummy
+        && gSprites[gBattleControllerData[gActiveBattler]].callback == SpriteCallbackDummy
         && gSprites[gBattlerSpriteIds[gActiveBattler]].callback == SpriteCallbackDummy)
     {
         if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
-            DestroySprite(&gSprites[gUnknown_3005ADC[BATTLE_PARTNER(gActiveBattler)]]);
+            DestroySprite(&gSprites[gBattleControllerData[BATTLE_PARTNER(gActiveBattler)]]);
             UpdateHealthboxAttribute(gHealthboxSpriteIds[BATTLE_PARTNER(gActiveBattler)], &gPlayerParty[gBattlerPartyIndexes[BATTLE_PARTNER(gActiveBattler)]], HEALTHBOX_ALL);
             sub_08076320(BATTLE_PARTNER(gActiveBattler));
             SetHealthboxSpriteVisible(gHealthboxSpriteIds[BATTLE_PARTNER(gActiveBattler)]);
         }
-        DestroySprite(&gSprites[gUnknown_3005ADC[gActiveBattler]]);
+        DestroySprite(&gSprites[gBattleControllerData[gActiveBattler]]);
         UpdateHealthboxAttribute(gHealthboxSpriteIds[gActiveBattler], &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], HEALTHBOX_ALL);
         sub_08076320(gActiveBattler);
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[gActiveBattler]);
@@ -266,7 +261,7 @@ void WallyHandleGetRawMonData(void)
     {
         gSprites[spriteId].data[1] = 0;
         gSprites[spriteId].invisible = FALSE;
-        gUnknown_202415D = FALSE;
+        gDoingBattleAnim = FALSE;
         WallyBufferExecCompleted();
     }
     else
@@ -981,7 +976,7 @@ void WallyHandlePaletteFade(void)
 void WallyHandleSuccessBallThrowAnim(void)
 {
     gBattleSpritesDataPtr->animationData->ballThrowCaseId = BALL_3_SHAKES_SUCCESS;
-    gUnknown_202415D = TRUE;
+    gDoingBattleAnim = TRUE;
     InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT), B_ANIM_BALL_THROW_WITH_TRAINER);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedAnimation;
 }
@@ -991,7 +986,7 @@ void WallyHandleBallThrowAnim(void)
     u8 ballThrowCaseId = gBattleBufferA[gActiveBattler][1];
 
     gBattleSpritesDataPtr->animationData->ballThrowCaseId = ballThrowCaseId;
-    gUnknown_202415D = TRUE;
+    gDoingBattleAnim = TRUE;
     InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT), B_ANIM_BALL_THROW_WITH_TRAINER);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedAnimation;
 }
@@ -1076,7 +1071,7 @@ void WallyHandlePrintString(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    stringId = gUnknown_2022D0A[gActiveBattler];
+    stringId = (u16 *)&gBattleBufferA[gActiveBattler][2];
     BufferStringBattle(*stringId);
     sub_0814FA04(gDisplayedStringBattle, 0);
     gBattlerControllerFuncs[gActiveBattler] = WallyHandleChosenMonReturnValue;
@@ -1290,7 +1285,7 @@ void WallyHandleHitAnimation(void)
     }
     else
     {
-        gUnknown_202415D = TRUE;
+        gDoingBattleAnim = TRUE;
         gSprites[gBattlerSpriteIds[gActiveBattler]].data[1] = 0;
         DoHitAnimHealthboxEffect(gActiveBattler);
         gBattlerControllerFuncs[gActiveBattler] = WallyHandleGetRawMonData;
@@ -1364,7 +1359,7 @@ void WallyHandleIntroTrainerBallThrow(void)
     gTasks[taskId].data[0] = gActiveBattler;
 
     if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusSummaryShown)
-        gTasks[gUnknown_2024158[gActiveBattler]].func = Task_HidePartyStatusSummary;
+        gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
 
     gBattleSpritesDataPtr->animationData->introAnimActive = TRUE;
     gBattlerControllerFuncs[gActiveBattler] = BattleControllerDummy;
@@ -1377,15 +1372,15 @@ void sub_0816A888(u8 battler)
     gBattleSpritesDataPtr->battlerData[battler].transformSpecies = 0;
     gBattlerPartyIndexes[battler] = gBattleBufferA[battler][1];
     species = GetMonData3(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES);
-    gUnknown_3005ADC[battler] = CreateInvisibleSpriteWithCallback(sub_0805D330);
+    gBattleControllerData[battler] = CreateInvisibleSpriteWithCallback(sub_0805D330);
     SetMultiuseSpriteTemplateToPokemon(species, GetBattlerPosition(battler));
     gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate,
                                         GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2),
                                         GetBattlerSpriteDefault_Y(battler),
                                         GetBattlerSpriteSubpriority(battler));
 
-    gSprites[gUnknown_3005ADC[battler]].data[1] = gBattlerSpriteIds[battler];
-    gSprites[gUnknown_3005ADC[battler]].data[2] = battler;
+    gSprites[gBattleControllerData[battler]].data[1] = gBattlerSpriteIds[battler];
+    gSprites[gBattleControllerData[battler]].data[2] = battler;
 
     gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
     gSprites[gBattlerSpriteIds[battler]].data[2] = species;
@@ -1394,7 +1389,7 @@ void sub_0816A888(u8 battler)
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], gBattleMonForms[battler]);
     gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
     gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
-    gSprites[gUnknown_3005ADC[battler]].data[0] = DoPokeballSendOutAnimation(0, POKEBALL_PLAYER_SENDOUT);
+    gSprites[gBattleControllerData[battler]].data[0] = DoPokeballSendOutAnimation(0, POKEBALL_PLAYER_SENDOUT);
 }
 
 void sub_0816AA0C(u8 taskId)
@@ -1428,7 +1423,7 @@ void WallyHandleDrawPartyStatusSummary(void)
     {
         gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusSummaryShown = 1;
         bufferOffset = gActiveBattler << 9;
-        gUnknown_2024158[gActiveBattler] = CreatePartyStatusSummarySprites(gActiveBattler, (struct HpAndStatus *)((u8 *)gUnknown_2022D0C + bufferOffset), ((u8 *)gUnknown_2022D0C)[bufferOffset - 3], ((u8 *)gUnknown_2022D0C)[bufferOffset - 2]);
+        gBattlerStatusSummaryTaskId[gActiveBattler] = CreatePartyStatusSummarySprites(gActiveBattler, (struct HpAndStatus *)(((u8 *)gBattleBufferA + 4) + bufferOffset), ((u8 *)gBattleBufferA + 4)[bufferOffset - 3], ((u8 *)gBattleBufferA + 4)[bufferOffset - 2]);
         WallyBufferExecCompleted();
     }
 }

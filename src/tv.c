@@ -1964,7 +1964,7 @@ __attribute__((naked)) void PutPokemonTodayCaughtOnAir(void)
         "	.align 2, 0\n\t"
         "_080ED428: .4byte gLastUsedItem\n\t"
         "_080ED42C: .4byte gSaveBlock2Ptr\n\t"
-        "_080ED430: .4byte gUnknown_3005A9A\n\t"
+        "_080ED430: .4byte gBattleResults + 42\n\t"
         "_080ED434: .4byte gGameLanguage\n\t"
         ".syntax divided\n\t"
     );
@@ -2118,7 +2118,7 @@ __attribute__((naked)) void PutPokemonTodayFailedOnTheAir(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080ED554: .4byte 0x0000FFFF\n\t"
-        "_080ED558: .4byte gUnknown_3005AA6\n\t"
+        "_080ED558: .4byte gBattleResults + 54\n\t"
         "_080ED55C: .4byte gBattleOutcome\n\t"
         "_080ED560: .4byte gSaveBlock1Ptr\n\t"
         "_080ED564: .4byte 0x000027CC\n\t"

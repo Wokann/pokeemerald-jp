@@ -39,8 +39,6 @@ extern void sub_08076320(u8 battler);
 extern void sub_0814FA04(const u8 *text, u8 windowId);
 extern void TryGetStatusString(const u8 *text);
 extern void PlayCry1(u16 species, s8 pan);
-extern bool8 gUnknown_202415D;
-extern u16 gUnknown_2022D0A[][0x100];
 extern const SafariBufferCommandFunc sSafariBufferCommands[CONTROLLER_TERMINATOR_NOP + 1];
 
 void SpriteCB_Null4(void) {}
@@ -155,7 +153,7 @@ void sub_08159520(void)
 
 void CompleteOnSpecialAnimDone(void)
 {
-    if (!gUnknown_202415D || !gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].specialAnimActive)
+    if (!gDoingBattleAnim || !gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].specialAnimActive)
         SafariBufferExecCompleted();
 }
 
@@ -291,7 +289,7 @@ void SafariHandlePaletteFade(void)
 void sub_0815984C(void)
 {
     gBattleSpritesDataPtr->animationData->ballThrowCaseId = BALL_3_SHAKES_SUCCESS;
-    gUnknown_202415D = TRUE;
+    gDoingBattleAnim = TRUE;
     InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT), B_ANIM_BALL_THROW_WITH_TRAINER);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnSpecialAnimDone;
 }
@@ -301,7 +299,7 @@ void sub_081598A0(void)
     u8 ballThrowCaseId = gBattleBufferA[gActiveBattler][1];
 
     gBattleSpritesDataPtr->animationData->ballThrowCaseId = ballThrowCaseId;
-    gUnknown_202415D = TRUE;
+    gDoingBattleAnim = TRUE;
     InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT), B_ANIM_BALL_THROW_WITH_TRAINER);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnSpecialAnimDone;
 }
@@ -324,7 +322,7 @@ void SafariHandlePrintString(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    stringId = gUnknown_2022D0A[gActiveBattler];
+    stringId = (u16 *)&gBattleBufferA[gActiveBattler][2];
     BufferStringBattle(*stringId);
     sub_0814FA04(gDisplayedStringBattle, 0);
     gBattlerControllerFuncs[gActiveBattler] = SafariHandlePrintSelectionString;

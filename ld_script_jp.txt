@@ -3,8 +3,6 @@ ENTRY(Start)
 LoadWallyZigzagoon = PutZigzagoonInPlayerParty;
 BattleGfxSfxDummy2 = sub_0805DB50;
 BattleGfxSfxDummy3 = sub_0805DBFC;
-gBattleControllerData = gUnknown_3005ADC;
-gDoingBattleAnim = gUnknown_202415D;
 Task_PlayerController_RestoreBgmAfterCry = c3_0802FDF4;
 TryShinyAnimation = sub_08172CD4;
 StringCopy_Nickname = StringCopy10;
@@ -14,7 +12,6 @@ IsBattleSEPlaying = mplay_80342A4;
 SetBattlerSpriteAffineMode = sub_0805E7B8;
 gUnusedControllerStruct = gUnknown_20229C0;
 SpriteCB_FreePlayerSpriteLoadMonSprite = sub_0805C81C;
-gBattlerStatusSummaryTaskId = gUnknown_2024158;
 RecordedBattle_RecordAllBattlerData = sub_08185008;
 SetBattleEndCallbacks = sub_080583C0;
 gPlayerPCItemPageInfo = gUnknown_203B984;

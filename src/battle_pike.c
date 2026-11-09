@@ -3367,7 +3367,7 @@ __attribute__((naked)) void RestoreMonHeldItems(void)
         "	.align 2, 0\n\t"
         "_081A85A0: .4byte gSaveBlock2Ptr\n\t"
         "_081A85A4: .4byte 0x00000CAA\n\t"
-        "_081A85A8: .4byte gUnknown_202412C\n\t"
+        "_081A85A8: .4byte gPlayerParty - 100\n\t"
         "_081A85AC: .4byte 0x00000E12\n\t"
         ".syntax divided\n\t"
     );

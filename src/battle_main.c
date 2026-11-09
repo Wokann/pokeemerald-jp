@@ -54,18 +54,8 @@
 #include "constants/trainers.h"
 
 // JP: battle globals live at fixed EWRAM/IWRAM addresses (sym files).
-extern u16 gBattle_WIN0H;
-extern u16 gBattle_WIN0V;
-extern u16 gBattle_WIN1H;
-extern u16 gBattle_WIN1V;
-extern u16 gBattle_BG0_X, gBattle_BG0_Y;
-extern u16 gBattle_BG1_X, gBattle_BG1_Y;
-extern u16 gBattle_BG2_X, gBattle_BG2_Y;
-extern u16 gBattle_BG3_X, gBattle_BG3_Y;
-extern u8 gBattleTerrain;
 extern struct MusicPlayerInfo gMPlayInfo_SE1;
 extern struct MusicPlayerInfo gMPlayInfo_SE2;
-extern struct MultiPartnerMenuPokemon *sMultiPartnerPartyBuffer;
 extern const struct ScanlineEffectParams sIntroScanlineParams16Bit;
 extern void sub_08185CDC(void); // JP recorded-battle helper (US: RecordedBattle_ClearFrontierPassFlag)
 extern void sub_08184D04(void); // JP recorded-battle helper (US: RecordedBattle_SetTrainerInfo)
@@ -73,8 +63,6 @@ extern void sub_0814FA04(const u8 *text, u8 windowId); // JP BattlePutTextOnWind
 extern void TryGetStatusString(const u8 *text); // JP text-expand helper (US: BattleStringExpandPlaceholdersToDisplayedString)
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct MonCoords gCastformFrontSpriteCoords[];
-extern u32 sFlickerArray[];
-extern u8 sUnusedBattlersArray[];
 void TurnValuesCleanUp(bool8 var0);
 extern void RunTurnActionsFunctions(void); // JP asm 0x0803D488 (US: same name)
 extern void RunBattleScriptCommands(void); // JP asm 0x0803D45C (register-sensitive, kept in asm)
@@ -400,6 +388,136 @@ extern void SetMultiPartnerMenuParty(u8 offset);
 static void BufferPartyVsScreenHealth_AtStart(void);
 static void FindLinkBattleMaster(u8 numPlayers, u8 multiPlayerId);
 
+u16 gBattle_BG0_X __attribute__((section(".bss.gBattle_BG0_X"), aligned(2), used)) = 0;
+u16 gBattle_BG0_Y __attribute__((section(".bss.gBattle_BG0_Y"), aligned(2), used)) = 0;
+u16 gBattle_BG1_X __attribute__((section(".bss.gBattle_BG1_X"), aligned(2), used)) = 0;
+u16 gBattle_BG1_Y __attribute__((section(".bss.gBattle_BG1_Y"), aligned(2), used)) = 0;
+u16 gBattle_BG2_X __attribute__((section(".bss.gBattle_BG2_X"), aligned(2), used)) = 0;
+u16 gBattle_BG2_Y __attribute__((section(".bss.gBattle_BG2_Y"), aligned(2), used)) = 0;
+u16 gBattle_BG3_X __attribute__((section(".bss.gBattle_BG3_X"), aligned(2), used)) = 0;
+u16 gBattle_BG3_Y __attribute__((section(".bss.gBattle_BG3_Y"), aligned(2), used)) = 0;
+u16 gBattle_WIN0H __attribute__((section(".bss.gBattle_WIN0H"), aligned(2), used)) = 0;
+u16 gBattle_WIN0V __attribute__((section(".bss.gBattle_WIN0V"), aligned(2), used)) = 0;
+u16 gBattle_WIN1H __attribute__((section(".bss.gBattle_WIN1H"), aligned(2), used)) = 0;
+u16 gBattle_WIN1V __attribute__((section(".bss.gBattle_WIN1V"), aligned(2), used)) = 0;
+u8 gDisplayedStringBattle[300] __attribute__((section(".bss.gDisplayedStringBattle"), aligned(1), used)) = {0};
+u8 gBattleTextBuff1[TEXT_BUFF_ARRAY_COUNT] __attribute__((section(".bss.gBattleTextBuff1"), aligned(1), used)) = {0};
+u8 gBattleTextBuff2[TEXT_BUFF_ARRAY_COUNT] __attribute__((section(".bss.gBattleTextBuff2"), aligned(1), used)) = {0};
+// JP places this scratch array immediately after its two battle text buffers.
+static u32 sFlickerArray[25] __attribute__((section(".bss.sFlickerArray"), aligned(4), used)) = {0};
+u32 gBattleTypeFlags __attribute__((section(".bss.gBattleTypeFlags"), aligned(4), used)) = 0;
+u8 gBattleEnvironment __attribute__((section(".bss.gBattleEnvironment"), aligned(1), used)) = 0;
+u32 gUnusedFirstBattleVar1 __attribute__((section(".bss.gUnusedFirstBattleVar1"), aligned(4), used)) = 0;
+struct MultiPartnerMenuPokemon gMultiPartnerParty[MULTI_PARTY_SIZE] __attribute__((section(".bss.gMultiPartnerParty"), aligned(4), used)) = {0};
+static struct MultiPartnerMenuPokemon *sMultiPartnerPartyBuffer __attribute__((section(".bss.sMultiPartnerPartyBuffer"), aligned(4), used)) = NULL;
+u8 *gBattleAnimBgTileBuffer __attribute__((section(".bss.gBattleAnimBgTileBuffer"), aligned(4), used)) = NULL;
+u8 *gBattleAnimBgTilemapBuffer __attribute__((section(".bss.gBattleAnimBgTilemapBuffer"), aligned(4), used)) = NULL;
+u8 gBattleBufferA[MAX_BATTLERS_COUNT][0x200] __attribute__((section(".bss.gBattleBufferA"), aligned(1), used)) = {0};
+u8 gBattleBufferB[MAX_BATTLERS_COUNT][0x200] __attribute__((section(".bss.gBattleBufferB"), aligned(1), used)) = {0};
+u8 gActiveBattler __attribute__((section(".bss.gActiveBattler"), aligned(1), used)) = 0;
+u32 gBattleControllerExecFlags __attribute__((section(".bss.gBattleControllerExecFlags"), aligned(4), used)) = 0;
+u8 gBattlersCount __attribute__((section(".bss.gBattlersCount"), aligned(1), used)) = 0;
+u16 gBattlerPartyIndexes[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattlerPartyIndexes"), aligned(2), used)) = {0};
+u8 gBattlerPositions[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattlerPositions"), aligned(1), used)) = {0};
+u8 gActionsByTurnOrder[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gActionsByTurnOrder"), aligned(1), used)) = {0};
+u8 gBattlerByTurnOrder[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattlerByTurnOrder"), aligned(1), used)) = {0};
+u8 gCurrentTurnActionNumber __attribute__((section(".bss.gCurrentTurnActionNumber"), aligned(1), used)) = 0;
+u8 gCurrentActionFuncId __attribute__((section(".bss.gCurrentActionFuncId"), aligned(1), used)) = 0;
+struct BattlePokemon gBattleMons[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattleMons"), aligned(4), used)) = {0};
+u8 gBattlerSpriteIds[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattlerSpriteIds"), aligned(1), used)) = {0};
+u8 gCurrMovePos __attribute__((section(".bss.gCurrMovePos"), aligned(1), used)) = 0;
+u8 gChosenMovePos __attribute__((section(".bss.gChosenMovePos"), aligned(1), used)) = 0;
+u16 gCurrentMove __attribute__((section(".bss.gCurrentMove"), aligned(2), used)) = 0;
+u16 gChosenMove __attribute__((section(".bss.gChosenMove"), aligned(2), used)) = 0;
+u16 gCalledMove __attribute__((section(".bss.gCalledMove"), aligned(2), used)) = 0;
+s32 gBattleMoveDamage __attribute__((section(".bss.gBattleMoveDamage"), aligned(4), used)) = 0;
+s32 gHpDealt __attribute__((section(".bss.gHpDealt"), aligned(4), used)) = 0;
+s32 gBideDmg[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBideDmg"), aligned(4), used)) = {0};
+u16 gLastUsedItem __attribute__((section(".bss.gLastUsedItem"), aligned(2), used)) = 0;
+u8 gLastUsedAbility __attribute__((section(".bss.gLastUsedAbility"), aligned(1), used)) = 0;
+u8 gBattlerAttacker __attribute__((section(".bss.gBattlerAttacker"), aligned(1), used)) = 0;
+u8 gBattlerTarget __attribute__((section(".bss.gBattlerTarget"), aligned(1), used)) = 0;
+u8 gBattlerFainted __attribute__((section(".bss.gBattlerFainted"), aligned(1), used)) = 0;
+u8 gEffectBattler __attribute__((section(".bss.gEffectBattler"), aligned(1), used)) = 0;
+u8 gPotentialItemEffectBattler __attribute__((section(".bss.gPotentialItemEffectBattler"), aligned(1), used)) = 0;
+u8 gAbsentBattlerFlags __attribute__((section(".bss.gAbsentBattlerFlags"), aligned(1), used)) = 0;
+u8 gCritMultiplier __attribute__((section(".bss.gCritMultiplier"), aligned(1), used)) = 0;
+u8 gMultiHitCounter __attribute__((section(".bss.gMultiHitCounter"), aligned(1), used)) = 0;
+const u8 *gBattlescriptCurrInstr __attribute__((section(".bss.gBattlescriptCurrInstr"), aligned(4), used)) = NULL;
+u32 gUnusedBattleMainVar __attribute__((section(".bss.gUnusedBattleMainVar"), aligned(4), used)) = 0;
+u8 gChosenActionByBattler[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gChosenActionByBattler"), aligned(1), used)) = {0};
+const u8 *gSelectionBattleScripts[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gSelectionBattleScripts"), aligned(4), used)) = {NULL};
+const u8 *gPalaceSelectionBattleScripts[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gPalaceSelectionBattleScripts"), aligned(4), used)) = {NULL};
+u16 gLastPrintedMoves[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastPrintedMoves"), aligned(2), used)) = {0};
+u16 gLastMoves[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastMoves"), aligned(2), used)) = {0};
+u16 gLastLandedMoves[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastLandedMoves"), aligned(2), used)) = {0};
+u16 gLastHitByType[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastHitByType"), aligned(2), used)) = {0};
+u16 gLastResultingMoves[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastResultingMoves"), aligned(2), used)) = {0};
+u16 gLockedMoves[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLockedMoves"), aligned(2), used)) = {0};
+u8 gLastHitBy[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gLastHitBy"), aligned(1), used)) = {0};
+u16 gChosenMoveByBattler[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gChosenMoveByBattler"), aligned(2), used)) = {0};
+u8 gMoveResultFlags __attribute__((section(".bss.gMoveResultFlags"), aligned(1), used)) = 0;
+u32 gHitMarker __attribute__((section(".bss.gHitMarker"), aligned(4), used)) = 0;
+static u8 sUnusedBattlersArray[MAX_BATTLERS_COUNT] __attribute__((section(".bss.sUnusedBattlersArray"), aligned(1), used)) = {0};
+u8 gBideTarget[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBideTarget"), aligned(1), used)) = {0};
+u8 gUnusedFirstBattleVar2 __attribute__((section(".bss.gUnusedFirstBattleVar2"), aligned(1), used)) = 0;
+u16 gSideStatuses[NUM_BATTLE_SIDES] __attribute__((section(".bss.gSideStatuses"), aligned(2), used)) = {0};
+struct SideTimer gSideTimers[NUM_BATTLE_SIDES] __attribute__((section(".bss.gSideTimers"), aligned(4), used)) = {0};
+u32 gStatuses3[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gStatuses3"), aligned(4), used)) = {0};
+struct DisableStruct gDisableStructs[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gDisableStructs"), aligned(4), used)) = {0};
+u16 gPauseCounterBattle __attribute__((section(".bss.gPauseCounterBattle"), aligned(2), used)) = 0;
+u16 gPaydayMoney __attribute__((section(".bss.gPaydayMoney"), aligned(2), used)) = 0;
+u16 gRandomTurnNumber __attribute__((section(".bss.gRandomTurnNumber"), aligned(2), used)) = 0;
+u8 gBattleCommunication[BATTLE_COMMUNICATION_ENTRIES_COUNT] __attribute__((section(".bss.gBattleCommunication"), aligned(1), used)) = {0};
+u8 gBattleOutcome __attribute__((section(".bss.gBattleOutcome"), aligned(1), used)) = 0;
+struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gProtectStructs"), aligned(4), used)) = {0};
+struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gSpecialStatuses"), aligned(4), used)) = {0};
+u16 gBattleWeather __attribute__((section(".bss.gBattleWeather"), aligned(2), used)) = 0;
+struct WishFutureKnock gWishFutureKnock __attribute__((section(".bss.gWishFutureKnock"), aligned(4), used)) = {0};
+u16 gIntroSlideFlags __attribute__((section(".bss.gIntroSlideFlags"), aligned(2), used)) = 0;
+u8 gSentPokesToOpponent[2] __attribute__((section(".bss.gSentPokesToOpponent"), aligned(1), used)) = {0};
+u16 gDynamicBasePower __attribute__((section(".bss.gDynamicBasePower"), aligned(2), used)) = 0;
+u16 gExpShareExp __attribute__((section(".bss.gExpShareExp"), aligned(2), used)) = 0;
+struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gEnigmaBerries"), aligned(4), used)) = {0};
+struct BattleScripting gBattleScripting __attribute__((section(".bss.gBattleScripting"), aligned(4), used)) = {0};
+struct BattleStruct *gBattleStruct __attribute__((section(".bss.gBattleStruct"), aligned(4), used)) = NULL;
+u8 *gLinkBattleSendBuffer __attribute__((section(".bss.gLinkBattleSendBuffer"), aligned(4), used)) = NULL;
+u8 *gLinkBattleRecvBuffer __attribute__((section(".bss.gLinkBattleRecvBuffer"), aligned(4), used)) = NULL;
+struct BattleResources *gBattleResources __attribute__((section(".bss.gBattleResources"), aligned(4), used)) = NULL;
+u8 gActionSelectionCursor[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gActionSelectionCursor"), aligned(1), used)) = {0};
+u8 gMoveSelectionCursor[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gMoveSelectionCursor"), aligned(1), used)) = {0};
+u8 gBattlerStatusSummaryTaskId[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattlerStatusSummaryTaskId"), aligned(1), used)) = {0};
+u8 gBattlerInMenuId __attribute__((section(".bss.gBattlerInMenuId"), aligned(1), used)) = 0;
+bool8 gDoingBattleAnim __attribute__((section(".bss.gDoingBattleAnim"), aligned(1), used)) = FALSE;
+u32 gTransformedPersonalities[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gTransformedPersonalities"), aligned(4), used)) = {0};
+u8 gPlayerDpadHoldFrames __attribute__((section(".bss.gPlayerDpadHoldFrames"), aligned(1), used)) = 0;
+struct BattleSpriteData *gBattleSpritesDataPtr __attribute__((section(".bss.gBattleSpritesDataPtr"), aligned(4), used)) = NULL;
+struct MonSpritesGfx *gMonSpritesGfxPtr __attribute__((section(".bss.gMonSpritesGfxPtr"), aligned(4), used)) = NULL;
+struct BattleHealthboxInfo *gBattleControllerOpponentHealthboxData __attribute__((section(".bss.gBattleControllerOpponentHealthboxData"), aligned(4), used)) = NULL;
+struct BattleHealthboxInfo *gBattleControllerOpponentFlankHealthboxData __attribute__((section(".bss.gBattleControllerOpponentFlankHealthboxData"), aligned(4), used)) = NULL;
+u16 gBattleMovePower __attribute__((section(".bss.gBattleMovePower"), aligned(2), used)) = 0;
+u16 gMoveToLearn __attribute__((section(".bss.gMoveToLearn"), aligned(2), used)) = 0;
+u8 gBattleMonForms[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattleMonForms"), aligned(1), used)) = {0};
+MainCallback gPreBattleCallback1 __attribute__((section(".bss.gPreBattleCallback1"), aligned(4), used)) = NULL;
+void (*gBattleMainFunc)(void) __attribute__((section(".bss.gBattleMainFunc"), aligned(4), used)) = NULL;
+struct BattleResults gBattleResults __attribute__((section(".bss.gBattleResults"), aligned(4), used)) = {0};
+u8 gLeveledUpInBattle __attribute__((section(".bss.gLeveledUpInBattle"), aligned(1), used)) = 0;
+void (*gBattlerControllerFuncs[MAX_BATTLERS_COUNT])(void) __attribute__((section(".bss.gBattlerControllerFuncs"), aligned(4), used)) = {0};
+u8 gHealthboxSpriteIds[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gHealthboxSpriteIds"), aligned(1), used)) = {0};
+u8 gMultiUsePlayerCursor __attribute__((section(".bss.gMultiUsePlayerCursor"), aligned(1), used)) = 0;
+u8 gNumberOfMovesToChoose __attribute__((section(".bss.gNumberOfMovesToChoose"), aligned(1), used)) = 0;
+u8 gBattleControllerData[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gBattleControllerData"), aligned(1), used)) = {0};
+STATIC_ASSERT(sizeof(gDisplayedStringBattle) == 300, BattleMain_gDisplayedStringBattle_JpSize);
+STATIC_ASSERT(sizeof(sFlickerArray) == 100, BattleMain_sFlickerArray_JpSize);
+STATIC_ASSERT(sizeof(gBattleBufferA) == 2048, BattleMain_gBattleBufferA_JpSize);
+STATIC_ASSERT(sizeof(gBattleBufferB) == 2048, BattleMain_gBattleBufferB_JpSize);
+STATIC_ASSERT(sizeof(gBattleMons) == 352, BattleMain_gBattleMons_JpSize);
+STATIC_ASSERT(sizeof(gDisableStructs) == 112, BattleMain_gDisableStructs_JpSize);
+STATIC_ASSERT(sizeof(gEnigmaBerries) == 112, BattleMain_gEnigmaBerries_JpSize);
+STATIC_ASSERT(sizeof(gBattleScripting) == 40, BattleMain_gBattleScripting_JpSize);
+STATIC_ASSERT(sizeof(gBattleResults) == 68, BattleMain_gBattleResults_JpSize);
+STATIC_ASSERT(sizeof(struct Pokemon) == 100, BattleMainPartyPokemonJpSize);
+
 void CB2_InitBattle(void)
 {
     MoveSaveBlocks_ResetHeap();
@@ -485,11 +603,11 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG3_Y = 0;
 
     // JP: BattleSetup_GetEnvironmentId result is stored into the byte at
-    // 0x02022C94 (gBattleTerrain), which the JP ROM uses for both the battle
+    // 0x02022C94 (gBattleEnvironment), which the JP ROM uses for both the battle
     // terrain and the battle environment.
-    gBattleTerrain = BattleSetup_GetEnvironmentId();
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-        gBattleTerrain = BATTLE_ENVIRONMENT_BUILDING;
+        gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
@@ -5194,7 +5312,7 @@ __attribute__((naked)) void BattleIntroDrawTrainersOrMonsSprites(void)
         "_0803AA8C: .4byte gBattleBufferB\n\t"
         "_0803AA90: .4byte gActiveBattler\n\t"
         "_0803AA94: .4byte gBattleStruct\n\t"
-        "_0803AA98: .4byte gUnknown_2023D40\n\t"
+        "_0803AA98: .4byte gBattleMons + 24\n\t"
         "_0803AA9C: .4byte gBattleTypeFlags\n\t"
         "_0803AAA0: .4byte 0x063F0902\n\t"
         "_0803AAA4:\n\t"
@@ -6969,7 +7087,7 @@ __attribute__((naked)) void SwitchInClearSetData(void)
         "_0803A03C: .4byte gStatuses3\n\t"
         "_0803A040: .4byte gBattleMons\n\t"
         "_0803A044: .4byte gBattlersCount\n\t"
-        "_0803A048: .4byte gUnknown_2023D78\n\t"
+        "_0803A048: .4byte gBattleMons + 80\n\t"
         "_0803A04C: .4byte 0xFBFFFFFF\n\t"
         "_0803A050: .4byte 0x15100007\n\t"
         "_0803A054: .4byte 0x0003043F\n\t"
@@ -7367,7 +7485,7 @@ __attribute__((naked)) void SwitchInClearSetData(void)
         "_0803A358: .4byte gBattleStruct\n\t"
         "_0803A35C: .4byte gActionSelectionCursor\n\t"
         "_0803A360: .4byte gBattlersCount\n\t"
-        "_0803A364: .4byte gUnknown_2023D78\n\t"
+        "_0803A364: .4byte gBattleMons + 80\n\t"
         "_0803A368: .4byte gBitTable\n\t"
         "_0803A36C: .4byte gActiveBattler\n\t"
         "_0803A370: .4byte 0xFFFF1FFF\n\t"

@@ -1768,7 +1768,7 @@ __attribute__((naked)) void InitDomeTrainers(void)
         "_0818EE5C: .4byte 0x00000D24\n\t"
         "_0818EE60: .4byte 0x000003FF\n\t"
         "_0818EE64: .4byte 0x00000D25\n\t"
-        "_0818EE68: .4byte gUnknown_202412C\n\t"
+        "_0818EE68: .4byte gPlayerParty - 100\n\t"
         "_0818EE6C: .4byte 0x00000CAA\n\t"
         "_0818EE70: .4byte 0x00000D64\n\t"
         "_0818EE74: .4byte 0x00000EFC\n\t"

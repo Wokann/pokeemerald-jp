@@ -34,7 +34,6 @@ extern void PokeBallOpenParticleAnimation(u8 taskId);
 extern u32 gUnknown_300601C;
 extern u16 gUnknown_3006020;
 extern u16 gUnknown_3006024;
-extern bool8 gUnknown_202415D;
 extern u32 sub_080A6E74(bool8, bool8, bool8, bool8, bool8, bool8, bool8);
 extern u32 CosAsU32(s16 angle, s16 magnitude) __asm__("Cos");
 extern void GreatBallOpenParticleAnimation(u8 taskId);
@@ -1406,7 +1405,7 @@ void sub_081715DC(struct Sprite *sprite)
     }
     else if (sprite->data[4] == 95)
     {
-        gUnknown_202415D = FALSE;
+        gDoingBattleAnim = FALSE;
         UpdateOamPriorityInAllHealthboxes(1);
         m4aMPlayAllStop();
         PlaySE(MUS_RG_CAUGHT_INTRO);
@@ -1564,7 +1563,7 @@ void sub_08171990(struct Sprite *sprite)
         gSprites[gBattlerSpriteIds[gBattleAnimTarget]].invisible = gBattleSpritesDataPtr->animationData->wildMonInvisible;
         sprite->data[0] = 0;
         sprite->callback = sub_081717A4;
-        gUnknown_202415D = FALSE;
+        gDoingBattleAnim = FALSE;
         UpdateOamPriorityInAllHealthboxes(1);
     }
 }
@@ -1602,7 +1601,7 @@ void sub_08171ACC(struct Sprite *sprite)
     {
         sprite->data[0] = 0;
         sprite->callback = sub_081717A4;
-        gUnknown_202415D = FALSE;
+        gDoingBattleAnim = FALSE;
         UpdateOamPriorityInAllHealthboxes(1);
     }
 }

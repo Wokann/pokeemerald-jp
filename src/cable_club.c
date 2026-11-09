@@ -60,7 +60,6 @@ void Task_LinkupConnectionError(u8 taskId);
 extern const u8 gText_ConfirmLinkWhenPlayersReady[];
 extern const u8 gText_ConfirmStartLinkWithXPlayers[];
 extern const u8 gText_AwaitingLinkup[];
-extern struct Pokemon gUnknown_202412C[];
 extern void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard);
 extern struct LinkPlayer gLocalLinkPlayer;
 extern const u8 gText_PleaseWaitForLink[];
@@ -374,8 +373,8 @@ static void Task_LinkupExchangeDataWithLeader(u8 taskId)
         SaveLinkPlayers(gFieldLinkPlayerCount);
         card = (struct TrainerCard *)gBlockSendBuffer;
         TrainerCard_GenerateCardForPlayer(card);
-        card->monSpecies[0] = GetMonData(&gUnknown_202412C[gSelectedOrderFromParty[0]], MON_DATA_SPECIES, NULL);
-        card->monSpecies[1] = GetMonData(&gUnknown_202412C[gSelectedOrderFromParty[1]], MON_DATA_SPECIES, NULL);
+        card->monSpecies[0] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[0] - 1], MON_DATA_SPECIES, NULL);
+        card->monSpecies[1] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[1] - 1], MON_DATA_SPECIES, NULL);
         gTasks[taskId].func = Task_LinkupAwaitTrainerCardData;
     }
 }
@@ -422,8 +421,8 @@ static void Task_LinkupCheckStatusAfterConfirm(u8 taskId)
         SaveLinkPlayers(gFieldLinkPlayerCount);
         card = (struct TrainerCard *)gBlockSendBuffer;
         TrainerCard_GenerateCardForPlayer(card);
-        card->monSpecies[0] = GetMonData(&gUnknown_202412C[gSelectedOrderFromParty[0]], MON_DATA_SPECIES, NULL);
-        card->monSpecies[1] = GetMonData(&gUnknown_202412C[gSelectedOrderFromParty[1]], MON_DATA_SPECIES, NULL);
+        card->monSpecies[0] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[0] - 1], MON_DATA_SPECIES, NULL);
+        card->monSpecies[1] = GetMonData(&gPlayerParty[gSelectedOrderFromParty[1] - 1], MON_DATA_SPECIES, NULL);
         gTasks[taskId].func = Task_LinkupAwaitTrainerCardData;
         SendBlockRequest(BLOCK_REQ_SIZE_100);
     }
