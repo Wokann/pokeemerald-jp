@@ -19,6 +19,13 @@
 #include "constants/field_effects.h"
 #include "constants/trainer_types.h"
 
+u16 gWhichTrainerToFaceAfterBattle __attribute__((section(".bss.gWhichTrainerToFaceAfterBattle"), aligned(2), used)) = 0;
+u8 gPostBattleMovementScript[4] __attribute__((section(".bss.gPostBattleMovementScript"), aligned(1), used)) = {0};
+struct ApproachingTrainer gApproachingTrainers[2] __attribute__((section(".bss.gApproachingTrainers"), aligned(4), used)) = {0};
+u8 gNoOfApproachingTrainers __attribute__((section(".bss.gNoOfApproachingTrainers"), aligned(1), used)) = 0;
+bool8 gTrainerApproachedPlayer __attribute__((section(".bss.gTrainerApproachedPlayer"), aligned(1), used)) = 0;
+u8 gApproachingTrainerId __attribute__((section(".bss.gApproachingTrainerId"), aligned(1), used)) = 0;
+
 #define TRAINER_SEE_DATA __attribute__((section(".rodata.trainer_see_data")))
 
 // this file's functions

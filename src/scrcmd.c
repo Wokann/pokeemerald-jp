@@ -105,7 +105,6 @@ u8 GetCurrentApproachingTrainerEventObjectId(void);
 u16 IsUpdateLinkStateCBActive(void);
 void sub_08097FB8(void);
 void sub_0808C9E4(u8 a);
-extern IWRAM_DATA u8 gApproachingTrainerId;
 extern IWRAM_DATA u8 gSelectedObjectEvent;
 const u8 *gRamScriptRetAddr __attribute__((section(".bss.gRamScriptRetAddr"), used)) = NULL;
 static u8 sBrailleWindowId __attribute__((section(".bss.sBrailleWindowId"), used)) = 0;
