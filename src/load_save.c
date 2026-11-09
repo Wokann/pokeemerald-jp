@@ -20,9 +20,15 @@ struct LoadedSaveData
  /*0x02E8*/ struct Mail mail[MAIL_COUNT];
 };
 
-// EWRAM @ 0x020318FC / 0x02031E24 (see sym_ewram_jp.txt)
-extern struct LoadedSaveData gLoadedSaveData;
-extern u32 gLastEncryptionKey;
+struct SaveBlock2ASLR gSaveblock2 __attribute__((section(".bss.gSaveblock2"), aligned(4), used)) = {0};
+struct SaveBlock1ASLR gSaveblock1 __attribute__((section(".bss.gSaveblock1"), aligned(4), used)) = {0};
+struct PokemonStorageASLR gPokemonStorage __attribute__((section(".bss.gPokemonStorage"), aligned(4), used)) = {0};
+struct LoadedSaveData gLoadedSaveData __attribute__((section(".bss.gLoadedSaveData"), aligned(4), used)) = {0};
+u32 gLastEncryptionKey __attribute__((section(".bss.gLastEncryptionKey"), aligned(4), used)) = 0;
+bool32 gFlashMemoryPresent __attribute__((section(".bss.gFlashMemoryPresent"), aligned(4), used)) = 0;
+struct SaveBlock1 *gSaveBlock1Ptr __attribute__((section(".bss.gSaveBlock1Ptr"), aligned(4), used)) = NULL;
+struct SaveBlock2 *gSaveBlock2Ptr __attribute__((section(".bss.gSaveBlock2Ptr"), aligned(4), used)) = NULL;
+struct PokemonStorage *gPokemonStoragePtr __attribute__((section(".bss.gPokemonStoragePtr"), aligned(4), used)) = NULL;
 extern void ApplyNewEncryptionKeyToBagItems(u32 encryptionKey);
 extern void ApplyNewEncryptionKeyToGameStats(u32 encryptionKey);
 extern void ApplyNewEncryptionKeyToBagItems_(u32 encryptionKey);
