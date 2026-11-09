@@ -28734,7 +28734,7 @@
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "2cfe44151c6697e4d41732faeda46fd94d84998b256d346165373e7d5283b51b"
+          "sha256": "4827cf7d3ac917f381cc3ac63f81aa1dca6647e8652831a712f5262fae5cab75"
         },
         {
           "path": "src/data/trainer_parties.h",
@@ -246930,12 +246930,12 @@
         {
           "path": "src/contest_painting.c",
           "selector": "file",
-          "sha256": "df0ee7f4f5ce04b320f4b018e62ad8b8c9d838677bec00d182982c268f67adfe"
+          "sha256": "4343da54fe891b74e9fec88205d51d1fd88be20481e87429c272d4298e84d92b"
         },
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "2cfe44151c6697e4d41732faeda46fd94d84998b256d346165373e7d5283b51b"
+          "sha256": "4827cf7d3ac917f381cc3ac63f81aa1dca6647e8652831a712f5262fae5cab75"
         },
         {
           "path": "src/data/script_menu.h",
@@ -346067,7 +346067,7 @@
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "2cfe44151c6697e4d41732faeda46fd94d84998b256d346165373e7d5283b51b"
+          "sha256": "4827cf7d3ac917f381cc3ac63f81aa1dca6647e8652831a712f5262fae5cab75"
         },
         {
           "path": "src/event_data.c",
@@ -471080,7 +471080,7 @@
         {
           "path": "src/contest_util.c",
           "selector": "file",
-          "sha256": "2cfe44151c6697e4d41732faeda46fd94d84998b256d346165373e7d5283b51b"
+          "sha256": "4827cf7d3ac917f381cc3ac63f81aa1dca6647e8652831a712f5262fae5cab75"
         },
         {
           "path": "src/data/tilesets/graphics.h",
