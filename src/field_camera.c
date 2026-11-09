@@ -28,16 +28,19 @@ struct FieldCameraOffset
     bool8 copyBGToVRAM;
 };
 
-// JP ROM data (the camera state vars stay in IWRAM/EWRAM at their JP
-// addresses; gOverworldTilemapBuffer_Bg* are pointer vars, see overworld.h)
-extern struct FieldCameraOffset sFieldCameraOffset;
-extern s16 sHorizontalCameraPan;
-extern s16 sVerticalCameraPan;
-extern bool8 sBikeCameraPanFlag;
-extern void (*sFieldCameraPanningCallback)(void);
+bool8 gUnusedBikeCameraAheadPanback __attribute__((section(".bss.gUnusedBikeCameraAheadPanback"), aligned(1), used)) = 0;
+static struct FieldCameraOffset sFieldCameraOffset __attribute__((section(".bss.sFieldCameraOffset"), aligned(4), used)) = {0};
+static s16 sHorizontalCameraPan __attribute__((section(".bss.sHorizontalCameraPan"), aligned(2), used)) = 0;
+static s16 sVerticalCameraPan __attribute__((section(".bss.sVerticalCameraPan"), aligned(2), used)) = 0;
+static bool8 sBikeCameraPanFlag __attribute__((section(".bss.sBikeCameraPanFlag"), aligned(1), used)) = 0;
+static void (*sFieldCameraPanningCallback)(void) __attribute__((section(".bss.sFieldCameraPanningCallback"), aligned(4), used)) = NULL;
+struct CameraObject gFieldCamera __attribute__((section(".bss.gFieldCamera"), aligned(4), used)) = {0};
+u16 gTotalCameraPixelOffsetY __attribute__((section(".bss.gTotalCameraPixelOffsetY"), aligned(2), used)) = 0;
+u16 gTotalCameraPixelOffsetX __attribute__((section(".bss.gTotalCameraPixelOffsetX"), aligned(2), used)) = 0;
 
-// Defined in asm/field_camera_rest.s (JP-variant metatile drawing code);
-// the rest of the module is in src/field_camera_rest.c
+STATIC_ASSERT(sizeof(sFieldCameraOffset) == 8, FieldCameraOffsetJpSize);
+STATIC_ASSERT(sizeof(gFieldCamera) == 24, FieldCameraObjectJpSize);
+
 extern void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y);
 
 static void ResetCameraOffset(struct FieldCameraOffset *cameraOffset)

@@ -34699,7 +34699,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -63656,7 +63656,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "data/scripts/abnormal_weather.inc",
@@ -78912,7 +78912,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "data/scripts/abnormal_weather.inc",
@@ -89781,7 +89781,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -104885,7 +104885,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -116683,7 +116683,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -141077,7 +141077,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_screen_effect.c",
@@ -154417,7 +154417,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -163754,7 +163754,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -173668,7 +173668,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -182515,7 +182515,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -191325,7 +191325,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/time_events.c",
@@ -203467,7 +203467,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -212582,7 +212582,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -225841,7 +225841,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -236371,7 +236371,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/link.c",
@@ -248317,7 +248317,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/frontier_util.c",
@@ -264887,7 +264887,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -276118,7 +276118,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -286360,7 +286360,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -309042,7 +309042,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -313506,7 +313506,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -321719,7 +321719,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "data/scripts/item_ball_scripts.inc",
@@ -325755,7 +325755,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -331234,7 +331234,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -337858,7 +337858,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -346087,7 +346087,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -353144,7 +353144,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -357326,7 +357326,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -361140,7 +361140,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -365699,7 +365699,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -370519,7 +370519,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -374243,7 +374243,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -378258,7 +378258,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -382016,7 +382016,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -385553,7 +385553,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -389203,7 +389203,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -393100,7 +393100,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -396546,7 +396546,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -400129,7 +400129,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -405948,7 +405948,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -414344,7 +414344,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -418715,7 +418715,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -422259,7 +422259,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -426219,7 +426219,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -431658,7 +431658,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -433670,7 +433670,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -436402,7 +436402,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -439815,7 +439815,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -444701,7 +444701,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -447014,7 +447014,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -449630,7 +449630,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -452449,7 +452449,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -455098,7 +455098,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -457262,7 +457262,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -471115,7 +471115,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -477332,7 +477332,7 @@
         {
           "path": "src/field_camera.c",
           "selector": "file",
-          "sha256": "3b41ab5688cb3a8e7f51c781b04c6bf88097cfc3e6e0c94928d9a09770edd7bf"
+          "sha256": "56b09990ab97b86c1ec86f5d5dd9e6a1501d93262eb43616f5b68c9ffb8eebba"
         },
         {
           "path": "src/field_control_avatar.c",
