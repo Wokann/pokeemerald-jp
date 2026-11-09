@@ -637,11 +637,11 @@ __attribute__((naked)) void sub_080F626C(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080F62E0: .4byte gDisplayedStringBattle\n\t"
-        "_080F62E4: .4byte gUnknown_2039AA2\n\t"
+        "_080F62E4: .4byte gContestMons + 2\n\t"
         "_080F62E8: .4byte gContestPlayerMonIndex\n\t"
         "_080F62EC: .4byte gText_ColorDarkGray\n\t"
         "_080F62F0: .4byte gText_Slash\n\t"
-        "_080F62F4: .4byte gUnknown_2039AAD\n\t"
+        "_080F62F4: .4byte gContestMons + 13\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1769,7 +1769,7 @@ __attribute__((naked)) void sub_080F6A34(void)
         "	.align 2, 0\n\t"
         "_080F6BEC: .4byte gContestFinalStandings\n\t"
         "_080F6BF0: .4byte gStringVar1\n\t"
-        "_080F6BF4: .4byte gUnknown_2039AAD\n\t"
+        "_080F6BF4: .4byte gContestMons + 13\n\t"
         "_080F6BF8: .4byte gStringVar2\n\t"
         "_080F6BFC: .4byte gText_ContestantsMonWon\n\t"
         "_080F6C00: .4byte gUnknown_2039D00\n\t"
@@ -5931,7 +5931,7 @@ __attribute__((naked)) void sub_080F8AF4(void)
         "	.align 2, 0\n\t"
         "_080F8B0C: .4byte gStringVar1\n\t"
         "_080F8B10: .4byte gSpecialVar_0x8006\n\t"
-        "_080F8B14: .4byte gUnknown_2039AAD\n\t"
+        "_080F8B14: .4byte gContestMons + 13\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5953,7 +5953,7 @@ __attribute__((naked)) void sub_080F8B18(void)
         "	.align 2, 0\n\t"
         "_080F8B30: .4byte gStringVar3\n\t"
         "_080F8B34: .4byte gSpecialVar_0x8006\n\t"
-        "_080F8B38: .4byte gUnknown_2039AA2\n\t"
+        "_080F8B38: .4byte gContestMons + 2\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6087,7 +6087,7 @@ __attribute__((naked)) void BufferContestWinnerTrainerName(void)
         "	.align 2, 0\n\t"
         "_080F8C08: .4byte gContestFinalStandings\n\t"
         "_080F8C0C: .4byte gStringVar3\n\t"
-        "_080F8C10: .4byte gUnknown_2039AAD\n\t"
+        "_080F8C10: .4byte gContestMons + 13\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6125,7 +6125,7 @@ __attribute__((naked)) void BufferContestWinnerMonName(void)
         "	.align 2, 0\n\t"
         "_080F8C48: .4byte gContestFinalStandings\n\t"
         "_080F8C4C: .4byte gStringVar1\n\t"
-        "_080F8C50: .4byte gUnknown_2039AA2\n\t"
+        "_080F8C50: .4byte gContestMons + 2\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7162,7 +7162,7 @@ __attribute__((naked)) void GetContestantNamesAtRank(void)
         "_080F932C: .4byte gContestMonRound1Points\n\t"
         "_080F9330: .4byte gSpecialVar_0x8006\n\t"
         "_080F9334: .4byte gStringVar1\n\t"
-        "_080F9338: .4byte gUnknown_2039AA2\n\t"
+        "_080F9338: .4byte gContestMons + 2\n\t"
         "_080F933C: .4byte gStringVar2\n\t"
         "_080F9340:\n\t"
         "	ldr r1, _080F9358\n\t"

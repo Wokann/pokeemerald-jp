@@ -13,7 +13,29 @@
 #include "data/contest_opponents.h"
 #include "data/contest_text_tables.h"
 
-extern u8 sContestBgCopyFlags;
+struct ContestPokemon gContestMons[CONTESTANT_COUNT] __attribute__((section(".bss.gContestMons"), aligned(4), used)) = {0};
+s16 gContestMonRound1Points[CONTESTANT_COUNT] __attribute__((section(".bss.gContestMonRound1Points"), aligned(2), used)) = {0};
+s16 gContestMonTotalPoints[CONTESTANT_COUNT] __attribute__((section(".bss.gContestMonTotalPoints"), aligned(2), used)) = {0};
+s16 gContestMonAppealPointTotals[CONTESTANT_COUNT] __attribute__((section(".bss.gContestMonAppealPointTotals"), aligned(2), used)) = {0};
+s16 gContestMonRound2Points[CONTESTANT_COUNT] __attribute__((section(".bss.gContestMonRound2Points"), aligned(2), used)) = {0};
+u8 gContestFinalStandings[CONTESTANT_COUNT] __attribute__((section(".bss.gContestFinalStandings"), aligned(1), used)) = {0};
+u8 gContestMonPartyIndex __attribute__((section(".bss.gContestMonPartyIndex"), aligned(1), used)) = 0;
+u8 gContestPlayerMonIndex __attribute__((section(".bss.gContestPlayerMonIndex"), aligned(1), used)) = 0;
+u8 gContestantTurnOrder[CONTESTANT_COUNT] __attribute__((section(".bss.gContestantTurnOrder"), aligned(1), used)) = {0};
+u8 gLinkContestFlags __attribute__((section(".bss.gLinkContestFlags"), aligned(1), used)) = 0;
+u8 gContestLinkLeaderIndex __attribute__((section(".bss.gContestLinkLeaderIndex"), aligned(1), used)) = 0;
+u16 gSpecialVar_ContestCategory __attribute__((section(".bss.gSpecialVar_ContestCategory"), aligned(2), used)) = 0;
+u16 gSpecialVar_ContestRank __attribute__((section(".bss.gSpecialVar_ContestRank"), aligned(2), used)) = 0;
+u8 gNumLinkContestPlayers __attribute__((section(".bss.gNumLinkContestPlayers"), aligned(1), used)) = 0;
+u8 gHighestRibbonRank __attribute__((section(".bss.gHighestRibbonRank"), aligned(1), used)) = 0;
+struct ContestResources *gContestResources __attribute__((section(".bss.gContestResources"), aligned(4), used)) = NULL;
+static u8 sContestBgCopyFlags __attribute__((section(".bss.sContestBgCopyFlags"), aligned(1), used)) = 0;
+struct ContestWinner gCurContestWinner __attribute__((section(".bss.gCurContestWinner"), aligned(4), used)) = {0};
+bool8 gCurContestWinnerIsForArtist __attribute__((section(".bss.gCurContestWinnerIsForArtist"), aligned(1), used)) = 0;
+u8 gCurContestWinnerSaveIdx __attribute__((section(".bss.gCurContestWinnerSaveIdx"), aligned(1), used)) = 0;
+u32 gContestRngValue __attribute__((section(".bss.gContestRngValue"), aligned(4), used)) = 0;
+STATIC_ASSERT(sizeof(gContestMons) == 256, ContestMonsJpSize);
+STATIC_ASSERT(sizeof(gCurContestWinner) == 32, ContestWinnerJpSize);
 extern const struct OamData gOamData_AffineOff_ObjNormal_16x16;
 
 // An index into a palette where the text color for each contestant is stored.
@@ -2302,7 +2324,7 @@ __attribute__((naked)) void sub_080D7CBC(void)
         "_080D7D64: .4byte gBattle_BG2_Y\n\t"
         "_080D7D68: .4byte gContestPlayerMonIndex\n\t"
         "_080D7D6C: .4byte gContestResources\n\t"
-        "_080D7D70: .4byte gUnknown_2039ABE\n\t"
+        "_080D7D70: .4byte gContestMons + 30\n\t"
         "_080D7D74: .4byte gText_ColorLightShadowDarkGray\n\t"
         "_080D7D78:\n\t"
         "	lsls r4, r5, #3\n\t"
@@ -3463,7 +3485,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	b _080D8740\n\t"
         "	.align 2, 0\n\t"
         "_080D8720: .4byte gStringVar1\n\t"
-        "_080D8724: .4byte gUnknown_2039AA2\n\t"
+        "_080D8724: .4byte gContestMons + 2\n\t"
         "_080D8728: .4byte gStringVar2\n\t"
         "_080D872C: .4byte gMoveNames\n\t"
         "_080D8730:\n\t"
@@ -4439,7 +4461,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	bl _080D98F0\n\t"
         "	.align 2, 0\n\t"
         "_080D8F00: .4byte gStringVar1\n\t"
-        "_080D8F04: .4byte gUnknown_2039AA2\n\t"
+        "_080D8F04: .4byte gContestMons + 2\n\t"
         "_080D8F08: .4byte gStringVar4\n\t"
         "_080D8F0C: .4byte gText_MonCantAppealNextTurn\n\t"
         "_080D8F10: .4byte gTasks\n\t"
@@ -4564,7 +4586,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	bl _080D98F0\n\t"
         "	.align 2, 0\n\t"
         "_080D9014: .4byte gStringVar1\n\t"
-        "_080D9018: .4byte gUnknown_2039AA2\n\t"
+        "_080D9018: .4byte gContestMons + 2\n\t"
         "_080D901C: .4byte gStringVar4\n\t"
         "_080D9020: .4byte gText_JudgeLookedAtMonExpectantly\n\t"
         "_080D9024: .4byte gTasks\n\t"
@@ -4709,7 +4731,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	b _080D98F0\n\t"
         "	.align 2, 0\n\t"
         "_080D9150: .4byte gStringVar1\n\t"
-        "_080D9154: .4byte gUnknown_2039AA2\n\t"
+        "_080D9154: .4byte gContestMons + 2\n\t"
         "_080D9158: .4byte gStringVar4\n\t"
         "_080D915C: .4byte gText_RepeatedAppeal\n\t"
         "_080D9160: .4byte gTasks\n\t"
@@ -4930,7 +4952,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "_080D9314: .4byte gContestMoves\n\t"
         "_080D9318: .4byte gContestResources\n\t"
         "_080D931C: .4byte gStringVar1\n\t"
-        "_080D9320: .4byte gUnknown_2039AA2\n\t"
+        "_080D9320: .4byte gContestMons + 2\n\t"
         "_080D9324: .4byte gTasks\n\t"
         "_080D9328:\n\t"
         "	cmp r3, #0\n\t"
@@ -5324,7 +5346,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	.align 2, 0\n\t"
         "_080D9630: .4byte gStringVar3\n\t"
         "_080D9634: .4byte gContestResources\n\t"
-        "_080D9638: .4byte gUnknown_2039AA2\n\t"
+        "_080D9638: .4byte gContestMons + 2\n\t"
         "_080D963C: .4byte gStringVar1\n\t"
         "_080D9640: .4byte gStringVar2\n\t"
         "_080D9644: .4byte gMoveNames\n\t"
@@ -5424,7 +5446,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	b _080D98F0\n\t"
         "	.align 2, 0\n\t"
         "_080D971C: .4byte gStringVar1\n\t"
-        "_080D9720: .4byte gUnknown_2039AA2\n\t"
+        "_080D9720: .4byte gContestMons + 2\n\t"
         "_080D9724: .4byte gStringVar2\n\t"
         "_080D9728: .4byte gMoveNames\n\t"
         "_080D972C: .4byte gStringVar4\n\t"
@@ -5576,7 +5598,7 @@ __attribute__((naked)) void sub_080D8334(void)
         "	b _080D98F0\n\t"
         "	.align 2, 0\n\t"
         "_080D985C: .4byte gStringVar1\n\t"
-        "_080D9860: .4byte gUnknown_2039AA2\n\t"
+        "_080D9860: .4byte gContestMons + 2\n\t"
         "_080D9864: .4byte gStringVar4\n\t"
         "_080D9868: .4byte gText_MonWasWatchingOthers\n\t"
         "_080D986C: .4byte gTasks\n\t"
@@ -6120,7 +6142,7 @@ __attribute__((naked)) void sub_080D9BBC(void)
         "_080D9C20: .4byte gContestResources\n\t"
         "_080D9C24: .4byte gContestPlayerMonIndex\n\t"
         "_080D9C28: .4byte gStringVar1\n\t"
-        "_080D9C2C: .4byte gUnknown_2039AA2\n\t"
+        "_080D9C2C: .4byte gContestMons + 2\n\t"
         "_080D9C30: .4byte gStringVar4\n\t"
         "_080D9C34: .4byte sRoundResultTexts\n\t"
         "_080D9C38:\n\t"
@@ -6808,7 +6830,7 @@ __attribute__((naked)) void sub_080DA0B8(void)
         "	.align 2, 0\n\t"
         "_080DA0F0: .4byte gSaveBlock2Ptr\n\t"
         "_080DA0F4: .4byte gContestPlayerMonIndex\n\t"
-        "_080DA0F8: .4byte gUnknown_2039AAD\n\t"
+        "_080DA0F8: .4byte gContestMons + 13\n\t"
         "_080DA0FC:\n\t"
         "	ldrb r0, [r6]\n\t"
         "	lsls r0, r0, #6\n\t"
@@ -7613,7 +7635,7 @@ __attribute__((naked)) void PrintContestantMonNameWithColor(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080DA6E8: .4byte gText_Slash\n\t"
-        "_080DA6EC: .4byte gUnknown_2039AAD\n\t"
+        "_080DA6EC: .4byte gContestMons + 13\n\t"
         "_080DA6F0: .4byte gContestantTurnOrder\n\t"
         "_080DA6F4: .4byte gDisplayedStringBattle\n\t"
         ".syntax divided\n\t"
@@ -7663,7 +7685,7 @@ __attribute__((naked)) void sub_080DA710(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080DA738: .4byte gUnknown_2039AA2\n\t"
+        "_080DA738: .4byte gContestMons + 2\n\t"
         "_080DA73C: .4byte gContestantTurnOrder\n\t"
         "_080DA740: .4byte gDisplayedStringBattle\n\t"
         ".syntax divided\n\t"
@@ -12828,7 +12850,7 @@ __attribute__((naked)) void sub_080DCBC0(void)
         "	b _080DCC90\n\t"
         "	.align 2, 0\n\t"
         "_080DCC20: .4byte gStringVar1\n\t"
-        "_080DCC24: .4byte gUnknown_2039AA2\n\t"
+        "_080DCC24: .4byte gContestMons + 2\n\t"
         "_080DCC28: .4byte gStringVar2\n\t"
         "_080DCC2C: .4byte gContestResources\n\t"
         "_080DCC30: .4byte gMoveNames\n\t"
