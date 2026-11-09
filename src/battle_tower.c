@@ -9405,7 +9405,7 @@ __attribute__((naked)) void sub_08165F94(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08165FFC: .4byte gBattleTypeFlags\n\t"
-        "_08166000: .4byte gUnknown_2000002\n\t"
+        "_08166000: .4byte gHeap + 0x2\n\t"
         "_08166004: .4byte gSpeciesInfo\n\t"
         "_08166008: .4byte gExperienceTables\n\t"
         "_0816600C: .4byte gEnemyParty\n\t"

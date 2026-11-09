@@ -431,7 +431,6 @@ ITEM_MENU_ICONS_DATA static const struct SpriteTemplate sBerryCheckCircleSpriteT
 
 
 extern struct BagMenu *gUnknown_203CB20;
-extern u8 gUnknown_201D000[];
 
 void RemoveBagSprite(u8 id)
 {
@@ -624,8 +623,8 @@ static void LoadBerryGfx(u8 berryId)
     pal.data = sBerryPicTable[berryId].pal;
     pal.tag = TAG_BERRY_PIC_PAL;
     LoadCompressedSpritePalette(&pal);
-    LZDecompressVram(sBerryPicTable[berryId].tiles, gUnknown_201D000);
-    ArrangeBerryGfx(gUnknown_201D000, gUnknown_201D000 - 0x1000);
+    LZDecompressVram(sBerryPicTable[berryId].tiles, gDecompressionBuffer + 0x1000);
+    ArrangeBerryGfx(gDecompressionBuffer + 0x1000, gDecompressionBuffer);
 }
 
 u8 CreateBerryTagSprite(u8 id, s16 x, s16 y)

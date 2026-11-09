@@ -10,10 +10,13 @@ static const char sMallocAssertFlag[] __attribute__((section(".rodata.malloc_ass
 static const char sMallocAssertNextMagic[] __attribute__((section(".rodata.malloc_assert_data"), aligned(4))) = "pos->next->magic_number == MALLOC_SYSTEM_ID";
 static const char sMallocAssertPrevMagic[] __attribute__((section(".rodata.malloc_assert_data"), aligned(4))) = "pos->prev->magic_number == MALLOC_SYSTEM_ID";
 
-extern void *sHeapStart;
-extern u32 sHeapSize;
+void *sHeapStart __attribute__((section(".bss.sHeapStart"), aligned(4))) = NULL;
+u32 sHeapSize __attribute__((section(".bss.sHeapSize"), aligned(4))) = 0;
 
-extern u8 gHeap[HEAP_SIZE];
+u8 gHeap[HEAP_SIZE] __attribute__((section(".bss.gHeap"), aligned(4))) = {0};
+
+// The JP startup heap occupies this fixed NOLOAD EWRAM range.
+typedef char HeapJpSize[(sizeof(gHeap) == 0x1C000) ? 1 : -1];
 
 #define MALLOC_SYSTEM_ID 0xA3A3
 

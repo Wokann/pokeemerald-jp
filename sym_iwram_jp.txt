@@ -2,10 +2,9 @@ src/main.o(.bss.sUnusedVar);
 
 /* link module (asm/link.s, converted part) */
 . += 0x2;
-sHeapStart = .;
+src/malloc.o(.bss.sHeapStart);
+src/malloc.o(.bss.sHeapSize);
 . += 0x4;
-sHeapSize = .;
-. += 0x8;
 src/dma3_manager.o(.bss.sDma3Requests);
 src/dma3_manager.o(.bss.sDma3ManagerLocked);
 src/dma3_manager.o(.bss.sDma3RequestCursor);
