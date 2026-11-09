@@ -305,12 +305,15 @@ struct DodrioGame
     /*0x3308*/ struct DodrioGame_ScoreResults scoreResults[MAX_RFU_PLAYERS];
 }; // size = 0x3330
 
-// JP links these to fixed EWRAM/IWRAM addresses (see sym_ewram_jp.txt /
-// sym_iwram_jp.txt); the names avoid clashing with berry_crush's sGame.
-extern EWRAM_DATA struct DodrioGame *sDodrioGame;
-extern bool32 sDodrioExitingGame;
-#define sGame sDodrioGame
-#define sExitingGame sDodrioExitingGame
+static struct DodrioGame *sGame __attribute__((section(".bss.sGame"), aligned(4), used)) = NULL;
+static u16 *sDodrioSpriteIds[MAX_RFU_PLAYERS] __attribute__((section(".bss.sDodrioSpriteIds"), aligned(4), used)) = {NULL};
+static u16 *sCloudSpriteIds[NUM_CLOUDS] __attribute__((section(".bss.sCloudSpriteIds"), aligned(4), used)) = {NULL};
+static u16 *sBerrySpriteIds[NUM_BERRY_COLUMNS] __attribute__((section(".bss.sBerrySpriteIds"), aligned(4), used)) = {NULL};
+static u16 *sBerryIconSpriteIds[NUM_BERRY_TYPES] __attribute__((section(".bss.sBerryIconSpriteIds"), aligned(4), used)) = {NULL};
+static struct StatusBar *sStatusBar __attribute__((section(".bss.sStatusBar"), aligned(4), used)) = NULL;
+static struct DodrioGame_Gfx *sGfx __attribute__((section(".bss.sGfx"), aligned(4), used)) = NULL;
+static bool32 sExitingGame __attribute__((section(".bss.sExitingGame"), aligned(4), used)) = 0;
+
 
 extern void InitDodrioGame(struct DodrioGame *);
 extern void Task_StartDodrioGame(u8 taskId);
@@ -403,15 +406,9 @@ static const u32 sCloud_Gfx[];
 static const struct SpritePalette sCloudPalette;
 static const struct SpriteTemplate sCloudSpriteTemplate;
 static const s16 sCloudStartCoords[NUM_CLOUDS][2];
-extern EWRAM_DATA u16 *sBerrySpriteIds[NUM_BERRY_COLUMNS];
-extern EWRAM_DATA u16 *sBerryIconSpriteIds[NUM_BERRY_TYPES];
-extern EWRAM_DATA u16 *sCloudSpriteIds[NUM_CLOUDS];
-extern EWRAM_DATA struct DodrioGame_Gfx *sGfx;
 static const struct OamData sOamData_Dodrio;
 static const union AnimCmd *const sAnims_Dodrio[];
 extern const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
-extern EWRAM_DATA u16 *sDodrioSpriteIds[MAX_RFU_PLAYERS];
-extern EWRAM_DATA struct StatusBar *sStatusBar;
 extern void sub_08028268(struct Sprite *sprite); // DoDodrioMissedAnim
 extern void sub_080282D8(struct Sprite *sprite); // DoDodrioIntroAnim
 static const struct WindowTemplate sWindowTemplates_Records;
