@@ -295152,7 +295152,7 @@
         {
           "path": "src/safari_zone.c",
           "selector": "file",
-          "sha256": "f0ff1bb894e7f22afe132436e25d5f9a95251c6729afe0c8ddcdb37cec80070a"
+          "sha256": "17b588f73db9d39e14fb96b766862d2fb636fc54ee243d8307ccd03bf02acc05"
         },
         {
           "path": "src/scrcmd.c",
@@ -361205,7 +361205,7 @@
         {
           "path": "src/safari_zone.c",
           "selector": "file",
-          "sha256": "f0ff1bb894e7f22afe132436e25d5f9a95251c6729afe0c8ddcdb37cec80070a"
+          "sha256": "17b588f73db9d39e14fb96b766862d2fb636fc54ee243d8307ccd03bf02acc05"
         },
         {
           "path": "src/scrcmd.c",

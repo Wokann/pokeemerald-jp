@@ -28,11 +28,11 @@ extern const u8 SafariZone_EventScript_RetirePrompt[];
 extern const u8 SafariZone_EventScript_OutOfBallsMidBattle[];
 extern const u8 SafariZone_EventScript_OutOfBalls[];
 
-extern u8 gNumSafariBalls;
-extern u16 sSafariZoneStepCounter;
-extern u8 sSafariZoneCaughtMons;
-extern u8 sSafariZonePkblkUses;
-extern struct PokeblockFeeder sPokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
+u8 gNumSafariBalls __attribute__((section(".bss.gNumSafariBalls"), aligned(1), used)) = 0;
+static u16 sSafariZoneStepCounter __attribute__((section(".bss.sSafariZoneStepCounter"), aligned(2), used)) = 0;
+static u8 sSafariZoneCaughtMons __attribute__((section(".bss.sSafariZoneCaughtMons"), aligned(1), used)) = 0;
+static u8 sSafariZonePkblkUses __attribute__((section(".bss.sSafariZonePkblkUses"), aligned(1), used)) = 0;
+static struct PokeblockFeeder sPokeblockFeeders[NUM_POKEBLOCK_FEEDERS] __attribute__((section(".bss.sPokeblockFeeders"), aligned(4), used)) = {0};
 
 // JP asm name for the still-asm tv.s helper; US name: TryPutSafariFanClubOnAir.
 void sub_080EEF6C(u8 monsCaught, u8 pokeblocksUsed);
