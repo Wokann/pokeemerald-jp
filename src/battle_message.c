@@ -5997,7 +5997,7 @@ __attribute__((naked, section(".text.battle_message_tail2"))) void sub_0814FA04(
         "	cmp r1, #0\n\t"
         "	beq _0814FB40\n\t"
         "	ldr r4, _0814FB3C\n\t"
-        "	bl GetBattleSceneInRecordedBattle\n\t"
+        "	bl GetTextSpeedInRecordedBattle\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	adds r0, r0, r4\n\t"

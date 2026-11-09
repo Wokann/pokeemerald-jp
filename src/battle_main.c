@@ -57,8 +57,6 @@
 extern struct MusicPlayerInfo gMPlayInfo_SE1;
 extern struct MusicPlayerInfo gMPlayInfo_SE2;
 extern const struct ScanlineEffectParams sIntroScanlineParams16Bit;
-extern void sub_08185CDC(void); // JP recorded-battle helper (US: RecordedBattle_ClearFrontierPassFlag)
-extern void sub_08184D04(void); // JP recorded-battle helper (US: RecordedBattle_SetTrainerInfo)
 extern void sub_0814FA04(const u8 *text, u8 windowId); // JP BattlePutTextOnWindow equivalent
 extern void TryGetStatusString(const u8 *text); // JP text-expand helper (US: BattleStringExpandPlaceholdersToDisplayedString)
 extern const struct BgTemplate gBattleBgTemplates[];
@@ -524,7 +522,7 @@ void CB2_InitBattle(void)
     AllocateBattleResources();
     AllocateBattleSpritesData();
     AllocateMonSpritesGfx();
-    sub_08185CDC();
+    RecordedBattle_ClearFrontierPassFlag();
 
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
@@ -878,7 +876,7 @@ static void CB2_HandleStartBattle(void)
         break;
     case 15:
         InitBattleControllers();
-        sub_08184D04();
+        RecordedBattle_SetTrainerInfo();
         gBattleCommunication[SPRITES_INIT_STATE1] = 0;
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -1132,7 +1130,7 @@ static void CB2_HandleStartMultiPartnerBattle(void)
         break;
     case 13:
         InitBattleControllers();
-        sub_08184D04();
+        RecordedBattle_SetTrainerInfo();
         gBattleCommunication[SPRITES_INIT_STATE1] = 0;
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -1433,7 +1431,7 @@ static void CB2_HandleStartMultiBattle(void)
         break;
     case 7:
         InitBattleControllers();
-        sub_08184D04();
+        RecordedBattle_SetTrainerInfo();
         gBattleCommunication[SPRITES_INIT_STATE1] = 0;
         gBattleCommunication[SPRITES_INIT_STATE2] = 0;
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -1801,7 +1799,7 @@ static void EndLinkBattleInSteps(void)
         {
             u8 battlerCount;
 
-            gMain.anyLinkBattlerHasFrontierPass = GetRecordedBattleFrontierFacility();
+            gMain.anyLinkBattlerHasFrontierPass = RecordedBattle_GetFrontierPassFlag();
 
             if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
                 battlerCount = 4;
@@ -4181,7 +4179,7 @@ __attribute__((naked)) void HandleEndTurn_FinishBattle(void)
         "	beq _0803DA12\n\t"
         "	bl sub_080EECA4\n\t"
         "_0803DA12:\n\t"
-        "	bl sub_0818619C\n\t"
+        "	bl RecordedBattle_SetPlaybackFinished\n\t"
         "	movs r0, #3\n\t"
         "	bl BeginFastPaletteFade\n\t"
         "	movs r0, #5\n\t"
@@ -5610,7 +5608,7 @@ __attribute__((naked)) void BattleStartClearSetData(void)
         "	ands r1, r0\n\t"
         "	cmp r1, #0\n\t"
         "	bne _08039CF2\n\t"
-        "	bl GetRecordedBattleRecordMixFriendClass\n\t"
+        "	bl GetBattleSceneInRecordedBattle\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08039CF2\n\t"
@@ -10030,7 +10028,7 @@ __attribute__((naked)) void HandleTurnActionSelectionState(void)
         "_0803C2C4: .4byte gChosenActionByBattler\n\t"
         "_0803C2C8: .4byte gActiveBattler\n\t"
         "_0803C2CC: .4byte gRngValue\n\t"
-        "_0803C2D0: .4byte gUnknown_203B9FC\n\t"
+        "_0803C2D0: .4byte gBattlePalaceMoveSelectionRngValue\n\t"
         "_0803C2D4:\n\t"
         "	ldr r0, _0803C304\n\t"
         "	ldrb r0, [r0]\n\t"
@@ -10260,7 +10258,7 @@ __attribute__((naked)) void HandleTurnActionSelectionState(void)
         "	b _0803C9B4\n\t"
         "_0803C4CE:\n\t"
         "	movs r0, #2\n\t"
-        "	bl sub_08185D94\n\t"
+        "	bl RecordedBattle_CheckMovesetChanges\n\t"
         "	ldr r4, _0803C504\n\t"
         "	ldr r6, _0803C508\n\t"
         "	ldrb r3, [r6]\n\t"
@@ -10822,7 +10820,7 @@ __attribute__((naked)) void HandleTurnActionSelectionState(void)
         "	cmp r0, r1\n\t"
         "	bne _0803C9B4\n\t"
         "	movs r0, #1\n\t"
-        "	bl sub_08185D94\n\t"
+        "	bl RecordedBattle_CheckMovesetChanges\n\t"
         "	ldr r1, _0803C9E8\n\t"
         "	ldr r0, _0803C9EC\n\t"
         "	str r0, [r1]\n\t"

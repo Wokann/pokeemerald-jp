@@ -1,7 +1,53 @@
 #include "global.h"
 #include "recorded_battle.h"
+#include "main.h"
+#include "battle.h"
+#include "pokemon.h"
+#include "link.h"
+#define BATTLER_RECORD_SIZE 664
+struct PlayerInfo
+{
+    u32 trainerId;
+    u8 name[PLAYER_NAME_LENGTH + 1];
+    u8 gender;
+    u16 battler;
+    u16 language;
+};
 
-__attribute__((naked)) void sub_08184C50(void)
+// JP has no separate record-mix friend or apprentice language state.
+u32 gRecordedBattleRngSeed __attribute__((section(".bss.gRecordedBattleRngSeed"), aligned(4), used)) = 0;
+u32 gBattlePalaceMoveSelectionRngValue __attribute__((section(".bss.gBattlePalaceMoveSelectionRngValue"), aligned(4), used)) = 0;
+static u8 sBattleRecords[MAX_BATTLERS_COUNT][BATTLER_RECORD_SIZE] __attribute__((section(".bss.sBattleRecords"), aligned(1), used)) = {0};
+static u16 sBattlerRecordSizes[MAX_BATTLERS_COUNT] __attribute__((section(".bss.sBattlerRecordSizes"), aligned(2), used)) = {0};
+static u16 sBattlerPrevRecordSizes[MAX_BATTLERS_COUNT] __attribute__((section(".bss.sBattlerPrevRecordSizes"), aligned(2), used)) = {0};
+static u16 sBattlerSavedRecordSizes[MAX_BATTLERS_COUNT] __attribute__((section(".bss.sBattlerSavedRecordSizes"), aligned(2), used)) = {0};
+static u8 sRecordMode __attribute__((section(".bss.sRecordMode"), aligned(1), used)) = 0;
+static u8 sLvlMode __attribute__((section(".bss.sLvlMode"), aligned(1), used)) = 0;
+static u8 sFrontierFacility __attribute__((section(".bss.sFrontierFacility"), aligned(1), used)) = 0;
+static u8 sFrontierBrainSymbol __attribute__((section(".bss.sFrontierBrainSymbol"), aligned(1), used)) = 0;
+static MainCallback sCallback2_AfterRecordedBattle __attribute__((section(".bss.sCallback2_AfterRecordedBattle"), aligned(4), used)) = NULL;
+u8 gRecordedBattleMultiplayerId __attribute__((section(".bss.gRecordedBattleMultiplayerId"), aligned(1), used)) = 0;
+static u8 sFrontierPassFlag __attribute__((section(".bss.sFrontierPassFlag"), aligned(1), used)) = 0;
+static u8 sBattleScene __attribute__((section(".bss.sBattleScene"), aligned(1), used)) = 0;
+static u8 sTextSpeed __attribute__((section(".bss.sTextSpeed"), aligned(1), used)) = 0;
+static u32 sBattleFlags __attribute__((section(".bss.sBattleFlags"), aligned(4), used)) = 0;
+static u32 sAI_Scripts __attribute__((section(".bss.sAI_Scripts"), aligned(4), used)) = 0;
+static struct Pokemon sSavedPlayerParty[PARTY_SIZE] __attribute__((section(".bss.sSavedPlayerParty"), aligned(4), used)) = {0};
+static struct Pokemon sSavedOpponentParty[PARTY_SIZE] __attribute__((section(".bss.sSavedOpponentParty"), aligned(4), used)) = {0};
+static u16 sPlayerMonMoves[MAX_BATTLERS_COUNT / 2][MAX_MON_MOVES] __attribute__((section(".bss.sPlayerMonMoves"), aligned(2), used)) = {0};
+static struct PlayerInfo sPlayers[MAX_LINK_PLAYERS] __attribute__((section(".bss.sPlayers"), aligned(4), used)) = {0};
+static bool8 sIsPlaybackFinished __attribute__((section(".bss.sIsPlaybackFinished"), aligned(1), used)) = 0;
+static u8 sRecordMixFriendName[PLAYER_NAME_LENGTH + 1] __attribute__((section(".bss.sRecordMixFriendName"), aligned(1), used)) = {0};
+static u8 sRecordMixFriendClass __attribute__((section(".bss.sRecordMixFriendClass"), aligned(1), used)) = 0;
+static u8 sApprenticeId __attribute__((section(".bss.sApprenticeId"), aligned(1), used)) = 0;
+static u16 sEasyChatSpeech[EASY_CHAT_BATTLE_WORDS_COUNT] __attribute__((section(".bss.sEasyChatSpeech"), aligned(2), used)) = {0};
+static u8 sBattleOutcome __attribute__((section(".bss.sBattleOutcome"), aligned(1), used)) = 0;
+STATIC_ASSERT(sizeof(struct PlayerInfo) == 20, RecordedPlayerInfoJpSize);
+STATIC_ASSERT(sizeof(sBattleRecords) == 2656, RecordedBattleRecordsJpSize);
+STATIC_ASSERT(sizeof(sSavedPlayerParty) == 600, RecordedSavedPlayerPartyJpSize);
+STATIC_ASSERT(sizeof(sSavedOpponentParty) == 600, RecordedSavedOpponentPartyJpSize);
+
+__attribute__((naked)) void RecordedBattle_Init(u8 mode)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -79,21 +125,21 @@ __attribute__((naked)) void sub_08184C50(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08184CDC: .4byte sApprenticeId\n\t"
-        "_08184CE0: .4byte gUnknown_203C99C\n\t"
+        "_08184CDC: .4byte sRecordMode\n\t"
+        "_08184CE0: .4byte sIsPlaybackFinished\n\t"
         "_08184CE4: .4byte sAI_Scripts\n\t"
-        "_08184CE8: .4byte gUnknown_203C460\n\t"
-        "_08184CEC: .4byte gUnknown_203BA00\n\t"
-        "_08184CF0: .4byte gUnknown_203C468\n\t"
-        "_08184CF4: .4byte gUnknown_203C470\n\t"
+        "_08184CE8: .4byte sBattlerRecordSizes\n\t"
+        "_08184CEC: .4byte sBattleRecords\n\t"
+        "_08184CF0: .4byte sBattlerPrevRecordSizes\n\t"
+        "_08184CF4: .4byte sBattlerSavedRecordSizes\n\t"
         "_08184CF8: .4byte gBattleTypeFlags\n\t"
-        "_08184CFC: .4byte gUnknown_203C484\n\t"
+        "_08184CFC: .4byte sBattleFlags\n\t"
         "_08184D00: .4byte gBattleResources\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_08184D04(void)
+__attribute__((naked)) void RecordedBattle_SetTrainerInfo(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -115,10 +161,10 @@ __attribute__((naked)) void sub_08184D04(void)
         "	strb r0, [r4]\n\t"
         "	b _08184D50\n\t"
         "	.align 2, 0\n\t"
-        "_08184D2C: .4byte sApprenticeId\n\t"
+        "_08184D2C: .4byte sRecordMode\n\t"
         "_08184D30: .4byte gRecordedBattleRngSeed\n\t"
         "_08184D34: .4byte gRngValue\n\t"
-        "_08184D38: .4byte sApprenticeLanguage\n\t"
+        "_08184D38: .4byte sFrontierFacility\n\t"
         "_08184D3C: .4byte 0x000040CF\n\t"
         "_08184D40: .4byte sFrontierBrainSymbol\n\t"
         "_08184D44:\n\t"
@@ -184,7 +230,7 @@ __attribute__((naked)) void sub_08184D04(void)
         "_08184DB8: .4byte gRecordedBattleRngSeed\n\t"
         "_08184DBC: .4byte gBattleTypeFlags\n\t"
         "_08184DC0: .4byte gRecordedBattleMultiplayerId\n\t"
-        "_08184DC4: .4byte gUnknown_203C94C\n\t"
+        "_08184DC4: .4byte sPlayers\n\t"
         "_08184DC8: .4byte gLinkPlayers\n\t"
         "_08184DCC:\n\t"
         "	ldr r3, _08184E10\n\t"
@@ -223,7 +269,7 @@ __attribute__((naked)) void sub_08184D04(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08184E10: .4byte gUnknown_203C94C\n\t"
+        "_08184E10: .4byte sPlayers\n\t"
         "_08184E14: .4byte gSaveBlock2Ptr\n\t"
         "_08184E18: .4byte gGameLanguage\n\t"
         ".syntax divided\n\t"
@@ -265,10 +311,10 @@ __attribute__((naked)) void RecordedBattle_SetBattlerAction(u8 battler, u8 actio
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08184E58: .4byte gUnknown_203C460\n\t"
+        "_08184E58: .4byte sBattlerRecordSizes\n\t"
         "_08184E5C: .4byte 0x00000297\n\t"
-        "_08184E60: .4byte sApprenticeId\n\t"
-        "_08184E64: .4byte gUnknown_203BA00\n\t"
+        "_08184E60: .4byte sRecordMode\n\t"
+        "_08184E64: .4byte sBattleRecords\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -314,8 +360,8 @@ __attribute__((naked)) void RecordedBattle_ClearBattlerAction(u8 battler, u8 byt
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08184EAC: .4byte gUnknown_203C460\n\t"
-        "_08184EB0: .4byte gUnknown_203BA00\n\t"
+        "_08184EAC: .4byte sBattlerRecordSizes\n\t"
+        "_08184EB0: .4byte sBattleRecords\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -363,9 +409,9 @@ __attribute__((naked)) u8 RecordedBattle_GetBattlerAction(u8 battler)
         "	movs r0, #0xff\n\t"
         "	b _08184F26\n\t"
         "	.align 2, 0\n\t"
-        "_08184F04: .4byte gUnknown_203C460\n\t"
+        "_08184F04: .4byte sBattlerRecordSizes\n\t"
         "_08184F08: .4byte 0x00000297\n\t"
-        "_08184F0C: .4byte gUnknown_203BA00\n\t"
+        "_08184F0C: .4byte sBattleRecords\n\t"
         "_08184F10: .4byte gSpecialVar_Result\n\t"
         "_08184F14: .4byte gBattleOutcome\n\t"
         "_08184F18: .4byte CB2_QuitRecordedBattle + 1\n\t"
@@ -385,22 +431,22 @@ __attribute__((naked)) u8 RecordedBattle_GetBattlerAction(u8 battler)
     );
 }
 
-__attribute__((naked)) u8 GetRecordedBattleApprenticeId()
+__attribute__((naked)) u8 GetRecordedBattleMode(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetRecordedBattleApprenticeId\n\t"
+        "	ldr	r0, .LGetRecordedBattleMode\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetRecordedBattleApprenticeIdPad:\n\t"
+        ".LGetRecordedBattleModePad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetRecordedBattleApprenticeId:\n\t"
-        "	.word	sApprenticeId\n\t"
+        ".LGetRecordedBattleMode:\n\t"
+        "	.word	sRecordMode\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_08184F3C(void)
+__attribute__((naked)) u8 RecordedBattle_BufferNewBattlerData(u8 *dst)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -505,14 +551,14 @@ __attribute__((naked)) void sub_08184F3C(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08184FFC: .4byte gUnknown_203C460\n\t"
-        "_08185000: .4byte gUnknown_203C468\n\t"
-        "_08185004: .4byte gUnknown_203BA00\n\t"
+        "_08184FFC: .4byte sBattlerRecordSizes\n\t"
+        "_08185000: .4byte sBattlerPrevRecordSizes\n\t"
+        "_08185004: .4byte sBattleRecords\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_08185008(void)
+__attribute__((naked)) void RecordedBattle_RecordAllBattlerData(u8 *src)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -565,13 +611,13 @@ __attribute__((naked)) void sub_08185008(void)
         "	adds r0, r7, #0\n\t"
         "	mov r1, sp\n\t"
         "	adds r2, r4, #0\n\t"
-        "	bl sub_081850D8\n\t"
+        "	bl GetNextRecordedDataByte\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r6, r0, #0x18\n\t"
         "	adds r0, r7, #0\n\t"
         "	mov r1, sp\n\t"
         "	adds r2, r4, #0\n\t"
-        "	bl sub_081850D8\n\t"
+        "	bl GetNextRecordedDataByte\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r2, r0, #0x18\n\t"
         "	cmp r2, #0\n\t"
@@ -589,7 +635,7 @@ __attribute__((naked)) void sub_08185008(void)
         "	mov r1, sp\n\t"
         "	mov r2, r8\n\t"
         "	str r3, [sp, #4]\n\t"
-        "	bl sub_081850D8\n\t"
+        "	bl GetNextRecordedDataByte\n\t"
         "	ldrh r1, [r4]\n\t"
         "	adds r2, r1, #1\n\t"
         "	strh r2, [r4]\n\t"
@@ -616,13 +662,13 @@ __attribute__((naked)) void sub_08185008(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081850CC: .4byte gBattleTypeFlags\n\t"
-        "_081850D0: .4byte gUnknown_203BA00\n\t"
-        "_081850D4: .4byte gUnknown_203C470\n\t"
+        "_081850D0: .4byte sBattleRecords\n\t"
+        "_081850D4: .4byte sBattlerSavedRecordSizes\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_081850D8(void)
+__attribute__((naked)) u8 GetNextRecordedDataByte(u8 *data, u8 *idx, u8 *size)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -872,14 +918,14 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "	str r1, [r3]\n\t"
         "	b _0818533E\n\t"
         "	.align 2, 0\n\t"
-        "_08185290: .4byte gUnknown_203C48C\n\t"
-        "_08185294: .4byte gUnknown_203C6E4\n\t"
+        "_08185290: .4byte sSavedPlayerParty\n\t"
+        "_08185294: .4byte sSavedOpponentParty\n\t"
         "_08185298: .4byte gSaveBlock2Ptr\n\t"
-        "_0818529C: .4byte gUnknown_203C94C\n\t"
+        "_0818529C: .4byte sPlayers\n\t"
         "_081852A0: .4byte 0x000004E4\n\t"
         "_081852A4: .4byte 0x000004D4\n\t"
         "_081852A8: .4byte gRecordedBattleRngSeed\n\t"
-        "_081852AC: .4byte gUnknown_203C484\n\t"
+        "_081852AC: .4byte sBattleFlags\n\t"
         "_081852B0:\n\t"
         "	movs r0, #0x40\n\t"
         "	ands r2, r0\n\t"
@@ -895,7 +941,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "	beq _081852DA\n\t"
         "	b _0818533E\n\t"
         "	.align 2, 0\n\t"
-        "_081852CC: .4byte gUnknown_203C94C\n\t"
+        "_081852CC: .4byte sPlayers\n\t"
         "_081852D0:\n\t"
         "	cmp r0, #2\n\t"
         "	beq _081852DA\n\t"
@@ -920,7 +966,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "	b _08185320\n\t"
         "	.align 2, 0\n\t"
         "_081852F8: .4byte gRecordedBattleMultiplayerId\n\t"
-        "_081852FC: .4byte gUnknown_203C94C\n\t"
+        "_081852FC: .4byte sPlayers\n\t"
         "_08185300: .4byte 0x000004EC\n\t"
         "_08185304:\n\t"
         "	ldr r0, _0818532C\n\t"
@@ -946,7 +992,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "	b _0818533E\n\t"
         "	.align 2, 0\n\t"
         "_0818532C: .4byte gRecordedBattleMultiplayerId\n\t"
-        "_08185330: .4byte gUnknown_203C94C\n\t"
+        "_08185330: .4byte sPlayers\n\t"
         "_08185334: .4byte 0x000004EC\n\t"
         "_08185338:\n\t"
         "	ldr r3, _0818546C\n\t"
@@ -1116,7 +1162,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "_08185484: .4byte gRecordedBattleMultiplayerId\n\t"
         "_08185488: .4byte 0x00000CA9\n\t"
         "_0818548C: .4byte 0x000004FC\n\t"
-        "_08185490: .4byte sApprenticeLanguage\n\t"
+        "_08185490: .4byte sFrontierFacility\n\t"
         "_08185494: .4byte 0x000004FD\n\t"
         "_08185498: .4byte sFrontierBrainSymbol\n\t"
         "_0818549C: .4byte 0x000004FE\n\t"
@@ -1126,7 +1172,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "_081854AC: .4byte 0x0000073C\n\t"
         "_081854B0: .4byte 0x00000739\n\t"
         "_081854B4: .4byte 0x0000050C\n\t"
-        "_081854B8: .4byte gUnknown_203C9B4\n\t"
+        "_081854B8: .4byte sBattleOutcome\n\t"
         "_081854BC: .4byte 0x0000050E\n\t"
         "_081854C0:\n\t"
         "	movs r6, #0\n\t"
@@ -1248,7 +1294,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "_081855A8: .4byte 0x0000073C\n\t"
         "_081855AC: .4byte 0x00000739\n\t"
         "_081855B0: .4byte 0x0000050C\n\t"
-        "_081855B4: .4byte gUnknown_203C9B4\n\t"
+        "_081855B4: .4byte sBattleOutcome\n\t"
         "_081855B8: .4byte 0x0000050E\n\t"
         "_081855BC:\n\t"
         "	movs r6, #0\n\t"
@@ -1536,7 +1582,7 @@ __attribute__((naked)) bool32 MoveRecordedBattleToSaveData()
         "_081857FC: .4byte 0xFFFFFE70\n\t"
         "_08185800: .4byte 0x0000050D\n\t"
         "_08185804: .4byte 0x00000297\n\t"
-        "_08185808: .4byte gUnknown_203BA00\n\t"
+        "_08185808: .4byte sBattleRecords\n\t"
         "_0818580C: .4byte 0x0000051C\n\t"
         ".syntax divided\n\t"
     );
@@ -1639,14 +1685,14 @@ __attribute__((naked)) void CB2_RecordedBattleEnd(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_081858B4: .4byte gSaveBlock2Ptr\n\t"
-        "_081858B8: .4byte gUnknown_203C479\n\t"
+        "_081858B8: .4byte sLvlMode\n\t"
         "_081858BC: .4byte 0x00000CA9\n\t"
         "_081858C0: .4byte gBattleOutcome\n\t"
         "_081858C4: .4byte gBattleTypeFlags\n\t"
         "_081858C8: .4byte gTrainerBattleOpponent_A\n\t"
         "_081858CC: .4byte gTrainerBattleOpponent_B\n\t"
         "_081858D0: .4byte gPartnerTrainerId\n\t"
-        "_081858D4: .4byte gUnknown_203C47C\n\t"
+        "_081858D4: .4byte sCallback2_AfterRecordedBattle\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1953,23 +1999,23 @@ __attribute__((naked)) void SetVariablesForRecordedBattle(void)
         "_08185B28: .4byte gRecordedBattleMultiplayerId\n\t"
         "_08185B2C: .4byte gSaveBlock2Ptr\n\t"
         "_08185B30: .4byte 0x00000CA9\n\t"
-        "_08185B34: .4byte gUnknown_203C479\n\t"
+        "_08185B34: .4byte sLvlMode\n\t"
         "_08185B38: .4byte 0x000004FD\n\t"
-        "_08185B3C: .4byte sApprenticeLanguage\n\t"
+        "_08185B3C: .4byte sFrontierFacility\n\t"
         "_08185B40: .4byte sFrontierBrainSymbol\n\t"
-        "_08185B44: .4byte sRecordMixFriendClass\n\t"
-        "_08185B48: .4byte sBattleScene\n\t"
+        "_08185B44: .4byte sBattleScene\n\t"
+        "_08185B48: .4byte sTextSpeed\n\t"
         "_08185B4C: .4byte sAI_Scripts\n\t"
-        "_08185B50: .4byte gUnknown_203C99D\n\t"
+        "_08185B50: .4byte sRecordMixFriendName\n\t"
         "_08185B54: .4byte 0x00000504\n\t"
         "_08185B58: .4byte 0x0000050C\n\t"
-        "_08185B5C: .4byte sRecordMixFriendLanguage\n\t"
-        "_08185B60: .4byte sTextSpeed\n\t"
+        "_08185B5C: .4byte sRecordMixFriendClass\n\t"
+        "_08185B60: .4byte sApprenticeId\n\t"
         "_08185B64: .4byte 0x0000050E\n\t"
         "_08185B68: .4byte sEasyChatSpeech\n\t"
         "_08185B6C: .4byte 0x000004FC\n\t"
         "_08185B70: .4byte 0x00000297\n\t"
-        "_08185B74: .4byte gUnknown_203BA00\n\t"
+        "_08185B74: .4byte sBattleRecords\n\t"
         "_08185B78: .4byte 0x0000051C\n\t"
         ".syntax divided\n\t"
     );
@@ -2018,7 +2064,7 @@ __attribute__((naked)) void PlayRecordedBattle(void (*CB2_After)(void))
         "	.align 2, 0\n\t"
         "_08185BD4: .4byte Task_StartAfterCountdown + 1\n\t"
         "_08185BD8: .4byte gTasks\n\t"
-        "_08185BDC: .4byte gUnknown_203C47C\n\t"
+        "_08185BDC: .4byte sCallback2_AfterRecordedBattle\n\t"
         "_08185BE0: .4byte CB2_RecordedBattle + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2039,17 +2085,17 @@ __attribute__((naked)) void CB2_RecordedBattle(void)
     );
 }
 
-__attribute__((naked)) u8 GetRecordedBattleApprenticeLanguage()
+__attribute__((naked)) u8 GetRecordedBattleFrontierFacility(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetRecordedBattleApprenticeLanguage\n\t"
+        "	ldr	r0, .LGetRecordedBattleFrontierFacility\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetRecordedBattleApprenticeLanguagePad:\n\t"
+        ".LGetRecordedBattleFrontierFacilityPad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetRecordedBattleApprenticeLanguage:\n\t"
-        "	.word	sApprenticeLanguage\n\t"
+        ".LGetRecordedBattleFrontierFacility:\n\t"
+        "	.word	sFrontierFacility\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2099,9 +2145,9 @@ __attribute__((naked)) void RecordedBattle_RestoreSavedParties(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08185C44: .4byte gUnknown_203C48C\n\t"
+        "_08185C44: .4byte sSavedPlayerParty\n\t"
         "_08185C48: .4byte gPlayerParty\n\t"
-        "_08185C4C: .4byte gUnknown_203C6E4\n\t"
+        "_08185C4C: .4byte sSavedOpponentParty\n\t"
         "_08185C50: .4byte gEnemyParty\n\t"
         ".syntax divided\n\t"
     );
@@ -2138,9 +2184,9 @@ __attribute__((naked)) void RecordedBattle_SaveParties()
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08185C88: .4byte gPlayerParty\n\t"
-        "_08185C8C: .4byte gUnknown_203C48C\n\t"
+        "_08185C8C: .4byte sSavedPlayerParty\n\t"
         "_08185C90: .4byte gEnemyParty\n\t"
-        "_08185C94: .4byte gUnknown_203C6E4\n\t"
+        "_08185C94: .4byte sSavedOpponentParty\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2190,7 +2236,7 @@ __attribute__((naked)) u8 GetActiveBattlerLinkPlayerGender()
     );
 }
 
-__attribute__((naked)) void sub_08185CDC(void)
+__attribute__((naked)) void RecordedBattle_ClearFrontierPassFlag(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2199,12 +2245,12 @@ __attribute__((naked)) void sub_08185CDC(void)
         "	strb r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_08185CE4: .4byte sFrontierFacility\n\t"
+        "_08185CE4: .4byte sFrontierPassFlag\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_08185CE8(void)
+__attribute__((naked)) void RecordedBattle_SetFrontierPassFlagFromHword(u16 flags)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2221,52 +2267,52 @@ __attribute__((naked)) void sub_08185CE8(void)
         "	strb r0, [r2]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_08185D00: .4byte sFrontierFacility\n\t"
+        "_08185D00: .4byte sFrontierPassFlag\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) u8 GetRecordedBattleFrontierFacility()
+__attribute__((naked)) u8 RecordedBattle_GetFrontierPassFlag(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetRecordedBattleFrontierFacility\n\t"
+        "	ldr	r0, .LRecordedBattle_GetFrontierPassFlag\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetRecordedBattleFrontierFacilityPad:\n\t"
+        ".LRecordedBattle_GetFrontierPassFlagPad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetRecordedBattleFrontierFacility:\n\t"
-        "	.word	sFrontierFacility\n\t"
+        ".LRecordedBattle_GetFrontierPassFlag:\n\t"
+        "	.word	sFrontierPassFlag\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) u8 GetRecordedBattleRecordMixFriendClass()
+__attribute__((naked)) u8 GetBattleSceneInRecordedBattle(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetRecordedBattleRecordMixFriendClass\n\t"
+        "	ldr	r0, .LGetBattleSceneInRecordedBattle\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetRecordedBattleRecordMixFriendClassPad:\n\t"
+        ".LGetBattleSceneInRecordedBattlePad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetRecordedBattleRecordMixFriendClass:\n\t"
-        "	.word	sRecordMixFriendClass\n\t"
-        ".syntax divided\n\t"
-    );
-}
-
-__attribute__((naked)) u8 GetBattleSceneInRecordedBattle()
-{
-    __asm__(".syntax unified\n\t"
-        ".code 16\n\t"
-        "	ldr	r0, .LGetBattleScene\n\t"
-        "	ldrb	r0, [r0]\n\t"
-        "	bx	lr\n\t"
-        ".LGetBattleScenePad:\n\t"
-        "	.align	2, 0\n\t"
-        ".LGetBattleScene:\n\t"
+        ".LGetBattleSceneInRecordedBattle:\n\t"
         "	.word	sBattleScene\n\t"
+        ".syntax divided\n\t"
+    );
+}
+
+__attribute__((naked)) u8 GetTextSpeedInRecordedBattle(void)
+{
+    __asm__(".syntax unified\n\t"
+        ".code 16\n\t"
+        "	ldr	r0, .LGetTextSpeedInRecordedBattle\n\t"
+        "	ldrb	r0, [r0]\n\t"
+        "	bx	lr\n\t"
+        ".LGetTextSpeedInRecordedBattlePad:\n\t"
+        "	.align	2, 0\n\t"
+        ".LGetTextSpeedInRecordedBattle:\n\t"
+        "	.word	sTextSpeed\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2320,15 +2366,15 @@ __attribute__((naked)) void RecordedBattle_CopyBattlerMoves()
         "	.align 2, 0\n\t"
         "_08185D7C: .4byte gActiveBattler\n\t"
         "_08185D80: .4byte gBattleTypeFlags\n\t"
-        "_08185D84: .4byte gHeap + 0x2\n\t"
-        "_08185D88: .4byte sApprenticeId\n\t"
-        "_08185D8C: .4byte gUnknown_203C93C\n\t"
+        "_08185D84: .4byte 0x02000002\n\t"
+        "_08185D88: .4byte sRecordMode\n\t"
+        "_08185D8C: .4byte sPlayerMonMoves\n\t"
         "_08185D90: .4byte gBattleMons + 12\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_08185D94(void)
+__attribute__((naked)) void RecordedBattle_CheckMovesetChanges(u8 mode)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2354,7 +2400,7 @@ __attribute__((naked)) void sub_08185D94(void)
         "	b _0818614A\n\t"
         "	.align 2, 0\n\t"
         "_08185DBC: .4byte gBattleTypeFlags\n\t"
-        "_08185DC0: .4byte gHeap + 0x2\n\t"
+        "_08185DC0: .4byte 0x02000002\n\t"
         "_08185DC4:\n\t"
         "	mov r1, sl\n\t"
         "	lsls r4, r1, #0x18\n\t"
@@ -2437,7 +2483,7 @@ __attribute__((naked)) void sub_08185D94(void)
         "	bl RecordedBattle_SetBattlerAction\n\t"
         "	b _08185E70\n\t"
         "	.align 2, 0\n\t"
-        "_08185E60: .4byte gUnknown_203C93C\n\t"
+        "_08185E60: .4byte sPlayerMonMoves\n\t"
         "_08185E64: .4byte gBattleMons + 12\n\t"
         "_08185E68:\n\t"
         "	adds r1, #2\n\t"
@@ -2831,8 +2877,8 @@ __attribute__((naked)) void sub_08185D94(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08186164: .4byte gUnknown_203BA00\n\t"
-        "_08186168: .4byte gUnknown_203C460\n\t"
+        "_08186164: .4byte sBattleRecords\n\t"
+        "_08186168: .4byte sBattlerRecordSizes\n\t"
         "_0818616C: .4byte gBattleMons\n\t"
         "_08186170: .4byte gBattleMons + 36\n\t"
         "_08186174: .4byte gDisableStructs\n\t"
@@ -2861,7 +2907,7 @@ __attribute__((naked)) u32 GetAiScriptsInRecordedBattle()
     );
 }
 
-__attribute__((naked)) void sub_0818619C(void)
+__attribute__((naked)) void RecordedBattle_SetPlaybackFinished(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2870,12 +2916,12 @@ __attribute__((naked)) void sub_0818619C(void)
         "	strb r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_081861A4: .4byte gUnknown_203C99C\n\t"
+        "_081861A4: .4byte sIsPlaybackFinished\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_081861A8(void)
+__attribute__((naked)) bool8 RecordedBattle_CanStopPlayback(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2891,12 +2937,12 @@ __attribute__((naked)) void sub_081861A8(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_081861BC: .4byte gUnknown_203C99C\n\t"
+        "_081861BC: .4byte sIsPlaybackFinished\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_081861C0(void)
+__attribute__((naked)) void GetRecordedBattleRecordMixFriendName(u8 *dst)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2916,37 +2962,37 @@ __attribute__((naked)) void sub_081861C0(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081861DC: .4byte gUnknown_203C99D\n\t"
+        "_081861DC: .4byte sRecordMixFriendName\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) u8 GetRecordedBattleRecordMixFriendLanguage()
+__attribute__((naked)) u8 GetRecordedBattleRecordMixFriendClass(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetRecordedBattleRecordMixFriendLanguage\n\t"
+        "	ldr	r0, .LGetRecordedBattleRecordMixFriendClass\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetRecordedBattleRecordMixFriendLanguagePad:\n\t"
+        ".LGetRecordedBattleRecordMixFriendClassPad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetRecordedBattleRecordMixFriendLanguage:\n\t"
-        "	.word	sRecordMixFriendLanguage\n\t"
+        ".LGetRecordedBattleRecordMixFriendClass:\n\t"
+        "	.word	sRecordMixFriendClass\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) u8 GetTextSpeedInRecordedBattle()
+__attribute__((naked)) u8 GetRecordedBattleApprenticeId(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
-        "	ldr	r0, .LGetTextSpeedInRecordedBattle\n\t"
+        "	ldr	r0, .LGetRecordedBattleApprenticeId\n\t"
         "	ldrb	r0, [r0]\n\t"
         "	bx	lr\n\t"
-        ".LGetTextSpeedInRecordedBattlePad:\n\t"
+        ".LGetRecordedBattleApprenticeIdPad:\n\t"
         "	.align	2, 0\n\t"
-        ".LGetTextSpeedInRecordedBattle:\n\t"
-        "	.word	sTextSpeed\n\t"
+        ".LGetRecordedBattleApprenticeId:\n\t"
+        "	.word	sApprenticeId\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2961,7 +3007,7 @@ __attribute__((naked)) void RecordedBattle_SaveBattleOutcome()
         "	strb r1, [r0]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_08186204: .4byte gUnknown_203C9B4\n\t"
+        "_08186204: .4byte sBattleOutcome\n\t"
         "_08186208: .4byte gBattleOutcome\n\t"
         ".syntax divided\n\t"
     );
