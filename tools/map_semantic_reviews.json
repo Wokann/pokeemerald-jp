@@ -1405,7 +1405,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -4690,7 +4690,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/text_window.h",
@@ -13817,7 +13817,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -17025,7 +17025,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -20083,7 +20083,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -23301,7 +23301,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -25760,7 +25760,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -28644,7 +28644,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -31731,7 +31731,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -34619,7 +34619,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -34749,7 +34749,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -36886,7 +36886,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -39049,7 +39049,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -41375,7 +41375,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -43922,7 +43922,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -46779,7 +46779,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -49153,7 +49153,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -53564,7 +53564,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -61564,7 +61564,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -74187,7 +74187,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -89701,7 +89701,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -104780,7 +104780,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -116603,7 +116603,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -124737,7 +124737,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -132140,7 +132140,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -139708,7 +139708,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -146973,7 +146973,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -152132,7 +152132,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -161744,7 +161744,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -161919,7 +161919,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -171540,7 +171540,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -171730,7 +171730,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -181118,7 +181118,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -181318,7 +181318,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -184201,7 +184201,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "data/maps/PacifidlogTown_House4/connections.inc",
@@ -190166,7 +190166,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -190351,7 +190351,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -200432,7 +200432,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -200647,7 +200647,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -212467,7 +212467,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -212682,7 +212682,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -223582,7 +223582,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -223782,7 +223782,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -223792,7 +223792,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "src/trainer_see.c",
@@ -234454,7 +234454,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -234669,7 +234669,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -234679,7 +234679,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "src/trainer_see.c",
@@ -246860,7 +246860,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -247030,7 +247030,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -264782,7 +264782,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -264987,7 +264987,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -276018,7 +276018,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -276218,7 +276218,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -286260,7 +286260,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -286465,7 +286465,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -294987,7 +294987,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -295187,7 +295187,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -301261,7 +301261,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -307619,7 +307619,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -313416,7 +313416,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -319753,7 +319753,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -325665,7 +325665,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -331134,7 +331134,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -337758,7 +337758,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -345962,7 +345962,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -346192,7 +346192,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "src/trainer_see.c",
@@ -353044,7 +353044,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -357201,7 +357201,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -361040,7 +361040,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -365589,7 +365589,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -365789,7 +365789,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -370419,7 +370419,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -374143,7 +374143,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -378143,7 +378143,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -378353,7 +378353,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -381886,7 +381886,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -382116,7 +382116,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -385428,7 +385428,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -385653,7 +385653,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -389073,7 +389073,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -389303,7 +389303,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -392970,7 +392970,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -393200,7 +393200,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -396411,7 +396411,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -396646,7 +396646,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -399999,7 +399999,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -400229,7 +400229,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -405818,7 +405818,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -406043,7 +406043,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -406058,7 +406058,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "src/trainer_see.c",
@@ -414224,7 +414224,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -414439,7 +414439,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -418600,7 +418600,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -418805,7 +418805,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -422149,7 +422149,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -422339,7 +422339,7 @@
         {
           "path": "src/string_util.c",
           "selector": "file",
-          "sha256": "6d175494b93aa7fcc7593b59b05b92e8bdc3929d4afa4aadcf1b75c1497faf30"
+          "sha256": "785a5756ec1eb6bc7bc57079341fd717e830c932874a528516a327d213494c25"
         },
         {
           "path": "src/strings.c",
@@ -426134,7 +426134,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -431568,7 +431568,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -433580,7 +433580,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -436312,7 +436312,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -439725,7 +439725,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -444601,7 +444601,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -446914,7 +446914,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -449530,7 +449530,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -452349,7 +452349,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -454998,7 +454998,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -457162,7 +457162,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -463224,7 +463224,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -470965,7 +470965,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",
@@ -471230,7 +471230,7 @@
         {
           "path": "src/trade.c",
           "selector": "file",
-          "sha256": "3115a6097b3499024b123ac9bad03acd6ae23940bf27af8dfd8a2eeeabdc86d8"
+          "sha256": "568f05fd124728a021b55464ab31ebb250270867ba93455ce9601e4de5547489"
         },
         {
           "path": "src/trainer_see.c",
@@ -477182,7 +477182,7 @@
         {
           "path": "include/string_util.h",
           "selector": "file",
-          "sha256": "813b88bc86f2084993be613fc34fac0e6c0edf74793761eb8c67f3f6eddd2250"
+          "sha256": "7558001640e71d34045c6785c345a504a0e3df66153ec14af61a6f326949bf5f"
         },
         {
           "path": "include/strings.h",

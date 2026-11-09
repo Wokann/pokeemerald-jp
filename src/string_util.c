@@ -4,11 +4,11 @@
 #include "strings.h"
 
 // EWRAM vars are bound in sym_ewram_jp.txt (0x02021C40 etc.).
-extern u8 gStringVar1[0x100];
-extern u8 gStringVar2[0x100];
-extern u8 gStringVar3[0x100];
-extern u8 gStringVar4[0x3E8];
-extern u8 sUnknownStringVar[16];
+u8 gStringVar1[0x14] __attribute__((section(".bss.gStringVar1"), aligned(4))) = {0};
+u8 gStringVar2[0x14] __attribute__((section(".bss.gStringVar2"), aligned(4))) = {0};
+u8 gStringVar3[0x14] __attribute__((section(".bss.gStringVar3"), aligned(4))) = {0};
+u8 gStringVar4[0x3e8] __attribute__((section(".bss.gStringVar4"), aligned(4))) = {0};
+u8 sUnknownStringVar[0x10] __attribute__((section(".bss.sUnknownStringVar"), aligned(4))) = {0};
 
 static const u8 sDigits[] = __("0123456789ABCDEF");
 

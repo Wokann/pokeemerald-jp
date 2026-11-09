@@ -1,9 +1,10 @@
 #ifndef GUARD_STRING_UTIL_H
 #define GUARD_STRING_UTIL_H
 
-extern u8 gStringVar1[0x100];
-extern u8 gStringVar2[0x100];
-extern u8 gStringVar3[0x100];
+// JP reserves 20 bytes for each of the first three shared string variables.
+extern u8 gStringVar1[0x14];
+extern u8 gStringVar2[0x14];
+extern u8 gStringVar3[0x14];
 extern u8 gStringVar4[0x3E8];
 
 enum StringConvertMode
