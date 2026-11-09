@@ -6,6 +6,35 @@
 #include "graphics.h"
 #include "data/battle_anim.h"
 
+#define ANIM_SPRITE_INDEX_COUNT 8
+
+static const u8 *sBattleAnimScriptPtr __attribute__((section(".bss.sBattleAnimScriptPtr"), aligned(4), used)) = NULL;
+static const u8 *sBattleAnimScriptRetAddr __attribute__((section(".bss.sBattleAnimScriptRetAddr"), aligned(4), used)) = NULL;
+void (*gAnimScriptCallback)(void) __attribute__((section(".bss.gAnimScriptCallback"), aligned(4), used)) = NULL;
+static s8 sAnimFramesToWait __attribute__((section(".bss.sAnimFramesToWait"), aligned(1), used)) = 0;
+bool8 gAnimScriptActive __attribute__((section(".bss.gAnimScriptActive"), aligned(1), used)) = FALSE;
+u8 gAnimVisualTaskCount __attribute__((section(".bss.gAnimVisualTaskCount"), aligned(1), used)) = 0;
+u8 gAnimSoundTaskCount __attribute__((section(".bss.gAnimSoundTaskCount"), aligned(1), used)) = 0;
+struct DisableStruct *gAnimDisableStructPtr __attribute__((section(".bss.gAnimDisableStructPtr"), aligned(4), used)) = NULL;
+s32 gAnimMoveDmg __attribute__((section(".bss.gAnimMoveDmg"), aligned(4), used)) = 0;
+u16 gAnimMovePower __attribute__((section(".bss.gAnimMovePower"), aligned(2), used)) = 0;
+static u16 sAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT] __attribute__((section(".bss.sAnimSpriteIndexArray"), aligned(2), used)) = {0};
+u8 gAnimFriendship __attribute__((section(".bss.gAnimFriendship"), aligned(1), used)) = 0;
+u16 gWeatherMoveAnim __attribute__((section(".bss.gWeatherMoveAnim"), aligned(2), used)) = 0;
+s16 gBattleAnimArgs[ANIM_ARGS_COUNT] __attribute__((section(".bss.gBattleAnimArgs"), aligned(2), used)) = {0};
+static u16 sSoundAnimFramesToWait __attribute__((section(".bss.sSoundAnimFramesToWait"), aligned(2), used)) = 0;
+static u8 sMonAnimTaskIdArray[2] __attribute__((section(".bss.sMonAnimTaskIdArray"), aligned(1), used)) = {0};
+u8 gAnimMoveTurn __attribute__((section(".bss.gAnimMoveTurn"), aligned(1), used)) = 0;
+static u8 sAnimBackgroundFadeState __attribute__((section(".bss.sAnimBackgroundFadeState"), aligned(1), used)) = 0;
+static u16 sAnimMoveIndex __attribute__((section(".bss.sAnimMoveIndex"), aligned(2), used)) = 0;
+u8 gBattleAnimAttacker __attribute__((section(".bss.gBattleAnimAttacker"), aligned(1), used)) = 0;
+u8 gBattleAnimTarget __attribute__((section(".bss.gBattleAnimTarget"), aligned(1), used)) = 0;
+u16 gAnimBattlerSpecies[MAX_BATTLERS_COUNT] __attribute__((section(".bss.gAnimBattlerSpecies"), aligned(2), used)) = {0};
+u8 gAnimCustomPanning __attribute__((section(".bss.gAnimCustomPanning"), aligned(1), used)) = 0;
+STATIC_ASSERT(sizeof(sAnimSpriteIndexArray) == 16, BattleAnimSpriteIndexArrayJpSize);
+STATIC_ASSERT(sizeof(gBattleAnimArgs) == 16, BattleAnimArgumentsJpSize);
+STATIC_ASSERT(sizeof(gAnimBattlerSpecies) == 8, BattleAnimBattlerSpeciesJpSize);
+
 __attribute__((naked)) void ClearBattleAnimationVars()
 {
     __asm__(".syntax unified\n\t"
@@ -87,23 +116,23 @@ __attribute__((naked)) void ClearBattleAnimationVars()
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3290: .4byte gUnknown_203809C\n\t"
+        "_080A3290: .4byte sAnimFramesToWait\n\t"
         "_080A3294: .4byte gAnimScriptActive\n\t"
         "_080A3298: .4byte gAnimVisualTaskCount\n\t"
-        "_080A329C: .4byte gUnknown_203809F\n\t"
+        "_080A329C: .4byte gAnimSoundTaskCount\n\t"
         "_080A32A0: .4byte gAnimDisableStructPtr\n\t"
         "_080A32A4: .4byte gAnimMoveDmg\n\t"
         "_080A32A8: .4byte gAnimMovePower\n\t"
         "_080A32AC: .4byte gAnimFriendship\n\t"
-        "_080A32B0: .4byte gUnknown_20380D0\n\t"
+        "_080A32B0: .4byte sMonAnimTaskIdArray\n\t"
         "_080A32B4: .4byte gAnimMoveTurn\n\t"
-        "_080A32B8: .4byte gUnknown_20380D3\n\t"
-        "_080A32BC: .4byte gUnknown_20380D4\n\t"
+        "_080A32B8: .4byte sAnimBackgroundFadeState\n\t"
+        "_080A32BC: .4byte sAnimMoveIndex\n\t"
         "_080A32C0: .4byte gBattleAnimAttacker\n\t"
         "_080A32C4: .4byte gBattleAnimTarget\n\t"
         "_080A32C8: .4byte gAnimCustomPanning\n\t"
         "_080A32CC: .4byte 0x0000FFFF\n\t"
-        "_080A32D0: .4byte gUnknown_20380AA\n\t"
+        "_080A32D0: .4byte sAnimSpriteIndexArray\n\t"
         "_080A32D4: .4byte gBattleAnimArgs\n\t"
         ".syntax divided\n\t"
     );
@@ -209,8 +238,8 @@ __attribute__((naked)) void LaunchBattleAnimation(const u8 *const animsTable[], 
         "	b _080A33D8\n\t"
         "	.align 2, 0\n\t"
         "_080A3398: .4byte gPlayerParty\n\t"
-        "_080A339C: .4byte gUnknown_20380D4\n\t"
-        "_080A33A0: .4byte gUnknown_20380D0\n\t"
+        "_080A339C: .4byte sAnimMoveIndex\n\t"
+        "_080A33A0: .4byte sMonAnimTaskIdArray\n\t"
         "_080A33A4: .4byte gAnimScriptActive\n\t"
         "_080A33A8: .4byte gAnimScriptCallback\n\t"
         "_080A33AC: .4byte ScriptCmd_hang1 + 1\n\t"
@@ -243,8 +272,8 @@ __attribute__((naked)) void LaunchBattleAnimation(const u8 *const animsTable[], 
         "	strh r0, [r3]\n\t"
         "	b _080A3404\n\t"
         "	.align 2, 0\n\t"
-        "_080A33E4: .4byte gUnknown_20380D4\n\t"
-        "_080A33E8: .4byte gUnknown_20380D0\n\t"
+        "_080A33E4: .4byte sAnimMoveIndex\n\t"
+        "_080A33E8: .4byte sMonAnimTaskIdArray\n\t"
         "_080A33EC: .4byte gAnimScriptActive\n\t"
         "_080A33F0: .4byte gAnimScriptCallback\n\t"
         "_080A33F4: .4byte ScriptCmd_hang1 + 1\n\t"
@@ -300,10 +329,10 @@ __attribute__((naked)) void LaunchBattleAnimation(const u8 *const animsTable[], 
         "	b _080A3472\n\t"
         "	.align 2, 0\n\t"
         "_080A3458: .4byte gBattleAnimArgs\n\t"
-        "_080A345C: .4byte gUnknown_2038090\n\t"
-        "_080A3460: .4byte gUnknown_203809C\n\t"
+        "_080A345C: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A3460: .4byte sAnimFramesToWait\n\t"
         "_080A3464: .4byte 0x0000FFFF\n\t"
-        "_080A3468: .4byte gUnknown_20380AA\n\t"
+        "_080A3468: .4byte sAnimSpriteIndexArray\n\t"
         "_080A346C: .4byte gMovesWithQuietBGM\n\t"
         "_080A3470:\n\t"
         "	adds r4, #1\n\t"
@@ -405,7 +434,7 @@ __attribute__((naked)) void DestroyAnimSoundTask(u8 taskId)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3518: .4byte gUnknown_203809F\n\t"
+        "_080A3518: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -428,7 +457,7 @@ __attribute__((naked)) void AddSpriteIndex(void)
         "	b _080A3544\n\t"
         "	.align 2, 0\n\t"
         "_080A3534: .4byte 0x0000FFFF\n\t"
-        "_080A3538: .4byte gUnknown_20380AA\n\t"
+        "_080A3538: .4byte sAnimSpriteIndexArray\n\t"
         "_080A353C:\n\t"
         "	adds r1, #2\n\t"
         "	adds r2, #1\n\t"
@@ -463,7 +492,7 @@ __attribute__((naked)) void ClearSpriteIndex(void)
         "	b _080A3578\n\t"
         "	.align 2, 0\n\t"
         "_080A3568: .4byte 0x0000FFFF\n\t"
-        "_080A356C: .4byte gUnknown_20380AA\n\t"
+        "_080A356C: .4byte sAnimSpriteIndexArray\n\t"
         "_080A3570:\n\t"
         "	adds r1, #2\n\t"
         "	adds r2, #1\n\t"
@@ -495,7 +524,7 @@ __attribute__((naked)) void WaitAnimFrameCount(void)
         "	movs r0, #0\n\t"
         "	b _080A35A6\n\t"
         "	.align 2, 0\n\t"
-        "_080A3598: .4byte gUnknown_203809C\n\t"
+        "_080A3598: .4byte sAnimFramesToWait\n\t"
         "_080A359C: .4byte gAnimScriptCallback\n\t"
         "_080A35A0: .4byte ScriptCmd_hang1 + 1\n\t"
         "_080A35A4:\n\t"
@@ -546,8 +575,8 @@ __attribute__((naked)) void RunAnimScriptCommand(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080A35DC: .4byte sScriptCmdTable\n\t"
-        "_080A35E0: .4byte gUnknown_2038090\n\t"
-        "_080A35E4: .4byte gUnknown_203809C\n\t"
+        "_080A35E0: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A35E4: .4byte sAnimFramesToWait\n\t"
         "_080A35E8: .4byte gAnimScriptActive\n\t"
         ".syntax divided\n\t"
     );
@@ -593,11 +622,11 @@ __attribute__((naked)) void ScriptCmd_loadspritegfx(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3638: .4byte gUnknown_2038090\n\t"
+        "_080A3638: .4byte sBattleAnimScriptPtr\n\t"
         "_080A363C: .4byte gTilesetAnims_General_Water_Frame3 + 0x10\n\t"
         "_080A3640: .4byte gTilesetAnims_General_Water_Frame5 + 0x198\n\t"
         "_080A3644: .4byte 0xFFFFD8F0\n\t"
-        "_080A3648: .4byte gUnknown_203809C\n\t"
+        "_080A3648: .4byte sAnimFramesToWait\n\t"
         "_080A364C: .4byte gAnimScriptCallback\n\t"
         "_080A3650: .4byte WaitAnimFrameCount + 1\n\t"
         ".syntax divided\n\t"
@@ -638,7 +667,7 @@ __attribute__((naked)) void ScriptCmd_unloadspritegfx(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3694: .4byte gUnknown_2038090\n\t"
+        "_080A3694: .4byte sBattleAnimScriptPtr\n\t"
         "_080A3698: .4byte gBattleAnimPicTable\n\t"
         "_080A369C: .4byte 0xFFFFD8F0\n\t"
         ".syntax divided\n\t"
@@ -703,7 +732,7 @@ __attribute__((naked)) void ScriptCmd_createsprite(void)
         "	subs r0, #0x40\n\t"
         "	b _080A3712\n\t"
         "	.align 2, 0\n\t"
-        "_080A3708: .4byte gUnknown_2038090\n\t"
+        "_080A3708: .4byte sBattleAnimScriptPtr\n\t"
         "_080A370C: .4byte gBattleAnimArgs\n\t"
         "_080A3710:\n\t"
         "	rsbs r0, r4, #0\n\t"
@@ -835,7 +864,7 @@ __attribute__((naked)) void ScriptCmd_createvisualtask(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3804: .4byte gUnknown_2038090\n\t"
+        "_080A3804: .4byte sBattleAnimScriptPtr\n\t"
         "_080A3808: .4byte gBattleAnimArgs\n\t"
         "_080A380C: .4byte gAnimVisualTaskCount\n\t"
         ".syntax divided\n\t"
@@ -871,8 +900,8 @@ __attribute__((naked)) void ScriptCmd_delay(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3840: .4byte gUnknown_2038090\n\t"
-        "_080A3844: .4byte gUnknown_203809C\n\t"
+        "_080A3840: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A3844: .4byte sAnimFramesToWait\n\t"
         "_080A3848: .4byte gAnimScriptCallback\n\t"
         "_080A384C: .4byte WaitAnimFrameCount + 1\n\t"
         ".syntax divided\n\t"
@@ -897,8 +926,8 @@ __attribute__((naked)) void ScriptCmd_waitbgfadein(void)
         "	b _080A387A\n\t"
         "	.align 2, 0\n\t"
         "_080A3868: .4byte gAnimVisualTaskCount\n\t"
-        "_080A386C: .4byte gUnknown_2038090\n\t"
-        "_080A3870: .4byte gUnknown_203809C\n\t"
+        "_080A386C: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A3870: .4byte sAnimFramesToWait\n\t"
         "_080A3874:\n\t"
         "	ldr r1, _080A3880\n\t"
         "	movs r0, #1\n\t"
@@ -907,7 +936,7 @@ __attribute__((naked)) void ScriptCmd_waitbgfadein(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A3880: .4byte gUnknown_203809C\n\t"
+        "_080A3880: .4byte sAnimFramesToWait\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -945,9 +974,9 @@ __attribute__((naked)) void ScriptCmd_end(void)
         "	b _080A38E6\n\t"
         "	.align 2, 0\n\t"
         "_080A38BC: .4byte gAnimVisualTaskCount\n\t"
-        "_080A38C0: .4byte gUnknown_203809F\n\t"
-        "_080A38C4: .4byte gUnknown_20380D0\n\t"
-        "_080A38C8: .4byte gUnknown_20380CE\n\t"
+        "_080A38C0: .4byte gAnimSoundTaskCount\n\t"
+        "_080A38C4: .4byte sMonAnimTaskIdArray\n\t"
+        "_080A38C8: .4byte sSoundAnimFramesToWait\n\t"
         "_080A38CC:\n\t"
         "	bl IsSEPlaying\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -967,8 +996,8 @@ __attribute__((naked)) void ScriptCmd_end(void)
         "	strb r0, [r1]\n\t"
         "	b _080A396A\n\t"
         "	.align 2, 0\n\t"
-        "_080A38F0: .4byte gUnknown_20380CE\n\t"
-        "_080A38F4: .4byte gUnknown_203809C\n\t"
+        "_080A38F0: .4byte sSoundAnimFramesToWait\n\t"
+        "_080A38F4: .4byte sAnimFramesToWait\n\t"
         "_080A38F8:\n\t"
         "	ldr r0, _080A3974\n\t"
         "	bl m4aMPlayStop\n\t"
@@ -1032,10 +1061,10 @@ __attribute__((naked)) void ScriptCmd_end(void)
         "	.align 2, 0\n\t"
         "_080A3974: .4byte gMPlayInfo_SE1\n\t"
         "_080A3978: .4byte gMPlayInfo_SE2\n\t"
-        "_080A397C: .4byte gUnknown_20380CE\n\t"
+        "_080A397C: .4byte sSoundAnimFramesToWait\n\t"
         "_080A3980: .4byte 0x0000FFFF\n\t"
         "_080A3984: .4byte gBattleAnimPicTable\n\t"
-        "_080A3988: .4byte gUnknown_20380AA\n\t"
+        "_080A3988: .4byte sAnimSpriteIndexArray\n\t"
         "_080A398C: .4byte gMPlayInfo_BGM\n\t"
         "_080A3990: .4byte gAnimScriptActive\n\t"
         ".syntax divided\n\t"
@@ -1063,7 +1092,7 @@ __attribute__((naked)) void ScriptCmd_playse(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A39B8: .4byte gUnknown_2038090\n\t"
+        "_080A39B8: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1178,7 +1207,7 @@ __attribute__((naked)) void sub_080A39BC(void)
         "_080A3A90: .4byte gBattle_BG2_X\n\t"
         "_080A3A94: .4byte gBattle_BG2_Y\n\t"
         "_080A3A98: .4byte gTasks\n\t"
-        "_080A3A9C: .4byte gUnknown_20380D0\n\t"
+        "_080A3A9C: .4byte sMonAnimTaskIdArray\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1200,7 +1229,7 @@ __attribute__((naked)) void ScriptCmd_monbg(void)
         "	ldr r0, _080A3ABC\n\t"
         "	b _080A3AC2\n\t"
         "	.align 2, 0\n\t"
-        "_080A3AB8: .4byte gUnknown_2038090\n\t"
+        "_080A3AB8: .4byte sBattleAnimScriptPtr\n\t"
         "_080A3ABC: .4byte gBattleAnimTarget\n\t"
         "_080A3AC0:\n\t"
         "	ldr r0, _080A3AF4\n\t"
@@ -1328,8 +1357,8 @@ __attribute__((naked)) void ScriptCmd_monbg(void)
         "_080A3BBC: .4byte sub_080A39BC + 1\n\t"
         "_080A3BC0: .4byte gAnimVisualTaskCount\n\t"
         "_080A3BC4: .4byte gTasks\n\t"
-        "_080A3BC8: .4byte gUnknown_2038090\n\t"
-        "_080A3BCC: .4byte gUnknown_203809C\n\t"
+        "_080A3BC8: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A3BCC: .4byte sAnimFramesToWait\n\t"
         "_080A3BD0: .4byte gAnimScriptCallback\n\t"
         "_080A3BD4: .4byte WaitAnimFrameCount + 1\n\t"
         ".syntax divided\n\t"
@@ -2061,7 +2090,7 @@ __attribute__((naked)) void ScriptCmd_clearmonbg(void)
         "	movs r4, #2\n\t"
         "	b _080A419A\n\t"
         "	.align 2, 0\n\t"
-        "_080A418C: .4byte gUnknown_2038090\n\t"
+        "_080A418C: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4190:\n\t"
         "	cmp r4, #1\n\t"
         "	bne _080A4196\n\t"
@@ -2125,7 +2154,7 @@ __attribute__((naked)) void ScriptCmd_clearmonbg(void)
         "	b _080A4212\n\t"
         "	.align 2, 0\n\t"
         "_080A4200: .4byte gBattleAnimTarget\n\t"
-        "_080A4204: .4byte gUnknown_20380D0\n\t"
+        "_080A4204: .4byte sMonAnimTaskIdArray\n\t"
         "_080A4208: .4byte gSprites\n\t"
         "_080A420C: .4byte gBattlerSpriteIds\n\t"
         "_080A4210:\n\t"
@@ -2153,7 +2182,7 @@ __attribute__((naked)) void ScriptCmd_clearmonbg(void)
         "	.align 2, 0\n\t"
         "_080A423C: .4byte sub_080A4248 + 1\n\t"
         "_080A4240: .4byte gTasks\n\t"
-        "_080A4244: .4byte gUnknown_2038090\n\t"
+        "_080A4244: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2234,7 +2263,7 @@ __attribute__((naked)) void sub_080A4248(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A42D8: .4byte gUnknown_20380D0\n\t"
+        "_080A42D8: .4byte sMonAnimTaskIdArray\n\t"
         "_080A42DC: .4byte gTasks\n\t"
         ".syntax divided\n\t"
     );
@@ -2255,7 +2284,7 @@ __attribute__((naked)) void ScriptCmd_monbg_22(void)
         "	movs r5, #2\n\t"
         "	b _080A4302\n\t"
         "	.align 2, 0\n\t"
-        "_080A42F4: .4byte gUnknown_2038090\n\t"
+        "_080A42F4: .4byte sBattleAnimScriptPtr\n\t"
         "_080A42F8:\n\t"
         "	cmp r5, #1\n\t"
         "	bne _080A42FE\n\t"
@@ -2345,7 +2374,7 @@ __attribute__((naked)) void ScriptCmd_monbg_22(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A43A0: .4byte gUnknown_2038090\n\t"
+        "_080A43A0: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2365,7 +2394,7 @@ __attribute__((naked)) void ScriptCmd_clearmonbg_23(void)
         "	movs r5, #2\n\t"
         "	b _080A43C6\n\t"
         "	.align 2, 0\n\t"
-        "_080A43B8: .4byte gUnknown_2038090\n\t"
+        "_080A43B8: .4byte sBattleAnimScriptPtr\n\t"
         "_080A43BC:\n\t"
         "	cmp r5, #1\n\t"
         "	bne _080A43C2\n\t"
@@ -2459,7 +2488,7 @@ __attribute__((naked)) void ScriptCmd_clearmonbg_23(void)
         "	.align 2, 0\n\t"
         "_080A446C: .4byte sub_080A4478 + 1\n\t"
         "_080A4470: .4byte gTasks\n\t"
-        "_080A4474: .4byte gUnknown_2038090\n\t"
+        "_080A4474: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2574,7 +2603,7 @@ __attribute__((naked)) void ScriptCmd_setalpha(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4544: .4byte gUnknown_2038090\n\t"
+        "_080A4544: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2601,7 +2630,7 @@ __attribute__((naked)) void ScriptCmd_setbldcnt(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A456C: .4byte gUnknown_2038090\n\t"
+        "_080A456C: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2624,7 +2653,7 @@ __attribute__((naked)) void ScriptCmd_blendoff(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4590: .4byte gUnknown_2038090\n\t"
+        "_080A4590: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2656,8 +2685,8 @@ __attribute__((naked)) void ScriptCmd_call(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A45C0: .4byte gUnknown_2038090\n\t"
-        "_080A45C4: .4byte gUnknown_2038094\n\t"
+        "_080A45C0: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A45C4: .4byte sBattleAnimScriptRetAddr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2672,8 +2701,8 @@ __attribute__((naked)) void ScriptCmd_return(void)
         "	str r1, [r0]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080A45D4: .4byte gUnknown_2038090\n\t"
-        "_080A45D8: .4byte gUnknown_2038094\n\t"
+        "_080A45D4: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A45D8: .4byte sBattleAnimScriptRetAddr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2704,7 +2733,7 @@ __attribute__((naked)) void ScriptCmd_setarg(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4608: .4byte gUnknown_2038090\n\t"
+        "_080A4608: .4byte sBattleAnimScriptPtr\n\t"
         "_080A460C: .4byte gBattleAnimArgs\n\t"
         ".syntax divided\n\t"
     );
@@ -2743,7 +2772,7 @@ __attribute__((naked)) void ScriptCmd_choosetwoturnanim(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4648: .4byte gUnknown_2038090\n\t"
+        "_080A4648: .4byte sBattleAnimScriptPtr\n\t"
         "_080A464C: .4byte gAnimMoveTurn\n\t"
         ".syntax divided\n\t"
     );
@@ -2778,7 +2807,7 @@ __attribute__((naked)) void ScriptCmd_jumpifmoveturn(void)
         "	str r1, [r5]\n\t"
         "	b _080A468C\n\t"
         "	.align 2, 0\n\t"
-        "_080A4680: .4byte gUnknown_2038090\n\t"
+        "_080A4680: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4684: .4byte gAnimMoveTurn\n\t"
         "_080A4688:\n\t"
         "	adds r0, r4, #6\n\t"
@@ -2813,7 +2842,7 @@ __attribute__((naked)) void ScriptCmd_goto(void)
         "	str r1, [r3]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080A46B4: .4byte gUnknown_2038090\n\t"
+        "_080A46B4: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2876,10 +2905,10 @@ __attribute__((naked)) void ScriptCmd_fadetobg(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4714: .4byte gUnknown_2038090\n\t"
+        "_080A4714: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4718: .4byte Task_FadeToBg + 1\n\t"
         "_080A471C: .4byte gTasks\n\t"
-        "_080A4720: .4byte gUnknown_20380D3\n\t"
+        "_080A4720: .4byte sAnimBackgroundFadeState\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2919,7 +2948,7 @@ __attribute__((naked)) void ScriptCmd_fadetobgfromset(void)
         "	strh r6, [r0, #8]\n\t"
         "	b _080A47A2\n\t"
         "	.align 2, 0\n\t"
-        "_080A4764: .4byte gUnknown_2038090\n\t"
+        "_080A4764: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4768: .4byte Task_FadeToBg + 1\n\t"
         "_080A476C: .4byte gTasks\n\t"
         "_080A4770:\n\t"
@@ -2958,7 +2987,7 @@ __attribute__((naked)) void ScriptCmd_fadetobgfromset(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080A47B4: .4byte gTasks\n\t"
-        "_080A47B8: .4byte gUnknown_20380D3\n\t"
+        "_080A47B8: .4byte sAnimBackgroundFadeState\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3011,7 +3040,7 @@ __attribute__((naked)) void Task_FadeToBg(void)
         "	b _080A485C\n\t"
         "	.align 2, 0\n\t"
         "_080A4810: .4byte gPaletteFade\n\t"
-        "_080A4814: .4byte gUnknown_20380D3\n\t"
+        "_080A4814: .4byte sAnimBackgroundFadeState\n\t"
         "_080A4818:\n\t"
         "	cmp r3, #2\n\t"
         "	bne _080A485C\n\t"
@@ -3072,7 +3101,7 @@ __attribute__((naked)) void Task_FadeToBg(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A488C: .4byte gUnknown_20380D3\n\t"
+        "_080A488C: .4byte sAnimBackgroundFadeState\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3217,11 +3246,11 @@ __attribute__((naked)) void ScriptCmd_restorebg(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A49A4: .4byte gUnknown_2038090\n\t"
+        "_080A49A4: .4byte sBattleAnimScriptPtr\n\t"
         "_080A49A8: .4byte Task_FadeToBg + 1\n\t"
         "_080A49AC: .4byte gTasks\n\t"
         "_080A49B0: .4byte 0x0000FFFF\n\t"
-        "_080A49B4: .4byte gUnknown_20380D3\n\t"
+        "_080A49B4: .4byte sAnimBackgroundFadeState\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3243,9 +3272,9 @@ __attribute__((naked)) void ScriptCmd_waitbgfadeout(void)
         "	movs r0, #0\n\t"
         "	b _080A49E0\n\t"
         "	.align 2, 0\n\t"
-        "_080A49D0: .4byte gUnknown_20380D3\n\t"
-        "_080A49D4: .4byte gUnknown_2038090\n\t"
-        "_080A49D8: .4byte gUnknown_203809C\n\t"
+        "_080A49D0: .4byte sAnimBackgroundFadeState\n\t"
+        "_080A49D4: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A49D8: .4byte sAnimFramesToWait\n\t"
         "_080A49DC:\n\t"
         "	ldr r1, _080A49E8\n\t"
         "	movs r0, #1\n\t"
@@ -3254,7 +3283,7 @@ __attribute__((naked)) void ScriptCmd_waitbgfadeout(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A49E8: .4byte gUnknown_203809C\n\t"
+        "_080A49E8: .4byte sAnimFramesToWait\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3276,9 +3305,9 @@ __attribute__((naked)) void ScriptCmd_waitforvisualfinish(void)
         "	strb r2, [r0]\n\t"
         "	b _080A4A16\n\t"
         "	.align 2, 0\n\t"
-        "_080A4A04: .4byte gUnknown_20380D3\n\t"
-        "_080A4A08: .4byte gUnknown_2038090\n\t"
-        "_080A4A0C: .4byte gUnknown_203809C\n\t"
+        "_080A4A04: .4byte sAnimBackgroundFadeState\n\t"
+        "_080A4A08: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A4A0C: .4byte sAnimFramesToWait\n\t"
         "_080A4A10:\n\t"
         "	ldr r1, _080A4A1C\n\t"
         "	movs r0, #1\n\t"
@@ -3287,7 +3316,7 @@ __attribute__((naked)) void ScriptCmd_waitforvisualfinish(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4A1C: .4byte gUnknown_203809C\n\t"
+        "_080A4A1C: .4byte sAnimFramesToWait\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3310,7 +3339,7 @@ __attribute__((naked)) void ScriptCmd_changebg(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4A3C: .4byte gUnknown_2038090\n\t"
+        "_080A4A3C: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3614,7 +3643,7 @@ __attribute__((naked)) void ScriptCmd_playsewithpan(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4C50: .4byte gUnknown_2038090\n\t"
+        "_080A4C50: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3641,7 +3670,7 @@ __attribute__((naked)) void ScriptCmd_setpan(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4C7C: .4byte gUnknown_2038090\n\t"
+        "_080A4C7C: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3734,10 +3763,10 @@ __attribute__((naked)) void ScriptCmd_panse_1B(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4D30: .4byte gUnknown_2038090\n\t"
+        "_080A4D30: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4D34: .4byte Task_PanFromInitialToTarget + 1\n\t"
         "_080A4D38: .4byte gTasks\n\t"
-        "_080A4D3C: .4byte gUnknown_203809F\n\t"
+        "_080A4D3C: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3819,7 +3848,7 @@ __attribute__((naked)) void Task_PanFromInitialToTarget(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4DCC: .4byte gUnknown_203809F\n\t"
+        "_080A4DCC: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3892,10 +3921,10 @@ __attribute__((naked)) void ScriptCmd_panse_26(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4E54: .4byte gUnknown_2038090\n\t"
+        "_080A4E54: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4E58: .4byte Task_PanFromInitialToTarget + 1\n\t"
         "_080A4E5C: .4byte gTasks\n\t"
-        "_080A4E60: .4byte gUnknown_203809F\n\t"
+        "_080A4E60: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3988,10 +4017,10 @@ __attribute__((naked)) void ScriptCmd_panse_27(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4F14: .4byte gUnknown_2038090\n\t"
+        "_080A4F14: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4F18: .4byte Task_PanFromInitialToTarget + 1\n\t"
         "_080A4F1C: .4byte gTasks\n\t"
-        "_080A4F20: .4byte gUnknown_203809F\n\t"
+        "_080A4F20: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4058,10 +4087,10 @@ __attribute__((naked)) void ScriptCmd_loopsewithpan(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A4F9C: .4byte gUnknown_2038090\n\t"
+        "_080A4F9C: .4byte sBattleAnimScriptPtr\n\t"
         "_080A4FA0: .4byte Task_LoopAndPlaySE + 1\n\t"
         "_080A4FA4: .4byte gTasks\n\t"
-        "_080A4FA8: .4byte gUnknown_203809F\n\t"
+        "_080A4FA8: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4113,7 +4142,7 @@ __attribute__((naked)) void Task_LoopAndPlaySE(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080A5000: .4byte gTasks\n\t"
-        "_080A5004: .4byte gUnknown_203809F\n\t"
+        "_080A5004: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4170,10 +4199,10 @@ __attribute__((naked)) void ScriptCmd_waitplaysewithpan(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A506C: .4byte gUnknown_2038090\n\t"
+        "_080A506C: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5070: .4byte Task_WaitAndPlaySE + 1\n\t"
         "_080A5074: .4byte gTasks\n\t"
-        "_080A5078: .4byte gUnknown_203809F\n\t"
+        "_080A5078: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4212,7 +4241,7 @@ __attribute__((naked)) void Task_WaitAndPlaySE(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080A50B8: .4byte gTasks\n\t"
-        "_080A50BC: .4byte gUnknown_203809F\n\t"
+        "_080A50BC: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4274,9 +4303,9 @@ __attribute__((naked)) void ScriptCmd_createsoundtask(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A5128: .4byte gUnknown_2038090\n\t"
+        "_080A5128: .4byte sBattleAnimScriptPtr\n\t"
         "_080A512C: .4byte gBattleAnimArgs\n\t"
-        "_080A5130: .4byte gUnknown_203809F\n\t"
+        "_080A5130: .4byte gAnimSoundTaskCount\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4310,8 +4339,8 @@ __attribute__((naked)) void ScriptCmd_waitsound(void)
         "	strh r5, [r4]\n\t"
         "	b _080A51A6\n\t"
         "	.align 2, 0\n\t"
-        "_080A516C: .4byte gUnknown_203809F\n\t"
-        "_080A5170: .4byte gUnknown_20380CE\n\t"
+        "_080A516C: .4byte gAnimSoundTaskCount\n\t"
+        "_080A5170: .4byte sSoundAnimFramesToWait\n\t"
         "_080A5174: .4byte gMPlayInfo_SE1\n\t"
         "_080A5178: .4byte gMPlayInfo_SE2\n\t"
         "_080A517C:\n\t"
@@ -4324,8 +4353,8 @@ __attribute__((naked)) void ScriptCmd_waitsound(void)
         "	strb r0, [r1]\n\t"
         "	b _080A51A6\n\t"
         "	.align 2, 0\n\t"
-        "_080A518C: .4byte gUnknown_20380CE\n\t"
-        "_080A5190: .4byte gUnknown_203809C\n\t"
+        "_080A518C: .4byte sSoundAnimFramesToWait\n\t"
+        "_080A5190: .4byte sAnimFramesToWait\n\t"
         "_080A5194:\n\t"
         "	ldr r0, _080A51AC\n\t"
         "	movs r2, #0\n\t"
@@ -4341,9 +4370,9 @@ __attribute__((naked)) void ScriptCmd_waitsound(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A51AC: .4byte gUnknown_20380CE\n\t"
-        "_080A51B0: .4byte gUnknown_2038090\n\t"
-        "_080A51B4: .4byte gUnknown_203809C\n\t"
+        "_080A51AC: .4byte sSoundAnimFramesToWait\n\t"
+        "_080A51B0: .4byte sBattleAnimScriptPtr\n\t"
+        "_080A51B4: .4byte sAnimFramesToWait\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4384,7 +4413,7 @@ __attribute__((naked)) void ScriptCmd_jumpargeq(void)
         "	str r1, [r5]\n\t"
         "	b _080A5206\n\t"
         "	.align 2, 0\n\t"
-        "_080A51F8: .4byte gUnknown_2038090\n\t"
+        "_080A51F8: .4byte sBattleAnimScriptPtr\n\t"
         "_080A51FC: .4byte gBattleAnimArgs\n\t"
         "_080A5200:\n\t"
         "	adds r0, r4, #0\n\t"
@@ -4425,7 +4454,7 @@ __attribute__((naked)) void ScriptCmd_jumpifcontest(void)
         "	str r1, [r4]\n\t"
         "	b _080A5246\n\t"
         "	.align 2, 0\n\t"
-        "_080A523C: .4byte gUnknown_2038090\n\t"
+        "_080A523C: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5240:\n\t"
         "	ldr r0, [r4]\n\t"
         "	adds r0, #4\n\t"
@@ -4453,7 +4482,7 @@ __attribute__((naked)) void ScriptCmd_monbgprio_28(void)
         "	ldr r0, _080A5264\n\t"
         "	b _080A526A\n\t"
         "	.align 2, 0\n\t"
-        "_080A5260: .4byte gUnknown_2038090\n\t"
+        "_080A5260: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5264: .4byte gBattleAnimTarget\n\t"
         "_080A5268:\n\t"
         "	ldr r0, _080A52A0\n\t"
@@ -4514,7 +4543,7 @@ __attribute__((naked)) void ScriptCmd_monbgprio_29(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A52D0: .4byte gUnknown_2038090\n\t"
+        "_080A52D0: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4545,7 +4574,7 @@ __attribute__((naked)) void ScriptCmd_monbgprio_2A(void)
         "	ldrb r0, [r5]\n\t"
         "	b _080A5312\n\t"
         "	.align 2, 0\n\t"
-        "_080A5304: .4byte gUnknown_2038090\n\t"
+        "_080A5304: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5308: .4byte gBattleAnimAttacker\n\t"
         "_080A530C: .4byte gBattleAnimTarget\n\t"
         "_080A5310:\n\t"
@@ -4611,7 +4640,7 @@ __attribute__((naked)) void ScriptCmd_invisible(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A537C: .4byte gUnknown_2038090\n\t"
+        "_080A537C: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5380: .4byte gSprites\n\t"
         ".syntax divided\n\t"
     );
@@ -4649,7 +4678,7 @@ __attribute__((naked)) void ScriptCmd_visible(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A53BC: .4byte gUnknown_2038090\n\t"
+        "_080A53BC: .4byte sBattleAnimScriptPtr\n\t"
         "_080A53C0: .4byte gSprites\n\t"
         ".syntax divided\n\t"
     );
@@ -4693,7 +4722,7 @@ __attribute__((naked)) void ScriptCmd_doublebattle_2D(void)
         "	movs r0, #0\n\t"
         "	b _080A5428\n\t"
         "	.align 2, 0\n\t"
-        "_080A5410: .4byte gUnknown_2038090\n\t"
+        "_080A5410: .4byte sBattleAnimScriptPtr\n\t"
         "_080A5414: .4byte gBattleAnimAttacker\n\t"
         "_080A5418: .4byte gBattleAnimTarget\n\t"
         "_080A541C:\n\t"
@@ -4783,7 +4812,7 @@ __attribute__((naked)) void ScriptCmd_doublebattle_2E(void)
         "	movs r0, #0\n\t"
         "	b _080A54D8\n\t"
         "	.align 2, 0\n\t"
-        "_080A54C0: .4byte gUnknown_2038090\n\t"
+        "_080A54C0: .4byte sBattleAnimScriptPtr\n\t"
         "_080A54C4: .4byte gBattleAnimAttacker\n\t"
         "_080A54C8: .4byte gBattleAnimTarget\n\t"
         "_080A54CC:\n\t"
@@ -4840,7 +4869,7 @@ __attribute__((naked)) void sub_080A550C(void)
         "	.align 2, 0\n\t"
         "_080A5528: .4byte gMPlayInfo_SE1\n\t"
         "_080A552C: .4byte gMPlayInfo_SE2\n\t"
-        "_080A5530: .4byte gUnknown_2038090\n\t"
+        "_080A5530: .4byte sBattleAnimScriptPtr\n\t"
         ".syntax divided\n\t"
     );
 }
