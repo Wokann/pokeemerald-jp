@@ -14,6 +14,39 @@ CODE_START, CODE_END = 0x0812A4EC, 0x0812FDE0
 DATA_START, DATA_END = 0x08582308, 0x085886AC
 CODE_SHA256 = 'c6d47b2b3e75ad924829f809b9e193b41a80b7b6a9adc4010f61ca5b4d90b40a'
 DATA_SHA256 = 'e427ae35f89409f31fa7f5489934ee8fe2cbf22a405375f3505b36713a349137'
+RUNTIME_POINTERS = (
+    'sMenuGfx',
+    'sSelectedPikaPowerTile',
+    'sReelOverlay_Tilemap',
+    'sDigitalDisplayGfxPtr',
+    'sReelTimeGfxPtr',
+    'sReelButtonPress_Tilemap',
+    'sReelBackground_Gfx',
+    'sImageTable_ReelTimePikachu',
+    'sImageTable_ReelTimeMachineAntennae',
+    'sImageTable_ReelTimeMachine',
+    'sImageTable_BrokenReelTimeMachine',
+    'sImageTable_DigitalDisplay_Reel',
+    'sImageTable_DigitalDisplay_Time',
+    'sImageTable_DigitalDisplay_Insert',
+    'sImageTable_DigitalDisplay_Stop',
+    'sImageTable_DigitalDisplay_Win',
+    'sImageTable_DigitalDisplay_Lose',
+    'sImageTable_DigitalDisplay_Bonus',
+    'sImageTable_DigitalDisplay_Big',
+    'sImageTable_DigitalDisplay_Reg',
+    'sImageTable_DigitalDisplay_AButton',
+    'sImageTable_DigitalDisplay_Smoke',
+    'sImageTable_DigitalDisplay_Number',
+    'sImageTable_DigitalDisplay_Pokeball',
+    'sImageTable_DigitalDisplay_DPad',
+    'sReelBackgroundSpriteSheet',
+    'sSlotMachineSpritesheetsPtr',
+    'sSlotMachine',
+)
+RUNTIME_OBJECTS = {name: (0x0203A794 + 4 * i, 4)
+                   for i, name in enumerate(RUNTIME_POINTERS)}
+RUNTIME_OBJECTS["sImageTables_DigitalDisplay"] = (0x03001188, 26 * 4)
 RESOURCE_RE = re.compile(r'^SLOT_MACHINE_GRAPHICS\((\w+)\) const (u8|u16|u32) \w+\[\] = INC(?:BIN|GFX)_U(?:8|16|32)\("([^"]+)"(?:, "([^"]+)")?\);$', re.M)
 OTHER_GRAPHICS = {
     'gSlotMachineMenu_Pal': (0x0858544C, 160),
@@ -183,20 +216,26 @@ class SlotMachineDataTests(unittest.TestCase):
                                'sSubsprites_DigitalDisplay_Unused1': 16,
                                'sSubspriteTable_DigitalDisplay_Unused1': 8}.items():
                 self.assertRegex(definitions, r'(?m)^\w+ ' + f'{size:08x}' + r' r ' + name + '$')
-            for name in ('sSlotMachine', 'sMenuGfx', 'sImageTables_DigitalDisplay'):
-                self.assertNotRegex(definitions, r'(?m)\b' + name + '$')
+            for name, (_, size) in RUNTIME_OBJECTS.items():
+                self.assertRegex(definitions, r'(?m)^\w+ ' + f'{size:08x}' + r' b ' + name + '$')
             def substitute(text):
                 for name, obj in objects.items():
                     text = text.replace('src/' + name + '.o(', '"' + str(obj) + '"(')
                 return text
+            ram = ''.join(f' .slot_ram_{name} {address:#x} (NOLOAD) : '
+                          + '{ ' + substitute(f'src/slot_machine.o(.bss.{name});') + ' }'
+                          for name, (address, _) in RUNTIME_OBJECTS.items())
             script = temporary / 'module.ld'
             script.write_text('SECTIONS { .slot_code ' + hex(CODE_START) + ': { ' + substitute(code)
                               + ' } .slot_data ' + hex(DATA_START) + ': { ' + substitute(data)
-                              + ' } /DISCARD/ : { *(.text*) *(.rodata*) *(.data*) *(.bss*) '
+                              + ' }' + ram + ' /DISCARD/ : { *(.text*) *(.rodata*) *(.data*) *(.bss*) '
                               + '*(.comment*) *(.note*) *(.ARM.attributes) } }\n')
             elf = temporary / 'module.elf'
             run(['tools/binutils/bin/arm-none-eabi-ld', '-T', script, '-o', elf,
                  '--just-symbols=' + str(ROOT / 'pokeemerald_jp.elf'), *objects.values()])
+            linked_symbols = run(['tools/binutils/bin/arm-none-eabi-nm', '-S', '--defined-only', elf], text=True).stdout
+            for name, (address, size) in RUNTIME_OBJECTS.items():
+                self.assertRegex(linked_symbols, rf'(?m)^{address:08x} {size:08x} b {name}$')
             for section, first, last, digest in (('.slot_code', CODE_START, CODE_END, CODE_SHA256),
                                                  ('.slot_data', DATA_START, DATA_END, DATA_SHA256)):
                 output = temporary / (section[1:] + '.bin')

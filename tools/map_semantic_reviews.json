@@ -212672,7 +212672,7 @@
         {
           "path": "src/slot_machine.c",
           "selector": "file",
-          "sha256": "44d4e8a17ab7043cf2c746e0627820f09d95812f43ef80d243d4efd27adca3d3"
+          "sha256": "2b587584226a4095bd7f872decf19418e8c940934b6f1de9a4065b9a0415e333"
         },
         {
           "path": "src/starter_choose.c",
