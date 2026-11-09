@@ -15,16 +15,37 @@ extern u16 KeyInterCB_SelfIdle(u32 key);
 #define OVERWORLD_DUMMY_WARP_DATA __attribute__((section(".rodata.overworld_dummy_warp_data")))
 #define OVERWORLD_MOVEMENT_TABLES __attribute__((section(".rodata.overworld_movement_tables")))
 
-extern void *sUnusedOverworldCallback;
 
 #define linkDirection(obj) ((u8 *)obj)[offsetof(typeof(*obj), range)] // -> rangeX
 
-extern struct InitialPlayerAvatarState sInitialPlayerAvatarState;
-extern struct WarpData sWarpDestination;
-extern struct WarpData sFixedDiveWarp;
-extern struct WarpData sFixedHoleWarp;
+static void *sUnusedOverworldCallback __attribute__((section(".bss.sUnusedOverworldCallback"), aligned(4), used)) = NULL;
+static u8 sPlayerLinkStates[MAX_LINK_PLAYERS] __attribute__((section(".bss.sPlayerLinkStates"), aligned(1), used)) = {0};
+static u16 (*sPlayerKeyInterceptCallback)(u32) __attribute__((section(".bss.sPlayerKeyInterceptCallback"), aligned(4), used)) = NULL;
+static bool8 sReceivingFromLink __attribute__((section(".bss.sReceivingFromLink"), aligned(1), used)) = FALSE;
+static u8 sRfuKeepAliveTimer __attribute__((section(".bss.sRfuKeepAliveTimer"), aligned(1), used)) = 0;
+u16 *gOverworldTilemapBuffer_Bg2 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg2"), aligned(4), used)) = NULL;
+u16 *gOverworldTilemapBuffer_Bg1 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg1"), aligned(4), used)) = NULL;
+u16 *gOverworldTilemapBuffer_Bg3 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg3"), aligned(4), used)) = NULL;
+u16 gHeldKeyCodeToSend __attribute__((section(".bss.gHeldKeyCodeToSend"), aligned(2), used)) = 0;
+void (*gFieldCallback)(void) __attribute__((section(".bss.gFieldCallback"), aligned(4), used)) = NULL;
+bool8 (*gFieldCallback2)(void) __attribute__((section(".bss.gFieldCallback2"), aligned(4), used)) = NULL;
+u8 gLocalLinkPlayerId __attribute__((section(".bss.gLocalLinkPlayerId"), aligned(1), used)) = 0;
+u8 gFieldLinkPlayerCount __attribute__((section(".bss.gFieldLinkPlayerCount"), aligned(1), used)) = 0;
+static u8 sObjectEventLoadFlag __attribute__((section(".bss.sObjectEventLoadFlag"), aligned(1), used)) = 0;
+struct WarpData gLastUsedWarp __attribute__((section(".bss.gLastUsedWarp"), aligned(2), used)) = {0};
+static struct WarpData sWarpDestination __attribute__((section(".bss.sWarpDestination"), aligned(2), used)) = {0};
+static struct WarpData sFixedDiveWarp __attribute__((section(".bss.sFixedDiveWarp"), aligned(2), used)) = {0};
+static struct WarpData sFixedHoleWarp __attribute__((section(".bss.sFixedHoleWarp"), aligned(2), used)) = {0};
+static u16 sLastMapSectionId __attribute__((section(".bss.sLastMapSectionId"), aligned(2), used)) = 0;
+static struct InitialPlayerAvatarState sInitialPlayerAvatarState __attribute__((section(".bss.sInitialPlayerAvatarState"), aligned(1), used)) = {0};
+static u16 sAmbientCrySpecies __attribute__((section(".bss.sAmbientCrySpecies"), aligned(2), used)) = 0;
+static bool8 sIsAmbientCryWaterMon __attribute__((section(".bss.sIsAmbientCryWaterMon"), aligned(1), used)) = FALSE;
+struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4] __attribute__((section(".bss.gLinkPlayerObjectEvents"), aligned(1), used)) = {0};
+
+// agbcc rounds this two-byte-member aggregate to the JP four-byte slot.
+STATIC_ASSERT(sizeof(struct InitialPlayerAvatarState) == 4, InitialPlayerAvatarStateJpSize);
+
 extern struct MapHeader *const *const gMapGroups[];
-extern u8 sObjectEventLoadFlag;
 
 u8 MovementEventModeCB_Normal(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8);
 u8 MovementEventModeCB_Ignored(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8);
@@ -684,7 +705,7 @@ __attribute__((naked)) void LoadCurrentMapData(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08084478: .4byte gUnknown_2031F9C\n\t"
+        "_08084478: .4byte sLastMapSectionId\n\t"
         "_0808447C: .4byte gMapHeader\n\t"
         "_08084480: .4byte gSaveBlock1Ptr\n\t"
         ".syntax divided\n\t"
@@ -1427,7 +1448,7 @@ __attribute__((naked)) void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08084AC0: .4byte gMapHeader\n\t"
-        "_08084AC4: .4byte gUnknown_2031F9C\n\t"
+        "_08084AC4: .4byte sLastMapSectionId\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2540,8 +2561,8 @@ __attribute__((naked)) void PlayAmbientCry(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808539C: .4byte gUnknown_2031FA6\n\t"
-        "_080853A0: .4byte gUnknown_2031FA4\n\t"
+        "_0808539C: .4byte sIsAmbientCryWaterMon\n\t"
+        "_080853A0: .4byte sAmbientCrySpecies\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2581,7 +2602,7 @@ __attribute__((naked)) void UpdateAmbientCry(s16 *state, u16 *delayCounter)
         "	movs r0, #4\n\t"
         "	b _08085486\n\t"
         "	.align 2, 0\n\t"
-        "_080853E8: .4byte gUnknown_2031FA4\n\t"
+        "_080853E8: .4byte sAmbientCrySpecies\n\t"
         "_080853EC:\n\t"
         "	movs r0, #1\n\t"
         "	b _08085486\n\t"
@@ -2693,7 +2714,7 @@ __attribute__((naked)) void ChooseAmbientCrySpecies(void)
         "	b _080854CA\n\t"
         "	.align 2, 0\n\t"
         "_080854BC: .4byte gSaveBlock1Ptr\n\t"
-        "_080854C0: .4byte gUnknown_2031FA6\n\t"
+        "_080854C0: .4byte sIsAmbientCryWaterMon\n\t"
         "_080854C4:\n\t"
         "	ldr r0, _080854D4\n\t"
         "	bl GetLocalWildMon\n\t"
@@ -2703,8 +2724,8 @@ __attribute__((naked)) void ChooseAmbientCrySpecies(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080854D4: .4byte gUnknown_2031FA6\n\t"
-        "_080854D8: .4byte gUnknown_2031FA4\n\t"
+        "_080854D4: .4byte sIsAmbientCryWaterMon\n\t"
+        "_080854D8: .4byte sAmbientCrySpecies\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4809,7 +4830,7 @@ __attribute__((naked)) void CB1_OverworldLink(void)
         "_08086580: .4byte gWirelessCommType\n\t"
         "_08086584: .4byte gLocalLinkPlayerId\n\t"
         "_08086588: .4byte gLinkPartnersHeldKeys\n\t"
-        "_0808658C: .4byte gUnknown_3000E14\n\t"
+        "_0808658C: .4byte sPlayerKeyInterceptCallback\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4847,8 +4868,8 @@ __attribute__((naked)) void SetKeyInterceptCallback(u16 (*func)(u32))
         "	str r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080865C0: .4byte gUnknown_3000E19\n\t"
-        "_080865C4: .4byte gUnknown_3000E14\n\t"
+        "_080865C0: .4byte sRfuKeepAliveTimer\n\t"
+        "_080865C4: .4byte sPlayerKeyInterceptCallback\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4876,7 +4897,7 @@ __attribute__((naked)) void CheckRfuKeepAliveTimer(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080865EC: .4byte gWirelessCommType\n\t"
-        "_080865F0: .4byte gUnknown_3000E19\n\t"
+        "_080865F0: .4byte sRfuKeepAliveTimer\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4897,7 +4918,7 @@ __attribute__((naked)) void ResetAllPlayerLinkStates(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08086608: .4byte gUnknown_3000E10\n\t"
+        "_08086608: .4byte sPlayerLinkStates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4924,7 +4945,7 @@ __attribute__((naked)) bool8 AreAllPlayersInTradingState(void)
         "	b _0808663C\n\t"
         "	.align 2, 0\n\t"
         "_0808662C: .4byte gFieldLinkPlayerCount\n\t"
-        "_08086630: .4byte gUnknown_3000E10\n\t"
+        "_08086630: .4byte sPlayerLinkStates\n\t"
         "_08086634:\n\t"
         "	adds r1, #1\n\t"
         "	cmp r1, r2\n\t"
@@ -4962,7 +4983,7 @@ __attribute__((naked)) bool8 IsAnyPlayerInTradingState(void)
         "	b _08086674\n\t"
         "	.align 2, 0\n\t"
         "_08086664: .4byte gFieldLinkPlayerCount\n\t"
-        "_08086668: .4byte gUnknown_3000E10\n\t"
+        "_08086668: .4byte sPlayerLinkStates\n\t"
         "_0808666C:\n\t"
         "	adds r1, #1\n\t"
         "	cmp r1, r2\n\t"
@@ -5020,7 +5041,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl InitMenuBasedScript\n\t"
         "	b _0808688A\n\t"
         "	.align 2, 0\n\t"
-        "_080866CC: .4byte gUnknown_3000E10\n\t"
+        "_080866CC: .4byte sPlayerLinkStates\n\t"
         "_080866D0: .4byte KeyInterCB_DeferToEventScript + 1\n\t"
         "_080866D4:\n\t"
         "	movs r0, #0x83\n\t"
@@ -5083,7 +5104,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl InitLinkRoomStartMenuScript\n\t"
         "	b _08086816\n\t"
         "	.align 2, 0\n\t"
-        "_08086764: .4byte gUnknown_3000E10\n\t"
+        "_08086764: .4byte sPlayerLinkStates\n\t"
         "_08086768: .4byte KeyInterCB_DeferToEventScript + 1\n\t"
         "_0808676C:\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5102,7 +5123,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl CreateConfirmLeaveTradeRoomPrompt\n\t"
         "	b _08086816\n\t"
         "	.align 2, 0\n\t"
-        "_08086790: .4byte gUnknown_3000E10\n\t"
+        "_08086790: .4byte sPlayerLinkStates\n\t"
         "_08086794: .4byte KeyInterCB_DeferToEventScript + 1\n\t"
         "_08086798:\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5123,7 +5144,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl sub_08086ECC\n\t"
         "	b _08086816\n\t"
         "	.align 2, 0\n\t"
-        "_080867C0: .4byte gUnknown_3000E10\n\t"
+        "_080867C0: .4byte sPlayerLinkStates\n\t"
         "_080867C4: .4byte KeyInterCB_DeferToEventScript + 1\n\t"
         "_080867C8:\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5142,7 +5163,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl sub_08086E74\n\t"
         "	b _08086816\n\t"
         "	.align 2, 0\n\t"
-        "_080867EC: .4byte gUnknown_3000E10\n\t"
+        "_080867EC: .4byte sPlayerLinkStates\n\t"
         "_080867F0: .4byte KeyInterCB_DeferToRecvQueue + 1\n\t"
         "_080867F4:\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5169,7 +5190,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	beq _0808684C\n\t"
         "	b _0808688A\n\t"
         "	.align 2, 0\n\t"
-        "_08086828: .4byte gUnknown_3000E10\n\t"
+        "_08086828: .4byte sPlayerLinkStates\n\t"
         "_0808682C: .4byte KeyInterCB_DeferToSendQueue + 1\n\t"
         "_08086830:\n\t"
         "	mov r1, r8\n\t"
@@ -5185,7 +5206,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	strb r1, [r0]\n\t"
         "	b _0808688A\n\t"
         "	.align 2, 0\n\t"
-        "_08086848: .4byte gUnknown_3000E10\n\t"
+        "_08086848: .4byte sPlayerLinkStates\n\t"
         "_0808684C:\n\t"
         "	ldr r0, _08086858\n\t"
         "	adds r0, r7, r0\n\t"
@@ -5193,7 +5214,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	strb r1, [r0]\n\t"
         "	b _0808688A\n\t"
         "	.align 2, 0\n\t"
-        "_08086858: .4byte gUnknown_3000E10\n\t"
+        "_08086858: .4byte sPlayerLinkStates\n\t"
         "_0808685C:\n\t"
         "	ldr r0, _08086874\n\t"
         "	adds r0, r7, r0\n\t"
@@ -5206,7 +5227,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	bl SetKeyInterceptCallback\n\t"
         "	b _0808688A\n\t"
         "	.align 2, 0\n\t"
-        "_08086874: .4byte gUnknown_3000E10\n\t"
+        "_08086874: .4byte sPlayerLinkStates\n\t"
         "_08086878: .4byte KeyInterCB_SelfIdle + 1\n\t"
         "_0808687C:\n\t"
         "	ldr r0, _08086898\n\t"
@@ -5224,7 +5245,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08086898: .4byte gUnknown_3000E10\n\t"
+        "_08086898: .4byte sPlayerLinkStates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5282,7 +5303,7 @@ __attribute__((naked)) void UpdateAllLinkPlayers(u16 *a0, s32 a1)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08086900: .4byte gUnknown_3000E10\n\t"
+        "_08086900: .4byte sPlayerLinkStates\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5613,7 +5634,7 @@ __attribute__((naked)) u16 KeyInterCB_Ready(u32 keyOrPlayerId)
         "	movs r0, #0x1d\n\t"
         "	b _08086B0A\n\t"
         "	.align 2, 0\n\t"
-        "_08086AF8: .4byte gUnknown_3000E10\n\t"
+        "_08086AF8: .4byte sPlayerLinkStates\n\t"
         "_08086AFC: .4byte gMain\n\t"
         "_08086B00: .4byte KeyInterCB_ExitingSeat + 1\n\t"
         "_08086B04:\n\t"
@@ -5673,7 +5694,7 @@ __attribute__((naked)) u16 KeyInterCB_WaitForPlayersToExit(u32 keyOrPlayerId)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08086B54: .4byte gUnknown_3000E10\n\t"
+        "_08086B54: .4byte sPlayerLinkStates\n\t"
         "_08086B58: .4byte EventScript_DoLinkRoomExit\n\t"
         "_08086B5C: .4byte KeyInterCB_SendNothing_2 + 1\n\t"
         ".syntax divided\n\t"
@@ -5738,9 +5759,9 @@ __attribute__((naked)) u32 GetCableClubPartnersReady(void)
         "	movs r0, #2\n\t"
         "	b _08086BDC\n\t"
         "	.align 2, 0\n\t"
-        "_08086BB8: .4byte gUnknown_3000E14\n\t"
+        "_08086BB8: .4byte sPlayerKeyInterceptCallback\n\t"
         "_08086BBC: .4byte KeyInterCB_Ready + 1\n\t"
-        "_08086BC0: .4byte gUnknown_3000E10\n\t"
+        "_08086BC0: .4byte sPlayerLinkStates\n\t"
         "_08086BC4: .4byte gLocalLinkPlayerId\n\t"
         "_08086BC8: .4byte KeyInterCB_ExitingSeat + 1\n\t"
         "_08086BCC:\n\t"
@@ -6069,7 +6090,7 @@ __attribute__((naked)) const u8 *TryInteractWithPlayer(struct CableClubPlayer *a
         "_08086DA0: .4byte 0xFFFF0000\n\t"
         "_08086DA4: .4byte 0x0000FFFF\n\t"
         "_08086DA8: .4byte 0xFFFFFF00\n\t"
-        "_08086DAC: .4byte gUnknown_3000E10\n\t"
+        "_08086DAC: .4byte sPlayerLinkStates\n\t"
         "_08086DB0: .4byte CableClub_EventScript_TooBusyToNotice\n\t"
         "_08086DB4:\n\t"
         "	adds r0, r2, #0\n\t"
@@ -6290,7 +6311,7 @@ __attribute__((naked)) bool32 Overworld_IsRecvQueueAtMax(void)
         "	movs r0, #1\n\t"
         "	b _08086F20\n\t"
         "	.align 2, 0\n\t"
-        "_08086F18: .4byte gUnknown_3000E18\n\t"
+        "_08086F18: .4byte sReceivingFromLink\n\t"
         "_08086F1C:\n\t"
         "	ldr r1, _08086F28\n\t"
         "	movs r0, #0\n\t"
@@ -6301,7 +6322,7 @@ __attribute__((naked)) bool32 Overworld_IsRecvQueueAtMax(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_08086F28: .4byte gUnknown_3000E18\n\t"
+        "_08086F28: .4byte sReceivingFromLink\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6349,10 +6370,10 @@ __attribute__((naked)) bool32 Overworld_RecvKeysFromLinkIsRunning(void)
         "	movs r0, #1\n\t"
         "	b _08086F92\n\t"
         "	.align 2, 0\n\t"
-        "_08086F7C: .4byte gUnknown_3000E14\n\t"
+        "_08086F7C: .4byte sPlayerKeyInterceptCallback\n\t"
         "_08086F80: .4byte KeyInterCB_DeferToRecvQueue + 1\n\t"
         "_08086F84: .4byte KeyInterCB_DeferToEventScript + 1\n\t"
-        "_08086F88: .4byte gUnknown_3000E18\n\t"
+        "_08086F88: .4byte sReceivingFromLink\n\t"
         "_08086F8C: .4byte gPaletteFade\n\t"
         "_08086F90:\n\t"
         "	movs r0, #0\n\t"
@@ -6387,7 +6408,7 @@ __attribute__((naked)) bool32 Overworld_SendKeysToLinkIsRunning(void)
         "	movs r0, #0\n\t"
         "	b _08086FCA\n\t"
         "	.align 2, 0\n\t"
-        "_08086FC0: .4byte gUnknown_3000E14\n\t"
+        "_08086FC0: .4byte sPlayerKeyInterceptCallback\n\t"
         "_08086FC4: .4byte KeyInterCB_DeferToSendQueue + 1\n\t"
         "_08086FC8:\n\t"
         "	movs r0, #1\n\t"
