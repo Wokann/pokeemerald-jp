@@ -143,7 +143,7 @@ POKENAV_LIST_DATA static const struct SpriteTemplate sSpriteTemplate_UpDownArrow
     .callback = SpriteCallbackDummy,
 };
 
-extern u32 sMoveWindowDownIndex;
+static u32 sMoveWindowDownIndex __attribute__((section(".bss.sMoveWindowDownIndex"), aligned(4), used)) = 0;
 extern void ClearRematchPokeballIcon(u16 windowId, u32 tileOffset);
 
 bool32 CreatePokenavList(const struct BgTemplate *bgTemplate, struct PokenavListTemplate *listTemplate, u32 tileOffset)

@@ -118,7 +118,6 @@ enum
     RIBBONS_MON_LIST_FUNC_OPEN_RIBBONS_SUMMARY
 };
 
-extern u8 sInitialLoadId; // JP IWRAM, bound in ld_script_jp.txt
 
 // JP sign-extends the u8 load id at call sites (pokeemerald gfx.c declared it s8).
 extern s8 GetConditionGraphMenuCurrentLoadIndex(void);

@@ -23411,7 +23411,7 @@
         {
           "path": "src/pokenav.c",
           "selector": "file",
-          "sha256": "0e5f3622edcd1236d679b156bf668813893324432381a2c4abba480d6002eb8b"
+          "sha256": "96f28277c510bb740715c63f61c5dd87e416f8bbd73f2bf6258c790e380ff90d"
         },
         {
           "path": "src/scrcmd.c",
