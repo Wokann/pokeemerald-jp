@@ -25,7 +25,7 @@
 
 #define STATE_END 0xFF
 
-struct CableCarData
+struct CableCar
 {
     u8 bgTaskId;
     u8 state;
@@ -56,13 +56,17 @@ struct CableCarData
     u16 *groundTilemap;
     u16 *treesTilemap;
     u16 *bgMountainsTilemap;
-    u16 *pylonTopTilemap;
+    const u16 *pylonTopTilemap;
     u16 *pylonPoleTilemap;
 };
 
-// JP: no EWRAM_DATA attribute (breaks agbcc struct tag parsing); ld alias
-// sCableCar = gGroundTilemapData places the pointer at the JP ROM address.
-extern struct CableCarData *sCableCar;
+static struct CableCar *sCableCar __attribute__((section(".bss.sCableCar"), aligned(4), used)) = NULL;
+static u8 sGroundX_Up __attribute__((section(".bss.sGroundX_Up"), aligned(1), used)) = 0;
+static u8 sGroundY_Up __attribute__((section(".bss.sGroundY_Up"), aligned(1), used)) = 0;
+static u8 sGroundSegmentY_Up __attribute__((section(".bss.sGroundSegmentY_Up"), aligned(1), used)) = 0;
+static u8 sGroundX_Down __attribute__((section(".bss.sGroundX_Down"), aligned(1), used)) = 0;
+static u8 sGroundY_Down __attribute__((section(".bss.sGroundY_Down"), aligned(1), used)) = 0;
+static u8 sGroundSegmentY_Down __attribute__((section(".bss.sGroundSegmentY_Down"), aligned(1), used)) = 0;
 
 extern void CB2_LoadCableCar(void);
 
@@ -76,21 +80,15 @@ extern const u32 gCableCarDoor_Gfx[];
 extern const u32 gCableCarCable_Gfx[];
 extern const u16 gCableCar_Pal[];
 extern u8 AddPseudoEventObject(u16 graphicsId, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority);
-extern u8 sGroundX_Up;
-extern u8 sGroundY_Up;
-extern u8 sGroundSegmentY_Up;
-extern u8 sGroundX_Down;
-extern u8 sGroundY_Down;
-extern u8 sGroundSegmentY_Down;
 
 void CB2_CableCar(void);
 void Task_CableCar(u8 taskId);
 void Task_AnimateBgGoingUp(u8 taskId);
 void Task_AnimateBgGoingDown(u8 taskId);
 void VBlankCB_CableCar(void);
-extern void CreateCableCarSprites(void);
+static void CreateCableCarSprites(void);
 extern void SetBgRegs(bool8 value);
-extern void InitGroundTilemapData(u8 mode);
+static void InitGroundTilemapData(bool8 goingDown);
 extern void DrawNextGroundSegmentGoingUp(void);
 extern void DrawNextGroundSegmentGoingDown(void);
 
@@ -861,7 +859,7 @@ void SetBgRegs(bool8 active)
 #define sSameDir data[1]
 #define sDelay   data[2]
 
-void LoadCableCarSprites(void)
+static void CreateCableCarSprites(void)
 {
     u8 spriteId;
     u8 i;
@@ -1073,4 +1071,29 @@ void DrawNextGroundSegmentGoingDown(void)
         sCableCar->groundTileIdx = -2;
         BufferNextGroundSegment();
     }
+}
+
+static void InitGroundTilemapData(bool8 goingDown)
+{
+    if (goingDown == 0)
+        goto mode0;
+    if (goingDown == 1)
+        goto mode1;
+mode0:
+    sCableCar->groundTilemapOffset = 2;
+    sCableCar->groundSegmentXStart = 0;
+    sCableCar->groundSegmentYStart = 0x14;
+    sCableCar->groundTileIdx = 0xC;
+    BufferNextGroundSegment();
+    DrawNextGroundSegmentGoingUp();
+    goto done;
+mode1:
+    sCableCar->groundTilemapOffset = 2;
+    sCableCar->groundSegmentXStart = 0x1C;
+    sCableCar->groundSegmentYStart = 0x14;
+    sCableCar->groundTileIdx = 4;
+    BufferNextGroundSegment();
+    DrawNextGroundSegmentGoingDown();
+done:
+    sCableCar->groundTimer = 0;
 }
