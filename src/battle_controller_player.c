@@ -4682,7 +4682,7 @@ __attribute__((naked)) void WaitForMonSelection(void)
         "_0805946C: .4byte BattleMainCB2 + 1\n\t"
         "_08059470: .4byte gPaletteFade\n\t"
         "_08059474: .4byte gPartyMenuUseExitCallback\n\t"
-        "_08059478: .4byte gUnknown_203CBB5\n\t"
+        "_08059478: .4byte gSelectedMonPartyId\n\t"
         "_0805947C: .4byte gBattlePartyCurrentOrder\n\t"
         "_08059480:\n\t"
         "	movs r0, #1\n\t"

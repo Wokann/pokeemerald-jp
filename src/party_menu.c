@@ -188,7 +188,24 @@ static void CB2_ReturnToPartyMenuFromWritingMail(void);
 static void Task_DisplayGaveMailFromPartyMessage(u8 taskId);
 void DoEasyChatScreen(u8 type, u16 *words, MainCallback exitCallback, u8 displayedPersonType);
 void sub_081C47A0(u8 location, MainCallback callback); // GoToBattlePyramidBagMenu
-extern u16 sPartyMenuItemId;
+static struct PartyMenuInternal *sPartyMenuInternal __attribute__((section(".bss.sPartyMenuInternal"), aligned(4), used)) = NULL;
+struct PartyMenu gPartyMenu __attribute__((section(".bss.gPartyMenu"), aligned(4), used)) = {0};
+static struct PartyMenuBox *sPartyMenuBoxes __attribute__((section(".bss.sPartyMenuBoxes"), aligned(4), used)) = NULL;
+static u8 *sPartyBgGfxTilemap __attribute__((section(".bss.sPartyBgGfxTilemap"), aligned(4), used)) = NULL;
+static u8 *sPartyBgTilemapBuffer __attribute__((section(".bss.sPartyBgTilemapBuffer"), aligned(4), used)) = NULL;
+bool8 gPartyMenuUseExitCallback __attribute__((section(".bss.gPartyMenuUseExitCallback"), aligned(1), used)) = 0;
+u8 gSelectedMonPartyId __attribute__((section(".bss.gSelectedMonPartyId"), aligned(1), used)) = 0;
+MainCallback gPostMenuFieldCallback __attribute__((section(".bss.gPostMenuFieldCallback"), aligned(4), used)) = NULL;
+static u16 *sSlot1TilemapBuffer __attribute__((section(".bss.sSlot1TilemapBuffer"), aligned(4), used)) = 0;
+static u16 *sSlot2TilemapBuffer __attribute__((section(".bss.sSlot2TilemapBuffer"), aligned(4), used)) = 0;
+u8 gSelectedOrderFromParty[MAX_FRONTIER_PARTY_SIZE] __attribute__((section(".bss.gSelectedOrderFromParty"), aligned(1), used)) = {0};
+static u16 sPartyMenuItemId __attribute__((section(".bss.sPartyMenuItemId"), aligned(2), used)) = 0;
+u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] __attribute__((section(".bss.gBattlePartyCurrentOrder"), aligned(1), used)) = {0};
+void (*gItemUseCB)(u8, TaskFunc) __attribute__((section(".bss.gItemUseCB"), aligned(4), used)) = NULL;
+
+STATIC_ASSERT(sizeof(gPartyMenu) == 20, PartyMenuRuntimeJpSize);
+STATIC_ASSERT(offsetof(struct PartyMenu, data) == 14, PartyMenuDataJpOffset);
+STATIC_ASSERT(sizeof(gBattlePartyCurrentOrder) == 3, BattlePartyCurrentOrderJpSize);
 u8 CurrentBattlePyramidLocation(void);
 struct RfuGameCompatibilityData gRfuPartnerCompatibilityData;
 extern u16 gUnionRoomOfferedSpecies;
@@ -545,7 +562,6 @@ static void CreateCancelConfirmPokeballSprites(void);
 static void LoadPartyMenuPokeballGfx(void);
 static void LoadPartyMenuAilmentGfx(void);
 void ScanlineEffect_Stop(void);
-extern struct PartyMenuInternal *sPartyMenuInternal;
 s8 Menu_ProcessInputNoWrapAround_other(void);
 s8 ProcessMenuInput_other(void);
 u8 Menu_GetCursorPos(void);
@@ -556,8 +572,6 @@ static void SlidePartyMenuBoxOneStep(u8 taskId);
 static void Task_SlideSelectedSlotsOffscreen(u8 taskId);
 static void Task_SlideSelectedSlotsOnscreen(u8 taskId);
 static void SwitchPartyMon(void);
-extern u16 *sSlot1TilemapBuffer;
-extern u16 *sSlot2TilemapBuffer;
 extern u8 gLastViewedMonIndex;
 extern const u8 sSlotTilemap_Main[];
 extern const u8 sSlotTilemap_MainNoHP[];
@@ -814,10 +828,6 @@ static void Task_ExitPartyMenu(u8 taskId)
     }
 }
 
-extern struct PartyMenuInternal *sPartyMenuInternal;
-extern void *sPartyBgTilemapBuffer;
-extern void *sPartyBgGfxTilemap;
-extern struct PartyMenuBox *sPartyMenuBoxes;
 
 
 void reset_brm(void)
@@ -831,7 +841,7 @@ void reset_brm(void)
 
 static bool8 AllocPartyMenuBg(void)
 {
-    void **buf = &sPartyBgTilemapBuffer;
+    u8 **buf = &sPartyBgTilemapBuffer;
     *buf = Alloc(0x800);
     if (*buf == NULL)
         return FALSE;

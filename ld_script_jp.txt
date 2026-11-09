@@ -18,7 +18,6 @@ gBattlerStatusSummaryTaskId = gUnknown_2024158;
 RecordedBattle_RecordAllBattlerData = sub_08185008;
 SetBattleEndCallbacks = sub_080583C0;
 gPlayerPCItemPageInfo = gUnknown_203B984;
-gSelectedMonPartyId = gUnknown_203CBB5;
 sBikeCyclingTimer = gUnknown_203A824;
 sPrimaryTilesetAnimCounter = gUnknown_3000F36;
 sPrimaryTilesetAnimCounterMax = gUnknown_3000F38;
