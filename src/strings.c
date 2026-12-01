@@ -2619,17 +2619,6 @@ const u8 gText_BlenderMaxSpeedRecord[] BB_DATA(gText_BlenderMaxSpeedRecord) = _(
 const u8 gText_234Players[] BB_DATA(gText_234Players) = _("ふたり\nさんにん\nよにん");
 
 
-#define UNION_ROOM_BATTLE_TEXT_DATA __attribute__((section(".rodata.strings_union_room_battle")))
-
-const u8 gText_CommStandbyAwaitingOtherPlayer[] UNION_ROOM_BATTLE_TEXT_DATA = _(
-    "つうしんたいきちゅう\n"
-    "あいての　せんたくを　まっています…");
-
-const u8 gText_BattleWasRefused[] UNION_ROOM_BATTLE_TEXT_DATA = _("たいせんを　ことわられました{PAUSE 60}");
-
-const u8 gText_RefusedBattle[] UNION_ROOM_BATTLE_TEXT_DATA = _("たいせんを　ことわりました{PAUSE 60}");
-
-#undef UNION_ROOM_BATTLE_TEXT_DATA
 
 
 

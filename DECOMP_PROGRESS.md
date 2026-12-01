@@ -25,11 +25,11 @@
 
 ## 自然段与文件归属
 
-- 链接脚本具名选择器（包含本地 include）：.text=7095、.rodata=1965、.bss=531；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
+- 链接脚本具名选择器（包含本地 include）：.text=7090、.rodata=1963、.bss=531；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
 - 实际 JP ELF/map 输入证据：map_ELF_extents_consistent。
-- 正长度链接输入段：10526；实际具名输入：.text=7091、.rodata=2116、.bss=531。
-- 当前对象内没有具名输入段的对象数：561/853（只观察发射形式，不代表语义归属或高级化完成）。
-- 同一当前对象分散在 rodata 中的连续区间示例：`src/graphics.o`=72、`src/strings.o`=49、`src/pokemon_storage_system.o`=8、`src/easy_chat.o`=7、`src/frontier_pass.o`=6。这些是待审查布局，不据此自动指定目标文件。
+- 正长度链接输入段：10522；实际具名输入：.text=7086、.rodata=2114、.bss=531。
+- 当前对象内没有具名输入段的对象数：562/853（只观察发射形式，不代表语义归属或高级化完成）。
+- 同一当前对象分散在 rodata 中的连续区间示例：`src/graphics.o`=72、`src/strings.o`=48、`src/pokemon_storage_system.o`=8、`src/easy_chat.o`=7、`src/frontier_pass.o`=6。这些是待审查布局，不据此自动指定目标文件。
 - 真实主题归属与细粒度资源边界完成率：unavailable；本统计不作语义验收。普通段、ROM 字节匹配、C 还原率及归属复核须分别验证。
 
 ## 指标定义

@@ -657,7 +657,6 @@ AddTextPrinterToWindow1 = MG_AddMessageTextPrinter;
 
 GetFlavorRelationByPersonality = sub_0806E30C;
 
-sub_0801A728 = CB2_UnionRoomBattle;
 sub_0801DC54 = FreeUnionRoomChat;
 sub_0801E9F8 = SetChatFunction;
 sub_0801EC7C = GetRegisteredTextByRow;
@@ -1186,11 +1185,7 @@ SECTIONS {
         src/mystery_gift_menu.o(.text);
         src/union_room_player_avatar.o(.text);
         src/wireless_communication_status_screen.o(.text);
-        src/union_room_battle.o(.text.CB2_SetUpPartiesAndStartBattle);
-        src/union_room_battle.o(.text.AddTextPrinterForUnionRoomBattle);
-        src/union_room_battle.o(.text.PrintUnionRoomBattleMessage);
-        src/union_room_battle.o(.text.VBlankCB_UnionRoomBattle);
-        src/union_room_battle.o(.text.CB2_UnionRoomBattle);
+        src/union_room_battle.o(.text);
         src/mystery_gift.o(.text.ClearMysteryGift);
         src/mystery_gift.o(.text.GetSavedWonderNews);
         src/mystery_gift.o(.text.GetSavedWonderCard);
@@ -8571,8 +8566,7 @@ SECTIONS {
         src/mystery_gift_menu.o(.rodata);
         src/union_room_player_avatar.o(.rodata);
         src/wireless_communication_status_screen.o(.rodata);
-        src/union_room_battle.o(.rodata.union_room_battle_ui);
-        src/strings.o(.rodata.strings_union_room_battle);
+        src/union_room_battle.o(.rodata);
         src/mystery_gift.o(.rodata.mystery_gift_core);
         src/mystery_gift_view.o(.rodata.mystery_gift_view);
         src/mystery_gift_server.o(.rodata.mystery_gift_server);

@@ -34,14 +34,14 @@
 static const struct BgTemplate sBgTemplates[];
 static const struct WindowTemplate sWindowTemplates[];
 static const u8 sTextColors[];
-extern struct UnionRoomBattle *sURoomBattleData;
+static EWRAM_DATA struct UnionRoomBattle *sURoomBattleData = NULL;
 
 struct UnionRoomBattle
 {
     s16 textState;
 };
 
-void CB2_SetUpPartiesAndStartBattle(void)
+static void CB2_SetUpPartiesAndStartBattle(void)
 {
     s32 i;
     StartUnionRoomBattle(BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER);
@@ -57,7 +57,7 @@ void CB2_SetUpPartiesAndStartBattle(void)
     SetMainCallback2(CB2_InitBattle);
 }
 
-void AddTextPrinterForUnionRoomBattle(u8 windowId, const u8 *str, u8 x, u8 y, s32 speed)
+static void AddTextPrinterForUnionRoomBattle(u8 windowId, const u8 *str, u8 x, u8 y, s32 speed)
 {
     s32 letterSpacing = 0;
     s32 lineSpacing = 1;
@@ -65,7 +65,7 @@ void AddTextPrinterForUnionRoomBattle(u8 windowId, const u8 *str, u8 x, u8 y, s3
     AddTextPrinterParameterized4(windowId, FONT_NORMAL, x, y, letterSpacing, lineSpacing, sTextColors, speed, str);
 }
 
-bool32 PrintUnionRoomBattleMessage(s16 *state, const u8 *str, s32 speed)
+static bool32 PrintUnionRoomBattleMessage(s16 *state, const u8 *str, s32 speed)
 {
     switch (*state)
     {
@@ -87,7 +87,7 @@ bool32 PrintUnionRoomBattleMessage(s16 *state, const u8 *str, s32 speed)
     return FALSE;
 }
 
-void VBlankCB_UnionRoomBattle(void)
+static void VBlankCB_UnionRoomBattle(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -216,17 +216,15 @@ void CB2_UnionRoomBattle(void)
     UpdatePaletteFade();
 }
 
-#define UNION_ROOM_BATTLE_UI_DATA __attribute__((section(".rodata.union_room_battle_ui")))
-
-static const struct BgTemplate sBgTemplates[] UNION_ROOM_BATTLE_UI_DATA = {
+static const struct BgTemplate sBgTemplates[] = {
     { .bg = 0, .charBaseIndex = 3, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0x000 },
 };
 
-static const struct WindowTemplate sWindowTemplates[] UNION_ROOM_BATTLE_UI_DATA = {
+static const struct WindowTemplate sWindowTemplates[] = {
     { .bg = 0, .tilemapLeft = 3, .tilemapTop = 15, .width = 24, .height = 4, .paletteNum = 14, .baseBlock = 0x0014 },
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u8 sTextColors[] UNION_ROOM_BATTLE_UI_DATA = { 0x01, 0x02, 0x03 };
+static const u8 sTextColors[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
-#undef UNION_ROOM_BATTLE_UI_DATA
+#include "data/strings/union_room_battle.h"

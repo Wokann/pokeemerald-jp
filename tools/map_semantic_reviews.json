@@ -1515,7 +1515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -2645,6 +2645,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -4740,7 +4745,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14474,7 +14479,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17602,7 +17607,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20808,7 +20813,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24029,7 +24034,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26131,7 +26136,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29428,7 +29433,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32418,7 +32423,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34784,7 +34789,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -35276,7 +35281,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35737,6 +35742,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -37247,7 +37257,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39209,7 +39219,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -39494,7 +39504,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39875,6 +39885,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -41560,7 +41575,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -41973,7 +41988,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42354,6 +42369,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -44157,7 +44177,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -44562,7 +44582,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44963,6 +44983,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -45314,7 +45339,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "00a9a7c62d47300ff52685630dca998e9bf5e06a6e04a00100e4c6caaa2efdbd"
+            "makefile_sha256": "b0fe629ef65da3ac5e82a5eadbe5b2b1c29760a0bcefb0cea95d6120e185df91"
           }
         },
         {
@@ -45749,7 +45774,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "00a9a7c62d47300ff52685630dca998e9bf5e06a6e04a00100e4c6caaa2efdbd"
+          "sha256": "b0fe629ef65da3ac5e82a5eadbe5b2b1c29760a0bcefb0cea95d6120e185df91"
         },
         {
           "path": "asm/macros.inc",
@@ -47039,7 +47064,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/tv.c",
@@ -47574,7 +47599,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47975,6 +48000,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -49433,7 +49463,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/tv.c",
@@ -49827,7 +49857,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -50623,6 +50653,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -53889,7 +53924,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -54267,7 +54302,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -56107,6 +56142,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -61944,7 +61984,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -63471,7 +63511,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -65815,6 +65855,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -74597,7 +74642,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -76348,7 +76393,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -79900,6 +79945,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -90146,7 +90196,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -91942,7 +91992,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -95684,6 +95734,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -105295,7 +105350,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -107678,7 +107733,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -109789,6 +109844,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -117113,7 +117173,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -118371,7 +118431,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -119955,6 +120015,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -125252,7 +125317,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -125978,7 +126043,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -127844,6 +127909,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -132700,7 +132770,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -133907,7 +133977,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -135206,6 +135276,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -140303,7 +140378,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -140510,7 +140585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -143276,6 +143351,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -147613,7 +147693,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -148151,7 +148231,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148685,6 +148765,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -152812,7 +152897,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -153168,7 +153253,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -156396,6 +156481,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -162494,7 +162584,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -162818,7 +162908,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -166079,6 +166169,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -172350,7 +172445,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -172922,7 +173017,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -175864,6 +175959,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -181983,7 +182083,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_card.c",
@@ -182565,7 +182665,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -184972,6 +185072,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -191061,7 +191166,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -191390,7 +191495,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -194688,6 +194793,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -201402,7 +201512,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -201653,7 +201763,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -205717,6 +205827,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -213482,7 +213597,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -214040,7 +214155,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -217635,6 +217750,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -224627,7 +224747,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trade.c",
@@ -224862,7 +224982,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -228653,6 +228773,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -235559,7 +235684,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trade.c",
@@ -235797,7 +235922,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -239052,6 +239177,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -247965,7 +248095,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -248227,7 +248357,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -255222,6 +255352,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -265967,7 +266102,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -266539,7 +266674,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -270128,6 +270263,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -277243,7 +277383,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -277788,7 +277928,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -280962,6 +281102,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -287535,7 +287680,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -287816,7 +287961,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -291100,6 +291245,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -296302,7 +296452,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -296535,7 +296685,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -298545,6 +298695,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -302561,7 +302716,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -303045,7 +303200,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -304805,6 +304960,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -308989,7 +309149,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -309734,7 +309894,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -311021,6 +311181,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -314796,7 +314961,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -315096,7 +315261,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -317010,6 +317175,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -321173,7 +321343,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -321755,7 +321925,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -323387,6 +323557,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -327105,7 +327280,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -327301,7 +327476,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -328928,6 +329103,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -332619,7 +332799,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -332894,7 +333074,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -335078,6 +335258,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -339268,7 +339453,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -339826,7 +340011,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -342378,6 +342563,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -347532,7 +347722,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -347791,7 +347981,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -350592,6 +350782,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -354634,7 +354829,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -354851,7 +355046,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -356335,6 +356530,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -358836,7 +359036,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -359340,7 +359540,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -360352,6 +360552,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -362690,7 +362895,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -363096,7 +363301,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -364249,6 +364454,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -367279,7 +367489,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -367661,7 +367871,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -369385,6 +369595,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -372149,7 +372364,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -372451,7 +372666,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -373715,6 +373930,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -375903,7 +376123,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -376144,7 +376364,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -377431,6 +377651,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -379948,7 +380173,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -380226,7 +380451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -381413,6 +381638,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -383741,7 +383971,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -384075,7 +384305,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -385117,6 +385347,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -387308,7 +387543,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -387626,7 +387861,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -388591,6 +388826,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -390988,7 +391228,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -391282,7 +391522,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -392527,6 +392767,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -394915,7 +395160,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -395233,7 +395478,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -396222,6 +396467,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -398391,7 +398641,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -398701,7 +398951,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -399698,6 +399948,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -402004,7 +402259,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -402274,7 +402529,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -403640,6 +403895,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -407848,7 +408108,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -408104,7 +408364,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -411495,6 +411755,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -416289,7 +416554,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -416623,7 +416888,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -418143,6 +418408,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -420685,7 +420955,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -420931,7 +421201,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -421924,6 +422194,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -424249,7 +424524,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_card.c",
@@ -424780,7 +425055,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425522,6 +425797,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -428229,7 +428509,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -428425,7 +428705,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -430489,6 +430769,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -433718,7 +434003,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -433938,7 +434223,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -434199,6 +434484,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -435760,7 +436050,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -435956,7 +436246,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436638,6 +436928,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -438522,7 +438817,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -438950,7 +439245,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439211,6 +439506,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -441965,7 +442265,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/trainer_see.c",
@@ -442489,7 +442789,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -443940,6 +444240,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -446881,7 +447186,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -447098,7 +447403,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447384,6 +447689,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -449224,7 +449534,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -449649,7 +449959,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449910,6 +450220,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -451870,7 +452185,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -452295,7 +452610,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452556,6 +452871,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -454719,7 +455039,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -455040,7 +455360,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455501,6 +455821,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -457398,7 +457723,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -457623,7 +457948,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457884,6 +458209,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -459592,7 +459922,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/time_events.c",
@@ -459937,7 +460267,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -460198,6 +460528,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "native_spans": [
@@ -465569,7 +465904,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
+          "sha256": "672ca7be61c345bf724f1ecd318c80f84c40baef9e3f9acf4940e664a05b1992"
         },
         {
           "path": "src/battle_tower.c",
@@ -465684,7 +466019,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/tilesets.c",
@@ -468143,6 +468478,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -473515,7 +473855,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/tilesets.c",
@@ -476407,6 +476747,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
@@ -479767,7 +480112,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
+          "sha256": "3b96807d69dda62d64bfcc88cdfc13ac8c8c29a9dad1e819203a3f9bea66e74f"
         },
         {
           "path": "src/tilesets.c",
@@ -481556,6 +481901,11 @@
           "path": "src/data/strings/wireless_status_screen.h",
           "selector": "file",
           "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
+        },
+        {
+          "path": "src/data/strings/union_room_battle.h",
+          "selector": "file",
+          "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
         }
       ],
       "us_reference": {
