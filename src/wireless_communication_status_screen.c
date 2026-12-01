@@ -57,8 +57,7 @@ struct WirelessCommunicationStatusScreen
     u8 filler[10];
 };
 
-// JP: ROM data bound via ld_script_jp.txt.
-extern struct WirelessCommunicationStatusScreen *sWirelessStatusScreen;
+static struct WirelessCommunicationStatusScreen *sWirelessStatusScreen;
 static const struct BgTemplate sBgTemplates[];
 static const u32 sBgTiles_Gfx[];
 static const u32 sBgTiles_Tilemap[];
@@ -370,9 +369,7 @@ static bool32 UpdateCommunicationCounts(u32 *groupCounts, u32 *prevGroupCounts, 
     }
 }
 
-#define WIRELESS_STATUS_RESOURCE_DATA __attribute__((section(".rodata.wireless_status_resources")))
-
-static const u16 sPalettes[][16] WIRELESS_STATUS_RESOURCE_DATA = {
+static const u16 sPalettes[][16] = {
     INCGFX_U16("graphics/wireless_status_screen/default.pal", ".gbapal"),
     {}, // All black. Never read
     INCGFX_U16("graphics/wireless_status_screen/anim_00.pal", ".gbapal"),
@@ -391,28 +388,26 @@ static const u16 sPalettes[][16] WIRELESS_STATUS_RESOURCE_DATA = {
     INCGFX_U16("graphics/wireless_status_screen/anim_13.pal", ".gbapal")
 };
 
-static const u32 sBgTiles_Gfx[] WIRELESS_STATUS_RESOURCE_DATA = INCGFX_U32("graphics/wireless_status_screen/bg.png", ".4bpp.lz");
+static const u32 sBgTiles_Gfx[] = INCGFX_U32("graphics/wireless_status_screen/bg.png", ".4bpp.lz");
 
-static const u32 sBgTiles_Tilemap[] WIRELESS_STATUS_RESOURCE_DATA = INCGFX_U32("graphics/wireless_status_screen/bg.bin", ".lz");
+static const u32 sBgTiles_Tilemap[] = INCGFX_U32("graphics/wireless_status_screen/bg.bin", ".lz");
 
-static const struct BgTemplate sBgTemplates[] WIRELESS_STATUS_RESOURCE_DATA = {
+static const struct BgTemplate sBgTemplates[] = {
     { .bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .screenSize = 0, .paletteMode = 0, .priority = 0, .baseTile = 0x000 },
     { .bg = 1, .charBaseIndex = 0, .mapBaseIndex = 8, .screenSize = 0, .paletteMode = 0, .priority = 1, .baseTile = 0x000 },
 };
 
-static const struct WindowTemplate sWindowTemplates[] WIRELESS_STATUS_RESOURCE_DATA = {
+static const struct WindowTemplate sWindowTemplates[] = {
     { .bg = 0, .tilemapLeft = 6, .tilemapTop = 0, .width = 24, .height = 3, .paletteNum = 15, .baseBlock = 0x0001 },
     { .bg = 0, .tilemapLeft = 5, .tilemapTop = 4, .width = 18, .height = 15, .paletteNum = 15, .baseBlock = 0x0049 },
     { .bg = 0, .tilemapLeft = 21, .tilemapTop = 4, .width = 6, .height = 15, .paletteNum = 15, .baseBlock = 0x0157 },
     DUMMY_WIN_TEMPLATE,
 };
 
-#undef WIRELESS_STATUS_RESOURCE_DATA
-
-#define WIRELESS_STATUS_COUNT_DATA __attribute__((section(".rodata.wireless_status_counts")))
+#include "data/strings/wireless_status_screen.h"
 
 // JP formats each group count as a six-byte text record.
-static const u8 sActivityCountTexts[NUM_GROUPTYPES][6] WIRELESS_STATUS_COUNT_DATA =
+static const u8 sActivityCountTexts[NUM_GROUPTYPES][6] =
 {
     _("{DYNAMIC 0}にん"),
     _("{DYNAMIC 1}にん"),
@@ -420,7 +415,7 @@ static const u8 sActivityCountTexts[NUM_GROUPTYPES][6] WIRELESS_STATUS_COUNT_DAT
     _("{DYNAMIC 3}にん"),
 };
 
-static const u8 *const sHeaderTexts[5] WIRELESS_STATUS_COUNT_DATA = {
+static const u8 *const sHeaderTexts[5] = {
     gText_WirelessCommStatus,
     gText_PeopleTrading,
     gText_PeopleBattling,
@@ -428,7 +423,7 @@ static const u8 *const sHeaderTexts[5] WIRELESS_STATUS_COUNT_DATA = {
     gText_PeopleCommunicating,
 };
 
-static const u8 sActivityGroupInfo[][3] WIRELESS_STATUS_COUNT_DATA = {
+static const u8 sActivityGroupInfo[][3] = {
     {ACTIVITY_BATTLE_SINGLE,                 GROUPTYPE_BATTLE, 2},
     {ACTIVITY_BATTLE_DOUBLE,                 GROUPTYPE_BATTLE, 2},
     {ACTIVITY_BATTLE_MULTI,                  GROUPTYPE_BATTLE, 4},
@@ -461,5 +456,3 @@ static const u8 sActivityGroupInfo[][3] WIRELESS_STATUS_COUNT_DATA = {
     {ACTIVITY_BATTLE_TOWER,                  GROUPTYPE_BATTLE, 2},
     {ACTIVITY_BATTLE_TOWER_OPEN,             GROUPTYPE_BATTLE, 2}
 };
-
-#undef WIRELESS_STATUS_COUNT_DATA

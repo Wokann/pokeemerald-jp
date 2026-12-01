@@ -1515,7 +1515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -2640,6 +2640,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -4735,7 +4740,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14469,7 +14474,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17597,7 +17602,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20803,7 +20808,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24024,7 +24029,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26126,7 +26131,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29423,7 +29428,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32413,7 +32418,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34779,7 +34784,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -35271,7 +35276,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35727,6 +35732,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -37237,7 +37247,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39199,7 +39209,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -39484,7 +39494,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39860,6 +39870,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -41545,7 +41560,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -41958,7 +41973,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42334,6 +42349,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -44137,7 +44157,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -44542,7 +44562,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44938,6 +44958,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -45289,7 +45314,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "2e7e2a4caaa64859dd0dac6e22ff24147d8e6f46761278f316f7e469d401fea8"
+            "makefile_sha256": "00a9a7c62d47300ff52685630dca998e9bf5e06a6e04a00100e4c6caaa2efdbd"
           }
         },
         {
@@ -45724,7 +45749,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "2e7e2a4caaa64859dd0dac6e22ff24147d8e6f46761278f316f7e469d401fea8"
+          "sha256": "00a9a7c62d47300ff52685630dca998e9bf5e06a6e04a00100e4c6caaa2efdbd"
         },
         {
           "path": "asm/macros.inc",
@@ -47014,7 +47039,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/tv.c",
@@ -47549,7 +47574,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47945,6 +47970,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -49403,7 +49433,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/tv.c",
@@ -49797,7 +49827,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -50588,6 +50618,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -53854,7 +53889,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -54232,7 +54267,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -56067,6 +56102,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -61904,7 +61944,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -63431,7 +63471,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -65770,6 +65810,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -74552,7 +74597,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -76303,7 +76348,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -79850,6 +79895,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -90096,7 +90146,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -91892,7 +91942,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -95629,6 +95679,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -105240,7 +105295,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -107623,7 +107678,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -109729,6 +109784,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -117053,7 +117113,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -118311,7 +118371,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -119890,6 +119950,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -125187,7 +125252,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -125913,7 +125978,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -127774,6 +127839,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -132630,7 +132700,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -133837,7 +133907,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -135131,6 +135201,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -140228,7 +140303,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -140435,7 +140510,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -143196,6 +143271,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -147533,7 +147613,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -148071,7 +148151,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148600,6 +148680,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -152727,7 +152812,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -153083,7 +153168,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -156306,6 +156391,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -162404,7 +162494,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -162728,7 +162818,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -165984,6 +166074,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -172255,7 +172350,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -172827,7 +172922,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -175764,6 +175859,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -181883,7 +181983,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_card.c",
@@ -182465,7 +182565,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -184867,6 +184967,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -190956,7 +191061,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -191285,7 +191390,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -194578,6 +194683,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -201292,7 +201402,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -201543,7 +201653,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -205602,6 +205712,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -213367,7 +213482,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -213925,7 +214040,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -217515,6 +217630,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -224507,7 +224627,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trade.c",
@@ -224742,7 +224862,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -228528,6 +228648,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -235434,7 +235559,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trade.c",
@@ -235672,7 +235797,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -238922,6 +239047,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -247835,7 +247965,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -248097,7 +248227,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -255087,6 +255217,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -265832,7 +265967,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -266404,7 +266539,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -269988,6 +270123,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -277103,7 +277243,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -277648,7 +277788,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -280817,6 +280957,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -287390,7 +287535,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -287671,7 +287816,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -290950,6 +291095,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -296152,7 +296302,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -296385,7 +296535,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -298390,6 +298540,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -302406,7 +302561,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -302890,7 +303045,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -304645,6 +304800,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -308829,7 +308989,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -309574,7 +309734,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -310856,6 +311016,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -314631,7 +314796,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -314931,7 +315096,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -316840,6 +317005,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -321003,7 +321173,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -321585,7 +321755,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -323212,6 +323382,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -326930,7 +327105,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -327126,7 +327301,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -328748,6 +328923,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -332439,7 +332619,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -332714,7 +332894,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -334893,6 +335073,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -339083,7 +339268,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -339641,7 +339826,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -342188,6 +342373,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -347342,7 +347532,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -347601,7 +347791,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -350397,6 +350587,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -354439,7 +354634,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -354656,7 +354851,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -356135,6 +356330,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -358636,7 +358836,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -359140,7 +359340,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -360147,6 +360347,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -362485,7 +362690,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -362891,7 +363096,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -364039,6 +364244,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -367069,7 +367279,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -367451,7 +367661,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -369170,6 +369380,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -371934,7 +372149,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -372236,7 +372451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -373495,6 +373710,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -375683,7 +375903,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -375924,7 +376144,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -377206,6 +377426,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -379723,7 +379948,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -380001,7 +380226,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -381183,6 +381408,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -383511,7 +383741,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -383845,7 +384075,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -384882,6 +385112,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -387073,7 +387308,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -387391,7 +387626,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -388351,6 +388586,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -390748,7 +390988,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -391042,7 +391282,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -392282,6 +392522,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -394670,7 +394915,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -394988,7 +395233,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -395972,6 +396217,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -398141,7 +398391,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -398451,7 +398701,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -399443,6 +399693,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -401749,7 +402004,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -402019,7 +402274,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -403380,6 +403635,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -407588,7 +407848,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -407844,7 +408104,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -411230,6 +411490,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -416024,7 +416289,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -416358,7 +416623,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -417873,6 +418138,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -420415,7 +420685,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -420661,7 +420931,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -421649,6 +421919,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -423974,7 +424249,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_card.c",
@@ -424505,7 +424780,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425242,6 +425517,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -427949,7 +428229,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -428145,7 +428425,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -430204,6 +430484,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -433433,7 +433718,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -433653,7 +433938,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433909,6 +434194,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -435470,7 +435760,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -435666,7 +435956,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436343,6 +436633,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -438227,7 +438522,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -438655,7 +438950,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -438911,6 +439206,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -441665,7 +441965,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/trainer_see.c",
@@ -442189,7 +442489,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -443635,6 +443935,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -446576,7 +446881,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -446793,7 +447098,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447074,6 +447379,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -448914,7 +449224,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -449339,7 +449649,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449595,6 +449905,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -451555,7 +451870,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -451980,7 +452295,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452236,6 +452551,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -454399,7 +454719,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -454720,7 +455040,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455176,6 +455496,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -457073,7 +457398,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -457298,7 +457623,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457554,6 +457879,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -459262,7 +459592,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/time_events.c",
@@ -459607,7 +459937,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -459863,6 +460193,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "native_spans": [
@@ -465234,7 +465569,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
+          "sha256": "0360c118196b8171394d8c38948fefdb7d7c202206010a6d52d497ca11bac0c3"
         },
         {
           "path": "src/battle_tower.c",
@@ -465349,7 +465684,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/tilesets.c",
@@ -467803,6 +468138,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -473175,7 +473515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/tilesets.c",
@@ -476062,6 +476402,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
@@ -479422,7 +479767,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
+          "sha256": "08235a90c69aaaaebe5a3d28ae945117db3bdfb49d39277040d2cc8cae76b1d7"
         },
         {
           "path": "src/tilesets.c",
@@ -481206,6 +481551,11 @@
           "path": "src/data/strings/mystery_gift_menu_messages.h",
           "selector": "file",
           "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
+        },
+        {
+          "path": "src/data/strings/wireless_status_screen.h",
+          "selector": "file",
+          "sha256": "d49c08ba143e6bd996cba714edd09c76d108515741e770c27bf08683534c59bc"
         }
       ],
       "us_reference": {
