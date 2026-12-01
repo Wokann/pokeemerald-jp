@@ -35,11 +35,13 @@ try:
     from audit_resource_references import collect_resource_references
     from map_semantic_review import map_review_progress
     from audit_us_reference import us_reference
+    from audit_natural_layout import layout_progress, markdown_lines as layout_markdown_lines
 except ModuleNotFoundError:
     from tools.jp_map_metadata import layout_symbol
     from tools.audit_resource_references import collect_resource_references
     from tools.map_semantic_review import map_review_progress
     from tools.audit_us_reference import us_reference
+    from tools.audit_natural_layout import layout_progress, markdown_lines as layout_markdown_lines
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2631,7 +2633,7 @@ def _build_report(root: Path, us_root: Path) -> dict[str, object]:
     script_data = script_data_progress(root, us_root)
 
     return {
-        "schema": 6,
+        "schema": 7,
         "roots": {"jp": str(root), "us": str(us_root)},
         "files": {
             "jp": {"directories": directory_counts(jp_files), "suffixes": extension_counts(jp_files)},
@@ -2661,6 +2663,7 @@ def _build_report(root: Path, us_root: Path) -> dict[str, object]:
             "ownership": sorted(function_owners, key=lambda item: (
                 item["address"], item["current_owner"], item["current_name"])),
         },
+        "natural_layout": layout_progress(root),
         "transition_files": {name: {"count": len(paths), "paths": paths}
                              for name, paths in transitions.items()},
         "transition_manifest": transition_manifest(jp_files),
@@ -2799,6 +2802,8 @@ def print_report(report: dict[str, object]) -> None:
               len(script_data["event_scripts_raw_baserom_ranges"]),
               sum(candidate["status"] == "ready_for_zero_displacement_owner_split"
                   for candidate in script_data["candidate_splits"])))
+    for line in layout_markdown_lines(report.get("natural_layout")):
+        print(line)
 
 
 def render_markdown_report(report: dict[str, object]) -> str:
@@ -2885,6 +2890,8 @@ def render_markdown_report(report: dict[str, object]) -> str:
         f"{len(script_data['linker']['missing_jp_owners'])}；可见 event_scripts 原始 baserom 范围 "
         f"{len(script_data['event_scripts_raw_baserom_ranges'])}。US 只定义 owner 顺序，JP 范围必须由"
         " JP map/ROM 锚点确认。",
+        "",
+        *layout_markdown_lines(report.get("natural_layout")),
         "",
         "## 指标定义",
         "",
