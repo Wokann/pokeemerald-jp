@@ -25,6 +25,7 @@
 #include "battle.h"
 #include "link.h"
 #include "link_rfu.h"
+#include "link_graphics.h"
 #include "constants/rgb.h"
 #include "constants/trade.h"
 
@@ -52,21 +53,21 @@ struct LinkTestBGInfo
     u32 unused;
 };
 
-static struct BlockTransfer sBlockSend __attribute__((section(".bss.sBlockSend"), aligned(4), used)) = {0};
-static struct BlockTransfer sBlockRecv[MAX_LINK_PLAYERS] __attribute__((section(".bss.sBlockRecv"), aligned(4), used)) = {0};
-static u32 sBlockSendDelayCounter __attribute__((section(".bss.sBlockSendDelayCounter"), aligned(4), used)) = 0;
-static bool32 sDummy1 __attribute__((section(".bss.sDummy1"), aligned(4), used)) = 0;
-static bool8 sDummy2 __attribute__((section(".bss.sDummy2"), aligned(1), used)) = 0;
-static u32 sPlayerDataExchangeStatus __attribute__((section(".bss.sPlayerDataExchangeStatus"), aligned(4), used)) = 0;
-static bool32 sDummy3 __attribute__((section(".bss.sDummy3"), aligned(4), used)) = 0;
-static u8 sLinkTestLastBlockSendPos __attribute__((section(".bss.sLinkTestLastBlockSendPos"), aligned(1), used)) = 0;
-static u8 sLinkTestLastBlockRecvPos[MAX_LINK_PLAYERS] __attribute__((section(".bss.sLinkTestLastBlockRecvPos"), aligned(4), used)) = {0};
-static u8 sNumVBlanksWithoutSerialIntr __attribute__((section(".bss.sNumVBlanksWithoutSerialIntr"), aligned(1), used)) = 0;
-static bool8 sSendBufferEmpty __attribute__((section(".bss.sSendBufferEmpty"), aligned(1), used)) = 0;
-static u16 sSendNonzeroCheck __attribute__((section(".bss.sSendNonzeroCheck"), aligned(2), used)) = 0;
-static u16 sRecvNonzeroCheck __attribute__((section(".bss.sRecvNonzeroCheck"), aligned(2), used)) = 0;
-static u8 sChecksumAvailable __attribute__((section(".bss.sChecksumAvailable"), aligned(1), used)) = 0;
-static u8 sHandshakePlayerCount __attribute__((section(".bss.sHandshakePlayerCount"), aligned(1), used)) = 0;
+static struct BlockTransfer sBlockSend;
+static struct BlockTransfer sBlockRecv[MAX_LINK_PLAYERS];
+static u32 sBlockSendDelayCounter;
+static bool32 sDummy1;
+static bool8 sDummy2;
+static u32 sPlayerDataExchangeStatus;
+static bool32 sDummy3;
+static u8 sLinkTestLastBlockSendPos;
+static u8 sLinkTestLastBlockRecvPos[MAX_LINK_PLAYERS];
+static u8 sNumVBlanksWithoutSerialIntr;
+static bool8 sSendBufferEmpty;
+static u16 sSendNonzeroCheck;
+static u16 sRecvNonzeroCheck;
+static u8 sChecksumAvailable;
+static u8 sHandshakePlayerCount;
 u16 gLinkPartnersHeldKeys[6] __attribute__((section(".bss.gLinkPartnersHeldKeys"), aligned(4), used)) = {0};
 u32 gLinkDebugSeed __attribute__((section(".bss.gLinkDebugSeed"), aligned(4), used)) = 0;
 struct LinkPlayerBlock gLocalLinkPlayerBlock __attribute__((section(".bss.gLocalLinkPlayerBlock"), aligned(4), used)) = {0};
@@ -97,25 +98,25 @@ u8 gLastSendQueueCount __attribute__((section(".bss.gLastSendQueueCount"), align
 struct Link gLink __attribute__((section(".bss.gLink"), aligned(4), used)) = {0};
 u8 gLastRecvQueueCount __attribute__((section(".bss.gLastRecvQueueCount"), aligned(1), used)) = 0;
 u16 gLinkSavedIme __attribute__((section(".bss.gLinkSavedIme"), aligned(2), used)) = 0;
-static u8 sLinkTestDebugValuesEnabled __attribute__((section(".bss.sLinkTestDebugValuesEnabled"), aligned(1), used)) = 0;
-static u8 sDummyFlag __attribute__((section(".bss.sDummyFlag"), aligned(1), used)) = FALSE;
-u32 gBerryBlenderKeySendAttempts __attribute__((section(".bss.gBerryBlenderKeySendAttempts"), aligned(4), used)) = 0;
-u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2] __attribute__((section(".bss.gBlockRecvBuffer"), aligned(4), used)) = {};
-u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE] __attribute__((section(".bss.gBlockSendBuffer"), aligned(4), used)) = {};
-static bool8 sLinkOpen __attribute__((section(".bss.sLinkOpen"), aligned(1), used)) = FALSE;
-u16 gLinkType __attribute__((section(".bss.gLinkType"), aligned(2), used)) = 0;
-static u16 sTimeOutCounter __attribute__((section(".bss.sTimeOutCounter"), aligned(2), used)) = 0;
-struct LinkPlayer gLocalLinkPlayer __attribute__((section(".bss.gLocalLinkPlayer"), aligned(4), used)) = {};
-struct LinkPlayer gLinkPlayers[MAX_RFU_PLAYERS] __attribute__((section(".bss.gLinkPlayers"), aligned(4), used)) = {};
-static struct LinkPlayer sSavedLinkPlayers[MAX_RFU_PLAYERS] __attribute__((section(".bss.sSavedLinkPlayers"), aligned(4), used)) = {};
-static struct {
+EWRAM_DATA static u8 sLinkTestDebugValuesEnabled = 0;
+EWRAM_DATA static u8 sDummyFlag = FALSE;
+EWRAM_DATA u32 gBerryBlenderKeySendAttempts = 0;
+EWRAM_DATA u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2] = {};
+EWRAM_DATA u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE] = {};
+EWRAM_DATA static bool8 sLinkOpen = FALSE;
+EWRAM_DATA u16 gLinkType = 0;
+EWRAM_DATA static u16 sTimeOutCounter = 0;
+EWRAM_DATA struct LinkPlayer gLocalLinkPlayer = {};
+EWRAM_DATA struct LinkPlayer gLinkPlayers[MAX_RFU_PLAYERS] = {};
+EWRAM_DATA static struct LinkPlayer sSavedLinkPlayers[MAX_RFU_PLAYERS] = {};
+static EWRAM_DATA struct {
     u32 status;
     u8 lastRecvQueueCount;
     u8 lastSendQueueCount;
     bool8 disconnected;
-} sLinkErrorBuffer __attribute__((section(".bss.sLinkErrorBuffer"), aligned(4), used)) = {};
-static u16 sReadyCloseLinkAttempts __attribute__((section(".bss.sReadyCloseLinkAttempts"), aligned(2), used)) = 0;
-static void *sLinkErrorBgTilemapBuffer __attribute__((section(".bss.sLinkErrorBgTilemapBuffer"), aligned(4), used)) = NULL;
+} sLinkErrorBuffer = {};
+EWRAM_DATA static u16 sReadyCloseLinkAttempts = 0;
+EWRAM_DATA static void *sLinkErrorBgTilemapBuffer = NULL;
 
 STATIC_ASSERT(sizeof(sBlockSend) == 12, LinkBlockTransferJpSize);
 STATIC_ASSERT(sizeof(gLink) == 4032, LinkRuntimeJpSize);
@@ -168,26 +169,8 @@ void DoSend(void);
 void StopTimer(void);
 void SendRecvDone(void);
 
-static const u16 sWirelessLinkDisplayPal[] __attribute__((section(".rodata.link_ui_graphics"))) = INCGFX_U16("graphics/link/wireless_display.png", ".gbapal");
-static const u32 sWirelessLinkDisplayGfx[] __attribute__((section(".rodata.link_ui_graphics"))) = INCGFX_U32("graphics/link/wireless_display.png", ".4bpp.lz");
-static const u32 sWirelessLinkDisplayTilemap[] __attribute__((section(".rodata.link_ui_graphics"))) = INCGFX_U32("graphics/link/wireless_display.bin", ".lz");
-static const u16 sLinkTestDigitsPal[] __attribute__((section(".rodata.link_ui_graphics"))) = INCGFX_U16("graphics/link/test_digits.png", ".gbapal");
-static const u16 sLinkTestDigitsGfx[] __attribute__((section(".rodata.link_ui_graphics"))) = INCGFX_U16("graphics/link/test_digits.png", ".4bpp");
+static const u16 sCommErrorBg_Gfx[] = INCGFX_U16("graphics/link/comm_error_bg.png", ".4bpp");
 
-// Retained JP link-test status messages, each with its original alignment.
-static const u8 sUnusedLinkTestText0[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("せつぞく　ちゅうです");
-static const u8 sUnusedLinkTestText1[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("せつぞく　できません");
-static const u8 sUnusedLinkTestText2[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("かくにん　ちゅうです");
-static const u8 sUnusedLinkTestText3[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("かくにん　できました");
-static const u8 sUnusedLinkTestText4[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("かくにん　できません");
-static const u8 sUnusedLinkTestText5[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("かくにん　を　かくにん");
-static const u8 sUnusedLinkTestText6[] __attribute__((section(".rodata.link_test_unused_text"), aligned(4))) = _("かくにん　は　しっぱい");
-
-static const u8 sUnusedTransparentWhite[] __attribute__((section(".rodata.link_unused_control"), aligned(1))) = _("{HIGHLIGHT 0}{COLOR 1}");
-static const u16 sCommErrorBg_Gfx[] __attribute__((section(".rodata.link_comm_error_graphics"))) = INCGFX_U16("graphics/link/comm_error_bg.png", ".4bpp");
-
-static const u8 sTextColors[] __attribute__((section(".rodata.link_error_text_data"), aligned(1))) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
-static const u8 sUnusedData[] __attribute__((section(".rodata.link_error_text_data"), aligned(1))) = {0x00, 0xFF, 0xFE, 0xFF, 0x00};
 
 static const struct BlockRequest sBlockRequests[] = {
     [BLOCK_REQ_SIZE_NONE] = {gBlockSendBuffer, 200},
@@ -247,6 +230,9 @@ static const struct WindowTemplate sLinkErrorWindowTemplates[] = {
     }, DUMMY_WIN_TEMPLATE
 };
 
+static const u8 sTextColors[] ALIGNED(1) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+static const u8 sUnusedData[] ALIGNED(1) = {0x00, 0xFF, 0xFE, 0xFF, 0x00};
+
 bool8 IsWirelessAdapterConnected(void)
 {
     SetWirelessCommType1();
@@ -270,8 +256,8 @@ void Task_DestroySelf(u8 taskId)
 
 void InitLinkTestBG(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charBaseBlock, u16 baseChar)
 {
-    LoadPalette(sLinkTestDigitsPal, BG_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
-    DmaCopy16(3, sLinkTestDigitsGfx, (u16 *)BG_CHAR_ADDR(charBaseBlock) + (16 * baseChar), sizeof sLinkTestDigitsGfx);
+    LoadPalette(gLinkTestDigitsPal, BG_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    DmaCopy16(3, gLinkTestDigitsGfx, (u16 *)BG_CHAR_ADDR(charBaseBlock) + (16 * baseChar), sizeof gLinkTestDigitsGfx);
     gLinkTestBGInfo.screenBaseBlock = screenBaseBlock;
     gLinkTestBGInfo.paletteNum = paletteNum;
     gLinkTestBGInfo.baseChar = baseChar;
@@ -293,8 +279,8 @@ void InitLinkTestBG(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charBaseBloc
 
 void UNUSED LoadLinkTestBgGfx(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charBaseBlock)
 {
-    LoadPalette(sLinkTestDigitsPal, BG_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
-    DmaCopy16(3, sLinkTestDigitsGfx, (u16 *)BG_CHAR_ADDR(charBaseBlock), sizeof sLinkTestDigitsGfx);
+    LoadPalette(gLinkTestDigitsPal, BG_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    DmaCopy16(3, gLinkTestDigitsGfx, (u16 *)BG_CHAR_ADDR(charBaseBlock), sizeof gLinkTestDigitsGfx);
     gLinkTestBGInfo.screenBaseBlock = screenBaseBlock;
     gLinkTestBGInfo.paletteNum = paletteNum;
     gLinkTestBGInfo.baseChar = 0;
@@ -1602,10 +1588,10 @@ void CB2_LinkError(void)
 static void ErrorMsg_MoveCloserToPartner(void)
 {
     LoadBgTiles(0, sCommErrorBg_Gfx, 0x20, 0);
-    DecompressAndLoadBgGfxUsingHeap(1, sWirelessLinkDisplayGfx, FALSE, 0, 0);
-    CopyToBgTilemapBuffer(1, sWirelessLinkDisplayTilemap, 0, 0);
+    DecompressAndLoadBgGfxUsingHeap(1, gWirelessLinkDisplayGfx, FALSE, 0, 0);
+    CopyToBgTilemapBuffer(1, gWirelessLinkDisplayTilemap, 0, 0);
     CopyBgTilemapBufferToVram(1);
-    LoadPalette(sWirelessLinkDisplayPal, BG_PLTT_ID(0), 0x20);
+    LoadPalette(gWirelessLinkDisplayPal, BG_PLTT_ID(0), 0x20);
     FillWindowPixelBuffer(WIN_LINK_ERROR_TOP, PIXEL_FILL(0));
     FillWindowPixelBuffer(WIN_LINK_ERROR_BOTTOM, PIXEL_FILL(0));
     AddTextPrinterParameterized3(WIN_LINK_ERROR_TOP, FONT_SHORT_COPY_1, 0x18, 5, sTextColors, 0, gText_CommErrorEllipsis);

@@ -1515,7 +1515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -2615,6 +2615,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -4710,7 +4715,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14444,7 +14449,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17572,7 +17577,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20778,7 +20783,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -23999,7 +24004,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26101,7 +26106,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29398,7 +29403,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32388,7 +32393,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34754,7 +34759,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -35246,7 +35251,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35677,6 +35682,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -37187,7 +37197,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39149,7 +39159,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -39434,7 +39444,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39785,6 +39795,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -41470,7 +41485,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -41883,7 +41898,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42234,6 +42249,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -44037,7 +44057,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -44442,7 +44462,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44813,6 +44833,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -45164,7 +45189,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "494cabb20e656c5d86b230767eed5c5caabbe30d58881555d0d3f85c4693b540"
+            "makefile_sha256": "c174cd4252e69928e0c06d73eff8bd823ba4f07d5566940f459fd8eb4d7518c0"
           }
         },
         {
@@ -45599,7 +45624,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "494cabb20e656c5d86b230767eed5c5caabbe30d58881555d0d3f85c4693b540"
+          "sha256": "c174cd4252e69928e0c06d73eff8bd823ba4f07d5566940f459fd8eb4d7518c0"
         },
         {
           "path": "asm/macros.inc",
@@ -46889,7 +46914,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/tv.c",
@@ -47424,7 +47449,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47795,6 +47820,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -49253,7 +49283,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/tv.c",
@@ -49647,7 +49677,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -50413,6 +50443,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -53679,7 +53714,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -54057,7 +54092,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -55867,6 +55902,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -61704,7 +61744,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -63231,7 +63271,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -65545,6 +65585,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -74327,7 +74372,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -76078,7 +76123,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -79600,6 +79645,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -89846,7 +89896,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -91642,7 +91692,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -95354,6 +95404,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -104965,7 +105020,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -107348,7 +107403,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -109429,6 +109484,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -116753,7 +116813,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -118011,7 +118071,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -119565,6 +119625,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -124862,7 +124927,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -125588,7 +125653,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -127424,6 +127489,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -132280,7 +132350,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -133487,7 +133557,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -134756,6 +134826,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -139853,7 +139928,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -140060,7 +140135,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -141087,7 +141162,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -142781,6 +142856,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -147118,7 +147208,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -147656,7 +147746,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148160,6 +148250,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -152287,7 +152382,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -152643,7 +152738,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -154422,7 +154517,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -155826,6 +155921,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -161924,7 +162034,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -162248,7 +162358,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -163759,7 +163869,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -165464,6 +165574,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -171735,7 +171860,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -172307,7 +172432,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -173673,7 +173798,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -175204,6 +175329,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -181323,7 +181463,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_card.c",
@@ -181905,7 +182045,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -182520,7 +182660,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -184267,6 +184407,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -190356,7 +190511,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -190685,7 +190840,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -192470,7 +192625,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -193938,6 +194093,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -200652,7 +200822,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -200903,7 +201073,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -203472,7 +203642,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -204922,6 +205092,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -212687,7 +212872,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -213245,7 +213430,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -215309,7 +215494,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -216795,6 +216980,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -223787,7 +223987,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trade.c",
@@ -224022,7 +224222,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -225846,7 +226046,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -227768,6 +227968,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -234674,7 +234889,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trade.c",
@@ -234912,7 +235127,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -236376,7 +236591,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -238122,6 +238337,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -247035,7 +247265,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -247297,7 +247527,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -248327,7 +248557,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokeblock.c",
@@ -254247,6 +254477,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -264992,7 +265237,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -265564,7 +265809,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -266757,7 +267002,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/mystery_gift.c",
@@ -269108,6 +269353,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -276223,7 +276483,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -276768,7 +277028,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -277922,7 +278182,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -279897,6 +280157,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -286470,7 +286745,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -286751,7 +287026,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -288457,7 +288732,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/pokemon_storage_system.c",
@@ -289990,6 +290265,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -295192,7 +295482,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -295425,7 +295715,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -297405,6 +297695,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -301421,7 +301716,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -301905,7 +302200,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -303635,6 +303930,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -307819,7 +308119,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -308564,7 +308864,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -309821,6 +310121,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -313596,7 +313901,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -313896,7 +314201,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -315780,6 +316085,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -319943,7 +320253,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -320525,7 +320835,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -322127,6 +322437,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -325845,7 +326160,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -326041,7 +326356,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -327638,6 +327953,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -331329,7 +331649,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -331604,7 +331924,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -333758,6 +334078,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -337948,7 +338273,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -338506,7 +338831,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -341028,6 +341353,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -346132,7 +346462,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/overworld.c",
@@ -346182,7 +346512,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -346441,7 +346771,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -349202,6 +349532,21 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -353244,7 +353589,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -353461,7 +353806,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -354915,6 +355260,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -357416,7 +357766,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -357920,7 +358270,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -358897,6 +359247,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -361235,7 +361590,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -361641,7 +361996,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -362764,6 +363119,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -365794,7 +366154,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -366176,7 +366536,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -367106,7 +367466,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -367855,6 +368215,21 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -370619,7 +370994,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -370921,7 +371296,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372155,6 +372530,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -374343,7 +374723,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -374584,7 +374964,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -375841,6 +376221,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -378358,7 +378743,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -378636,7 +379021,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -379793,6 +380178,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -382121,7 +382511,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -382455,7 +382845,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -383467,6 +383857,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -385658,7 +386053,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -385976,7 +386371,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -386911,6 +387306,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -389308,7 +389708,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -389602,7 +390002,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -390817,6 +391217,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -393205,7 +393610,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -393523,7 +393928,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -394482,6 +394887,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -396651,7 +397061,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -396961,7 +397371,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -397928,6 +398338,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -400234,7 +400649,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -400504,7 +400919,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -401840,6 +402255,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -406048,7 +406468,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -406304,7 +406724,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -408179,7 +408599,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/load_save.c",
@@ -409650,6 +410070,21 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -414444,7 +414879,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -414778,7 +415213,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -416268,6 +416703,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -418810,7 +419250,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -419056,7 +419496,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -420019,6 +420459,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -422344,7 +422789,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_card.c",
@@ -422875,7 +423320,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -423582,6 +424027,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -426289,7 +426739,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -426485,7 +426935,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -428519,6 +428969,11 @@
           "path": "include/constants/battle_move_effects.h",
           "selector": "file",
           "sha256": "32192c0d0014b5a63edb5b34b8d8475739891eaee66dc610a45d30574879b00e"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -431748,7 +432203,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -431968,7 +432423,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -432199,6 +432654,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -433760,7 +434220,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -433956,7 +434416,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -434608,6 +435068,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -436492,7 +436957,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -436920,7 +437385,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -437151,6 +437616,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -439905,7 +440375,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/trainer_see.c",
@@ -440429,7 +440899,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -441850,6 +442320,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -444791,7 +445266,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -445008,7 +445483,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -445264,6 +445739,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -447104,7 +447584,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -447529,7 +448009,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447760,6 +448240,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -449720,7 +450205,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -450145,7 +450630,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -450376,6 +450861,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -452539,7 +453029,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -452860,7 +453350,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -453291,6 +453781,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -455188,7 +455683,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -455413,7 +455908,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455644,6 +456139,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -457352,7 +457852,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/time_events.c",
@@ -457697,7 +458197,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457928,6 +458428,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "native_spans": [
@@ -463299,7 +463804,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "ce74ab5d518c41d2ec0485060ba15f5560638904ca76609c42d5a94fbf0b4bee"
+          "sha256": "4b2147bb4299628afbde65e297a3cb3a4321ba0582bea7a9f52ed497d5c7b90f"
         },
         {
           "path": "src/battle_tower.c",
@@ -463414,7 +463919,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/tilesets.c",
@@ -465843,6 +466348,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -471165,7 +471675,7 @@
         {
           "path": "src/link.c",
           "selector": "file",
-          "sha256": "ab341e7a7749ef8ffcdbaad3e3973adae8f605ea7969cda424efa45f91d365e5"
+          "sha256": "e619e369db70c9602431c8cffe3d2e17458f541f7cce3ca6d9057904f6b2bd87"
         },
         {
           "path": "src/overworld.c",
@@ -471215,7 +471725,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/tilesets.c",
@@ -474067,6 +474577,21 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "include/link_graphics.h",
+          "selector": "file",
+          "sha256": "9da7f716bcec13ad3b4444fa20844a3381a4403b69167b41295d504db5f92547"
+        },
+        {
+          "path": "src/link_graphics.c",
+          "selector": "file",
+          "sha256": "488255710adbfa238c65b746446ce791590694f68ec221566906086ceae08b1c"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
@@ -477427,7 +477952,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "fd70a0b0862686529c83578edf9a83599e08a68c17c9ca602cc16bae09b41d58"
+          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
         },
         {
           "path": "src/tilesets.c",
@@ -479181,6 +479706,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/strings_link.c",
+          "selector": "file",
+          "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
         }
       ],
       "us_reference": {
