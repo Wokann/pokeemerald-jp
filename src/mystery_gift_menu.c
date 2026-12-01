@@ -25,7 +25,7 @@
 #include "constants/cable_club.h"
 #include "event_data.h"
 
-// JP: ROM data bound via ld_script_jp.txt (JP uses fixed ROM addresses).
+// JP menu definitions below follow the physical data stream.
 static const struct BgTemplate sBGTemplates[];
 static const struct WindowTemplate sMainWindows[];
 static const u16 sTextboxBorder_Pal[];
@@ -33,7 +33,8 @@ static const u8 sTextColors_Header[];
 extern const u8 gJPText_MysteryGift[];
 extern const u8 gJPText_DecideStop[];
 static const u8 sUnusedText_Test[];
-extern u8 sDownArrowCounterAndYCoordIdx[2];
+EWRAM_DATA static u8 sDownArrowCounterAndYCoordIdx[8] = {};
+EWRAM_DATA bool8 gGiftIsFromEReader = FALSE;
 static const u32 sTextboxBorder_Gfx[];
 static const struct ListMenuTemplate sListMenuTemplate_ThreeOptions;
 static const struct ListMenuItem sListMenuItems_CardsOrNews[];
@@ -66,7 +67,6 @@ extern bool32 FadeOutFromWonderCard(void);
 extern bool32 FadeOutFromWonderNews(void);
 extern void DestroyWonderCardResources(void);
 extern void DestroyWonderNewsResources(void);
-// JP: still in asm/mystery_gift.s; revert to C names as they are converted.
 extern void bgid_upload_textbox_1(u8 bgId);
 extern void task_add_00_mystery_gift(void);
 void PrintMysteryGiftOrEReaderTopMenu(u8 isEReader);
@@ -575,15 +575,9 @@ bool32 mevent_save_game(u8 *state)
     return FALSE;
 }
 
-u16 GetMysteryGiftBaseBlock(void)
-{
-    return 0x1A9;
-}
 
-void bgid_upload_textbox_1(u8 bgId)
-{
-    DecompressAndLoadBgGfxUsingHeap(bgId, sTextboxBorder_Gfx, 0x100, 0, 0);
-}
+
+
 
 const u8 *mevent_message(u32 *out, u8 param1, u8 param2, u32 msgId)
 {
@@ -1240,13 +1234,22 @@ void task00_mystery_gift(u8 taskId)
     }
 }
 
-#define MYSTERY_GIFT_MENU_INITIAL_DATA __attribute__((section(".rodata.mystery_gift_menu_initial"), aligned(4)))
+u16 GetMysteryGiftBaseBlock(void)
+{
+    return 0x1A9;
+}
 
-static const u16 sTextboxBorder_Pal[] MYSTERY_GIFT_MENU_INITIAL_DATA = INCGFX_U16("graphics/interface/mystery_gift_textbox_border.png", ".gbapal");
+void bgid_upload_textbox_1(u8 bgId)
+{
+    DecompressAndLoadBgGfxUsingHeap(bgId, sTextboxBorder_Gfx, 0x100, 0, 0);
+}
 
-static const u32 sTextboxBorder_Gfx[] MYSTERY_GIFT_MENU_INITIAL_DATA = INCGFX_U32("graphics/interface/mystery_gift_textbox_border.png", ".4bpp.lz");
 
-static const struct BgTemplate sBGTemplates[] MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const u16 sTextboxBorder_Pal[] ALIGNED(4) = INCGFX_U16("graphics/interface/mystery_gift_textbox_border.png", ".gbapal");
+
+static const u32 sTextboxBorder_Gfx[] ALIGNED(4) = INCGFX_U32("graphics/interface/mystery_gift_textbox_border.png", ".4bpp.lz");
+
+static const struct BgTemplate sBGTemplates[] ALIGNED(4) = {
     {
         .bg = 0,
         .charBaseIndex = 2,
@@ -1282,7 +1285,7 @@ static const struct BgTemplate sBGTemplates[] MYSTERY_GIFT_MENU_INITIAL_DATA = {
     },
 };
 
-static const struct WindowTemplate sMainWindows[] MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sMainWindows[] ALIGNED(4) = {
     {
         .bg = 0,
         .tilemapLeft = 0,
@@ -1311,7 +1314,7 @@ static const struct WindowTemplate sMainWindows[] MYSTERY_GIFT_MENU_INITIAL_DATA
     DUMMY_WIN_TEMPLATE,
 };
 
-static const struct WindowTemplate sWindowTemplate_YesNoMsg_Wide MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_YesNoMsg_Wide ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 15,
@@ -1321,7 +1324,7 @@ static const struct WindowTemplate sWindowTemplate_YesNoMsg_Wide MYSTERY_GIFT_ME
     .baseBlock = 0x00E5,
 };
 
-static const struct WindowTemplate sWindowTemplate_YesNoMsg MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_YesNoMsg ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 15,
@@ -1331,7 +1334,7 @@ static const struct WindowTemplate sWindowTemplate_YesNoMsg MYSTERY_GIFT_MENU_IN
     .baseBlock = 0x00E5,
 };
 
-static const struct WindowTemplate sWindowTemplate_GiftSelect MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_GiftSelect ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 15,
@@ -1341,7 +1344,7 @@ static const struct WindowTemplate sWindowTemplate_GiftSelect MYSTERY_GIFT_MENU_
     .baseBlock = 0x00E5,
 };
 
-static const struct WindowTemplate sWindowTemplate_ThreeOptions MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_ThreeOptions ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 8,
     .tilemapTop = 6,
@@ -1351,7 +1354,7 @@ static const struct WindowTemplate sWindowTemplate_ThreeOptions MYSTERY_GIFT_MEN
     .baseBlock = 0x0155,
 };
 
-static const struct WindowTemplate sWindowTemplate_YesNoBox MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_YesNoBox ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 23,
     .tilemapTop = 15,
@@ -1361,7 +1364,7 @@ static const struct WindowTemplate sWindowTemplate_YesNoBox MYSTERY_GIFT_MENU_IN
     .baseBlock = 0x0155,
 };
 
-static const struct WindowTemplate sWindowTemplate_GiftSelect_3Options MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_GiftSelect_3Options ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 22,
     .tilemapTop = 11,
@@ -1371,7 +1374,7 @@ static const struct WindowTemplate sWindowTemplate_GiftSelect_3Options MYSTERY_G
     .baseBlock = 0x0155,
 };
 
-static const struct WindowTemplate sWindowTemplate_GiftSelect_2Options MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_GiftSelect_2Options ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 22,
     .tilemapTop = 13,
@@ -1381,7 +1384,7 @@ static const struct WindowTemplate sWindowTemplate_GiftSelect_2Options MYSTERY_G
     .baseBlock = 0x0155,
 };
 
-static const struct WindowTemplate sWindowTemplate_GiftSelect_1Option MYSTERY_GIFT_MENU_INITIAL_DATA = {
+static const struct WindowTemplate sWindowTemplate_GiftSelect_1Option ALIGNED(4) = {
     .bg = 0,
     .tilemapLeft = 22,
     .tilemapTop = 15,
@@ -1391,23 +1394,22 @@ static const struct WindowTemplate sWindowTemplate_GiftSelect_1Option MYSTERY_GI
     .baseBlock = 0x0155,
 };
 
-#undef MYSTERY_GIFT_MENU_INITIAL_DATA
+#include "data/strings/mystery_gift_menu_items.h"
 
-#define MYSTERY_GIFT_MENU_THREE_OPTIONS_DATA __attribute__((section(".rodata.mystery_gift_menu_three_options"), aligned(4)))
 
-static const struct ListMenuItem sListMenuItems_CardsOrNews[] MYSTERY_GIFT_MENU_THREE_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_CardsOrNews[] ALIGNED(4) = {
     { gText_WonderCards, 0 },
     { gText_WonderNews, 1 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuItem sListMenuItems_WirelessOrFriend[] MYSTERY_GIFT_MENU_THREE_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_WirelessOrFriend[] ALIGNED(4) = {
     { gText_WirelessCommunication, 0 },
     { gText_Friend2, 1 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuTemplate sListMenuTemplate_ThreeOptions MYSTERY_GIFT_MENU_THREE_OPTIONS_DATA = {
+static const struct ListMenuTemplate sListMenuTemplate_ThreeOptions ALIGNED(4) = {
     .items = NULL,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1428,35 +1430,34 @@ static const struct ListMenuTemplate sListMenuTemplate_ThreeOptions MYSTERY_GIFT
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-#undef MYSTERY_GIFT_MENU_THREE_OPTIONS_DATA
+#include "data/strings/mystery_gift_menu_actions.h"
 
-#define MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA __attribute__((section(".rodata.mystery_gift_menu_gift_options"), aligned(4)))
 
-static const struct ListMenuItem sListMenuItems_ReceiveSendToss[] MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_ReceiveSendToss[] ALIGNED(4) = {
     { gText_Receive, 0 },
     { gText_Send, 1 },
     { gText_Toss, 2 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuItem sListMenuItems_ReceiveToss[] MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_ReceiveToss[] ALIGNED(4) = {
     { gText_Receive, 0 },
     { gText_Toss, 2 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuItem sListMenuItems_ReceiveSend[] MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_ReceiveSend[] ALIGNED(4) = {
     { gText_Receive, 0 },
     { gText_Send, 1 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuItem sListMenuItems_Receive[] MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuItem sListMenuItems_Receive[] ALIGNED(4) = {
     { gText_Receive, 0 },
     { gText_MysteryGiftCancel2, LIST_CANCEL },
 };
 
-static const struct ListMenuTemplate sListMenu_ReceiveSendToss MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuTemplate sListMenu_ReceiveSendToss ALIGNED(4) = {
     .items = sListMenuItems_ReceiveSendToss,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1477,7 +1478,7 @@ static const struct ListMenuTemplate sListMenu_ReceiveSendToss MYSTERY_GIFT_MENU
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct ListMenuTemplate sListMenu_ReceiveToss MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuTemplate sListMenu_ReceiveToss ALIGNED(4) = {
     .items = sListMenuItems_ReceiveToss,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1498,7 +1499,7 @@ static const struct ListMenuTemplate sListMenu_ReceiveToss MYSTERY_GIFT_MENU_GIF
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct ListMenuTemplate sListMenu_ReceiveSend MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuTemplate sListMenu_ReceiveSend ALIGNED(4) = {
     .items = sListMenuItems_ReceiveSend,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1519,7 +1520,7 @@ static const struct ListMenuTemplate sListMenu_ReceiveSend MYSTERY_GIFT_MENU_GIF
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct ListMenuTemplate sListMenu_Receive MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA = {
+static const struct ListMenuTemplate sListMenu_Receive ALIGNED(4) = {
     .items = sListMenuItems_Receive,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1540,30 +1541,24 @@ static const struct ListMenuTemplate sListMenu_Receive MYSTERY_GIFT_MENU_GIFT_OP
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-#undef MYSTERY_GIFT_MENU_GIFT_OPTIONS_DATA
+#include "data/strings/mystery_gift_menu_info.h"
 
-#define MYSTERY_GIFT_MENU_INFO_DATA __attribute__((section(".rodata.mystery_gift_menu_info"), aligned(4)))
 
-static const u8 *const sUnusedMenuTexts[] MYSTERY_GIFT_MENU_INFO_DATA = {
+static const u8 *const sUnusedMenuTexts[] ALIGNED(4) = {
     gText_VarietyOfEventsImportedWireless,
     gText_WonderCardsInPossession,
     gText_ReadNewsThatArrived,
     gText_ReturnToTitle,
 };
 
-#undef MYSTERY_GIFT_MENU_INFO_DATA
+#include "data/strings/mystery_gift_menu_messages.h"
 
-#define MYSTERY_GIFT_MENU_COLORS __attribute__((section(".rodata.mystery_gift_menu_footer"), aligned(2)))
 
-static const u8 sTextColors_Header[] MYSTERY_GIFT_MENU_COLORS = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
-static const u8 sTextColors_Header_Copy[] MYSTERY_GIFT_MENU_COLORS = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+static const u8 sTextColors_Header[] ALIGNED(2) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+static const u8 sTextColors_Header_Copy[] ALIGNED(2) = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 
-#undef MYSTERY_GIFT_MENU_COLORS
 
-#define MYSTERY_GIFT_MENU_TEST_TEXT __attribute__((section(".rodata.mystery_gift_menu_footer")))
 
 // JP reuses the first three encoded kana as the e-Reader text colors.
-ALIGNED(4) static const u8 sUnusedText_Test[] MYSTERY_GIFT_MENU_TEST_TEXT = _("あいうテスト");
-static const u8 sUnusedText_EonTicket[] MYSTERY_GIFT_MENU_TEST_TEXT = _("むげんのチケット");
-
-#undef MYSTERY_GIFT_MENU_TEST_TEXT
+ALIGNED(4) static const u8 sUnusedText_Test[]  = _("あいうテスト");
+static const u8 sUnusedText_EonTicket[]  = _("むげんのチケット");

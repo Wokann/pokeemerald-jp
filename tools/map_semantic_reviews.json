@@ -1515,7 +1515,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -2620,6 +2620,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -4715,7 +4735,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14449,7 +14469,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17577,7 +17597,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20783,7 +20803,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24004,7 +24024,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26106,7 +26126,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29403,7 +29423,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32393,7 +32413,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -34759,7 +34779,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -35251,7 +35271,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35687,6 +35707,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -37197,7 +37237,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39159,7 +39199,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -39444,7 +39484,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39800,6 +39840,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -41485,7 +41545,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -41898,7 +41958,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42254,6 +42314,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -44057,7 +44137,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -44462,7 +44542,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44838,6 +44918,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -45189,7 +45289,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "275858cdf39567fd7c7d200d500693160fd17d53fdb17b630445b7ab33f5f54d"
+            "makefile_sha256": "11445c2ae472876060deac4832d01449642c807cb961b572d441d8dd414186ed"
           }
         },
         {
@@ -45624,7 +45724,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "275858cdf39567fd7c7d200d500693160fd17d53fdb17b630445b7ab33f5f54d"
+          "sha256": "11445c2ae472876060deac4832d01449642c807cb961b572d441d8dd414186ed"
         },
         {
           "path": "asm/macros.inc",
@@ -46914,7 +47014,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/tv.c",
@@ -47449,7 +47549,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47825,6 +47925,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -49283,7 +49403,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/tv.c",
@@ -49677,7 +49797,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -50448,6 +50568,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -53714,7 +53854,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -54092,7 +54232,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -55907,6 +56047,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -61744,7 +61904,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -63271,7 +63431,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -65590,6 +65750,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -74372,7 +74552,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -76123,7 +76303,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -79650,6 +79830,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -89896,7 +90096,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -91692,7 +91892,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -95409,6 +95609,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -105020,7 +105240,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -107403,7 +107623,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -109489,6 +109709,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -116813,7 +117053,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -118071,7 +118311,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -119630,6 +119870,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -124927,7 +125187,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -125653,7 +125913,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -127494,6 +127754,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -132350,7 +132630,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -133557,7 +133837,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -134831,6 +135111,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -139928,7 +140228,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -140135,7 +140435,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -142876,6 +143176,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -147213,7 +147533,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -147751,7 +148071,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148260,6 +148580,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -152387,7 +152727,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -152743,7 +153083,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -155946,6 +156286,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -162044,7 +162404,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -162368,7 +162728,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -165604,6 +165964,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -171875,7 +172255,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -172447,7 +172827,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -175364,6 +175744,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -181483,7 +181883,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_card.c",
@@ -182065,7 +182465,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -184447,6 +184847,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -190536,7 +190956,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -190865,7 +191285,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -194138,6 +194558,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -200852,7 +201292,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -201103,7 +201543,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -205142,6 +205582,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -212907,7 +213367,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -213465,7 +213925,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -217035,6 +217495,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -224027,7 +224507,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trade.c",
@@ -224262,7 +224742,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -228028,6 +228508,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -234934,7 +235434,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trade.c",
@@ -235172,7 +235672,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -238402,6 +238902,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -247315,7 +247835,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -247577,7 +248097,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -254547,6 +255067,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -265292,7 +265832,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -265864,7 +266404,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -269428,6 +269968,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -276543,7 +277103,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -277088,7 +277648,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -280237,6 +280797,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -286810,7 +287390,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -287091,7 +287671,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -290350,6 +290930,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -295552,7 +296152,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -295785,7 +296385,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -297770,6 +298370,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -301786,7 +302406,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -302270,7 +302890,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -304005,6 +304625,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -308189,7 +308829,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -308934,7 +309574,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -310196,6 +310836,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -313971,7 +314631,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -314271,7 +314931,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -316160,6 +316820,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -320323,7 +321003,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -320905,7 +321585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -322512,6 +323192,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -326230,7 +326930,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -326426,7 +327126,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -328028,6 +328728,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -331719,7 +332439,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -331994,7 +332714,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -334153,6 +334873,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -338343,7 +339083,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -338901,7 +339641,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -341428,6 +342168,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -346582,7 +347342,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -346841,7 +347601,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -349617,6 +350377,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -353659,7 +354439,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -353876,7 +354656,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -355335,6 +356115,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -357836,7 +358636,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -358340,7 +359140,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -359327,6 +360127,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -361665,7 +362485,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -362071,7 +362891,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -363199,6 +364019,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -366229,7 +367069,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -366611,7 +367451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -368310,6 +369150,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -371074,7 +371934,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -371376,7 +372236,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372615,6 +373475,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -374803,7 +375683,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -375044,7 +375924,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -376306,6 +377186,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -378823,7 +379723,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -379101,7 +380001,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -380263,6 +381163,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -382591,7 +383511,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -382925,7 +383845,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -383942,6 +384862,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -386133,7 +387073,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -386451,7 +387391,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -387391,6 +388331,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -389788,7 +390748,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -390082,7 +391042,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -391302,6 +392262,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -393690,7 +394670,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -394008,7 +394988,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -394972,6 +395952,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -397141,7 +398141,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -397451,7 +398451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -398423,6 +399423,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -400729,7 +401749,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -400999,7 +402019,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -402340,6 +403360,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -406548,7 +407588,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -406804,7 +407844,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -410170,6 +411210,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -414964,7 +416024,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -415298,7 +416358,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -416793,6 +417853,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -419335,7 +420415,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -419581,7 +420661,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -420549,6 +421629,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -422874,7 +423974,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_card.c",
@@ -423405,7 +424505,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -424122,6 +425222,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -426829,7 +427949,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -427025,7 +428145,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -429064,6 +430184,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -432293,7 +433433,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -432513,7 +433653,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -432749,6 +433889,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -434310,7 +435470,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -434506,7 +435666,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -435163,6 +436323,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -437047,7 +438227,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -437475,7 +438655,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -437711,6 +438891,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -440465,7 +441665,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/trainer_see.c",
@@ -440989,7 +442189,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -442415,6 +443615,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -445356,7 +446576,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -445573,7 +446793,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -445834,6 +447054,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -447674,7 +448914,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -448099,7 +449339,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -448335,6 +449575,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -450295,7 +451555,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -450720,7 +451980,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -450956,6 +452216,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -453119,7 +454399,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -453440,7 +454720,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -453876,6 +455156,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -455773,7 +457073,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -455998,7 +457298,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -456234,6 +457534,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -457942,7 +459262,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/time_events.c",
@@ -458287,7 +459607,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -458523,6 +459843,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "native_spans": [
@@ -463894,7 +465234,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "3ae6c34d8c67e0898d2a657420c5d738f785efe19ab318373f5a5998c89c5c23"
+          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
         },
         {
           "path": "src/battle_tower.c",
@@ -464009,7 +465349,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/tilesets.c",
@@ -466443,6 +467783,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -471815,7 +473175,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/tilesets.c",
@@ -474682,6 +476042,26 @@
           "path": "src/strings_link.c",
           "selector": "file",
           "sha256": "d81235d368f94b0b93fb0150ab2b46f58691de2627166dd5a815a5c56d8c9ab9"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
@@ -478042,7 +479422,7 @@
         {
           "path": "src/strings.c",
           "selector": "file",
-          "sha256": "93a8626bcc9068fe2fee26880053dfc6d556f583510cb9d36c140b7e70d1e7da"
+          "sha256": "ec442dd6a5f7caa6af68a6462eb761d5a5fa27b22336876a3084a3e8e5ec4cbe"
         },
         {
           "path": "src/tilesets.c",
@@ -479806,6 +481186,26 @@
           "path": "src/data/union_room.h",
           "selector": "file",
           "sha256": "e3b4ec93d24e91c77c4479de28cc7fecccc71c9309285db48ddfc7e6ffbbf11e"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_items.h",
+          "selector": "file",
+          "sha256": "a822f34791e39e0cf55a54eac0ba8813d25eef68b7b19376253880b7b1d48229"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_actions.h",
+          "selector": "file",
+          "sha256": "654d1af3dcb31fe4e88deb28c9d8698d905b89ef5f4a2f661bef3fcef8159054"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_info.h",
+          "selector": "file",
+          "sha256": "9e93da04410a8dded99703868c943e8359bcefcd32698d0fc0a2c1c360aeccf2"
+        },
+        {
+          "path": "src/data/strings/mystery_gift_menu_messages.h",
+          "selector": "file",
+          "sha256": "a0b56f5e6a6d4e5c91b63ee37d1da14a21370f6541deeb10f2a54f33e658fa65"
         }
       ],
       "us_reference": {
