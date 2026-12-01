@@ -1038,12 +1038,12 @@ $(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
 -include $(C_BUILDDIR)/m4a.d
 
 # Preserve native section output and US translation-unit end alignment.
-$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
+$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 # Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
+$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1059,6 +1059,12 @@ $(addprefix $(C_BUILDDIR)/,link_graphics.d strings_link.d): $(C_BUILDDIR)/%.d: s
 
 -include $(C_BUILDDIR)/link_graphics.d
 -include $(C_BUILDDIR)/strings_link.d
+
+$(C_BUILDDIR)/AgbRfu_LinkManager.d: src/AgbRfu_LinkManager.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/AgbRfu_LinkManager.d
 
 $(C_BUILDDIR)/m4a.o: src/m4a.c Makefile
 	@mkdir -p $(dir $@)
@@ -1306,9 +1312,7 @@ $(C_BUILDDIR)/battle_interface.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffu
 # link is wired function-by-function (see ld_script_jp.txt); the still-asm
 # functions (ProcessRecvCmds onward) stay in asm/link_mid.s.
 
-$(C_BUILDDIR)/AgbRfu_LinkManager.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-$(C_BUILDDIR)/link_rfu_2.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/union_room.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/union_room_battle.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/union_room_player_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1319,14 +1323,7 @@ $(C_BUILDDIR)/mystery_gift_view.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ff
 
 # link_rfu_3 is wired function-by-function (see ld_script_jp.txt); the
 # still-asm functions stay in asm/link_rfu.s.
-$(C_BUILDDIR)/link_rfu_3.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-# AgbRfu_LinkManager is wired function-by-function (see ld_script_jp.txt); the
-# still-asm Link Manager functions stay in asm/link_rfu.s.
-$(C_BUILDDIR)/AgbRfu_LinkManager.o: src/AgbRfu_LinkManager.c
-	@mkdir -p $(C_BUILDDIR)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(CC) $(CFLAGS) -o - -; \
-		printf '.text\n\t.align\t2, 0\n'; } | awk '/^\t\.size\t/{print; print "\t.align\t2, 0"; next} {print}' | $(AS) $(ASFLAGS) -o $@ -
 
 $(C_BUILDDIR)/link_rfu_3.d: src/link_rfu_3.c Makefile | tools
 	@mkdir -p $(dir $@)
@@ -1334,18 +1331,7 @@ $(C_BUILDDIR)/link_rfu_3.d: src/link_rfu_3.c Makefile | tools
 
 -include $(C_BUILDDIR)/link_rfu_3.d
 
-$(C_BUILDDIR)/link_rfu_3.o: src/link_rfu_3.c Makefile charmap.txt
-	@mkdir -p $(C_BUILDDIR)
-	@$(CPP) $(CPPFLAGS) -P -x c $< > $(C_BUILDDIR)/link_rfu_3.pre.c
-	@$(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt < $(C_BUILDDIR)/link_rfu_3.pre.c > $(C_BUILDDIR)/link_rfu_3.preproc.c
-	@$(CC) $(CFLAGS) -o $(C_BUILDDIR)/link_rfu_3.gen.s $(C_BUILDDIR)/link_rfu_3.preproc.c
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/link_rfu_3.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/link_rfu_3.pre.c $(C_BUILDDIR)/link_rfu_3.preproc.c $(C_BUILDDIR)/link_rfu_3.gen.s
 
-$(C_BUILDDIR)/link_rfu_2.o: src/link_rfu_2.c Makefile charmap.txt
-	@mkdir -p $(C_BUILDDIR)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; \
-		printf '.text\n\t.align\t2, 0\n'; } | awk '/^[[:space:]]*\.section[[:space:]]+/{bss_data=0} /^[[:space:]]*\.section[[:space:]]+\.bss[.]/{bss_data=1} /^\t\.section\t\.rodata.rfu_debug/{debug_data=1} /^\t\.text/{debug_data=0; bss_data=0} /^\t\.size\t/{print; if (!debug_data && !bss_data) print "\t.align\t2, 0"; next} {print}' | $(AS) $(ASFLAGS) -o $@ -
 
 include sound/song_order.mk
 SONG_OBJS := $(patsubst sound/songs/midi/%.s,$(OBJ_DIR)/sound/songs/midi/%.o,$(SONG_SRCS))

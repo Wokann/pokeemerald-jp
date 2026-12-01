@@ -2,6 +2,11 @@
 #include "librfu.h"
 #include "link_rfu.h"
 
+COMMON_DATA ALIGNED(16) LINK_MANAGER lman = {0};
+
+STATIC_ASSERT(sizeof(LINK_MANAGER) == 0x48, LinkManagerJpSize);
+STATIC_ASSERT(offsetof(LINK_MANAGER, child_slot) == 0x10, LinkManagerChildSlotJpOffset);
+
 #define RN_ACCEPT           0x01
 #define RN_NAME_TIMER_CLEAR 0x02
 #define RN_DISCONNECT       0x04
@@ -14,8 +19,6 @@
 #define FSP_ON    0x01
 #define FSP_START 0x02
 
-// JP: these are called from still-asm Link Manager functions, so unlike the
-// US port they must remain externally visible.
 void rfu_LMAN_clearVariables(void);
 void rfu_LMAN_endManager(void);
 

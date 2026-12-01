@@ -7,24 +7,17 @@
 #include "malloc.h"
 #include "string_util.h"
 
-// JP ROM/RAM data (bound in sym_iwram_jp.txt; JP uses a fixed IWRAM address
-// instead of US's file-static variable).
-extern IWRAM_DATA u8 sSequenceArrayValOffset;
+EWRAM_DATA u8 gWirelessStatusIndicatorSpriteId = 0;
+static u8 sSequenceArrayValOffset;
 
-#define LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DATA __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_palette_data")))
-#define LINK_RFU_3_WIRELESS_STATUS_INDICATOR_GRAPHICS_DATA __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_graphics_data")))
-#define LINK_RFU_3_WIRELESS_STATUS_INDICATOR_SHEET_DATA __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_sheet")))
-#define LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DESCRIPTOR_DATA __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_palette")))
-#define LINK_RFU_3_WIRELESS_STATUS_INDICATOR_TEMPLATE_DATA __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_template")))
 
 #define TAG_GFX_STATUS_INDICATOR 0xD431
 #define TAG_PAL_STATUS_INDICATOR 0xD432
 
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DATA static const u16 sWirelessLinkIconPalette[] = INCGFX_U16("graphics/link/wireless_icon.png", ".gbapal");
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_GRAPHICS_DATA static const u32 sWirelessLinkIconPic[] = INCGFX_U32("graphics/link/wireless_icon.png", ".4bpp.lz");
+static const u16 sWirelessLinkIconPalette[] = INCGFX_U16("graphics/link/wireless_icon.png", ".gbapal");
+static const u32 sWirelessLinkIconPic[] = INCGFX_U32("graphics/link/wireless_icon.png", ".4bpp.lz");
 
-const u8 sWireless_ASCIItoRSETable[256]
-    __attribute__((section(".rodata.link_rfu_3_ascii_to_rse"))) =
+const u8 sWireless_ASCIItoRSETable[256] =
 {
     0xFF, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F,
     0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F,
@@ -44,8 +37,7 @@ const u8 sWireless_ASCIItoRSETable[256]
     0x2C, 0x2E, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94,
 };
 
-const u8 sWireless_RSEtoASCIITable[256]
-    __attribute__((section(".rodata.link_rfu_3_rse_to_ascii"))) =
+const u8 sWireless_RSEtoASCIITable[256] =
 {
     0x20, 0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94,
     0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xE0, 0xE1, 0xE2, 0xE3,
@@ -73,8 +65,7 @@ enum {
     WIRELESS_STATUS_ANIM_ERROR,
 };
 
-const struct OamData sWirelessStatusIndicatorOamData
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_oam"))) =
+const struct OamData sWirelessStatusIndicatorOamData =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -88,8 +79,7 @@ const struct OamData sWirelessStatusIndicatorOamData
     .paletteNum = 0,
 };
 
-static const union AnimCmd sWirelessStatusIndicator_3Bars[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_3_bars"))) =
+static const union AnimCmd sWirelessStatusIndicator_3Bars[] =
 {
     ANIMCMD_FRAME( 4,  5),
     ANIMCMD_FRAME( 8,  5),
@@ -100,8 +90,7 @@ static const union AnimCmd sWirelessStatusIndicator_3Bars[]
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sWirelessStatusIndicator_2Bars[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_2_bars"))) =
+static const union AnimCmd sWirelessStatusIndicator_2Bars[] =
 {
     ANIMCMD_FRAME( 4,  5),
     ANIMCMD_FRAME( 8,  5),
@@ -110,32 +99,28 @@ static const union AnimCmd sWirelessStatusIndicator_2Bars[]
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sWirelessStatusIndicator_1Bar[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_1_bar"))) =
+static const union AnimCmd sWirelessStatusIndicator_1Bar[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_FRAME(8, 5),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sWirelessStatusIndicator_Searching[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_searching"))) =
+static const union AnimCmd sWirelessStatusIndicator_Searching[] =
 {
     ANIMCMD_FRAME( 4, 10),
     ANIMCMD_FRAME(20, 10),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sWirelessStatusIndicator_Error[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_error"))) =
+static const union AnimCmd sWirelessStatusIndicator_Error[] =
 {
     ANIMCMD_FRAME(24, 10),
     ANIMCMD_FRAME( 4, 10),
     ANIMCMD_JUMP(0),
 };
 
-const union AnimCmd *const sWirelessStatusIndicatorAnims[]
-    __attribute__((section(".rodata.link_rfu_3_wireless_status_indicator_anims"))) =
+const union AnimCmd *const sWirelessStatusIndicatorAnims[] =
 {
     [WIRELESS_STATUS_ANIM_3_BARS]    = sWirelessStatusIndicator_3Bars,
     [WIRELESS_STATUS_ANIM_2_BARS]    = sWirelessStatusIndicator_2Bars,
@@ -144,17 +129,17 @@ const union AnimCmd *const sWirelessStatusIndicatorAnims[]
     [WIRELESS_STATUS_ANIM_ERROR]     = sWirelessStatusIndicator_Error,
 };
 
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_SHEET_DATA const struct CompressedSpriteSheet sWirelessStatusIndicatorSpriteSheet =
+const struct CompressedSpriteSheet sWirelessStatusIndicatorSpriteSheet =
 {
     sWirelessLinkIconPic, 0x0380, TAG_GFX_STATUS_INDICATOR,
 };
 
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_PALETTE_DESCRIPTOR_DATA const struct SpritePalette sWirelessStatusIndicatorSpritePalette =
+const struct SpritePalette sWirelessStatusIndicatorSpritePalette =
 {
     sWirelessLinkIconPalette, TAG_PAL_STATUS_INDICATOR,
 };
 
-LINK_RFU_3_WIRELESS_STATUS_INDICATOR_TEMPLATE_DATA const struct SpriteTemplate sWirelessStatusIndicatorSpriteTemplate =
+const struct SpriteTemplate sWirelessStatusIndicatorSpriteTemplate =
 {
     .tileTag = TAG_GFX_STATUS_INDICATOR,
     .paletteTag = TAG_PAL_STATUS_INDICATOR,

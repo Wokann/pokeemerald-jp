@@ -58,57 +58,22 @@ struct RfuDebug
     u8 unused4[88];
 };
 
-u32 gRfuAPIBuffer[RFU_API_BUFF_SIZE_RAM / 4] __attribute__((section(".bss.gRfuAPIBuffer"), aligned(4), used)) = {0};
-struct RfuManager gRfu __attribute__((section(".bss.gRfu"), aligned(4), used)) = {0};
-static u8 sHeldKeyCount __attribute__((section(".bss.sHeldKeyCount"), aligned(1), used)) = 0;
-static u8 sResendBlock8[CMD_LENGTH * 2] __attribute__((section(".bss.sResendBlock8"), aligned(1), used)) = {0};
-static u16 sResendBlock16[CMD_LENGTH] __attribute__((section(".bss.sResendBlock16"), aligned(2), used)) = {0};
-struct RfuGameData gHostRfuGameData __attribute__((section(".bss.gHostRfuGameData"), aligned(2), used)) = {};
-u8 gHostRfuUsername[RFU_USER_NAME_LENGTH] __attribute__((section(".bss.gHostRfuUsername"), aligned(1), used)) = {};
-static INIT_PARAM sRfuReqConfig __attribute__((section(".bss.sRfuReqConfig"), aligned(4), used)) = {};
-static struct RfuDebug sRfuDebug __attribute__((section(".bss.sRfuDebug"), aligned(4), used)) = {};
+COMMON_DATA ALIGNED(16) u32 gRfuAPIBuffer[RFU_API_BUFF_SIZE_RAM / 4] = {0};
+COMMON_DATA ALIGNED(16) struct RfuManager gRfu = {0};
+static u8 sHeldKeyCount;
+static u8 sResendBlock8[CMD_LENGTH * 2];
+static u16 sResendBlock16[CMD_LENGTH];
+EWRAM_DATA struct RfuGameData gHostRfuGameData = {};
+EWRAM_DATA u8 gHostRfuUsername[RFU_USER_NAME_LENGTH] = {};
+EWRAM_DATA static INIT_PARAM sRfuReqConfig = {};
+EWRAM_DATA static struct RfuDebug sRfuDebug = {};
 
-extern const u8 sPlayerBitsToNewChildIdx[];
 
-const u16 sAcceptedSerialNos[]
-    __attribute__((section(".rodata.link_rfu_2_accepted_serial_nos"))) =
-{
-    RFU_SERIAL_GAME,
-    RFU_SERIAL_WONDER_DISTRIBUTOR,
-    RFU_SERIAL_UNKNOWN,
-    RFU_SERIAL_END,
-};
 
-struct RfuDebugCmdStrings
-{
-    char rfuCmds[11][15];
-    char recoverCmds[5][16];
-};
 
-const struct RfuDebugCmdStrings sRfuDebugCmdStrings
-    __attribute__((section(".rodata.link_rfu_2_debug_cmd_strings"))) =
-{
-    .rfuCmds = {
-        "RFU WAIT",
-        "RFU BOOT",
-        "RFU ERROR",
-        "RFU RESET",
-        "RFU CONFIG",
-        "RFU START",
-        "RFU SC POLL",
-        "RFU SP POLL",
-        "RFU START",
-        "RFU SEND ERR",
-        "RFU CP POLL",
-    },
-    .recoverCmds = {
-        "              ",
-        "RECOVER START ",
-        "DISSCONECT    ",
-        "RECOVER SUUSES",
-        "RECOVER FAILED",
-    },
-};
+
+
+
 
 // JP: RFU debugging helpers are the empty nullsub stubs (bound via ld_script).
 extern void Debug_PrintNum(u32 num, u8 x, u8 y, u8 color);
@@ -123,8 +88,6 @@ static const char sAssertFile_rfu[];
 static const char sAssertExpr_RfuFuncNull[];
 static const char sAssertExpr_SizeLe252[];
 
-extern const u8 sPlayerBitsToCount[];
-extern const u8 sSlotToLinkPlayerTableId[];
 static const char sASCII_PokemonSioInfo[15];
 static const char sASCII_LinkLossDisconnect[];
 static const char sASCII_LinkLossRecoveryNow[];
@@ -133,8 +96,7 @@ static const char sASCII_15Spaces[];
 static const char sASCII_8Spaces[];
 static const char sASCII_NowSlot[];
 
-const INIT_PARAM sRfuReqConfigTemplate
-    __attribute__((section(".rodata.link_rfu_2_rfu_req_config_template"))) =
+const INIT_PARAM sRfuReqConfigTemplate =
 {
     .maxMFrame = 4,
     .MC_TimerCount = 32,
@@ -149,8 +111,7 @@ const INIT_PARAM sRfuReqConfigTemplate
     .NI_failCounter_limit = 300,
 };
 
-const u8 sAvailSlots[]
-    __attribute__((section(".rodata.link_rfu_2_avail_slots"))) =
+const u8 sAvailSlots[] =
 {
     [1] = AVAIL_SLOT1,
     [2] = AVAIL_SLOT2,
@@ -159,8 +120,7 @@ const u8 sAvailSlots[]
 };
 
 #define BLOCK_MASK(bitNum) ((1 << (bitNum)) - 1)
-const u32 sAllBlocksReceived[]
-    __attribute__((section(".rodata.link_rfu_2_all_blocks_received"))) =
+const u32 sAllBlocksReceived[] =
 {
     BLOCK_MASK(0),
     BLOCK_MASK(1),
@@ -191,23 +151,15 @@ const u32 sAllBlocksReceived[]
 #undef BLOCK_MASK
 
 // JP packs these three byte tables together at unaligned internal offsets.
-struct RfuCoreByteTables
-{
-    u8 slotToLinkPlayerTableId[9];
-    u8 playerBitsToCount[1 << (MAX_RFU_PLAYERS - 1)];
-    u8 playerBitsToNewChildIdx[1 << (MAX_RFU_PLAYERS - 1)];
+static const u8 sSlotToLinkPlayerTableId[] = { 0, 0, 1, 1, 2, 2, 2, 2, 3 };
+static const u8 sPlayerBitsToCount[1 << (MAX_RFU_PLAYERS - 1)] = {
+    0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4
+};
+static const u8 sPlayerBitsToNewChildIdx[1 << (MAX_RFU_PLAYERS - 1)] = {
+    0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0
 };
 
-const struct RfuCoreByteTables sRfuCoreByteTables
-    __attribute__((section(".rodata.link_rfu_2_core_byte_tables"))) =
-{
-    .slotToLinkPlayerTableId = { 0, 0, 1, 1, 2, 2, 2, 2, 3 },
-    .playerBitsToCount = { 0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4 },
-    .playerBitsToNewChildIdx = { 0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0 },
-};
-
-const struct BlockRequest sBlockRequests[]
-    __attribute__((section(".rodata.link_rfu_2_block_requests"))) =
+const struct BlockRequest sBlockRequests[] =
 {
     [BLOCK_REQ_SIZE_NONE] = { gBlockSendBuffer, 200 },
     [BLOCK_REQ_SIZE_200]  = { gBlockSendBuffer, 200 },
@@ -215,6 +167,36 @@ const struct BlockRequest sBlockRequests[]
     [BLOCK_REQ_SIZE_220]  = { gBlockSendBuffer, 220 },
     [BLOCK_REQ_SIZE_40]   = { gBlockSendBuffer,  40 },
 };
+
+const u16 sAcceptedSerialNos[] =
+{
+    RFU_SERIAL_GAME,
+    RFU_SERIAL_WONDER_DISTRIBUTOR,
+    RFU_SERIAL_UNKNOWN,
+    RFU_SERIAL_END,
+};
+
+static const char sASCII_RfuCmds[11][15] = {
+        "RFU WAIT",
+        "RFU BOOT",
+        "RFU ERROR",
+        "RFU RESET",
+        "RFU CONFIG",
+        "RFU START",
+        "RFU SC POLL",
+        "RFU SP POLL",
+        "RFU START",
+        "RFU SEND ERR",
+        "RFU CP POLL",
+    };
+
+static const char sASCII_RecoverCmds[5][16] = {
+        "              ",
+        "RECOVER START ",
+        "DISSCONECT    ",
+        "RECOVER SUUSES",
+        "RECOVER FAILED",
+    };
 
 struct SioInfoMagic
 {
@@ -315,8 +297,7 @@ void CreateTask_ChildSearchForParent(void);
 bool8 CanTryReconnectParent(void);
 bool32 TryReconnectParent(void);
 
-const TaskFunc sShutdownTasks[3]
-    __attribute__((section(".rodata.link_rfu_2_shutdown_tasks"))) =
+const TaskFunc sShutdownTasks[3] =
 {
     Task_PlayerExchange,
     Task_PlayerExchangeUpdate,
@@ -3079,35 +3060,34 @@ u32 GetRfuRecvQueueLength(void)
     return gRfu.recvQueue.count;
 }
 
-#define RFU_DEBUG_DATA __attribute__((section(".rodata.rfu_debug")))
 
-static const char sAssertFile_rfu[8] RFU_DEBUG_DATA = {"rfu.c"};
+static const char sAssertFile_rfu[8]  = {"rfu.c"};
 
-static const char sAssertExpr_RfuFuncNull[20] RFU_DEBUG_DATA = {"Rfu.RfuFunc == NULL"};
+static const char sAssertExpr_RfuFuncNull[20]  = {"Rfu.RfuFunc == NULL"};
 
-static const char sAssertExpr_SizeLe252[12] RFU_DEBUG_DATA = {"size<=252"};
+static const char sAssertExpr_SizeLe252[12]  = {"size<=252"};
 
-static const char sASCII_PokemonSioInfo[15] RFU_DEBUG_DATA = {"PokemonSioInfo"};
+static const char sASCII_PokemonSioInfo[15]  = {"PokemonSioInfo"};
 
-ALIGNED(4) static const u8 sJPText_Akito[] RFU_DEBUG_DATA = _("あきと");
+ALIGNED(4) static const u8 sJPText_Akito[]  = _("あきと");
 
-static const char sASCII_LinkLossDisconnect[] RFU_DEBUG_DATA = {"LINK LOSS DISCONNECT!"};
+static const char sASCII_LinkLossDisconnect[]  = {"LINK LOSS DISCONNECT!"};
 
-ALIGNED(4) static const char sASCII_LinkLossRecoveryNow[] RFU_DEBUG_DATA = {"LINK LOSS RECOVERY NOW"};
+ALIGNED(4) static const char sASCII_LinkLossRecoveryNow[]  = {"LINK LOSS RECOVERY NOW"};
 
-ALIGNED(4) static const char sASCII_30Spaces[] RFU_DEBUG_DATA = {"                              "};
+ALIGNED(4) static const char sASCII_30Spaces[]  = {"                              "};
 
-static const char sASCII_15Spaces[] RFU_DEBUG_DATA = {"               "};
+static const char sASCII_15Spaces[]  = {"               "};
 
-static const char sASCII_8Spaces[] RFU_DEBUG_DATA = {"        "};
+static const char sASCII_8Spaces[]  = {"        "};
 
-static const char sASCII_Space[] RFU_DEBUG_DATA = {" "};
+static const char sASCII_Space[]  = {" "};
 
-static const char sASCII_Asterisk[] RFU_DEBUG_DATA = {"*"};
+static const char sASCII_Asterisk[]  = {"*"};
 
-static const char sASCII_NowSlot[] RFU_DEBUG_DATA = {"NOWSLOT"};
+static const char sASCII_NowSlot[]  = {"NOWSLOT"};
 
-static const char sASCII_ClockCmds[][12] RFU_DEBUG_DATA = {
+static const char sASCII_ClockCmds[][12]  = {
     "           ",
     "CLOCK DRIFT",
     "BUSY SEND  ",
@@ -3115,10 +3095,8 @@ static const char sASCII_ClockCmds[][12] RFU_DEBUG_DATA = {
     "CLOCK SLAVE",
 };
 
-static const char sASCII_ChildParentSearch[][8] RFU_DEBUG_DATA = {
+static const char sASCII_ChildParentSearch[][8]  = {
     "CHILD ",
     "PARENT",
     "SEARCH",
 };
-
-#undef RFU_DEBUG_DATA
