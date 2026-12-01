@@ -25840,7 +25840,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -331324,7 +331324,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -337943,7 +337943,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -346177,7 +346177,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -353239,7 +353239,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -357411,7 +357411,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -361230,7 +361230,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -365784,7 +365784,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/string_util.c",
@@ -370614,7 +370614,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -374338,7 +374338,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -378348,7 +378348,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/string_util.c",
@@ -382106,7 +382106,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -385643,7 +385643,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -389293,7 +389293,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -393190,7 +393190,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -396636,7 +396636,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -400219,7 +400219,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/start_menu.c",
@@ -406038,7 +406038,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/string_util.c",
@@ -414434,7 +414434,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/string_util.c",
@@ -418800,7 +418800,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/string_util.c",
@@ -426284,7 +426284,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -431743,7 +431743,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -433755,7 +433755,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -436487,7 +436487,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -439900,7 +439900,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -444786,7 +444786,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -447099,7 +447099,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -449715,7 +449715,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -452534,7 +452534,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -455183,7 +455183,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -457347,7 +457347,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -471210,7 +471210,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",
@@ -477422,7 +477422,7 @@
         {
           "path": "src/sound.c",
           "selector": "file",
-          "sha256": "c656ee77bb05741cbfb150a324bf39a99120248cd8471b5f36e9f524b90b2f6b"
+          "sha256": "f2a93d9813d370d663f55dd80341ac3b58fa72d3687c0d69958e8f9cec824a4d"
         },
         {
           "path": "src/strings.c",

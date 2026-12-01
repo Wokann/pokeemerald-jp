@@ -72,12 +72,12 @@ static void SpriteCB_CryMeterNeedle(struct Sprite *);
 static void SetCryMeterNeedleTarget(s8);
 
 // IWRAM common
-extern COMMON_DATA u8 gDexCryScreenState;
+u8 gDexCryScreenState __attribute__((section(".bss.gDexCryScreenState"), aligned(1), used)) = 0;
 
 // EWRAM vars
-extern EWRAM_DATA struct PokedexCryScreen *sDexCryScreen;
-extern EWRAM_DATA u8 *sCryWaveformWindowTiledata;
-extern EWRAM_DATA struct PokedexCryMeterNeedle *sCryMeterNeedle;
+static struct PokedexCryScreen *sDexCryScreen __attribute__((section(".bss.sDexCryScreen"), aligned(4), used)) = NULL;
+static u8 *sCryWaveformWindowTiledata __attribute__((section(".bss.sCryWaveformWindowTiledata"), aligned(4), used)) = NULL;
+static struct PokedexCryMeterNeedle *sCryMeterNeedle __attribute__((section(".bss.sCryMeterNeedle"), aligned(4), used)) = NULL;
 
 static const u16 ALIGNED(4) sCryMeterNeedle_Pal[] POKEDEX_CRY_SCREEN_DATA = INCGFX_U16("graphics/pokedex/cry_meter_needle.png", ".gbapal");
 static const u8 sCryMeterNeedle_Gfx[] POKEDEX_CRY_SCREEN_DATA = INCGFX_U8("graphics/pokedex/cry_meter_needle.png", ".4bpp");

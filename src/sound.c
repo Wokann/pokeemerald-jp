@@ -16,16 +16,14 @@ struct Fanfare
 
 #define SOUND_FANFARE_DATA __attribute__((section(".rodata.sound_fanfare_data")))
 
-// JP layout: these symbols live at fixed addresses supplied by ld_script_jp.txt
-// (the JP build keeps the same EWRAM/IWRAM map as the original ROM).
-extern struct MusicPlayerInfo *gMPlay_PokemonCry;   // 0x02038088
-extern u8 gPokemonCryBGMDuckingCounter;             // 0x0203808C
-extern u16 sCurrentMapMusic;                        // 0x03000F48
-extern u16 sNextMapMusic;                           // 0x03000F4A
-extern u8 sMapMusicState;                           // 0x03000F4C
-extern u8 sMapMusicFadeInSpeed;                     // 0x03000F4D
-extern u16 sFanfareCounter;                         // 0x03000F4E
-extern bool8 gDisableMusic;                         // 0x03005B58
+struct MusicPlayerInfo *gMPlay_PokemonCry __attribute__((section(".bss.gMPlay_PokemonCry"), aligned(4), used)) = NULL;
+u8 gPokemonCryBGMDuckingCounter __attribute__((section(".bss.gPokemonCryBGMDuckingCounter"), aligned(1), used)) = 0;
+static u16 sCurrentMapMusic __attribute__((section(".bss.sCurrentMapMusic"), aligned(2), used)) = 0;
+static u16 sNextMapMusic __attribute__((section(".bss.sNextMapMusic"), aligned(2), used)) = 0;
+static u8 sMapMusicState __attribute__((section(".bss.sMapMusicState"), aligned(1), used)) = 0;
+static u8 sMapMusicFadeInSpeed __attribute__((section(".bss.sMapMusicFadeInSpeed"), aligned(1), used)) = 0;
+static u16 sFanfareCounter __attribute__((section(".bss.sFanfareCounter"), aligned(2), used)) = 0;
+bool8 gDisableMusic __attribute__((section(".bss.gDisableMusic"), aligned(1), used)) = 0;
 
 // The first field is the fanfare length measured in frames.
 SOUND_FANFARE_DATA static const struct Fanfare sFanfares[] = {
