@@ -21,22 +21,6 @@ sSecondaryTilesetAnimCounter = gUnknown_3000F3A;
 sSecondaryTilesetAnimCounterMax = gUnknown_3000F3C;
 sSecondaryTilesetAnimCallback = gUnknown_3000F44;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 sub_080A5DB4 = ConvertPosDataToTranslateLinearData;
 SetSavedWeather = SetSav1Weather;
 GetSavedWeather = GetSavedWeather;
@@ -671,8 +655,6 @@ CB2_LinkTrade = CB2_LinkTrade;
 GetUnionRoomTrainerClass = sub_080686F0;
 AddTextPrinterToWindow1 = MG_AddMessageTextPrinter;
 
-
-
 GetFlavorRelationByPersonality = sub_0806E30C;
 
 sub_0801A728 = CB2_UnionRoomBattle;
@@ -1159,31 +1141,6 @@ mevent_message_print_and_prompt_yes_no = DoMysteryGiftYesNo;
 HandleMysteryGiftListMenu = HandleGiftSelectMenu;
 EraseYesNoWindow = sub_08198D88;
 var_800D_set_xB = SetUsingUnionRoomStartMenu;
-sub_080195B4 = InitUnionRoomPlayerObjects;
-sub_08019548 = TryReleaseUnionRoomPlayerObjectEvent;
-sub_0801960C = AnimateUnionRoomPlayerDespawn;
-sub_08019668 = AnimateUnionRoomPlayerSpawn;
-sub_08019720 = SpawnGroupLeader;
-sub_0801976C = DespawnGroupLeader;
-sub_080197AC = AnimateUnionRoomPlayer;
-sub_08019A28 = IsUnionRoomPlayerInvisible;
-sub_080198BC = DestroyTask_AnimateUnionRoomPlayers;
-sub_080199C8 = SetTilesAroundUnionRoomPlayersPassable;
-sub_0801990C = CreateUnionRoomPlayerSprites;
-sub_080199A0 = DestroyUnionRoomPlayerSprites;
-sub_08019A00 = GetNewFacingDirectionForUnionRoomPlayer;
-sub_08019A40 = SpawnGroupMember;
-sub_08019AC8 = DespawnGroupMember;
-sub_08019D60 = TryInteractWithUnionRoomMember;
-sub_08019E68 = SetUnionRoomObjectFacingDirection;
-sub_08019E88 = UpdateUnionRoomMemberFacing;
-sub_08019B00 = AssembleGroup;
-sub_08019C08 = SpawnGroupLeaderAndMembers;
-sub_08019CCC = DespawnGroupLeaderAndMembers;
-sub_08019CEC = UpdateUnionRoomPlayerSprites;
-sub_08019D2C = ScheduleUnionRoomPlayerRefresh;
-sub_08019D3C = HandleUnionRoomPlayerRefresh;
-sub_080198D8 = DestroyUnionRoomPlayerObjects;
 ChooseMonForTradingBoard = ChooseMonForTradingBoard;
 Debug_PrintString = nullsub_13;
 Debug_PrintNum = nullsub_5;
@@ -1227,44 +1184,7 @@ SECTIONS {
         src/link_rfu_2.o(.text);
         src/union_room.o(.text);
         src/mystery_gift_menu.o(.text);
-        src/union_room_player_avatar.o(.text.is_walking_or_running);
-        src/union_room_player_avatar.o(.text.GetUnionRoomPlayerGraphicsId);
-        src/union_room_player_avatar.o(.text.GetUnionRoomPlayerCoords);
-        src/union_room_player_avatar.o(.text.IsUnionRoomPlayerAt);
-        src/union_room_player_avatar.o(.text.IsUnionRoomPlayerHidden);
-        src/union_room_player_avatar.o(.text.HideUnionRoomPlayer);
-        src/union_room_player_avatar.o(.text.ShowUnionRoomPlayer);
-        src/union_room_player_avatar.o(.text.SetUnionRoomPlayerGfx);
-        src/union_room_player_avatar.o(.text.CreateUnionRoomPlayerObjectEvent);
-        src/union_room_player_avatar.o(.text.RemoveUnionRoomPlayerObjectEvent);
-        src/union_room_player_avatar.o(.text.SetUnionRoomPlayerEnterExitMovement);
-        src/union_room_player_avatar.o(.text.TryReleaseUnionRoomPlayerObjectEvent);
-        src/union_room_player_avatar.o(.text.InitUnionRoomPlayerObjects);
-        src/union_room_player_avatar.o(.text.AnimateUnionRoomPlayerDespawn);
-        src/union_room_player_avatar.o(.text.AnimateUnionRoomPlayerSpawn);
-        src/union_room_player_avatar.o(.text.SpawnGroupLeader);
-        src/union_room_player_avatar.o(.text.DespawnGroupLeader);
-        src/union_room_player_avatar.o(.text.AnimateUnionRoomPlayer);
-        src/union_room_player_avatar.o(.text.Task_AnimateUnionRoomPlayers);
-        src/union_room_player_avatar.o(.text.CreateTask_AnimateUnionRoomPlayers);
-        src/union_room_player_avatar.o(.text.DestroyTask_AnimateUnionRoomPlayers);
-        src/union_room_player_avatar.o(.text.DestroyUnionRoomPlayerObjects);
-        src/union_room_player_avatar.o(.text.CreateUnionRoomPlayerSprites);
-        src/union_room_player_avatar.o(.text.DestroyUnionRoomPlayerSprites);
-        src/union_room_player_avatar.o(.text.SetTilesAroundUnionRoomPlayersPassable);
-        src/union_room_player_avatar.o(.text.GetNewFacingDirectionForUnionRoomPlayer);
-        src/union_room_player_avatar.o(.text.IsUnionRoomPlayerInvisible);
-        src/union_room_player_avatar.o(.text.SpawnGroupMember);
-        src/union_room_player_avatar.o(.text.DespawnGroupMember);
-        src/union_room_player_avatar.o(.text.AssembleGroup);
-        src/union_room_player_avatar.o(.text.SpawnGroupLeaderAndMembers);
-        src/union_room_player_avatar.o(.text.DespawnGroupLeaderAndMembers);
-        src/union_room_player_avatar.o(.text.UpdateUnionRoomPlayerSprites);
-        src/union_room_player_avatar.o(.text.ScheduleUnionRoomPlayerRefresh);
-        src/union_room_player_avatar.o(.text.HandleUnionRoomPlayerRefresh);
-        src/union_room_player_avatar.o(.text.TryInteractWithUnionRoomMember);
-        src/union_room_player_avatar.o(.text.SetUnionRoomObjectFacingDirection);
-        src/union_room_player_avatar.o(.text.UpdateUnionRoomMemberFacing);
+        src/union_room_player_avatar.o(.text);
         src/wireless_communication_status_screen.o(.text.CB2_RunWirelessCommunicationScreen);
         src/wireless_communication_status_screen.o(.text.VBlankCB_WirelessCommunicationScreen);
         src/wireless_communication_status_screen.o(.text.ShowWirelessCommunicationScreen);
@@ -8660,7 +8580,7 @@ SECTIONS {
         src/link_rfu_2.o(.rodata);
         src/union_room.o(.rodata);
         src/mystery_gift_menu.o(.rodata);
-        src/union_room_player_avatar.o(.rodata.union_room_avatar);
+        src/union_room_player_avatar.o(.rodata);
         src/wireless_communication_status_screen.o(.rodata.wireless_status_resources);
         src/strings.o(.rodata.strings_wireless_status);
         src/wireless_communication_status_screen.o(.rodata.wireless_status_counts);

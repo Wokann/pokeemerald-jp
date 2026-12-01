@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4735,7 +4735,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -14469,7 +14469,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -17597,7 +17597,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20803,7 +20803,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24024,7 +24024,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26126,7 +26126,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29423,7 +29423,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32413,7 +32413,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35271,7 +35271,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37237,7 +37237,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39484,7 +39484,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -41958,7 +41958,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44542,7 +44542,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -45289,7 +45289,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "11445c2ae472876060deac4832d01449642c807cb961b572d441d8dd414186ed"
+            "makefile_sha256": "2e7e2a4caaa64859dd0dac6e22ff24147d8e6f46761278f316f7e469d401fea8"
           }
         },
         {
@@ -45724,7 +45724,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "11445c2ae472876060deac4832d01449642c807cb961b572d441d8dd414186ed"
+          "sha256": "2e7e2a4caaa64859dd0dac6e22ff24147d8e6f46761278f316f7e469d401fea8"
         },
         {
           "path": "asm/macros.inc",
@@ -47549,7 +47549,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49797,7 +49797,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -54232,7 +54232,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -63431,7 +63431,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76303,7 +76303,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -91892,7 +91892,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -107623,7 +107623,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -118311,7 +118311,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -125913,7 +125913,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -133837,7 +133837,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -140435,7 +140435,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148071,7 +148071,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -153083,7 +153083,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -162728,7 +162728,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -172827,7 +172827,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -182465,7 +182465,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -191285,7 +191285,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -201543,7 +201543,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -213925,7 +213925,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -224742,7 +224742,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -235672,7 +235672,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -248097,7 +248097,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -266404,7 +266404,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -277648,7 +277648,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -287671,7 +287671,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -296385,7 +296385,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -302890,7 +302890,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -309574,7 +309574,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -314931,7 +314931,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -321585,7 +321585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -327126,7 +327126,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -332714,7 +332714,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -339641,7 +339641,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -347601,7 +347601,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -354656,7 +354656,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -358656,7 +358656,7 @@
         {
           "path": "src/union_room_player_avatar.c",
           "selector": "file",
-          "sha256": "43db3ae8569144ac3ed7d78bc29a5e2a7ae2564e9f861051f4443ab8d5f8de1a"
+          "sha256": "61f1981c33629c165ec1b832b8fdda30356defee68e5ee359bcddd0345dfc9cc"
         },
         {
           "path": "tools/jp_generate_layouts.py",
@@ -359140,7 +359140,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -362891,7 +362891,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -367451,7 +367451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372236,7 +372236,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -375924,7 +375924,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -380001,7 +380001,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -383845,7 +383845,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -387391,7 +387391,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -391042,7 +391042,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -394988,7 +394988,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -398451,7 +398451,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -402019,7 +402019,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -407844,7 +407844,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -416358,7 +416358,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -420661,7 +420661,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -424505,7 +424505,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -428145,7 +428145,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -433653,7 +433653,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -435666,7 +435666,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -438655,7 +438655,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -442189,7 +442189,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -446793,7 +446793,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449339,7 +449339,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -451980,7 +451980,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -454720,7 +454720,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457298,7 +457298,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -459607,7 +459607,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -465234,7 +465234,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "0912569d5c863d8f4dfcbab20bdda36c8d2c575793b60219028784702219a3b2"
+          "sha256": "9f1c48f80df589fce5af7007ad887f2ff081ea6d50285f313277801531dc644c"
         },
         {
           "path": "src/battle_tower.c",
@@ -479447,7 +479447,7 @@
         {
           "path": "src/union_room_player_avatar.c",
           "selector": "file",
-          "sha256": "43db3ae8569144ac3ed7d78bc29a5e2a7ae2564e9f861051f4443ab8d5f8de1a"
+          "sha256": "61f1981c33629c165ec1b832b8fdda30356defee68e5ee359bcddd0345dfc9cc"
         },
         {
           "path": "tools/jp_generate_layouts.py",

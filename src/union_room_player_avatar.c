@@ -27,8 +27,8 @@ static const u8 sMovement_UnionPlayerEnter[];
 static const char sAssertFile_RfuUnionTool[];
 static const char sAssertExpr_UnionObjWork[];
 static const char sAssertExpr_UnionObjWorkNotNull[];
-extern struct UnionRoomObject *sUnionObjWork;
-extern u32 sUnionObjRefreshTimer;
+static EWRAM_DATA struct UnionRoomObject *sUnionObjWork = NULL;
+static EWRAM_DATA u32 sUnionObjRefreshTimer = 0;
 extern void DestroyTask_AnimateUnionRoomPlayers(void);
 u8 CreateTask_AnimateUnionRoomPlayers(void);
 bool32 IsUnionRoomPlayerInvisible(u32 leaderId, u32 memberId);
@@ -490,18 +490,6 @@ void HandleUnionRoomPlayerRefresh(struct WirelessLink_URoom *uroom)
         UpdateUnionRoomPlayerSprites(uroom);
 }
 
-void SetUnionRoomObjectFacingDirection(s32 memberId, s32 leaderId, u8 newDirection)
-{
-    // should be UR_PLAYER_SPRITE_ID(leaderId, memberId) - UR_SPRITE_START_ID,
-    // but the order is swapped in the base ROM
-    TurnVirtualObject(MAX_RFU_PLAYERS * leaderId - UR_SPRITE_START_ID + memberId, newDirection);
-}
-
-void UpdateUnionRoomMemberFacing(u32 memberId, u32 leaderId, struct RfuPlayerList *list)
-{
-    return SetUnionRoomObjectFacingDirection(memberId, leaderId, GetNewFacingDirectionForUnionRoomPlayer(memberId, leaderId, &list->players[leaderId].rfu.data));
-}
-
 bool32 TryInteractWithUnionRoomMember(struct RfuPlayerList *list, s16 *memberIdPtr, s16 *leaderIdPtr, u8 *spriteIds)
 {
     s16 x, y;
@@ -541,9 +529,19 @@ bool32 TryInteractWithUnionRoomMember(struct RfuPlayerList *list, s16 *memberIdP
     return FALSE;
 }
 
-#define UNION_ROOM_AVATAR_DATA __attribute__((section(".rodata.union_room_avatar")))
+void SetUnionRoomObjectFacingDirection(s32 memberId, s32 leaderId, u8 newDirection)
+{
+    // should be UR_PLAYER_SPRITE_ID(leaderId, memberId) - UR_SPRITE_START_ID,
+    // but the order is swapped in the base ROM
+    TurnVirtualObject(MAX_RFU_PLAYERS * leaderId - UR_SPRITE_START_ID + memberId, newDirection);
+}
 
-static const u8 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES + 2] UNION_ROOM_AVATAR_DATA = {
+void UpdateUnionRoomMemberFacing(u32 memberId, u32 leaderId, struct RfuPlayerList *list)
+{
+    return SetUnionRoomObjectFacingDirection(memberId, leaderId, GetNewFacingDirectionForUnionRoomPlayer(memberId, leaderId, &list->players[leaderId].rfu.data));
+}
+
+static const u8 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES + 2] = {
     [MALE] = {
         OBJ_EVENT_GFX_MAN_3,
         OBJ_EVENT_GFX_BLACK_BELT,
@@ -568,7 +566,7 @@ static const u8 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES + 2] UN
     },
 };
 
-static const s16 sUnionRoomPlayerCoords[MAX_UNION_ROOM_LEADERS][2] UNION_ROOM_AVATAR_DATA = {
+static const s16 sUnionRoomPlayerCoords[MAX_UNION_ROOM_LEADERS][2] = {
     { 4,  6 },
     {13,  8 },
     {10,  6 },
@@ -579,7 +577,7 @@ static const s16 sUnionRoomPlayerCoords[MAX_UNION_ROOM_LEADERS][2] UNION_ROOM_AV
     { 7,  8 },
 };
 
-static const s8 sUnionRoomGroupOffsets[MAX_RFU_PLAYERS][2] UNION_ROOM_AVATAR_DATA = {
+static const s8 sUnionRoomGroupOffsets[MAX_RFU_PLAYERS][2] = {
     { 0,  0 },
     { 1,  0 },
     { 0, -1 },
@@ -587,7 +585,7 @@ static const s8 sUnionRoomGroupOffsets[MAX_RFU_PLAYERS][2] UNION_ROOM_AVATAR_DAT
     { 0,  1 },
 };
 
-static const u8 sOppositeFacingDirection[] UNION_ROOM_AVATAR_DATA = {
+static const u8 sOppositeFacingDirection[] = {
     [DIR_NONE]  = DIR_NONE,
     [DIR_SOUTH] = DIR_NORTH,
     [DIR_NORTH] = DIR_SOUTH,
@@ -595,7 +593,7 @@ static const u8 sOppositeFacingDirection[] UNION_ROOM_AVATAR_DATA = {
     [DIR_EAST]  = DIR_WEST,
 };
 
-static const u8 sMemberFacingDirections[MAX_RFU_PLAYERS] UNION_ROOM_AVATAR_DATA = {
+static const u8 sMemberFacingDirections[MAX_RFU_PLAYERS] = {
     DIR_SOUTH,
     DIR_WEST,
     DIR_SOUTH,
@@ -603,7 +601,7 @@ static const u8 sMemberFacingDirections[MAX_RFU_PLAYERS] UNION_ROOM_AVATAR_DATA 
     DIR_NORTH,
 };
 
-static const u8 sUnionRoomLocalIds[] UNION_ROOM_AVATAR_DATA = {
+static const u8 sUnionRoomLocalIds[] = {
     LOCALID_UNION_ROOM_PLAYER_1,
     LOCALID_UNION_ROOM_PLAYER_2,
     LOCALID_UNION_ROOM_PLAYER_3,
@@ -614,7 +612,7 @@ static const u8 sUnionRoomLocalIds[] UNION_ROOM_AVATAR_DATA = {
     LOCALID_UNION_ROOM_PLAYER_8,
 };
 
-static const u16 sHidePlayerFlags[] UNION_ROOM_AVATAR_DATA = {
+static const u16 sHidePlayerFlags[] = {
     FLAG_HIDE_UNION_ROOM_PLAYER_1,
     FLAG_HIDE_UNION_ROOM_PLAYER_2,
     FLAG_HIDE_UNION_ROOM_PLAYER_3,
@@ -625,21 +623,18 @@ static const u16 sHidePlayerFlags[] UNION_ROOM_AVATAR_DATA = {
     FLAG_HIDE_UNION_ROOM_PLAYER_8,
 };
 
-static const char sAssertFile_RfuUnionTool[20] UNION_ROOM_AVATAR_DATA = {"rfu_union_tool.c"};
+static const char sAssertFile_RfuUnionTool[] ALIGNED(4) = "rfu_union_tool.c";
 
-static const char sAssertExpr_UnionObjWork[4] UNION_ROOM_AVATAR_DATA = {"0"};
+static const char sAssertExpr_UnionObjWork[] ALIGNED(4) = "0";
 
-static const char sAssertExpr_UnionObjWorkNotNull[21] UNION_ROOM_AVATAR_DATA = {"UnionObjWork != NULL"};
+static const char sAssertExpr_UnionObjWorkNotNull[] ALIGNED(4) = "UnionObjWork != NULL";
 
-static const u8 sMovement_UnionPlayerExit[] UNION_ROOM_AVATAR_DATA = {
+static const u8 sMovement_UnionPlayerExit[] = {
     MOVEMENT_ACTION_FLY_UP,
     MOVEMENT_ACTION_STEP_END,
 };
 
-static const u8 sMovement_UnionPlayerEnter[5] UNION_ROOM_AVATAR_DATA = {
+static const u8 sMovement_UnionPlayerEnter[] = {
     MOVEMENT_ACTION_FLY_DOWN,
     MOVEMENT_ACTION_STEP_END,
-    0x00, 0x00, 0x00,
 };
-
-#undef UNION_ROOM_AVATAR_DATA
