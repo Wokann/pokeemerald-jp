@@ -1321,7 +1321,7 @@ $(C_BUILDDIR)/link_rfu_3.o: src/link_rfu_3.c Makefile charmap.txt
 $(C_BUILDDIR)/link_rfu_2.o: src/link_rfu_2.c Makefile charmap.txt
 	@mkdir -p $(C_BUILDDIR)
 	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; \
-		printf '.text\n\t.align\t2, 0\n'; } | awk '/^\t\.section\t\.rodata.rfu_debug/{debug_data=1} /^\t\.text/{debug_data=0} /^\t\.size\t/{print; if (!debug_data) print "\t.align\t2, 0"; next} {print}' | $(AS) $(ASFLAGS) -o $@ -
+		printf '.text\n\t.align\t2, 0\n'; } | awk '/^[[:space:]]*\.section[[:space:]]+/{bss_data=0} /^[[:space:]]*\.section[[:space:]]+\.bss[.]/{bss_data=1} /^\t\.section\t\.rodata.rfu_debug/{debug_data=1} /^\t\.text/{debug_data=0; bss_data=0} /^\t\.size\t/{print; if (!debug_data && !bss_data) print "\t.align\t2, 0"; next} {print}' | $(AS) $(ASFLAGS) -o $@ -
 
 include sound/song_order.mk
 SONG_OBJS := $(patsubst sound/songs/midi/%.s,$(OBJ_DIR)/sound/songs/midi/%.o,$(SONG_SRCS))

@@ -141,10 +141,10 @@ struct RfuBlockSend
 struct RfuRecvQueue
 {
     /* 0x000 */ u8 slots[RECV_QUEUE_NUM_SLOTS][COMM_SLOT_LENGTH * MAX_RFU_PLAYERS];
-    /* 0x8c0 */ vu8 recvSlot;
-    /* 0x8c1 */ vu8 sendSlot;
-    /* 0x8c2 */ vu8 count;
-    /* 0x8c3 */ vu8 full;
+    /* 0x578 */ vu8 recvSlot;
+    /* 0x579 */ vu8 sendSlot;
+    /* 0x57a */ vu8 count;
+    /* 0x57b */ vu8 full;
 };
 
 struct RfuSendQueue
@@ -199,42 +199,42 @@ struct RfuManager
     /* 0x100 */ u16 allReadyNum;
     /* 0x102 */ u8 childSendCmdId;
     /* 0x103 */ u8 unused4[7];
-    /* 0x10A */ struct RfuGameData parent;
-    u8 filler_;
-    u8 parentName[RFU_USER_NAME_LENGTH];
+    /* 0x10a */ struct RfuGameData parent;
+    /* 0x118 */ u8 filler_;
+    /* 0x119 */ u8 parentName[RFU_USER_NAME_LENGTH];
     /* 0x124 */ struct RfuRecvQueue recvQueue;
-    /* 0x9e8 */ struct RfuSendQueue sendQueue;
-    /* 0xc1c */ struct RfuBackupQueue backupQueue;
-    /* 0xc3c */ vu8 linkRecovered;
-    /* 0xc3d */ u8 reconnectParentId;
-    /* 0xc3e */ vu8 childSlot;
-    /* 0xc3f */ u8 childRecvQueue[COMM_SLOT_LENGTH * MAX_RFU_PLAYERS];
-    /* 0xc85 */ u8 leaveGroupStatus;
-    /* 0xc86 */ u8 childRecvStatus;
-    /* 0xc87 */ u8 recvCmds[MAX_RFU_PLAYERS][CMD_LENGTH - 1][2];
-    /* 0xccd */ u8 parentId;
-    /* 0xcce */ u8 multiplayerId;
-    /* 0xccf */ u8 connectParentFailures;
-    /* 0xcd0 */ vu8 childSendCount;
-    /* 0xcd1 */ u8 partnerSendStatuses[RFU_CHILD_MAX];
-    /* 0xcd5 */ u8 partnerRecvStatuses[RFU_CHILD_MAX];
-    /* 0xcd9 */ bool8 stopNewConnections;
-    /* 0xcda */ u8 parentSendSlot;
-    /* 0xcdb */ vbool8 parentFinished;
-    /* 0xcdc */ vbool8 parentMain2Failed;
-    /* 0xcdd */ u8 unused5;
-    /* 0xcde */ u8 linkPlayerIdx[RFU_CHILD_MAX];
-    /* 0xce2 */ u8 parentSlots;
-    /* 0xce2 */ u8 disconnectSlots;
-    /* 0xce4 */ u8 disconnectMode;
-    /* 0xce5 */ u8 nextChildBits;
-    /* 0xce5 */ u8 newChildQueue;
-    /* 0xce7 */ u8 acceptSlot_flag;
-    /* 0xce8 */ bool8 playerExchangeActive;
-    /* 0xce9 */ u8 incomingChild;
-    /* 0xcea */ u8 numChildRecvErrors[RFU_CHILD_MAX];
-    /* 0xcee */ u8 childRecvIds[RFU_CHILD_MAX];
-}; // size = 0xcf4
+    /* 0x6a0 */ struct RfuSendQueue sendQueue;
+    /* 0x8d4 */ struct RfuBackupQueue backupQueue;
+    /* 0x8f4 */ vu8 linkRecovered;
+    /* 0x8f5 */ u8 reconnectParentId;
+    /* 0x8f6 */ vu8 childSlot;
+    /* 0x8f7 */ u8 childRecvQueue[COMM_SLOT_LENGTH * MAX_RFU_PLAYERS];
+    /* 0x93d */ u8 leaveGroupStatus;
+    /* 0x93e */ u8 childRecvStatus;
+    /* 0x93f */ u8 recvCmds[MAX_RFU_PLAYERS][CMD_LENGTH - 1][2];
+    /* 0x985 */ u8 parentId;
+    /* 0x986 */ u8 multiplayerId;
+    /* 0x987 */ u8 connectParentFailures;
+    /* 0x988 */ vu8 childSendCount;
+    /* 0x989 */ u8 partnerSendStatuses[RFU_CHILD_MAX];
+    /* 0x98d */ u8 partnerRecvStatuses[RFU_CHILD_MAX];
+    /* 0x991 */ bool8 stopNewConnections;
+    /* 0x992 */ u8 parentSendSlot;
+    /* 0x993 */ vbool8 parentFinished;
+    /* 0x994 */ vbool8 parentMain2Failed;
+    /* 0x995 */ u8 unused5;
+    /* 0x996 */ u8 linkPlayerIdx[RFU_CHILD_MAX];
+    /* 0x99a */ u8 parentSlots;
+    /* 0x99b */ u8 disconnectSlots;
+    /* 0x99c */ u8 disconnectMode;
+    /* 0x99d */ u8 nextChildBits;
+    /* 0x99e */ u8 newChildQueue;
+    /* 0x99f */ u8 acceptSlot_flag;
+    /* 0x9a0 */ bool8 playerExchangeActive;
+    /* 0x9a1 */ u8 incomingChild;
+    /* 0x9a2 */ u8 numChildRecvErrors[RFU_CHILD_MAX];
+    /* 0x9a6 */ u8 childRecvIds[RFU_CHILD_MAX];
+}; // size = 0x9ac
 
 extern struct RfuGameData gHostRfuGameData;
 extern u8 gHostRfuUsername[];

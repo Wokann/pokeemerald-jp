@@ -43,13 +43,30 @@ enum {
 #define RFUSTATE_UR_CONNECT     17
 #define RFUSTATE_UR_CONNECT_END 18
 #define RFUSTATE_FINALIZED 20
+// Most debug fields are unused in the release build.
+struct RfuDebug
+{
+    u8 unused0[6];
+    u16 recvCount;
+    u8 unused1[6];
+    vu8 unkFlag;
+    u8 childJoinCount;
+    u8 unused2[84];
+    u16 blockSendFailures;
+    u8 unused3[29];
+    u8 blockSendTime;
+    u8 unused4[88];
+};
 
-// JP: RAM data bound via sym_*_jp.txt (JP uses fixed IWRAM/EWRAM addresses
-// instead of US COMMON_DATA / EWRAM_DATA definitions).
-extern COMMON_DATA u32 gRfuAPIBuffer[RFU_API_BUFF_SIZE_RAM / 4];
-extern COMMON_DATA struct RfuManager gRfu;
-extern EWRAM_DATA INIT_PARAM sRfuReqConfig;
-extern EWRAM_DATA struct RfuDebug sRfuDebug;
+u32 gRfuAPIBuffer[RFU_API_BUFF_SIZE_RAM / 4] __attribute__((section(".bss.gRfuAPIBuffer"), aligned(4), used)) = {0};
+struct RfuManager gRfu __attribute__((section(".bss.gRfu"), aligned(4), used)) = {0};
+static u8 sHeldKeyCount __attribute__((section(".bss.sHeldKeyCount"), aligned(1), used)) = 0;
+static u8 sResendBlock8[CMD_LENGTH * 2] __attribute__((section(".bss.sResendBlock8"), aligned(1), used)) = {0};
+static u16 sResendBlock16[CMD_LENGTH] __attribute__((section(".bss.sResendBlock16"), aligned(2), used)) = {0};
+struct RfuGameData gHostRfuGameData __attribute__((section(".bss.gHostRfuGameData"), aligned(2), used)) = {};
+u8 gHostRfuUsername[RFU_USER_NAME_LENGTH] __attribute__((section(".bss.gHostRfuUsername"), aligned(1), used)) = {};
+static INIT_PARAM sRfuReqConfig __attribute__((section(".bss.sRfuReqConfig"), aligned(4), used)) = {};
+static struct RfuDebug sRfuDebug __attribute__((section(".bss.sRfuDebug"), aligned(4), used)) = {};
 
 extern const u8 sPlayerBitsToNewChildIdx[];
 
@@ -100,11 +117,6 @@ extern void sub_0800A9F4(u32 status, u8 playerCount, u8 sendCount, bool8 connect
 extern void Task_Idle(u8 taskId);
 // JP: Debug_PrintString is the empty nullsub_13 stub (bound via ld_script).
 extern void Debug_PrintString(const void *str, u8 x, u8 y);
-
-// JP: IWRAM buffers bound via sym_iwram_jp.txt (US file-statics).
-extern IWRAM_DATA u8 sResendBlock8[];
-extern IWRAM_DATA u16 sResendBlock16[];
-extern IWRAM_DATA u8 sHeldKeyCount;
 
 // JP: assert strings bound via ld_script_jp.txt.
 static const char sAssertFile_rfu[];
@@ -223,22 +235,6 @@ struct SioInfo
     u8 linkPlayerIdx[RFU_CHILD_MAX];
     struct LinkPlayer linkPlayers[MAX_RFU_PLAYERS];
     u8 filler[92];
-};
-
-// Struct is mostly empty, presumably because usage of
-// its fields was largely removed before release
-struct RfuDebug
-{
-    u8 unused0[6];
-    u16 recvCount;
-    u8 unused1[6];
-    vu8 unkFlag;
-    u8 childJoinCount;
-    u8 unused2[84];
-    u16 blockSendFailures;
-    u8 unused3[29];
-    u8 blockSendTime;
-    u8 unused4[88];
 };
 
 // States for the 'receiving' field of RfuBlockSend
