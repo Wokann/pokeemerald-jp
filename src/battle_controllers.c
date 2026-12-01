@@ -10,6 +10,12 @@
 #include "recorded_battle.h"
 #include "task.h"
 
+static u8 sLinkSendTaskId __attribute__((section(".bss.sLinkSendTaskId"), aligned(1), used)) = 0;
+static u8 sLinkReceiveTaskId __attribute__((section(".bss.sLinkReceiveTaskId"), aligned(1), used)) = 0;
+static u8 sUnused __attribute__((section(".bss.sUnused"), aligned(1), used)) = 0;
+struct UnusedControllerStruct gUnusedControllerStruct __attribute__((section(".bss.gUnusedControllerStruct"), aligned(4), used)) = {};
+static u8 sBattleBuffersTransferData[0x100] __attribute__((section(".bss.sBattleBuffersTransferData"), aligned(1), used)) = {};
+
 extern void RecordedBattle_RestoreSavedParties(void);
 static void InitLinkBtlControllers(void);
 static void InitSinglePlayerBtlControllers(void);
@@ -17,11 +23,7 @@ static void SetBattlePartyIds(void);
 static void Task_HandleSendLinkBuffersData(u8 taskId);
 static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId);
 static void CreateTasksForSendRecvLinkBuffers(void);
-extern u8 sLinkSendTaskId;
-extern u8 sLinkReceiveTaskId;
-extern u8 sUnused;
 extern const u32 gBitTable[];
-extern u8 sBattleBuffersTransferData[0x100];
 
 void HandleLinkBattleSetup(void)
 {

@@ -6656,7 +6656,7 @@ __attribute__((naked)) void OpponentHandleStatusXor(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080620D8: .4byte gUnknown_20229C0\n\t"
+        "_080620D8: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6686,7 +6686,7 @@ __attribute__((naked)) void OpponentHandleTwoReturnValues(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08062108: .4byte gUnknown_20229C0\n\t"
+        "_08062108: .4byte gUnusedControllerStruct\n\t"
         "_0806210C: .4byte gBattleBufferA\n\t"
         "_08062110: .4byte gActiveBattler\n\t"
         ".syntax divided\n\t"
@@ -6707,7 +6707,7 @@ __attribute__((naked)) void OpponentHandleUnknownYesNoBox(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08062128: .4byte gUnknown_20229C0\n\t"
+        "_08062128: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6733,7 +6733,7 @@ __attribute__((naked)) void sub_0806212C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08062150: .4byte gUnknown_20229C0\n\t"
+        "_08062150: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }

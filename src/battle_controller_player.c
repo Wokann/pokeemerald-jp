@@ -10780,7 +10780,7 @@ __attribute__((naked)) void PlayerHandleCmd37(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0805C490: .4byte gUnknown_20229C0\n\t"
+        "_0805C490: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10810,7 +10810,7 @@ __attribute__((naked)) void PlayerHandleCmd38(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0805C4C0: .4byte gUnknown_20229C0\n\t"
+        "_0805C4C0: .4byte gUnusedControllerStruct\n\t"
         "_0805C4C4: .4byte gBattleBufferA\n\t"
         "_0805C4C8: .4byte gActiveBattler\n\t"
         ".syntax divided\n\t"
@@ -10831,7 +10831,7 @@ __attribute__((naked)) void PlayerHandleCmd39(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0805C4E0: .4byte gUnknown_20229C0\n\t"
+        "_0805C4E0: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -10857,7 +10857,7 @@ __attribute__((naked)) void PlayerHandleCmd40(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0805C508: .4byte gUnknown_20229C0\n\t"
+        "_0805C508: .4byte gUnusedControllerStruct\n\t"
         ".syntax divided\n\t"
     );
 }
