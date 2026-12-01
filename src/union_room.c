@@ -206,9 +206,9 @@ struct RfuGameCompatibilityData gRfuPartnerCompatibilityData __attribute__((sect
 u16 gUnionRoomOfferedSpecies __attribute__((section(".bss.gUnionRoomOfferedSpecies"), aligned(2), used)) = 0;
 u8 gUnionRoomRequestedMonType __attribute__((section(".bss.gUnionRoomRequestedMonType"), aligned(1), used)) = 0;
 static struct UnionRoomTrade sUnionRoomTrade __attribute__((section(".bss.sUnionRoomTrade"), aligned(4), used)) = {};
-static struct WirelessLink_Leader *sLeader __attribute__((section(".bss.sLeader"), aligned(4), used)) = NULL;
-static struct WirelessLink_Group *sGroup __attribute__((section(".bss.sGroup"), aligned(4), used)) = NULL;
-static struct WirelessLink_URoom *sURoom __attribute__((section(".bss.sURoom"), aligned(4), used)) = NULL;
+static struct WirelessLink_Leader *sLeader;
+static struct WirelessLink_Group *sGroup;
+static struct WirelessLink_URoom *sURoom;
 
 static const u8 sText_1PlayerNeeded[];
 static const u8 sText_2PlayersNeeded[];
@@ -218,45 +218,7 @@ static const u8 sText_2PlayerMode[];
 static const u8 sText_3PlayerMode[];
 static const u8 sText_5PlayerMode[];
 
-const u8 *const sPlayersNeededOrModeTexts[][5]
-    __attribute__((section(".rodata.union_room_players_needed_or_mode_texts"))) =
-{
-    // 2 players required
-    {
-        sText_1PlayerNeeded,
-        sText_2PlayerMode,
-    },
-    // 4 players required
-    {
-        sText_3PlayersNeeded,
-        sText_2PlayersNeeded,
-        sText_1PlayerNeeded,
-        sText_4PlayerMode,
-    },
-    // 2-5 players required
-    {
-        sText_1PlayerNeeded,
-        sText_2PlayerMode,
-        sText_3PlayerMode,
-        sText_4PlayerMode,
-        sText_5PlayerMode,
-    },
-    // 3-5 players required
-    {
-        sText_2PlayersNeeded,
-        sText_1PlayerNeeded,
-        sText_3PlayerMode,
-        sText_4PlayerMode,
-        sText_5PlayerMode,
-    },
-    // 2-4 players required
-    {
-        sText_1PlayerNeeded,
-        sText_2PlayerMode,
-        sText_3PlayerMode,
-        sText_4PlayerMode,
-    },
-};
+static const u8 *const sPlayersNeededOrModeTexts[5][5];
 
 static const u8 sText_ID[];
 static const u8 sText_AwaitingCommunication[];
@@ -407,7 +369,7 @@ static bool32 HasAtLeastTwoMonsOfLevel30OrLower(void);
 static void StartScriptInteraction(void);
 static u8 GetActivePartnersInfo(struct WirelessLink_URoom *data);
 static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData *gameData, const u8 *playerName, u8 colorIdx);
-static void TradeBoardListMenuItemPrintFunc_internal(u8 windowId, u32 itemId, u8 y);
+static void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y);
 static bool32 IsPlayerFacingTradingBoard(void);
 static void ReceiveUnionRoomActivityPacket(struct WirelessLink_URoom *data);
 static bool32 HandleContactFromOtherPlayer(struct WirelessLink_URoom *uroom);
@@ -423,7 +385,7 @@ bool32 UR_PrintFieldMessage(const u8 *str);
 static bool32 PollPartnerYesNoResponse(struct WirelessLink_URoom *uroom);
 extern u8 LeaderUpdateGroupMembership(struct RfuPlayerList *playerList);
 static void PrintGroupCandidateOnWindow(u8 windowId, u8 fontId, u8 y, struct RfuPlayer *player, u8 colorIdx, u8 id);
-static void ItemPrintFunc_EmptyList_internal(u8 windowId, u32 itemId, u8 y);
+static void ItemPrintFunc_EmptyList(u8 windowId, u32 itemId, u8 y);
 static void PrintGroupMemberOnWindow(u8 windowId, u8 fontId, u8 y, struct RfuPlayer *player, u8 colorIdx, u8 id);
 static u32 GetNewIncomingPlayerId(struct RfuPlayer *player, struct RfuIncomingPlayer *incomingPlayers);
 static u8 TryAddIncomingPlayerToList(struct RfuPlayer *players, struct RfuIncomingPlayer *incomingPlayer, u8 maxPlayers);
@@ -435,14 +397,7 @@ static void JoinGroup_EnableScriptContexts(void);
 static bool32 ArePlayerDataDifferent(struct RfuPlayerData *player1, struct RfuPlayerData *player2);
 extern void MysteryGift_DisableStats(void);
 extern bool32 MysteryGift_TryEnableStatsByFlagId(u16 flagId);
-// JP: the asm label PlayBattleBGM currently points to 0x0806C820, but the
-// real PlayBattleBGM is at 0x0806E0D8 (bound via ld_script_jp.txt). Will
-// revert to PlayBattleBGM() when asm/pokemon.s labels are fixed.
-extern void JPPlayBattleBGM(void);
-// JP: asm/trainer_card.s has TrainerCard_GenerateCardForLinkPlayer /
-// TrainerCard_GenerateCardForPlayer labels swapped; 0x080C26D4 is the link
-// version (bound via ld_script_jp.txt). Revert when labels are fixed.
-extern void JPGenerateCardForLinkPlayer(struct TrainerCard *trainerCard);
+
 
 static void Task_TryBecomeLinkLeader(u8 taskId);
 static void Leader_DestroyResources(struct WirelessLink_Leader *data);
@@ -1038,7 +993,7 @@ bool8 Leader_SetStateIfMemberListChanged(struct WirelessLink_Leader *data, u32 j
     return FALSE;
 }
 
-static void ItemPrintFunc_PossibleGroupMembers_internal(u8 windowId, u32 id, u8 y)
+static void ItemPrintFunc_PossibleGroupMembers(u8 windowId, u32 id, u8 y)
 {
     struct WirelessLink_Leader *data = sWirelessLinkMain.leader;
     u8 colorIdx = UR_COLOR_DEFAULT;
@@ -1564,7 +1519,7 @@ u8 GetGroupListTextColor(struct WirelessLink_Group *data, u32 id)
     return UR_COLOR_DEFAULT;
 }
 
-static void ListMenuItemPrintFunc_UnionRoomGroups_internal(u8 windowId, u32 id, u8 y)
+static void ListMenuItemPrintFunc_UnionRoomGroups(u8 windowId, u32 id, u8 y)
 {
     struct WirelessLink_Group *data = sWirelessLinkMain.group;
     u8 colorId = GetGroupListTextColor(data, id);
@@ -1760,7 +1715,7 @@ void StartUnionRoomBattle(u16 battleFlags)
     gLinkPlayers[GetMultiplayerId() ^ 1].id = GetMultiplayerId() ^ 1;
     gMain.savedCallback = CB2_ReturnFromCableClubBattle;
     gBattleTypeFlags = battleFlags;
-    JPPlayBattleBGM();
+    PlayBattleBGM();
 }
 
 void WarpForWirelessMinigame(u16 linkService, u16 x, u16 y)
@@ -1805,7 +1760,7 @@ static void CB2_TransitionToCableClub(void)
 void CreateTrainerCardInBuffer(void *dest, bool32 setWonderCard)
 {
     struct TrainerCard *card = (struct TrainerCard *)dest;
-    JPGenerateCardForLinkPlayer(card);
+    TrainerCard_GenerateCardForLinkPlayer(card);
 
     // Below field is re-used, to be read by Task_ExchangeCards
     if (setWonderCard)
@@ -3464,60 +3419,6 @@ static bool32 HandleContactFromOtherPlayer(struct WirelessLink_URoom *uroom)
     return TRUE;
 }
 
-static s32 GetChatLeaderActionRequestMessage(u8 *dst, u32 gender, u16 *activityData, struct WirelessLink_URoom *uroom)
-{
-    s32 result = 0;
-    u16 species = SPECIES_NONE;
-    s32 i;
-
-    switch (activityData[0])
-    {
-    case ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM:
-        StringExpandPlaceholders(dst, sText_BattleChallenge);
-        result = 1;
-        break;
-    case ACTIVITY_CHAT | IN_UNION_ROOM:
-        StringExpandPlaceholders(dst, sText_ChatInvitation);
-        result = 1;
-        break;
-    case ACTIVITY_TRADE | IN_UNION_ROOM:
-        ConvertIntToDecimalStringN(uroom->activityRequestStrbufs[0], sUnionRoomTrade.playerLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
-        StringCopy(uroom->activityRequestStrbufs[1], gSpeciesNames[sUnionRoomTrade.playerSpecies]);
-        for (i = 0; i < RFU_CHILD_MAX; i++)
-        {
-            if (gRfuLinkStatus->partner[i].serialNo == RFU_SERIAL_GAME)
-            {
-                ConvertIntToDecimalStringN(uroom->activityRequestStrbufs[2], activityData[2], STR_CONV_MODE_LEFT_ALIGN, 3);
-                StringCopy(uroom->activityRequestStrbufs[3], gSpeciesNames[activityData[1]]);
-                species = activityData[1];
-                break;
-            }
-        }
-        if (species == SPECIES_EGG)
-        {
-            StringCopy(dst, sText_OfferToTradeEgg);
-        }
-        else
-        {
-            for (i = 0; i < RFU_CHILD_MAX; i++)
-                DynamicPlaceholderTextUtil_SetPlaceholderPtr(i, uroom->activityRequestStrbufs[i]);
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(dst, sText_OfferToTradeMon);
-        }
-        result = 1;
-        break;
-    case ACTIVITY_CARD | IN_UNION_ROOM:
-        StringExpandPlaceholders(dst, sText_ShowTrainerCard);
-        result = 1;
-        break;
-    case ACTIVITY_NONE | IN_UNION_ROOM:
-        StringExpandPlaceholders(dst, sText_ChatDropped);
-        result = 2;
-        break;
-    }
-
-    return result;
-}
-
 void InitUnionRoom(void)
 {
     struct WirelessLink_URoom *data;
@@ -3930,6 +3831,66 @@ static s32 ListMenuHandler_AllItemsAvailable(u8 *state, u8 *windowId, u8 *listMe
     return LIST_NOTHING_CHOSEN;
 }
 
+static s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8 *headerWindowId,
+                                const struct WindowTemplate *winTemplate,
+                                const struct ListMenuTemplate *menuTemplate,
+                                struct RfuPlayerList *list)
+{
+    s32 input;
+    s32 idx;
+
+    switch (*state)
+    {
+    case 0:
+        *headerWindowId = CreateTradeBoardWindow(&sWindowTemplate_TradingBoardHeader);
+        *mainWindowId = AddWindow(winTemplate);
+        DrawStdWindowFrame(*mainWindowId, FALSE);
+        gMultiuseListMenuTemplate = *menuTemplate;
+        gMultiuseListMenuTemplate.windowId = *mainWindowId;
+        *listMenuId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 1);
+        (*state)++;
+        break;
+    case 1:
+        CopyWindowToVram(*mainWindowId, COPYWIN_MAP);
+        (*state)++;
+        break;
+    case 2:
+        input = ListMenu_ProcessInput(*listMenuId);
+        if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            // Exit or B button
+            if (input == 8 || JOY_NEW(B_BUTTON))
+            {
+                DestroyListMenuTask(*listMenuId, NULL, NULL);
+                RemoveWindow(*mainWindowId);
+                DeleteTradeBoardWindow(*headerWindowId);
+                *state = 0;
+                return LIST_CANCEL;
+            }
+            else
+            {
+                idx = GetIndexOfNthTradeBoardOffer(list->players, input);
+                if (idx >= 0)
+                {
+                    DestroyListMenuTask(*listMenuId, NULL, NULL);
+                    ClearStdWindowAndFrame(*mainWindowId, TRUE);
+                    RemoveWindow(*mainWindowId);
+                    DeleteTradeBoardWindow(*headerWindowId);
+                    *state = 0;
+                    return idx;
+                }
+                else
+                {
+                    PlaySE(SE_WALL_HIT);
+                }
+            }
+        }
+        break;
+    }
+
+    return LIST_NOTHING_CHOSEN;
+}
+
 void UR_ClearBg0(void)
 {
     FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 0);
@@ -4036,23 +3997,6 @@ static void ClearIncomingPlayerList(struct RfuIncomingPlayerList *list, u8 count
     }
 }
 
-static u32 GetNewIncomingPlayerId(struct RfuPlayer *player, struct RfuIncomingPlayer *incomingPlayer)
-{
-    u8 result = 0xFF; // None
-    s32 i;
-
-    for (i = 0; i < RFU_CHILD_MAX; i++)
-    {
-        if (incomingPlayer[i].active && !ArePlayersDifferent(&player->rfu, &incomingPlayer[i].rfu))
-        {
-            result = i;
-            incomingPlayer[i].active = FALSE;
-        }
-    }
-
-    return result;
-}
-
 static bool8 ArePlayersDifferent(struct RfuPlayerData *player1, const struct RfuPlayerData *player2)
 {
     s32 i;
@@ -4095,6 +4039,23 @@ static bool32 ArePlayerDataDifferent(struct RfuPlayerData *player1, struct RfuPl
         return TRUE;
 
     return FALSE;
+}
+
+static u32 GetNewIncomingPlayerId(struct RfuPlayer *player, struct RfuIncomingPlayer *incomingPlayer)
+{
+    u8 result = 0xFF; // None
+    s32 i;
+
+    for (i = 0; i < RFU_CHILD_MAX; i++)
+    {
+        if (incomingPlayer[i].active && !ArePlayersDifferent(&player->rfu, &incomingPlayer[i].rfu))
+        {
+            result = i;
+            incomingPlayer[i].active = FALSE;
+        }
+    }
+
+    return result;
 }
 
 static u8 TryAddIncomingPlayerToList(struct RfuPlayer *players, struct RfuIncomingPlayer *incomingPlayer, u8 max)
@@ -4194,6 +4155,132 @@ static u32 ConvPartnerUnameAndGetWhetherMetAlready(struct RfuPlayer *player)
     return PlayerHasMetTrainerBefore(ReadAsU16(player->rfu.data.compatibility.playerTrainerId), player->rfu.name);
 }
 
+static s32 UnionRoomGetPlayerInteractionResponse(struct RfuPlayerList *list, u8 overrideGender, u8 playerIdx, u32 playerGender)
+{
+    bool32 metBefore;
+    struct RfuPlayer *player = &list->players[playerIdx];
+
+    if (!player->rfu.data.startedActivity && !overrideGender)
+    {
+        StringCopy(gStringVar1, player->rfu.name);
+        metBefore = PlayerHasMetTrainerBefore(ReadAsU16(player->rfu.data.compatibility.playerTrainerId), gStringVar1);
+        if (player->rfu.data.activity == (ACTIVITY_CHAT | IN_UNION_ROOM))
+        {
+            StringExpandPlaceholders(gStringVar4, sJoinChatTexts[metBefore][playerGender]);
+            return 2;
+        }
+        else
+        {
+            UR_PrintFieldMessage(sCommunicatingWaitTexts[metBefore]);
+            return 1;
+        }
+    }
+    else
+    {
+        StringCopy(gStringVar1, player->rfu.name);
+        if (overrideGender)
+        {
+            playerGender = (player->rfu.data.compatibility.playerTrainerId[overrideGender + 1] >> 3) & 1;
+        }
+        switch (player->rfu.data.activity & 0x3F)
+        {
+        case ACTIVITY_BATTLE_SINGLE:
+            StringExpandPlaceholders(gStringVar4, sBattleReactionTexts[playerGender][Random() % 4]);
+            break;
+        case ACTIVITY_TRADE:
+            StringExpandPlaceholders(gStringVar4, sTradeReactionTexts[playerGender][Random() % 2]);
+            break;
+        case ACTIVITY_CHAT:
+            StringExpandPlaceholders(gStringVar4, sChatReactionTexts[playerGender][Random() % 4]);
+            break;
+        case ACTIVITY_CARD:
+            StringExpandPlaceholders(gStringVar4, sTrainerCardReactionTexts[playerGender][Random() % 2]);
+            break;
+        default:
+            StringExpandPlaceholders(gStringVar4, sText_TrainerAppearsBusy);
+            break;
+        }
+        return 0;
+    }
+}
+
+static void ItemPrintFunc_EmptyList(u8 windowId, u32 itemId, u8 y)
+{
+}
+
+static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData *gameData, const u8 *playerName, u8 colorIdx)
+{
+    u8 levelStr[4];
+    u16 species = gameData->tradeSpecies;
+    u8 type = gameData->tradeType;
+    u8 level = gameData->tradeLevel;
+    u16 width;
+
+    PrintUnionRoomText(windowId, FONT_NORMAL, playerName, 10, y, colorIdx);
+    if (species == SPECIES_EGG)
+    {
+        PrintUnionRoomText(windowId, FONT_NORMAL, sText_EggTrade, 70, y, colorIdx);
+    }
+    else
+    {
+        BlitMenuInfoIcon(windowId, type + 1, 70, y);
+        PrintUnionRoomText(windowId, FONT_NORMAL, gSpeciesNames[species], 120, y, colorIdx);
+        ConvertIntToDecimalStringN(levelStr, level, STR_CONV_MODE_LEFT_ALIGN, 3);
+        width = GetStringWidth(1, levelStr, 0);
+        PrintUnionRoomText(windowId, FONT_NORMAL, levelStr, 220 - width, y, colorIdx);
+    }
+}
+
+static void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y)
+{
+    struct WirelessLink_Leader *leader = sWirelessLinkMain.leader;
+    struct RfuGameData *gameData;
+    s32 i, j;
+    u8 playerName[RFU_USER_NAME_LENGTH];
+
+    if (itemId == LIST_HEADER && y == 1)
+    {
+        gameData = GetHostRfuGameData();
+        if (gameData->tradeSpecies != SPECIES_NONE)
+            TradeBoardPrintItemInfo(windowId, 1, gameData, gSaveBlock2Ptr->playerName, UR_COLOR_TRADE_BOARD_SELF);
+    }
+    else
+    {
+        j = 0;
+        for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
+        {
+            if (leader->playerList->players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN
+             && leader->playerList->players[i].rfu.data.tradeSpecies != SPECIES_NONE)
+                j++;
+
+            if (j == itemId + 1)
+            {
+                StringCopy(playerName, leader->playerList->players[i].rfu.name);
+                TradeBoardPrintItemInfo(windowId, y, &leader->playerList->players[i].rfu.data, playerName, UR_COLOR_TRADE_BOARD_OTHER);
+                break;
+            }
+        }
+    }
+}
+
+static s32 GetIndexOfNthTradeBoardOffer(struct RfuPlayer *players, s32 n)
+{
+    s32 i;
+    s32 j = 0;
+
+    for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
+    {
+        if (players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN
+         && players[i].rfu.data.tradeSpecies != SPECIES_NONE)
+            j++;
+
+        if (j == n + 1)
+            return i;
+    }
+
+    return -1;
+}
+
 static s32 GetUnionRoomPlayerGender(s32 playerIdx, struct RfuPlayerList *list)
 {
     return list->players[playerIdx].rfu.data.playerGender;
@@ -4263,57 +4350,58 @@ static void GetURoomActivityStartMsg(u8 *dst, u8 acitivty)
     }
 }
 
-static void ItemPrintFunc_EmptyList_internal(u8 windowId, u32 itemId, u8 y)
+static s32 GetChatLeaderActionRequestMessage(u8 *dst, u32 gender, u16 *activityData, struct WirelessLink_URoom *uroom)
 {
-}
+    s32 result = 0;
+    u16 species = SPECIES_NONE;
+    s32 i;
 
-static s32 UnionRoomGetPlayerInteractionResponse(struct RfuPlayerList *list, u8 overrideGender, u8 playerIdx, u32 playerGender)
-{
-    bool32 metBefore;
-    struct RfuPlayer *player = &list->players[playerIdx];
-
-    if (!player->rfu.data.startedActivity && !overrideGender)
+    switch (activityData[0])
     {
-        StringCopy(gStringVar1, player->rfu.name);
-        metBefore = PlayerHasMetTrainerBefore(ReadAsU16(player->rfu.data.compatibility.playerTrainerId), gStringVar1);
-        if (player->rfu.data.activity == (ACTIVITY_CHAT | IN_UNION_ROOM))
+    case ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_BattleChallenge);
+        result = 1;
+        break;
+    case ACTIVITY_CHAT | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_ChatInvitation);
+        result = 1;
+        break;
+    case ACTIVITY_TRADE | IN_UNION_ROOM:
+        ConvertIntToDecimalStringN(uroom->activityRequestStrbufs[0], sUnionRoomTrade.playerLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringCopy(uroom->activityRequestStrbufs[1], gSpeciesNames[sUnionRoomTrade.playerSpecies]);
+        for (i = 0; i < RFU_CHILD_MAX; i++)
         {
-            StringExpandPlaceholders(gStringVar4, sJoinChatTexts[metBefore][playerGender]);
-            return 2;
+            if (gRfuLinkStatus->partner[i].serialNo == RFU_SERIAL_GAME)
+            {
+                ConvertIntToDecimalStringN(uroom->activityRequestStrbufs[2], activityData[2], STR_CONV_MODE_LEFT_ALIGN, 3);
+                StringCopy(uroom->activityRequestStrbufs[3], gSpeciesNames[activityData[1]]);
+                species = activityData[1];
+                break;
+            }
+        }
+        if (species == SPECIES_EGG)
+        {
+            StringCopy(dst, sText_OfferToTradeEgg);
         }
         else
         {
-            UR_PrintFieldMessage(sCommunicatingWaitTexts[metBefore]);
-            return 1;
+            for (i = 0; i < RFU_CHILD_MAX; i++)
+                DynamicPlaceholderTextUtil_SetPlaceholderPtr(i, uroom->activityRequestStrbufs[i]);
+            DynamicPlaceholderTextUtil_ExpandPlaceholders(dst, sText_OfferToTradeMon);
         }
+        result = 1;
+        break;
+    case ACTIVITY_CARD | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_ShowTrainerCard);
+        result = 1;
+        break;
+    case ACTIVITY_NONE | IN_UNION_ROOM:
+        StringExpandPlaceholders(dst, sText_ChatDropped);
+        result = 2;
+        break;
     }
-    else
-    {
-        StringCopy(gStringVar1, player->rfu.name);
-        if (overrideGender)
-        {
-            playerGender = (player->rfu.data.compatibility.playerTrainerId[overrideGender + 1] >> 3) & 1;
-        }
-        switch (player->rfu.data.activity & 0x3F)
-        {
-        case ACTIVITY_BATTLE_SINGLE:
-            StringExpandPlaceholders(gStringVar4, sBattleReactionTexts[playerGender][Random() % 4]);
-            break;
-        case ACTIVITY_TRADE:
-            StringExpandPlaceholders(gStringVar4, sTradeReactionTexts[playerGender][Random() % 2]);
-            break;
-        case ACTIVITY_CHAT:
-            StringExpandPlaceholders(gStringVar4, sChatReactionTexts[playerGender][Random() % 4]);
-            break;
-        case ACTIVITY_CARD:
-            StringExpandPlaceholders(gStringVar4, sTrainerCardReactionTexts[playerGender][Random() % 2]);
-            break;
-        default:
-            StringExpandPlaceholders(gStringVar4, sText_TrainerAppearsBusy);
-            break;
-        }
-        return 0;
-    }
+
+    return result;
 }
 
 static bool32 PollPartnerYesNoResponse(struct WirelessLink_URoom *data)
@@ -4467,79 +4555,6 @@ static u8 GetActivePartnersInfo(struct WirelessLink_URoom *data)
     return retVal;
 }
 
-static void TradeBoardPrintItemInfo(u8 windowId, u8 y, struct RfuGameData *gameData, const u8 *playerName, u8 colorIdx)
-{
-    u8 levelStr[4];
-    u16 species = gameData->tradeSpecies;
-    u8 type = gameData->tradeType;
-    u8 level = gameData->tradeLevel;
-    u16 width;
-
-    PrintUnionRoomText(windowId, FONT_NORMAL, playerName, 10, y, colorIdx);
-    if (species == SPECIES_EGG)
-    {
-        PrintUnionRoomText(windowId, FONT_NORMAL, sText_EggTrade, 70, y, colorIdx);
-    }
-    else
-    {
-        BlitMenuInfoIcon(windowId, type + 1, 70, y);
-        PrintUnionRoomText(windowId, FONT_NORMAL, gSpeciesNames[species], 120, y, colorIdx);
-        ConvertIntToDecimalStringN(levelStr, level, STR_CONV_MODE_LEFT_ALIGN, 3);
-        width = GetStringWidth(1, levelStr, 0);
-        PrintUnionRoomText(windowId, FONT_NORMAL, levelStr, 220 - width, y, colorIdx);
-    }
-}
-
-static void TradeBoardListMenuItemPrintFunc_internal(u8 windowId, u32 itemId, u8 y)
-{
-    struct WirelessLink_Leader *leader = sWirelessLinkMain.leader;
-    struct RfuGameData *gameData;
-    s32 i, j;
-    u8 playerName[RFU_USER_NAME_LENGTH];
-
-    if (itemId == LIST_HEADER && y == 1)
-    {
-        gameData = GetHostRfuGameData();
-        if (gameData->tradeSpecies != SPECIES_NONE)
-            TradeBoardPrintItemInfo(windowId, 1, gameData, gSaveBlock2Ptr->playerName, UR_COLOR_TRADE_BOARD_SELF);
-    }
-    else
-    {
-        j = 0;
-        for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
-        {
-            if (leader->playerList->players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN
-             && leader->playerList->players[i].rfu.data.tradeSpecies != SPECIES_NONE)
-                j++;
-
-            if (j == itemId + 1)
-            {
-                StringCopy(playerName, leader->playerList->players[i].rfu.name);
-                TradeBoardPrintItemInfo(windowId, y, &leader->playerList->players[i].rfu.data, playerName, UR_COLOR_TRADE_BOARD_OTHER);
-                break;
-            }
-        }
-    }
-}
-
-static s32 GetIndexOfNthTradeBoardOffer(struct RfuPlayer *players, s32 n)
-{
-    s32 i;
-    s32 j = 0;
-
-    for (i = 0; i < MAX_UNION_ROOM_LEADERS; i++)
-    {
-        if (players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN
-         && players[i].rfu.data.tradeSpecies != SPECIES_NONE)
-            j++;
-
-        if (j == n + 1)
-            return i;
-    }
-
-    return -1;
-}
-
 static void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoom *data, bool8 isParent)
 {
     struct TrainerCard *trainerCard = &gTrainerCards[GetMultiplayerId() ^ 1];
@@ -4603,73 +4618,5 @@ static void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoom *d
         StringAppend(gStringVar4, data->trainerCardMsgStrBuffer);
     }
 }
-
-static s32 TradeBoardMenuHandler(u8 *state, u8 *mainWindowId, u8 *listMenuId, u8 *headerWindowId,
-                                const struct WindowTemplate *winTemplate,
-                                const struct ListMenuTemplate *menuTemplate,
-                                struct RfuPlayerList *list)
-{
-    s32 input;
-    s32 idx;
-
-    switch (*state)
-    {
-    case 0:
-        *headerWindowId = CreateTradeBoardWindow(&sWindowTemplate_TradingBoardHeader);
-        *mainWindowId = AddWindow(winTemplate);
-        DrawStdWindowFrame(*mainWindowId, FALSE);
-        gMultiuseListMenuTemplate = *menuTemplate;
-        gMultiuseListMenuTemplate.windowId = *mainWindowId;
-        *listMenuId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 1);
-        (*state)++;
-        break;
-    case 1:
-        CopyWindowToVram(*mainWindowId, COPYWIN_MAP);
-        (*state)++;
-        break;
-    case 2:
-        input = ListMenu_ProcessInput(*listMenuId);
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            // Exit or B button
-            if (input == 8 || JOY_NEW(B_BUTTON))
-            {
-                DestroyListMenuTask(*listMenuId, NULL, NULL);
-                RemoveWindow(*mainWindowId);
-                DeleteTradeBoardWindow(*headerWindowId);
-                *state = 0;
-                return LIST_CANCEL;
-            }
-            else
-            {
-                idx = GetIndexOfNthTradeBoardOffer(list->players, input);
-                if (idx >= 0)
-                {
-                    DestroyListMenuTask(*listMenuId, NULL, NULL);
-                    ClearStdWindowAndFrame(*mainWindowId, TRUE);
-                    RemoveWindow(*mainWindowId);
-                    DeleteTradeBoardWindow(*headerWindowId);
-                    *state = 0;
-                    return idx;
-                }
-                else
-                {
-                    PlaySE(SE_WALL_HIT);
-                }
-            }
-        }
-        break;
-    }
-
-    return LIST_NOTHING_CHOSEN;
-}
-
-// Global aliases so the union-room data files (union_room8m) can reference
-// these item-print callbacks across translation units without changing the
-// static functions' code (byte-identical to the original ROM).
-void ItemPrintFunc_PossibleGroupMembers(u8 windowId, u32 id, u8 y) __attribute__((alias("ItemPrintFunc_PossibleGroupMembers_internal")));
-void ListMenuItemPrintFunc_UnionRoomGroups(u8 windowId, u32 id, u8 y) __attribute__((alias("ListMenuItemPrintFunc_UnionRoomGroups_internal")));
-void ItemPrintFunc_EmptyList(u8 windowId, u32 itemId, u8 y) __attribute__((alias("ItemPrintFunc_EmptyList_internal")));
-void TradeBoardListMenuItemPrintFunc(u8 windowId, u32 itemId, u8 y) __attribute__((alias("TradeBoardListMenuItemPrintFunc_internal")));
 
 #include "data/union_room.h"

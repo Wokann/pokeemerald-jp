@@ -1233,7 +1233,7 @@ __attribute__((naked)) void SetPlayerCardData(void)
     );
 }
 
-__attribute__((naked)) void TrainerCard_GenerateCardForLinkPlayer(struct TrainerCard *trainerCard)
+__attribute__((naked)) void TrainerCard_GenerateCardForPlayer(struct TrainerCard *trainerCard)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1304,7 +1304,7 @@ __attribute__((naked)) void TrainerCard_GenerateCardForLinkPlayer(struct Trainer
     );
 }
 
-__attribute__((naked)) void TrainerCard_GenerateCardForPlayer(void)
+__attribute__((naked)) void TrainerCard_GenerateCardForLinkPlayer(struct TrainerCard *trainerCard)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -5558,7 +5558,7 @@ __attribute__((naked)) void ShowPlayerTrainerCard(void (*callback)(void))
         "	movs r1, #0xa4\n\t"
         "	lsls r1, r1, #3\n\t"
         "	adds r0, r0, r1\n\t"
-        "	bl TrainerCard_GenerateCardForLinkPlayer\n\t"
+        "	bl TrainerCard_GenerateCardForPlayer\n\t"
         "	ldr r0, _080C4794\n\t"
         "	bl SetMainCallback2\n\t"
         "	pop {r4, r5}\n\t"

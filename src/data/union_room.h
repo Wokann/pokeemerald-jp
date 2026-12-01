@@ -1,60 +1,58 @@
-#define UNION_ROOM_DATA __attribute__((section(".rodata.union_room_intro")))
+ALIGNED(4) static const u8 sText_EmptyString[] = _("");
 
-ALIGNED(4) static const u8 sText_EmptyString[] UNION_ROOM_DATA = _("");
+ALIGNED(4) static const u8 sText_Colon[] = _(":");
 
-ALIGNED(4) static const u8 sText_Colon[] UNION_ROOM_DATA = _(":");
+ALIGNED(4) static const u8 sText_ID[] = _("{ID}");
 
-ALIGNED(4) static const u8 sText_ID[] UNION_ROOM_DATA = _("{ID}");
-
-ALIGNED(4) static const u8 sText_PleaseStartOver[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PleaseStartOver[] = _(
     "もういちど　さいしょから\n"
     "てつづきを　やりなおして　ください");
 
-ALIGNED(4) static const u8 sText_WirelessSearchCanceled[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WirelessSearchCanceled[] = _(
     "ジョイスポットの　けんさくを\n"
     "ちゅうししました"
 );
 
-ALIGNED(4) static const u8 sText_AwaitingCommunucation2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingCommunucation2[] = _(
     "ともだちからの　れんらくを\n"
     "まっています"
 );
 
-ALIGNED(4) static const u8 sText_AwaitingCommunication[28] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingCommunication[28] = _(
     "{STR_VAR_1}！\n"
     "ともだちからの　れんらくを　まっています");
 
-static const u8 sText_AwaitingLinkPressStart[] ALIGNED(4) UNION_ROOM_DATA = _(
+static const u8 sText_AwaitingLinkPressStart[] ALIGNED(4) = _(
     "{STR_VAR_1}！　れんらくまち！\n"
     "にんずうが　そろったら　STARTボタン");
 
-static const u8 sJPText_SingleBattle[] ALIGNED(4) UNION_ROOM_DATA = _("シングルバトルを　かいさいする");
+static const u8 sJPText_SingleBattle[] ALIGNED(4) = _("シングルバトルを　かいさいする");
 
-static const u8 sJPText_DoubleBattle[] ALIGNED(4) UNION_ROOM_DATA = _("ダブルバトルを　かいさいする");
+static const u8 sJPText_DoubleBattle[] ALIGNED(4) = _("ダブルバトルを　かいさいする");
 
-static const u8 sJPText_MultiBattle[] ALIGNED(4) UNION_ROOM_DATA = _("マルチバトルを　かいさいする");
+static const u8 sJPText_MultiBattle[] ALIGNED(4) = _("マルチバトルを　かいさいする");
 
-static const u8 sJPText_TradePokemon[] ALIGNED(4) UNION_ROOM_DATA = _("ポケモンこうかんを　かいさいする");
+static const u8 sJPText_TradePokemon[] ALIGNED(4) = _("ポケモンこうかんを　かいさいする");
 
-static const u8 sJPText_Chat[] ALIGNED(4) UNION_ROOM_DATA = _("チャットを　かいさいする");
+static const u8 sJPText_Chat[] ALIGNED(4) = _("チャットを　かいさいする");
 
-static const u8 sJPText_DistWonderCard[] ALIGNED(4) UNION_ROOM_DATA = _("ふしぎなカードをくばる");
+static const u8 sJPText_DistWonderCard[] ALIGNED(4) = _("ふしぎなカードをくばる");
 
-static const u8 sJPText_DistWonderNews[] ALIGNED(4) UNION_ROOM_DATA = _("ふしぎなニュースをくばる");
+static const u8 sJPText_DistWonderNews[] ALIGNED(4) = _("ふしぎなニュースをくばる");
 
-static const u8 sJPText_DistMysteryEvent[] ALIGNED(4) UNION_ROOM_DATA = _("ふしぎなできごとを　かいさいする");
+static const u8 sJPText_DistMysteryEvent[] ALIGNED(4) = _("ふしぎなできごとを　かいさいする");
 
-static const u8 sJPText_HoldPokemonJump[] ALIGNED(4) UNION_ROOM_DATA = _("なわとびを　かいさいする");
+static const u8 sJPText_HoldPokemonJump[] ALIGNED(4) = _("なわとびを　かいさいする");
 
-static const u8 sJPText_HoldBerryCrush[] ALIGNED(4) UNION_ROOM_DATA = _("きのみマッシャーを　かいさいする");
+static const u8 sJPText_HoldBerryCrush[] ALIGNED(4) = _("きのみマッシャーを　かいさいする");
 
-static const u8 sJPText_HoldBerryPicking[] ALIGNED(4) UNION_ROOM_DATA = _("きのみどりを　かいさいする");
+static const u8 sJPText_HoldBerryPicking[] ALIGNED(4) = _("きのみどりを　かいさいする");
 
-static const u8 sJPText_HoldSpinTrade[] ALIGNED(4) UNION_ROOM_DATA = _("ぐるぐるこうかんを　かいさいする");
+static const u8 sJPText_HoldSpinTrade[] ALIGNED(4) = _("ぐるぐるこうかんを　かいさいする");
 
-static const u8 sJPText_HoldSpinShop[] ALIGNED(4) UNION_ROOM_DATA = _("ぐるぐるショップを　かいさいする");
+static const u8 sJPText_HoldSpinShop[] ALIGNED(4) = _("ぐるぐるショップを　かいさいする");
 
-static const u8 *const sJPLinkGroupActionTexts[] ALIGNED(4) UNION_ROOM_DATA = {
+static const u8 *const sJPLinkGroupActionTexts[] ALIGNED(4) = {
     sJPText_SingleBattle,
     sJPText_DoubleBattle,
     sJPText_MultiBattle,
@@ -71,112 +69,147 @@ static const u8 *const sJPLinkGroupActionTexts[] ALIGNED(4) UNION_ROOM_DATA = {
     sJPText_HoldSpinShop,
 };
 
-static const u8 sText_1PlayerNeeded[] ALIGNED(1) UNION_ROOM_DATA = _("あと1にん\nひつよう");
+static const u8 sText_1PlayerNeeded[] ALIGNED(1) = _("あと1にん\nひつよう");
 
-static const u8 sText_2PlayersNeeded[] ALIGNED(1) UNION_ROOM_DATA = _("あと2にん\nひつよう");
+static const u8 sText_2PlayersNeeded[] ALIGNED(1) = _("あと2にん\nひつよう");
 
-static const u8 sText_3PlayersNeeded[] ALIGNED(1) UNION_ROOM_DATA = _("あと3にん\nひつよう");
+static const u8 sText_3PlayersNeeded[] ALIGNED(1) = _("あと3にん\nひつよう");
 
-static const u8 sText_4PlayersNeeded[] ALIGNED(1) UNION_ROOM_DATA = _("あと4にん\nひつよう");
+static const u8 sText_4PlayersNeeded[] ALIGNED(1) = _("あと4にん\nひつよう");
 
-static const u8 sText_2PlayerMode[] ALIGNED(1) UNION_ROOM_DATA = _("2にん\nプレイ");
+static const u8 sText_2PlayerMode[] ALIGNED(1) = _("2にん\nプレイ");
 
-static const u8 sText_3PlayerMode[] ALIGNED(1) UNION_ROOM_DATA = _("3にん\nプレイ");
+static const u8 sText_3PlayerMode[] ALIGNED(1) = _("3にん\nプレイ");
 
-static const u8 sText_4PlayerMode[] ALIGNED(1) UNION_ROOM_DATA = _("4にん\nプレイ");
+static const u8 sText_4PlayerMode[] ALIGNED(1) = _("4にん\nプレイ");
 
-static const u8 sText_5PlayerMode[] ALIGNED(1) UNION_ROOM_DATA = _("5にん\nプレイ");
+static const u8 sText_5PlayerMode[] ALIGNED(1) = _("5にん\nプレイ");
 
-#undef UNION_ROOM_DATA
+static const u8 *const sPlayersNeededOrModeTexts[][5] =
+{
+    // 2 players required
+    {
+        sText_1PlayerNeeded,
+        sText_2PlayerMode,
+    },
+    // 4 players required
+    {
+        sText_3PlayersNeeded,
+        sText_2PlayersNeeded,
+        sText_1PlayerNeeded,
+        sText_4PlayerMode,
+    },
+    // 2-5 players required
+    {
+        sText_1PlayerNeeded,
+        sText_2PlayerMode,
+        sText_3PlayerMode,
+        sText_4PlayerMode,
+        sText_5PlayerMode,
+    },
+    // 3-5 players required
+    {
+        sText_2PlayersNeeded,
+        sText_1PlayerNeeded,
+        sText_3PlayerMode,
+        sText_4PlayerMode,
+        sText_5PlayerMode,
+    },
+    // 2-4 players required
+    {
+        sText_1PlayerNeeded,
+        sText_2PlayerMode,
+        sText_3PlayerMode,
+        sText_4PlayerMode,
+    },
+};
 
-#define UNION_ROOM_DATA __attribute__((section(".rodata.union_room_core")))
-
-ALIGNED(4) static const u8 sText_BButtonCancel[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BButtonCancel[] = _(
     "{B_BUTTON}やめる"
 );
 
-ALIGNED(4) static const u8 sJPText_SearchingForParticipants[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sJPText_SearchingForParticipants[] = _(
     "ため\n"
     "さんかしゃ　ぼしゅうちゅう　です！"
 );
 
-ALIGNED(4) static const u8 sText_PlayerContactedYouForXAccept[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerContactedYouForXAccept[] = _(
     "{STR_VAR_2}から　れんらくあり！\n"
     "{STR_VAR_1}を　しますか？");
 
-ALIGNED(4) static const u8 sText_PlayerContactedYouShareX[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerContactedYouShareX[] = _(
     "{STR_VAR_2}から　れんらくあり！\n"
     "{STR_VAR_1}を　くばりますか？");
 
-ALIGNED(4) static const u8 sText_PlayerContactedYouAddToMembers[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerContactedYouAddToMembers[] = _(
     "{STR_VAR_2}から　れんらくあり！\n"
     "メンバーに　しますか？");
 
-ALIGNED(4) static const u8 sText_AreTheseMembersOK[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AreTheseMembersOK[] = _(
     "{STR_VAR_1}！\n"
     "この　メンバーで　よろしいですか？");
 
-ALIGNED(4) static const u8 sText_CancelModeWithTheseMembers[28] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CancelModeWithTheseMembers[28] = _(
     "この　メンバーで　{STR_VAR_1}を\n"
     "するのは　やめますか？");
 
-ALIGNED(4) static const u8 sText_AnOKWasSentToPlayer[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AnOKWasSentToPlayer[] = _(
     "{STR_VAR_1}に　OKの\n"
     "へんじを　だしました");
 
-ALIGNED(4) static const u8 sText_OtherTrainerUnavailableNow[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_OtherTrainerUnavailableNow[] = _(
     "あいての\n"
     "つごうが　わるいみたい⋯\p");
 
-ALIGNED(4) static const u8 sText_CantTransmitTrainerTooFar[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CantTransmitTrainerTooFar[] = _(
     "まだ　とおくの　かたとは\n"
     "つうしんは　できません\p");
 
-ALIGNED(4) static const u8 sText_TrainersNotReadyYet[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TrainersNotReadyYet[] = _(
     "あいての　じゅんびが\n"
     "できていません\p");
 
-static const u8 *const sCantTransmitToTrainerTexts[] UNION_ROOM_DATA = {
+static const u8 *const sCantTransmitToTrainerTexts[] = {
     sText_CantTransmitTrainerTooFar,
     sText_TrainersNotReadyYet,
 };
 
-ALIGNED(4) static const u8 sText_ModeWithTheseMembersWillBeCanceled[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ModeWithTheseMembersWillBeCanceled[] = _(
     "この　メンバーで　{STR_VAR_1}を\n"
     "するのは　やめます{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_MemberNoLongerAvailable[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_MemberNoLongerAvailable[] = _(
     "つごうが　わるくなってしまった\n"
     "メンバーが　います\p");
 
-static const u8 *const sPlayerUnavailableTexts[] UNION_ROOM_DATA = {
+static const u8 *const sPlayerUnavailableTexts[] = {
     sText_OtherTrainerUnavailableNow,
     sText_MemberNoLongerAvailable,
 };
 
-ALIGNED(4) static const u8 sText_TrainerAppearsUnavailable[] UNION_ROOM_DATA = _("つごうが　わるいみたい⋯\p");
+ALIGNED(4) static const u8 sText_TrainerAppearsUnavailable[] = _("つごうが　わるいみたい⋯\p");
 
-ALIGNED(4) static const u8 sText_PlayerSentBackOK[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerSentBackOK[] = _(
     "{STR_VAR_1}から　OKとの\n"
     "へんじが　ありました！");
 
-ALIGNED(4) static const u8 sText_PlayerOKdRegistration[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerOKdRegistration[] = _(
     "{STR_VAR_1}から　メンバー　とうろく\n"
     "OKとの　れんらくが　きました！");
 
-ALIGNED(4) static const u8 sText_PlayerRepliedNo[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerRepliedNo[] = _(
     "{STR_VAR_1}から　NGとの\n"
     "へんじが　きてしまいました⋯\p");
 
-ALIGNED(4) static const u8 sText_AwaitingOtherMembers[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingOtherMembers[] = _(
     "{STR_VAR_1}！\n"
     "ほかの　メンバーを　まっています！");
 
-ALIGNED(4) static const u8 sText_QuitBeingMember[] UNION_ROOM_DATA = _("メンバーから　ぬけますか？");
+ALIGNED(4) static const u8 sText_QuitBeingMember[] = _("メンバーから　ぬけますか？");
 
-ALIGNED(4) static const u8 sText_StoppedBeingMember[] UNION_ROOM_DATA = _("メンバーから　ぬけました\p");
+ALIGNED(4) static const u8 sText_StoppedBeingMember[] = _("メンバーから　ぬけました\p");
 
-static const u8 *const sPlayerDisconnectedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sPlayerDisconnectedTexts[] = {
     [RFU_STATUS_OK] = NULL,
     [RFU_STATUS_FATAL_ERROR] = sText_MemberNoLongerAvailable,
     [RFU_STATUS_CONNECTION_ERROR] = sText_TrainerAppearsUnavailable,
@@ -189,23 +222,23 @@ static const u8 *const sPlayerDisconnectedTexts[] UNION_ROOM_DATA = {
     [RFU_STATUS_LEAVE_GROUP] = sText_StoppedBeingMember,
 };
 
-ALIGNED(4) static const u8 sText_WirelessLinkEstablished[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WirelessLinkEstablished[] = _(
     "ジョイスポットとの　せつぞくに\n"
     "せいこう　しました！");
 
-ALIGNED(4) static const u8 sText_WirelessLinkDropped[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WirelessLinkDropped[] = _(
     "ジョイスポットから　せつぞくを\n"
     "せつだん　されました⋯");
 
-ALIGNED(4) static const u8 sText_LinkWithFriendDropped[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_LinkWithFriendDropped[] = _(
     "おともだちとの　つうしんが\n"
     "せつだん　されました⋯");
 
-ALIGNED(4) static const u8 sText_PlayerRepliedNo2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerRepliedNo2[] = _(
     "{STR_VAR_1}から　NGとの\n"
     "へんじが　きてしまいました⋯");
 
-static const u8 *const sLinkDroppedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sLinkDroppedTexts[] = {
     [RFU_STATUS_OK] = NULL,
     [RFU_STATUS_FATAL_ERROR] = sText_LinkWithFriendDropped,
     [RFU_STATUS_CONNECTION_ERROR] = sText_LinkWithFriendDropped,
@@ -218,232 +251,232 @@ static const u8 *const sLinkDroppedTexts[] UNION_ROOM_DATA = {
     [RFU_STATUS_LEAVE_GROUP] = NULL,
 };
 
-ALIGNED(4) static const u8 sText_DoYouWantXMode[] UNION_ROOM_DATA = _("{STR_VAR_2}を　したいのかい？");
+ALIGNED(4) static const u8 sText_DoYouWantXMode[] = _("{STR_VAR_2}を　したいのかい？");
 
-ALIGNED(4) static const u8 sText_DoYouWantXMode2[] UNION_ROOM_DATA = _("{STR_VAR_2}で　いいかしら？");
+ALIGNED(4) static const u8 sText_DoYouWantXMode2[] = _("{STR_VAR_2}で　いいかしら？");
 
-static const u8 *const sDoYouWantModeTexts[] UNION_ROOM_DATA = {
+static const u8 *const sDoYouWantModeTexts[] = {
     sText_DoYouWantXMode,
     sText_DoYouWantXMode2,
 };
 
-ALIGNED(4) static const u8 sText_CommunicatingPleaseWait[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CommunicatingPleaseWait[] = _(
     "はなしかけています⋯\n"
     "しょうしょう　おまちください");
 
-ALIGNED(4) static const u8 sText_AwaitingPlayersResponseAboutTrade[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingPlayersResponseAboutTrade[] = _(
     "{STR_VAR_1}からの　こうかんの\n"
     "へんじを　まっています⋯");
 
-ALIGNED(4) static const u8 sText_Communicating[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_Communicating[] = _(
     "はなしかけています{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·\n"
     "{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·");
 
-ALIGNED(4) static const u8 sText_CommunicatingWithPlayer[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CommunicatingWithPlayer[] = _(
     "{STR_VAR_1}に　はなしかけています{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·\n"
     "{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·");
 
-ALIGNED(4) static const u8 sText_PleaseWaitAWhile[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PleaseWaitAWhile[] = _(
     "しょうしょうおまちください{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·\n"
     "{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·{PAUSE 15}·");
 
-static const u8 *const sCommunicatingWaitTexts[] UNION_ROOM_DATA = {
+static const u8 *const sCommunicatingWaitTexts[] = {
     sText_Communicating,
     sText_CommunicatingWithPlayer,
     sText_PleaseWaitAWhile,
 };
 
-ALIGNED(4) static const u8 sText_HiDoSomethingMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_HiDoSomethingMale[] = _(
     "やあ！\n"
     "なにか　するかい？");
 
-ALIGNED(4) static const u8 sText_HiDoSomethingFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_HiDoSomethingFemale[] = _(
     "こんにちは！\n"
     "なにか　する？");
 
-ALIGNED(4) static const u8 sText_HiDoSomethingAgainMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_HiDoSomethingAgainMale[] = _(
     "{STR_VAR_1}‘やあ　また　あったね！\n"
     "こんどは　なにをする？");
 
-ALIGNED(4) static const u8 sText_HiDoSomethingAgainFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_HiDoSomethingAgainFemale[] = _(
     "{STR_VAR_1}‘あ！　{MUS_RG_VS_TRAINER}\n"
     "こんにちは！　また　なにかする？");
 
-static const u8 *const sHiDoSomethingTexts[][GENDER_COUNT] UNION_ROOM_DATA = {
+static const u8 *const sHiDoSomethingTexts[][GENDER_COUNT] = {
     { sText_HiDoSomethingMale, sText_HiDoSomethingFemale },
     { sText_HiDoSomethingAgainMale, sText_HiDoSomethingAgainFemale },
 };
 
-ALIGNED(4) static const u8 sText_DoSomethingMale[] UNION_ROOM_DATA = _("なにか　するかい？");
+ALIGNED(4) static const u8 sText_DoSomethingMale[] = _("なにか　するかい？");
 
-ALIGNED(4) static const u8 sText_DoSomethingFemale[] UNION_ROOM_DATA = _("なにか　する？");
+ALIGNED(4) static const u8 sText_DoSomethingFemale[] = _("なにか　する？");
 
-ALIGNED(4) static const u8 sText_DoSomethingAgainMale[] UNION_ROOM_DATA = _("{STR_VAR_1}‘こんどは　なにをする？");
+ALIGNED(4) static const u8 sText_DoSomethingAgainMale[] = _("{STR_VAR_1}‘こんどは　なにをする？");
 
-ALIGNED(4) static const u8 sText_DoSomethingAgainFemale[] UNION_ROOM_DATA = _("{STR_VAR_1}‘また　なにかする？");
+ALIGNED(4) static const u8 sText_DoSomethingAgainFemale[] = _("{STR_VAR_1}‘また　なにかする？");
 
-static const u8 *const sDoSomethingTexts[] UNION_ROOM_DATA = {
+static const u8 *const sDoSomethingTexts[] = {
     sText_DoSomethingMale,
     sText_DoSomethingFemale,
     sText_DoSomethingAgainMale,
     sText_DoSomethingAgainMale,
 };
 
-ALIGNED(4) static const u8 sText_SomebodyHasContactedYou[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_SomebodyHasContactedYou[] = _(
     "だれかが\n"
     "はなしかけて　きました{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_PlayerHasContactedYou[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerHasContactedYou[] = _(
     "{STR_VAR_1}が\n"
     "はなしかけて　きました{PAUSE 60}");
 
-static const u8 *const sPlayerContactedYouTexts[] UNION_ROOM_DATA = {
+static const u8 *const sPlayerContactedYouTexts[] = {
     sText_SomebodyHasContactedYou,
     sText_PlayerHasContactedYou,
 };
 
-ALIGNED(4) static const u8 sText_AwaitingResponseFromTrainer[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingResponseFromTrainer[] = _(
     "あいての　へんじを\n"
     "まっています");
 
-ALIGNED(4) static const u8 sText_AwaitingResponseFromPlayer[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingResponseFromPlayer[] = _(
     "{STR_VAR_1}の　へんじを\n"
     "まっています");
 
-static const u8 *const sAwaitingResponseTexts[] UNION_ROOM_DATA = {
+static const u8 *const sAwaitingResponseTexts[] = {
     sText_AwaitingResponseFromTrainer,
     sText_AwaitingResponseFromPlayer,
 };
 
-ALIGNED(4) static const u8 sText_ShowTrainerCard[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowTrainerCard[] = _(
     "あいてが　トレーナーカードを\n"
     "みせて　きました\pこちらも　トレーナーカードを\n"
     "みせますか？");
 
-ALIGNED(4) static const u8 sText_BattleChallenge[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleChallenge[] = _(
     "あいてが　たいせんを\n"
     "もうしこんで　きました\pたいせん　しますか？");
 
-ALIGNED(4) static const u8 sText_ChatInvitation[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChatInvitation[] = _(
     "あいてが　チャット　に\n"
     "さそって　きました\pいっしょに　チャット\n"
     "しますか？");
 
-ALIGNED(4) static const u8 sText_OfferToTradeMon[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_OfferToTradeMon[] = _(
     "とうろく　していた\n"
     "LV{DYNAMIC 0}の　{DYNAMIC 1}　と\pLV{DYNAMIC 2}の　{DYNAMIC 3}　の\n"
     "こうかん　もうしこみが　きています\pこうかん　しますか？");
 
-ALIGNED(4) static const u8 sText_OfferToTradeEgg[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_OfferToTradeEgg[] = _(
     "とうろく　していた　タマゴの\n"
     "こうかん　もうしこみが　きています\lこうかん　しますか？");
 
-ALIGNED(4) static const u8 sText_ChatDropped[] UNION_ROOM_DATA = _("かいわが　きれました\p");
+ALIGNED(4) static const u8 sText_ChatDropped[] = _("かいわが　きれました\p");
 
-ALIGNED(4) static const u8 sText_OfferDeclined1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_OfferDeclined1[] = _(
     "もうしこみを\n"
     "ことわり　ました\p");
 
-ALIGNED(4) static const u8 sText_OfferDeclined2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_OfferDeclined2[] = _(
     "おさそいを\n"
     "ことわり　ました\p");
 
-ALIGNED(4) static const u8 sText_ChatEnded[] UNION_ROOM_DATA = _("かいわを　きりました\p");
+ALIGNED(4) static const u8 sText_ChatEnded[] = _("かいわを　きりました\p");
 
-static const u8 *const sInvitationTexts[] UNION_ROOM_DATA = {
+static const u8 *const sInvitationTexts[] = {
     sText_ShowTrainerCard,
     sText_BattleChallenge,
     sText_ChatInvitation,
     sText_OfferToTradeMon,
 };
 
-ALIGNED(4) static const u8 sText_JoinChatMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_JoinChatMale[] = _(
     "お！　いま　おれたち\n"
     "チャットちゅう　なんだ！\lよかったら　いっしょに　はいるかい？");
 
-ALIGNED(4) static const u8 sText_JoinChatFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_JoinChatFemale[] = _(
     "{B_COPY_VAR_1}‘お！　{MUS_RG_VS_TRAINER}\n"
     "いま　チャットちゅう　なんだ！\lよかったら　いっしょに　はいるかい？");
 
-ALIGNED(4) static const u8 sText_PlayerJoinChatMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerJoinChatMale[] = _(
     "あ！　いまね　わたしたち\n"
     "チャット　してるんだ\lよかったら　いっしょに　しない？");
 
-ALIGNED(4) static const u8 sText_PlayerJoinChatFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerJoinChatFemale[] = _(
     "{STR_VAR_1}‘あ！　{MUS_RG_VS_TRAINER}\n"
     "いまね　チャット　してるんだ\lよかったら　いっしょに　しない？");
 
-static const u8 *const sJoinChatTexts[][GENDER_COUNT] UNION_ROOM_DATA = {
+static const u8 *const sJoinChatTexts[][GENDER_COUNT] = {
     { sText_JoinChatMale, sText_PlayerJoinChatMale },
     { sText_JoinChatFemale, sText_PlayerJoinChatFemale },
 };
 
-ALIGNED(4) static const u8 sText_TrainerAppearsBusy[24] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TrainerAppearsBusy[24] = _(
     "⋯⋯\n"
     "いまは　とりこみちゅうの　ようだ\p");
 
-ALIGNED(4) static const u8 sText_WaitForBattleMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WaitForBattleMale[] = _(
     "たいせんだね！\n"
     "よーし　ちょっと　まってて！");
 
-ALIGNED(4) static const u8 sText_WaitForChatMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WaitForChatMale[] = _(
     "チャットだね！\n"
     "わかった　ちょっと　まってて！");
 
-ALIGNED(4) static const u8 sText_ShowTrainerCardMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowTrainerCardMale[] = _(
     "わかった！　じゃあ　あいさつがわりに\n"
     "トレーナーカードを　みせてあげるよ");
 
-ALIGNED(4) static const u8 sText_WaitForBattleFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WaitForBattleFemale[] = _(
     "たいせんね！\n"
     "よーし　ちょっと　まってて！");
 
-ALIGNED(4) static const u8 sText_WaitForChatFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WaitForChatFemale[] = _(
     "チャットね！\n"
     "わかったわ　ちょっと　まってて！");
 
-ALIGNED(4) static const u8 sText_ShowTrainerCardFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowTrainerCardFemale[] = _(
     "じゃあ　あいさつの　かわりに\n"
     "トレーナーカードを　みせてあげるね");
 
-static const u8 *const sText_WaitOrShowCardTexts[][4] UNION_ROOM_DATA = {
+static const u8 *const sText_WaitOrShowCardTexts[][4] = {
     { sText_WaitForBattleMale, sText_WaitForChatMale, NULL, sText_ShowTrainerCardMale },
     { sText_WaitForBattleFemale, sText_WaitForChatFemale, NULL, sText_ShowTrainerCardFemale },
 };
 
-ALIGNED(4) static const u8 sText_WaitForChatMale2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WaitForChatMale2[] = _(
     "チャットだね！\n"
     "わかった　ちょっと　まってて！");
 
-ALIGNED(4) static const u8 sText_DoneWaitingBattleMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DoneWaitingBattleMale[] = _(
     "またせたね！\n"
     "それじゃあ　たいせん　しようか！{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_DoneWaitingChatMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DoneWaitingChatMale[] = _(
     "よし！　じゃあ　いっしょに\n"
     "チャット　しようぜ！{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_DoneWaitingBattleFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DoneWaitingBattleFemale[] = _(
     "おまたせ！\n"
     "それじゃあ　はじめましょう！{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_DoneWaitingChatFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DoneWaitingChatFemale[] = _(
     "おまたせ！　じゃあ　いっしょに\n"
     "チャット　しましょう！{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_TradeWillBeStarted[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TradeWillBeStarted[] = _(
     "こうかんを\n"
     "かいし　します{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_BattleWillBeStarted[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleWillBeStarted[] = _(
     "たいせんを\n"
     "かいし　します！{PAUSE 60}");
 
-ALIGNED(4) static const u8 sText_EnteringChat[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_EnteringChat[] = _(
     "チャットを\n"
     "かいし　します！{PAUSE 60}");
 
-static const u8 *const sStartActivityTexts[][2][3] UNION_ROOM_DATA = {
+static const u8 *const sStartActivityTexts[][2][3] = {
     {
         { sText_BattleWillBeStarted, sText_EnteringChat, sText_TradeWillBeStarted },
         { sText_BattleWillBeStarted, sText_EnteringChat, sText_TradeWillBeStarted },
@@ -453,211 +486,211 @@ static const u8 *const sStartActivityTexts[][2][3] UNION_ROOM_DATA = {
     }
 };
 
-ALIGNED(4) static const u8 sText_BattleDeclinedMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleDeclinedMale[] = _(
     "ごめん！　ちょっと　ポケモンの\n"
     "ちょうしが　わるい　みたいなんだ\lまた　こんど　たいせん　しよう\p");
 
-ALIGNED(4) static const u8 sText_BattleDeclinedFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleDeclinedFemale[] = _(
     "ごめんなさい！\n"
     "ちょっと　ポケモンの　ちょうしが\lわるい　みたいなの⋯⋯\pまた　こんど\n"
     "たいせん　しようね！\p");
 
-static const u8 *const sBattleDeclinedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sBattleDeclinedTexts[] = {
     sText_BattleDeclinedMale,
     sText_BattleDeclinedFemale,
 };
 
-ALIGNED(4) static const u8 sText_ShowTrainerCardDeclinedMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowTrainerCardDeclinedMale[] = _(
     "あれ！？　トレーナーカードが\n"
     "みあたらない　なあ\lごめん！　またこんどね\p");
 
-ALIGNED(4) static const u8 sText_ShowTrainerCardDeclinedFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowTrainerCardDeclinedFemale[] = _(
     "あれ！？　トレーナーカード\n"
     "どこ　いったかな？⋯⋯\lごめん！　またこんどね\p");
 
-static const u8 *const sShowTrainerCardDeclinedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sShowTrainerCardDeclinedTexts[] = {
     sText_ShowTrainerCardDeclinedMale,
     sText_ShowTrainerCardDeclinedFemale,
 };
 
-ALIGNED(4) static const u8 sText_IfYouWantToDoSomethingMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_IfYouWantToDoSomethingMale[] = _(
     "なにか　したくなったら\n"
     "また　こえを　かけてくれよ\p");
 
-ALIGNED(4) static const u8 sText_IfYouWantToDoSomethingFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_IfYouWantToDoSomethingFemale[] = _(
     "なにか　したくなったら\n"
     "また　こえを　かけてね！\p");
 
-static const u8 *const sIfYouWantToDoSomethingTexts[] UNION_ROOM_DATA = {
+static const u8 *const sIfYouWantToDoSomethingTexts[] = {
     sText_IfYouWantToDoSomethingMale,
     sText_IfYouWantToDoSomethingFemale,
 };
 
-ALIGNED(4) static const u8 sText_TrainerBattleBusy[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TrainerBattleBusy[] = _(
     "あ！　ごめん\n"
     "ほかに　ようじが　あるから\lまたこんどね\p");
 
-ALIGNED(4) static const u8 sText_NeedTwoMonsOfLevel30OrLower1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NeedTwoMonsOfLevel30OrLower1[] = _(
     "たいせんを　するためには\n"
     "レベル30より　ひくい　ポケモンが\l2ひき　ひつよう　だよ\p");
 
-ALIGNED(4) static const u8 sText_NeedTwoMonsOfLevel30OrLower2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NeedTwoMonsOfLevel30OrLower2[] = _(
     "たいせんを　するためには\n"
     "レベル30　よりひくい　ポケモンが\l2ひき　ひつようです\p");
 
-ALIGNED(4) static const u8 sText_DeclineChatMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DeclineChatMale[] = _(
     "そうか\n"
     "また　いつでも　おいでよ！\p");
 
-ALIGNED(4) static const u8 stext_DeclineChatFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 stext_DeclineChatFemale[] = _(
     "そう⋯⋯\n"
     "また　いつでも　きてね！\p");
 
-static const u8 *const sDeclineChatTexts[] UNION_ROOM_DATA = {
+static const u8 *const sDeclineChatTexts[] = {
     sText_DeclineChatMale,
     stext_DeclineChatFemale,
 };
 
-ALIGNED(4) static const u8 sText_ChatDeclinedMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChatDeclinedMale[] = _(
     "あっ　ごめん！\n"
     "やっぱり　いま　つごうがわるいんだ\lまた　こんど　チャット　しような\p");
 
-ALIGNED(4) static const u8 sText_ChatDeclinedFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChatDeclinedFemale[] = _(
     "ごめん！\n"
     "やっぱり　いま　つごうが　わるいの\lまた　こんど　チャット　しようね\p");
 
-static const u8 *const sChatDeclinedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sChatDeclinedTexts[] = {
     sText_ChatDeclinedMale,
     sText_ChatDeclinedFemale,
 };
 
-ALIGNED(4) static const u8 sText_YoureToughMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_YoureToughMale[] = _(
     "おー！\n"
     "なかなか　てごわいな！\p");
 
-ALIGNED(4) static const u8 sText_UsedGoodMoveMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_UsedGoodMoveMale[] = _(
     "ここで　そんな　わざを\n"
     "だして　くるなんて　やるな！\p");
 
-ALIGNED(4) static const u8 sText_BattleSurpriseMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleSurpriseMale[] = _(
     "さすがだ！\n"
     "そんな　たたかいかたも　あるのか！\p");
 
-ALIGNED(4) static const u8 sText_SwitchedMonsMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_SwitchedMonsMale[] = _(
     "この　ポケモンを\n"
     "こんな　ばめんで　だしてくるとは！\p");
 
-ALIGNED(4) static const u8 sText_YoureToughFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_YoureToughFemale[] = _(
     "その　ポケモン\n"
     "すごくよく　そだてられてるね！\p");
 
-ALIGNED(4) static const u8 sText_UsedGoodMoveFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_UsedGoodMoveFemale[] = _(
     "そうよ！\n"
     "そこで　このわざよ！！\p");
 
-ALIGNED(4) static const u8 sText_BattleSurpriseFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_BattleSurpriseFemale[] = _(
     "すごい！\n"
     "そんな　たたかいかたも　あるのね！\p");
 
-ALIGNED(4) static const u8 sText_SwitchedMonsFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_SwitchedMonsFemale[] = _(
     "ポケモン　いれかえの　タイミングが\n"
     "ぜつみょうね！\p");
 
-static const u8 *const sBattleReactionTexts[][4] UNION_ROOM_DATA = {
+static const u8 *const sBattleReactionTexts[][4] = {
     { sText_YoureToughMale, sText_UsedGoodMoveMale, sText_BattleSurpriseMale, sText_SwitchedMonsMale },
     { sText_YoureToughFemale, sText_UsedGoodMoveFemale, sText_BattleSurpriseFemale, sText_SwitchedMonsFemale },
 };
 
-ALIGNED(4) static const u8 sText_LearnedSomethingMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_LearnedSomethingMale[] = _(
     "なるほど！\n"
     "へー　ふむふむ\p");
 
-ALIGNED(4) static const u8 sText_ThatsFunnyMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ThatsFunnyMale[] = _(
     "また　へんなこと　いって\n"
     "あんまり　わらわせるなよ！\p");
 
-ALIGNED(4) static const u8 sText_RandomChatMale1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RandomChatMale1[] = _(
     "へー\n"
     "そんなことが　あったんだ\p");
 
-ALIGNED(4) static const u8 sText_RandomChatMale2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RandomChatMale2[] = _(
     "⋯⋯ふんふん　なに？\n"
     "と　いうことは　こういうことか？\p");
 
-ALIGNED(4) static const u8 sText_LearnedSomethingFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_LearnedSomethingFemale[] = _(
     "⋯⋯え？\n"
     "そんなこと　しらなかったわ！\p");
 
-ALIGNED(4) static const u8 sText_ThatsFunnyFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ThatsFunnyFemale[] = _(
     "あはは！\n"
     "なにそれ！\p");
 
-ALIGNED(4) static const u8 sText_RandomChatFemale1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RandomChatFemale1[] = _(
     "あっ　そうそう！\n"
     "そのことよ！\p");
 
-ALIGNED(4) static const u8 sText_RandomChatFemale2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RandomChatFemale2[] = _(
     "つまりね⋯⋯\n"
     "うん！　それそれ！\p");
 
-static const u8 *const sChatReactionTexts[][4] UNION_ROOM_DATA = {
+static const u8 *const sChatReactionTexts[][4] = {
     { sText_LearnedSomethingMale, sText_ThatsFunnyMale, sText_RandomChatMale1, sText_RandomChatMale2 },
     { sText_LearnedSomethingFemale, sText_ThatsFunnyFemale, sText_RandomChatFemale1, sText_RandomChatFemale2 },
 };
 
-ALIGNED(4) static const u8 sText_ShowedTrainerCardMale1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowedTrainerCardMale1[] = _(
     "いま　あいさつがわりに\n"
     "トレーナーカードを　みせてるんだ\p");
 
-ALIGNED(4) static const u8 sText_ShowedTrainerCardMale2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowedTrainerCardMale2[] = _(
     "これからも\n"
     "よろしく！\p");
 
-ALIGNED(4) static const u8 sText_ShowedTrainerCardFemale1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowedTrainerCardFemale1[] = _(
     "いま　あいさつの　かわりに\n"
     "トレーナーカードを　みせあってるの\p");
 
-ALIGNED(4) static const u8 sText_ShowedTrainerCardFemale2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ShowedTrainerCardFemale2[] = _(
     "これからも\n"
     "よろしくね！\p");
 
-static const u8 *const sTrainerCardReactionTexts[][2] UNION_ROOM_DATA = {
+static const u8 *const sTrainerCardReactionTexts[][2] = {
     { sText_ShowedTrainerCardMale1, sText_ShowedTrainerCardMale2 },
     { sText_ShowedTrainerCardFemale1, sText_ShowedTrainerCardFemale2 },
 };
 
-ALIGNED(4) static const u8 sText_MaleTraded1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_MaleTraded1[] = _(
     "やった！\n"
     "このポケモン　ほしかったんだ！\p");
 
-ALIGNED(4) static const u8 sText_MaleTraded2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_MaleTraded2[] = _(
     "さがしてた　ポケモンを\n"
     "やっと　こうかんして　もらったよ\p\n"
     "");
 
-ALIGNED(4) static const u8 sText_FemaleTraded1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_FemaleTraded1[] = _(
     "いまね　ポケモンの\n"
     "こうかんを　してるの！\p");
 
-ALIGNED(4) static const u8 sText_FemaleTraded2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_FemaleTraded2[] = _(
     "ほしい　ポケモンが\n"
     "やっと　こうかんして　もらえたわ！\p");
 
-static const u8 *const sTradeReactionTexts[][4] UNION_ROOM_DATA = {
+static const u8 *const sTradeReactionTexts[][4] = {
     { sText_MaleTraded1, sText_MaleTraded2, NULL, NULL },
     { sText_FemaleTraded1, sText_FemaleTraded2, NULL, NULL },
 };
 
-ALIGNED(4) static const u8 sText_XCheckedTradingBoard[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_XCheckedTradingBoard[] = _(
     "{STR_VAR_1}は\n"
     "こうかんけいじばんを　みた！\p");
 
-ALIGNED(4) static const u8 sText_RegisterMonAtTradingBoard[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RegisterMonAtTradingBoard[] = _(
     "いらっしゃいませ\n"
     "ここでは　こうかんけいじばん　に\pごじぶんの　ポケモンを　とうろく\n"
     "することが　できます\pとうろく　しますか？");
 
-ALIGNED(4) static const u8 sText_TradingBoardInfo[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TradingBoardInfo[] = _(
     "この　こうかんけいじばん　に\n"
     "ポケモンを　とうろく　しておくと\p"
     "けいじばんを　みた　トレーナーが\n"
@@ -670,175 +703,175 @@ ALIGNED(4) static const u8 sText_TradingBoardInfo[] UNION_ROOM_DATA = _(
     "とうろく　しますか？"
 );
 
-ALIGNED(4) static const u8 sText_ThankYouForRegistering[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ThankYouForRegistering[] = _(
     "こうかんけいじばん　の　とうろくが\n"
     "かんりょう　しました\p"
     "ごりよう　ありがとう\n"
     "ございました！\p"
 );
 
-ALIGNED(4) static const u8 sText_NobodyHasRegistered[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NobodyHasRegistered[] = _(
     "けいじばんに　だれも　ポケモンを\n"
     "とうろく　していません\p"
     "\n"
 );
 
-ALIGNED(4) static const u8 sText_ChooseRequestedMonType[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseRequestedMonType[] = _(
     "ほしい　ポケモンの　タイプを\n"
     "えらんで　ください\n"
     "");
 
-ALIGNED(4) static const u8 sText_WhichMonWillYouOffer[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_WhichMonWillYouOffer[] = _(
     "こうかんに　だす　ポケモンを\n"
     "てもちから　えらんで　ください\p");
 
-ALIGNED(4) static const u8 sText_RegistrationCanceled[] UNION_ROOM_DATA = _("とうろくを　ちゅうし　しました\p");
+ALIGNED(4) static const u8 sText_RegistrationCanceled[] = _("とうろくを　ちゅうし　しました\p");
 
-ALIGNED(4) static const u8 sText_RegistrationCompleted[] UNION_ROOM_DATA = _("とうろくが　かんりょう　しました！\p");
+ALIGNED(4) static const u8 sText_RegistrationCompleted[] = _("とうろくが　かんりょう　しました！\p");
 
-ALIGNED(4) static const u8 sText_TradeCanceled[] UNION_ROOM_DATA = _("こうかんを　キャンセルしました\p");
+ALIGNED(4) static const u8 sText_TradeCanceled[] = _("こうかんを　キャンセルしました\p");
 
-ALIGNED(4) static const u8 sText_CancelRegistrationOfMon[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CancelRegistrationOfMon[] = _(
     "とうろく　されている　{STR_VAR_1}\n"
     "レベル{STR_VAR_2}を　かいじょ　しますか？");
 
-ALIGNED(4) static const u8 sText_CancelRegistrationOfEgg[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CancelRegistrationOfEgg[] = _(
     "とうろく　されている　タマゴを\n"
     "かいじょ　しますか？");
 
-ALIGNED(4) static const u8 sText_RegistrationCanceled2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_RegistrationCanceled2[] = _(
     "とうろくを　かいじょ　しました\p"
 );
 
-ALIGNED(4) static const u8 sText_TradeTrainersWillBeListed[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TradeTrainersWillBeListed[] = _(
     "こうかんを　きぼうしているひとを\n"
     "ひょうじします"
 );
 
-ALIGNED(4) static const u8 sText_ChooseTrainerToTradeWith2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerToTradeWith2[] = _(
     "こうかん　したい　トレーナーを\n"
     "えらんで　ください"
 );
 
-ALIGNED(4) static const u8 sText_AskTrainerToMakeTrade[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AskTrainerToMakeTrade[] = _(
     "{STR_VAR_1}に　こうかんを\n"
     "もうしこみ　ますか？"
 );
 
-ALIGNED(4) static const u8 sText_AwaitingResponseFromTrainer2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingResponseFromTrainer2[] = _(
     "⋯⋯\n"
     "あいての　へんじを　まっています"
 );
 
-ALIGNED(4) static const u8 sText_NotRegisteredAMonForTrade[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NotRegisteredAMonForTrade[] = _(
     "あなたが　こうかんにだす\n"
     "ポケモンが　とうろくされていません\p"
 );
 
-ALIGNED(4) static const u8 sText_DontHaveTypeTrainerWants[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DontHaveTypeTrainerWants[] = _(
     "てもちに\n"
     "{STR_VAR_1}の　ほしがっている\l{STR_VAR_2}ポケモンが　ありません\p");
 
-ALIGNED(4) static const u8 sText_DontHaveEggTrainerWants[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_DontHaveEggTrainerWants[] = _(
     "{STR_VAR_1}の　ほしがっている\n"
     "タマゴを　もっていません\p");
 
-ALIGNED(4) static const u8 sText_PlayerCantTradeForYourMon[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerCantTradeForYourMon[] = _(
     "いまは　{STR_VAR_1}は　あなたの\n"
     "ポケモンと　こうかんできません\p");
 
-ALIGNED(4) static const u8 sText_CantTradeForPartnersMon[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_CantTradeForPartnersMon[] = _(
     "{STR_VAR_1}の　ポケモンとは\n"
     "いまは　こうかんできません\p");
 
-static const u8 *const sCantTradeMonTexts[] UNION_ROOM_DATA = {
+static const u8 *const sCantTradeMonTexts[] = {
     sText_PlayerCantTradeForYourMon,
     sText_CantTradeForPartnersMon,
 };
 
-ALIGNED(4) static const u8 sText_TradeOfferRejected[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TradeOfferRejected[] = _(
     "こうかんを\n"
     "ことわられ　ました\p");
 
-ALIGNED(4) static const u8 sText_EggTrade[] UNION_ROOM_DATA = _("タマゴのこうかん");
+ALIGNED(4) static const u8 sText_EggTrade[] = _("タマゴのこうかん");
 
-ALIGNED(4) static const u8 sText_ChooseJoinCancel[] UNION_ROOM_DATA = _("{DPAD_UPDOWN}えらぶ:{A_BUTTON}さんかする:{B_BUTTON}やめる");
+ALIGNED(4) static const u8 sText_ChooseJoinCancel[] = _("{DPAD_UPDOWN}えらぶ:{A_BUTTON}さんかする:{B_BUTTON}やめる");
 
-ALIGNED(4) static const u8 sText_ChooseTrainer[16] UNION_ROOM_DATA = _("ともだちを　えらんでください");
+ALIGNED(4) static const u8 sText_ChooseTrainer[16] = _("ともだちを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseTrainerSingleBattle[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerSingleBattle[] = _(
     "シングルバトルをする　ともだちを\n"
     "えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseTrainerDoubleBattle[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerDoubleBattle[] = _(
     "ダブルバトルをする　ともだちを\n"
     "えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderMultiBattle[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderMultiBattle[] = _(
     "マルチバトル！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseTrainerToTradeWith[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerToTradeWith[] = _(
     "ポケモンの　こうかんをする\n"
     "ともだちを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseTrainerToShareWonderCards[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerToShareWonderCards[] = _(
     "ふしぎなカードを　くばっている\n"
     "ともだちを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseTrainerToShareWonderNews[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseTrainerToShareWonderNews[] = _(
     "ふしぎなニュースを　くばっている\n"
     "ともだちを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderPokemonJump[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderPokemonJump[] = _(
     "ミニポケモンでジャンプ！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBerryCrush[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBerryCrush[] = _(
     "きのみクラッシュ！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBerryPicking[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBerryPicking[] = _(
     "ドードリオのきのみどり！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBerryBlender[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBerryBlender[] = _(
     "きのみブレンダー！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderRecordCorner[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderRecordCorner[] = _(
     "レコードコーナー！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderCoolContest[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderCoolContest[] = _(
     "かっこよさコンテスト！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBeautyContest[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBeautyContest[] = _(
     "うつくしさコンテスト！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderCuteContest[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderCuteContest[] = _(
     "かわいさコンテスト！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderSmartContest[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderSmartContest[] = _(
     "かしこさコンテスト！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderToughContest[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderToughContest[] = _(
     "たくましさコンテスト！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBattleTowerLv50[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBattleTowerLv50[] = _(
     "バトルタワー　レベル50！\n"
     "リーダーを　えらんでください");
 
-ALIGNED(4) static const u8 sText_ChooseLeaderBattleTowerOpenLv[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_ChooseLeaderBattleTowerOpenLv[] = _(
     "バトルタワー　オープンレベル！\n"
     "リーダーを　えらんでください");
 
-static const u8 *const sChooseTrainerTexts[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA = {
+static const u8 *const sChooseTrainerTexts[NUM_LINK_GROUP_TYPES] = {
     [LINK_GROUP_SINGLE_BATTLE] = sText_ChooseTrainerSingleBattle,
     [LINK_GROUP_DOUBLE_BATTLE] = sText_ChooseTrainerDoubleBattle,
     [LINK_GROUP_MULTI_BATTLE] = sText_ChooseLeaderMultiBattle,
@@ -863,102 +896,102 @@ static const u8 *const sChooseTrainerTexts[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA
     [LINK_GROUP_BATTLE_TOWER_OPEN] = sText_ChooseLeaderBattleTowerOpenLv,
 };
 
-ALIGNED(4) static const u8 sText_SearchingForWirelessSystemWait[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_SearchingForWirelessSystemWait[] = _(
     "ジョイスポットを　さがしています\n"
     "しばらく　おまちください"
 );
 
-ALIGNED(4) static const u8 sText_MustHaveTwoMonsForDoubleBattle[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_MustHaveTwoMonsForDoubleBattle[] = _(
     "ダブルバトルでは　2ひき　いじょうの\n"
     "ポケモンが　ひつようです\p"
 );
 
-ALIGNED(4) static const u8 sText_AwaitingPlayersResponse[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingPlayersResponse[] = _(
     "{STR_VAR_1}からの\n"
     "へんじを　まっています");
 
-ALIGNED(4) static const u8 sText_PlayerHasBeenAskedToRegisterYouPleaseWait[36] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PlayerHasBeenAskedToRegisterYouPleaseWait[36] = _(
     "{STR_VAR_1}に　メンバー　とうろくを\n"
     "おねがいしています！　おまちください");
 
-ALIGNED(4) static const u8 sText_AwaitingResponseFromWirelessSystem[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_AwaitingResponseFromWirelessSystem[] = _(
     "ジョイスポットからの\n"
     "へんじを　まっています");
 
-ALIGNED(4) static const u8 sText_PleaseWaitForOtherTrainersToGather[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_PleaseWaitForOtherTrainersToGather[] = _(
     "ほかの　さんかしゃが　そろうまで\n"
     "しょうしょう　おまちください");
 
-ALIGNED(4) static const u8 sText_NoCardsSharedRightNow[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NoCardsSharedRightNow[] = _(
     "ただいま　カードの　はいふは\n"
     "おこなわれて　いないようです⋯");
 
-ALIGNED(4) static const u8 sText_NoNewsSharedRightNow[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_NoNewsSharedRightNow[] = _(
     "ただいま　ニュースの　はいふは\n"
     "おこなわれて　いないようです⋯");
 
-static const u8 *const sNoWonderSharedTexts[] UNION_ROOM_DATA = {
+static const u8 *const sNoWonderSharedTexts[] = {
     sText_NoCardsSharedRightNow,
     sText_NoNewsSharedRightNow,
 };
 
-ALIGNED(4) static const u8 sText_Battle[] UNION_ROOM_DATA = _("たいせん");
+ALIGNED(4) static const u8 sText_Battle[] = _("たいせん");
 
-ALIGNED(4) static const u8 sText_Chat2[] UNION_ROOM_DATA = _("チャット");
+ALIGNED(4) static const u8 sText_Chat2[] = _("チャット");
 
-ALIGNED(4) static const u8 sText_Greetings[] UNION_ROOM_DATA = _("あいさつ");
+ALIGNED(4) static const u8 sText_Greetings[] = _("あいさつ");
 
-ALIGNED(4) static const u8 sText_Exit[] UNION_ROOM_DATA = _("やめる");
+ALIGNED(4) static const u8 sText_Exit[] = _("やめる");
 
-ALIGNED(4) static const u8 sText_Exit2[] UNION_ROOM_DATA = _("とじる");
+ALIGNED(4) static const u8 sText_Exit2[] = _("とじる");
 
-ALIGNED(4) static const u8 sText_Info[] UNION_ROOM_DATA = _("せつめいをきく");
+ALIGNED(4) static const u8 sText_Info[] = _("せつめいをきく");
 
-ALIGNED(4) static const u8 sText_NameWantedOfferLv[] UNION_ROOM_DATA = _("なまえ　　　　ほしいタイプ　あげるポケモン　　レベル");
+ALIGNED(4) static const u8 sText_NameWantedOfferLv[] = _("なまえ　　　　ほしいタイプ　あげるポケモン　　レベル");
 
-ALIGNED(4) static const u8 sText_SingleBattle[] UNION_ROOM_DATA = _("シングルバトル");
+ALIGNED(4) static const u8 sText_SingleBattle[] = _("シングルバトル");
 
-ALIGNED(4) static const u8 sText_DoubleBattle[] UNION_ROOM_DATA = _("ダブルバトル");
+ALIGNED(4) static const u8 sText_DoubleBattle[] = _("ダブルバトル");
 
-ALIGNED(4) static const u8 sText_MultiBattle[] UNION_ROOM_DATA = _("マルチバトル");
+ALIGNED(4) static const u8 sText_MultiBattle[] = _("マルチバトル");
 
-ALIGNED(4) static const u8 sText_PokemonTrades[] UNION_ROOM_DATA = _("ポケモンこうかん");
+ALIGNED(4) static const u8 sText_PokemonTrades[] = _("ポケモンこうかん");
 
-ALIGNED(4) static const u8 sText_Chat[] UNION_ROOM_DATA = _("チャット");
+ALIGNED(4) static const u8 sText_Chat[] = _("チャット");
 
-ALIGNED(4) static const u8 sText_Cards[] UNION_ROOM_DATA = _("カード");
+ALIGNED(4) static const u8 sText_Cards[] = _("カード");
 
-ALIGNED(4) static const u8 sText_WonderCards[] UNION_ROOM_DATA = _("ふしぎなカード");
+ALIGNED(4) static const u8 sText_WonderCards[] = _("ふしぎなカード");
 
-ALIGNED(4) static const u8 sText_WonderNews[] UNION_ROOM_DATA = _("ふしぎなニュース");
+ALIGNED(4) static const u8 sText_WonderNews[] = _("ふしぎなニュース");
 
-ALIGNED(4) static const u8 sText_PokemonJump[] UNION_ROOM_DATA = _("ポケモンジャンプ");
+ALIGNED(4) static const u8 sText_PokemonJump[] = _("ポケモンジャンプ");
 
-ALIGNED(4) static const u8 sText_BerryCrush[] UNION_ROOM_DATA = _("きのみクラッシュ");
+ALIGNED(4) static const u8 sText_BerryCrush[] = _("きのみクラッシュ");
 
-ALIGNED(4) static const u8 sText_BerryPicking[] UNION_ROOM_DATA = _("きのみどり");
+ALIGNED(4) static const u8 sText_BerryPicking[] = _("きのみどり");
 
-ALIGNED(4) static const u8 sText_Search[] UNION_ROOM_DATA = _("サーチ");
+ALIGNED(4) static const u8 sText_Search[] = _("サーチ");
 
-ALIGNED(4) static const u8 sText_BerryBlender[] UNION_ROOM_DATA = _("きのみブレンダー");
+ALIGNED(4) static const u8 sText_BerryBlender[] = _("きのみブレンダー");
 
-ALIGNED(4) static const u8 sText_RecordCorner[] UNION_ROOM_DATA = _("レコードコーナー");
+ALIGNED(4) static const u8 sText_RecordCorner[] = _("レコードコーナー");
 
-ALIGNED(4) static const u8 sText_CoolContest[] UNION_ROOM_DATA = _("かっこよさコンテスト");
+ALIGNED(4) static const u8 sText_CoolContest[] = _("かっこよさコンテスト");
 
-ALIGNED(4) static const u8 sText_BeautyContest[] UNION_ROOM_DATA = _("うつくしさコンテスト");
+ALIGNED(4) static const u8 sText_BeautyContest[] = _("うつくしさコンテスト");
 
-ALIGNED(4) static const u8 sText_CuteContest[] UNION_ROOM_DATA = _("かわいさコンテスト");
+ALIGNED(4) static const u8 sText_CuteContest[] = _("かわいさコンテスト");
 
-ALIGNED(4) static const u8 sText_SmartContest[] UNION_ROOM_DATA = _("かしこさコンテスト");
+ALIGNED(4) static const u8 sText_SmartContest[] = _("かしこさコンテスト");
 
-ALIGNED(4) static const u8 sText_ToughContest[] UNION_ROOM_DATA = _("たくましさコンテスト");
+ALIGNED(4) static const u8 sText_ToughContest[] = _("たくましさコンテスト");
 
-static const u8 sText_BattleTowerLv50[] UNION_ROOM_DATA = _("　バトルタワー　レベル50");
+static const u8 sText_BattleTowerLv50[] = _("　バトルタワー　レベル50");
 
-static const u8 sText_BattleTowerOpenLv[19] UNION_ROOM_DATA = _("　　　バトルタワー　オープンレベル");
+static const u8 sText_BattleTowerOpenLv[19] = _("　　　バトルタワー　オープンレベル");
 
-static const u8 *const sLinkGroupActivityNameTexts[] UNION_ROOM_DATA = {
+static const u8 *const sLinkGroupActivityNameTexts[] = {
     [ACTIVITY_NONE] = sText_EmptyString,
     [ACTIVITY_BATTLE_SINGLE] = sText_SingleBattle,
     [ACTIVITY_BATTLE_DOUBLE] = sText_DoubleBattle,
@@ -990,17 +1023,17 @@ static const u8 *const sLinkGroupActivityNameTexts[] UNION_ROOM_DATA = {
     [ACTIVITY_BATTLE_TOWER] = sText_BattleTowerLv50 + 1,
 };
 
-ALIGNED(4) static const u8 sText_ItsNormalCard[] UNION_ROOM_DATA = _("ノーマルカードだ！");
+ALIGNED(4) static const u8 sText_ItsNormalCard[] = _("ノーマルカードだ！");
 
-ALIGNED(4) static const u8 sText_ItsBronzeCard[] UNION_ROOM_DATA = _("ブロンズカードだ！");
+ALIGNED(4) static const u8 sText_ItsBronzeCard[] = _("ブロンズカードだ！");
 
-ALIGNED(4) static const u8 sText_ItsCopperCard[] UNION_ROOM_DATA = _("カッパーカードだ！");
+ALIGNED(4) static const u8 sText_ItsCopperCard[] = _("カッパーカードだ！");
 
-ALIGNED(4) static const u8 sText_ItsSilverCard[] UNION_ROOM_DATA = _("シルバーカードだ！");
+ALIGNED(4) static const u8 sText_ItsSilverCard[] = _("シルバーカードだ！");
 
-ALIGNED(4) static const u8 sText_ItsGoldCard[] UNION_ROOM_DATA = _("ゴールドカードだ！");
+ALIGNED(4) static const u8 sText_ItsGoldCard[] = _("ゴールドカードだ！");
 
-static const u8 *const sCardColorTexts[] UNION_ROOM_DATA = {
+static const u8 *const sCardColorTexts[] = {
     sText_ItsNormalCard,
     sText_ItsBronzeCard,
     sText_ItsCopperCard,
@@ -1008,36 +1041,36 @@ static const u8 *const sCardColorTexts[] UNION_ROOM_DATA = {
     sText_ItsGoldCard,
 };
 
-ALIGNED(4) static const u8 sText_TrainerCardInfoPage1[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TrainerCardInfoPage1[] = _(
     "{DYNAMIC 0}の　{DYNAMIC 1}の\n"
     "トレーナーカードを　みせてもらった\l{DYNAMIC 2}\pポケモンずかん　{DYNAMIC 3}\n"
     "プレイ　じかん　{DYNAMIC 4}:{DYNAMIC 5}\p");
 
-ALIGNED(4) static const u8 sText_TrainerCardInfoPage2[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_TrainerCardInfoPage2[] = _(
     "たいせん　かち{DYNAMIC 0}　まけ{DYNAMIC 2}\n"
     "こうかん　{DYNAMIC 3}かい\p"
     "‘{DYNAMIC 4}　{DYNAMIC 5}\n"
     "　{DYNAMIC 6}　{DYNAMIC 7}\p"
 );
 
-ALIGNED(4) static const u8 sText_GladToMeetYouMale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_GladToMeetYouMale[] = _(
     "{DYNAMIC 1}‘これからも　よろしく！{PAUSE 60}"
 );
 
-ALIGNED(4) static const u8 sText_GladToMeetYouFemale[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_GladToMeetYouFemale[] = _(
     "{DYNAMIC 1}‘これからも　よろしくね！{PAUSE 60}"
 );
 
-static const u8 *const sGladToMeetYouTexts[2] UNION_ROOM_DATA = {
+static const u8 *const sGladToMeetYouTexts[2] = {
     sText_GladToMeetYouMale,
     sText_GladToMeetYouFemale,
 };
 
-ALIGNED(4) static const u8 sText_FinishedCheckingPlayersTrainerCard[] UNION_ROOM_DATA = _(
+ALIGNED(4) static const u8 sText_FinishedCheckingPlayersTrainerCard[] = _(
     "{DYNAMIC 1}の　トレーナーカードを\n"
     "みおわった！{PAUSE 60}");
 
-static const struct WindowTemplate sWindowTemplate_BButtonCancel UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_BButtonCancel = {
     .bg = 0,
     .tilemapLeft = 0,
     .tilemapTop = 0,
@@ -1047,7 +1080,7 @@ static const struct WindowTemplate sWindowTemplate_BButtonCancel UNION_ROOM_DATA
     .baseBlock = 0x0008,
 };
 
-static const u32 sLinkGroupToActivityAndCapacity[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA = {
+static const u32 sLinkGroupToActivityAndCapacity[NUM_LINK_GROUP_TYPES] = {
     [LINK_GROUP_SINGLE_BATTLE]     = ACTIVITY_BATTLE_SINGLE     | LINK_GROUP_CAPACITY(0, 2),
     [LINK_GROUP_DOUBLE_BATTLE]     = ACTIVITY_BATTLE_DOUBLE     | LINK_GROUP_CAPACITY(0, 2),
     [LINK_GROUP_MULTI_BATTLE]      = ACTIVITY_BATTLE_MULTI      | LINK_GROUP_CAPACITY(0, 4),
@@ -1072,7 +1105,7 @@ static const u32 sLinkGroupToActivityAndCapacity[NUM_LINK_GROUP_TYPES] UNION_ROO
     [LINK_GROUP_BATTLE_TOWER_OPEN] = ACTIVITY_BATTLE_TOWER_OPEN | LINK_GROUP_CAPACITY(0, 2),
 };
 
-static const struct WindowTemplate sWindowTemplate_PlayerList UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_PlayerList = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 3,
@@ -1082,7 +1115,7 @@ static const struct WindowTemplate sWindowTemplate_PlayerList UNION_ROOM_DATA = 
     .baseBlock = 0x0044,
 };
 
-static const struct WindowTemplate sWindowTemplate_5PlayerList UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_5PlayerList = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 3,
@@ -1092,7 +1125,7 @@ static const struct WindowTemplate sWindowTemplate_5PlayerList UNION_ROOM_DATA =
     .baseBlock = 0x0044,
 };
 
-static const struct WindowTemplate sWindowTemplate_NumPlayerMode UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_NumPlayerMode = {
     .bg = 0,
     .tilemapLeft = 16,
     .tilemapTop = 3,
@@ -1102,7 +1135,7 @@ static const struct WindowTemplate sWindowTemplate_NumPlayerMode UNION_ROOM_DATA
     .baseBlock = 0x00C6,
 };
 
-static const struct ListMenuItem sPossibleGroupMembersListMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sPossibleGroupMembersListMenuItems[] = {
     { sText_EmptyString, 0 },
     { sText_EmptyString, 1 },
     { sText_EmptyString, 2 },
@@ -1110,7 +1143,7 @@ static const struct ListMenuItem sPossibleGroupMembersListMenuItems[] UNION_ROOM
     { sText_EmptyString, 4 },
 };
 
-static const struct ListMenuTemplate sListMenuTemplate_PossibleGroupMembers UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sListMenuTemplate_PossibleGroupMembers = {
     .items = sPossibleGroupMembersListMenuItems,
     .moveCursorFunc = NULL,
     .itemPrintFunc = ItemPrintFunc_PossibleGroupMembers,
@@ -1131,7 +1164,7 @@ static const struct ListMenuTemplate sListMenuTemplate_PossibleGroupMembers UNIO
     .cursorKind = CURSOR_INVISIBLE,
 };
 
-static const struct WindowTemplate sWindowTemplate_GroupList UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_GroupList = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 3,
@@ -1141,7 +1174,7 @@ static const struct WindowTemplate sWindowTemplate_GroupList UNION_ROOM_DATA = {
     .baseBlock = 0x0044,
 };
 
-static const struct WindowTemplate sWindowTemplate_PlayerNameAndId UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_PlayerNameAndId = {
     .bg = 0,
     .tilemapLeft = 20,
     .tilemapTop = 3,
@@ -1151,7 +1184,7 @@ static const struct WindowTemplate sWindowTemplate_PlayerNameAndId UNION_ROOM_DA
     .baseBlock = 0x00EE,
 };
 
-static const struct ListMenuItem sUnionRoomGroupsMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sUnionRoomGroupsMenuItems[] = {
     { sText_EmptyString,  0 },
     { sText_EmptyString,  1 },
     { sText_EmptyString,  2 },
@@ -1170,7 +1203,7 @@ static const struct ListMenuItem sUnionRoomGroupsMenuItems[] UNION_ROOM_DATA = {
     { sText_EmptyString, 15 },
 };
 
-static const struct ListMenuTemplate sListMenuTemplate_UnionRoomGroups UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sListMenuTemplate_UnionRoomGroups = {
     .items = sUnionRoomGroupsMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = ListMenuItemPrintFunc_UnionRoomGroups,
@@ -1191,7 +1224,7 @@ static const struct ListMenuTemplate sListMenuTemplate_UnionRoomGroups UNION_ROO
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct WindowTemplate sWindowTemplate_InviteToActivity UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_InviteToActivity = {
     .bg = 0,
     .tilemapLeft = 20,
     .tilemapTop = 5,
@@ -1201,14 +1234,14 @@ static const struct WindowTemplate sWindowTemplate_InviteToActivity UNION_ROOM_D
     .baseBlock = 0x0001,
 };
 
-static const struct ListMenuItem sInviteToActivityMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sInviteToActivityMenuItems[] = {
     { sText_Greetings, ACTIVITY_CARD | LINK_GROUP_CAPACITY(0, 2) },
     { sText_Battle,    ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM | LINK_GROUP_CAPACITY(0, 2) },
     { sText_Chat2,     ACTIVITY_CHAT | IN_UNION_ROOM | LINK_GROUP_CAPACITY(0, 2) },
     { sText_Exit,      ACTIVITY_NONE | IN_UNION_ROOM },
 };
 
-static const struct ListMenuTemplate sListMenuTemplate_InviteToActivity UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sListMenuTemplate_InviteToActivity = {
     .items = sInviteToActivityMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1229,7 +1262,7 @@ static const struct ListMenuTemplate sListMenuTemplate_InviteToActivity UNION_RO
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct WindowTemplate sWindowTemplate_RegisterForTrade UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_RegisterForTrade = {
     .bg = 0,
     .tilemapLeft = 18,
     .tilemapTop = 7,
@@ -1239,13 +1272,13 @@ static const struct WindowTemplate sWindowTemplate_RegisterForTrade UNION_ROOM_D
     .baseBlock = 0x0001,
 };
 
-static const struct ListMenuItem sRegisterForTradeListMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sRegisterForTradeListMenuItems[] = {
     { gText_Register, 1 },
     { sText_Info,     2 },
     { sText_Exit,     3 },
 };
 
-static const struct ListMenuTemplate sListMenuTemplate_RegisterForTrade UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sListMenuTemplate_RegisterForTrade = {
     .items = sRegisterForTradeListMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1266,7 +1299,7 @@ static const struct ListMenuTemplate sListMenuTemplate_RegisterForTrade UNION_RO
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct WindowTemplate sWindowTemplate_TradingBoardRequestType UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_TradingBoardRequestType = {
     .bg = 0,
     .tilemapLeft = 20,
     .tilemapTop = 1,
@@ -1276,7 +1309,7 @@ static const struct WindowTemplate sWindowTemplate_TradingBoardRequestType UNION
     .baseBlock = 0x0001,
 };
 
-static const struct ListMenuItem sTradingBoardTypes[NUMBER_OF_MON_TYPES] UNION_ROOM_DATA = {
+static const struct ListMenuItem sTradingBoardTypes[NUMBER_OF_MON_TYPES] = {
     { gTypeNames[TYPE_NORMAL],   TYPE_NORMAL   },
     { gTypeNames[TYPE_FIRE],     TYPE_FIRE     },
     { gTypeNames[TYPE_WATER],    TYPE_WATER    },
@@ -1297,7 +1330,7 @@ static const struct ListMenuItem sTradingBoardTypes[NUMBER_OF_MON_TYPES] UNION_R
     { sText_Exit,                NUMBER_OF_MON_TYPES },
 };
 
-static const struct ListMenuTemplate sMenuTemplate_TradingBoardRequestType UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sMenuTemplate_TradingBoardRequestType = {
     .items = sTradingBoardTypes,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
@@ -1318,7 +1351,7 @@ static const struct ListMenuTemplate sMenuTemplate_TradingBoardRequestType UNION
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct WindowTemplate sWindowTemplate_TradingBoardHeader UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_TradingBoardHeader = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 1,
@@ -1328,7 +1361,7 @@ static const struct WindowTemplate sWindowTemplate_TradingBoardHeader UNION_ROOM
     .baseBlock = 0x0001,
 };
 
-static const struct WindowTemplate sWindowTemplate_TradingBoardMain UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_TradingBoardMain = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 5,
@@ -1338,7 +1371,7 @@ static const struct WindowTemplate sWindowTemplate_TradingBoardMain UNION_ROOM_D
     .baseBlock = 0x0039,
 };
 
-static const struct ListMenuItem sTradeBoardListMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sTradeBoardListMenuItems[] = {
     { sText_EmptyString, LIST_HEADER },
     { sText_EmptyString, 0 },
     { sText_EmptyString, 1 },
@@ -1351,7 +1384,7 @@ static const struct ListMenuItem sTradeBoardListMenuItems[] UNION_ROOM_DATA = {
     { sText_Exit2,       8 },
 };
 
-static const struct ListMenuTemplate sTradeBoardListMenuTemplate UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sTradeBoardListMenuTemplate = {
     .items = sTradeBoardListMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = TradeBoardListMenuItemPrintFunc,
@@ -1372,7 +1405,7 @@ static const struct ListMenuTemplate sTradeBoardListMenuTemplate UNION_ROOM_DATA
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct WindowTemplate sWindowTemplate_Unused UNION_ROOM_DATA = {
+static const struct WindowTemplate sWindowTemplate_Unused = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 5,
@@ -1382,7 +1415,7 @@ static const struct WindowTemplate sWindowTemplate_Unused UNION_ROOM_DATA = {
     .baseBlock = 0x0039,
 };
 
-static const struct ListMenuItem sEmptyListMenuItems[] UNION_ROOM_DATA = {
+static const struct ListMenuItem sEmptyListMenuItems[] = {
     { sText_EmptyString,  0 },
     { sText_EmptyString,  1 },
     { sText_EmptyString,  2 },
@@ -1401,7 +1434,7 @@ static const struct ListMenuItem sEmptyListMenuItems[] UNION_ROOM_DATA = {
     { sText_EmptyString, 15 },
 };
 
-static const struct ListMenuTemplate sEmptyListMenuTemplate UNION_ROOM_DATA = {
+static const struct ListMenuTemplate sEmptyListMenuTemplate = {
     .items = sEmptyListMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = ItemPrintFunc_EmptyList,
@@ -1422,27 +1455,27 @@ static const struct ListMenuTemplate sEmptyListMenuTemplate UNION_ROOM_DATA = {
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-static const struct RfuPlayerData sUnionRoomPlayer_DummyRfu UNION_ROOM_DATA = {0};
+static const struct RfuPlayerData sUnionRoomPlayer_DummyRfu = {0};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_SingleBattle[] UNION_ROOM_DATA = {ACTIVITY_BATTLE_SINGLE, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_SingleBattle[] = {ACTIVITY_BATTLE_SINGLE, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_DoubleBattle[] UNION_ROOM_DATA = {ACTIVITY_BATTLE_DOUBLE, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_DoubleBattle[] = {ACTIVITY_BATTLE_DOUBLE, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_MultiBattle[] UNION_ROOM_DATA = {ACTIVITY_BATTLE_MULTI, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_MultiBattle[] = {ACTIVITY_BATTLE_MULTI, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_Trade[] UNION_ROOM_DATA = {ACTIVITY_TRADE, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_Trade[] = {ACTIVITY_TRADE, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_PokemonJump[] UNION_ROOM_DATA = {ACTIVITY_POKEMON_JUMP, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_PokemonJump[] = {ACTIVITY_POKEMON_JUMP, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BerryCrush[] UNION_ROOM_DATA = {ACTIVITY_BERRY_CRUSH, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BerryCrush[] = {ACTIVITY_BERRY_CRUSH, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BerryPicking[] UNION_ROOM_DATA = {ACTIVITY_BERRY_PICK, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BerryPicking[] = {ACTIVITY_BERRY_PICK, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_WonderCard[] UNION_ROOM_DATA = {ACTIVITY_WONDER_CARD_DUP, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_WonderCard[] = {ACTIVITY_WONDER_CARD_DUP, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_WonderNews[] UNION_ROOM_DATA = {ACTIVITY_WONDER_NEWS_DUP, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_WonderNews[] = {ACTIVITY_WONDER_NEWS_DUP, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_Resume[] UNION_ROOM_DATA = {
+ALIGNED(4) static const u8 sAcceptedActivityIds_Resume[] = {
     IN_UNION_ROOM | ACTIVITY_NONE,
     IN_UNION_ROOM | ACTIVITY_BATTLE_SINGLE,
     IN_UNION_ROOM | ACTIVITY_TRADE,
@@ -1455,9 +1488,9 @@ ALIGNED(4) static const u8 sAcceptedActivityIds_Resume[] UNION_ROOM_DATA = {
     0xff
 };
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_Init[] UNION_ROOM_DATA = {ACTIVITY_SEARCH, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_Init[] = {ACTIVITY_SEARCH, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_Unk11[] UNION_ROOM_DATA = {
+ALIGNED(4) static const u8 sAcceptedActivityIds_Unk11[] = {
     ACTIVITY_BATTLE_SINGLE,
     ACTIVITY_BATTLE_DOUBLE,
     ACTIVITY_BATTLE_MULTI,
@@ -1471,25 +1504,25 @@ ALIGNED(4) static const u8 sAcceptedActivityIds_Unk11[] UNION_ROOM_DATA = {
     0xff
 };
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_RecordCorner[] UNION_ROOM_DATA = {ACTIVITY_RECORD_CORNER, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_RecordCorner[] = {ACTIVITY_RECORD_CORNER, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BerryBlender[] UNION_ROOM_DATA = {ACTIVITY_BERRY_BLENDER, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BerryBlender[] = {ACTIVITY_BERRY_BLENDER, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_CoolContest[] UNION_ROOM_DATA = {ACTIVITY_CONTEST_COOL, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_CoolContest[] = {ACTIVITY_CONTEST_COOL, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BeautyContest[] UNION_ROOM_DATA = {ACTIVITY_CONTEST_BEAUTY, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BeautyContest[] = {ACTIVITY_CONTEST_BEAUTY, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_CuteContest[] UNION_ROOM_DATA = {ACTIVITY_CONTEST_CUTE, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_CuteContest[] = {ACTIVITY_CONTEST_CUTE, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_SmartContest[] UNION_ROOM_DATA = {ACTIVITY_CONTEST_SMART, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_SmartContest[] = {ACTIVITY_CONTEST_SMART, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_ToughContest[] UNION_ROOM_DATA = {ACTIVITY_CONTEST_TOUGH, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_ToughContest[] = {ACTIVITY_CONTEST_TOUGH, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BattleTower[] UNION_ROOM_DATA = {ACTIVITY_BATTLE_TOWER, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BattleTower[] = {ACTIVITY_BATTLE_TOWER, 0xff};
 
-ALIGNED(4) static const u8 sAcceptedActivityIds_BattleTowerOpen[] UNION_ROOM_DATA = {ACTIVITY_BATTLE_TOWER_OPEN, 0xff};
+ALIGNED(4) static const u8 sAcceptedActivityIds_BattleTowerOpen[] = {ACTIVITY_BATTLE_TOWER_OPEN, 0xff};
 
-static const u8 *const sAcceptedActivityIds[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA = {
+static const u8 *const sAcceptedActivityIds[NUM_LINK_GROUP_TYPES] = {
     [LINK_GROUP_SINGLE_BATTLE]     = sAcceptedActivityIds_SingleBattle,
     [LINK_GROUP_DOUBLE_BATTLE]     = sAcceptedActivityIds_DoubleBattle,
     [LINK_GROUP_MULTI_BATTLE]      = sAcceptedActivityIds_MultiBattle,
@@ -1514,7 +1547,7 @@ static const u8 *const sAcceptedActivityIds[NUM_LINK_GROUP_TYPES] UNION_ROOM_DAT
     [LINK_GROUP_BATTLE_TOWER_OPEN] = sAcceptedActivityIds_BattleTowerOpen,
 };
 
-static const u8 sLinkGroupToURoomActivity[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA = {
+static const u8 sLinkGroupToURoomActivity[NUM_LINK_GROUP_TYPES] = {
     [LINK_GROUP_SINGLE_BATTLE]     = ACTIVITY_BATTLE_SINGLE,
     [LINK_GROUP_DOUBLE_BATTLE]     = ACTIVITY_BATTLE_DOUBLE,
     [LINK_GROUP_MULTI_BATTLE]      = ACTIVITY_BATTLE_MULTI,
@@ -1539,6 +1572,4 @@ static const u8 sLinkGroupToURoomActivity[NUM_LINK_GROUP_TYPES] UNION_ROOM_DATA 
     [LINK_GROUP_BATTLE_TOWER_OPEN] = ACTIVITY_BATTLE_TOWER_OPEN,
 };
 
-static const u8 sText_Unused[] UNION_ROOM_DATA = _("{DYNAMIC 0}·{DYNAMIC 1}");
-
-#undef UNION_ROOM_DATA
+static const u8 sText_Unused[] = _("{DYNAMIC 0}·{DYNAMIC 1}");
