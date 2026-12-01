@@ -1,6 +1,6 @@
-src/malloc.o(.bss.gHeap);
+src/malloc.o(ewram_data);
 src/decompress.o(.bss.gDecompressionBuffer);
-src/main.o(.bss.sTrainerId);
+src/main.o(ewram_data);
 . += 0x2;
 src/window.o(.bss.gWindows);
 src/window.o(.bss.sWindowPtr);

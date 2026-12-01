@@ -8,11 +8,11 @@
 
 #define EMPTY_SLOT 0xFF
 
-static u8 sGpuRegBuffer[GPU_REG_BUF_SIZE] __attribute__((section(".bss.sGpuRegBuffer"), used, aligned(2))) = {0};
-static u8 sGpuRegWaitingList[GPU_REG_BUF_SIZE] __attribute__((section(".bss.sGpuRegWaitingList"), used)) = {0};
-static volatile bool8 sGpuRegBufferLocked __attribute__((section(".bss.sGpuRegBufferLocked"), used)) = 0;
-static volatile bool8 sShouldSyncRegIE __attribute__((section(".bss.sShouldSyncRegIE"), used)) = 0;
-static vu16 sRegIE __attribute__((section(".bss.sRegIE"), used)) = 0;
+static ALIGNED(2) u8 sGpuRegBuffer[GPU_REG_BUF_SIZE];
+static u8 sGpuRegWaitingList[GPU_REG_BUF_SIZE];
+static volatile bool8 sGpuRegBufferLocked;
+static volatile bool8 sShouldSyncRegIE;
+static vu16 sRegIE;
 
 static void CopyBufferedValueToGpuReg(u8 regOffset);
 static void SyncRegIE(void);

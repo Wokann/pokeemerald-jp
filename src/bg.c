@@ -38,14 +38,12 @@ struct BgConfig2
     s32 bg_y;
 };
 
-static struct BgControl sGpuBgConfigs __attribute__((section(".bss.sGpuBgConfigs"), used)) = {0};
-static struct BgConfig2 sGpuBgConfigs2[NUM_BACKGROUNDS] __attribute__((section(".bss.sGpuBgConfigs2"), used)) = {0};
-static u32 sDmaBusyBitfield[NUM_BACKGROUNDS] __attribute__((section(".bss.sDmaBusyBitfield"), used)) = {0};
-u32 gWindowTileAutoAllocEnabled __attribute__((section(".bss.gWindowTileAutoAllocEnabled"), used)) = 0;
+static struct BgControl sGpuBgConfigs;
+static struct BgConfig2 sGpuBgConfigs2[NUM_BACKGROUNDS];
+static u32 sDmaBusyBitfield[NUM_BACKGROUNDS];
+COMMON_DATA u32 gWindowTileAutoAllocEnabled = 0;
 
-#define BG_DATA __attribute__((section(".rodata.bg_data")))
-
-BG_DATA static const struct BgConfig sZeroedBgControlStruct = { 0 };
+static const struct BgConfig sZeroedBgControlStruct = { 0 };
 
 static u32 GetBgType(u8 bg);
 

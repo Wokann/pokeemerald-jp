@@ -31,13 +31,11 @@ static void VCountIntr(void);
 static void SerialIntr(void);
 static void IntrDummy(void);
 
-#define MAIN_CORE_DATA __attribute__((section(".rodata.main_core_data")))
+const u8 gGameVersion = GAME_VERSION;
+const u8 gGameLanguage = GAME_LANGUAGE;
+const char BuildDateTime[] ALIGNED(4) = "2004 06 30 18:43";
 
-const u8 gGameVersion MAIN_CORE_DATA = GAME_VERSION;
-const u8 gGameLanguage MAIN_CORE_DATA = GAME_LANGUAGE;
-const char BuildDateTime[] MAIN_CORE_DATA ALIGNED(4) = "2004 06 30 18:43";
-
-const IntrFunc gIntrTableTemplate[] MAIN_CORE_DATA =
+const IntrFunc gIntrTableTemplate[] =
 {
     VCountIntr,
     SerialIntr,
@@ -55,23 +53,22 @@ const IntrFunc gIntrTableTemplate[] MAIN_CORE_DATA =
     IntrDummy,
 };
 
-#undef MAIN_CORE_DATA
-
 #define INTR_COUNT ((int)(sizeof(gIntrTableTemplate) / sizeof(IntrFunc)))
 
-u16 sUnusedVar __attribute__((section(".bss.sUnusedVar"), aligned(4))) = 0; // Never read
+static u16 sUnusedVar; // Never read
 
-u16 gKeyRepeatStartDelay __attribute__((section(".bss.gKeyRepeatStartDelay"), aligned(4))) = 0;
-bool8 gLinkTransferringData __attribute__((section(".bss.gLinkTransferringData"), aligned(4))) = 0;
-struct Main gMain __attribute__((section(".bss.gMain"), aligned(4))) = {0};
-u16 gKeyRepeatContinueDelay __attribute__((section(".bss.gKeyRepeatContinueDelay"), aligned(4))) = 0;
-bool8 gSoftResetDisabled __attribute__((section(".bss.gSoftResetDisabled"), aligned(4))) = 0;
-IntrFunc gIntrTable[INTR_COUNT] __attribute__((section(".bss.gIntrTable"), aligned(4))) = {0};
-u8 gLinkVSyncDisabled __attribute__((section(".bss.gLinkVSyncDisabled"), aligned(4))) = 0;
-u32 IntrMain_Buffer[0x200] __attribute__((section(".bss.IntrMain_Buffer"), aligned(4))) = {0};
-s8 gPcmDmaCounter __attribute__((section(".bss.gPcmDmaCounter"), aligned(4))) = 0;
+// Match the original COMMON ABI alignment without linker-owned variable slots.
+COMMON_DATA ALIGNED(4) u16 gKeyRepeatStartDelay = 0;
+COMMON_DATA ALIGNED(4) bool8 gLinkTransferringData = 0;
+COMMON_DATA ALIGNED(16) struct Main gMain = {0};
+COMMON_DATA ALIGNED(4) u16 gKeyRepeatContinueDelay = 0;
+COMMON_DATA ALIGNED(4) bool8 gSoftResetDisabled = 0;
+COMMON_DATA ALIGNED(16) IntrFunc gIntrTable[INTR_COUNT] = {0};
+COMMON_DATA ALIGNED(4) u8 gLinkVSyncDisabled = 0;
+COMMON_DATA ALIGNED(16) u32 IntrMain_Buffer[0x200] = {0};
+COMMON_DATA ALIGNED(4) s8 gPcmDmaCounter = 0;
 
-u16 sTrainerId __attribute__((section(".bss.sTrainerId"), aligned(4))) = 0;
+static EWRAM_DATA u16 sTrainerId = 0;
 
 
 // JP startup keeps these objects in fixed NOLOAD RAM slots.

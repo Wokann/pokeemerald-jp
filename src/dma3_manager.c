@@ -17,9 +17,9 @@ struct Dma3Request
     u32 value;
 };
 
-static struct Dma3Request sDma3Requests[MAX_DMA_REQUESTS] __attribute__((section(".bss.sDma3Requests"), used)) = {0};
-static vbool8 sDma3ManagerLocked __attribute__((section(".bss.sDma3ManagerLocked"), used)) = 0;
-static u8 sDma3RequestCursor __attribute__((section(".bss.sDma3RequestCursor"), used)) = 0;
+static struct Dma3Request sDma3Requests[MAX_DMA_REQUESTS];
+static vbool8 sDma3ManagerLocked;
+static u8 sDma3RequestCursor;
 
 void ClearDma3Requests(void)
 {

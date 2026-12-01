@@ -9116,9 +9116,9 @@ SECTIONS {
     .rodata :
     ALIGN(4)
     {
-        src/main.o(.rodata.main_core_data);
-        src/malloc.o(.rodata.malloc_assert_data);
-        src/bg.o(.rodata.bg_data);
+        src/main.o(.rodata);
+        src/malloc.o(.rodata);
+        src/bg.o(.rodata);
         src/window.o(.rodata.window_data);
         src/text.o(.rodata.text_core_data);
         src/fonts.o(.rodata.font_data);
