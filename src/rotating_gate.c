@@ -431,9 +431,9 @@ static const u8 sRotatingGate_ArmLayout[][4 * 2] ROTATING_GATE_DATA =
     { 1, 1, 1, 1, 1, 1, 0, 0 },
 };
 
-extern EWRAM_DATA u8 sRotatingGate_GateSpriteIds[ROTATING_GATE_PUZZLE_MAX];
-extern EWRAM_DATA const struct RotatingGatePuzzle *sRotatingGate_PuzzleConfig;
-extern EWRAM_DATA u8 sRotatingGate_PuzzleCount;
+static u8 sRotatingGate_GateSpriteIds[ROTATING_GATE_PUZZLE_MAX] __attribute__((section(".bss.sRotatingGate_GateSpriteIds"), aligned(1), used)) = {0};
+static const struct RotatingGatePuzzle *sRotatingGate_PuzzleConfig __attribute__((section(".bss.sRotatingGate_PuzzleConfig"), aligned(4), used)) = NULL;
+static u8 sRotatingGate_PuzzleCount __attribute__((section(".bss.sRotatingGate_PuzzleCount"), aligned(1), used)) = 0;
 
 static s32 GetCurrentMapRotatingGatePuzzleType(void)
 {
