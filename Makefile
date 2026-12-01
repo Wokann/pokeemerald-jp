@@ -1037,7 +1037,9 @@ $(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
 
 -include $(C_BUILDDIR)/m4a.d
 
-$(C_BUILDDIR)/m4a.o: Makefile
+$(C_BUILDDIR)/m4a.o: src/m4a.c Makefile
+	@mkdir -p $(dir $@)
+	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | $(AS) $(ASFLAGS) -o $@ -
 
 
 $(C_BUILDDIR)/script_menu.d: src/script_menu.c Makefile | tools
