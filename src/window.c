@@ -4,16 +4,15 @@
 #include "bg.h"
 #include "blit.h"
 
-u8 gTransparentTileNumber __attribute__((section(".bss.gTransparentTileNumber"), used)) = 0;
-void *gWindowBgTilemapBuffers[NUM_BACKGROUNDS] __attribute__((section(".bss.gWindowBgTilemapBuffers"), used)) = {0};
-extern IWRAM_DATA u32 gWindowTileAutoAllocEnabled;
-struct Window gWindows[WINDOWS_MAX] __attribute__((section(".bss.gWindows"), used)) = {0};
-static struct Window *sWindowPtr __attribute__((section(".bss.sWindowPtr"), used)) = NULL;
-static u16 sWindowSize __attribute__((section(".bss.sWindowSize"), used)) = 0;
+COMMON_DATA ALIGNED(4) u8 gTransparentTileNumber = 0;
+COMMON_DATA ALIGNED(16) void *gWindowBgTilemapBuffers[NUM_BACKGROUNDS] = {0};
+extern u32 gWindowTileAutoAllocEnabled;
+EWRAM_DATA struct Window gWindows[WINDOWS_MAX] = {0};
+EWRAM_DATA static struct Window *sWindowPtr = NULL;
+EWRAM_DATA static u16 sWindowSize = 0;
 
-#define WINDOW_DATA __attribute__((section(".rodata.window_data")))
 
-WINDOW_DATA static const struct WindowTemplate sDummyWindowTemplate = DUMMY_WIN_TEMPLATE;
+static const struct WindowTemplate sDummyWindowTemplate = DUMMY_WIN_TEMPLATE;
 
 static u8 GetNumActiveWindowsOnBg(u8 bgId);
 static u8 GetNumActiveWindowsOnBg8Bit(u8 bgId);

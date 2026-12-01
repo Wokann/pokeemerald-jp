@@ -124,13 +124,13 @@ const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
 extern const struct SpriteTemplate gDummySpriteTemplate;
 
 // JP retains the unused DMA request overflow message before sprite data.
-static const u8 sText_DmaRequestOverflow[] __attribute__((section(".rodata.sprite_retained_data"), aligned(1))) = _("DMA　OVER\nDMAてんそう\nリクエストテーブルが\nオーバーしました");
-static const u8 sUnknownData[24] __attribute__((section(".rodata.sprite_retained_data"), aligned(1))) = {
+static const u8 sText_DmaRequestOverflow[] = _("DMA　OVER\nDMAてんそう\nリクエストテーブルが\nオーバーしました");
+static const u8 sUnknownData[24] = {
     0x01, 0x04, 0x10, 0x40, 0x02, 0x04, 0x08, 0x20, 0x02, 0x04, 0x08, 0x20, 0x01, 0x04, 0x10, 0x40,
     0x02, 0x04, 0x08, 0x20, 0x02, 0x04, 0x08, 0x20,
 };
 
-static const u8 sCenterToCornerVecTable[3][4][2] __attribute__((section(".rodata.sprite_center_vectors"), aligned(1))) =
+static const u8 sCenterToCornerVecTable[3][4][2] =
 {
     {   // square
         {  -4,  -4 },
@@ -152,7 +152,7 @@ static const u8 sCenterToCornerVecTable[3][4][2] __attribute__((section(".rodata
     },
 };
 
-static const struct Sprite sDummySprite __attribute__((section(".rodata.sprite_reset_template"))) =
+static const struct Sprite sDummySprite =
 {
     .oam = DUMMY_OAM_DATA,
     .anims = gDummySpriteAnimTable,
@@ -164,95 +164,18 @@ static const struct Sprite sDummySprite __attribute__((section(".rodata.sprite_r
     .subpriority = 0xFF
 };
 
-static const AnimFunc sAnimFuncs[] __attribute__((section(".rodata.sprite_animation_data"))) =
-{
-    ContinueAnim,
-    BeginAnim,
-};
 
-static const AnimFunc sAffineAnimFuncs[] __attribute__((section(".rodata.sprite_animation_data"))) =
-{
-    ContinueAffineAnim,
-    BeginAffineAnim,
-};
+const struct OamData gDummyOamData = DUMMY_OAM_DATA;
 
-static const AnimCmdFunc sAnimCmdFuncs[] __attribute__((section(".rodata.sprite_animation_data"))) =
-{
-    AnimCmd_loop,
-    AnimCmd_jump,
-    AnimCmd_end,
-    AnimCmd_frame,
-};
+static const union AnimCmd sDummyAnim = { ANIM_END };
 
-static const AffineAnimCmdFunc sAffineAnimCmdFuncs[] __attribute__((section(".rodata.sprite_animation_data"))) =
-{
-    AffineAnimCmd_loop,
-    AffineAnimCmd_jump,
-    AffineAnimCmd_end,
-    AffineAnimCmd_frame,
-};
+const union AnimCmd *const gDummySpriteAnimTable[] = { &sDummyAnim };
 
-static const struct OamDimensions32 sOamDimensions32[3][4] __attribute__((section(".rodata.sprite_animation_data"))) =
-{
-    [ST_OAM_SQUARE] =
-    {
-        [SPRITE_SIZE(8x8)]   = {  8,  8 },
-        [SPRITE_SIZE(16x16)] = { 16, 16 },
-        [SPRITE_SIZE(32x32)] = { 32, 32 },
-        [SPRITE_SIZE(64x64)] = { 64, 64 },
-    },
-    [ST_OAM_H_RECTANGLE] =
-    {
-        [SPRITE_SIZE(16x8)]  = { 16,  8 },
-        [SPRITE_SIZE(32x8)]  = { 32,  8 },
-        [SPRITE_SIZE(32x16)] = { 32, 16 },
-        [SPRITE_SIZE(64x32)] = { 64, 32 },
-    },
-    [ST_OAM_V_RECTANGLE] =
-    {
-        [SPRITE_SIZE(8x16)]  = {  8, 16 },
-        [SPRITE_SIZE(8x32)]  = {  8, 32 },
-        [SPRITE_SIZE(16x32)] = { 16, 32 },
-        [SPRITE_SIZE(32x64)] = { 32, 64 },
-    },
-};
-static const struct OamDimensions sOamDimensions[3][4] __attribute__((section(".rodata.sprite_oam_dimensions"))) =
-{
-    [ST_OAM_SQUARE] =
-    {
-        [SPRITE_SIZE(8x8)]   = {  8,  8 },
-        [SPRITE_SIZE(16x16)] = { 16, 16 },
-        [SPRITE_SIZE(32x32)] = { 32, 32 },
-        [SPRITE_SIZE(64x64)] = { 64, 64 },
-    },
-    [ST_OAM_H_RECTANGLE] =
-    {
-        [SPRITE_SIZE(16x8)]  = { 16,  8 },
-        [SPRITE_SIZE(32x8)]  = { 32,  8 },
-        [SPRITE_SIZE(32x16)] = { 32, 16 },
-        [SPRITE_SIZE(64x32)] = { 64, 32 },
-    },
-    [ST_OAM_V_RECTANGLE] =
-    {
-        [SPRITE_SIZE(8x16)]  = {  8, 16 },
-        [SPRITE_SIZE(8x32)]  = {  8, 32 },
-        [SPRITE_SIZE(16x32)] = { 16, 32 },
-        [SPRITE_SIZE(32x64)] = { 32, 64 },
-    },
-};
-#define SPRITE_DUMMY_DATA __attribute__((section(".rodata.sprite_dummy_data")))
+static const union AffineAnimCmd sDummyAffineAnim = { AFFINE_ANIM_END };
 
-const struct OamData gDummyOamData SPRITE_DUMMY_DATA = DUMMY_OAM_DATA;
+const union AffineAnimCmd *const gDummySpriteAffineAnimTable[] = { &sDummyAffineAnim };
 
-static const union AnimCmd sDummyAnim SPRITE_DUMMY_DATA = { ANIM_END };
-
-const union AnimCmd *const gDummySpriteAnimTable[] SPRITE_DUMMY_DATA = { &sDummyAnim };
-
-static const union AffineAnimCmd sDummyAffineAnim SPRITE_DUMMY_DATA = { AFFINE_ANIM_END };
-
-const union AffineAnimCmd *const gDummySpriteAffineAnimTable[] SPRITE_DUMMY_DATA = { &sDummyAffineAnim };
-
-const struct SpriteTemplate gDummySpriteTemplate SPRITE_DUMMY_DATA =
+const struct SpriteTemplate gDummySpriteTemplate =
 {
     .tileTag = 0,
     .paletteTag = TAG_NONE,
@@ -263,32 +186,110 @@ const struct SpriteTemplate gDummySpriteTemplate SPRITE_DUMMY_DATA =
     .callback = SpriteCallbackDummy
 };
 
-#undef SPRITE_DUMMY_DATA
+
+
+static const AnimFunc sAnimFuncs[] =
+{
+    ContinueAnim,
+    BeginAnim,
+};
+
+static const AnimFunc sAffineAnimFuncs[] =
+{
+    ContinueAffineAnim,
+    BeginAffineAnim,
+};
+
+static const AnimCmdFunc sAnimCmdFuncs[] =
+{
+    AnimCmd_loop,
+    AnimCmd_jump,
+    AnimCmd_end,
+    AnimCmd_frame,
+};
+
+static const AffineAnimCmdFunc sAffineAnimCmdFuncs[] =
+{
+    AffineAnimCmd_loop,
+    AffineAnimCmd_jump,
+    AffineAnimCmd_end,
+    AffineAnimCmd_frame,
+};
+
+static const struct OamDimensions32 sOamDimensions32[3][4] =
+{
+    [ST_OAM_SQUARE] =
+    {
+        [SPRITE_SIZE(8x8)]   = {  8,  8 },
+        [SPRITE_SIZE(16x16)] = { 16, 16 },
+        [SPRITE_SIZE(32x32)] = { 32, 32 },
+        [SPRITE_SIZE(64x64)] = { 64, 64 },
+    },
+    [ST_OAM_H_RECTANGLE] =
+    {
+        [SPRITE_SIZE(16x8)]  = { 16,  8 },
+        [SPRITE_SIZE(32x8)]  = { 32,  8 },
+        [SPRITE_SIZE(32x16)] = { 32, 16 },
+        [SPRITE_SIZE(64x32)] = { 64, 32 },
+    },
+    [ST_OAM_V_RECTANGLE] =
+    {
+        [SPRITE_SIZE(8x16)]  = {  8, 16 },
+        [SPRITE_SIZE(8x32)]  = {  8, 32 },
+        [SPRITE_SIZE(16x32)] = { 16, 32 },
+        [SPRITE_SIZE(32x64)] = { 32, 64 },
+    },
+};
+static const struct OamDimensions sOamDimensions[3][4] =
+{
+    [ST_OAM_SQUARE] =
+    {
+        [SPRITE_SIZE(8x8)]   = {  8,  8 },
+        [SPRITE_SIZE(16x16)] = { 16, 16 },
+        [SPRITE_SIZE(32x32)] = { 32, 32 },
+        [SPRITE_SIZE(64x64)] = { 64, 64 },
+    },
+    [ST_OAM_H_RECTANGLE] =
+    {
+        [SPRITE_SIZE(16x8)]  = { 16,  8 },
+        [SPRITE_SIZE(32x8)]  = { 32,  8 },
+        [SPRITE_SIZE(32x16)] = { 32, 16 },
+        [SPRITE_SIZE(64x32)] = { 64, 32 },
+    },
+    [ST_OAM_V_RECTANGLE] =
+    {
+        [SPRITE_SIZE(8x16)]  = {  8, 16 },
+        [SPRITE_SIZE(8x32)]  = {  8, 32 },
+        [SPRITE_SIZE(16x32)] = { 16, 32 },
+        [SPRITE_SIZE(32x64)] = { 32, 64 },
+    },
+};
+
 
 extern const struct SpriteTemplate gDummySpriteTemplate;
 // iwram bss
-static u16 sSpriteTileRangeTags[MAX_SPRITES] __attribute__((section(".bss.sSpriteTileRangeTags"), used)) = {0};
-static u16 sSpriteTileRanges[MAX_SPRITES][2] __attribute__((section(".bss.sSpriteTileRanges"), used)) = {0};
-static struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT] __attribute__((section(".bss.sAffineAnimStates"), used)) = {0};
-static u16 sSpritePaletteTags[16] __attribute__((section(".bss.sSpritePaletteTags"), used)) = {0};
+static u16 sSpriteTileRangeTags[MAX_SPRITES];
+static u16 sSpriteTileRanges[MAX_SPRITES][2];
+static struct AffineAnimState sAffineAnimStates[OAM_MATRIX_COUNT];
+static u16 sSpritePaletteTags[16];
 
 // iwram common
-u32 gOamMatrixAllocBitmap __attribute__((section(".bss.gOamMatrixAllocBitmap"), used)) = 0;
-u8 gReservedSpritePaletteCount __attribute__((section(".bss.gReservedSpritePaletteCount"), used)) = 0;
+COMMON_DATA ALIGNED(4) u32 gOamMatrixAllocBitmap = 0;
+COMMON_DATA ALIGNED(4) u8 gReservedSpritePaletteCount = 0;
 
-struct Sprite gSprites[MAX_SPRITES + 1] __attribute__((section(".bss.gSprites"), used)) = {0};
-static u16 sSpritePriorities[MAX_SPRITES] __attribute__((section(".bss.sSpritePriorities"), used)) = {0};
-static u8 sSpriteOrder[MAX_SPRITES] __attribute__((section(".bss.sSpriteOrder"), used)) = {0};
-static bool8 sShouldProcessSpriteCopyRequests __attribute__((section(".bss.sShouldProcessSpriteCopyRequests"), used)) = 0;
-static u8 sSpriteCopyRequestCount __attribute__((section(".bss.sSpriteCopyRequestCount"), used)) = 0;
-static struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS] __attribute__((section(".bss.sSpriteCopyRequests"), used)) = {0};
-u8 gOamLimit __attribute__((section(".bss.gOamLimit"), used)) = 0;
-u16 gReservedSpriteTileCount __attribute__((section(".bss.gReservedSpriteTileCount"), used)) = 0;
-static u8 sSpriteTileAllocBitmap[128] __attribute__((section(".bss.sSpriteTileAllocBitmap"), used)) = {0};
-s16 gSpriteCoordOffsetX __attribute__((section(".bss.gSpriteCoordOffsetX"), used)) = 0;
-s16 gSpriteCoordOffsetY __attribute__((section(".bss.gSpriteCoordOffsetY"), used)) = 0;
-struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] __attribute__((section(".bss.gOamMatrices"), used)) = {0};
-bool8 gAffineAnimsDisabled __attribute__((section(".bss.gAffineAnimsDisabled"), used)) = 0;
+EWRAM_DATA struct Sprite gSprites[MAX_SPRITES + 1] = {0};
+EWRAM_DATA static u16 sSpritePriorities[MAX_SPRITES] = {0};
+EWRAM_DATA static u8 sSpriteOrder[MAX_SPRITES] = {0};
+EWRAM_DATA static bool8 sShouldProcessSpriteCopyRequests = 0;
+EWRAM_DATA static u8 sSpriteCopyRequestCount = 0;
+EWRAM_DATA static struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITE_COPY_REQUESTS] = {0};
+EWRAM_DATA u8 gOamLimit = 0;
+EWRAM_DATA u16 gReservedSpriteTileCount = 0;
+EWRAM_DATA static u8 sSpriteTileAllocBitmap[128] = {0};
+EWRAM_DATA s16 gSpriteCoordOffsetX = 0;
+EWRAM_DATA s16 gSpriteCoordOffsetY = 0;
+EWRAM_DATA struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT] = {0};
+EWRAM_DATA bool8 gAffineAnimsDisabled = 0;
 
 void ResetSpriteData(void)
 {

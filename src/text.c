@@ -12,6 +12,7 @@
 #include "menu.h"
 #include "dynamic_placeholder_text_util.h"
 #include "fonts.h"
+#include "text_glyphs.h"
 
 static u16 RenderText(struct TextPrinter *);
 static u32 RenderFont(struct TextPrinter *);
@@ -22,39 +23,25 @@ static u16 FontFunc_ShortCopy1(struct TextPrinter *);
 static u16 FontFunc_ShortCopy2(struct TextPrinter *);
 static u16 FontFunc_ShortCopy3(struct TextPrinter *);
 
-// JP-specific glyph decompressors (defined in text module / JP asm)
-static struct TextPrinter sTempTextPrinter __attribute__((section(".bss.sTempTextPrinter"), used)) = {0};
-static struct TextPrinter sTextPrinters[WINDOWS_MAX] __attribute__((section(".bss.sTextPrinters"), used)) = {0};
-static u16 sFontHalfRowLookupTable[0x51] __attribute__((section(".bss.sFontHalfRowLookupTable"), used)) = {0};
-static u16 sLastTextBgColor __attribute__((section(".bss.sLastTextBgColor"), used)) = 0;
-static u16 sLastTextFgColor __attribute__((section(".bss.sLastTextFgColor"), used)) = 0;
-static u16 sLastTextShadowColor __attribute__((section(".bss.sLastTextShadowColor"), used)) = 0;
-const struct FontInfo *gFonts __attribute__((section(".bss.gFonts"), used)) = NULL;
-bool8 gDisableTextPrinters __attribute__((section(".bss.gDisableTextPrinters"), used)) = 0;
-struct TextGlyph gCurGlyph __attribute__((section(".bss.gCurGlyph"), used)) = {0};
-TextFlags gTextFlags __attribute__((section(".bss.gTextFlags"), used)) = {0};
+EWRAM_DATA static struct TextPrinter sTempTextPrinter = {0};
+EWRAM_DATA static struct TextPrinter sTextPrinters[WINDOWS_MAX] = {0};
+static u16 sFontHalfRowLookupTable[0x51];
+static u16 sLastTextBgColor;
+static u16 sLastTextFgColor;
+static u16 sLastTextShadowColor;
+COMMON_DATA ALIGNED(4) const struct FontInfo *gFonts = NULL;
+COMMON_DATA ALIGNED(4) bool8 gDisableTextPrinters = 0;
+COMMON_DATA ALIGNED(16) struct TextGlyph gCurGlyph = {0};
+COMMON_DATA ALIGNED(4) TextFlags gTextFlags = {0};
 struct KeypadIcon
 {
     u16 tileOffset;
     u8 width;
     u8 height;
 };
-void DecompressGlyphFont9(u16 glyph);
-void sub_08006304(u16 glyph);
-void sub_08006354(u16 glyph);
-void sub_08006418(u16 glyph);
-void sub_080064B8(u16 glyph);
-void sub_0800657C(u16 glyph);
-void sub_08006640(u16 glyph);
 
-u32 sub_08006300(u16 glyphId);
-u32 sub_08006350(u16 glyphId);
-u32 sub_080063F8(u16 glyphId);
-u32 sub_080064B4(u16 glyphId);
-u32 sub_0800655C(u16 glyphId);
-u32 sub_08006620(u16 glyphId);
 
-static const u8 sFontHalfRowOffsets[] __attribute__((section(".rodata.text_core_data"))) = {
+static const u8 sFontHalfRowOffsets[] = {
     0x00, 0x01, 0x02, 0x00, 0x03, 0x04, 0x05, 0x03, 0x06, 0x07, 0x08, 0x06, 0x00, 0x01, 0x02, 0x00,
     0x09, 0x0A, 0x0B, 0x09, 0x0C, 0x0D, 0x0E, 0x0C, 0x0F, 0x10, 0x11, 0x0F, 0x09, 0x0A, 0x0B, 0x09,
     0x12, 0x13, 0x14, 0x12, 0x15, 0x16, 0x17, 0x15, 0x18, 0x19, 0x1A, 0x18, 0x12, 0x13, 0x14, 0x12,
@@ -72,21 +59,21 @@ static const u8 sFontHalfRowOffsets[] __attribute__((section(".rodata.text_core_
     0x12, 0x13, 0x14, 0x12, 0x15, 0x16, 0x17, 0x15, 0x18, 0x19, 0x1A, 0x18, 0x12, 0x13, 0x14, 0x12,
     0x00, 0x01, 0x02, 0x00, 0x03, 0x04, 0x05, 0x03, 0x06, 0x07, 0x08, 0x06, 0x00, 0x01, 0x02, 0x00,
 };
-static const u8 sDownArrowTiles[] __attribute__((section(".rodata.text_core_data"))) = INCGFX_U8("graphics/fonts/down_arrow.png", ".4bpp");
-static const u8 sDarkDownArrowTiles[] __attribute__((section(".rodata.text_core_data"))) = INCGFX_U8("graphics/fonts/down_arrow_alt.png", ".4bpp");
-static const u8 sUnusedFRLGBlankedDownArrow[] __attribute__((section(".rodata.text_core_data"))) = INCGFX_U8("graphics/fonts/unused_frlg_blanked_down_arrow.png", ".4bpp");
-static const u8 sUnusedFRLGDownArrow[] __attribute__((section(".rodata.text_core_data"))) = INCGFX_U8("graphics/fonts/unused_frlg_down_arrow.png", ".4bpp");
-static const u8 sDownArrowYCoords[] __attribute__((section(".rodata.text_core_data"))) = { 0, 1, 2, 1 };
-static const u8 sWindowVerticalScrollSpeeds[] __attribute__((section(".rodata.text_core_data"))) = { 1, 2, 4, 0 };
-static const struct GlyphWidthFunc sGlyphWidthFuncs[] __attribute__((section(".rodata.text_core_data"))) = {
-    { FONT_SMALL, (u32 (*)(u16, bool32))sub_08006300 },
-    { FONT_NORMAL, (u32 (*)(u16, bool32))sub_08006350 },
-    { FONT_SHORT, (u32 (*)(u16, bool32))sub_080063F8 },
-    { FONT_SHORT_COPY_1, (u32 (*)(u16, bool32))sub_080064B4 },
-    { FONT_SHORT_COPY_2, (u32 (*)(u16, bool32))sub_0800655C },
-    { FONT_SHORT_COPY_3, (u32 (*)(u16, bool32))sub_08006620 },
+static const u8 sDownArrowTiles[] = INCGFX_U8("graphics/fonts/down_arrow.png", ".4bpp");
+static const u8 sDarkDownArrowTiles[] = INCGFX_U8("graphics/fonts/down_arrow_alt.png", ".4bpp");
+static const u8 sUnusedFRLGBlankedDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_blanked_down_arrow.png", ".4bpp");
+static const u8 sUnusedFRLGDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_down_arrow.png", ".4bpp");
+static const u8 sDownArrowYCoords[] = { 0, 1, 2, 1 };
+static const u8 sWindowVerticalScrollSpeeds[] = { 1, 2, 4, 0 };
+static const struct GlyphWidthFunc sGlyphWidthFuncs[] = {
+    { FONT_SMALL, GetGlyphWidth_Small },
+    { FONT_NORMAL, GetGlyphWidth_Normal },
+    { FONT_SHORT, GetGlyphWidth_Short },
+    { FONT_SHORT_COPY_1, GetGlyphWidth_ShortCopy1 },
+    { FONT_SHORT_COPY_2, GetGlyphWidth_FRLGMale },
+    { FONT_SHORT_COPY_3, GetGlyphWidth_FRLGFemale },
 };
-static const struct KeypadIcon sKeypadIcons[] __attribute__((section(".rodata.text_core_data"))) = {
+static const struct KeypadIcon sKeypadIcons[] = {
     [CHAR_A_BUTTON] = { 0x00,  8, 12 },
     [CHAR_B_BUTTON] = { 0x01,  8, 12 },
     [CHAR_L_BUTTON] = { 0x02, 16, 12 },
@@ -101,8 +88,8 @@ static const struct KeypadIcon sKeypadIcons[] __attribute__((section(".rodata.te
     [CHAR_DPAD_LEFTRIGHT] = { 0x21,  8, 12 },
     [CHAR_DPAD_NONE] = { 0x22,  8, 12 },
 };
-static const u8 sKeypadIconTiles[] __attribute__((section(".rodata.text_core_data"))) = INCGFX_U8("graphics/fonts/keypad_icons.png", ".4bpp");
-static const struct FontInfo sFontInfos[] __attribute__((section(".rodata.text_core_data"))) = {
+static const u8 sKeypadIconTiles[] = INCGFX_U8("graphics/fonts/keypad_icons.png", ".4bpp");
+static const struct FontInfo sFontInfos[] = {
     [FONT_SMALL] = {
         .fontFunction = FontFunc_Small,
         .maxLetterWidth = 8,
@@ -192,7 +179,7 @@ static const struct FontInfo sFontInfos[] __attribute__((section(".rodata.text_c
         .shadowColor = 15,
     },
 };
-static const u8 sMenuCursorDimensions[][2] __attribute__((section(".rodata.text_core_data"))) = {
+static const u8 sMenuCursorDimensions[][2] = {
     [FONT_SMALL] = { 8, 12 },
     [FONT_NORMAL] = { 8, 16 },
     [FONT_SHORT] = { 6, 12 },
@@ -202,7 +189,6 @@ static const u8 sMenuCursorDimensions[][2] __attribute__((section(".rodata.text_
     [FONT_BRAILLE] = { 8, 16 },
     [FONT_BOLD] = { 0, 0 },
 };
-static const u16 sFontBoldJapaneseGlyphs[] __attribute__((section(".rodata.text_bold_font"))) = INCGFX_U16("graphics/fonts/japanese_bold.png", ".hwjpnfont");
 
 static void SetFontsPointer(const struct FontInfo *fonts)
 {
@@ -494,7 +480,7 @@ void DecompressGlyphTile(const void *src_, void *dest_)
     }
 }
 
-static u8 UNUSED GetLastTextColor(u8 colorType)
+u8 GetLastTextColor(u8 colorType)
 {
     switch (colorType)
     {
@@ -2557,22 +2543,22 @@ static u16 RenderText(struct TextPrinter *textPrinter)
         switch (subStruct->fontId)
         {
         case 0:
-            DecompressGlyphFont9(currChar);
+            DecompressGlyph_Small(currChar);
             break;
         case 1:
-            sub_08006304(currChar);
+            DecompressGlyph_Normal(currChar);
             break;
         case 2:
-            sub_08006354(currChar);
+            DecompressGlyph_Short(currChar);
             break;
         case 3:
-            sub_08006418(currChar);
+            DecompressGlyph_ShortCopy1(currChar);
             break;
         case 4:
-            sub_080064B8(currChar);
+            DecompressGlyph_FRLGMale(currChar);
             break;
         case 5:
-            sub_0800657C(currChar);
+            DecompressGlyph_FRLGFemale(currChar);
             break;
         }
 
@@ -2952,10 +2938,10 @@ u8 RenderTextFont9(u8 *pixels, u8 fontId, u8 *str)
                     goto decompressSmall;
                 if (f != 7)
                     goto decompressSmall;
-                sub_08006640(temp);
+                DecompressGlyph_Bold(temp);
                 goto decompressed;
 decompressSmall:
-                sub_08006304(temp);
+                DecompressGlyph_Normal(temp);
 decompressed:
                 CpuCopy32(gCurGlyph.gfxBufferTop, pixels, 0x20);
                 CpuCopy32(gCurGlyph.gfxBufferBottom, pixels + 0x20, 0x20);
@@ -3042,184 +3028,4 @@ u8 GetFontAttribute(u8 fontId, u8 attributeId)
 u8 GetMenuCursorDimensionByFont(u8 fontId, u8 whichDimension)
 {
     return sMenuCursorDimensions[fontId][whichDimension];
-}
-
-// JP-specific glyph functions (JP ROM 0x080062B4-0x0800668C)
-void DecompressGlyphFont9(u16 glyphId)
-{
-    const u8 *glyphs = ((const u8 *)gFontSmallJapaneseGlyphs) + (0x200 * (glyphId >> 4)) + (0x10 * (glyphId & 0xF));
-    DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-    DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-    gCurGlyph.width = 8;
-    gCurGlyph.height = 12;
-}
-
-u32 sub_08006300(u16 glyphId)
-{
-    return 8;
-}
-
-void sub_08006304(u16 glyphId)
-{
-    const u8 *glyphs = ((const u8 *)gFontNormalJapaneseGlyphs) + (0x200 * (glyphId >> 4)) + (0x10 * (glyphId & 0xF));
-    DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-    DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-    gCurGlyph.width = 8;
-    gCurGlyph.height = 16;
-}
-
-u32 sub_08006350(u16 glyphId)
-{
-    return 8;
-}
-
-void sub_08006354(u16 glyphId)
-{
-    if (glyphId == 0)
-    {
-        u8 color = GetLastTextColor(2);
-        s32 i = 0;
-        u8 *buf = (u8 *)gCurGlyph.gfxBufferTop;
-        u32 v = (color << 4) | color;
-        for (; i < 0x80; i++)
-        {
-            *(u8 *)((u32)i + (u32)buf) = v;
-            gCurGlyph.width = 10;
-            gCurGlyph.height = 12;
-        }
-    }
-    else
-    {
-        u32 hi = (glyphId >> 3) * 0x200;
-        u32 lo = (glyphId & 7) * 0x20;
-        const u8 *glyphs = ((const u8 *)gFontShortJapaneseGlyphs) + hi + lo;
-        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-        DecompressGlyphTile(glyphs + 0x10, (u8 *)gCurGlyph.gfxBufferTop + 0x20);
-        DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-        DecompressGlyphTile(glyphs + 0x110, (u8 *)gCurGlyph.gfxBufferBottom + 0x20);
-        gCurGlyph.width = gFontShortJapaneseGlyphWidths[glyphId];
-        gCurGlyph.height = 12;
-    }
-}
-
-u32 sub_080063F8(u16 glyphId)
-{
-    if (glyphId == 0)
-        return 10;
-    return gFontShortJapaneseGlyphWidths[glyphId];
-}
-
-void sub_08006418(u16 glyphId)
-{
-    if (glyphId == 0)
-    {
-        u8 color = GetLastTextColor(2);
-        s32 i = 0;
-        u8 *buf = (u8 *)gCurGlyph.gfxBufferTop;
-        u32 v = (color << 4) | color;
-        for (; i < 0x80; i++)
-        {
-            *(u8 *)((u32)i + (u32)buf) = v;
-            gCurGlyph.width = 10;
-            gCurGlyph.height = 12;
-        }
-    }
-    else
-    {
-        u32 hi = (glyphId >> 3) * 0x200;
-        u32 lo = (glyphId & 7) * 0x20;
-        const u8 *glyphs = ((const u8 *)gFontShortJapaneseGlyphs) + hi + lo;
-        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-        DecompressGlyphTile(glyphs + 0x10, (u8 *)gCurGlyph.gfxBufferTop + 0x20);
-        DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-        DecompressGlyphTile(glyphs + 0x110, (u8 *)gCurGlyph.gfxBufferBottom + 0x20);
-        gCurGlyph.width = 10;
-        gCurGlyph.height = 12;
-    }
-}
-
-u32 sub_080064B4(u16 glyphId)
-{
-    return 10;
-}
-
-void sub_080064B8(u16 glyphId)
-{
-    if (glyphId == 0)
-    {
-        u8 color = GetLastTextColor(2);
-        s32 i = 0;
-        u8 *buf = (u8 *)gCurGlyph.gfxBufferTop;
-        u32 v = (color << 4) | color;
-        for (; i < 0x80; i++)
-        {
-            *(u8 *)((u32)i + (u32)buf) = v;
-            gCurGlyph.width = 10;
-            gCurGlyph.height = 12;
-        }
-    }
-    else
-    {
-        u32 hi = (glyphId >> 3) * 0x200;
-        u32 lo = (glyphId & 7) * 0x20;
-        const u8 *glyphs = ((const u8 *)gFontFRLGMaleJapaneseGlyphs) + hi + lo;
-        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-        DecompressGlyphTile(glyphs + 0x10, (u8 *)gCurGlyph.gfxBufferTop + 0x20);
-        DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-        DecompressGlyphTile(glyphs + 0x110, (u8 *)gCurGlyph.gfxBufferBottom + 0x20);
-        gCurGlyph.width = gFontFRLGMaleJapaneseGlyphWidths[glyphId];
-        gCurGlyph.height = 12;
-    }
-}
-
-u32 sub_0800655C(u16 glyphId)
-{
-    if (glyphId == 0)
-        return 10;
-    return gFontFRLGMaleJapaneseGlyphWidths[glyphId];
-}
-
-void sub_0800657C(u16 glyphId)
-{
-    if (glyphId == 0)
-    {
-        u8 color = GetLastTextColor(2);
-        s32 i = 0;
-        u8 *buf = (u8 *)gCurGlyph.gfxBufferTop;
-        u32 v = (color << 4) | color;
-        for (; i < 0x80; i++)
-        {
-            *(u8 *)((u32)i + (u32)buf) = v;
-            gCurGlyph.width = 10;
-            gCurGlyph.height = 12;
-        }
-    }
-    else
-    {
-        u32 hi = (glyphId >> 3) * 0x200;
-        u32 lo = (glyphId & 7) * 0x20;
-        const u8 *glyphs = ((const u8 *)gFontFRLGFemaleJapaneseGlyphs) + hi + lo;
-        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-        DecompressGlyphTile(glyphs + 0x10, (u8 *)gCurGlyph.gfxBufferTop + 0x20);
-        DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-        DecompressGlyphTile(glyphs + 0x110, (u8 *)gCurGlyph.gfxBufferBottom + 0x20);
-        gCurGlyph.width = gFontFRLGFemaleJapaneseGlyphWidths[glyphId];
-        gCurGlyph.height = 12;
-    }
-}
-
-u32 sub_08006620(u16 glyphId)
-{
-    if (glyphId == 0)
-        return 10;
-    return gFontFRLGFemaleJapaneseGlyphWidths[glyphId];
-}
-
-void sub_08006640(u16 glyphId)
-{
-    const u8 *glyphs = ((const u8 *)sFontBoldJapaneseGlyphs) + (0x200 * (glyphId >> 4)) + (0x10 * (glyphId & 0xF));
-    DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
-    DecompressGlyphTile(glyphs + 0x100, gCurGlyph.gfxBufferBottom);
-    gCurGlyph.width = 8;
-    gCurGlyph.height = 12;
 }
