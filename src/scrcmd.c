@@ -104,7 +104,6 @@ u8 GetPriceReduction(u8 a);
 u8 GetCurrentApproachingTrainerObjectEventId(void);
 bool32 IsOverworldLinkActive(void);
 void FreezeForApproachingTrainers(void);
-void sub_0808C9E4(u8 a);
 extern IWRAM_DATA u8 gSelectedObjectEvent;
 const u8 *gRamScriptRetAddr __attribute__((section(".bss.gRamScriptRetAddr"), used)) = NULL;
 static u8 sBrailleWindowId __attribute__((section(".bss.sBrailleWindowId"), used)) = 0;
@@ -2229,7 +2228,7 @@ bool8 ScrCmd_warpspinenter(struct ScriptContext *ctx)
     u16 y = VarGet(ScriptReadHalfword(ctx));
 
     SetWarpDestination(mapGroup, mapNum, warpId, x, y);
-    sub_0808C9E4(GetPlayerFacingDirection());
+    SetSpinStartFacingDir(GetPlayerFacingDirection());
     DoSpinEnterWarp();
     ResetInitialPlayerAvatarState();
     return TRUE;

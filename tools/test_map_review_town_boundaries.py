@@ -141,18 +141,31 @@ class TownClosureTests(unittest.TestCase):
             self.assertEqual(len(samples), count)
             native_forms.StoryProfileTests().check_native_forms(sorted(samples), version=4)
 
-    def test_facing_direction_uses_real_make_variant_not_an_imaginary_tail_source(self):
+    def test_facing_direction_uses_normal_owner_and_rejects_retired_tail_variant(self):
         batch = self.batch('LavaridgeTown')
         contract = next(c for c in batch['special_contracts'] if c['entry'] == 'GetPlayerFacingDirection')
         self.assertEqual(contract['source_path'], 'src/field_player_avatar.c')
-        self.assertEqual(review.special_input_object(ROOT, contract), 'src/field_player_avatar_tail.o')
-        for key, value in [('defines', {}), ('input_object', 'src/field_player_avatar.o'),
+        self.assertNotIn('compile_variant', contract)
+        self.assertEqual(review.special_input_object(ROOT, contract), 'src/field_player_avatar.o')
+        retired = {
+            'source_owner': 'field_player_avatar.c',
+            'input_object': 'src/field_player_avatar_tail.o',
+            'object_owner': 'field_player_avatar_tail.c',
+            'defines': {'FIELD_PLAYER_AVATAR_TAIL': 1},
+            'makefile_sha256': review.sha256((ROOT / 'Makefile').read_bytes()),
+        }
+        for key, value in [(None, None), ('defines', {}),
+                           ('input_object', 'src/field_player_avatar.o'),
                            ('source_owner', 'field_player_avatar_tail.c')]:
             broken = copy.deepcopy(contract)
-            broken['compile_variant'][key] = value
-            with self.subTest(key=key), self.assertRaises(ValueError):
+            broken['compile_variant'] = copy.deepcopy(retired)
+            if key is not None:
+                broken['compile_variant'][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'invalid_special_compile_variant'):
                 review.special_input_object(ROOT, broken)
         missing = copy.deepcopy(batch)
+        next(c for c in missing['special_contracts']
+             if c['entry'] == 'GetPlayerFacingDirection')['compile_variant'] = retired
         missing['sources'] = [s for s in missing['sources'] if s['path'] != 'Makefile' or s['selector'] != 'file']
         with self.assertRaisesRegex(ValueError, 'missing_special_compile_variant_source'):
             review._review_batch(ROOT, missing, {'LavaridgeTown'}, {})
@@ -175,17 +188,17 @@ class TownClosureTests(unittest.TestCase):
                     review._review_batch(ROOT, missing, {'DewfordTown'}, {})
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file(), 'requires native JP artifacts')
-    def test_alternate_special_owner_requires_actual_object_function_evidence(self):
+    def test_special_owner_requires_actual_object_function_evidence(self):
         with patch.object(audit, 'elf_object_functions', return_value=[]):
             result = review._review_batch(ROOT, self.batch('LavaridgeTown'), {'LavaridgeTown'}, {})
-        self.assertIn('native_special_variant_object_mismatch:GetPlayerFacingDirection', result['errors'])
+        self.assertIn('native_special_object_mismatch:GetPlayerFacingDirection', result['errors'])
         real = audit.elf_object_functions
         def wrong_offset(data):
             return [(name, section, offset + (name == 'GetPlayerFacingDirection'), size, section_size)
                     for name, section, offset, size, section_size in real(data)]
         with patch.object(audit, 'elf_object_functions', side_effect=wrong_offset):
             result = review._review_batch(ROOT, self.batch('LavaridgeTown'), {'LavaridgeTown'}, {})
-        self.assertIn('native_special_variant_object_mismatch:GetPlayerFacingDirection', result['errors'])
+        self.assertIn('native_special_object_mismatch:GetPlayerFacingDirection', result['errors'])
 
     def test_oldale_temp_gate_and_west_exit_state_are_not_dead_code(self):
         metadata = json.loads((ROOT / 'data/maps/OldaleTown/map.json').read_text())

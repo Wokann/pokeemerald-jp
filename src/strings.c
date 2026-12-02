@@ -4,8 +4,6 @@
 #include "item_menu.h"
 #include "constants/songs.h"
 
-#define STRINGS_FISHING_BITE __attribute__((section(".rodata.strings_fishing_bite"), aligned(1)))
-#define STRINGS_FISHING_MESSAGES __attribute__((section(".rodata.strings_fishing_messages"), aligned(1)))
 #define STRINGS_SAVING_STATUS __attribute__((section(".rodata.strings_saving_status"), aligned(1)))
 #define STRINGS_DECIMAL_POINT __attribute__((section(".rodata.strings_decimal_point"), aligned(1)))
 #define STRINGS_QUESTION_MARKS __attribute__((section(".rodata.strings_question_marks"), aligned(1)))
@@ -64,10 +62,6 @@
 #define STRINGS_EXPANDED_PLACEHOLDER_TEXT __attribute__((section(".rodata.strings_expanded_placeholder_text"), aligned(1), used))
 #define STRINGS_POKEMON_NAMES_TEXT __attribute__((section(".rodata.strings_pokemon_names_text"), aligned(1), used))
 
-STRINGS_FISHING_BITE const u8 gText_OhABite[] = _("ひいてる　ひいてる！！");
-STRINGS_FISHING_MESSAGES const u8 gText_PokemonOnHook[] = _("ポケモンを　つりあげた！{PAUSE_UNTIL_PRESS}");
-STRINGS_FISHING_MESSAGES const u8 gText_NotEvenANibble[] = _("つれないなあ···{PAUSE_UNTIL_PRESS}");
-STRINGS_FISHING_MESSAGES const u8 gText_ItGotAway[] = _("にげられて　しまった···{PAUSE_UNTIL_PRESS}");
 STRINGS_SAVING_STATUS const u8 gText_SavingPlayer[] = _("しゅじんこう");
 STRINGS_SAVING_STATUS const u8 gText_SavingBadges[] = _("もっているバッジ");
 STRINGS_SAVING_STATUS const u8 gText_SavingPokedex[] = _("ポケモンずかん");

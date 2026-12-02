@@ -1,7 +1,3 @@
-#define NUM_FORCED_MOVEMENTS 18
-#define NUM_ACRO_BIKE_COLLISIONS 5
-
-#ifndef FIELD_PLAYER_AVATAR_TAIL
 #include "global.h"
 #include "bike.h"
 #include "event_data.h"
@@ -17,30 +13,85 @@
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/songs.h"
+#include "main.h"
+#include "field_camera.h"
+#include "window.h"
+#include "menu.h"
+#include "metatile_behavior.h"
+#include "party_menu.h"
+#include "script.h"
+#include "sound.h"
+#include "sprite.h"
+#include "strings.h"
+#include "task.h"
+#include "tv.h"
+#include "wild_encounter.h"
+#include "constants/abilities.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/trainer_types.h"
 
-void DoPlayerAvatarTransition(void);
+#define NUM_FORCED_MOVEMENTS 18
+#define NUM_ACRO_BIKE_COLLISIONS 5
+#define tState             data[0]
+#define tBoulderObjId      data[1]
+#define tDirection         data[2]
+#define tStep              data[0]
+#define tFrameCounter      data[1]
+#define tNumDots           data[2]
+#define tDotsRequired      data[3]
+#define tRoundsPlayed      data[12]
+#define tMinRoundsRequired data[13]
+#define tPlayerGfxId       data[14]
+#define tFishingRod        data[15]
+#define FISHING_START_ROUND 3
+#define FISHING_GOT_BITE    6
+#define FISHING_ON_HOOK     9
+#define FISHING_NO_BITE     11
+#define FISHING_GOT_AWAY    12
+#define FISHING_SHOW_RESULT 13
+#define tSpinDelayTimer    data[1]
+#define tSpeed             data[2]
+#define tCurY              data[3]
+#define tDestY             data[4]
+#define tStartDir          data[5]
+#define tPriority          data[6]
+#define tSubpriority       data[7]
+#define tGroundTimer       data[8]
 
-// The separately compiled tail retains the existing JP linker names.
-void HideShowWarpArrow(struct ObjectEvent *objectEvent) asm("sub_0808BBE4");
-void MovePlayerNotOnBike(u8 direction, u16 heldKeys);
+static EWRAM_DATA u8 sSpinStartFacingDir = 0;
+EWRAM_DATA struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT] = {};
+EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {};
 
-// Shared C tables are emitted with the separately compiled JP tail.
-extern bool8 (*const sForcedMovementTestFuncs[18])(u8 metatileBehavior);
-extern bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void);
-
-// Global bindings preserve JP call sites across the main and tail objects.
+void MovementType_Player(struct Sprite *sprite);
 u8 ObjectEventCB2_NoMovement2(void);
+void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys);
 bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *playerObjEvent, u8 direction);
 void npc_clear_strange_bits(struct ObjectEvent *objEvent);
 void MovePlayerAvatarUsingKeypadInput(u8 direction, u16 newKeys, u16 heldKeys);
 void PlayerAllowForcedMovementIfMovingSameDirection(void);
 bool8 TryDoMetatileBehaviorForcedMovement(void);
 u8 GetForcedMovementByMetatileBehavior(void);
-bool8 CanStopSurfing(s16 x, s16 y, u8 direction);
-bool8 ShouldJumpLedge(s16 x, s16 y, u8 direction);
-void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, u8 *collision);
-u8 CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction, u8 metatileBehavior);
-bool8 TryPushBoulder(s16 x, s16 y, u8 direction) asm("sub_0808AB9C");
+bool8 ForcedMovement_None(void);
+bool8 DoForcedMovement(u8 direction, void (*moveFunc)(u8));
+bool8 DoForcedMovementInCurrentDirection(void (*moveFunc)(u8));
+bool8 ForcedMovement_Slip(void);
+bool8 ForcedMovement_WalkSouth(void);
+bool8 ForcedMovement_WalkNorth(void);
+bool8 ForcedMovement_WalkWest(void);
+bool8 ForcedMovement_WalkEast(void);
+bool8 ForcedMovement_PushedSouthByCurrent(void);
+bool8 ForcedMovement_PushedNorthByCurrent(void);
+bool8 ForcedMovement_PushedWestByCurrent(void);
+bool8 ForcedMovement_PushedEastByCurrent(void);
+bool8 ForcedMovement_Slide(u8 direction, void (*moveFunc)(u8));
+bool8 ForcedMovement_SlideSouth(void);
+bool8 ForcedMovement_SlideNorth(void);
+bool8 ForcedMovement_SlideWest(void);
+bool8 ForcedMovement_SlideEast(void);
+bool8 ForcedMovement_MatJump(void);
+bool8 ForcedMovement_MatSpin(void);
+bool8 ForcedMovement_MuddySlope(void);
 void MovePlayerNotOnBike(u8 direction, u16 heldKeys);
 u8 CheckMovementInputNotOnBike(u8 direction);
 void PlayerNotOnBikeNotMoving(u8 direction, u16 heldKeys);
@@ -49,12 +100,385 @@ void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys);
 u8 CheckForPlayerAvatarCollision(u8 direction);
 u8 CheckForPlayerAvatarStaticCollision(u8 direction);
 u8 CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction, u8 metatileBehavior);
+u8 CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction, u8 metatileBehavior);
+bool8 CanStopSurfing(s16 x, s16 y, u8 direction);
+bool8 ShouldJumpLedge(s16 x, s16 y, u8 direction);
+bool8 TryPushBoulder(s16 x, s16 y, u8 direction);
+void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, u8 *collision);
 bool8 IsPlayerCollidingWithFarawayIslandMew(u8 direction);
-bool8 PlayerIsAnimActive(void);
-bool8 PlayerCheckIfAnimFinishedOrInactive(void);
+void SetPlayerAvatarTransitionFlags(u16 transitionFlags);
+void DoPlayerAvatarTransition(void);
+void PlayerAvatarTransition_Dummy(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_Underwater(struct ObjectEvent *objEvent);
+void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent);
+void UpdatePlayerAvatarTransitionState(void);
 bool8 PlayerAnimIsMultiFrameStationary(void);
 bool8 PlayerAnimIsMultiFrameStationaryAndStateNotTurning(void);
-void UpdatePlayerAvatarTransitionState(void);
+bool8 PlayerCheckIfAnimFinishedOrInactive(void);
+bool8 PlayerIsAnimActive(void);
+void PlayerSetCopyableMovement(u8 movement);
+u8 PlayerGetCopyableMovement(void);
+void PlayerForceSetHeldMovement(u8 movementActionId);
+void PlayerSetAnimId(u8 movementActionId, u8 copyableMovement);
+void PlayerWalkNormal(u8 direction);
+void PlayerWalkFast(u8 direction);
+void PlayerRideWaterCurrent(u8 direction);
+void PlayerWalkFaster(u8 direction);
+void PlayerRun(u8 direction);
+void PlayerOnBikeCollide(u8 direction);
+void PlayerOnBikeCollideWithFarawayIslandMew(u8 direction);
+void PlayerNotOnBikeCollide(u8 direction);
+void PlayerNotOnBikeCollideWithFarawayIslandMew(u8 direction);
+void PlayerFaceDirection(u8 direction);
+void PlayerTurnInPlace(u8 direction);
+void PlayerJumpLedge(u8 direction);
+void PlayerFreeze(void);
+void PlayerIdleWheelie(u8 direction);
+void PlayerStartWheelie(u8 direction);
+void PlayerEndWheelie(u8 direction);
+void PlayerStandingHoppingWheelie(u8 direction);
+void PlayerMovingHoppingWheelie(u8 direction);
+void PlayerLedgeHoppingWheelie(u8 direction);
+void PlayerAcroTurnJump(u8 direction);
+void PlayerWheelieInPlace(u8 direction);
+void PlayerPopWheelieWhileMoving(u8 direction);
+void PlayerWheelieMove(u8 direction);
+void PlayerEndWheelieWhileMoving(u8 direction);
+void PlayCollisionSoundIfNotFacingWarp(u8 direction);
+void GetXYCoordsOneStepInFrontOfPlayer(s16 *x, s16 *y);
+void PlayerGetDestCoords(s16 *x, s16 *y);
+u8 player_get_pos_including_state_based_drift(s16 *x, s16 *y);
+u8 GetPlayerFacingDirection(void);
+u8 GetPlayerMovementDirection(void);
+u8 PlayerGetElevation(void);
+void MovePlayerToMapCoords(s16 x, s16 y);
+u8 TestPlayerAvatarFlags(u8 flag);
+u8 GetPlayerAvatarFlags(void);
+u8 GetPlayerAvatarSpriteId(void);
+void CancelPlayerForcedMovement(void);
+void StopPlayerAvatar(void);
+u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
+u8 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
+u8 GetFRLGAvatarGraphicsIdByGender(u8 gender);
+u8 GetRSAvatarGraphicsIdByGender(u8 gender);
+u8 GetPlayerAvatarGraphicsIdByStateId(u8 state);
+u8 unref_GetRivalAvatarGenderByGraphicsId(u8 gfxId);
+u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId);
+bool8 PartyHasMonWithSurf(void);
+bool8 IsPlayerSurfingNorth(void);
+bool8 IsPlayerFacingSurfableFishableWater(void);
+void ClearPlayerAvatarInfo(void);
+void SetPlayerAvatarStateMask(u8 flags);
+u8 GetPlayerAvatarStateTransitionByGraphicsId(u8 graphicsId, u8 gender);
+u8 GetPlayerAvatarGraphicsIdByCurrentState(void);
+void SetPlayerAvatarExtraStateTransition(u8 graphicsId, u8 transitionFlag);
+void InitPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender);
+void SetPlayerInvisibility(bool8 invisible);
+void SetPlayerAvatarFieldMove(void);
+void SetPlayerAvatarFishing(u8 direction);
+void PlayerUseAcroBikeOnBumpySlope(u8 direction);
+void SetPlayerAvatarWatering(u8 direction);
+void HideShowWarpArrow(struct ObjectEvent *objectEvent);
+void StartStrengthAnim(u8 objectEventId, u8 direction);
+void Task_PushBoulder(u8 taskId);
+bool8 PushBoulder_Start(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
+bool8 PushBoulder_Move(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
+bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
+void DoPlayerMatJump(void);
+void DoPlayerAvatarSecretBaseMatJump(u8 taskId);
+u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *task, struct ObjectEvent *objectEvent);
+void DoPlayerMatSpin(void);
+void PlayerAvatar_DoSecretBaseMatSpin(u8 taskId);
+bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent *objectEvent);
+bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent);
+bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent);
+bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent);
+void CreateStopSurfingTask(u8 direction);
+void Task_StopSurfingInit(u8 taskId);
+void Task_WaitStopSurfing(u8 taskId);
+void StartFishing(u8 rod);
+void Task_Fishing(u8 taskId);
+bool8 Fishing_Init(struct Task *task);
+bool8 Fishing_GetRodOut(struct Task *task);
+bool8 Fishing_WaitBeforeDots(struct Task *task);
+bool8 Fishing_InitDots(struct Task *task);
+bool8 Fishing_ShowDots(struct Task *task);
+bool8 Fishing_CheckForBite(struct Task *task);
+bool8 Fishing_GotBite(struct Task *task);
+bool8 Fishing_WaitForA(struct Task *task);
+bool8 Fishing_CheckMoreDots(struct Task *task);
+bool8 Fishing_MonOnHook(struct Task *task);
+bool8 Fishing_StartEncounter(struct Task *task);
+bool8 Fishing_NotEvenNibble(struct Task *task);
+bool8 Fishing_GotAway(struct Task *task);
+bool8 Fishing_NoMon(struct Task *task);
+bool8 Fishing_PutRodAway(struct Task *task);
+bool8 Fishing_EndNoMon(struct Task *task);
+void AlignFishingAnimationFrames(void);
+void SetSpinStartFacingDir(u8 direction);
+u8 GetSpinStartFacingDir(void);
+void Task_DoPlayerSpinExit(u8 taskId);
+void DoPlayerSpinEntrance(void);
+bool32 IsPlayerSpinEntranceActive(void);
+void DoPlayerSpinExit(void);
+bool32 IsPlayerSpinExitActive(void);
+void Task_DoPlayerSpinEntrance(u8 taskId);
+u8 TrySpinPlayerForWarp(struct ObjectEvent *object, s16 *delayTimer);
+u8 GetEventObjectIdByXY(s16 x, s16 y);
+void SetSurfBlob_BobState(u8 spriteId, u8 state);
+u8 StartUnderwaterSurfBlobBobbing(u8 spriteId);
+u8 sub_08092CF8(u32 direction); // JP: GetWalkNormalMovementAction
+u8 sub_08092D24(u32 direction); // JP: GetWalkFastMovementAction
+u8 sub_08092D50(u32 direction); // JP: GetRideWaterCurrentMovementAction
+u8 sub_08092D7C(u32 direction); // JP: GetWalkFasterMovementAction
+u8 sub_08092DD4(u32 direction); // JP: GetPlayerRunMovementAction
+u8 sub_08092F08(u32 direction); // JP: GetWalkInPlaceNormalMovementAction
+u8 sub_08092EDC(u32 direction); // JP: GetWalkInPlaceSlowMovementAction
+u8 GetFaceDirectionMovementAction(u32 direction); // JP: GetFaceDirectionMovementAction
+u8 sub_08092F34(u32 direction); // JP: GetWalkInPlaceFastMovementAction
+u8 sub_08092E00(u32 direction); // JP: GetJump2MovementAction
+bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void);
+void ObjectEventForceSetHeldMovement(struct ObjectEvent *objectEvent, u8 movementActionId);
+u8 sub_08092FB8(u32 direction); // JP: GetAcroWheelieFaceDirectionMovementAction
+u8 sub_08092FE4(u32 direction); // JP: GetAcroPopWheelieFaceDirectionMovementAction
+u8 sub_0809303C(u32 direction); // JP: GetAcroWheelieHopFaceDirectionMovementAction
+u8 sub_08093094(u32 direction); // JP: GetAcroWheelieJumpDirectionMovementAction
+u8 sub_08092E58(u32 direction); // JP: GetJumpInPlaceTurnAroundMovementAction
+u8 sub_080930C0(u32 direction); // JP: GetAcroWheelieInPlaceDirectionMovementAction
+u8 sub_080930EC(u32 direction); // JP: GetAcroPopWheelieMoveDirectionMovementAction
+u8 sub_08093118(u32 direction); // JP: GetAcroWheelieMoveDirectionMovementAction
+u8 sub_08093144(u32 direction); // JP: GetAcroEndWheelieMoveDirectionMovementAction
+u8 EventObjectExecSingleMovementAction(u32 direction);
+u8 GetAcroEndWheelieFaceDirectionMovementAction(u32 direction);
+void MoveEventObjectToMapCoords(struct ObjectEvent *, s16, s16);
+void SetObjectEventDirection(struct ObjectEvent *, u8);
+u8 GetEventObjectIdByXY(s16, s16);
+u8 SpawnSpecialEventObject(struct ObjectEventTemplate *);
+void ObjectEventTurn(struct ObjectEvent *, u8);
+u8 GetFishingDirectionAnimNumJP(u32) asm("GetWalkInPlaceNormalMovementAction");
+u8 GetAcroWheelieDirectionAnimNumJP(u32) asm("GetSlideMovementAction");
+u8 GetFaceDirectionAnimNumJP(u32) asm("GetJumpInPlaceMovementAction");
+u8 GetFishingBiteDirectionAnimNumJP(u32) asm("GetWalkNormalMovementAction");
+u8 GetFishingNoCatchDirectionAnimNumJP(u32) asm("GetWalkInPlaceSlowMovementAction");
+u8 GetWalkInPlaceNormalMovementActionJP(u32) asm("sub_08092F08");
+u8 GetWalkSlowMovementActionJP(u32) asm("sub_08092CCC");
+u8 GetJumpInPlaceMovementActionJP(u32) asm("sub_08092E2C");
+u8 GetJumpSpecialMovementActionJP(u32) asm("sub_08092EB0");
+void CameraObjectFreezeJP(void) asm("CameraObjectReset2");
+void LoadMessageBoxAndFrameGfxJP(u8, bool8) asm("sub_08197650");
+void RecordFishingAttemptForTVJP(bool8) asm("sub_080EE470");
+
+bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
+{
+    MetatileBehavior_IsTrickHouseSlipperyFloor,
+    MetatileBehavior_IsIce,
+    MetatileBehavior_IsWalkSouth,
+    MetatileBehavior_IsWalkNorth,
+    MetatileBehavior_IsWalkWest,
+    MetatileBehavior_IsWalkEast,
+    MetatileBehavior_IsSouthwardCurrent,
+    MetatileBehavior_IsNorthwardCurrent,
+    MetatileBehavior_IsWestwardCurrent,
+    MetatileBehavior_IsEastwardCurrent,
+    MetatileBehavior_IsSlideSouth,
+    MetatileBehavior_IsSlideNorth,
+    MetatileBehavior_IsSlideWest,
+    MetatileBehavior_IsSlideEast,
+    MetatileBehavior_IsWaterfall,
+    MetatileBehavior_IsSecretBaseJumpMat,
+    MetatileBehavior_IsSecretBaseSpinMat,
+    MetatileBehavior_IsMuddySlope,
+};
+
+bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
+{
+    ForcedMovement_None,
+    ForcedMovement_Slip,
+    ForcedMovement_Slip,
+    ForcedMovement_WalkSouth,
+    ForcedMovement_WalkNorth,
+    ForcedMovement_WalkWest,
+    ForcedMovement_WalkEast,
+    ForcedMovement_PushedSouthByCurrent,
+    ForcedMovement_PushedNorthByCurrent,
+    ForcedMovement_PushedWestByCurrent,
+    ForcedMovement_PushedEastByCurrent,
+    ForcedMovement_SlideSouth,
+    ForcedMovement_SlideNorth,
+    ForcedMovement_SlideWest,
+    ForcedMovement_SlideEast,
+    ForcedMovement_PushedSouthByCurrent,
+    ForcedMovement_MatJump,
+    ForcedMovement_MatSpin,
+    ForcedMovement_MuddySlope,
+};
+
+void (*const sPlayerNotOnBikeFuncs[])(u8, u16) =
+{
+    [NOT_MOVING]     = PlayerNotOnBikeNotMoving,
+    [TURN_DIRECTION] = PlayerNotOnBikeTurningInPlace,
+    [MOVING]         = PlayerNotOnBikeMoving,
+};
+
+bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
+{
+    MetatileBehavior_IsBumpySlope,
+    MetatileBehavior_IsIsolatedVerticalRail,
+    MetatileBehavior_IsIsolatedHorizontalRail,
+    MetatileBehavior_IsVerticalRail,
+    MetatileBehavior_IsHorizontalRail,
+};
+
+const u8 sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISIONS] = {
+    COLLISION_WHEELIE_HOP,
+    COLLISION_ISOLATED_VERTICAL_RAIL,
+    COLLISION_ISOLATED_HORIZONTAL_RAIL,
+    COLLISION_VERTICAL_RAIL,
+    COLLISION_HORIZONTAL_RAIL,
+};
+
+void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
+{
+    [PLAYER_AVATAR_STATE_NORMAL]     = PlayerAvatarTransition_Normal,
+    [PLAYER_AVATAR_STATE_MACH_BIKE]  = PlayerAvatarTransition_MachBike,
+    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = PlayerAvatarTransition_AcroBike,
+    [PLAYER_AVATAR_STATE_SURFING]    = PlayerAvatarTransition_Surfing,
+    [PLAYER_AVATAR_STATE_UNDERWATER] = PlayerAvatarTransition_Underwater,
+    [PLAYER_AVATAR_STATE_FIELD_MOVE] = PlayerAvatarTransition_ReturnToField,
+    [PLAYER_AVATAR_STATE_FISHING]    = PlayerAvatarTransition_Dummy,
+    [PLAYER_AVATAR_STATE_WATERING]   = PlayerAvatarTransition_Dummy,
+};
+
+bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
+{
+    [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
+    [DIR_NORTH - 1] = MetatileBehavior_IsNorthArrowWarp,
+    [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
+    [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
+};
+
+const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
+{
+    [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL},
+    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE},
+    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE},
+    [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING,    OBJ_EVENT_GFX_RIVAL_MAY_SURFING},
+    [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER,       OBJ_EVENT_GFX_MAY_UNDERWATER},
+    [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE},
+    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,          OBJ_EVENT_GFX_MAY_FISHING},
+    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,         OBJ_EVENT_GFX_MAY_WATERING}
+};
+
+const u8 sPlayerAvatarGfxIds[][GENDER_COUNT] =
+{
+    [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_BRENDAN_NORMAL,     OBJ_EVENT_GFX_MAY_NORMAL},
+    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_MAY_MACH_BIKE},
+    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,  OBJ_EVENT_GFX_MAY_ACRO_BIKE},
+    [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_BRENDAN_SURFING,    OBJ_EVENT_GFX_MAY_SURFING},
+    [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER, OBJ_EVENT_GFX_MAY_UNDERWATER},
+    [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_MAY_FIELD_MOVE},
+    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,    OBJ_EVENT_GFX_MAY_FISHING},
+    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,   OBJ_EVENT_GFX_MAY_WATERING},
+};
+
+const u8 sFRLGAvatarGfxIds[GENDER_COUNT] =
+{
+    [MALE]   = OBJ_EVENT_GFX_RED,
+    [FEMALE] = OBJ_EVENT_GFX_LEAF
+};
+
+const u8 sRSAvatarGfxIds[GENDER_COUNT] =
+{
+    [MALE]   = OBJ_EVENT_GFX_LINK_RS_BRENDAN,
+    [FEMALE] = OBJ_EVENT_GFX_LINK_RS_MAY
+};
+
+const u8 sPlayerAvatarGfxToStateFlag[GENDER_COUNT][5][2] =
+{
+    [MALE] =
+    {
+        {OBJ_EVENT_GFX_BRENDAN_NORMAL,     PLAYER_AVATAR_FLAG_ON_FOOT},
+        {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,  PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {OBJ_EVENT_GFX_BRENDAN_SURFING,    PLAYER_AVATAR_FLAG_SURFING},
+        {OBJ_EVENT_GFX_BRENDAN_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
+    },
+    [FEMALE] =
+    {
+        {OBJ_EVENT_GFX_MAY_NORMAL,         PLAYER_AVATAR_FLAG_ON_FOOT},
+        {OBJ_EVENT_GFX_MAY_MACH_BIKE,      PLAYER_AVATAR_FLAG_MACH_BIKE},
+        {OBJ_EVENT_GFX_MAY_ACRO_BIKE,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
+        {OBJ_EVENT_GFX_MAY_SURFING,        PLAYER_AVATAR_FLAG_SURFING},
+        {OBJ_EVENT_GFX_MAY_UNDERWATER,     PLAYER_AVATAR_FLAG_UNDERWATER},
+    }
+};
+
+bool8 (*const sArrowWarpMetatileBehaviorChecks2[])(u8) =  //Duplicate of sArrowWarpMetatileBehaviorChecks
+{
+    [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
+    [DIR_NORTH - 1] = MetatileBehavior_IsNorthArrowWarp,
+    [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
+    [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
+};
+
+bool8 (*const sPushBoulderFuncs[])(struct Task *, struct ObjectEvent *, struct ObjectEvent *) =
+{
+    PushBoulder_Start,
+    PushBoulder_Move,
+    PushBoulder_End,
+};
+
+bool8 (*const sPlayerAvatarSecretBaseMatJump[])(struct Task *, struct ObjectEvent *) =
+{
+    PlayerAvatar_DoSecretBaseMatJump,
+};
+
+bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct ObjectEvent *) =
+{
+    PlayerAvatar_SecretBaseMatSpinStep0,
+    PlayerAvatar_SecretBaseMatSpinStep1,
+    PlayerAvatar_SecretBaseMatSpinStep2,
+    PlayerAvatar_SecretBaseMatSpinStep3,
+};
+
+const u8 sSecretBaseMatSpinDirections[] = {DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
+
+const u8 sSecretBaseMatSpinActions[] =
+{
+    MOVEMENT_ACTION_DELAY_1,
+    MOVEMENT_ACTION_DELAY_1,
+    MOVEMENT_ACTION_DELAY_2,
+    MOVEMENT_ACTION_DELAY_4,
+    MOVEMENT_ACTION_DELAY_8,
+};
+
+bool8 (*const sFishingStateFuncs[])(struct Task *) =
+{
+    Fishing_Init,
+    Fishing_GetRodOut,
+    Fishing_WaitBeforeDots,
+    Fishing_InitDots,
+    Fishing_ShowDots,
+    Fishing_CheckForBite,
+    Fishing_GotBite,
+    Fishing_WaitForA,
+    Fishing_CheckMoreDots,
+    Fishing_MonOnHook,
+    Fishing_StartEncounter,
+    Fishing_NotEvenNibble,
+    Fishing_GotAway,
+    Fishing_NoMon,
+    Fishing_PutRodAway,
+    Fishing_EndNoMon,
+};
+
+const s16 sFishingMinRounds1[] = {1, 1, 1};
+
+const s16 sFishingMinRounds2[] = {1, 3, 6};
 
 void MovementType_Player(struct Sprite *sprite)
 {
@@ -162,16 +586,6 @@ u8 GetForcedMovementByMetatileBehavior(void)
     }
     return 0;
 }
-
-// JP: forced-movement handlers (batch 2). JP names for the mat jump/spin
-// handlers (0xBB/0xBC) and JP movement helpers PlayerWalkNormal/2.
-u8 CheckForPlayerAvatarCollision(u8 direction);
-void PlayerJumpLedge(u8 direction);
-void PlayerWalkNormal(u8 direction);
-void PlayerWalkFast(u8 direction);
-void PlayerRideWaterCurrent(u8 direction);
-void DoPlayerMatJump(void);
-void DoPlayerMatSpin(void);
 
 bool8 ForcedMovement_None(void)
 {
@@ -323,24 +737,6 @@ bool8 ForcedMovement_MuddySlope(void)
     }
     return FALSE;
 }
-
-// JP: movement input + collision handling (batch 3)
-void PlayerFaceDirection(u8 direction);
-void PlayerTurnInPlace(u8 direction);
-void PlayerRun(u8 direction);
-u8 GetPlayerMovementDirection(void);
-u8 GetPlayerFacingDirection(void);
-void PlayerNotOnBikeCollide(u8 direction);
-void PlayerNotOnBikeCollideWithFarawayIslandMew(u8 direction);
-void StartStrengthAnim(u8 objectEventId, u8 direction);
-void CreateStopSurfingTask(u8 direction);
-u8 GetEventObjectIdByXY(s16 x, s16 y);
-
-// JP ROM tables: sPlayerNotOnBikeFuncs @ 0x0846F8B0,
-// sAcroBikeTrickMetatiles @ 0x0846F8BC, sAcroBikeTrickCollisionTypes @ 0x0846F8D0
-extern void (*const sPlayerNotOnBikeFuncs[3])(u8 direction, u16 heldKeys);
-extern bool8 (*const sAcroBikeTrickMetatiles[5])(u8 metatileBehavior);
-extern const u8 sAcroBikeTrickCollisionTypes[5];
 
 void MovePlayerNotOnBike(u8 direction, u16 heldKeys)
 {
@@ -496,6 +892,28 @@ bool8 ShouldJumpLedge(s16 x, s16 y, u8 direction)
         return FALSE;
 }
 
+bool8 TryPushBoulder(s16 x, s16 y, u8 direction)
+{
+    if (FlagGet(FLAG_SYS_USE_STRENGTH))
+    {
+        u8 objectEventId = GetEventObjectIdByXY(x, y);
+
+        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER)
+        {
+            x = gObjectEvents[objectEventId].currentCoords.x;
+            y = gObjectEvents[objectEventId].currentCoords.y;
+            MoveCoords(direction, &x, &y);
+            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
+             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+            {
+                StartStrengthAnim(objectEventId, direction);
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
 void CheckAcroBikeCollision(s16 x, s16 y, u8 metatileBehavior, u8 *collision)
 {
     u8 i;
@@ -543,15 +961,6 @@ bool8 IsPlayerCollidingWithFarawayIslandMew(u8 direction)
     }
     return FALSE;
 }
-
-// JP: avatar state transitions (batch 4)
-u8 GetPlayerAvatarGraphicsIdByStateId(u8 state);
-void SetPlayerAvatarStateMask(u8 flags);
-void SetSurfBlob_BobState(u8 spriteId, u8 state);
-u8 StartUnderwaterSurfBlobBobbing(u8 spriteId);
-
-// JP ROM table: sPlayerAvatarTransitionFuncs @ 0x0846F8D8
-extern void (*const sPlayerAvatarTransitionFuncs[8])(struct ObjectEvent *objEvent); // JP table has 8 entries
 
 void SetPlayerAvatarTransitionFlags(u16 transitionFlags)
 {
@@ -682,23 +1091,6 @@ bool8 PlayerIsAnimActive(void)
     return ObjectEventCheckHeldMovementStatus(&gObjectEvents[gPlayerAvatar.objectEventId]); // JP: swapped
 }
 
-// JP: movement animation helpers (batch 5). JP names for the speed helpers;
-// US names aliased in ld_script_jp.txt.
-u8 sub_08092CF8(u32 direction); // JP: GetWalkNormalMovementAction
-u8 sub_08092D24(u32 direction); // JP: GetWalkFastMovementAction
-u8 sub_08092D50(u32 direction); // JP: GetRideWaterCurrentMovementAction
-u8 sub_08092D7C(u32 direction); // JP: GetWalkFasterMovementAction
-u8 sub_08092DD4(u32 direction); // JP: GetPlayerRunMovementAction
-u8 sub_08092F08(u32 direction); // JP: GetWalkInPlaceNormalMovementAction
-u8 sub_08092EDC(u32 direction); // JP: GetWalkInPlaceSlowMovementAction
-u8 GetFaceDirectionMovementAction(u32 direction); // JP: GetFaceDirectionMovementAction
-u8 sub_08092F34(u32 direction); // JP: GetWalkInPlaceFastMovementAction
-u8 sub_08092E00(u32 direction); // JP: GetJump2MovementAction
-bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void);
-void ObjectEventForceSetHeldMovement(struct ObjectEvent *objectEvent, u8 movementActionId);
-void PlayCollisionSoundIfNotFacingWarp(u8 direction);
-void PlayerSetCopyableMovement(u8 movement);
-
 void PlayerSetCopyableMovement(u8 movement)
 {
     gObjectEvents[gPlayerAvatar.objectEventId].playerCopyableMovement = movement;
@@ -795,22 +1187,6 @@ void PlayerFreeze(void) // JP: US PlayerFreeze
     }
 }
 
-// JP: acro bike wheelie helpers + coord getters (batch 6)
-u8 sub_08092FB8(u32 direction); // JP: GetAcroWheelieFaceDirectionMovementAction
-u8 sub_08092FE4(u32 direction); // JP: GetAcroPopWheelieFaceDirectionMovementAction
-u8 sub_0809303C(u32 direction); // JP: GetAcroWheelieHopFaceDirectionMovementAction
-u8 sub_08093094(u32 direction); // JP: GetAcroWheelieJumpDirectionMovementAction
-u8 sub_08092E58(u32 direction); // JP: GetJumpInPlaceTurnAroundMovementAction
-u8 sub_080930C0(u32 direction); // JP: GetAcroWheelieInPlaceDirectionMovementAction
-u8 sub_080930EC(u32 direction); // JP: GetAcroPopWheelieMoveDirectionMovementAction
-u8 sub_08093118(u32 direction); // JP: GetAcroWheelieMoveDirectionMovementAction
-u8 sub_08093144(u32 direction); // JP: GetAcroEndWheelieMoveDirectionMovementAction
-u8 EventObjectExecSingleMovementAction(u32 direction);
-u8 GetAcroEndWheelieFaceDirectionMovementAction(u32 direction);
-
-// JP ROM table: sArrowWarpMetatileBehaviorChecks @ 0x0846F8F8
-extern bool8 (*const sArrowWarpMetatileBehaviorChecks[4])(u8 metatileBehavior);
-
 void PlayerIdleWheelie(u8 direction)
 {
     PlayerSetAnimId(sub_08092FB8(direction), COPY_MOVE_FACE);
@@ -901,207 +1277,8 @@ void PlayerGetDestCoords(s16 *x, s16 *y)
     *x = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x;
     *y = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y;
 }
-#else
-#include "global.h"
-#include "main.h"
-#include "bike.h"
-#include "event_data.h"
-#include "event_object_movement.h"
-#include "field_camera.h"
-#include "field_effect.h"
-#include "field_effect_helpers.h"
-#include "field_player_avatar.h"
-#include "fieldmap.h"
-#include "window.h"
-#include "menu.h"
-#include "metatile_behavior.h"
-#include "overworld.h"
-#include "party_menu.h"
-#include "random.h"
-#include "rotating_gate.h"
-#include "script.h"
-#include "sound.h"
-#include "sprite.h"
-#include "strings.h"
-#include "task.h"
-#include "tv.h"
-#include "wild_encounter.h"
-#include "constants/abilities.h"
-#include "constants/event_objects.h"
-#include "constants/event_object_movement.h"
-#include "constants/field_effects.h"
-#include "constants/items.h"
-#include "constants/moves.h"
-#include "constants/songs.h"
-#include "constants/trainer_types.h"
 
-// The tail is compiled separately to preserve the JP contiguous text layout.
-// Shared state and tables remain at their existing JP RAM/ROM owners.
-extern u8 sSpinStartFacingDir;
-extern const u8 sRivalAvatarGfxIds[8][2];
-extern const u8 sPlayerAvatarGfxIds[8][2];
-extern const u8 sFRLGAvatarGfxIds[2];
-extern const u8 sRSAvatarGfxIds[2];
-extern const u8 sPlayerAvatarGfxToStateFlag[2][5][2];
-extern bool8 (*const sArrowWarpMetatileBehaviorChecks2[4])(u8);
-extern bool8 (*const sPushBoulderFuncs[3])(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
-extern u8 (*const sPlayerAvatarSecretBaseMatJump[1])(struct Task *, struct ObjectEvent *);
-extern bool8 (*const sPlayerAvatarSecretBaseMatSpin[4])(struct Task *, struct ObjectEvent *);
-extern const u8 sSecretBaseMatSpinDirections[4];
-extern const u8 sSecretBaseMatSpinActions[5];
-extern bool8 (*const sFishingStateFuncs[16])(struct Task *);
-extern const s16 sFishingMinRounds1[3], sFishingMinRounds2[3];
-extern const s16 sFishingReelTimeouts[3], sFishingMoreDotsChance[3][2];
-extern const u8 sSpinDirections[5];
-bool8 ForcedMovement_None(void);
-void DoPlayerAvatarTransition(void);
-void npc_clear_strange_bits(struct ObjectEvent *);
-void MoveEventObjectToMapCoords(struct ObjectEvent *, s16, s16);
-void SetObjectEventDirection(struct ObjectEvent *, u8);
-u8 GetEventObjectIdByXY(s16, s16);
-u8 SpawnSpecialEventObject(struct ObjectEventTemplate *);
-void ObjectEventTurn(struct ObjectEvent *, u8);
-// JP animation lookup call targets differ from the current US helper labels.
-u8 GetFishingDirectionAnimNumJP(u32) asm("GetWalkInPlaceNormalMovementAction");
-u8 GetAcroWheelieDirectionAnimNumJP(u32) asm("GetSlideMovementAction");
-u8 GetFaceDirectionAnimNumJP(u32) asm("GetJumpInPlaceMovementAction");
-u8 GetFishingBiteDirectionAnimNumJP(u32) asm("GetWalkNormalMovementAction");
-u8 GetFishingNoCatchDirectionAnimNumJP(u32) asm("GetWalkInPlaceSlowMovementAction");
-u8 GetWalkInPlaceNormalMovementActionJP(u32) asm("sub_08092F08");
-u8 GetWalkSlowMovementActionJP(u32) asm("sub_08092CCC");
-u8 GetJumpInPlaceMovementActionJP(u32) asm("sub_08092E2C");
-u8 GetJumpSpecialMovementActionJP(u32) asm("sub_08092EB0");
-void CameraObjectFreezeJP(void) asm("CameraObjectReset2");
-void LoadMessageBoxAndFrameGfxJP(u8, bool8) asm("sub_08197650");
-void RecordFishingAttemptForTVJP(bool8) asm("sub_080EE470");
-
-#define tState             data[0]
-#define tBoulderObjId      data[1]
-#define tDirection         data[2]
-#define tStep              data[0]
-#define tFrameCounter      data[1]
-#define tNumDots           data[2]
-#define tDotsRequired      data[3]
-#define tRoundsPlayed      data[12]
-#define tMinRoundsRequired data[13]
-#define tPlayerGfxId       data[14]
-#define tFishingRod        data[15]
-#define FISHING_START_ROUND 3
-#define FISHING_GOT_BITE    6
-#define FISHING_ON_HOOK     9
-#define FISHING_NO_BITE     11
-#define FISHING_GOT_AWAY    12
-#define FISHING_SHOW_RESULT 13
-#define tSpinDelayTimer    data[1]
-#define tSpeed             data[2]
-#define tCurY              data[3]
-#define tDestY             data[4]
-#define tStartDir          data[5]
-#define tPriority          data[6]
-#define tSubpriority       data[7]
-#define tGroundTimer       data[8]
-
-bool8 TryPushBoulder(s16 x, s16 y, u8 direction) asm("sub_0808AB9C");
-u8 player_get_pos_including_state_based_drift(s16 *x, s16 *y);
-u8 GetPlayerFacingDirection(void);
-u8 GetPlayerMovementDirection(void);
-u8 PlayerGetElevation(void);
-void MovePlayerToMapCoords(s16 x, s16 y) asm("sub_0808B5F4");
-u8 TestPlayerAvatarFlags(u8 flag);
-u8 GetPlayerAvatarFlags(void) asm("sub_0808B634");
-u8 GetPlayerAvatarSpriteId(void);
-void StopPlayerAvatar(void);
-u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
-u8 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
-u8 GetFRLGAvatarGraphicsIdByGender(u8 gender);
-u8 GetRSAvatarGraphicsIdByGender(u8 gender);
-u8 GetPlayerAvatarGraphicsIdByStateId(u8 state);
-u8 unref_GetRivalAvatarGenderByGraphicsId(u8 gfxId);
-u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId);
-bool8 PartyHasMonWithSurf(void);
-bool8 IsPlayerSurfingNorth(void);
-bool8 IsPlayerFacingSurfableFishableWater(void);
-void ClearPlayerAvatarInfo(void);
-void SetPlayerAvatarStateMask(u8 flags);
-u8 GetPlayerAvatarStateTransitionByGraphicsId(u8 graphicsId, u8 gender);
-u8 GetPlayerAvatarGraphicsIdByCurrentState(void);
-void SetPlayerAvatarExtraStateTransition(u8 graphicsId, u8 transitionFlag);
-void InitPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender);
-void SetPlayerInvisibility(bool8 invisible);
-void SetPlayerAvatarFieldMove(void);
-void SetPlayerAvatarFishing(u8 direction) asm("sub_0808BAC0");
-void PlayerUseAcroBikeOnBumpySlope(u8 direction);
-void SetPlayerAvatarWatering(u8 direction) asm("sub_0808BB8C");
-void HideShowWarpArrow(struct ObjectEvent *objectEvent) asm("sub_0808BBE4");
-void StartStrengthAnim(u8 objectEventId, u8 direction);
-void Task_PushBoulder(u8 taskId);
-bool8 PushBoulder_Start(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-bool8 PushBoulder_Move(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-void DoPlayerMatJump(void);
-void DoPlayerAvatarSecretBaseMatJump(u8 taskId);
-u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *task, struct ObjectEvent *objectEvent);
-void DoPlayerMatSpin(void);
-void PlayerAvatar_DoSecretBaseMatSpin(u8 taskId);
-bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent);
-void CreateStopSurfingTask(u8 direction);
-void Task_StopSurfingInit(u8 taskId) asm("taskFF_0805D1D4");
-void Task_WaitStopSurfing(u8 taskId) asm("sub_0808C178");
-void StartFishing(u8 rod);
-void Task_Fishing(u8 taskId);
-bool8 Fishing_Init(struct Task *task);
-bool8 Fishing_GetRodOut(struct Task *task);
-bool8 Fishing_WaitBeforeDots(struct Task *task);
-bool8 Fishing_InitDots(struct Task *task);
-bool8 Fishing_ShowDots(struct Task *task);
-bool8 Fishing_CheckForBite(struct Task *task);
-bool8 Fishing_GotBite(struct Task *task);
-bool8 Fishing_WaitForA(struct Task *task);
-bool8 Fishing_CheckMoreDots(struct Task *task);
-bool8 Fishing_MonOnHook(struct Task *task);
-bool8 Fishing_StartEncounter(struct Task *task);
-bool8 Fishing_NotEvenNibble(struct Task *task);
-bool8 Fishing_GotAway(struct Task *task);
-bool8 Fishing_NoMon(struct Task *task);
-bool8 Fishing_PutRodAway(struct Task *task);
-bool8 Fishing_EndNoMon(struct Task *task);
-void AlignFishingAnimationFrames(void);
-void SetSpinStartFacingDir(u8 direction) asm("sub_0808C9E4");
-u8 GetSpinStartFacingDir(void) asm("sub_0808C9F0");
-void Task_DoPlayerSpinExit(u8 taskId);
-void DoPlayerSpinEntrance(void);
-bool32 IsPlayerSpinEntranceActive(void);
-void DoPlayerSpinExit(void);
-bool32 IsPlayerSpinExitActive(void);
-void Task_DoPlayerSpinEntrance(u8 taskId);
-u8 TrySpinPlayerForWarp(struct ObjectEvent *object, s16 *delayTimer) asm("sub_0808CCFC");
-
-__attribute__((section(".text.sub_0808AB9C"))) bool8 TryPushBoulder(s16 x, s16 y, u8 direction)
-{
-    if (FlagGet(FLAG_SYS_USE_STRENGTH))
-    {
-        u8 objectEventId = GetEventObjectIdByXY(x, y);
-
-        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER)
-        {
-            x = gObjectEvents[objectEventId].currentCoords.x;
-            y = gObjectEvents[objectEventId].currentCoords.y;
-            MoveCoords(direction, &x, &y);
-            if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
-             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
-            {
-                StartStrengthAnim(objectEventId, direction);
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
-}
-
-__attribute__((section(".text.player_get_pos_including_state_based_drift"))) u8 player_get_pos_including_state_based_drift(s16 *x, s16 *y)
+u8 player_get_pos_including_state_based_drift(s16 *x, s16 *y)
 {
     struct ObjectEvent *object = &gObjectEvents[gPlayerAvatar.objectEventId];
 
@@ -1743,6 +1920,23 @@ bool8 Fishing_ShowDots(struct Task *task)
     }
 }
 
+
+
+const u8 gText_OhABite[] = _("ひいてる　ひいてる！！");
+
+const s16 sFishingReelTimeouts[] = {36, 33, 30};
+
+const s16 sFishingMoreDotsChance[][2] =
+{
+    {0, 0},
+    {40, 10},
+    {70, 30},
+};
+
+const u8 gText_PokemonOnHook[] = _("ポケモンを　つりあげた！{PAUSE_UNTIL_PRESS}");
+const u8 gText_NotEvenANibble[] = _("つれないなあ···{PAUSE_UNTIL_PRESS}");
+const u8 gText_ItGotAway[] = _("にげられて　しまった···{PAUSE_UNTIL_PRESS}");
+
 bool8 Fishing_CheckForBite(struct Task *task)
 {
     bool8 bite;
@@ -1972,6 +2166,8 @@ void AlignFishingAnimationFrames(void)
         SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, TRUE, playerSprite->y2);
 }
 
+const u8 sSpinDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
+
 void SetSpinStartFacingDir(u8 direction)
 {
     sSpinStartFacingDir = direction;
@@ -2123,286 +2319,3 @@ u8 TrySpinPlayerForWarp(struct ObjectEvent *object, s16 *delayTimer)
     *delayTimer = 0;
     return sSpinDirections[object->facingDirection];
 }
-
-// Emit shared data after the code so table initializers do not change codegen.
-// Shared by the JP main and tail code objects; keep native data order.
-#define PLAYER_AVATAR_TABLES __attribute__((section(".rodata.field_player_avatar_tables"), aligned(1)))
-#define PLAYER_AVATAR_POINTERS __attribute__((section(".rodata.field_player_avatar_tables"), aligned(4)))
-#define PLAYER_AVATAR_FISHING __attribute__((section(".rodata.field_player_avatar_fishing"), aligned(2)))
-#define PLAYER_AVATAR_SPIN __attribute__((section(".rodata.field_player_avatar_spin_directions"), aligned(1)))
-
-bool8 ForcedMovement_None(void);
-bool8 ForcedMovement_Slip(void);
-bool8 ForcedMovement_WalkSouth(void);
-bool8 ForcedMovement_WalkNorth(void);
-bool8 ForcedMovement_WalkWest(void);
-bool8 ForcedMovement_WalkEast(void);
-bool8 ForcedMovement_PushedSouthByCurrent(void);
-bool8 ForcedMovement_PushedNorthByCurrent(void);
-bool8 ForcedMovement_PushedWestByCurrent(void);
-bool8 ForcedMovement_PushedEastByCurrent(void);
-bool8 ForcedMovement_SlideSouth(void);
-bool8 ForcedMovement_SlideNorth(void);
-bool8 ForcedMovement_SlideWest(void);
-bool8 ForcedMovement_SlideEast(void);
-bool8 ForcedMovement_MatJump(void);
-bool8 ForcedMovement_MatSpin(void);
-bool8 ForcedMovement_MuddySlope(void);
-void PlayerNotOnBikeNotMoving(u8 direction, u16 heldKeys);
-void PlayerNotOnBikeTurningInPlace(u8 direction, u16 heldKeys);
-void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys);
-void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_Surfing(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_Underwater(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent);
-void PlayerAvatarTransition_Dummy(struct ObjectEvent *objEvent);
-bool8 PushBoulder_Start(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-bool8 PushBoulder_Move(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, struct ObjectEvent *boulder);
-u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent);
-bool8 Fishing_Init(struct Task *task);
-bool8 Fishing_GetRodOut(struct Task *task);
-bool8 Fishing_WaitBeforeDots(struct Task *task);
-bool8 Fishing_InitDots(struct Task *task);
-bool8 Fishing_ShowDots(struct Task *task);
-bool8 Fishing_CheckForBite(struct Task *task);
-bool8 Fishing_GotBite(struct Task *task);
-bool8 Fishing_WaitForA(struct Task *task);
-bool8 Fishing_CheckMoreDots(struct Task *task);
-bool8 Fishing_MonOnHook(struct Task *task);
-bool8 Fishing_StartEncounter(struct Task *task);
-bool8 Fishing_NotEvenNibble(struct Task *task);
-bool8 Fishing_GotAway(struct Task *task);
-bool8 Fishing_NoMon(struct Task *task);
-bool8 Fishing_PutRodAway(struct Task *task);
-bool8 Fishing_EndNoMon(struct Task *task);
-
-PLAYER_AVATAR_POINTERS bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
-{
-    MetatileBehavior_IsTrickHouseSlipperyFloor,
-    MetatileBehavior_IsIce,
-    MetatileBehavior_IsWalkSouth,
-    MetatileBehavior_IsWalkNorth,
-    MetatileBehavior_IsWalkWest,
-    MetatileBehavior_IsWalkEast,
-    MetatileBehavior_IsSouthwardCurrent,
-    MetatileBehavior_IsNorthwardCurrent,
-    MetatileBehavior_IsWestwardCurrent,
-    MetatileBehavior_IsEastwardCurrent,
-    MetatileBehavior_IsSlideSouth,
-    MetatileBehavior_IsSlideNorth,
-    MetatileBehavior_IsSlideWest,
-    MetatileBehavior_IsSlideEast,
-    MetatileBehavior_IsWaterfall,
-    MetatileBehavior_IsSecretBaseJumpMat,
-    MetatileBehavior_IsSecretBaseSpinMat,
-    MetatileBehavior_IsMuddySlope,
-};
-
-// + 1 for ForcedMovement_None, which is excluded above
-PLAYER_AVATAR_POINTERS bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
-{
-    ForcedMovement_None,
-    ForcedMovement_Slip,
-    ForcedMovement_Slip,
-    ForcedMovement_WalkSouth,
-    ForcedMovement_WalkNorth,
-    ForcedMovement_WalkWest,
-    ForcedMovement_WalkEast,
-    ForcedMovement_PushedSouthByCurrent,
-    ForcedMovement_PushedNorthByCurrent,
-    ForcedMovement_PushedWestByCurrent,
-    ForcedMovement_PushedEastByCurrent,
-    ForcedMovement_SlideSouth,
-    ForcedMovement_SlideNorth,
-    ForcedMovement_SlideWest,
-    ForcedMovement_SlideEast,
-    ForcedMovement_PushedSouthByCurrent,
-    ForcedMovement_MatJump,
-    ForcedMovement_MatSpin,
-    ForcedMovement_MuddySlope,
-};
-
-PLAYER_AVATAR_POINTERS void (*const sPlayerNotOnBikeFuncs[])(u8, u16) =
-{
-    [NOT_MOVING]     = PlayerNotOnBikeNotMoving,
-    [TURN_DIRECTION] = PlayerNotOnBikeTurningInPlace,
-    [MOVING]         = PlayerNotOnBikeMoving,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sAcroBikeTrickMetatiles[NUM_ACRO_BIKE_COLLISIONS])(u8) =
-{
-    MetatileBehavior_IsBumpySlope,
-    MetatileBehavior_IsIsolatedVerticalRail,
-    MetatileBehavior_IsIsolatedHorizontalRail,
-    MetatileBehavior_IsVerticalRail,
-    MetatileBehavior_IsHorizontalRail,
-};
-
-PLAYER_AVATAR_TABLES const u8 sAcroBikeTrickCollisionTypes[NUM_ACRO_BIKE_COLLISIONS] = {
-    COLLISION_WHEELIE_HOP,
-    COLLISION_ISOLATED_VERTICAL_RAIL,
-    COLLISION_ISOLATED_HORIZONTAL_RAIL,
-    COLLISION_VERTICAL_RAIL,
-    COLLISION_HORIZONTAL_RAIL,
-};
-
-PLAYER_AVATAR_POINTERS void (*const sPlayerAvatarTransitionFuncs[])(struct ObjectEvent *) =
-{
-    [PLAYER_AVATAR_STATE_NORMAL]     = PlayerAvatarTransition_Normal,
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = PlayerAvatarTransition_MachBike,
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = PlayerAvatarTransition_AcroBike,
-    [PLAYER_AVATAR_STATE_SURFING]    = PlayerAvatarTransition_Surfing,
-    [PLAYER_AVATAR_STATE_UNDERWATER] = PlayerAvatarTransition_Underwater,
-    [PLAYER_AVATAR_STATE_FIELD_MOVE] = PlayerAvatarTransition_ReturnToField,
-    [PLAYER_AVATAR_STATE_FISHING]    = PlayerAvatarTransition_Dummy,
-    [PLAYER_AVATAR_STATE_WATERING]   = PlayerAvatarTransition_Dummy,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sArrowWarpMetatileBehaviorChecks[])(u8) =
-{
-    [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
-    [DIR_NORTH - 1] = MetatileBehavior_IsNorthArrowWarp,
-    [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
-    [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
-};
-
-PLAYER_AVATAR_TABLES const u8 sRivalAvatarGfxIds[][GENDER_COUNT] =
-{
-    [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL},
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE},
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE,  OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE},
-    [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING,    OBJ_EVENT_GFX_RIVAL_MAY_SURFING},
-    [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER,       OBJ_EVENT_GFX_MAY_UNDERWATER},
-    [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE},
-    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,          OBJ_EVENT_GFX_MAY_FISHING},
-    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,         OBJ_EVENT_GFX_MAY_WATERING}
-};
-
-PLAYER_AVATAR_TABLES const u8 sPlayerAvatarGfxIds[][GENDER_COUNT] =
-{
-    [PLAYER_AVATAR_STATE_NORMAL]     = {OBJ_EVENT_GFX_BRENDAN_NORMAL,     OBJ_EVENT_GFX_MAY_NORMAL},
-    [PLAYER_AVATAR_STATE_MACH_BIKE]  = {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_MAY_MACH_BIKE},
-    [PLAYER_AVATAR_STATE_ACRO_BIKE]  = {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,  OBJ_EVENT_GFX_MAY_ACRO_BIKE},
-    [PLAYER_AVATAR_STATE_SURFING]    = {OBJ_EVENT_GFX_BRENDAN_SURFING,    OBJ_EVENT_GFX_MAY_SURFING},
-    [PLAYER_AVATAR_STATE_UNDERWATER] = {OBJ_EVENT_GFX_BRENDAN_UNDERWATER, OBJ_EVENT_GFX_MAY_UNDERWATER},
-    [PLAYER_AVATAR_STATE_FIELD_MOVE] = {OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_MAY_FIELD_MOVE},
-    [PLAYER_AVATAR_STATE_FISHING]    = {OBJ_EVENT_GFX_BRENDAN_FISHING,    OBJ_EVENT_GFX_MAY_FISHING},
-    [PLAYER_AVATAR_STATE_WATERING]   = {OBJ_EVENT_GFX_BRENDAN_WATERING,   OBJ_EVENT_GFX_MAY_WATERING},
-};
-
-PLAYER_AVATAR_TABLES const u8 sFRLGAvatarGfxIds[GENDER_COUNT] =
-{
-    [MALE]   = OBJ_EVENT_GFX_RED,
-    [FEMALE] = OBJ_EVENT_GFX_LEAF
-};
-
-PLAYER_AVATAR_TABLES const u8 sRSAvatarGfxIds[GENDER_COUNT] =
-{
-    [MALE]   = OBJ_EVENT_GFX_LINK_RS_BRENDAN,
-    [FEMALE] = OBJ_EVENT_GFX_LINK_RS_MAY
-};
-
-PLAYER_AVATAR_TABLES const u8 sPlayerAvatarGfxToStateFlag[GENDER_COUNT][5][2] =
-{
-    [MALE] =
-    {
-        {OBJ_EVENT_GFX_BRENDAN_NORMAL,     PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,  PLAYER_AVATAR_FLAG_ACRO_BIKE},
-        {OBJ_EVENT_GFX_BRENDAN_SURFING,    PLAYER_AVATAR_FLAG_SURFING},
-        {OBJ_EVENT_GFX_BRENDAN_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
-    },
-    [FEMALE] =
-    {
-        {OBJ_EVENT_GFX_MAY_NORMAL,         PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_MAY_MACH_BIKE,      PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_MAY_ACRO_BIKE,      PLAYER_AVATAR_FLAG_ACRO_BIKE},
-        {OBJ_EVENT_GFX_MAY_SURFING,        PLAYER_AVATAR_FLAG_SURFING},
-        {OBJ_EVENT_GFX_MAY_UNDERWATER,     PLAYER_AVATAR_FLAG_UNDERWATER},
-    }
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sArrowWarpMetatileBehaviorChecks2[])(u8) =  //Duplicate of sArrowWarpMetatileBehaviorChecks
-{
-    [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
-    [DIR_NORTH - 1] = MetatileBehavior_IsNorthArrowWarp,
-    [DIR_WEST - 1]  = MetatileBehavior_IsWestArrowWarp,
-    [DIR_EAST - 1]  = MetatileBehavior_IsEastArrowWarp,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sPushBoulderFuncs[])(struct Task *, struct ObjectEvent *, struct ObjectEvent *) =
-{
-    PushBoulder_Start,
-    PushBoulder_Move,
-    PushBoulder_End,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sPlayerAvatarSecretBaseMatJump[])(struct Task *, struct ObjectEvent *) =
-{
-    PlayerAvatar_DoSecretBaseMatJump,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct ObjectEvent *) =
-{
-    PlayerAvatar_SecretBaseMatSpinStep0,
-    PlayerAvatar_SecretBaseMatSpinStep1,
-    PlayerAvatar_SecretBaseMatSpinStep2,
-    PlayerAvatar_SecretBaseMatSpinStep3,
-};
-
-PLAYER_AVATAR_TABLES const u8 sSecretBaseMatSpinDirections[] = {DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
-PLAYER_AVATAR_TABLES const u8 sSecretBaseMatSpinActions[] =
-{
-    MOVEMENT_ACTION_DELAY_1,
-    MOVEMENT_ACTION_DELAY_1,
-    MOVEMENT_ACTION_DELAY_2,
-    MOVEMENT_ACTION_DELAY_4,
-    MOVEMENT_ACTION_DELAY_8,
-};
-
-PLAYER_AVATAR_POINTERS bool8 (*const sFishingStateFuncs[])(struct Task *) =
-{
-    Fishing_Init,
-    Fishing_GetRodOut,
-    Fishing_WaitBeforeDots,
-    Fishing_InitDots,
-    Fishing_ShowDots,
-    Fishing_CheckForBite,
-    Fishing_GotBite,
-    Fishing_WaitForA,
-    Fishing_CheckMoreDots,
-    Fishing_MonOnHook,
-    Fishing_StartEncounter,
-    Fishing_NotEvenNibble,
-    Fishing_GotAway,
-    Fishing_NoMon,
-    Fishing_PutRodAway,
-    Fishing_EndNoMon,
-};
-
-PLAYER_AVATAR_TABLES const s16 sFishingMinRounds1[] __attribute__((aligned(2))) = {1, 1, 1};
-PLAYER_AVATAR_TABLES const s16 sFishingMinRounds2[] __attribute__((aligned(2))) = {1, 3, 6};
-
-PLAYER_AVATAR_FISHING const s16 sFishingReelTimeouts[] = {36, 33, 30};
-PLAYER_AVATAR_FISHING const s16 sFishingMoreDotsChance[][2] =
-{
-    {0, 0},
-    {40, 10},
-    {70, 30},
-};
-
-PLAYER_AVATAR_SPIN const u8 sSpinDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
-
-#undef PLAYER_AVATAR_TABLES
-#undef PLAYER_AVATAR_POINTERS
-#undef PLAYER_AVATAR_FISHING
-#undef PLAYER_AVATAR_SPIN
-
-#endif // FIELD_PLAYER_AVATAR_TAIL

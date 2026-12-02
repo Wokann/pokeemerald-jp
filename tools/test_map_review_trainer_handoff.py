@@ -130,10 +130,12 @@ class TrainerHandoffReviewTests(unittest.TestCase):
         image[6:16] = bytes([1, 3, 0x90, 2, 0, 0]) + (0x0800001B).to_bytes(4, 'little')
         image[25:29] = bytes([1, 255, 2, 255])
         image[400:404] = (0x08000290).to_bytes(4, 'little')
+        image[0x21C:0x220] = bytes.fromhex('c0467047')
         f.image = bytes(image)
         f.symbols = [(s['symbol'], s['address']) for s in batch['native_spans']]
         f.symbols += [('First_Entry', 0x08000006), ('First_Text', 0x08000019),
                       ('First_Defeat', 0x0800001B), ('PlayTrainerEncounterMusic', 0x0800021D)]
+        f.native_special_objects = [('src/battle_setup.c', 'PlayTrainerEncounterMusic', 0x0800021C)]
         self.engine_symbols = []
         for i, (name, path) in enumerate(review.TRAINER_ENGINE_SYMBOLS.items()):
             value = 0x08000200 + 4 * i

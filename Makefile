@@ -235,7 +235,6 @@ C_BUILDDIR := $(OBJ_DIR)/src
 C_OBJECTS := $(patsubst src/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 C_OBJECTS := $(filter-out $(C_BUILDDIR)/libisagbprn.o,$(C_OBJECTS))
 C_OBJECTS += $(C_BUILDDIR)/libisagbprn_a.o $(C_BUILDDIR)/libisagbprn_putc.o $(C_BUILDDIR)/libisagbprn_b.o
-C_OBJECTS += $(C_BUILDDIR)/field_player_avatar_tail.o
 C_OBJECTS += $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o
 
 C_DEPFILES := $(C_OBJECTS:.o=.d)
@@ -979,7 +978,6 @@ $(C_BUILDDIR)/librfu_intr.o: CC1 := tools/agbcc/bin/agbcc_arm
 $(C_BUILDDIR)/librfu_intr.o: CFLAGS := -O2 -mthumb-interwork -quiet
 
 
-$(C_BUILDDIR)/field_player_avatar_tail.o: CPPFLAGS += -DFIELD_PLAYER_AVATAR_TAIL
 $(C_BUILDDIR)/battle_dome.o: include/global.h include/battle_dome.h include/bg.h \
 	include/constants/battle_dome.h include/constants/moves.h include/event_data.h include/window.h \
 	include/graphics.h include/sprite.h include/scanline_effect.h include/strings.h include/constants/frontier_util.h
@@ -1025,7 +1023,6 @@ $(C_BUILDDIR)/battle_setup.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffuncti
 $(C_BUILDDIR)/trainer_see.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 
-$(C_BUILDDIR)/field_player_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 # Keep the split newlib data objects sensitive to their shared header and flags.
 $(C_BUILDDIR)/libc/stdio/vfprintf.o \
@@ -5547,11 +5544,7 @@ $(C_BUILDDIR)/libisagbprn_%.o: $(C_SUBDIR)/libisagbprn.c Makefile charmap.txt
 $(C_BUILDDIR)/libisagbprn_%.d: $(C_SUBDIR)/libisagbprn.c Makefile | tools
 	$(scan_c)
 
-$(C_BUILDDIR)/field_player_avatar_tail.o: $(C_SUBDIR)/field_player_avatar.c Makefile charmap.txt
-	$(compile_c)
 
-$(C_BUILDDIR)/field_player_avatar_tail.d: $(C_SUBDIR)/field_player_avatar.c Makefile | tools
-	$(scan_c)
 
 $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile charmap.txt
 	$(compile_c)

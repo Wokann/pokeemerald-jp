@@ -16,23 +16,33 @@ except ModuleNotFoundError:
     from tools import map_semantic_review as review
 
 
-def elf_image(image, symbols):
+def elf_image(image, symbols, *, relocatable=False):
     strings = b'\0'
     entries = bytes(16)
     for name, value in symbols:
         name_at = len(strings)
         strings += name.encode() + b'\0'
-        entries += struct.pack('<IIIBBH', name_at, value, 4, 1, 0, 1)
-    first = 52 + 4 * 40
+        info = 0x12 if relocatable else 1
+        entries += struct.pack('<IIIBBH', name_at, value, 4, info, 0, 1)
+    count = 5 if relocatable else 4
+    first = 52 + count * 40
     string_at = first + len(image)
     sym_at = string_at + len(strings)
+    if relocatable:
+        sym_at = (sym_at + 3) & ~3
+    padding = bytes(sym_at - string_at - len(strings))
+    names = b'\0.text\0.strtab\0.symtab\0.shstrtab\0' if relocatable else b''
     ident = b'\x7fELF\x01\x01\x01' + bytes(9)
-    header = struct.pack('<16sHHIIIIIHHHHHH', ident, 2, 40, 1, 0, 0, 52, 0, 52, 0, 0, 40, 4, 0)
+    header = struct.pack('<16sHHIIIIIHHHHHH', ident, 1 if relocatable else 2, 40, 1,
+                         0, 0, 52, 0, 52, 0, 0, 40, count, 4 if relocatable else 0)
     sections = bytes(40)
-    sections += struct.pack('<10I', 0, 1, 2, 0x08000000, first, len(image), 0, 0, 4, 0)
-    sections += struct.pack('<10I', 0, 3, 0, 0, string_at, len(strings), 0, 0, 1, 0)
-    sections += struct.pack('<10I', 0, 2, 0, 0, sym_at, len(entries), 2, 1, 4, 16)
-    return header + sections + image + strings + entries
+    sections += struct.pack('<10I', 1 if relocatable else 0, 1, 6 if relocatable else 2,
+                            0 if relocatable else 0x08000000, first, len(image), 0, 0, 4, 0)
+    sections += struct.pack('<10I', 7 if relocatable else 0, 3, 0, 0, string_at, len(strings), 0, 0, 1, 0)
+    sections += struct.pack('<10I', 15 if relocatable else 0, 2, 0, 0, sym_at, len(entries), 2, 1, 4, 16)
+    if relocatable:
+        sections += struct.pack('<10I', 23, 3, 0, 0, sym_at + len(entries), len(names), 0, 0, 1, 0)
+    return header + sections + image + strings + padding + entries + names
 
 
 class MapSemanticReviewTests(unittest.TestCase):
@@ -43,6 +53,7 @@ class MapSemanticReviewTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.name = 'First'
+        self.native_special_objects = []
         for path in sorted(review.REQUIRED_CONTEXT):
             self.put(path, 'fixture source\n')
         self.put('data/event_scripts.s', '.include "data/maps/First/scripts.inc"\n')
@@ -730,6 +741,11 @@ class MapSemanticReviewTests(unittest.TestCase):
         self.symbols = [(s['symbol'], s['address']) for s in spans]
         self.symbols += [('First_Inspect', 0x08000001), ('First_Text', 0x0800000A), ('First_Action', 0x0800000C)]
         self.symbols += [('StartBattle', 0x08000171)]
+        self.native_special_objects = [('src/fixture_battle.c', 'StartBattle', 0x08000170)]
+        image = bytearray(self.image)
+        image.extend(bytes(max(0, 0x174 - len(image))))
+        image[0x170:0x174] = bytes.fromhex('c0467047')
+        self.image = bytes(image)
         self.refresh_story_fixture()
         self.assertEqual(self.progress()['reviewed_maps'], 1, self.progress())
 
@@ -744,6 +760,10 @@ class MapSemanticReviewTests(unittest.TestCase):
         self.save_manifest()
         self.put('baserom_jp.gba', self.image)
         self.put('pokeemerald_jp.gba', self.image)
+        for source, function, address in self.native_special_objects:
+            offset = address - 0x08000000
+            self.put('build/pokeemerald-jp/' + source[:-2] + '.o',
+                     elf_image(self.image[offset:offset + 4], [(function, 1)], relocatable=True))
         self.put('pokeemerald_jp.elf', elf_image(self.image, self.symbols))
         self.put('pokeemerald_jp.map', self.linker_map())
 

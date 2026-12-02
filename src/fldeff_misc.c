@@ -48,8 +48,6 @@ extern void Task_WateringBerryTreeAnim_0(u8 taskId);
 extern void Task_WateringBerryTreeAnim_1(u8 taskId);
 extern void Task_WateringBerryTreeAnim_2(u8 taskId);
 extern void Task_WateringBerryTreeAnim_3(u8 taskId);
-extern u8 sub_0808B634(void);
-extern void sub_0808BB8C(u8 direction);
 extern u8 sub_08092F08(u32 direction);
 extern void CaveEntranceSpriteCallback1(struct Sprite *sprite);
 extern void CaveEntranceSpriteCallback2(struct Sprite *sprite);
@@ -1262,7 +1260,7 @@ void Task_WateringBerryTreeAnim_1(u8 taskId)
     if (!ObjectEventIsMovementOverridden(playerObjEvent)
         || ObjectEventClearHeldMovementIfFinished(playerObjEvent))
     {
-        sub_0808BB8C((u8)GetPlayerFacingDirection());
+        SetPlayerAvatarWatering((u8)GetPlayerFacingDirection());
         ObjectEventSetHeldMovement(playerObjEvent, sub_08092F08((u8)GetPlayerFacingDirection()));
         gTasks[taskId].func = Task_WateringBerryTreeAnim_2;
     }
@@ -1287,7 +1285,7 @@ void Task_WateringBerryTreeAnim_2(u8 taskId)
 
 void Task_WateringBerryTreeAnim_3(u8 taskId)
 {
-    SetPlayerAvatarTransitionFlags((u8)sub_0808B634());
+    SetPlayerAvatarTransitionFlags((u8)GetPlayerAvatarFlags());
     DestroyTask(taskId);
     ScriptContext_Enable();
 }

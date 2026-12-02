@@ -1943,36 +1943,36 @@ def _native_batch(root: Path, batch: dict, maps: list[str], errors: list[str], n
                           and (path == expected_owner or path.endswith('/' + expected_owner))]
                 if not owners:
                     errors.append('native_special_input_owner_mismatch:' + entry)
-                if contract.get('compile_variant') is not None:
+                try:
                     try:
-                        try:
-                            from audit_structure import elf_object_functions, linker_code_inputs
-                        except ModuleNotFoundError:
-                            from tools.audit_structure import elf_object_functions, linker_code_inputs
-                        if len(set(owners)) != 1:
-                            raise ValueError('ambiguous_special_variant_object')
-                        paths = [p for p in (owners[0], 'build/pokeemerald-jp/' + owners[0])
-                                 if (root / p).is_file()]
-                        if len(paths) != 1:
-                            raise ValueError('missing_or_ambiguous_special_variant_artifact')
-                        obj = local_path(root, paths[0])
-                        if obj.stat().st_mtime_ns > (root / 'pokeemerald_jp.elf').stat().st_mtime_ns:
-                            raise ValueError('special_variant_object_newer_than_elf')
-                        functions = elf_object_functions(obj.read_bytes())
-                        selected = [f for f in functions if f[0] == source and f[3] > 0]
-                        if len(selected) != 1:
-                            raise ValueError('missing_special_variant_object_function')
-                        if 'code_inputs' not in native:
-                            native['code_inputs'] = linker_code_inputs((root / 'pokeemerald_jp.map').read_text())
-                        _, section, offset, size, section_size = selected[0]
-                        tied = [(start, end) for start, end, _, sec, path in native['code_inputs']
-                                if sec == section and (path == expected_owner or path.endswith('/' + expected_owner))
-                                and end - start == section_size and start + offset == address
-                                and address + size <= end]
-                        if len(tied) != 1:
-                            raise ValueError('special_variant_object_offset_mismatch')
-                    except (OSError, ValueError):
-                        errors.append('native_special_variant_object_mismatch:' + entry)
+                        from audit_structure import elf_object_functions, linker_code_inputs
+                    except ModuleNotFoundError:
+                        from tools.audit_structure import elf_object_functions, linker_code_inputs
+                    if len(set(owners)) != 1:
+                        raise ValueError('ambiguous_special_variant_object')
+                    paths = [p for p in (owners[0], 'build/pokeemerald-jp/' + owners[0])
+                             if (root / p).is_file()]
+                    if len(paths) != 1:
+                        raise ValueError('missing_or_ambiguous_special_variant_artifact')
+                    obj = local_path(root, paths[0])
+                    if obj.stat().st_mtime_ns > (root / 'pokeemerald_jp.elf').stat().st_mtime_ns:
+                        raise ValueError('special_variant_object_newer_than_elf')
+                    functions = elf_object_functions(obj.read_bytes())
+                    selected = [f for f in functions if f[0] == source and f[3] > 0]
+                    if len(selected) != 1:
+                        raise ValueError('missing_special_variant_object_function')
+                    if 'code_inputs' not in native:
+                        native['code_inputs'] = linker_code_inputs((root / 'pokeemerald_jp.map').read_text())
+                    _, section, offset, size, section_size = selected[0]
+                    tied = [(start, end) for start, end, _, sec, path in native['code_inputs']
+                            if sec == section and (path == expected_owner or path.endswith('/' + expected_owner))
+                            and end - start == section_size and start + offset == address
+                            and address + size <= end]
+                    if len(tied) != 1:
+                        raise ValueError('special_variant_object_offset_mismatch')
+                except (OSError, ValueError):
+                    kind = 'variant_' if contract.get('compile_variant') is not None else ''
+                    errors.append('native_special_' + kind + 'object_mismatch:' + entry)
             for standard in batch.get('standard_scripts', []):
                 table = next(a for n, role, symbol, a, size, digest in parsed if role == 'standard_script_table')
                 slot = table - 0x08000000 + 4 * standard['index']
