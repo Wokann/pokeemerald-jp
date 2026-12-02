@@ -1,10 +1,10 @@
 #include "global.h"
 #include "random.h"
 
-static u8 sUnknown __attribute__((section(".bss.sUnknown"), aligned(1), used)) = 0;
-static u32 sRandCount __attribute__((section(".bss.sRandCount"), aligned(4), used)) = 0;
-u32 gRngValue __attribute__((section(".bss.gRngValue"), aligned(4), used)) = 0;
-u32 gRng2Value __attribute__((section(".bss.gRng2Value"), aligned(4), used)) = 0;
+EWRAM_DATA static u8 sUnknown = 0;
+EWRAM_DATA static u32 sRandCount = 0;
+COMMON_DATA u32 gRngValue = 0;
+COMMON_DATA u32 gRng2Value = 0;
 
 
 u16 Random(void)

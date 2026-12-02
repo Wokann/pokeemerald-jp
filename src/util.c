@@ -4,9 +4,8 @@
 #include "sprite.h"
 #include "util.h"
 
-#define UTIL_DATA __attribute__((section(".rodata.util_data"), aligned(1)))
 
-const u32 gBitTable[] UTIL_DATA =
+const u32 gBitTable[] =
 {
     0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080,
     0x00000100, 0x00000200, 0x00000400, 0x00000800, 0x00001000, 0x00002000, 0x00004000, 0x00008000,
@@ -14,7 +13,7 @@ const u32 gBitTable[] UTIL_DATA =
     0x01000000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
 };
 
-const struct SpriteTemplate sInvisibleSpriteTemplate UTIL_DATA =
+static const struct SpriteTemplate sInvisibleSpriteTemplate =
 {
     .tileTag = 0,
     .paletteTag = 0,
@@ -25,7 +24,7 @@ const struct SpriteTemplate sInvisibleSpriteTemplate UTIL_DATA =
     .callback = SpriteCallbackDummy,
 };
 
-const u8 sSpriteDimensions[3][4][2] UTIL_DATA =
+static const u8 sSpriteDimensions[3][4][2] =
 {
     {
         {1, 1},
@@ -47,7 +46,7 @@ const u8 sSpriteDimensions[3][4][2] UTIL_DATA =
     },
 };
 
-const u16 sCrc16Table[] UTIL_DATA =
+static const u16 sCrc16Table[] =
 {
     0x0000, 0x1189, 0x2312, 0x329B, 0x4624, 0x57AD, 0x6536, 0x74BF,
     0x8C48, 0x9DC1, 0xAF5A, 0xBED3, 0xCA6C, 0xDBE5, 0xE97E, 0xF8F7,
@@ -83,13 +82,10 @@ const u16 sCrc16Table[] UTIL_DATA =
     0x7BC7, 0x6A4E, 0x58D5, 0x495C, 0x3DE3, 0x2C6A, 0x1EF1, 0x0F78
 };
 
-#undef UTIL_DATA
 
-#define UTIL_MISC_BLANK_GFX_DATA __attribute__((section(".rodata.util_misc_blank_gfx_data")))
 
-const u8 gMiscBlank_Gfx[0x800] UTIL_MISC_BLANK_GFX_DATA = INCGFX_U8("graphics/interface/blank.png", ".4bpp");
+const u8 gMiscBlank_Gfx[0x800] = INCGFX_U8("graphics/interface/blank.png", ".4bpp");
 
-#undef UTIL_MISC_BLANK_GFX_DATA
 
 u8 CreateInvisibleSpriteWithCallback(void (*callback)(struct Sprite *))
 {

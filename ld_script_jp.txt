@@ -3068,9 +3068,8 @@ SECTIONS {
         src/battle_controller_opponent.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
         src/pokemon.o(.rodata);
-    src/trig.o(.rodata.trig_data);
-    src/util.o(.rodata.util_data);
-        src/util.o(.rodata.util_misc_blank_gfx_data);
+    src/trig.o(.rodata);
+        src/util.o(.rodata);
     src/daycare.o(.rodata.pokemon_egg_moves);
         . = ALIGN(4);
         src/daycare.o(.rodata.daycare_level_menu_data);
