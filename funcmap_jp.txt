@@ -15105,7 +15105,6 @@ pokenav_unk_4.s
 081caa04 OpenMatchCall OpenMatchCall
 081caa40 CreateMatchCallLoopedTask CreateMatchCallLoopedTask
 081caa70 sub_081CAA70_jp IsMatchCallLoopedTaskActive
-081caa80 pokenav_unk_4.s sub_081CAA80_jp
 081caa84 FreeMatchCallSubstruct2 FreeMatchCallSubstruct2
 081caab4 sub_081CAAB4_jp GetCurrentLoopedTaskActive
 081caac8 sub_081CAAC8_jp LoopedTask_OpenMatchCall
@@ -15177,7 +15176,6 @@ pokenav_unk_4.s
 081cbd48 OpenPokenavRegionMap OpenPokenavRegionMap
 081cbd80 CreateRegionMapLoopedTask CreateRegionMapLoopedTask
 081cbdb0 sub_081CBDB0 IsRegionMapLoopedTaskActive
-081cbdc0 pokenav_unk_4.s sub_081CBDC0
 081cbdc4 FreeRegionMapSubstruct2 FreeRegionMapSubstruct2
 081cbdf8 sub_081CBDF8 VBlankCB_RegionMap
 081cbe10 sub_081CBE10 GetCurrentLoopedTaskActive
@@ -15364,7 +15362,6 @@ pokenav_unk_10.s
 081d0028 OpenRibbonsSummaryMenu OpenRibbonsSummaryMenu
 081d0060 CreateRibbonsSummaryLoopedTask CreateRibbonsSummaryLoopedTask
 081d0090 pokenav_unk_10.s sub_081D0090_jp
-081d00a0 pokenav_unk_10.s sub_081D00A0_jp
 081d00a4 FreeRibbonsSummaryScreen2 FreeRibbonsSummaryScreen2
 081d0108 sub_081D0108_jp GetCurrentLoopedTaskActive
 081d011c sub_081D011C_jp LoopedTask_OpenRibbonsSummaryMenu

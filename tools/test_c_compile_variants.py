@@ -255,6 +255,103 @@ class CompileVariantTests(unittest.TestCase):
                          [("Main", False), ("Tail", True)])
         self.assertEqual((result["strict_c_addresses"], result["naked_assembly_addresses"]), (1, 1))
 
+    def shared_make(self, *, pattern=True, prefix=""):
+        recipe = (
+            "@$(CPP) $(CPPFLAGS) -P -x c $< | "
+            "$(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | "
+            "$(or $(CC1),$(CC)) $(CFLAGS) -o - - | "
+            "cat - <(printf '.text\\n\\t.align\\t2, 0\\n') | "
+            "$(AS) $(ASFLAGS) -o $@ -\n"
+        )
+        target = "part_%.o" if pattern else "tail.o"
+        guard = "part_extra.o" if pattern else "tail.o"
+        text = (
+            prefix + "C_SUBDIR := src\n"
+            "define compile_c\n" + recipe + "endef\n"
+            "$(C_BUILDDIR)/" + guard + ": CPPFLAGS += -DEXTRA\n"
+            "$(C_BUILDDIR)/" + target + ": $(C_SUBDIR)/one.c\n"
+            "\t$(compile_c)\n"
+        )
+        (self.root / "Makefile").write_text(text)
+        return text
+
+    def test_literal_shared_recipe_and_source_directory_keep_actual_variant(self):
+        self.shared_make(pattern=False)
+        variants = audit.c_compile_variants(self.root)
+        self.assertEqual([(v["input_object"], v["source_owner"], v["defines"])
+                          for v in variants],
+                         [("src/tail.o", "one.c", {"EXTRA": 1})])
+        definitions, _linked, _metadata, result = self.linked()
+        self.assertEqual([d.name for d in definitions], ["Main", "Tail"])
+        self.assertEqual(result["strict_c_addresses"], 2)
+
+    def test_fixed_source_pattern_only_expands_explicit_guard_targets(self):
+        self.shared_make()
+        variants = audit.c_compile_variants(self.root)
+        self.assertEqual([v["input_object"] for v in variants], ["src/part_extra.o"])
+        self.assertEqual(variants[0]["source_owner"], "one.c")
+        # GNU Make does not instantiate a pattern for an empty stem.
+        text = (self.root / "Makefile").read_text()
+        (self.root / "Makefile").write_text(
+            text + "$(C_BUILDDIR)/part_.o: CPPFLAGS += -DEXTRA\n")
+        self.assertEqual([v["input_object"] for v in audit.c_compile_variants(self.root)],
+                         ["src/part_extra.o"])
+        text = (self.root / "Makefile").read_text()
+        (self.root / "Makefile").write_text(
+            text.replace("$(C_BUILDDIR)/part_extra.o: CPPFLAGS += -DEXTRA\n", ""))
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+
+    def test_shared_recipe_or_directory_ambiguity_is_not_evaluated(self):
+        base = self.shared_make(pattern=False)
+        invalid = (
+            base.replace("C_SUBDIR := src", "C_SUBDIR := $(CHOSEN_SOURCE)"),
+            "ifdef OPTIONAL\nC_SUBDIR := src\nendif\n" + base,
+            base + "C_SUBDIR := other\n",
+            base + "compile_c := $(UNVERIFIED_RECIPE)\n",
+            base + "define compile_c\n" + self.RECIPE + "endef\n",
+            base.replace("define compile_c\n",
+                         "ifdef OPTIONAL\ndefine compile_c\n").replace(
+                             "endef\n", "endef\nendif\n", 1),
+            base.replace("\t$(compile_c)\n", "\t$(missing_recipe)\n"),
+        )
+        for text in invalid:
+            with self.subTest(text=text):
+                (self.root / "Makefile").write_text(text)
+                self.assertEqual(audit.c_compile_variants(self.root), [])
+
+    def test_fixed_source_patterns_keep_existing_path_and_conflict_rejections(self):
+        base = self.shared_make()
+        (self.root / "src/two.c").write_text("void Other(void) {}\n")
+        for text in (
+            base.replace("$(C_SUBDIR)/one.c", "$(C_SUBDIR)/../one.c"),
+            base.replace("$(C_SUBDIR)/one.c", "$(CHOSEN_SOURCE) src/one.c"),
+            base.replace("$(C_SUBDIR)/one.c", "$(C_SUBDIR)/missing.c"),
+            base + "$(C_BUILDDIR)/part_%.o: src/two.c\n\t$(compile_c)\n",
+        ):
+            with self.subTest(text=text):
+                (self.root / "Makefile").write_text(text)
+                self.assertEqual(audit.c_compile_variants(self.root), [])
+
+    def test_source_directory_must_be_defined_before_the_source_rule(self):
+        text = self.shared_make()
+        (self.root / "Makefile").write_text(
+            text.replace("C_SUBDIR := src\n", "") + "C_SUBDIR := src\n")
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+
+    def test_shared_recipe_rejects_missing_native_pipeline_and_preserves_naked_guard(self):
+        text = self.shared_make(pattern=False)
+        (self.root / "Makefile").write_text(text.replace(
+            "$(AS) $(ASFLAGS) -o $@ -", "echo unverified-output"))
+        self.assertEqual(audit.c_compile_variants(self.root), [])
+        (self.root / "Makefile").write_text(text)
+        (self.root / "src/one.c").write_text(
+            "#ifndef EXTRA\nvoid Main(void) {}\n#else\n"
+            "NAKED\nvoid Tail(void) { asm(\"bx lr\"); }\n#endif\n")
+        _defs, _linked, _metadata, result = self.linked()
+        self.assertEqual((result["strict_c_addresses"],
+                          result["naked_assembly_addresses"]), (1, 1))
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -220,11 +220,13 @@ JP_RAYQUAZA_SCENE_DIR := $(JP_GRAPHICS_GFX_ROOT)graphics/rayquaza_scene
 JP_RAYQUAZA_SCENE_DATA := $(addprefix $(JP_RAYQUAZA_SCENE_DIR)/,scene_3/rayquaza_tail_fix.4bpp scene_3/rayquaza_tail_fix.4bpp.lz)
 $(foreach ray_scene_asset,$(JP_RAYQUAZA_SCENE_DATA),$(eval $(ray_scene_asset) := defined))
 
+C_SUBDIR := src
+
 ASFILE := $(wildcard asm/*.s)
 AS_OBJS := $(patsubst asm/%.s,$(OBJ_DIR)/asm/%.o,$(ASFILE))
 # Assembly files that live under src/ like US pokeemerald
 # (rom_header.s, crt0.s, libgcnmultiboot.s, m4a_1.s).
-C_ASM_SRCS := $(wildcard src/rom_header.s src/crt0.s src/libgcnmultiboot.s src/m4a_1.s)
+C_ASM_SRCS := $(wildcard $(C_SUBDIR)/*.s $(C_SUBDIR)/*/*.s $(C_SUBDIR)/*/*/*.s)
 C_ASM_OBJS := $(patsubst src/%.s,$(OBJ_DIR)/src/%.o,$(C_ASM_SRCS))
 C_ASM_PREPROC_OBJS := $(OBJ_DIR)/src/rom_header.o $(OBJ_DIR)/src/crt0.o
 # Modules fully converted and wired into the build.  Add a module here
@@ -234,7 +236,7 @@ C_ASM_PREPROC_OBJS := $(OBJ_DIR)/src/rom_header.o $(OBJ_DIR)/src/crt0.o
 # US sources copied for reference but not yet ported to JP: their functions
 # still live in asm/, so exclude them from the build until converted.
 UNPORTED_SRCS :=
-C_SRCS := $(filter-out $(UNPORTED_SRCS),$(wildcard src/*.c src/*/*.c src/*/*/*.c))
+C_SRCS := $(filter-out $(UNPORTED_SRCS),$(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c))
 C_BUILDDIR := $(OBJ_DIR)/src
 C_OBJECTS := $(patsubst src/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 C_OBJECTS := $(filter-out $(C_BUILDDIR)/libisagbprn.o,$(C_OBJECTS))
@@ -282,35 +284,16 @@ src/data/region_map/region_map_entries.h: src/data/region_map/region_map_section
 include/constants/region_map_sections.h: src/data/region_map/region_map_sections.json src/data/region_map/region_map_sections.constants.json.txt | tools
 	$(JSONPROC) $^ $@
 
-$(C_BUILDDIR)/region_map.d: src/region_map.c Makefile $(JP_GENERATED_REGION_MAP_HEADERS) include/constants/heal_locations.h | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+$(C_BUILDDIR)/region_map.d: $(JP_GENERATED_REGION_MAP_HEADERS) include/constants/heal_locations.h
 
--include $(C_BUILDDIR)/region_map.d
 
-$(C_BUILDDIR)/region_map.o: src/region_map.c Makefile $(JP_GENERATED_REGION_MAP_HEADERS) include/constants/heal_locations.h charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/region_map.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/region_map.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/region_map.gen.s
+$(C_BUILDDIR)/region_map.o: $(JP_GENERATED_REGION_MAP_HEADERS) include/constants/heal_locations.h
 
 $(OBJ_DIR)/data/event_scripts.d: include/constants/region_map_sections.h
 
 $(OBJ_DIR)/data/event_scripts.o: include/constants/region_map_sections.h
 
 $(C_BUILDDIR)/image_processing_effects.o: src/image_processing_effects.c src/data/pointillism_points.h
-
-$(C_BUILDDIR)/decoration.d: src/decoration.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/decoration.d
-
-$(C_BUILDDIR)/decoration.o: src/decoration.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/decoration.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/decoration.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/decoration.gen.s
 
 
 # Maps already migrated to the canonical map.json event-data structure.
@@ -984,7 +967,6 @@ $(C_BUILDDIR)/agb_flash_mx.o: CFLAGS := -O -mthumb-interwork -fhex-asm
 # official agbcc build (matches the US pokeemerald build flags).
 $(C_BUILDDIR)/siirtc.o: CFLAGS := -mthumb-interwork
 
-$(C_BUILDDIR)/braille_puzzles.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/title_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
@@ -993,197 +975,30 @@ $(C_BUILDDIR)/title_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffuncti
 $(C_BUILDDIR)/battle_tent.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -g
 
 $(C_BUILDDIR)/contest_effect.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/contest.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/trade.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/event_object_movement.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/pokemon_storage_system.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/party_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/party_menu.o: CC1 = $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/party_menu.c charmap.txt | $(CC)
-$(C_BUILDDIR)/party_menu.d: src/party_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/party_menu.d
 
 $(C_BUILDDIR)/party_menu.o: Makefile charmap.txt include/graphics.h
 $(C_BUILDDIR)/slot_machine.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/easy_chat.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokemon_animation.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/field_effect.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/overworld.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/scanline_effect.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/option_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/credits.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokeball.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/mystery_event_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/list_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/daycare.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/shop.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/shop.d: src/shop.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(C_BUILDDIR)/shop.d
 
 $(C_BUILDDIR)/shop.o: src/shop.c Makefile
-$(C_BUILDDIR)/librfu_stwi.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/librfu_intr.o: CC1 := tools/agbcc/bin/agbcc_arm
 $(C_BUILDDIR)/librfu_intr.o: CFLAGS := -O2 -mthumb-interwork -quiet
-$(C_BUILDDIR)/libagbsyscall.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/m4a.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(C_BUILDDIR)/m4a.d
-
-# Preserve native section output and US translation-unit end alignment.
-$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o decompress.o battle_bg.o battle_util.o battle_util2.o battle_controller_player.o battle_gfx_sfx_util.o battle_controller_opponent.o battle_ai_switch_items.o battle_controller_link_opponent.o trig.o random.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
-
-# Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o util.o daycare.o egg_hatch.o egg_hatch_graphics.o battle_interface.o battle_anim_smokescreen.o pokeball.o load_save.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
-
-$(C_BUILDDIR)/text_glyphs.d: src/text_glyphs.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/text_glyphs.d
-
-$(addprefix $(C_BUILDDIR)/,link_graphics.d strings_link.d): $(C_BUILDDIR)/%.d: src/%.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/link_graphics.d
--include $(C_BUILDDIR)/strings_link.d
-
-$(C_BUILDDIR)/AgbRfu_LinkManager.d: src/AgbRfu_LinkManager.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/AgbRfu_LinkManager.d
-
-$(C_BUILDDIR)/m4a.o: src/m4a.c Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | $(AS) $(ASFLAGS) -o $@ -
-
-
-$(C_BUILDDIR)/script_menu.d: src/script_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/script_menu.d
 
 $(C_BUILDDIR)/script_menu.o: Makefile
-$(C_BUILDDIR)/trader_jp_only.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/field_player_avatar_tail.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/field_player_avatar_tail.o: CPPFLAGS += -DFIELD_PLAYER_AVATAR_TAIL
-$(C_BUILDDIR)/field_player_avatar_tail.o: src/field_player_avatar.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $@.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $@.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $@.gen.s
-$(C_BUILDDIR)/berry.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/field_weather_effect.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_ai_script_commands.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_ai_script_commands.o: src/battle_ai_script_commands.c include/data.h
-$(C_BUILDDIR)/contest_ai.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_recorded_opponent.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/mauville_old_man.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_safari.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/contest_util.o $(C_BUILDDIR)/script_pokemon_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/field_weather.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/item.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/fldeff_misc.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/start_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/player_pc.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_wally.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_dome.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_dome.o: include/global.h include/battle_dome.h include/bg.h \
 	include/constants/battle_dome.h include/constants/moves.h include/event_data.h include/window.h \
 	include/graphics.h include/sprite.h include/scanline_effect.h include/strings.h include/constants/frontier_util.h
-$(C_BUILDDIR)/intro.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/region_map.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/secret_base.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/librfu_rfu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_player_partner.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_recorded_player.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_link_partner.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_link_opponent.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_opponent.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controller_player.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_tower.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/trainer_card.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/item_use.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/frontier_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/apprentice.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokemon.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/item_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokemon_summary_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/graphics.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_factory_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/naming_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokedex.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/field_specials.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/decoration.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/roulette.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/lilycove_lady.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_throw.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/cable_club.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/berry_blender.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/use_pokeblock.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/rayquaza_scene.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/rayquaza_scene.o: src/rayquaza_scene.c include/graphics.h
-$(C_BUILDDIR)/recorded_battle.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/record_mixing.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/sound_check.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokeblock.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/tileset_anims.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/berry_fix_graphics.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/main_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controllers.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
-$(C_BUILDDIR)/battle_controllers.d: src/battle_controllers.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_controllers.d
-
-$(C_BUILDDIR)/decompress.d: src/decompress.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/decompress.d
-
-$(C_BUILDDIR)/battle_bg.d: src/battle_bg.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_bg.d
-
-$(C_BUILDDIR)/battle_main.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-
-
-$(C_BUILDDIR)/battle_util.d: src/battle_util.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_util.d
-$(C_BUILDDIR)/battle_script_commands.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_message.d: src/battle_message.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_message.d
 
 $(C_BUILDDIR)/battle_message.o: src/battle_message.c charmap.txt Makefile
 
@@ -1192,35 +1007,11 @@ $(C_BUILDDIR)/cable_car.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-
 $(C_BUILDDIR)/palette_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_anim_effects_3.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_anim_effects_2.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/battle_anim_effects_1.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_anim_mons.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/battle_anim_poison.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_bug.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_rock.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_ground.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_fight.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_ice.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_flying.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_psychic.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_electric.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_fire.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_anim_ghost.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/battle_anim_dark.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_dragon.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_normal.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_water.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_water.d: src/battle_anim_water.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/battle_anim_water.d
 
 $(C_BUILDDIR)/battle_anim_water.o: src/battle_anim_water.c Makefile charmap.txt graphics/battle_anims/unused/water.bin
-$(C_BUILDDIR)/battle_anim_sound_tasks.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_status_effects.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_mon_movement.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_anim_utility_funcs.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/mail.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/starter_choose.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/fldeff_flash.o: \
 	graphics/cave_transition/white.pal.gbapal \
@@ -1228,57 +1019,26 @@ $(C_BUILDDIR)/fldeff_flash.o: \
 	graphics/cave_transition/enter.pal.gbapal \
 	graphics/cave_transition/tilemap.bin.lz \
 	graphics/cave_transition/tiles.png.4bpp.lz
-$(C_BUILDDIR)/move_relearner.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/title_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/battle_anim_smokescreen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/rotating_tile_puzzle.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_tv.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/tv.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/bard_music.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/pokedex_area_region_map.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_message.o: CC1 = $(PREPROC) -i src/battle_message.c charmap.txt | $(CC)
-$(C_BUILDDIR)/diploma.o: CC1 = $(PREPROC) -i src/diploma.c charmap.txt | $(CC)
-$(C_BUILDDIR)/landmark.o: CC1 = $(PREPROC) -i src/landmark.c charmap.txt | $(CC)
-$(C_BUILDDIR)/pokedex_area_region_map.o: CC1 = $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/pokedex_area_region_map.c charmap.txt | $(CC)
-$(C_BUILDDIR)/move_relearner.o: CC1 = $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/move_relearner.c charmap.txt | $(CC)
-$(C_BUILDDIR)/pokeblock.o: CC1 = $(PREPROC) -i src/pokeblock.c charmap.txt | $(CC)
-$(C_BUILDDIR)/lilycove_lady.o: CC1 = $(PREPROC) -i src/lilycove_lady.c charmap.txt | $(CC)
-$(C_BUILDDIR)/apprentice.o: CC1 = $(PREPROC) -i src/apprentice.c charmap.txt | $(CC)
-$(C_BUILDDIR)/battle_tower.o: CC1 = $(PREPROC) -i src/battle_tower.c charmap.txt | $(CC)
-$(C_BUILDDIR)/braille.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/librfu_sio32id.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/berry_fix_program.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/contest_link_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/contest_link.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/mon_markings.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
-$(C_BUILDDIR)/sound.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-
-$(C_BUILDDIR)/reset_rtc_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/mirage_tower.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/match_call.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-$(C_BUILDDIR)/wild_encounter.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/bike.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-$(C_BUILDDIR)/event_object_lock.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-
-$(C_BUILDDIR)/field_special_scene.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-
-$(C_BUILDDIR)/trainer_pokemon_sprites.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/metatile_behavior.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-$(C_BUILDDIR)/fieldmap.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/battle_setup.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/trainer_see.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
-$(C_BUILDDIR)/field_control_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 $(C_BUILDDIR)/field_player_avatar.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
@@ -1292,16 +1052,8 @@ $(C_BUILDDIR)/libgcc/libgcc2.o: src/libgcc/libgcc2.c Makefile
 
 # Match the official agbcc newlib build: each libc function is compiled
 # from its own newlib source with old_agbcc -O2 -fno-builtin.
-$(C_BUILDDIR)/libc/%.o: src/libc/%.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { cpp -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -P -x c $< | tools/agbcc/bin/old_agbcc -O2 -fno-builtin -ffunction-sections -o - -; } > $(C_BUILDDIR)/libc/$*.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/libc/$*.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/libc/$*.gen.s
 
 # Use the same SDK include context for generated libc dependencies.
-$(C_BUILDDIR)/libc/%.d: src/libc/%.c Makefile
-	@mkdir -p $(dir $@)
-	@cpp -M -MT $(C_BUILDDIR)/libc/$*.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
 
 # The JP AGBPrint library was built unoptimised (-O0); AGBPutc lives in its
 # own object compiled from the unified source with -O2 because agbcc's -O0 naked-asm handling would
@@ -1312,32 +1064,6 @@ $(C_BUILDDIR)/libisagbprn_b.o: CFLAGS := -O0 -mthumb-interwork -fhex-asm
 $(C_BUILDDIR)/libisagbprn_a.o: CPPFLAGS += -DLIBISAGBPRN_PART_A
 $(C_BUILDDIR)/libisagbprn_putc.o: CPPFLAGS += -DLIBISAGBPRN_PART_PUTC
 $(C_BUILDDIR)/libisagbprn_b.o: CPPFLAGS += -DLIBISAGBPRN_PART_B
-$(C_BUILDDIR)/libisagbprn_a.o $(C_BUILDDIR)/libisagbprn_putc.o $(C_BUILDDIR)/libisagbprn_b.o: src/libisagbprn.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $@.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $@.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $@.gen.s
-
-# battle_interface is wired function-by-function (see ld_script_jp.txt), so
-# each function gets its own section and the still-asm functions stay in
-# asm/battle_interface_mid.s.
-$(C_BUILDDIR)/battle_interface.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-
-# link is wired function-by-function (see ld_script_jp.txt); the still-asm
-# functions (ProcessRecvCmds onward) stay in asm/link_mid.s.
-
-
-
-# link_rfu_3 is wired function-by-function (see ld_script_jp.txt); the
-# still-asm functions stay in asm/link_rfu.s.
-
-
-$(C_BUILDDIR)/link_rfu_3.d: src/link_rfu_3.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/link_rfu_3.d
-
 
 
 include sound/song_order.mk
@@ -1428,7 +1154,6 @@ graphics/battle_frontier/factory_screen/%.png.4bpp: graphics/battle_frontier/fac
 	$(GFX) $< $@
 
 
-
 graphics/cave_transition/%.png.4bpp: graphics/cave_transition/%.png | tools
 	$(GFX) $< $@
 
@@ -1497,55 +1222,20 @@ graphics/interface/%.png.gbapal: graphics/interface/%.png | tools
 	$(GFX) $< $@
 
 # Keep the JP Egg Hatch graphics reproducible from tracked PNG/PAL inputs.
-$(C_BUILDDIR)/egg_hatch.d: src/egg_hatch.c | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(C_BUILDDIR)/egg_hatch.d
 
 $(C_BUILDDIR)/egg_hatch.o: src/egg_hatch.c
 
 # Keep Evolution Sparkle graphics reproducible from the tracked PNG input.
-$(C_BUILDDIR)/evolution_graphics.d: src/evolution_graphics.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/evolution_graphics.d
-
-$(C_BUILDDIR)/evolution_graphics.o: src/evolution_graphics.c Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/evolution_graphics.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/evolution_graphics.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/evolution_graphics.gen.s
 
 # Keep Match Call UI graphics reproducible from tracked PNG inputs.
-$(C_BUILDDIR)/match_call.d: src/match_call.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/match_call.d
-
-$(C_BUILDDIR)/match_call.o: src/match_call.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/match_call.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/match_call.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/match_call.gen.s
 
 # Keep the Pokedex caught-ball graphic reproducible from its tracked PNG input.
-$(C_BUILDDIR)/pokedex.d: src/pokedex.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/pokedex.d
 
-$(C_BUILDDIR)/pokedex.o: src/pokedex.c Makefile charmap.txt include/battle_main.h include/pokedex.h \
-	src/data/pokemon/pokedex_orders.h \
-	src/data/pokemon/pokedex_text.h \
-	src/data/pokemon/pokedex_entries.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokedex.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokedex.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokedex.gen.s
+$(C_BUILDDIR)/pokedex.o: include/battle_main.h include/pokedex.h src/data/pokemon/pokedex_orders.h src/data/pokemon/pokedex_text.h src/data/pokemon/pokedex_entries.h
 
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary $< $@
@@ -1572,531 +1262,84 @@ $(SONG_OBJS): $(OBJ_DIR)/sound/songs/midi/%.o: sound/songs/midi/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(C_BUILDDIR)/item.o: src/item.c src/data/items.h src/data/text/item_descriptions.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/item.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/item.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/item.gen.s
+$(C_BUILDDIR)/item.o: src/data/items.h src/data/text/item_descriptions.h
 
-$(C_BUILDDIR)/pokenav_match_call_gfx.d: src/pokenav_match_call_gfx.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_match_call_gfx.d
-
-$(C_BUILDDIR)/pokenav_match_call_gfx.o: src/pokenav_match_call_gfx.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_match_call_gfx.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_match_call_gfx.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_match_call_gfx.gen.s
 
 $(C_BUILDDIR)/battle_script_commands.o: src/battle_script_commands.c charmap.txt Makefile
 
-$(C_BUILDDIR)/pokenav_region_map.d: src/pokenav_region_map.c Makefile include/constants/region_map_sections.h | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+$(C_BUILDDIR)/pokenav_region_map.d: include/constants/region_map_sections.h
 
--include $(C_BUILDDIR)/pokenav_region_map.d
 
-$(C_BUILDDIR)/pokenav_region_map.o: src/pokenav_region_map.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_region_map.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_region_map.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_region_map.gen.s
+$(C_BUILDDIR)/field_specials.d: include/constants/heal_locations.h
 
-$(C_BUILDDIR)/field_specials.d: src/field_specials.c Makefile include/constants/heal_locations.h | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/field_specials.d
-
-$(C_BUILDDIR)/field_specials.o: src/field_specials.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_specials.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_specials.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/field_specials.gen.s
-
-$(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: CPPFLAGS += -DPOKENAV_CONDITIONS_GFX_TAIL
-$(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: src/pokenav_conditions_gfx.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $@.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $@.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $@.gen.s
-$(C_BUILDDIR)/pokenav_conditions_gfx.d: src/pokenav_conditions_gfx.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/pokenav_conditions_gfx.d
 
-$(C_BUILDDIR)/pokenav_conditions_gfx.o: src/pokenav_conditions_gfx.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_conditions_gfx.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_conditions_gfx.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_conditions_gfx.gen.s
-
-$(C_BUILDDIR)/pokenav_ribbons_summary.d: src/pokenav_ribbons_summary.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_ribbons_summary.d
-
-$(C_BUILDDIR)/pokenav_ribbons_summary.o: src/pokenav_ribbons_summary.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_ribbons_summary.gen.s
 $(C_BUILDDIR)/braille.o: src/braille.c Makefile charmap.txt
-$(C_BUILDDIR)/mirage_tower.d: src/mirage_tower.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mirage_tower.d
-
-$(C_BUILDDIR)/mirage_tower.o: src/mirage_tower.c Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/mirage_tower.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mirage_tower.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/mirage_tower.gen.s
-$(C_BUILDDIR)/battle_transition_frontier.o: src/battle_transition_frontier.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_transition_frontier.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_transition_frontier.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_transition_frontier.gen.s
-$(C_BUILDDIR)/mystery_event_msg.o: src/mystery_event_msg.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/mystery_event_msg.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mystery_event_msg.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/mystery_event_msg.gen.s
-$(C_BUILDDIR)/pokemon_summary_screen.o: src/pokemon_summary_screen.c Makefile charmap.txt include/constants/pokemon.h include/global.h src/data/text/nature_names.h \
-	src/data/text/move_descriptions.h include/pokemon_summary_screen.h \
-	include/constants/moves.h include/graphics.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokemon_summary_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon_summary_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokemon_summary_screen.gen.s
-$(C_BUILDDIR)/graphics.o: src/graphics.c src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h \
-	graphics/summary_screen/effect_battle.bin graphics/summary_screen/effect_contest.bin graphics/summary_screen/effect_cancel.bin \
-	graphics/battle_anims/sprites/flying_dirt.png.4bpp.lz graphics/battle_anims/sprites/flying_dirt.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz graphics/battle_anims/backgrounds/sandstorm_brew.png.4bpp.lz \
-	graphics/battle_anims/sprites/metal_sound_waves.png.4bpp.lz graphics/battle_anims/sprites/metal_sound_waves.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/ice.png.4bpp.lz graphics/battle_anims/backgrounds/ice.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/ice.bin.lz graphics/battle_anims/sprites/icicle_spear.png.4bpp.lz \
-	graphics/battle_anims/sprites/icicle_spear.png.gbapal.lz \
-	graphics/contest/nextturn.png.4bpp.lz graphics/contest/nextturn_numbers.png.4bpp \
-	graphics/contest/nextturn_random.png.4bpp \
-	graphics/contest/applause.png.4bpp.lz graphics/contest/applause_meter.png.4bpp \
-	graphics/contest/nextturn.png.gbapal \
-	graphics/battle_anims/unused/unknown_1.bin graphics/battle_anims/unused/unknown_2.bin graphics/battle_anims/unused/unknown_3.bin \
-	graphics/battle_anims/sprites/splash.png.4bpp.lz graphics/battle_anims/sprites/splash.png.gbapal.lz \
-	graphics/battle_anims/sprites/sweat_bead.png.4bpp.lz graphics/battle_anims/sprites/pokeblock.png.4bpp.lz \
-	graphics/battle_anims/sprites/pokeblock.png.gbapal.lz graphics/battle_anims/sprites/gem_1.png.4bpp.lz \
-	graphics/battle_anims/sprites/gem_2.png.4bpp.lz graphics/battle_anims/sprites/gem_3.png.4bpp.lz \
-	graphics/battle_anims/sprites/gem_1.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.png.4bpp.lz \
-	graphics/battle_anims/backgrounds/in_air.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.bin.lz \
-	graphics/battle_anims/sprites/protect.png.4bpp.lz graphics/battle_anims/sprites/protect.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/water_muddy.pal.gbapal.lz  \
-	graphics/pokemon/egg/icon.png.4bpp graphics/battle_anims/backgrounds/ghost.png.4bpp.lz \
-	graphics/battle_anims/backgrounds/ghost.png.gbapal.lz graphics/battle_anims/backgrounds/ghost.bin.lz \
-	graphics/battle_anims/sprites/whip_hit.pal.gbapal.lz graphics/battle_anims/backgrounds/solarbeam.pal.gbapal.lz \
-	graphics/battle_anims/backgrounds/solarbeam.bin.lz \
-	graphics/battle_anims/backgrounds/cosmic.png.gbapal.lz graphics/battle_anims/backgrounds/cosmic.png.4bpp.lz \
-	graphics/battle_anims/backgrounds/cosmic.bin.lz graphics/battle_anims/sprites/slam_hit_2.png.gbapal.lz \
-	graphics/battle_anims/sprites/slam_hit_2.png.4bpp.lz \
-	graphics/battle_anims/backgrounds/fog.bin.lz graphics/battle_anims/sprites/weather_ball.png.gbapal.lz \
-	graphics/battle_anims/sprites/weather_ball.png.4bpp.lz graphics/battle_anims/backgrounds/scary_face_player.bin.lz \
-	graphics/battle_anims/backgrounds/scary_face_opponent.bin.lz graphics/battle_anims/backgrounds/scary_face_contest.bin.lz \
-	graphics/battle_anims/sprites/hail.png.4bpp.lz graphics/battle_anims/sprites/hail.png.gbapal.lz \
-	graphics/battle_anims/sprites/green_spike.png.4bpp.lz graphics/battle_anims/sprites/green_spike.png.gbapal.lz \
-	graphics/battle_anims/sprites/white_circle_of_light.pal.gbapal.lz graphics/battle_anims/sprites/glowy_blue_orb.pal.gbapal.lz \
-	graphics/battle_anims/sprites/recycle.png.4bpp.lz graphics/battle_anims/sprites/recycle.png.gbapal.lz \
-	graphics/battle_anims/sprites/red_particles.png.4bpp.lz graphics/battle_anims/sprites/red_particles.png.gbapal.lz \
-	graphics/battle_anims/sprites/dirt_mound.png.4bpp.lz graphics/battle_anims/sprites/dirt_mound.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/fissure.png.4bpp.lz graphics/battle_anims/backgrounds/fissure.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/fissure.bin.lz graphics/battle_anims/sprites/bird.png.4bpp.lz \
-	graphics/battle_anims/sprites/bird.png.gbapal.lz graphics/battle_anims/sprites/cross_impact.png.4bpp.lz \
-	graphics/battle_anims/sprites/cross_impact.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/water.png.4bpp.lz graphics/battle_anims/backgrounds/water.png.gbapal.lz \
-	graphics/battle_anims/backgrounds/water_opponent.bin.lz graphics/battle_anims/backgrounds/water_player.bin.lz \
-	graphics/battle_anims/backgrounds/water_contest.bin.lz graphics/battle_anims/sprites/slash_2.pal.gbapal.lz \
-	graphics/battle_anims/sprites/white_shadow.png.4bpp.lz graphics/battle_anims/sprites/white_shadow.png.gbapal.lz \
-	$(wildcard graphics/bag/* graphics/berries/* graphics/pokeblock/* graphics/pokenav/*.lz graphics/pokenav/*.gbapal graphics/pokenav/left_headers/*.lz graphics/pokenav/left_headers/*.gbapal graphics/unused/cherry.* graphics/unused/jp/menu_specialized/* graphics/pokemon/icon_palettes/*.gbapal) Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/graphics.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/graphics.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/graphics.gen.s
-
-$(C_BUILDDIR)/graphics.d: src/graphics.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/graphics.d
-
-$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_factory_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_factory_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_factory_screen.gen.s
-
-$(C_BUILDDIR)/menu.o: src/menu.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/menu.gen.s
-
-$(C_BUILDDIR)/starter_choose.o: src/starter_choose.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/starter_choose.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/starter_choose.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/starter_choose.gen.s
-
-$(C_BUILDDIR)/wallclock.o: src/wallclock.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/wallclock.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/wallclock.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/wallclock.gen.s
-
-$(C_BUILDDIR)/fldeff_flash.o: src/fldeff_flash.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/fldeff_flash.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/fldeff_flash.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/fldeff_flash.gen.s
-
-$(C_BUILDDIR)/text_window.o: src/text_window.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/text_window.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/text_window.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/text_window.gen.s
 
 
-$(C_BUILDDIR)/sound_check.o: src/sound_check.c src/data/sound_check.h charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/sound_check.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/sound_check.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/sound_check.gen.s
-
-$(C_BUILDDIR)/berry_blender.o: src/berry_blender.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/berry_blender.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/berry_blender.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/berry_blender.gen.s
+$(C_BUILDDIR)/pokemon_summary_screen.o: include/constants/pokemon.h include/global.h src/data/text/nature_names.h src/data/text/move_descriptions.h include/pokemon_summary_screen.h include/constants/moves.h include/graphics.h
+$(C_BUILDDIR)/graphics.o: src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h graphics/summary_screen/effect_battle.bin graphics/summary_screen/effect_contest.bin graphics/summary_screen/effect_cancel.bin graphics/battle_anims/sprites/flying_dirt.png.4bpp.lz graphics/battle_anims/sprites/flying_dirt.png.gbapal.lz graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz graphics/battle_anims/backgrounds/sandstorm_brew.png.4bpp.lz graphics/battle_anims/sprites/metal_sound_waves.png.4bpp.lz graphics/battle_anims/sprites/metal_sound_waves.png.gbapal.lz graphics/battle_anims/backgrounds/ice.png.4bpp.lz graphics/battle_anims/backgrounds/ice.png.gbapal.lz graphics/battle_anims/backgrounds/ice.bin.lz graphics/battle_anims/sprites/icicle_spear.png.4bpp.lz graphics/battle_anims/sprites/icicle_spear.png.gbapal.lz graphics/contest/nextturn.png.4bpp.lz graphics/contest/nextturn_numbers.png.4bpp graphics/contest/nextturn_random.png.4bpp graphics/contest/applause.png.4bpp.lz graphics/contest/applause_meter.png.4bpp graphics/contest/nextturn.png.gbapal graphics/battle_anims/unused/unknown_1.bin graphics/battle_anims/unused/unknown_2.bin graphics/battle_anims/unused/unknown_3.bin graphics/battle_anims/sprites/splash.png.4bpp.lz graphics/battle_anims/sprites/splash.png.gbapal.lz graphics/battle_anims/sprites/sweat_bead.png.4bpp.lz graphics/battle_anims/sprites/pokeblock.png.4bpp.lz graphics/battle_anims/sprites/pokeblock.png.gbapal.lz graphics/battle_anims/sprites/gem_1.png.4bpp.lz graphics/battle_anims/sprites/gem_2.png.4bpp.lz graphics/battle_anims/sprites/gem_3.png.4bpp.lz graphics/battle_anims/sprites/gem_1.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.png.4bpp.lz graphics/battle_anims/backgrounds/in_air.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.bin.lz graphics/battle_anims/sprites/protect.png.4bpp.lz graphics/battle_anims/sprites/protect.png.gbapal.lz graphics/battle_anims/backgrounds/water_muddy.pal.gbapal.lz graphics/pokemon/egg/icon.png.4bpp graphics/battle_anims/backgrounds/ghost.png.4bpp.lz graphics/battle_anims/backgrounds/ghost.png.gbapal.lz graphics/battle_anims/backgrounds/ghost.bin.lz graphics/battle_anims/sprites/whip_hit.pal.gbapal.lz graphics/battle_anims/backgrounds/solarbeam.pal.gbapal.lz graphics/battle_anims/backgrounds/solarbeam.bin.lz graphics/battle_anims/backgrounds/cosmic.png.gbapal.lz graphics/battle_anims/backgrounds/cosmic.png.4bpp.lz graphics/battle_anims/backgrounds/cosmic.bin.lz graphics/battle_anims/sprites/slam_hit_2.png.gbapal.lz graphics/battle_anims/sprites/slam_hit_2.png.4bpp.lz graphics/battle_anims/backgrounds/fog.bin.lz graphics/battle_anims/sprites/weather_ball.png.gbapal.lz graphics/battle_anims/sprites/weather_ball.png.4bpp.lz graphics/battle_anims/backgrounds/scary_face_player.bin.lz graphics/battle_anims/backgrounds/scary_face_opponent.bin.lz graphics/battle_anims/backgrounds/scary_face_contest.bin.lz graphics/battle_anims/sprites/hail.png.4bpp.lz graphics/battle_anims/sprites/hail.png.gbapal.lz graphics/battle_anims/sprites/green_spike.png.4bpp.lz graphics/battle_anims/sprites/green_spike.png.gbapal.lz graphics/battle_anims/sprites/white_circle_of_light.pal.gbapal.lz graphics/battle_anims/sprites/glowy_blue_orb.pal.gbapal.lz graphics/battle_anims/sprites/recycle.png.4bpp.lz graphics/battle_anims/sprites/recycle.png.gbapal.lz graphics/battle_anims/sprites/red_particles.png.4bpp.lz graphics/battle_anims/sprites/red_particles.png.gbapal.lz graphics/battle_anims/sprites/dirt_mound.png.4bpp.lz graphics/battle_anims/sprites/dirt_mound.png.gbapal.lz graphics/battle_anims/backgrounds/fissure.png.4bpp.lz graphics/battle_anims/backgrounds/fissure.png.gbapal.lz graphics/battle_anims/backgrounds/fissure.bin.lz graphics/battle_anims/sprites/bird.png.4bpp.lz graphics/battle_anims/sprites/bird.png.gbapal.lz graphics/battle_anims/sprites/cross_impact.png.4bpp.lz graphics/battle_anims/sprites/cross_impact.png.gbapal.lz graphics/battle_anims/backgrounds/water.png.4bpp.lz graphics/battle_anims/backgrounds/water.png.gbapal.lz graphics/battle_anims/backgrounds/water_opponent.bin.lz graphics/battle_anims/backgrounds/water_player.bin.lz graphics/battle_anims/backgrounds/water_contest.bin.lz graphics/battle_anims/sprites/slash_2.pal.gbapal.lz graphics/battle_anims/sprites/white_shadow.png.4bpp.lz graphics/battle_anims/sprites/white_shadow.png.gbapal.lz $(wildcard graphics/bag/* graphics/berries/* graphics/pokeblock/* graphics/pokenav/*.lz graphics/pokenav/*.gbapal graphics/pokenav/left_headers/*.lz graphics/pokenav/left_headers/*.gbapal graphics/unused/cherry.* graphics/unused/jp/menu_specialized/* graphics/pokemon/icon_palettes/*.gbapal)
 
 
-$(C_BUILDDIR)/field_weather.o: src/field_weather.c $(wildcard graphics/weather/drought/*)
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_weather.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_weather.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/field_weather.gen.s
+$(C_BUILDDIR)/sound_check.o: src/data/sound_check.h
 
-$(C_BUILDDIR)/field_weather_effect.o: src/field_weather_effect.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_weather_effect.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_weather_effect.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/field_weather_effect.gen.s
+
+$(C_BUILDDIR)/field_weather.o: $(wildcard graphics/weather/drought/*)
+
 
 $(C_BUILDDIR)/field_effect.o: src/field_effect.c
 
-$(C_BUILDDIR)/map_name_popup.d: src/map_name_popup.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/map_name_popup.d
-
-$(C_BUILDDIR)/map_name_popup.o: src/map_name_popup.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/map_name_popup.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/map_name_popup.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/map_name_popup.gen.s
-$(C_BUILDDIR)/item_menu_icons.d: src/item_menu_icons.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/item_menu_icons.d
-
-$(C_BUILDDIR)/item_menu_icons.o: src/item_menu_icons.c $(wildcard graphics/bag/rotating_ball.* graphics/unused/cherry.*) Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/item_menu_icons.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/item_menu_icons.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/item_menu_icons.gen.s
-$(C_BUILDDIR)/pokenav_menu_handler_gfx.d: src/pokenav_menu_handler_gfx.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_menu_handler_gfx.d
-
-$(C_BUILDDIR)/pokenav_menu_handler_gfx.o: src/pokenav_menu_handler_gfx.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_menu_handler_gfx.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_menu_handler_gfx.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_menu_handler_gfx.gen.s
-
-$(C_BUILDDIR)/pokenav_list.d: src/pokenav_list.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_list.d
-
-$(C_BUILDDIR)/pokenav_list.o: src/pokenav_list.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_list.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_list.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_list.gen.s
+$(C_BUILDDIR)/item_menu_icons.o: $(wildcard graphics/bag/rotating_ball.* graphics/unused/cherry.*)
 
 
+$(C_BUILDDIR)/pokenav_match_call_list.o: src/data/text/match_call_messages.h
 
 
-$(C_BUILDDIR)/pokenav_match_call_list.o: src/pokenav_match_call_list.c src/data/text/match_call_messages.h charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_match_call_list.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_match_call_list.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_match_call_list.gen.s
+$(C_BUILDDIR)/menu_specialized.o: include/pokemon_summary_screen.h
 
-$(C_BUILDDIR)/menu_specialized.d: src/menu_specialized.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/menu_specialized.d
+$(C_BUILDDIR)/trainer_hill.o: src/data/battle_frontier/trainer_hill.h $(wildcard graphics/trainer_hill/maps_jp/floor_?/*)
 
-$(C_BUILDDIR)/menu_specialized.o: src/menu_specialized.c Makefile charmap.txt include/pokemon_summary_screen.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/menu_specialized.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/menu_specialized.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/menu_specialized.gen.s
+$(C_BUILDDIR)/trade.d: src/data/trade.h
 
-$(C_BUILDDIR)/pokenav_match_call_data.d: src/pokenav_match_call_data.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_match_call_data.d
-
-$(C_BUILDDIR)/pokenav_match_call_data.o: src/pokenav_match_call_data.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_match_call_data.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_match_call_data.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_match_call_data.gen.s
-
-$(C_BUILDDIR)/trainer_hill.o: src/trainer_hill.c Makefile charmap.txt src/data/battle_frontier/trainer_hill.h $(wildcard graphics/trainer_hill/maps_jp/floor_?/*)
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/trainer_hill.gen.s
-	@awk '/^\.Lfe[0-9]:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/trainer_hill.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/trainer_hill.gen.s
-
-$(C_BUILDDIR)/trade.d: src/trade.c src/data/trade.h Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/trade.d
 
 $(C_BUILDDIR)/trade.o: src/trade.c src/data/trade.h Makefile charmap.txt
 
 
-$(C_BUILDDIR)/start_menu.d: src/start_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/start_menu.d
-
-$(C_BUILDDIR)/start_menu.o: src/start_menu.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/start_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/start_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/start_menu.gen.s
-
-$(C_BUILDDIR)/contest.d: src/contest.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/contest.d
-
 $(C_BUILDDIR)/contest.o: src/contest.c src/data/contest_opponents.h src/data/contest_text_tables.h charmap.txt Makefile
 
-$(C_BUILDDIR)/berry.o: src/berry.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/berry.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/berry.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/berry.gen.s
 
 # Encode the JP-only unused task-overflow text while preserving the module code.
 $(C_BUILDDIR)/battle_anim_status_effects.o: src/battle_anim_status_effects.c Makefile charmap.txt
 
 # JP fixed-width default names in strings.c use _()/__() charmap literals.
-$(C_BUILDDIR)/strings.o: src/strings.c charmap.txt Makefile include/strings.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/strings.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/strings.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/strings.gen.s
+$(C_BUILDDIR)/strings.o: include/strings.h
 
-$(C_BUILDDIR)/text_input_strings.o: src/text_input_strings.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/text_input_strings.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/text_input_strings.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/text_input_strings.gen.s
-
-$(C_BUILDDIR)/naming_screen.o: src/naming_screen.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/naming_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/naming_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/naming_screen.gen.s
 
 $(C_BUILDDIR)/reset_rtc_screen.o: src/reset_rtc_screen.c charmap.txt
 
-$(C_BUILDDIR)/trainer_card.o: src/trainer_card.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/trainer_card.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/trainer_card.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/trainer_card.gen.s
 
+$(C_BUILDDIR)/pokemon_storage_system.o: graphics_file_rules.mk src/data/wallpapers.h include/constants/moves.h include/constants/maps.h include/constants/map_groups.h
 
-$(C_BUILDDIR)/frontier_pass.o: src/frontier_pass.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/frontier_pass.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/frontier_pass.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/frontier_pass.gen.s
-
-$(C_BUILDDIR)/pokemon_storage_system.o: src/pokemon_storage_system.c Makefile graphics_file_rules.mk charmap.txt \
-	src/data/wallpapers.h include/constants/moves.h include/constants/maps.h include/constants/map_groups.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokemon_storage_system.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon_storage_system.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokemon_storage_system.gen.s
-
-$(C_BUILDDIR)/move_relearner.d: src/move_relearner.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/move_relearner.d
 
 $(C_BUILDDIR)/move_relearner.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/cable_car.o: src/cable_car.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/cable_car.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/cable_car.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/cable_car.gen.s
 
-$(C_BUILDDIR)/intro.o: src/intro.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/intro.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/intro.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/intro.gen.s
+$(C_BUILDDIR)/credits.o: src/data/credits.h
 
-$(C_BUILDDIR)/field_region_map.o: src/field_region_map.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_region_map.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_region_map.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/field_region_map.gen.s
-
-$(C_BUILDDIR)/option_menu.o: src/option_menu.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/option_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/option_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/option_menu.gen.s
-
-$(C_BUILDDIR)/hall_of_fame.o: src/hall_of_fame.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/hall_of_fame.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/hall_of_fame.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/hall_of_fame.gen.s
-
-$(C_BUILDDIR)/credits.d: src/credits.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/credits.d
-
-$(C_BUILDDIR)/credits.o: src/credits.c src/data/credits.h charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/credits.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/credits.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/credits.gen.s
-
-$(C_BUILDDIR)/diploma.d: src/diploma.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/diploma.d
-
-$(C_BUILDDIR)/diploma.o: src/diploma.c charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/diploma.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/diploma.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/diploma.gen.s
-
-$(C_BUILDDIR)/event_object_movement.d: src/event_object_movement.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/event_object_movement.d
 
 $(C_BUILDDIR)/event_object_movement.o: src/event_object_movement.c Makefile charmap.txt
 
-$(C_BUILDDIR)/tileset_anims.d: src/tileset_anims.c | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/tileset_anims.d
-
-$(C_BUILDDIR)/tileset_anims.o: src/tileset_anims.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
-
-$(C_BUILDDIR)/rotating_gate.o: src/rotating_gate.c graphics/rotating_gates/l1.png.4bpp graphics/rotating_gates/l2.png.4bpp graphics/rotating_gates/l3.png.4bpp graphics/rotating_gates/l4.png.4bpp graphics/rotating_gates/t1.png.4bpp graphics/rotating_gates/t2.png.4bpp graphics/rotating_gates/t3.png.4bpp graphics/rotating_gates/t4.png.4bpp
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/rotating_gate.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/rotating_gate.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/rotating_gate.gen.s
+$(C_BUILDDIR)/rotating_gate.o: graphics/rotating_gates/l1.png.4bpp graphics/rotating_gates/l2.png.4bpp graphics/rotating_gates/l3.png.4bpp graphics/rotating_gates/l4.png.4bpp graphics/rotating_gates/t1.png.4bpp graphics/rotating_gates/t2.png.4bpp graphics/rotating_gates/t3.png.4bpp graphics/rotating_gates/t4.png.4bpp
 
 $(C_BUILDDIR)/easy_chat.o: src/easy_chat.c Makefile charmap.txt
 
-$(C_BUILDDIR)/text.d: src/text.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/text.d
-
-
-$(C_BUILDDIR)/fonts.d: src/fonts.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/fonts.d
-
-
-
-
-
-
-
-
-
-
-$(C_BUILDDIR)/%.o: src/%.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/$*.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/$*.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/$*.gen.s
-
-$(C_BUILDDIR)/trainer_see.d: src/trainer_see.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/trainer_see.d
-
-$(C_BUILDDIR)/trainer_see.o: src/trainer_see.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@$(CPP) $(CPPFLAGS) -P -x c $< > $(C_BUILDDIR)/trainer_see.pre.c
-	@$(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt < $(C_BUILDDIR)/trainer_see.pre.c > $(C_BUILDDIR)/trainer_see.preproc.c
-	@$(CC) $(CFLAGS) -o $(C_BUILDDIR)/trainer_see.gen.s $(C_BUILDDIR)/trainer_see.preproc.c
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/trainer_see.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/trainer_see.pre.c $(C_BUILDDIR)/trainer_see.preproc.c $(C_BUILDDIR)/trainer_see.gen.s
 
 $(C_BUILDDIR)/battle_interface.o: src/battle_interface.c Makefile charmap.txt
-
-$(C_BUILDDIR)/link.d: src/link.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/link.d
 
 
 $(OBJ_DIR)/data/event_scripts.d: data/event_scripts.s | tools
@@ -2189,8 +1432,6 @@ $(OBJ_DIR)/data/maps.o: data/maps.s baserom_jp.gba
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
 
-
-
 $(OBJ_DIR)/data/data_b2c_mid2.o: data/data_b2c_mid2.s baserom_jp.gba
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
@@ -2230,7 +1471,6 @@ $(OBJ_DIR)/data/rom_tail.o: data/rom_tail.s baserom_jp.gba
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
 
-
 $(OBJ_DIR)/data/multiboot_ereader.o: data/multiboot_ereader.s data/mb_ereader.gba
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
@@ -2239,27 +1479,10 @@ $(OBJ_DIR)/data/multiboot_berry_glitch_fix.o: data/multiboot_berry_glitch_fix.s 
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
-$(C_BUILDDIR)/libc/mprec.o: src/libc/mprec.c
-	@mkdir -p $(C_BUILDDIR)/libc
-	@set -o pipefail; { cpp -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -I tools/agbcc-src/libc/stdlib -D__IEEE_LITTLE_ENDIAN -nostdinc -undef -P -x c $< | tools/agbcc/bin/old_agbcc -O2 -fno-builtin -ffunction-sections -o - -; } > $(C_BUILDDIR)/libc/mprec_gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/libc/mprec_gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/libc/mprec_gen.s
 
 JP_SLOT_MACHINE_INTERMEDIATES := $(JP_GRAPHICS_GFX_ROOT)graphics/slot_machine/reel_time_pikachu.png.4bpp \
     $(JP_GRAPHICS_GFX_ROOT)graphics/slot_machine/reel_time_machine.png.4bpp \
     $(JP_GRAPHICS_GFX_ROOT)graphics/slot_machine/reel_time_gfx.4bpp
-
-$(C_BUILDDIR)/slot_machine.d: src/slot_machine.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/slot_machine.d
-
-$(C_BUILDDIR)/slot_machine.o: src/slot_machine.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/slot_machine.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/slot_machine.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/slot_machine.gen.s
 
 
 JP_MON_MARKINGS_MENU_ASSETS := graphics/interface/mon_markings_menu.png.gbapal \
@@ -2300,31 +1523,11 @@ graphics/pokeblock/use_screen/nature.pal.gbapal: graphics/pokeblock/use_screen/n
 $(C_BUILDDIR)/graphics.o: $(JP_USE_POKEBLOCK_ASSETS)
 $(C_BUILDDIR)/use_pokeblock.o: $(JP_USE_POKEBLOCK_ASSETS) graphics/pokeblock/use_screen/mon_frame_pal.bin
 
-$(C_BUILDDIR)/use_pokeblock.o: src/use_pokeblock.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/use_pokeblock.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/use_pokeblock.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/use_pokeblock.gen.s
-
-$(C_BUILDDIR)/mon_markings.d: src/mon_markings.c | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mon_markings.d
 
 $(C_BUILDDIR)/mon_markings.o: src/mon_markings.c charmap.txt $(JP_MON_MARKINGS_COMBO_ASSETS)
 
-$(C_BUILDDIR)/battle_records.d: src/battle_records.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/battle_records.d
-
-$(C_BUILDDIR)/battle_records.o: src/battle_records.c Makefile charmap.txt graphics/trainer_hill/records_window.bin
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_records.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_records.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_records.gen.s
+$(C_BUILDDIR)/battle_records.o: graphics/trainer_hill/records_window.bin
 
 include audio_rules.mk
 include graphics_file_rules.mk
@@ -2810,11 +2013,7 @@ graphics/field_effects/pics/record_mix_lights.png_mwidth_4__mheight_1.4bpp: grap
 graphics/field_effects/palettes/record_mix_lights.pal.gbapal: graphics/field_effects/palettes/record_mix_lights.pal | tools
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/fldeff_misc.o: src/fldeff_misc.c charmap.txt $(JP_FLDEFF_MISC_ASSETS) include/fldeff_misc.h include/constants/field_effects.h include/event_object_movement.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/fldeff_misc.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/fldeff_misc.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/fldeff_misc.gen.s
+$(C_BUILDDIR)/fldeff_misc.o: $(JP_FLDEFF_MISC_ASSETS) include/fldeff_misc.h include/constants/field_effects.h include/event_object_movement.h
 
 JP_BATTLE_ANIM_FAMILY_ASSETS := graphics/interface/blank.png.4bpp.lz \
 	graphics/battle_anims/sprites/bubble.png.4bpp.lz \
@@ -3361,17 +2560,8 @@ $(JP_BATTLE_ANIM_FAMILY_ASSETS): %.lz: % Makefile | tools
 
 $(C_BUILDDIR)/graphics.o: $(JP_BATTLE_ANIM_FAMILY_ASSETS)
 
-$(C_BUILDDIR)/evolution_scene.d: src/evolution_scene.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/evolution_scene.d
-
-$(C_BUILDDIR)/evolution_scene.o: src/evolution_scene.c charmap.txt $(JP_EVOLUTION_SCENE_ASSETS) Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/evolution_scene.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/evolution_scene.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/evolution_scene.gen.s
+$(C_BUILDDIR)/evolution_scene.o: $(JP_EVOLUTION_SCENE_ASSETS)
 
 $(C_BUILDDIR)/pokemon.o: src/pokemon.c charmap.txt include/battle.h include/constants/abilities.h include/constants/battle_frontier.h include/constants/battle_move_effects.h include/constants/item_effects.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/tms_hms.h include/constants/trainers.h include/global.h include/pokemon.h src/data/battle_moves.h src/data/pokemon/cry_ids.h src/data/pokemon/evolution.h src/data/pokemon/experience_tables.h src/data/pokemon/item_effects.h src/data/pokemon/level_up_learnset_pointers.h src/data/pokemon/level_up_learnsets.h src/data/pokemon/species_info.h src/data/pokemon/tmhm_learnsets.h src/data/pokemon/trainer_class_lookups.h Makefile
 
@@ -3428,11 +2618,7 @@ $(C_BUILDDIR)/graphics.o: $(JP_FRONTIER_UI_ASSETS)
 
 $(C_BUILDDIR)/graphics.o: src/data/graphics/intro_scene.h
 
-$(C_BUILDDIR)/intro_credits_graphics.o: src/intro_credits_graphics.c charmap.txt include/intro_credits_graphics.h include/graphics.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/intro_credits_graphics.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/intro_credits_graphics.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/intro_credits_graphics.gen.s
+$(C_BUILDDIR)/intro_credits_graphics.o: include/intro_credits_graphics.h include/graphics.h
 
 JP_BATTLE_ENTRY_ASSETS := graphics/battle_environment/building/anim_map.bin.lz \
 	graphics/battle_environment/building/anim_tiles.png.4bpp.lz \
@@ -4438,11 +3624,7 @@ graphics/contest/results_screen/text_window.png.4bpp: %.png.4bpp: %.png Makefile
 graphics/contest/results_screen/text_window.pal.gbapal graphics/interface/blank.pal.gbapal: %.pal.gbapal: %.pal Makefile | tools
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/contest_util.o: src/contest_util.c charmap.txt include/graphics.h include/sprite.h include/bg.h include/window.h include/util.h $(JP_CONTEST_RESULTS_ASSETS)
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/contest_util.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/contest_util.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/contest_util.gen.s
+$(C_BUILDDIR)/contest_util.o: include/graphics.h include/sprite.h include/bg.h include/window.h include/util.h $(JP_CONTEST_RESULTS_ASSETS)
 
 JP_ITEM_ICON_ASSETS := graphics/items/icon_palettes/acro_bike.pal.gbapal.lz \
 	graphics/items/icon_palettes/aguav_berry.pal.gbapal.lz \
@@ -5008,17 +4190,8 @@ $(filter %.lz,$(JP_ROULETTE_ASSETS)): %.lz: % Makefile | tools
 
 $(C_BUILDDIR)/graphics.o: $(JP_ROULETTE_ASSETS)
 
-$(C_BUILDDIR)/roulette.d: src/roulette.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(C_BUILDDIR)/roulette.d
-
-$(C_BUILDDIR)/roulette.o: src/roulette.c charmap.txt $(JP_ROULETTE_ASSETS) include/global.h include/malloc.h include/bg.h include/coins.h include/decompress.h include/event_data.h include/field_screen_effect.h include/gpu_regs.h include/graphics.h include/m4a.h include/main.h include/menu.h include/menu_helpers.h include/overworld.h include/palette.h include/palette_util.h include/random.h include/roulette.h include/rtc.h include/scanline_effect.h include/script.h include/sound.h include/sprite.h include/string_util.h include/strings.h include/task.h include/trig.h include/tv.h include/window.h include/constants/coins.h include/constants/rgb.h include/constants/roulette.h include/constants/songs.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/roulette.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/roulette.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/roulette.gen.s
+$(C_BUILDDIR)/roulette.o: $(JP_ROULETTE_ASSETS) include/global.h include/malloc.h include/bg.h include/coins.h include/decompress.h include/event_data.h include/field_screen_effect.h include/gpu_regs.h include/graphics.h include/m4a.h include/main.h include/menu.h include/menu_helpers.h include/overworld.h include/palette.h include/palette_util.h include/random.h include/roulette.h include/rtc.h include/scanline_effect.h include/script.h include/sound.h include/sprite.h include/string_util.h include/strings.h include/task.h include/trig.h include/tv.h include/window.h include/constants/coins.h include/constants/rgb.h include/constants/roulette.h include/constants/songs.h
 
 JP_MAIL_ASSETS := graphics/mail/bead/map.bin.lz \
 	graphics/mail/bead/palette.pal.gbapal \
@@ -5081,70 +4254,26 @@ $(filter %.lz,$(JP_MAIL_ASSETS)): %.lz: % Makefile | tools
 
 $(C_BUILDDIR)/graphics.o: src/data/graphics/mail.h $(JP_MAIL_ASSETS)
 
-$(C_BUILDDIR)/mail.d: src/mail.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mail.d
 
 $(C_BUILDDIR)/mail.o: src/mail.c charmap.txt include/graphics.h
 
-$(C_BUILDDIR)/pokedex_cry_screen.d: src/pokedex_cry_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/pokedex_cry_screen.d
+$(C_BUILDDIR)/pokedex_cry_screen.o: graphics/pokedex/cry_meter_map.bin
 
-$(C_BUILDDIR)/pokedex_cry_screen.o: src/pokedex_cry_screen.c Makefile charmap.txt graphics/pokedex/cry_meter_map.bin
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokedex_cry_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokedex_cry_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokedex_cry_screen.gen.s
-
-$(C_BUILDDIR)/give_gift_ribbon_to_party.d: src/give_gift_ribbon_to_party.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/give_gift_ribbon_to_party.d
 
 $(C_BUILDDIR)/give_gift_ribbon_to_party.o: src/give_gift_ribbon_to_party.c Makefile
 
-$(C_BUILDDIR)/field_special_scene.d: src/field_special_scene.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/field_special_scene.d
 
 $(C_BUILDDIR)/field_special_scene.o: src/field_special_scene.c Makefile
 
 JP_TILESET_GFX_ROOT := $(OBJ_DIR)/incgfx/
 
-$(C_BUILDDIR)/pokedex_area_screen.d: src/pokedex_area_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokedex_area_screen.d
-
-$(C_BUILDDIR)/pokedex_area_screen.o: src/pokedex_area_screen.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokedex_area_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokedex_area_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokedex_area_screen.gen.s
 
 # Match the US two-bank textbox palette source chain. Only the aggregate
 # keeps its canonical source pathname; encoded banks live in the build cache.
 
-$(C_BUILDDIR)/tilesets.d: src/tilesets.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_TILESET_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/tilesets.d
-
-$(C_BUILDDIR)/tilesets.o: src/tilesets.c src/data/tilesets/graphics.h src/data/tilesets/metatiles.h src/data/tilesets/headers.h Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_TILESET_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/tilesets.gen.s
-	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/tilesets.gen.s
-	@rm -f $(C_BUILDDIR)/tilesets.gen.s
+$(C_BUILDDIR)/tilesets.o: src/data/tilesets/graphics.h src/data/tilesets/metatiles.h src/data/tilesets/headers.h
 
 # Animated Pokemon front pictures use the same image inputs as pokeemerald.
 JP_ANIM_MON_FRONT_PIC_PNGS := $(wildcard graphics/pokemon/*/anim_front.png graphics/pokemon/*/*/anim_front.png)
@@ -5156,11 +4285,7 @@ JP_ANIM_MON_FRONT_PIC_INTERMEDIATES := $(patsubst %.lz,%,$(JP_ANIM_MON_FRONT_PIC
 graphics/pokemon/%.png.4bpp: graphics/pokemon/%.png | tools
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/anim_mon_front_pics.o: src/anim_mon_front_pics.c $(JP_ANIM_MON_FRONT_PIC_ASSETS)
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/anim_mon_front_pics.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/anim_mon_front_pics.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/anim_mon_front_pics.gen.s
+$(C_BUILDDIR)/anim_mon_front_pics.o: $(JP_ANIM_MON_FRONT_PIC_ASSETS)
 
 # Trainer pictures and palettes are generated from their editable inputs.
 JP_TRAINER_GRAPHICS_ASSETS := \
@@ -5431,109 +4556,12 @@ $(JP_POKENAV_OPTIONS_DIR)/options.4bpp: $(JP_POKENAV_OPTIONS_TILES) Makefile
 $(JP_POKENAV_OPTIONS_GFX): $(JP_POKENAV_OPTIONS_DIR)/options.4bpp Makefile | tools
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/pokenav_main_menu.d: src/pokenav_main_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_main_menu.d
-
-$(C_BUILDDIR)/pokenav_main_menu.o: src/pokenav_main_menu.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_main_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_main_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_main_menu.gen.s
-
-$(C_BUILDDIR)/pokenav_conditions_search_results.d: src/pokenav_conditions_search_results.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_conditions_search_results.d
-
-$(C_BUILDDIR)/pokenav_conditions_search_results.o: src/pokenav_conditions_search_results.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_conditions_search_results.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_conditions_search_results.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_conditions_search_results.gen.s
-
-$(C_BUILDDIR)/pokenav_ribbons_list.d: src/pokenav_ribbons_list.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_ribbons_list.d
-
-$(C_BUILDDIR)/pokenav_ribbons_list.o: src/pokenav_ribbons_list.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokenav_ribbons_list.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokenav_ribbons_list.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokenav_ribbons_list.gen.s
-
-$(C_BUILDDIR)/pokedex_area_region_map.d: src/pokedex_area_region_map.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokedex_area_region_map.d
 
 $(C_BUILDDIR)/pokedex_area_region_map.o: src/pokedex_area_region_map.c Makefile charmap.txt
 
-$(C_BUILDDIR)/pokemon_summary_screen.d: src/pokemon_summary_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/pokemon_summary_screen.d
+$(C_BUILDDIR)/pokemon_storage_system.d: src/data/wallpapers.h graphics_file_rules.mk
 
-$(C_BUILDDIR)/trainer_card.d: src/trainer_card.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/trainer_card.d
-
-$(C_BUILDDIR)/frontier_pass.d: src/frontier_pass.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/frontier_pass.d
-
-$(C_BUILDDIR)/pokemon_storage_system.d: src/pokemon_storage_system.c src/data/wallpapers.h Makefile graphics_file_rules.mk | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokemon_storage_system.d
-
-$(C_BUILDDIR)/berry_blender.d: src/berry_blender.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/berry_blender.d
-
-$(C_BUILDDIR)/field_effect.d: src/field_effect.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/field_effect.d
-
-$(C_BUILDDIR)/intro.d: src/intro.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/intro.d
-
-$(C_BUILDDIR)/intro_credits_graphics.d: src/intro_credits_graphics.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/intro_credits_graphics.d
-
-$(C_BUILDDIR)/title_screen.o: src/title_screen.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/title_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/title_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/title_screen.gen.s
-
-$(C_BUILDDIR)/title_screen.d: src/title_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/title_screen.d
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/title_screen/pokemon_logo.pal.gbapal: graphics/title_screen/pokemon_logo.pal Makefile | tools
 	@mkdir -p $(dir $@)
@@ -5543,23 +4571,6 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/title_screen/rayquaza_and_clouds.pal.gbapal: gra
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/naming_screen.d: src/naming_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/naming_screen.d
-
-$(C_BUILDDIR)/berry_crush.d: src/berry_crush.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/berry_crush.d
-
-$(C_BUILDDIR)/dodrio_berry_picking.d: src/dodrio_berry_picking.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/dodrio_berry_picking.d
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border.png.gbapal: graphics/dodrio_berry_picking/tree_border.png $(GFX)
 	@mkdir -p $(dir $@)
@@ -5569,393 +4580,88 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/bg.png.gbapal: graphics/dod
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/dodrio.png.gbapal: graphics/dodrio_berry_picking/dodrio.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/shiny.pal.gbapal: graphics/dodrio_berry_picking/shiny.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/status.png.gbapal: graphics/dodrio_berry_picking/status.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/berries.png.gbapal: graphics/dodrio_berry_picking/berries.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/berries.png.4bpp: graphics/dodrio_berry_picking/berries.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/berries.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/berries.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/cloud.png.gbapal: graphics/dodrio_berry_picking/cloud.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/bg.png.4bpp: graphics/dodrio_berry_picking/bg.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/bg.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/bg.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border.png.4bpp: graphics/dodrio_berry_picking/tree_border.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/status.png.4bpp: graphics/dodrio_berry_picking/status.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/status.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/status.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/cloud.png.4bpp: graphics/dodrio_berry_picking/cloud.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/cloud.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/cloud.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/dodrio.png.4bpp: graphics/dodrio_berry_picking/dodrio.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/dodrio.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/dodrio.png.4bpp $(GFX)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/bg.bin.lz: graphics/dodrio_berry_picking/bg.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border_right.bin.lz: graphics/dodrio_berry_picking/tree_border_right.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
+$(C_BUILDDIR)/data.o: src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h src/data/trainer_parties.h src/data/text/trainer_class_names.h src/data/trainers.h src/data/text/species_names.h src/data/text/move_names.h
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/tree_border_left.bin.lz: graphics/dodrio_berry_picking/tree_border_left.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-
-$(C_BUILDDIR)/pokemon_jump.d: src/pokemon_jump.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokemon_jump.d
-
-$(C_BUILDDIR)/data.o: src/data.c src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h src/data/trainer_parties.h src/data/text/trainer_class_names.h src/data/trainers.h src/data/text/species_names.h src/data/text/move_names.h charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/data.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/data.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/data.gen.s
-
-$(C_BUILDDIR)/data.d: src/data.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/data.d
-
-
-$(C_BUILDDIR)/minigame_countdown.d: src/minigame_countdown.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/minigame_countdown.d
-
-$(C_BUILDDIR)/battle_factory_screen.o: src/battle_factory_screen.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_factory_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_factory_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_factory_screen.gen.s
-
-$(C_BUILDDIR)/battle_factory_screen.d: src/battle_factory_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_factory_screen.d
-
-$(C_BUILDDIR)/contest_painting.o: src/contest_painting.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/contest_painting.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/contest_painting.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/contest_painting.gen.s
-
-$(C_BUILDDIR)/contest_painting.d: src/contest_painting.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/contest_painting.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/bg.pal.gbapal: graphics/picture_frame/bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool.png.4bpp: graphics/picture_frame/cool.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/beauty.png.4bpp: graphics/picture_frame/beauty.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/beauty.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/beauty.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cute.png.4bpp: graphics/picture_frame/cute.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cute.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cute.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/smart.png.4bpp: graphics/picture_frame/smart.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/smart.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/smart.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/tough.png.4bpp: graphics/picture_frame/tough.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/tough.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/tough.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/lobby.png_num_tiles_86__Wnum_tiles.4bpp: graphics/picture_frame/lobby.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -num_tiles 86 -Wnum_tiles
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/lobby.png_num_tiles_86__Wnum_tiles.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/lobby.png_num_tiles_86__Wnum_tiles.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool_map.bin.rl: graphics/picture_frame/cool_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/beauty_map.bin.rl: graphics/picture_frame/beauty_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cute_map.bin.rl: graphics/picture_frame/cute_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/smart_map.bin.rl: graphics/picture_frame/smart_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/tough_map.bin.rl: graphics/picture_frame/tough_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/lobby_map.bin.rl: graphics/picture_frame/lobby_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/starter_choose.d: src/starter_choose.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/starter_choose.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/tiles.png.gbapal: graphics/starter_choose/tiles.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/pokeball_selection.png.gbapal: graphics/starter_choose/pokeball_selection.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/starter_circle.png.gbapal: graphics/starter_choose/starter_circle.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/birch_bag.bin.lz: graphics/starter_choose/birch_bag.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/birch_grass.bin.lz: graphics/starter_choose/birch_grass.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/tiles.png.4bpp: graphics/starter_choose/tiles.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/tiles.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/tiles.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/pokeball_selection.png.4bpp: graphics/starter_choose/pokeball_selection.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/pokeball_selection.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/pokeball_selection.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/starter_circle.png.4bpp: graphics/starter_choose/starter_circle.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/starter_circle.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/starter_choose/starter_circle.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/field_weather.d: src/field_weather.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/field_weather.d
-
-$(C_BUILDDIR)/field_weather_effect.d: src/field_weather_effect.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/field_weather_effect.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/fog.pal.gbapal: graphics/weather/fog.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/cloud.png.gbapal: graphics/weather/cloud.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/sandstorm.png.gbapal: graphics/weather/sandstorm.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/fog_diagonal.png.4bpp: graphics/weather/fog_diagonal.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/fog_horizontal.png.4bpp: graphics/weather/fog_horizontal.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/cloud.png.4bpp: graphics/weather/cloud.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/snow0.png.4bpp: graphics/weather/snow0.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/snow1.png.4bpp: graphics/weather/snow1.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/bubble.png.4bpp: graphics/weather/bubble.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/ash.png.4bpp: graphics/weather/ash.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/rain.png.4bpp: graphics/weather/rain.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/weather/sandstorm.png.4bpp: graphics/weather/sandstorm.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/wallclock.d: src/wallclock.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/wallclock.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/male.pal.gbapal: graphics/wallclock/male.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/female.pal.gbapal: graphics/wallclock/female.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/clock_start.bin.lz: graphics/wallclock/clock_start.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/clock_view.bin.lz: graphics/wallclock/clock_view.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/clock.png.4bpp: graphics/wallclock/clock.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/clock.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/clock.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/hand.png.4bpp: graphics/wallclock/hand.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/hand.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/hand.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/wallclock/text_prompt.pal.gbapal: graphics/wallclock/text_prompt.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/reset_rtc_screen.d: src/reset_rtc_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/reset_rtc_screen.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/reset_rtc_screen/arrow_down.png.4bpp: graphics/reset_rtc_screen/arrow_down.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/reset_rtc_screen/arrow_right.png.4bpp: graphics/reset_rtc_screen/arrow_right.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/reset_rtc_screen/arrow.pal.gbapal: graphics/reset_rtc_screen/arrow.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/battle_transition.o: src/battle_transition.c charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_transition.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_transition.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_transition.gen.s
-
-$(C_BUILDDIR)/battle_transition.d: src/battle_transition.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_transition.d
-
-$(C_BUILDDIR)/battle_transition_frontier.d: src/battle_transition_frontier.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_transition_frontier.d
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_squares_blanktiles.png.4bpp: graphics/battle_transitions/frontier_squares_blanktiles.png $(GFX)
 	@mkdir -p $(dir $@)
@@ -5993,25 +4699,11 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_square_4.4bpp: $(JP_
 	@mkdir -p $(dir $@)
 	@cat $^ > $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo.png.gbapal: graphics/battle_transitions/frontier_logo.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo.png.4bpp: graphics/battle_transitions/frontier_logo.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo.bin.lz: graphics/battle_transitions/frontier_logo.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_squares_blanktiles.png.gbapal: graphics/battle_transitions/frontier_squares_blanktiles.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_square_1.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_square_1.4bpp $(GFX)
 	@mkdir -p $(dir $@)
@@ -6029,195 +4721,36 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_square_4.4bpp.lz: $(
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre.png.4bpp: graphics/battle_transitions/kyogre.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre.bin.lz: graphics/battle_transitions/kyogre.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon.png.4bpp: graphics/battle_transitions/groudon.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon.bin.lz: graphics/battle_transitions/groudon.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre_pt1.pal.gbapal: graphics/battle_transitions/kyogre_pt1.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/kyogre_pt2.pal.gbapal: graphics/battle_transitions/kyogre_pt2.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon_pt1.pal.gbapal: graphics/battle_transitions/groudon_pt1.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/groudon_pt2.pal.gbapal: graphics/battle_transitions/groudon_pt2.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/rayquaza.pal.gbapal: graphics/battle_transitions/rayquaza.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/rayquaza.png_num_tiles_938__Wnum_tiles.4bpp: graphics/battle_transitions/rayquaza.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -num_tiles 938 -Wnum_tiles
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/big_pokeball.png.4bpp: graphics/battle_transitions/big_pokeball.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/pokeball_trail.png.4bpp: graphics/battle_transitions/pokeball_trail.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/pokeball.png.4bpp: graphics/battle_transitions/pokeball.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/elite_four_bg.png.4bpp: graphics/battle_transitions/elite_four_bg.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/unused_brendan.png.4bpp: graphics/battle_transitions/unused_brendan.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/unused_lass.png.4bpp: graphics/battle_transitions/unused_lass.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/shrinking_box.png.4bpp: graphics/battle_transitions/shrinking_box.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/evil_team.pal.gbapal: graphics/battle_transitions/evil_team.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_aqua.png.4bpp: graphics/battle_transitions/team_aqua.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_aqua.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_aqua.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_aqua.bin.lz: graphics/battle_transitions/team_aqua.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_magma.png.4bpp: graphics/battle_transitions/team_magma.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_magma.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_magma.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/team_magma.bin.lz: graphics/battle_transitions/team_magma.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/regis.png_num_tiles_53__Wnum_tiles.4bpp: graphics/battle_transitions/regis.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -num_tiles 53 -Wnum_tiles
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/regice.pal.gbapal: graphics/battle_transitions/regice.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/registeel.pal.gbapal: graphics/battle_transitions/registeel.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/regirock.pal.gbapal: graphics/battle_transitions/regirock.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/unused.pal.gbapal: graphics/battle_transitions/unused.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/field_effects/palettes/pokeball.pal.gbapal: graphics/field_effects/palettes/pokeball.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/sidney_bg.pal.gbapal: graphics/battle_transitions/sidney_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/phoebe_bg.pal.gbapal: graphics/battle_transitions/phoebe_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/glacia_bg.pal.gbapal: graphics/battle_transitions/glacia_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/drake_bg.pal.gbapal: graphics/battle_transitions/drake_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/wallace_bg.pal.gbapal: graphics/battle_transitions/wallace_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/brendan_bg.pal.gbapal: graphics/battle_transitions/brendan_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/may_bg.pal.gbapal: graphics/battle_transitions/may_bg.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/unused_trainer.pal.gbapal: graphics/battle_transitions/unused_trainer.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_center.png_num_tiles_43__Wnum_tiles.4bpp: graphics/battle_transitions/frontier_logo_center.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -num_tiles 43 -Wnum_tiles
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_center.png_num_tiles_43__Wnum_tiles.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_center.png_num_tiles_43__Wnum_tiles.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_center.bin.lz: graphics/battle_transitions/frontier_logo_center.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_circles.png.4bpp: graphics/battle_transitions/frontier_logo_circles.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_circles.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_circles.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_transitions/frontier_logo_circles.png.gbapal: graphics/battle_transitions/frontier_logo_circles.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/battle_script_commands.d: src/battle_script_commands.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_script_commands.d
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox_0.pal.gbapal: graphics/battle_interface/textbox_0.pal $(GFX)
 	@mkdir -p $(dir $@)
@@ -6247,21 +4780,11 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/battle_bar.4bpp: $(JP_GRAPHICS_
 	@mkdir -p $(dir $@)
 	@cat $^ > $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/level_up_banner.png.gbapal: graphics/battle_interface/level_up_banner.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/level_up_banner.png.4bpp: graphics/battle_interface/level_up_banner.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/level_up_banner.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/level_up_banner.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox.png.4bpp: graphics/battle_interface/textbox.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
@@ -6271,29 +4794,16 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox.gbapal.lz: $(JP_GRAPHIC
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/textbox_map.bin.lz: graphics/battle_interface/textbox_map.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/hpbar_unused.png.4bpp: graphics/battle_interface/hpbar_unused.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/hpbar_unused.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/hpbar_unused.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.4bpp: graphics/battle_interface/unused_window.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.gbapal: graphics/battle_interface/unused_window.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.gbapal.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window.png.gbapal $(GFX)
 	@mkdir -p $(dir $@)
@@ -6303,29 +4813,16 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/battle_bar.4bpp.lz: $(JP_GRAPHI
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2.png.4bpp: graphics/battle_interface/unused_window2.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2bar.png_num_tiles_5__Wnum_tiles.4bpp: graphics/battle_interface/unused_window2bar.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -num_tiles 5 -Wnum_tiles
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2bar.png_num_tiles_5__Wnum_tiles.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window2bar.png_num_tiles_5__Wnum_tiles.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/ball_status_bar.png.gbapal: graphics/battle_interface/ball_status_bar.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/ball_display.png.gbapal: graphics/battle_interface/ball_display.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/hpbar.png.4bpp: graphics/battle_interface/hpbar.png $(GFX)
 	@mkdir -p $(dir $@)
@@ -6379,263 +4876,101 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_frameend_bar.
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window3.png.4bpp: graphics/battle_interface/unused_window3.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window3.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window3.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window4.png.4bpp: graphics/battle_interface/unused_window4.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window4.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_window4.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/text.pal.gbapal: graphics/battle_interface/text.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/text.pal.gbapal.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/text.pal.gbapal $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/text_pp.pal.gbapal: graphics/battle_interface/text_pp.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/ball_status_bar.png.4bpp: graphics/battle_interface/ball_status_bar.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/ball_status_bar.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/ball_status_bar.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/enemy_mon_shadow.png.4bpp: graphics/battle_interface/enemy_mon_shadow.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/enemy_mon_shadow.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/enemy_mon_shadow.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_player.png_mwidth_8__mheight_8.4bpp: graphics/battle_interface/healthbox_singles_player.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 8 -mheight 8
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_player.png_mwidth_8__mheight_8.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_player.png_mwidth_8__mheight_8.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_opponent.png_mwidth_8__mheight_4.4bpp: graphics/battle_interface/healthbox_singles_opponent.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 8 -mheight 4
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_opponent.png_mwidth_8__mheight_4.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_singles_opponent.png_mwidth_8__mheight_4.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_player.png_mwidth_8__mheight_4.4bpp: graphics/battle_interface/healthbox_doubles_player.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 8 -mheight 4
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_player.png_mwidth_8__mheight_4.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_player.png_mwidth_8__mheight_4.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_opponent.png_mwidth_8__mheight_4.4bpp: graphics/battle_interface/healthbox_doubles_opponent.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 8 -mheight 4
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_opponent.png_mwidth_8__mheight_4.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_doubles_opponent.png_mwidth_8__mheight_4.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_safari.png_mwidth_8__mheight_8.4bpp: graphics/battle_interface/healthbox_safari.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 8 -mheight 8
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_safari.png_mwidth_8__mheight_8.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/healthbox_safari.png_mwidth_8__mheight_8.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/battle_interface/unused_status_summary.png.4bpp: graphics/battle_interface/unused_status_summary.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/battle_interface.d: src/battle_interface.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_interface.d
-
-$(C_BUILDDIR)/easy_chat.d: src/easy_chat.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/easy_chat.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/scroll_indicator.png.4bpp: graphics/easy_chat/scroll_indicator.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/start_select_buttons.png.4bpp: graphics/easy_chat/start_select_buttons.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/interview_frame.png.gbapal: graphics/easy_chat/interview_frame.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/interview_frame.png.4bpp: graphics/easy_chat/interview_frame.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/interview_frame.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/interview_frame.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text_input_frame_orange.pal.gbapal: graphics/easy_chat/text_input_frame_orange.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text_input_frame_green.pal.gbapal: graphics/easy_chat/text_input_frame_green.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text_input_frame.png.4bpp: graphics/easy_chat/text_input_frame.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text_input_frame.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text_input_frame.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/title_text.pal.gbapal: graphics/easy_chat/title_text.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/text.pal.gbapal: graphics/easy_chat/text.pal $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/rectangle_cursor.png.gbapal: graphics/easy_chat/rectangle_cursor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/rectangle_cursor.png.4bpp: graphics/easy_chat/rectangle_cursor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/rectangle_cursor.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/rectangle_cursor.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/button_window.png.gbapal: graphics/easy_chat/button_window.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/mode.png.4bpp: graphics/easy_chat/mode.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/mode.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/mode.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/mode.png.gbapal: graphics/easy_chat/mode.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/window.png.4bpp: graphics/easy_chat/window.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/window.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/window.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/window.bin.lz: graphics/easy_chat/window.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/button_window.png.4bpp: graphics/easy_chat/button_window.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/button_window.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/button_window.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/triangle_cursor.png.gbapal: graphics/easy_chat/triangle_cursor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/easy_chat/triangle_cursor.png.4bpp: graphics/easy_chat/triangle_cursor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(C_BUILDDIR)/cable_car.d: src/cable_car.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/cable_car.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/ground.bin.lz: graphics/cable_car/ground.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/trees.bin.lz: graphics/cable_car/trees.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/bg_mountains.bin.lz: graphics/cable_car/bg_mountains.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/pylon_pole.bin.lz: graphics/cable_car/pylon_pole.bin $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/bg.png.gbapal: graphics/cable_car/bg.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable_car.png.gbapal: graphics/cable_car/cable_car.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/bg.png.4bpp: graphics/cable_car/bg.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/bg.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/bg.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable_car.png.4bpp: graphics/cable_car/cable_car.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable_car.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable_car.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/door.png.4bpp: graphics/cable_car/door.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/door.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/door.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable.png.4bpp: graphics/cable_car/cable.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/cable_car/cable.png.4bpp $(GFX)
 	@mkdir -p $(dir $@)
@@ -7091,586 +5426,73 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/berry_blender/arrow.png.4bpp: graphics/berry_ble
 	@mkdir -p $(dir $@)
 	$(GFX) $< $@
 
-$(C_BUILDDIR)/wireless_communication_status_screen.d: src/wireless_communication_status_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/wireless_communication_status_screen.d
+$(C_BUILDDIR)/battle_main.o: include/constants/abilities.h include/constants/battle.h include/global.h src/data/text/abilities.h
 
-$(C_BUILDDIR)/mystery_gift_menu.d: src/mystery_gift_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mystery_gift_menu.d
-
-$(C_BUILDDIR)/mystery_gift_view.d: src/mystery_gift_view.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mystery_gift_view.d
-
-$(C_BUILDDIR)/mystery_gift_scripts.d: src/mystery_gift_scripts.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/mystery_gift_scripts.d
-
-$(C_BUILDDIR)/union_room_chat.d: src/union_room_chat.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/union_room_chat.d
-
-$(C_BUILDDIR)/union_room.d: src/union_room.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/union_room.d
-
-$(C_BUILDDIR)/battle_main.o: src/battle_main.c include/constants/abilities.h include/constants/battle.h include/global.h src/data/text/abilities.h Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
-
-$(C_BUILDDIR)/battle_main.d: src/battle_main.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_main.d
 
 $(C_BUILDDIR)/daycare.o: src/daycare.c include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/global.h include/pokemon.h src/data/pokemon/egg_moves.h Makefile charmap.txt
 
-$(C_BUILDDIR)/daycare.d: src/daycare.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/daycare.d
-
-$(C_BUILDDIR)/pokemon.d: src/pokemon.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokemon.d
-
-$(C_BUILDDIR)/digit_obj_util.o: src/digit_obj_util.c Makefile charmap.txt $(PREPROC) | tools
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
-
-$(C_BUILDDIR)/digit_obj_util.d: src/digit_obj_util.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/digit_obj_util.d
-
-$(C_BUILDDIR)/item_menu.o: src/item_menu.c charmap.txt $(PREPROC) | tools
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/item_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/item_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/item_menu.gen.s
-
-$(C_BUILDDIR)/item_menu.d: src/item_menu.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/item_menu.d
-
-$(C_BUILDDIR)/list_menu.o: src/list_menu.c charmap.txt $(PREPROC) | tools
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/list_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/list_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/list_menu.gen.s
-
-$(C_BUILDDIR)/list_menu.d: src/list_menu.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/list_menu.d
-
-$(C_BUILDDIR)/main_menu.o: src/main_menu.c Makefile charmap.txt $(PREPROC) | tools
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
+$(C_BUILDDIR)/digit_obj_util.o: $(PREPROC)
 
 
-$(C_BUILDDIR)/main_menu.d: src/main_menu.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+$(C_BUILDDIR)/item_menu.o: $(PREPROC)
 
--include $(C_BUILDDIR)/main_menu.d
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/bag/select_button.png.4bpp: graphics/bag/select_button.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
+$(C_BUILDDIR)/list_menu.o: $(PREPROC)
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/red.pal.gbapal: graphics/interface/red.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp: graphics/interface/scroll_indicator.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
+$(C_BUILDDIR)/main_menu.o: $(PREPROC)
+
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp $(GFX) | tools
 	@mkdir -p $(dir $@)
 	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp: graphics/interface/outline_cursor.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@ -num_tiles 8 -Wnum_tiles
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/outline_cursor.png_num_tiles_8__Wnum_tiles.4bpp $(GFX) | tools
 	@mkdir -p $(dir $@)
 	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp: graphics/interface/arrow_cursor.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/arrow_cursor.png.4bpp $(GFX) | tools
 	@mkdir -p $(dir $@)
 	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/main_menu_bg.pal.gbapal: graphics/interface/main_menu_bg.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/interface/main_menu_text.pal.gbapal: graphics/interface/main_menu_text.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg0.pal.gbapal: graphics/birch_speech/bg0.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg1.pal.gbapal: graphics/birch_speech/bg1.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/bg2.pal.gbapal: graphics/birch_speech/bg2.pal $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp: graphics/birch_speech/shadow.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp $(GFX) | tools
 	@mkdir -p $(dir $@)
 	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/map.bin.lz: graphics/birch_speech/map.bin $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
 
-$(JP_GRAPHICS_GFX_ROOT)graphics/bag/hm_icon.png.4bpp: graphics/bag/hm_icon.png $(GFX) | tools
-	@mkdir -p $(dir $@)
-	@$(GFX) $< $@
+$(C_BUILDDIR)/ereader_helpers.o: include/trainer_hill.h include/global.h include/constants/easy_chat.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/trainer_hill.h include/constants/trainers.h
 
-$(C_BUILDDIR)/ereader_helpers.o: src/ereader_helpers.c Makefile charmap.txt include/trainer_hill.h \
-	include/global.h \
-	include/constants/easy_chat.h \
-	include/constants/items.h \
-	include/constants/moves.h \
-	include/constants/pokemon.h \
-	include/constants/species.h \
-	include/constants/trainer_hill.h \
-	include/constants/trainers.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/ereader_helpers.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/ereader_helpers.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/ereader_helpers.gen.s
-
-$(C_BUILDDIR)/ereader_helpers.d: src/ereader_helpers.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/ereader_helpers.d
 
 $(C_BUILDDIR)/rtc.o: include/rtc.h include/siirtc.h
 
-$(C_BUILDDIR)/rtc.d: src/rtc.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/rtc.d
-
-$(C_BUILDDIR)/strings.d: src/strings.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/strings.d
 
 $(C_BUILDDIR)/battle_interface.o: src/battle_interface.c include/strings.h
 
-$(C_BUILDDIR)/tv.o: src/tv.c Makefile charmap.txt include/tv.h include/strings.h
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/tv.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/tv.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/tv.gen.s
+$(C_BUILDDIR)/tv.o: include/tv.h include/strings.h
 
-$(C_BUILDDIR)/tv.d: src/tv.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/tv.d
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/littleroot.png.4bpp: graphics/door_anims/littleroot.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/birchs_lab.png.4bpp: graphics/door_anims/birchs_lab.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_light_roof.png.4bpp: graphics/door_anims/fallarbor_light_roof.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove.png.4bpp: graphics/door_anims/lilycove.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_wooden.png.4bpp: graphics/door_anims/lilycove_wooden.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/general.png.4bpp: graphics/door_anims/general.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_center.png.4bpp: graphics/door_anims/poke_center.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/gym.png.4bpp: graphics/door_anims/gym.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_mart.png.4bpp: graphics/door_anims/poke_mart.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_tan.png.4bpp: graphics/door_anims/rustboro_tan.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_gray.png.4bpp: graphics/door_anims/rustboro_gray.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/oldale.png.4bpp: graphics/door_anims/oldale.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_top.png.4bpp: graphics/door_anims/unused_top.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_bottom.png.4bpp: graphics/door_anims/unused_bottom.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mauville.png.4bpp: graphics/door_anims/mauville.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/verdanturf.png.4bpp: graphics/door_anims/verdanturf.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/slateport.png.4bpp: graphics/door_anims/slateport.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/dewford.png.4bpp: graphics/door_anims/dewford.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/contest.png.4bpp: graphics/door_anims/contest.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep.png.4bpp: graphics/door_anims/mossdeep.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis_peaked_roof.png.4bpp: graphics/door_anims/sootopolis_peaked_roof.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis.png.4bpp: graphics/door_anims/sootopolis.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pokemon_league.png.4bpp: graphics/door_anims/pokemon_league.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pacifidlog.png.4bpp: graphics/door_anims/pacifidlog.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/petalburg_gym.png.4bpp: graphics/door_anims/petalburg_gym.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cycling_road.png.4bpp: graphics/door_anims/cycling_road.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store.png.4bpp: graphics/door_anims/lilycove_dept_store.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/safari_zone.png.4bpp: graphics/door_anims/safari_zone.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep_space_center.png.4bpp: graphics/door_anims/mossdeep_space_center.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cable_club.png.4bpp: graphics/door_anims/cable_club.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship.png.4bpp: graphics/door_anims/abandoned_ship.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_dark_roof.png.4bpp: graphics/door_anims/fallarbor_dark_roof.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship_room.png.4bpp: graphics/door_anims/abandoned_ship_room.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store_elevator.png.4bpp: graphics/door_anims/lilycove_dept_store_elevator.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_old.png.4bpp: graphics/door_anims/battle_tower_old.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_elevator.png.4bpp: graphics/door_anims/battle_tower_elevator.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_battle_frontier.png.4bpp: graphics/door_anims/unused_battle_frontier.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome.png.4bpp: graphics/door_anims/battle_dome.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_factory.png.4bpp: graphics/door_anims/battle_factory.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower.png.4bpp: graphics/door_anims/battle_tower.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena.png.4bpp: graphics/door_anims/battle_arena.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena_lobby.png.4bpp: graphics/door_anims/battle_arena_lobby.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_lobby.png.4bpp: graphics/door_anims/battle_dome_lobby.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_palace_lobby.png.4bpp: graphics/door_anims/battle_palace_lobby.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent.png.4bpp: graphics/door_anims/battle_tent.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_corridor.png.4bpp: graphics/door_anims/battle_dome_corridor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_multi_corridor.png_mwidth_2__mheight_4.4bpp: graphics/door_anims/battle_tower_multi_corridor.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@ -mwidth 2 -mheight 4
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier.png.4bpp: graphics/door_anims/battle_frontier.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier_sliding.png.4bpp: graphics/door_anims/battle_frontier_sliding.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_pre_battle_room.png.4bpp: graphics/door_anims/battle_dome_pre_battle_room.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent_interior.png.4bpp: graphics/door_anims/battle_tent_interior.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_lobby_elevator.png.4bpp: graphics/door_anims/trainer_hill_lobby_elevator.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
-
-$(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_roof_elevator.png.4bpp: graphics/door_anims/trainer_hill_roof_elevator.png $(GFX)
-	@mkdir -p $(dir $@)
-	$(GFX) $< $@
 
 $(C_BUILDDIR)/fieldmap.o: src/fieldmap.c Makefile charmap.txt
 
-$(C_BUILDDIR)/fieldmap.d: src/fieldmap.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/fieldmap.d
+$(C_BUILDDIR)/field_door.o: $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/littleroot.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/birchs_lab.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_light_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_wooden.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/general.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_mart.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_tan.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_gray.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/oldale.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_top.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_bottom.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mauville.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/verdanturf.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/slateport.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/dewford.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/contest.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis_peaked_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pokemon_league.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pacifidlog.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/petalburg_gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cycling_road.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/safari_zone.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep_space_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cable_club.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_dark_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_old.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_factory.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_palace_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_corridor.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_multi_corridor.png_mwidth_2__mheight_4.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier_sliding.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_pre_battle_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent_interior.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_lobby_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_roof_elevator.png.4bpp
 
-$(C_BUILDDIR)/metatile_behavior.o: src/metatile_behavior.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/metatile_behavior.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/metatile_behavior.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/metatile_behavior.gen.s
-
-$(C_BUILDDIR)/metatile_behavior.d: src/metatile_behavior.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/metatile_behavior.d
-
-$(C_BUILDDIR)/field_door.o: src/field_door.c Makefile charmap.txt $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/littleroot.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/birchs_lab.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_light_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_wooden.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/general.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/poke_mart.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_tan.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/rustboro_gray.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/oldale.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_top.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_bottom.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mauville.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/verdanturf.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/slateport.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/dewford.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/contest.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis_peaked_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/sootopolis.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pokemon_league.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/pacifidlog.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/petalburg_gym.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cycling_road.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/safari_zone.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/mossdeep_space_center.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/cable_club.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/fallarbor_dark_roof.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/abandoned_ship_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/lilycove_dept_store_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_old.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/unused_battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_factory.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_arena_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_palace_lobby.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_corridor.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tower_multi_corridor.png_mwidth_2__mheight_4.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_frontier_sliding.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_dome_pre_battle_room.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/battle_tent_interior.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_lobby_elevator.png.4bpp $(JP_GRAPHICS_GFX_ROOT)graphics/door_anims/trainer_hill_roof_elevator.png.4bpp
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/field_door.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/field_door.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/field_door.gen.s
-
-$(C_BUILDDIR)/field_door.d: src/field_door.c Makefile charmap.txt | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/field_door.d
 
 $(C_BUILDDIR)/libc/reent/impure.o: src/libc/reent/impure.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
 
-$(C_BUILDDIR)/libc/reent/impure.d: src/libc/reent/impure.c Makefile
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(C_BUILDDIR)/libc/reent/impure.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
--include $(C_BUILDDIR)/libc/reent/impure.d
 
 $(C_BUILDDIR)/libc/locale/locale.o: src/libc/locale/locale.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
 
-$(C_BUILDDIR)/libc/locale/locale.d: src/libc/locale/locale.c Makefile
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(C_BUILDDIR)/libc/locale/locale.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
--include $(C_BUILDDIR)/libc/locale/locale.d
 
 $(C_BUILDDIR)/libc/stdlib/mallocr.o: src/libc/stdlib/mallocr.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
 
-$(C_BUILDDIR)/libc/stdlib/mallocr.d: src/libc/stdlib/mallocr.c Makefile
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(C_BUILDDIR)/libc/stdlib/mallocr.o -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
--include $(C_BUILDDIR)/libc/stdlib/mallocr.d
-
-$(C_BUILDDIR)/battle_tower.d: src/battle_tower.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_tower.d
 
 $(C_BUILDDIR)/battle_tower.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/apprentice.d: src/apprentice.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/apprentice.d
-
-$(C_BUILDDIR)/battle_anim.d: src/battle_anim.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_anim.d
-
-$(C_BUILDDIR)/battle_pyramid_bag.d: src/battle_pyramid_bag.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_pyramid_bag.d
-
-$(C_BUILDDIR)/berry_fix_program.d: src/berry_fix_program.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/berry_fix_program.d
-
-$(C_BUILDDIR)/cable_club.d: src/cable_club.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/cable_club.d
-
-$(C_BUILDDIR)/contest_util.d: src/contest_util.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/contest_util.d
-
-$(C_BUILDDIR)/hall_of_fame.d: src/hall_of_fame.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/hall_of_fame.d
-
-$(C_BUILDDIR)/item_use.d: src/item_use.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/item_use.d
-
-$(C_BUILDDIR)/player_pc.d: src/player_pc.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/player_pc.d
-
-$(C_BUILDDIR)/pokeblock.d: src/pokeblock.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/pokeblock.d
-
-$(C_BUILDDIR)/rayquaza_scene.d: src/rayquaza_scene.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/rayquaza_scene.d
-
-$(C_BUILDDIR)/record_mixing.d: src/record_mixing.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/record_mixing.d
-
-$(C_BUILDDIR)/secret_base.d: src/secret_base.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/secret_base.d
-
-$(C_BUILDDIR)/task.d: src/task.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/task.d
 
 $(C_BUILDDIR)/apprentice.o \
 $(C_BUILDDIR)/battle_anim.o \
@@ -7702,17 +5524,6 @@ $(C_BUILDDIR)/shop.o \
 $(C_BUILDDIR)/start_menu.o \
 $(C_BUILDDIR)/task.o: include/task.h Makefile
 
-$(C_BUILDDIR)/sprite.d: src/sprite.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/sprite.d
-
-$(C_BUILDDIR)/use_pokeblock.d: src/use_pokeblock.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/use_pokeblock.d
 
 $(C_BUILDDIR)/berry_blender.o \
 $(C_BUILDDIR)/intro.o \
@@ -7721,17 +5532,6 @@ $(C_BUILDDIR)/roulette.o \
 $(C_BUILDDIR)/sprite.o \
 $(C_BUILDDIR)/use_pokeblock.o: include/sprite.h Makefile
 
-$(C_BUILDDIR)/battle_pyramid.d: src/battle_pyramid.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_pyramid.d
-
-$(C_BUILDDIR)/palette.d: src/palette.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/palette.d
 
 $(C_BUILDDIR)/battle_anim.o \
 $(C_BUILDDIR)/battle_factory_screen.o \
@@ -7746,151 +5546,62 @@ $(C_BUILDDIR)/pokedex_area_screen.o \
 $(C_BUILDDIR)/pokemon_storage_system.o \
 $(C_BUILDDIR)/region_map.o: include/palette.h Makefile
 
-$(C_BUILDDIR)/window.d: src/window.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/window.d
 
 $(C_BUILDDIR)/window.o: src/window.c include/window.h Makefile
 
-$(C_BUILDDIR)/bg.d: src/bg.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/bg.d
 
 $(C_BUILDDIR)/bg.o: src/bg.c include/bg.h Makefile
 
-$(C_BUILDDIR)/dma3_manager.d: src/dma3_manager.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/dma3_manager.d
 
 $(C_BUILDDIR)/dma3_manager.o: src/dma3_manager.c include/dma3.h Makefile
 
-$(C_BUILDDIR)/gpu_regs.d: src/gpu_regs.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/gpu_regs.d
 
 $(C_BUILDDIR)/gpu_regs.o: src/gpu_regs.c include/gpu_regs.h Makefile
 
-$(C_BUILDDIR)/librfu_rfu.d: src/librfu_rfu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/librfu_rfu.d
 
 $(C_BUILDDIR)/librfu_rfu.o: src/librfu_rfu.c include/librfu.h Makefile
 
-$(C_BUILDDIR)/script.d: src/script.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/script.d
 
 $(C_BUILDDIR)/script.o: src/script.c include/script.h Makefile
 
-$(C_BUILDDIR)/mystery_event_script.d: src/mystery_event_script.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/mystery_event_script.d
 
 $(C_BUILDDIR)/mystery_event_script.o: src/mystery_event_script.c include/mystery_event_script.h Makefile
 
-$(C_BUILDDIR)/scrcmd.d: src/scrcmd.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/scrcmd.d
 
 $(C_BUILDDIR)/scrcmd.o: src/scrcmd.c include/script.h Makefile
 
 $(C_BUILDDIR)/graphics.o: charmap.txt Makefile
 
-$(C_BUILDDIR)/frontier_util.d: src/frontier_util.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/frontier_util.d
 
 $(C_BUILDDIR)/frontier_util.o: src/frontier_util.c include/frontier_util.h include/strings.h Makefile
 
-$(C_BUILDDIR)/battle_pike.d: src/battle_pike.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_pike.d
 
 $(C_BUILDDIR)/battle_pike.o: src/battle_pike.c include/battle_pike.h Makefile
 
-$(C_BUILDDIR)/battle_factory.d: src/battle_factory.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_factory.d
 
 $(C_BUILDDIR)/battle_factory.o: src/battle_factory.c include/battle_factory.h Makefile
 
 # Complete Battle Arena header and signed-rating table dependencies.
 $(C_BUILDDIR)/battle_arena.o: Makefile
 
-$(C_BUILDDIR)/battle_arena.d: src/battle_arena.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_arena.d
 
 # Shared C text owner and full header/source dependency chains.
-$(C_BUILDDIR)/field_region_map.d: src/field_region_map.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(C_BUILDDIR)/field_region_map.d
 
 $(C_BUILDDIR)/field_region_map.o: Makefile
 
-$(C_BUILDDIR)/lilycove_lady.d: src/lilycove_lady.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/lilycove_lady.d
 
 $(C_BUILDDIR)/lilycove_lady.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/option_menu.d: src/option_menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/option_menu.d
 
 $(C_BUILDDIR)/option_menu.o: Makefile
 
-$(C_BUILDDIR)/pokenav_match_call_list.d: src/pokenav_match_call_list.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/pokenav_match_call_list.d
 
 $(C_BUILDDIR)/pokenav_match_call_list.o: Makefile
 
-$(C_BUILDDIR)/trainer_hill.d: src/trainer_hill.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/trainer_hill.d
 
 $(C_BUILDDIR)/trainer_hill.o: Makefile
 
-$(C_BUILDDIR)/walda_phrase.d: src/walda_phrase.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(C_BUILDDIR)/walda_phrase.d
 
 $(C_BUILDDIR)/walda_phrase.o: Makefile
 
@@ -7898,31 +5609,9 @@ $(C_BUILDDIR)/wallclock.o: Makefile charmap.txt
 
 # Rebuild editable native graphic sources through the actual resource cache.
 
-$(C_BUILDDIR)/battle_anim_effects_3.o: src/battle_anim_effects_3.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_anim_effects_3.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_anim_effects_3.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_anim_effects_3.gen.s
-
-$(C_BUILDDIR)/battle_anim_effects_3.d: src/battle_anim_effects_3.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/battle_anim_effects_3.d
 
 $(C_BUILDDIR)/battle_anim_effects_3.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/berry_tag_screen.o: src/berry_tag_screen.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/berry_tag_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/berry_tag_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/berry_tag_screen.gen.s
-
-$(C_BUILDDIR)/berry_tag_screen.d: src/berry_tag_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/berry_tag_screen.d
 
 $(C_BUILDDIR)/berry_tag_screen.o: Makefile charmap.txt
 
@@ -7930,108 +5619,83 @@ $(C_BUILDDIR)/contest.o: Makefile charmap.txt
 
 $(C_BUILDDIR)/graphics.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/menu.d: src/menu.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/menu.d
 
 $(C_BUILDDIR)/menu.o: Makefile charmap.txt
 
 $(C_BUILDDIR)/pokemon_summary_screen.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/save_failed_screen.o: src/save_failed_screen.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/save_failed_screen.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/save_failed_screen.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/save_failed_screen.gen.s
-
-$(C_BUILDDIR)/save_failed_screen.d: src/save_failed_screen.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/save_failed_screen.d
 
 $(C_BUILDDIR)/save_failed_screen.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/text_window.d: src/text_window.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/text_window.d
 
 $(C_BUILDDIR)/text_window.o: Makefile charmap.txt
 
 $(C_BUILDDIR)/util.o: src/util.c Makefile charmap.txt
 
-$(C_BUILDDIR)/util.d: src/util.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/util.d
 
 $(C_BUILDDIR)/util.o: Makefile charmap.txt
 
-$(C_BUILDDIR)/braille.d: src/braille.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/braille.d
-
-$(C_BUILDDIR)/berry_fix_graphics.d: src/berry_fix_graphics.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/berry_fix_graphics.d
 
 $(C_BUILDDIR)/graphics.o: src/data/graphics/berry_fix.h
 $(C_BUILDDIR)/berry_fix_graphics.o: src/berry_fix_graphics.c include/graphics.h Makefile
 
-# Complete C dependency coverage; existing module-specific rules take precedence.
-$(C_BUILDDIR)/%.d: src/%.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
-$(C_BUILDDIR)/libisagbprn_a.d $(C_BUILDDIR)/libisagbprn_putc.d $(C_BUILDDIR)/libisagbprn_b.d: src/libisagbprn.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
-$(C_BUILDDIR)/field_player_avatar_tail.d: src/field_player_avatar.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
-$(C_BUILDDIR)/pokenav_conditions_gfx_tail.d: src/pokenav_conditions_gfx.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
-# Preserve the original newlib preprocessing environment for its dependencies.
-$(C_BUILDDIR)/libc/%.d: src/libc/%.c Makefile | tools
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(patsubst %.d,%.o,$@) -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef -x c $< > $@
-
-$(C_BUILDDIR)/libc/mprec.d: src/libc/mprec.c Makefile | tools
-	@mkdir -p $(dir $@)
-	cpp -M -MT $(patsubst %.d,%.o,$@) -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -I tools/agbcc-src/libc/stdlib -D__IEEE_LITTLE_ENDIAN -nostdinc -undef -x c $< > $@
-
-$(addprefix $(C_BUILDDIR)/,mystery_gift.d mystery_gift_view.d mystery_gift_server.d mystery_gift_client.d mystery_gift_link.d mystery_gift_scripts.d wonder_news.d): $(C_BUILDDIR)/%.d: src/%.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(filter-out $(MAKEFILE_LIST),$(C_DEPFILES))
-
-$(C_BUILDDIR)/union_room_battle.d: src/union_room_battle.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
-
--include $(C_BUILDDIR)/union_room_battle.d
 
 # These translation units emit their native function order directly.
-$(addprefix $(C_BUILDDIR)/,battle_anim_smokescreen.o trade.o overworld.o fieldmap.o event_object_movement.o event_object_lock.o field_control_avatar.o reset_rtc_screen.o sound.o battle_anim_status_effects.o cable_club.o wild_encounter.o field_effect.o battle_anim_mon_movement.o contest.o field_special_scene.o contest_link.o battle_anim_effects_1.o battle_anim_water.o battle_anim_fire.o battle_anim_electric.o battle_anim_ice.o battle_anim_fight.o battle_anim_poison.o battle_anim_flying.o battle_anim_psychic.o battle_anim_bug.o battle_anim_rock.o battle_anim_dragon.o battle_anim_dark.o battle_anim_ground.o battle_anim_normal.o battle_anim_utility_funcs.o easy_chat.o mon_markings.o mail.o battle_anim_sound_tasks.o move_relearner.o braille_puzzles.o bard_music.o pokemon_animation.o trainer_pokemon_sprites.o rotating_tile_puzzle.o braille.o berry_fix_graphics.o berry_fix_program.o pokedex_area_region_map.o contest_link_util.o siirtc.o librfu_sio32id.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c src/$*.c | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/$*.c charmap.txt | $(CC) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
-$(C_BUILDDIR)/egg_hatch_graphics.d: src/egg_hatch_graphics.c Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
--include $(C_BUILDDIR)/egg_hatch_graphics.d
+# Ordinary C compilation and dependency scanning, as in pokeemerald.
+# Only actual compiler/ABI options and temporary multi-output source bindings differ.
+# Transitional padding for remaining function-section inputs: GNU as pads
+# executable input sections with Thumb NOPs, while JP stores zero alignment.
+# Ordinary units pass through unchanged; remove this with the remaining
+# compiler/source function sections as native source units are restored.
+# Inspect actual section directives so explicit section attributes in existing
+# source variants receive the same compatibility treatment without a file list.
+C_INPUT_ALIGNMENT = awk '/^[ \t]*\.section[ \t]+/{qualified = ($$2 ~ /^\.text\./)} /^[ \t]*\.text([ \t]|$$)/{qualified = 0} /^\.Lfe[0-9]+:/ && qualified {print "\t.align\t2, 0"} {print}'
+
+define compile_c
+@mkdir -p $(dir $@)
+@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | $(C_INPUT_ALIGNMENT) | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
+endef
+
+define scan_c
+@mkdir -p $(dir $@)
+$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I tools/agbcc/include -I "" $<
+endef
+
+$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c Makefile charmap.txt
+	$(compile_c)
+
+$(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c Makefile | tools
+	$(scan_c)
+
+# The bundled newlib has its own historical compiler and public headers.
+$(C_BUILDDIR)/libc/%.o: CC1 := tools/agbcc/bin/old_agbcc
+$(C_BUILDDIR)/libc/%.o: CFLAGS := -O2 -fno-builtin -ffunction-sections
+$(C_BUILDDIR)/libc/%.o $(C_BUILDDIR)/libc/%.d: CPPFLAGS := -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -nostdinc -undef
+$(C_BUILDDIR)/libc/mprec.o $(C_BUILDDIR)/libc/mprec.d: CPPFLAGS += -I tools/agbcc-src/libc/stdlib -D__IEEE_LITTLE_ENDIAN
+
+$(C_BUILDDIR)/libc/%.d: $(C_SUBDIR)/libc/%.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(CPP) -M -MT $(patsubst %.d,%.o,$@) -MT $@ $(CPPFLAGS) -x c $< > $@
+
+# These are existing independently compiled source variants, not native-unit whitelists.
+$(C_BUILDDIR)/libisagbprn_%.o: $(C_SUBDIR)/libisagbprn.c Makefile charmap.txt
+	$(compile_c)
+
+$(C_BUILDDIR)/libisagbprn_%.d: $(C_SUBDIR)/libisagbprn.c Makefile | tools
+	$(scan_c)
+
+$(C_BUILDDIR)/field_player_avatar_tail.o: $(C_SUBDIR)/field_player_avatar.c Makefile charmap.txt
+	$(compile_c)
+
+$(C_BUILDDIR)/field_player_avatar_tail.d: $(C_SUBDIR)/field_player_avatar.c Makefile | tools
+	$(scan_c)
+
+$(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile charmap.txt
+	$(compile_c)
+
+$(C_BUILDDIR)/pokenav_conditions_gfx_tail.d: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile | tools
+	$(scan_c)
+
+-include $(filter-out $(MAKEFILE_LIST),$(C_DEPFILES))

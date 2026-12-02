@@ -271,9 +271,6 @@ bool32 IsRegionMapLoopedTaskActive(void)
     return state->isTaskActiveCB();
 }
 
-// JP-only alias: the `bx r1` at the end of IsRegionMapLoopedTaskActive is
-// also labeled sub_081CBDC0 (0x081CBDC0) in the JP ROM.  No separate code.
-__asm__(".set sub_081CBDC0, IsRegionMapLoopedTaskActive + 0x10");
 
 void FreeRegionMapSubstruct2(void)
 {

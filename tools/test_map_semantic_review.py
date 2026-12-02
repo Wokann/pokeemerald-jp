@@ -809,5 +809,50 @@ class MapSemanticReviewTests(unittest.TestCase):
         self.assertIn('native_text_encoding_mismatch:OutsideText', report['batches'][0]['errors'])
 
 
+class SharedMakeRecipeEvidenceTests(unittest.TestCase):
+    SOURCE = (
+        'CPP := cpp\nPREPROC := normal-preproc\nCC := agbcc\nAS := as\n'
+        'C_BUILDDIR := build/src\nC_SUBDIR := src\nUNRELATED_ASSET := first.png\n'
+        'C_FRONTEND = $(CPP) | $(PREPROC)\n'
+        'define compile_c\n'
+        '@$(C_FRONTEND) | $(CC) | $(AS)\n'
+        'endef\n'
+        '$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c\n\t$(compile_c)\n'
+    )
+
+    def payload(self, text):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'Makefile').write_text(text)
+            return review.source_payload(root, {
+                'path': 'Makefile', 'selector': 'make_prefixes',
+                'prefixes': ['$(C_BUILDDIR)/%.o:'],
+            })
+
+    def test_shared_recipe_tracks_nested_compiler_preprocessor_and_assembler_inputs(self):
+        payload = self.payload(self.SOURCE)
+        for required in (b'define compile_c', b'@$(C_FRONTEND)', b'CPP := cpp',
+                         b'PREPROC := normal-preproc', b'CC := agbcc', b'AS := as'):
+            self.assertIn(required, payload)
+        for old, new in (('normal-preproc', 'changed-preproc'),
+                         ('CC := agbcc', 'CC := another-compiler'),
+                         ('AS := as', 'AS := another-assembler'),
+                         ('@$(C_FRONTEND)', '@$(C_FRONTEND) --different')):
+            with self.subTest(old=old):
+                self.assertNotEqual(payload, self.payload(self.SOURCE.replace(old, new)))
+
+    def test_unrelated_asset_changes_do_not_change_recipe_evidence(self):
+        self.assertEqual(
+            self.payload(self.SOURCE),
+            self.payload(self.SOURCE.replace('first.png', 'second.png')))
+
+    def test_unterminated_macro_and_missing_rule_remain_errors(self):
+        with self.assertRaisesRegex(ValueError, 'unterminated_make_definition'):
+            self.payload(self.SOURCE.replace('endef\n', ''))
+        with self.assertRaisesRegex(ValueError, 'missing_make_rule_or_membership'):
+            self.payload(self.SOURCE.replace('$(C_BUILDDIR)/%.o:', 'different-target:'))
+
+
+
 if __name__ == '__main__':
     unittest.main()

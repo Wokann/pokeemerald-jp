@@ -1147,6 +1147,19 @@ def source_payload(root: Path, claim: dict) -> bytes:
                 while end < len(lines) and lines[end - 1].rstrip().endswith('\\'):
                     end += 1
                 assignments.setdefault(match.group(1), []).append(''.join(lines[i:end]))
+        for i, line in enumerate(lines):
+            macro = re.match(r'^(?:override\s+|export\s+)?define\s+([A-Za-z_]\w*)\s*$', line)
+            if macro:
+                end, depth = i + 1, 1
+                while end < len(lines) and depth:
+                    if re.match(r'^\s*define\b', lines[end]):
+                        depth += 1
+                    elif re.match(r'^\s*endef\s*$', lines[end]):
+                        depth -= 1
+                    end += 1
+                if depth:
+                    raise ValueError('unterminated_make_definition')
+                assignments.setdefault(macro.group(1), []).append(''.join(lines[i:end]))
         consumed = set()
         pending = re.findall(r'\$\(([A-Za-z_]\w*)\)', ''.join(selected))
         variable_source = []

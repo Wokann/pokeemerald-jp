@@ -540,13 +540,120 @@ def function_definitions(path: Path, root: Path, *,
             for item in result]
 
 
+def literal_c_make_rules(text: str) -> list[str]:
+    """Resolve only finite, literal source bindings and recipe definitions.
+
+    This is not a Make evaluator. The one supported source directory must be
+    uniquely and unconditionally assigned to src before its use. Fixed-source
+    pattern rules are instantiated only for explicit CPPFLAGS object targets.
+    Unknown, conditional, conflicting and recursively defined recipes stay
+    unsupported; linked object evidence is still required by the caller.
+    """
+    lines = text.splitlines()
+    depth = 0
+    directory_assignments = []
+    macro_definitions = defaultdict(list)
+    macro_assignments = set()
+    masked = []
+    index = 0
+    while index < len(lines):
+        raw = lines[index]
+        line = raw.split("#", 1)[0].strip()
+        start = re.fullmatch(r"define\s+([A-Za-z_]\w*)", line)
+        if start:
+            name = start.group(1)
+            body = []
+            index += 1
+            while index < len(lines) and lines[index].strip() != "endef":
+                body.append(lines[index])
+                index += 1
+            if index < len(lines):
+                macro_definitions[name].append((depth, body))
+            else:
+                macro_assignments.add(name)
+            masked.append("")
+            index += 1
+            continue
+        assignment = re.match(r"^([A-Za-z_]\w*)\s*([:+?]?=)\s*(.*)$", line)
+        if assignment:
+            name, operation, value = assignment.groups()
+            macro_assignments.add(name)
+            if name == "C_SUBDIR":
+                directory_assignments.append((len(masked), depth, operation, value))
+        masked.append(raw)
+        if re.match(r"^(?:ifdef|ifndef|ifeq|ifneq)\b", line):
+            depth += 1
+        elif re.match(r"^endif\b", line):
+            depth = max(0, depth - 1)
+        index += 1
+
+    directory_line = None
+    if len(directory_assignments) == 1:
+        location, condition, operation, value = directory_assignments[0]
+        if condition == 0 and operation in ("=", ":=") and value == "src":
+            directory_line = location
+    macros = {
+        name: items[0][1] for name, items in macro_definitions.items()
+        if len(items) == 1 and items[0][0] == 0 and name not in macro_assignments
+    }
+    guard_targets = set()
+    guard = re.compile(
+        r"^\$\(C_BUILDDIR\)/([A-Za-z0-9_/.-]+\.o):\s*CPPFLAGS\s*[+:?]?=")
+    for raw in masked:
+        match = guard.match(raw.strip())
+        if match and ".." not in Path(match.group(1)).parts:
+            guard_targets.add(match.group(1))
+
+    result = []
+    index = 0
+    pattern = re.compile(
+        r"^\$\(C_BUILDDIR\)/([A-Za-z0-9_/.-]*%[A-Za-z0-9_/.-]*\.o):\s*(.*)$")
+
+    def recipe_line(raw: str) -> list[str]:
+        match = re.fullmatch(r"\t@?\$\(([A-Za-z_]\w*)\)\s*", raw)
+        if match and match.group(1) in macros:
+            return ["\t" + item.lstrip("\t") for item in macros[match.group(1)]]
+        return [raw]
+
+    while index < len(masked):
+        raw = masked[index]
+        if (directory_line is not None and directory_line < index
+                and not raw.startswith("\t")):
+            raw = raw.replace("$(C_SUBDIR)", "src")
+        match = pattern.fullmatch(raw.strip())
+        if match:
+            target_pattern, prerequisites = match.groups()
+            parts = prerequisites.split()
+            fixed_source = (parts and re.fullmatch(r"src/[A-Za-z0-9_/.-]+\.c", parts[0])
+                            and "%" not in prerequisites and "=" not in prerequisites
+                            and not raw.rstrip().endswith("\\"))
+            if fixed_source:
+                start, end = target_pattern.split("%")
+                selected = [
+                    target for target in sorted(guard_targets)
+                    if target.startswith(start) and target.endswith(end)
+                    and len(target) > len(start) + len(end)
+                ]
+                recipes = []
+                index += 1
+                while index < len(masked) and masked[index].startswith("\t"):
+                    recipes.extend(recipe_line(masked[index]))
+                    index += 1
+                for target in selected:
+                    result.append("$(C_BUILDDIR)/" + target + ": " + prerequisites)
+                    result.extend(recipes)
+                continue
+        result.extend(recipe_line(raw))
+        index += 1
+    return result
+
+
 def c_compile_variants(root: Path) -> list[dict[str, object]]:
     """Read conservative alternate-object bindings from literal Make rules.
 
-    Only unconditional C_BUILDDIR rules with a unique repository-local C
-    first prerequisite, literal target-specific 'CPPFLAGS += -D...' and
-    the project's explicit CPP/CC/AS recipe qualify.
-    No Make expansion, shell execution, conditional selection, include or
+    Literal source-directory and uniquely defined shared recipes are supported,
+    as are fixed-source pattern rules for explicit CPPFLAGS object targets.
+    No Make evaluation, shell execution, conditional selection, include or
     basename guess is used. Unsupported flags or conflicting rules reject
     that target. Actual ELF/link-map ownership remains separately required.
     """
@@ -564,7 +671,7 @@ def c_compile_variants(root: Path) -> list[dict[str, object]]:
         defaultdict(set), defaultdict(dict), defaultdict(list), set())
     conditional_depth = 0
     recipe_target = None
-    for raw in data.decode("utf-8", errors="replace").splitlines():
+    for raw in literal_c_make_rules(data.decode("utf-8", errors="replace")):
         if raw.startswith("\t"):
             if recipe_target:
                 for target in ((recipe_target,) if isinstance(recipe_target, str) else recipe_target):
@@ -641,7 +748,10 @@ def c_compile_variants(root: Path) -> list[dict[str, object]]:
         if not (re.search(r"\$\(CPP\)\s+\$\(CPPFLAGS\)\s+-P\s+-x\s+c\s+\$<\s+\|", recipe)
                 and "$(or $(CC1),$(CC)) $(CFLAGS) -o - -" in recipe
                 and "$(AS) $(ASFLAGS) -o $@ -" in recipe
-                and "$@.gen.s" in recipe):
+                and ("$@.gen.s" in recipe
+                     or ("$(PREPROC) -i " in recipe
+                         and "cat - <(printf '.text" in recipe
+                         and r"\t.align\t2, 0\n" in recipe))):
             continue
         relative = next(iter(sources[target]))
         source = root / relative

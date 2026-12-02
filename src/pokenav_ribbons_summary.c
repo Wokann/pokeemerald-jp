@@ -697,8 +697,6 @@ u32 sub_081D0090(void)
     return menu->callback();
 }
 
-// JP-only alias: the trailing bx r1 is also labeled sub_081D00A0 (0x081D00A0).
-__asm__(".set sub_081D00A0, sub_081D0090 + 0x10");
 
 // IsRibbonsSummaryLoopedTaskActive is defined in pokenav_conditions_tail.c
 // (JP 0x081CF544) as a naked function.

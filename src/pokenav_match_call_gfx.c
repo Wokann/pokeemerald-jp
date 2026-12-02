@@ -311,9 +311,6 @@ bool32 IsMatchCallLoopedTaskActive(void)
     return gfx->isTaskActiveCB();
 }
 
-// JP-only alias: the `bx r1` at the end of IsMatchCallLoopedTaskActive is
-// also labeled sub_081CAA80 (0x081CAA80) in the JP ROM.  No separate code.
-__asm__(".set sub_081CAA80, IsMatchCallLoopedTaskActive + 0x10");
 
 void FreeMatchCallSubstruct2(void)
 {
