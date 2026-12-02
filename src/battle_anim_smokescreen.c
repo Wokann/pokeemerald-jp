@@ -12,12 +12,11 @@
 #define PALTAG_SHADOW 55039
 #define GFXTAG_SHADOW 55129
 
-#define BATTLE_ANIM_SMOKESCREEN_DATA __attribute__((section(".rodata.battle_anim_smokescreen_data")))
 
 static void SpriteCB_SmokescreenImpactMain(struct Sprite *);
 static void SpriteCB_SmokescreenImpact(struct Sprite *);
 
-const u8 gBattlePalaceNatureToMoveTarget[NUM_NATURES] BATTLE_ANIM_SMOKESCREEN_DATA =
+const u8 gBattlePalaceNatureToMoveTarget[NUM_NATURES] =
 {
     [NATURE_HARDY]   = PALACE_TARGET_STRONGER,
     [NATURE_LONELY]  = PALACE_TARGET_STRONGER,
@@ -46,20 +45,20 @@ const u8 gBattlePalaceNatureToMoveTarget[NUM_NATURES] BATTLE_ANIM_SMOKESCREEN_DA
     [NATURE_QUIRKY]  = PALACE_TARGET_STRONGER,
 };
 
-static const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet BATTLE_ANIM_SMOKESCREEN_DATA =
+static const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet =
 {
     .data = gSmokescreenImpactTiles,
     .size = 0x180,
     .tag = TAG_SMOKESCREEN,
 };
 
-static const struct CompressedSpritePalette sSmokescreenImpactSpritePalette BATTLE_ANIM_SMOKESCREEN_DATA =
+static const struct CompressedSpritePalette sSmokescreenImpactSpritePalette =
 {
     .data = gSmokescreenImpactPalette,
     .tag = TAG_SMOKESCREEN,
 };
 
-static const struct OamData sOamData_SmokescreenImpact BATTLE_ANIM_SMOKESCREEN_DATA =
+static const struct OamData sOamData_SmokescreenImpact =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -76,7 +75,7 @@ static const struct OamData sOamData_SmokescreenImpact BATTLE_ANIM_SMOKESCREEN_D
     .affineParam = 0,
 };
 
-static const union AnimCmd sAnim_SmokescreenImpact_0[] BATTLE_ANIM_SMOKESCREEN_DATA =
+static const union AnimCmd sAnim_SmokescreenImpact_0[] =
 {
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(4, 4),
@@ -84,7 +83,7 @@ static const union AnimCmd sAnim_SmokescreenImpact_0[] BATTLE_ANIM_SMOKESCREEN_D
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_SmokescreenImpact_1[] BATTLE_ANIM_SMOKESCREEN_DATA =
+static const union AnimCmd sAnim_SmokescreenImpact_1[] =
 {
     ANIMCMD_FRAME(0, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(4, 4, .hFlip = TRUE),
@@ -92,7 +91,7 @@ static const union AnimCmd sAnim_SmokescreenImpact_1[] BATTLE_ANIM_SMOKESCREEN_D
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_SmokescreenImpact_2[] BATTLE_ANIM_SMOKESCREEN_DATA =
+static const union AnimCmd sAnim_SmokescreenImpact_2[] =
 {
     ANIMCMD_FRAME(0, 4, .vFlip = TRUE),
     ANIMCMD_FRAME(4, 4, .vFlip = TRUE),
@@ -100,7 +99,7 @@ static const union AnimCmd sAnim_SmokescreenImpact_2[] BATTLE_ANIM_SMOKESCREEN_D
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_SmokescreenImpact_3[] BATTLE_ANIM_SMOKESCREEN_DATA =
+static const union AnimCmd sAnim_SmokescreenImpact_3[] =
 {
     ANIMCMD_FRAME(0, 4, .hFlip = TRUE, .vFlip = TRUE),
     ANIMCMD_FRAME(4, 4, .hFlip = TRUE, .vFlip = TRUE),
@@ -108,7 +107,7 @@ static const union AnimCmd sAnim_SmokescreenImpact_3[] BATTLE_ANIM_SMOKESCREEN_D
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_SmokescreenImpact[] BATTLE_ANIM_SMOKESCREEN_DATA =
+static const union AnimCmd *const sAnims_SmokescreenImpact[] =
 {
     sAnim_SmokescreenImpact_0,
     sAnim_SmokescreenImpact_1,
@@ -116,7 +115,7 @@ static const union AnimCmd *const sAnims_SmokescreenImpact[] BATTLE_ANIM_SMOKESC
     sAnim_SmokescreenImpact_3,
 };
 
-static const struct SpriteTemplate sSmokescreenImpactSpriteTemplate BATTLE_ANIM_SMOKESCREEN_DATA =
+static const struct SpriteTemplate sSmokescreenImpactSpriteTemplate =
 {
     .tileTag = TAG_SMOKESCREEN,
     .paletteTag = TAG_SMOKESCREEN,
@@ -127,14 +126,14 @@ static const struct SpriteTemplate sSmokescreenImpactSpriteTemplate BATTLE_ANIM_
     .callback = SpriteCB_SmokescreenImpact,
 };
 
-const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow BATTLE_ANIM_SMOKESCREEN_DATA =
+const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow =
 {
     .data = gEnemyMonShadow_Gfx,
     .size = 0x80,
     .tag = GFXTAG_SHADOW,
 };
 
-static const struct OamData sOamData_EnemyShadow BATTLE_ANIM_SMOKESCREEN_DATA =
+static const struct OamData sOamData_EnemyShadow =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -151,7 +150,7 @@ static const struct OamData sOamData_EnemyShadow BATTLE_ANIM_SMOKESCREEN_DATA =
     .affineParam = 0,
 };
 
-const struct SpriteTemplate gSpriteTemplate_EnemyShadow BATTLE_ANIM_SMOKESCREEN_DATA =
+const struct SpriteTemplate gSpriteTemplate_EnemyShadow =
 {
     .tileTag = GFXTAG_SHADOW,
     .paletteTag = PALTAG_SHADOW,
@@ -162,7 +161,6 @@ const struct SpriteTemplate gSpriteTemplate_EnemyShadow BATTLE_ANIM_SMOKESCREEN_
     .callback = SpriteCB_SetInvisible,
 };
 
-#undef BATTLE_ANIM_SMOKESCREEN_DATA
 
 // JP stores the active-sprite count in data[0] and the persist flag in
 // data[1], unlike US pokeemerald which uses data[1] for both.

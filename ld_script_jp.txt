@@ -3018,7 +3018,7 @@ SECTIONS {
         src/battle_script_commands.o(.rodata);
         . = ALIGN(4);
         src/battle_controller_player.o(.rodata);
-        src/battle_anim_smokescreen.o(.rodata.battle_anim_smokescreen_data);
+        src/battle_anim_smokescreen.o(.rodata);
         src/battle_controller_opponent.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
         src/pokemon.o(.rodata);
@@ -3029,7 +3029,7 @@ SECTIONS {
         src/egg_hatch.o(.rodata);
         src/battle_gfx_sfx_util.o(.rodata);
         src/battle_interface.o(.rodata);
-        src/pokeball.o(.rodata.pokeball_static_data);
+        src/pokeball.o(.rodata);
         src/trade.o(.rodata.trade.sUnusedStructSizes);
         src/graphics.o(.rodata.trade.gTradeMenu_Pal);
         src/graphics.o(.rodata.trade.gTradeCursor_Pal);

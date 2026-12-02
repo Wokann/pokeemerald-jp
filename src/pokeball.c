@@ -56,10 +56,9 @@ u16 GetBattlerPokeballItemId(u8 battler);
 #define GFX_TAG_LUXURY_BALL  55010
 #define GFX_TAG_PREMIER_BALL 55011
 
-#define POKEBALL_STATIC_DATA __attribute__((section(".rodata.pokeball_static_data"), aligned(1)))
 
 
-const struct CompressedSpriteSheet gBallSpriteSheets[POKEBALL_COUNT] POKEBALL_STATIC_DATA =
+const struct CompressedSpriteSheet gBallSpriteSheets[POKEBALL_COUNT] =
 {
     [BALL_POKE]    = {gBallGfx_Poke,    384, GFX_TAG_POKE_BALL},
     [BALL_GREAT]   = {gBallGfx_Great,   384, GFX_TAG_GREAT_BALL},
@@ -75,7 +74,7 @@ const struct CompressedSpriteSheet gBallSpriteSheets[POKEBALL_COUNT] POKEBALL_ST
     [BALL_PREMIER] = {gBallGfx_Premier, 384, GFX_TAG_PREMIER_BALL},
 };
 
-const struct CompressedSpritePalette gBallSpritePalettes[POKEBALL_COUNT] POKEBALL_STATIC_DATA =
+const struct CompressedSpritePalette gBallSpritePalettes[POKEBALL_COUNT] =
 {
     [BALL_POKE]    = {gBallPal_Poke,    GFX_TAG_POKE_BALL},
     [BALL_GREAT]   = {gBallPal_Great,   GFX_TAG_GREAT_BALL},
@@ -91,7 +90,7 @@ const struct CompressedSpritePalette gBallSpritePalettes[POKEBALL_COUNT] POKEBAL
     [BALL_PREMIER] = {gBallPal_Premier, GFX_TAG_PREMIER_BALL},
 };
 
-static const struct OamData sBallOamData POKEBALL_STATIC_DATA =
+static const struct OamData sBallOamData =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -108,51 +107,51 @@ static const struct OamData sBallOamData POKEBALL_STATIC_DATA =
     .affineParam = 0,
 };
 
-static const union AnimCmd sBallAnimSeq3[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq3[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sBallAnimSeq5[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq5[] =
 {
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sBallAnimSeq4[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq4[] =
 {
     ANIMCMD_FRAME(8, 5),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sBallAnimSeq6[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq6[] =
 {
     ANIMCMD_FRAME(12, 1),
     ANIMCMD_JUMP(0),
 };
 
-static const union AnimCmd sBallAnimSeq0[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq0[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sBallAnimSeq1[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq1[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_FRAME(8, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sBallAnimSeq2[] POKEBALL_STATIC_DATA =
+static const union AnimCmd sBallAnimSeq2[] =
 {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sBallAnimSequences[] POKEBALL_STATIC_DATA =
+static const union AnimCmd *const sBallAnimSequences[] =
 {
     sBallAnimSeq0,
     sBallAnimSeq1,
@@ -163,37 +162,37 @@ static const union AnimCmd *const sBallAnimSequences[] POKEBALL_STATIC_DATA =
     sBallAnimSeq6,
 };
 
-static const union AffineAnimCmd sAffineAnim_BallRotate_0[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd sAffineAnim_BallRotate_0[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0, 1),
     AFFINEANIMCMD_JUMP(0),
 };
 
-static const union AffineAnimCmd sAffineAnim_BallRotate_Right[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd sAffineAnim_BallRotate_Right[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, -3, 1),
     AFFINEANIMCMD_JUMP(0),
 };
 
-static const union AffineAnimCmd sAffineAnim_BallRotate_Left[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd sAffineAnim_BallRotate_Left[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 3, 1),
     AFFINEANIMCMD_JUMP(0),
 };
 
-static const union AffineAnimCmd sAffineAnim_BallRotate_3[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd sAffineAnim_BallRotate_3[] =
 {
     AFFINEANIMCMD_FRAME(256, 256, 0, 0),
     AFFINEANIMCMD_END,
 };
 
-static const union AffineAnimCmd sAffineAnim_BallRotate_4[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd sAffineAnim_BallRotate_4[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 25, 1),
     AFFINEANIMCMD_JUMP(0),
 };
 
-static const union AffineAnimCmd *const sAffineAnim_BallRotate[] POKEBALL_STATIC_DATA =
+static const union AffineAnimCmd *const sAffineAnim_BallRotate[] =
 {
     [BALL_AFFINE_ANIM_0] = sAffineAnim_BallRotate_0,
     [BALL_ROTATE_RIGHT]  = sAffineAnim_BallRotate_Right,
@@ -202,7 +201,7 @@ static const union AffineAnimCmd *const sAffineAnim_BallRotate[] POKEBALL_STATIC
     [BALL_AFFINE_ANIM_4] = sAffineAnim_BallRotate_4,
 };
 
-const struct SpriteTemplate gBallSpriteTemplates[POKEBALL_COUNT] POKEBALL_STATIC_DATA =
+const struct SpriteTemplate gBallSpriteTemplates[POKEBALL_COUNT] =
 {
     [BALL_POKE] =
     {
