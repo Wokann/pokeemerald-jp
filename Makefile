@@ -286,7 +286,6 @@ $(OBJ_DIR)/data/event_scripts.d: include/constants/region_map_sections.h
 
 $(OBJ_DIR)/data/event_scripts.o: include/constants/region_map_sections.h
 
-$(C_BUILDDIR)/image_processing_effects.o: src/image_processing_effects.c src/data/pointillism_points.h
 
 
 # Maps already migrated to the canonical map.json event-data structure.
@@ -782,6 +781,7 @@ data/maps/%/header.inc data/maps/%/connections.inc &: data/maps/%/map.json tools
 # Keep generated map metadata on its actual aggregate so changed map.json
 # files cannot race their generated inputs during parallel assembly.
 $(OBJ_DIR)/data/maps.o: $(JP_STRUCTURED_MAP_METADATA) $(JP_MAP_GROUP_AGGREGATES)
+$(OBJ_DIR)/data/map_events.o: data/maps/events.inc $(JP_STRUCTURED_MAP_EVENTS)
 data/layouts/layouts.inc data/layouts/layouts_table.inc include/constants/layouts.h &: data/layouts/layouts.json tools/jp_generate_layouts.py tools/mapjson/mapjson
 	python3 tools/jp_generate_layouts.py
 
@@ -978,9 +978,6 @@ $(C_BUILDDIR)/librfu_intr.o: CC1 := tools/agbcc/bin/agbcc_arm
 $(C_BUILDDIR)/librfu_intr.o: CFLAGS := -O2 -mthumb-interwork -quiet
 
 
-$(C_BUILDDIR)/battle_dome.o: include/global.h include/battle_dome.h include/bg.h \
-	include/constants/battle_dome.h include/constants/moves.h include/event_data.h include/window.h \
-	include/graphics.h include/sprite.h include/scanline_effect.h include/strings.h include/constants/frontier_util.h
 $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1301,143 +1298,28 @@ $(C_BUILDDIR)/rotating_gate.o: graphics/rotating_gates/l1.png.4bpp graphics/rota
 
 
 
-$(OBJ_DIR)/data/event_scripts.d: data/event_scripts.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
+# Ordinary data assembly follows the same preprocessing and dependency
+# pipeline as pokeemerald. Source discovery supplies the object inventory.
+DATA_DEPFILES := $(DATA_OBJS:.o=.d)
 
--include $(OBJ_DIR)/data/event_scripts.d
-
-$(OBJ_DIR)/data/event_scripts.o: data/event_scripts.s baserom_jp.gba
+$(OBJ_DIR)/data/%.o: $(DATA_ASM_SUBDIR)/%.s Makefile charmap.txt $(PREPROC)
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
 
-$(OBJ_DIR)/data/battle_anim_scripts.d: data/battle_anim_scripts.s | tools
+$(OBJ_DIR)/data/%.d: $(DATA_ASM_SUBDIR)/%.s Makefile | tools
 	@mkdir -p $(dir $@)
 	$(SCANINC) -M $@ -I include -I "" $<
 
--include $(OBJ_DIR)/data/battle_anim_scripts.d
+# Generate the complete JSON-derived include graph before scanning it.
+# scaninc cannot discover nested includes that do not exist yet.
+$(DATA_DEPFILES): | $(JP_MAP_GROUP_AGGREGATES) $(JP_STRUCTURED_MAP_METADATA) \
+	$(JP_STRUCTURED_MAP_EVENTS) $(JP_GENERATED_WILD_ENCOUNTER_HEADERS) \
+	$(JP_GENERATED_HEAL_LOCATION_HEADERS) $(JP_GENERATED_REGION_MAP_HEADERS) \
+	data/layouts/layouts.inc data/layouts/layouts_table.inc include/constants/layouts.h
 
-$(OBJ_DIR)/data/battle_anim_scripts.o: data/battle_anim_scripts.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/battle_scripts_1.d: data/battle_scripts_1.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/battle_scripts_1.d
-
-$(OBJ_DIR)/data/battle_scripts_1.o: data/battle_scripts_1.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/field_effect_scripts.d: data/field_effect_scripts.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/field_effect_scripts.d
-
-$(OBJ_DIR)/data/field_effect_scripts.o: data/field_effect_scripts.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/battle_scripts_2.d: data/battle_scripts_2.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/battle_scripts_2.d
-
-$(OBJ_DIR)/data/battle_scripts_2.o: data/battle_scripts_2.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/battle_ai_scripts.d: data/battle_ai_scripts.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/battle_ai_scripts.d
-
-$(OBJ_DIR)/data/battle_ai_scripts.o: data/battle_ai_scripts.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/contest_ai_scripts.d: data/contest_ai_scripts.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/contest_ai_scripts.d
-
-$(OBJ_DIR)/data/contest_ai_scripts.o: data/contest_ai_scripts.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/mystery_event_script_cmd_table.d: data/mystery_event_script_cmd_table.s | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/mystery_event_script_cmd_table.d
-
-$(OBJ_DIR)/data/mystery_event_script_cmd_table.o: data/mystery_event_script_cmd_table.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/map_events.o: data/map_events.s baserom_jp.gba data/maps/events.inc $(JP_STRUCTURED_MAP_EVENTS)
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) -I include - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-
-$(OBJ_DIR)/data/maps.o: data/maps.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-
-$(OBJ_DIR)/data/data_b2c_mid2.o: data/data_b2c_mid2.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/data_b2c_mid3.o: data/data_b2c_mid3.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/data_b2c_mid4.o: data/data_b2c_mid4.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/data_b2c_mid8.o: data/data_b2c_mid8.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/mystery_gift.d: data/mystery_gift.s Makefile | tools
-	@mkdir -p $(dir $@)
-	$(SCANINC) -M $@ -I include -I "" $<
-
--include $(OBJ_DIR)/data/mystery_gift.d
-
-$(OBJ_DIR)/data/mystery_gift.o: data/mystery_gift.s charmap.txt Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/sound_data.o: data/sound_data.s baserom_jp.gba charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/rom_padding.o: data/rom_padding.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	$(AS) $(ASFLAGS) -o $@ $<
-
-$(OBJ_DIR)/data/rom_tail.o: data/rom_tail.s baserom_jp.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-
-$(OBJ_DIR)/data/multiboot_ereader.o: data/multiboot_ereader.s data/mb_ereader.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
-$(OBJ_DIR)/data/multiboot_berry_glitch_fix.o: data/multiboot_berry_glitch_fix.s data/mb_berry_fix.gba
-	@mkdir -p $(dir $@)
-	@set -o pipefail; $(PREPROC) $< charmap.txt | $(AS) $(ASFLAGS) -o $@ -
-
+ifeq ($(filter clean clean-tools,$(MAKECMDGOALS)),)
+-include $(filter-out $(MAKEFILE_LIST),$(DATA_DEPFILES))
+endif
 
 JP_SLOT_MACHINE_INTERMEDIATES := $(JP_GRAPHICS_GFX_ROOT)graphics/slot_machine/reel_time_pikachu.png.4bpp \
     $(JP_GRAPHICS_GFX_ROOT)graphics/slot_machine/reel_time_machine.png.4bpp \
@@ -5377,16 +5259,12 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/berry_blender/arrow.png.4bpp: graphics/berry_ble
 
 
 
-$(C_BUILDDIR)/digit_obj_util.o: $(PREPROC)
 
 
-$(C_BUILDDIR)/item_menu.o: $(PREPROC)
 
 
-$(C_BUILDDIR)/list_menu.o: $(PREPROC)
 
 
-$(C_BUILDDIR)/main_menu.o: $(PREPROC)
 
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp.lz: $(JP_GRAPHICS_GFX_ROOT)graphics/interface/scroll_indicator.png.4bpp $(GFX) | tools
@@ -5521,7 +5399,7 @@ define scan_c
 $(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I tools/agbcc/include -I "" $<
 endef
 
-$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c Makefile charmap.txt
+$(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c Makefile charmap.txt $(PREPROC)
 	$(compile_c)
 
 $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c Makefile | tools
@@ -5538,7 +5416,7 @@ $(C_BUILDDIR)/libc/%.d: $(C_SUBDIR)/libc/%.c Makefile | tools
 	$(CPP) -M -MT $(patsubst %.d,%.o,$@) -MT $@ $(CPPFLAGS) -x c $< > $@
 
 # These are existing independently compiled source variants, not native-unit whitelists.
-$(C_BUILDDIR)/libisagbprn_%.o: $(C_SUBDIR)/libisagbprn.c Makefile charmap.txt
+$(C_BUILDDIR)/libisagbprn_%.o: $(C_SUBDIR)/libisagbprn.c Makefile charmap.txt $(PREPROC)
 	$(compile_c)
 
 $(C_BUILDDIR)/libisagbprn_%.d: $(C_SUBDIR)/libisagbprn.c Makefile | tools
@@ -5546,7 +5424,7 @@ $(C_BUILDDIR)/libisagbprn_%.d: $(C_SUBDIR)/libisagbprn.c Makefile | tools
 
 
 
-$(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile charmap.txt
+$(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile charmap.txt $(PREPROC)
 	$(compile_c)
 
 $(C_BUILDDIR)/pokenav_conditions_gfx_tail.d: $(C_SUBDIR)/pokenav_conditions_gfx.c Makefile | tools
