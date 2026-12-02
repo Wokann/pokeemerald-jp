@@ -2667,7 +2667,7 @@ void Cmd_tryfaintmon(void)
         {
             BS_ptr = T1_READ_PTR(gBattlescriptCurrInstr + 3);
 
-            HandleAction_RunBattleScript();
+            BattleScriptPop();
             gBattlescriptCurrInstr = BS_ptr;
             gSideStatuses[GetBattlerSide(gActiveBattler)] &= ~SIDE_STATUS_SPIKES_DAMAGED;
         }
@@ -3638,7 +3638,7 @@ void Cmd_healthbar_update(void)
 
 void Cmd_return(void)
 {
-    HandleAction_RunBattleScript();
+    BattleScriptPop();
 }
 
 void Cmd_end(void)
@@ -3660,7 +3660,7 @@ void Cmd_end2(void)
 // Pops the main function stack
 void Cmd_end3(void)
 {
-    HandleAction_RunBattleScript();
+    BattleScriptPop();
     if (gBattleResources->battleCallbackStack->size != 0)
         gBattleResources->battleCallbackStack->size--;
     gBattleMainFunc = gBattleResources->battleCallbackStack->function[gBattleResources->battleCallbackStack->size];

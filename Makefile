@@ -1038,7 +1038,7 @@ $(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
 -include $(C_BUILDDIR)/m4a.d
 
 # Preserve native section output and US translation-unit end alignment.
-$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o decompress.o battle_bg.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
+$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o decompress.o battle_bg.o battle_util.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1169,8 +1169,15 @@ $(C_BUILDDIR)/battle_bg.d: src/battle_bg.c Makefile | tools
 
 -include $(C_BUILDDIR)/battle_bg.d
 
-$(C_BUILDDIR)/battle_main.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/battle_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
+$(C_BUILDDIR)/battle_main.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
+$(C_BUILDDIR)/battle_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
+
+
+$(C_BUILDDIR)/battle_util.d: src/battle_util.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_util.d
 $(C_BUILDDIR)/battle_script_commands.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_message.d: src/battle_message.c Makefile | tools
 	@mkdir -p $(dir $@)
@@ -7137,9 +7144,7 @@ $(C_BUILDDIR)/union_room.d: src/union_room.c Makefile | tools
 
 $(C_BUILDDIR)/battle_main.o: src/battle_main.c include/constants/abilities.h include/constants/battle.h include/global.h src/data/text/abilities.h Makefile charmap.txt
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/battle_main.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/battle_main.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/battle_main.gen.s
+	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 $(C_BUILDDIR)/battle_main.d: src/battle_main.c Makefile charmap.txt | tools
 	@mkdir -p $(dir $@)

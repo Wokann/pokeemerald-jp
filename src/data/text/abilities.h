@@ -1,4 +1,4 @@
-const u8 gAbilityNames[ABILITIES_COUNT][8] ABILITY_TEXT_DATA = {
+const u8 gAbilityNames[ABILITIES_COUNT][8] = {
     [ABILITY_NONE] = _("-------"),
     [ABILITY_STENCH] = _("あくしゅう"),
     [ABILITY_DRIZZLE] = _("あめふらし"),
@@ -81,7 +81,7 @@ const u8 gAbilityNames[ABILITIES_COUNT][8] ABILITY_TEXT_DATA = {
 
 // JP stores ability descriptions inline in fixed 19-byte slots
 // (kana + 0x00 word spaces + 0xFF EOS + 0x00 padding).
-const u8 gAbilityDescriptions[ABILITIES_COUNT][19] ABILITY_TEXT_DATA = {
+const u8 gAbilityDescriptions[ABILITIES_COUNT][19] = {
     [ABILITY_NONE] = _("とくせいなし"),
     [ABILITY_STENCH] = _("ポケモンが　よりつき　にくくなる"),
     [ABILITY_DRIZZLE] = _("せんとうに　でると　あめを　ふらす"),
