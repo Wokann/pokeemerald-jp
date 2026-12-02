@@ -3,24 +3,25 @@
 #include "string_util.h"
 #include "text.h"
 
-// JP state is bound in sym_iwram_jp.txt.
-extern IWRAM_DATA u16 sErrorStatus;
-extern IWRAM_DATA struct SiiRtcInfo sRtc;
-extern IWRAM_DATA u8 sProbeResult;
-extern IWRAM_DATA u16 sRtcSavedIme;
+static u16 sErrorStatus;
+static struct SiiRtcInfo sRtc;
+static u8 sProbeResult;
+static u16 sSavedIme;
+
+COMMON_DATA struct Time gLocalTime = {0};
 
 static const struct SiiRtcInfo sRtcDummy;
 static const s32 sNumDaysInMonths[MONTH_COUNT];
 
 void RtcDisableInterrupts(void)
 {
-    sRtcSavedIme = REG_IME;
+    sSavedIme = REG_IME;
     REG_IME = 0;
 }
 
 void RtcRestoreInterrupts(void)
 {
-    REG_IME = sRtcSavedIme;
+    REG_IME = sSavedIme;
 }
 
 u32 ConvertBcdToBinary(u8 bcd)
@@ -327,9 +328,9 @@ u32 RtcGetLocalDayCount(void)
 
 STATIC_ASSERT(sizeof(struct SiiRtcInfo) == 12, RtcCalendarJpLayout);
 
-static const struct SiiRtcInfo sRtcDummy __attribute__((section(".rodata.rtc_calendar_data"))) = {0, MONTH_JAN, 1}; // 2000 Jan 1
+static const struct SiiRtcInfo sRtcDummy = {0, MONTH_JAN, 1}; // 2000 Jan 1
 
-static const s32 sNumDaysInMonths[MONTH_COUNT] __attribute__((section(".rodata.rtc_calendar_data"))) =
+static const s32 sNumDaysInMonths[MONTH_COUNT] =
 {
     [MONTH_JAN - 1] = 31,
     [MONTH_FEB - 1] = 28,

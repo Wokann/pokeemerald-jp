@@ -7461,7 +7461,7 @@ SECTIONS {
         src/dodrio_berry_picking.o(.rodata);
         src/pokemon_jump.o(.rodata);
         src/minigame_countdown.o(.rodata);
-        src/rtc.o(.rodata.rtc_calendar_data);
+        src/rtc.o(.rodata);
         src/main_menu.o(.rodata.main_menu_data);
         src/digit_obj_util.o(.rodata.digit_obj_util_tiles);
         src/data.o(.rodata);
