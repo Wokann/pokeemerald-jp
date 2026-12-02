@@ -60,15 +60,16 @@ extern const u8 *gStdScripts[];
 extern const u8 *gStdScripts_End[];
 
 
-static u32 sAddressOffset __attribute__((section(".bss.sAddressOffset"), used)) = 0;
-static u16 sPauseCounter __attribute__((section(".bss.sPauseCounter"), used)) = 0;
-static u16 sMovingNpcId __attribute__((section(".bss.sMovingNpcId"), used)) = 0;
-static u16 sMovingNpcMapGroup __attribute__((section(".bss.sMovingNpcMapGroup"), used)) = 0;
-static u16 sMovingNpcMapNum __attribute__((section(".bss.sMovingNpcMapNum"), used)) = 0;
-static u16 sFieldEffectScriptId __attribute__((section(".bss.sFieldEffectScriptId"), used)) = 0;
-__attribute__((section(".rodata.script_command_null_ptr"), aligned(4), used)) void *const gNullScriptPtr = NULL;
+EWRAM_DATA const u8 *gRamScriptRetAddr = NULL;
+static EWRAM_DATA u32 sAddressOffset = 0; // For relative addressing in vgoto etc., used by saved scripts (e.g. Mystery Event)
+static EWRAM_DATA u16 sPauseCounter = 0;
+static EWRAM_DATA u16 sMovingNpcId = 0;
+static EWRAM_DATA u16 sMovingNpcMapGroup = 0;
+static EWRAM_DATA u16 sMovingNpcMapNum = 0;
+static EWRAM_DATA u16 sFieldEffectScriptId = 0;
+void *const gNullScriptPtr = NULL;
 
-static __attribute__((section(".rodata.script_command_condition_table"), aligned(1), used)) const u8 sScriptConditionTable[COMPARISON_OPERATORS_COUNT][3] =
+static const u8 sScriptConditionTable[COMPARISON_OPERATORS_COUNT][3] =
 {
 //                              <  =  >
     [LESS_THAN] =              {1, 0, 0},
@@ -79,7 +80,7 @@ static __attribute__((section(".rodata.script_command_condition_table"), aligned
     [NOT_EQUAL] =              {1, 0, 1},
 };
 
-static __attribute__((section(".rodata.script_command_string_vars"), aligned(4), used)) u8 *const sScriptStringVars[] =
+static u8 *const sScriptStringVars[] =
 {
     gStringVar1,
     gStringVar2,
@@ -105,8 +106,8 @@ u8 GetCurrentApproachingTrainerObjectEventId(void);
 bool32 IsOverworldLinkActive(void);
 void FreezeForApproachingTrainers(void);
 extern IWRAM_DATA u8 gSelectedObjectEvent;
-const u8 *gRamScriptRetAddr __attribute__((section(".bss.gRamScriptRetAddr"), used)) = NULL;
-static u8 sBrailleWindowId __attribute__((section(".bss.sBrailleWindowId"), used)) = 0;
+
+static u8 sBrailleWindowId;
 
 static void CloseBrailleWindow(void);
 
@@ -171,8 +172,7 @@ bool8 ScrCmd_callnative(struct ScriptContext *ctx)
     return FALSE;
 }
 
-// JP ROM label for the shared return-FALSE tail of ScrCmd_callnative.
-__asm__(".set sub_08098CE0, ScrCmd_callnative + 0x0C");
+
 
 
 

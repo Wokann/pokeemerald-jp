@@ -2813,9 +2813,7 @@ SECTIONS {
         src/field_player_avatar.o(.rodata);
         src/event_object_movement.o(.rodata);
         src/text_window.o(.rodata);
-        src/scrcmd.o(.rodata.script_command_null_ptr);
-        src/scrcmd.o(.rodata.script_command_condition_table);
-        src/scrcmd.o(.rodata.script_command_string_vars);
+        src/scrcmd.o(.rodata);
         src/coord_event_weather.o(.rodata.coord_event_weather_data.sCoordEventWeatherFuncs);
         src/field_tasks.o(.rodata.field_tasks_data.sPerStepCallbacks);
         src/field_tasks.o(.rodata.field_tasks_data.sHalfSubmergedBridgeMetatileOffsets);

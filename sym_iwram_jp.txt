@@ -21,15 +21,11 @@ src/berry_blender.o(.bss);
 src/play_time.o(.bss);
 src/overworld.o(.bss);
 src/field_camera.o(.bss);
-. += 0x4;
-src/script.o(.bss.sGlobalScriptContextStatus);
-. += 0x7;
-src/script.o(.bss.sGlobalScriptContext);
-. += 0x4;
-src/script.o(.bss.sImmediateScriptContext);
-src/script.o(.bss.sLockFieldControls);
+src/script.o(.bss);
+/* Original boundary before scrcmd; byte ownership remains unproved. */
 . += 0x3;
-src/scrcmd.o(.bss.sBrailleWindowId);
+src/scrcmd.o(.bss);
+/* Original boundary before tileset_anims; byte ownership remains unproved. */
 . += 0x3;
 src/tileset_anims.o(.bss);
 src/sound.o(.bss.sCurrentMapMusic);

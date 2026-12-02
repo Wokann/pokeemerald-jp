@@ -22,10 +22,10 @@ enum {
 
 extern const u8 *gRamScriptRetAddr;
 
-static u8 sGlobalScriptContextStatus __attribute__((section(".bss.sGlobalScriptContextStatus"), used)) = 0;
-static struct ScriptContext sGlobalScriptContext __attribute__((section(".bss.sGlobalScriptContext"), used)) = {0};
-static struct ScriptContext sImmediateScriptContext __attribute__((section(".bss.sImmediateScriptContext"), used)) = {0};
-static bool8 sLockFieldControls __attribute__((section(".bss.sLockFieldControls"), used)) = 0;
+static u8 sGlobalScriptContextStatus;
+static struct ScriptContext sGlobalScriptContext;
+static struct ScriptContext sImmediateScriptContext;
+static bool8 sLockFieldControls;
 
 extern ScrCmdFunc gScriptCmdTable[];
 extern ScrCmdFunc gScriptCmdTableEnd[];
