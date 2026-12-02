@@ -6,98 +6,36 @@
 #include "start_menu.h"
 #include "menu.h"
 #include "strings.h"
+COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
+
+static EWRAM_DATA u8 sSafariBallsWindowId = 0;
+static EWRAM_DATA u8 sBattlePyramidFloorWindowId = 0;
+static EWRAM_DATA u8 sStartMenuCursorPos = 0;
+static EWRAM_DATA u8 sNumStartMenuActions = 0;
+static EWRAM_DATA u8 sCurrentStartMenuActions[9] = {0};
+static EWRAM_DATA s8 sInitStartMenuData[2] = {0};
+static EWRAM_DATA u8 (*sSaveDialogCallback)(void) = NULL;
+static EWRAM_DATA u8 sSaveDialogTimer = 0;
+static EWRAM_DATA bool8 sSavingComplete = FALSE;
+static EWRAM_DATA u8 sSaveInfoWindowId = 0;
+
 // JP window dimensions and resource order differ from the US build.
 
-#define START_MENU_SAFARI_RESOURCES __attribute__((section(".rodata.start_menu_safari_window"), aligned(1)))
-#define START_MENU_RESOURCES __attribute__((section(".rodata.start_menu_resources"), aligned(1)))
-#define START_MENU_SAVE_RESOURCES __attribute__((section(".rodata.start_menu_save_resources"), aligned(1)))
 
-const struct WindowTemplate sWindowTemplate_SafariBalls START_MENU_SAFARI_RESOURCES =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 8,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8,
-};
 
-const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] START_MENU_RESOURCES =
-{
-    gText_Floor1,
-    gText_Floor2,
-    gText_Floor3,
-    gText_Floor4,
-    gText_Floor5,
-    gText_Floor6,
-    gText_Floor7,
-    gText_Peak,
-};
 
-const struct WindowTemplate sWindowTemplate_PyramidFloor START_MENU_RESOURCES =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 10,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8,
-};
 
-const struct WindowTemplate sWindowTemplate_PyramidPeak START_MENU_RESOURCES =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 12,
-    .height = 4,
-    .paletteNum = 15,
-    .baseBlock = 0x8,
-};
 
-const struct BgTemplate sBgTemplates_LinkBattleSave[] START_MENU_SAVE_RESOURCES =
-{
-    {
-        .bg = 0,
-        .charBaseIndex = 2,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0,
-    },
-};
 
-const struct WindowTemplate sWindowTemplates_LinkBattleSave[] START_MENU_SAVE_RESOURCES =
-{
-    {
-        .bg = 0,
-        .tilemapLeft = 4,
-        .tilemapTop = 15,
-        .width = 22,
-        .height = 4,
-        .paletteNum = 15,
-        .baseBlock = 0x1a8,
-    },
-    DUMMY_WIN_TEMPLATE,
-};
 
-const struct WindowTemplate sSaveInfoWindowTemplate START_MENU_SAVE_RESOURCES =
-{
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 14,
-    .height = 9,
-    .paletteNum = 15,
-    .baseBlock = 0x8,
-};
 
-#undef START_MENU_SAFARI_RESOURCES
-#undef START_MENU_RESOURCES
-#undef START_MENU_SAVE_RESOURCES
+
+
+
+
+
+
+
 
 enum
 {
@@ -124,6 +62,169 @@ enum
     SAVE_CANCELED,
     SAVE_ERROR
 };
+
+void StartMenuPokedexCallback(void);
+void StartMenuPokemonCallback(void);
+void StartMenuBagCallback(void);
+void StartMenuPokeNavCallback(void);
+void StartMenuPlayerNameCallback(void);
+void StartMenuSaveCallback(void);
+void StartMenuOptionCallback(void);
+void StartMenuExitCallback(void);
+void StartMenuSafariZoneRetireCallback(void);
+void StartMenuLinkModePlayerNameCallback(void);
+void StartMenuBattlePyramidRetireCallback(void);
+void StartMenuBattlePyramidBagCallback(void);
+
+const u8 gText_MenuPokedex[] = _("ずかん");
+
+const u8 gText_MenuPokemon[] = _("ポケモン");
+
+const u8 gText_MenuBag[] = _("バッグ");
+
+const u8 gText_MenuPokenav[] = _("ポケナビ");
+
+const u8 gText_MenuPlayer[] = _("{PLAYER}");
+
+const u8 gText_MenuSave[] = _("レポート");
+
+const u8 gText_MenuOption[] = _("せってい");
+
+const u8 gText_MenuExit[] = _("とじる");
+
+const u8 gText_MenuRetire[] = _("リタイア");
+
+const u8 gText_MenuRest[] = _("やすむ");
+
+const u8 gText_SafariBallStock[] = _(
+    "サファリボール\n"
+    "のこり　{STR_VAR_1}コ");
+
+const struct WindowTemplate sWindowTemplate_SafariBalls  =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 8,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+const u8 gText_BattlePyramidFloor[]  = _("バトルピラミッド\n{STR_VAR_1}");
+
+const u8 gText_Floor1[]  = _("げんざい　1だんめ");
+
+const u8 gText_Floor2[]  = _("げんざい　2だんめ");
+
+const u8 gText_Floor3[]  = _("げんざい　3だんめ");
+
+const u8 gText_Floor4[]  = _("げんざい　4だんめ");
+
+const u8 gText_Floor5[]  = _("げんざい　5だんめ");
+
+const u8 gText_Floor6[]  = _("げんざい　6だんめ");
+
+const u8 gText_Floor7[]  = _("げんざい　7だんめ");
+
+const u8 gText_Peak[]  = _("げんざい　ちょうじょう");
+
+const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1]  =
+{
+    gText_Floor1,
+    gText_Floor2,
+    gText_Floor3,
+    gText_Floor4,
+    gText_Floor5,
+    gText_Floor6,
+    gText_Floor7,
+    gText_Peak,
+};
+
+const struct WindowTemplate sWindowTemplate_PyramidFloor  =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 10,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+const struct WindowTemplate sWindowTemplate_PyramidPeak  =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 12,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+static const struct MenuAction sStartMenuItems[] =
+{
+    [MENU_ACTION_POKEDEX] = {gText_MenuPokedex, {.u8_void = (u8 (*)(void))StartMenuPokedexCallback}},
+    [MENU_ACTION_POKEMON] = {gText_MenuPokemon, {.u8_void = (u8 (*)(void))StartMenuPokemonCallback}},
+    [MENU_ACTION_BAG] = {gText_MenuBag, {.u8_void = (u8 (*)(void))StartMenuBagCallback}},
+    [MENU_ACTION_POKENAV] = {gText_MenuPokenav, {.u8_void = (u8 (*)(void))StartMenuPokeNavCallback}},
+    [MENU_ACTION_PLAYER] = {gText_MenuPlayer, {.u8_void = (u8 (*)(void))StartMenuPlayerNameCallback}},
+    [MENU_ACTION_SAVE] = {gText_MenuSave, {.u8_void = (u8 (*)(void))StartMenuSaveCallback}},
+    [MENU_ACTION_OPTION] = {gText_MenuOption, {.u8_void = (u8 (*)(void))StartMenuOptionCallback}},
+    [MENU_ACTION_EXIT] = {gText_MenuExit, {.u8_void = (u8 (*)(void))StartMenuExitCallback}},
+    [MENU_ACTION_RETIRE_SAFARI] = {gText_MenuRetire, {.u8_void = (u8 (*)(void))StartMenuSafariZoneRetireCallback}},
+    [MENU_ACTION_PLAYER_LINK] = {gText_MenuPlayer, {.u8_void = (u8 (*)(void))StartMenuLinkModePlayerNameCallback}},
+    [MENU_ACTION_REST_FRONTIER] = {gText_MenuRest, {.u8_void = (u8 (*)(void))StartMenuSaveCallback}},
+    [MENU_ACTION_RETIRE_FRONTIER] = {gText_MenuRetire, {.u8_void = (u8 (*)(void))StartMenuBattlePyramidRetireCallback}},
+    [MENU_ACTION_PYRAMID_BAG] = {gText_MenuBag, {.u8_void = (u8 (*)(void))StartMenuBattlePyramidBagCallback}},
+};
+
+const struct BgTemplate sBgTemplates_LinkBattleSave[]  =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+};
+
+const struct WindowTemplate sWindowTemplates_LinkBattleSave[]  =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x1a8,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+const struct WindowTemplate sSaveInfoWindowTemplate  =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 14,
+    .height = 9,
+    .paletteNum = 15,
+    .baseBlock = 0x8,
+};
+
+const u8 gText_SavingPlayer[] = _("しゅじんこう");
+
+const u8 gText_SavingBadges[] = _("もっているバッジ");
+
+const u8 gText_SavingPokedex[] = _("ポケモンずかん");
+
+const u8 gText_SavingTime[8] = _("プレイじかん");
 
 __attribute__((naked)) void SetDexPokemonPokenavFlags(void)
 {
@@ -160,7 +261,7 @@ __attribute__((naked)) void BuildStartMenuActions(void)
         "	bl BuildLinkModeStartMenu\n\t"
         "	b _0809ED84\n\t"
         "	.align 2, 0\n\t"
-        "_0809ED30: .4byte gUnknown_20372AF\n\t"
+        "_0809ED30: .4byte sNumStartMenuActions\n\t"
         "_0809ED34:\n\t"
         "	bl InUnionRoom\n\t"
         "	cmp r0, #1\n\t"
@@ -217,8 +318,8 @@ __attribute__((naked)) void AddStartMenuAction(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809ED9C: .4byte gUnknown_20372B0\n\t"
-        "_0809EDA0: .4byte gUnknown_20372AF\n\t"
+        "_0809ED9C: .4byte sCurrentStartMenuActions\n\t"
+        "_0809EDA0: .4byte sNumStartMenuActions\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -475,7 +576,7 @@ __attribute__((naked)) void ShowSafariBallsWindow(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809EF88: .4byte gUnknown_20372AC\n\t"
+        "_0809EF88: .4byte sSafariBallsWindowId\n\t"
         "_0809EF8C: .4byte sWindowTemplate_SafariBalls\n\t"
         "_0809EF90: .4byte gStringVar1\n\t"
         "_0809EF94: .4byte gNumSafariBalls\n\t"
@@ -504,7 +605,7 @@ __attribute__((naked)) void ShowPyramidFloorWindow(void)
         "	.align 2, 0\n\t"
         "_0809EFB8: .4byte gSaveBlock2Ptr\n\t"
         "_0809EFBC: .4byte 0x00000CB2\n\t"
-        "_0809EFC0: .4byte gUnknown_20372AD\n\t"
+        "_0809EFC0: .4byte sBattlePyramidFloorWindowId\n\t"
         "_0809EFC4: .4byte sWindowTemplate_PyramidPeak\n\t"
         "_0809EFC8:\n\t"
         "	ldr r4, _0809F02C\n\t"
@@ -552,7 +653,7 @@ __attribute__((naked)) void ShowPyramidFloorWindow(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F02C: .4byte gUnknown_20372AD\n\t"
+        "_0809F02C: .4byte sBattlePyramidFloorWindowId\n\t"
         "_0809F030: .4byte sWindowTemplate_PyramidFloor\n\t"
         "_0809F034: .4byte gStringVar1\n\t"
         "_0809F038: .4byte sPyramidFloorNames\n\t"
@@ -597,8 +698,8 @@ __attribute__((naked)) void RemoveExtraStartMenuWindows(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F090: .4byte gUnknown_20372AC\n\t"
-        "_0809F094: .4byte gUnknown_20372AD\n\t"
+        "_0809F090: .4byte sSafariBallsWindowId\n\t"
+        "_0809F094: .4byte sBattlePyramidFloorWindowId\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -652,7 +753,7 @@ __attribute__((naked)) void PrintStartMenuActions(void)
         "	.align 2, 0\n\t"
         "_0809F0F0: .4byte sStartMenuItems\n\t"
         "_0809F0F4: .4byte gStringVar4\n\t"
-        "_0809F0F8: .4byte gUnknown_20372B0\n\t"
+        "_0809F0F8: .4byte sCurrentStartMenuActions\n\t"
         "_0809F0FC: .4byte StartMenuPlayerNameCallback + 1\n\t"
         "_0809F100:\n\t"
         "	mov r1, sb\n\t"
@@ -694,7 +795,7 @@ __attribute__((naked)) void PrintStartMenuActions(void)
         "	movs r0, #0\n\t"
         "	b _0809F15A\n\t"
         "	.align 2, 0\n\t"
-        "_0809F150: .4byte gUnknown_20372AF\n\t"
+        "_0809F150: .4byte sNumStartMenuActions\n\t"
         "_0809F154:\n\t"
         "	mov r0, r8\n\t"
         "	strb r2, [r0]\n\t"
@@ -731,7 +832,7 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F188: .4byte gUnknown_20372B9\n\t"
+        "_0809F188: .4byte sInitStartMenuData\n\t"
         "_0809F18C: .4byte _0809F190\n\t"
         "_0809F190:\n\t"
         "	.4byte _0809F1A8\n\t"
@@ -750,7 +851,7 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	ldr r1, _0809F1B8\n\t"
         "	b _0809F218\n\t"
         "	.align 2, 0\n\t"
-        "_0809F1B8: .4byte gUnknown_20372B9\n\t"
+        "_0809F1B8: .4byte sInitStartMenuData\n\t"
         "_0809F1BC:\n\t"
         "	bl LoadMessageBoxAndBorderGfx\n\t"
         "	ldr r0, _0809F1DC\n\t"
@@ -765,8 +866,8 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	strb r0, [r1, #1]\n\t"
         "	b _0809F218\n\t"
         "	.align 2, 0\n\t"
-        "_0809F1DC: .4byte gUnknown_20372AF\n\t"
-        "_0809F1E0: .4byte gUnknown_20372B9\n\t"
+        "_0809F1DC: .4byte sNumStartMenuActions\n\t"
+        "_0809F1E0: .4byte sInitStartMenuData\n\t"
         "_0809F1E4:\n\t"
         "	bl GetSafariZoneFlag\n\t"
         "	cmp r0, #0\n\t"
@@ -782,7 +883,7 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	ldr r1, _0809F204\n\t"
         "	b _0809F218\n\t"
         "	.align 2, 0\n\t"
-        "_0809F204: .4byte gUnknown_20372B9\n\t"
+        "_0809F204: .4byte sInitStartMenuData\n\t"
         "_0809F208:\n\t"
         "	ldr r4, _0809F220\n\t"
         "	adds r0, r4, #0\n\t"
@@ -797,7 +898,7 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	strb r0, [r1]\n\t"
         "	b _0809F264\n\t"
         "	.align 2, 0\n\t"
-        "_0809F220: .4byte gUnknown_20372BA\n\t"
+        "_0809F220: .4byte sInitStartMenuData + 1\n\t"
         "_0809F224:\n\t"
         "	bl GetStartMenuWindowId\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -823,8 +924,8 @@ __attribute__((naked)) void InitStartMenuStep(void)
         "	movs r0, #1\n\t"
         "	b _0809F266\n\t"
         "	.align 2, 0\n\t"
-        "_0809F25C: .4byte gUnknown_20372AF\n\t"
-        "_0809F260: .4byte gUnknown_20372AE\n\t"
+        "_0809F25C: .4byte sNumStartMenuActions\n\t"
+        "_0809F260: .4byte sStartMenuCursorPos\n\t"
         "_0809F264:\n\t"
         "	movs r0, #0\n\t"
         "_0809F266:\n\t"
@@ -853,7 +954,7 @@ __attribute__((naked)) void InitStartMenu(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F288: .4byte gUnknown_20372B9\n\t"
+        "_0809F288: .4byte sInitStartMenuData\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -902,13 +1003,13 @@ __attribute__((naked)) void CreateStartMenuTask(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F2D0: .4byte gUnknown_20372B9\n\t"
+        "_0809F2D0: .4byte sInitStartMenuData\n\t"
         "_0809F2D4: .4byte StartMenuTask + 1\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_0809F2D8(void)
+__attribute__((naked)) void FieldCB_ReturnToFieldStartMenu(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -941,9 +1042,9 @@ __attribute__((naked)) void ShowReturnToFieldStartMenu()
         "	str r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_0809F300: .4byte gUnknown_20372B9\n\t"
+        "_0809F300: .4byte sInitStartMenuData\n\t"
         "_0809F304: .4byte gFieldCallback2\n\t"
-        "_0809F308: .4byte sub_0809F2D8 + 1\n\t"
+        "_0809F308: .4byte FieldCB_ReturnToFieldStartMenu + 1\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -983,7 +1084,7 @@ __attribute__((naked)) void Task_ShowStartMenu(u8 taskId)
         "	strh r0, [r4, #8]\n\t"
         "	b _0809F36A\n\t"
         "	.align 2, 0\n\t"
-        "_0809F34C: .4byte gUnknown_3005B54\n\t"
+        "_0809F34C: .4byte gMenuCallback\n\t"
         "_0809F350: .4byte HandleStartMenuInput + 1\n\t"
         "_0809F354:\n\t"
         "	ldr r0, _0809F370\n\t"
@@ -1000,7 +1101,7 @@ __attribute__((naked)) void Task_ShowStartMenu(u8 taskId)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F370: .4byte gUnknown_3005B54\n\t"
+        "_0809F370: .4byte gMenuCallback\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1115,11 +1216,11 @@ __attribute__((naked)) void HandleStartMenuInput(void)
         "	b _0809F478\n\t"
         "	.align 2, 0\n\t"
         "_0809F448: .4byte gMain\n\t"
-        "_0809F44C: .4byte gUnknown_20372AE\n\t"
+        "_0809F44C: .4byte sStartMenuCursorPos\n\t"
         "_0809F450: .4byte sStartMenuItems\n\t"
-        "_0809F454: .4byte gUnknown_20372B0\n\t"
+        "_0809F454: .4byte sCurrentStartMenuActions\n\t"
         "_0809F458: .4byte StartMenuPokedexCallback + 1\n\t"
-        "_0809F45C: .4byte gUnknown_3005B54\n\t"
+        "_0809F45C: .4byte gMenuCallback\n\t"
         "_0809F460: .4byte StartMenuSaveCallback + 1\n\t"
         "_0809F464: .4byte StartMenuExitCallback + 1\n\t"
         "_0809F468: .4byte StartMenuSafariZoneRetireCallback + 1\n\t"
@@ -1345,7 +1446,7 @@ __attribute__((naked)) void StartMenuSaveCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809F5F0: .4byte gUnknown_3005B54\n\t"
+        "_0809F5F0: .4byte gMenuCallback\n\t"
         "_0809F5F4: .4byte SaveStartCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -1459,13 +1560,13 @@ __attribute__((naked)) void StartMenuBattlePyramidRetireCallback(void)
         "	movs r0, #0\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_0809F6A4: .4byte gUnknown_3005B54\n\t"
+        "_0809F6A4: .4byte gMenuCallback\n\t"
         "_0809F6A8: .4byte BattlePyramidRetireStartCallback + 1\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_0809F6AC(void)
+__attribute__((naked)) void ShowBattlePyramidStartMenu(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1529,7 +1630,7 @@ __attribute__((naked)) void SaveStartCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809F714: .4byte gUnknown_3005B54\n\t"
+        "_0809F714: .4byte gMenuCallback\n\t"
         "_0809F718: .4byte SaveCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -1562,7 +1663,7 @@ __attribute__((naked)) void SaveCallback(void)
         "	str r0, [r1]\n\t"
         "	b _0809F76C\n\t"
         "	.align 2, 0\n\t"
-        "_0809F74C: .4byte gUnknown_3005B54\n\t"
+        "_0809F74C: .4byte gMenuCallback\n\t"
         "_0809F750: .4byte HandleStartMenuInput + 1\n\t"
         "_0809F754:\n\t"
         "	movs r0, #0\n\t"
@@ -1596,7 +1697,7 @@ __attribute__((naked)) void BattlePyramidRetireStartCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809F788: .4byte gUnknown_3005B54\n\t"
+        "_0809F788: .4byte gMenuCallback\n\t"
         "_0809F78C: .4byte BattlePyramidRetireCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -1615,7 +1716,7 @@ __attribute__((naked)) void BattlePyramidRetireReturnCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809F7A4: .4byte gUnknown_3005B54\n\t"
+        "_0809F7A4: .4byte gMenuCallback\n\t"
         "_0809F7A8: .4byte HandleStartMenuInput + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -1643,7 +1744,7 @@ __attribute__((naked)) void BattlePyramidRetireCallback(void)
         "	str r0, [r1]\n\t"
         "	b _0809F7F8\n\t"
         "	.align 2, 0\n\t"
-        "_0809F7D0: .4byte gUnknown_3005B54\n\t"
+        "_0809F7D0: .4byte gMenuCallback\n\t"
         "_0809F7D4: .4byte BattlePyramidRetireReturnCallback + 1\n\t"
         "_0809F7D8:\n\t"
         "	movs r0, #0\n\t"
@@ -1682,9 +1783,9 @@ __attribute__((naked)) void InitSave(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0809F818: .4byte gUnknown_20372BC\n\t"
+        "_0809F818: .4byte sSaveDialogCallback\n\t"
         "_0809F81C: .4byte SaveConfirmSaveCallback + 1\n\t"
-        "_0809F820: .4byte gUnknown_20372C1\n\t"
+        "_0809F820: .4byte sSavingComplete\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1709,8 +1810,8 @@ __attribute__((naked)) void RunSaveCallback(void)
         "	lsrs r0, r0, #0x18\n\t"
         "	b _0809F852\n\t"
         "	.align 2, 0\n\t"
-        "_0809F848: .4byte gUnknown_20372C1\n\t"
-        "_0809F84C: .4byte gUnknown_20372BC\n\t"
+        "_0809F848: .4byte sSavingComplete\n\t"
+        "_0809F84C: .4byte sSaveDialogCallback\n\t"
         "_0809F850:\n\t"
         "	movs r0, #0\n\t"
         "_0809F852:\n\t"
@@ -1763,8 +1864,8 @@ __attribute__((naked)) void ShowSaveMessage(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0809F89C: .4byte gStringVar4\n\t"
-        "_0809F8A0: .4byte gUnknown_20372C1\n\t"
-        "_0809F8A4: .4byte gUnknown_20372BC\n\t"
+        "_0809F8A0: .4byte sSavingComplete\n\t"
+        "_0809F8A4: .4byte sSaveDialogCallback\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1812,7 +1913,7 @@ __attribute__((naked)) void SaveGameTask(void)
     );
 }
 
-__attribute__((naked)) void sub_0809F8EC(void)
+__attribute__((naked)) void HideSaveMessageWindow(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1849,7 +1950,7 @@ __attribute__((naked)) void SaveStartTimer(void)
         "	strb r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_0809F910: .4byte gUnknown_20372C0\n\t"
+        "_0809F910: .4byte sSaveDialogTimer\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1875,7 +1976,7 @@ __attribute__((naked)) void SaveSuccesTimer(void)
         "	movs r0, #0\n\t"
         "	b _0809F944\n\t"
         "	.align 2, 0\n\t"
-        "_0809F934: .4byte gUnknown_20372C0\n\t"
+        "_0809F934: .4byte sSaveDialogTimer\n\t"
         "_0809F938: .4byte gMain\n\t"
         "_0809F93C:\n\t"
         "	movs r0, #5\n\t"
@@ -1907,7 +2008,7 @@ __attribute__((naked)) void SaveErrorTimer(void)
         "	movs r0, #1\n\t"
         "	b _0809F972\n\t"
         "	.align 2, 0\n\t"
-        "_0809F964: .4byte gUnknown_20372C0\n\t"
+        "_0809F964: .4byte sSaveDialogTimer\n\t"
         "_0809F968: .4byte gMain\n\t"
         "_0809F96C:\n\t"
         "	subs r0, #1\n\t"
@@ -1973,7 +2074,7 @@ __attribute__((naked)) void SaveConfirmOverwriteCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809F9D8: .4byte gUnknown_20372BC\n\t"
+        "_0809F9D8: .4byte sSaveDialogCallback\n\t"
         "_0809F9DC: .4byte SaveConfirmInputCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2020,7 +2121,7 @@ __attribute__((naked)) void SaveConfirmInputCallback(void)
         "	.align 2, 0\n\t"
         "_0809FA20: .4byte gSaveFileStatus\n\t"
         "_0809FA24: .4byte gDifferentSaveFile\n\t"
-        "_0809FA28: .4byte gUnknown_20372BC\n\t"
+        "_0809FA28: .4byte sSaveDialogCallback\n\t"
         "_0809FA2C: .4byte SaveFileExistsCallback + 1\n\t"
         "_0809FA30:\n\t"
         "	ldr r1, _0809FA38\n\t"
@@ -2028,11 +2129,11 @@ __attribute__((naked)) void SaveConfirmInputCallback(void)
         "	str r0, [r1]\n\t"
         "	b _0809FA4C\n\t"
         "	.align 2, 0\n\t"
-        "_0809FA38: .4byte gUnknown_20372BC\n\t"
+        "_0809FA38: .4byte sSaveDialogCallback\n\t"
         "_0809FA3C: .4byte SaveSavingMessageCallback + 1\n\t"
         "_0809FA40:\n\t"
         "	bl HideSaveInfoWindow\n\t"
-        "	bl sub_0809F8EC\n\t"
+        "	bl HideSaveMessageWindow\n\t"
         "	movs r0, #2\n\t"
         "	b _0809FA4E\n\t"
         "_0809FA4C:\n\t"
@@ -2091,7 +2192,7 @@ __attribute__((naked)) void BattlePyramidRetireYesNoCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809FAA0: .4byte gUnknown_20372BC\n\t"
+        "_0809FAA0: .4byte sSaveDialogCallback\n\t"
         "_0809FAA4: .4byte SaveOverwriteInputCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2110,7 +2211,7 @@ __attribute__((naked)) void SaveYesNoCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809FABC: .4byte gUnknown_20372BC\n\t"
+        "_0809FABC: .4byte sSaveDialogCallback\n\t"
         "_0809FAC0: .4byte SaveOverwriteInputCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2143,11 +2244,11 @@ __attribute__((naked)) void SaveOverwriteInputCallback(void)
         "	str r0, [r1]\n\t"
         "	b _0809FB04\n\t"
         "	.align 2, 0\n\t"
-        "_0809FAF0: .4byte gUnknown_20372BC\n\t"
+        "_0809FAF0: .4byte sSaveDialogCallback\n\t"
         "_0809FAF4: .4byte SaveSavingMessageCallback + 1\n\t"
         "_0809FAF8:\n\t"
         "	bl HideSaveInfoWindow\n\t"
-        "	bl sub_0809F8EC\n\t"
+        "	bl HideSaveMessageWindow\n\t"
         "	movs r0, #2\n\t"
         "	b _0809FB06\n\t"
         "_0809FB04:\n\t"
@@ -2251,7 +2352,7 @@ __attribute__((naked)) void SaveSuccessCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809FBA8: .4byte gUnknown_20372BC\n\t"
+        "_0809FBA8: .4byte sSaveDialogCallback\n\t"
         "_0809FBAC: .4byte SaveReturnSuccessCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2302,7 +2403,7 @@ __attribute__((naked)) void SaveErrorCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809FBF4: .4byte gUnknown_20372BC\n\t"
+        "_0809FBF4: .4byte sSaveDialogCallback\n\t"
         "_0809FBF8: .4byte SaveReturnErrorCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2343,9 +2444,9 @@ __attribute__((naked)) void InitBattlePyramidRetire(void)
         "	strb r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_0809FC28: .4byte gUnknown_20372BC\n\t"
+        "_0809FC28: .4byte sSaveDialogCallback\n\t"
         "_0809FC2C: .4byte BattlePyramidConfirmRetireCallback + 1\n\t"
-        "_0809FC30: .4byte gUnknown_20372C1\n\t"
+        "_0809FC30: .4byte sSavingComplete\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2388,7 +2489,7 @@ __attribute__((naked)) void SaveConfirmOverwriteDefaultNoCallback(void)
         "	pop {r1}\n\t"
         "	bx r1\n\t"
         "	.align 2, 0\n\t"
-        "_0809FC74: .4byte gUnknown_20372BC\n\t"
+        "_0809FC74: .4byte sSaveDialogCallback\n\t"
         "_0809FC78: .4byte BattlePyramidRetireInputCallback + 1\n\t"
         ".syntax divided\n\t"
     );
@@ -2419,7 +2520,7 @@ __attribute__((naked)) void BattlePyramidRetireInputCallback(void)
         "	movs r0, #2\n\t"
         "	b _0809FCAC\n\t"
         "_0809FCA2:\n\t"
-        "	bl sub_0809F8EC\n\t"
+        "	bl HideSaveMessageWindow\n\t"
         "	movs r0, #1\n\t"
         "	b _0809FCAC\n\t"
         "_0809FCAA:\n\t"
@@ -2431,7 +2532,7 @@ __attribute__((naked)) void BattlePyramidRetireInputCallback(void)
     );
 }
 
-__attribute__((naked)) void sub_0809FCB0(void)
+__attribute__((naked)) void VBlankCB_LinkBattleSave(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2444,7 +2545,7 @@ __attribute__((naked)) void sub_0809FCB0(void)
     );
 }
 
-__attribute__((naked)) void sub_0809FCBC(void)
+__attribute__((naked)) void InitSaveWindowAfterLinkBattle(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2566,7 +2667,7 @@ __attribute__((naked)) void sub_0809FCBC(void)
         "	bl EnableInterrupts\n\t"
         "	b _0809FDD4\n\t"
         "	.align 2, 0\n\t"
-        "_0809FDCC: .4byte sub_0809FCB0 + 1\n\t"
+        "_0809FDCC: .4byte VBlankCB_LinkBattleSave + 1\n\t"
         "_0809FDD0:\n\t"
         "	movs r0, #1\n\t"
         "	b _0809FDDE\n\t"
@@ -2588,13 +2689,13 @@ __attribute__((naked)) void sub_0809FCBC(void)
     );
 }
 
-__attribute__((naked)) void sub_0809FDEC(void)
+__attribute__((naked)) void CB2_SetUpSaveAfterLinkBattle(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
         "	push {lr}\n\t"
         "	ldr r0, _0809FE0C\n\t"
-        "	bl sub_0809FCBC\n\t"
+        "	bl InitSaveWindowAfterLinkBattle\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0809FE06\n\t"
         "	ldr r0, _0809FE10\n\t"
@@ -2607,13 +2708,13 @@ __attribute__((naked)) void sub_0809FDEC(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_0809FE0C: .4byte gMain + 0x438\n\t"
-        "_0809FE10: .4byte sub_0809FE28 + 1\n\t"
-        "_0809FE14: .4byte sub_0809FE18 + 1\n\t"
+        "_0809FE10: .4byte Task_SaveAfterLinkBattle + 1\n\t"
+        "_0809FE14: .4byte CB2_SaveAfterLinkBattle + 1\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_0809FE18(void)
+__attribute__((naked)) void CB2_SaveAfterLinkBattle(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2627,7 +2728,7 @@ __attribute__((naked)) void sub_0809FE18(void)
     );
 }
 
-__attribute__((naked)) void sub_0809FE28(void)
+__attribute__((naked)) void Task_SaveAfterLinkBattle(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2970,7 +3071,7 @@ __attribute__((naked)) void ShowSaveInfoWindow(void)
         "_080A00F4: .4byte sSaveInfoWindowTemplate\n\t"
         "_080A00F8: .4byte 0x00000861\n\t"
         "_080A00FC: .4byte 0xFFFFFF00\n\t"
-        "_080A0100: .4byte gUnknown_20372C2\n\t"
+        "_080A0100: .4byte sSaveInfoWindowId\n\t"
         "_080A0104: .4byte gSaveBlock2Ptr\n\t"
         "_080A0108: .4byte gStringVar4\n\t"
         "_080A010C: .4byte gText_SavingPlayer\n\t"
@@ -3001,7 +3102,7 @@ __attribute__((naked)) void ShowSaveInfoWindow(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A014C: .4byte gUnknown_20372C2\n\t"
+        "_080A014C: .4byte sSaveInfoWindowId\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3021,12 +3122,12 @@ __attribute__((naked)) void RemoveSaveInfoWindow(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080A0168: .4byte gUnknown_20372C2\n\t"
+        "_080A0168: .4byte sSaveInfoWindowId\n\t"
         ".syntax divided\n\t"
     );
 }
 
-__attribute__((naked)) void sub_080A016C(void)
+__attribute__((naked)) void Task_WaitForBattleTowerLinkSave(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -3085,7 +3186,7 @@ __attribute__((naked)) void SaveForBattleTowerLink(void)
         "	.align 2, 0\n\t"
         "_080A01D0: .4byte Task_LinkFullSave + 1\n\t"
         "_080A01D4: .4byte gTasks\n\t"
-        "_080A01D8: .4byte sub_080A016C + 1\n\t"
+        "_080A01D8: .4byte Task_WaitForBattleTowerLinkSave + 1\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3123,21 +3224,3 @@ void AppendToList(u8 *list, u8 *pos, u8 newEntry)
     list[*pos] = newEntry;
     (*pos)++;
 }
-
-// The native callbacks still use naked declarations; preserve their menu ABI.
-static const struct MenuAction sStartMenuItems[] __attribute__((section(".rodata.start_menu_actions"), aligned(4))) =
-{
-    [MENU_ACTION_POKEDEX] = {gText_MenuPokedex, {.u8_void = (u8 (*)(void))StartMenuPokedexCallback}},
-    [MENU_ACTION_POKEMON] = {gText_MenuPokemon, {.u8_void = (u8 (*)(void))StartMenuPokemonCallback}},
-    [MENU_ACTION_BAG] = {gText_MenuBag, {.u8_void = (u8 (*)(void))StartMenuBagCallback}},
-    [MENU_ACTION_POKENAV] = {gText_MenuPokenav, {.u8_void = (u8 (*)(void))StartMenuPokeNavCallback}},
-    [MENU_ACTION_PLAYER] = {gText_MenuPlayer, {.u8_void = (u8 (*)(void))StartMenuPlayerNameCallback}},
-    [MENU_ACTION_SAVE] = {gText_MenuSave, {.u8_void = (u8 (*)(void))StartMenuSaveCallback}},
-    [MENU_ACTION_OPTION] = {gText_MenuOption, {.u8_void = (u8 (*)(void))StartMenuOptionCallback}},
-    [MENU_ACTION_EXIT] = {gText_MenuExit, {.u8_void = (u8 (*)(void))StartMenuExitCallback}},
-    [MENU_ACTION_RETIRE_SAFARI] = {gText_MenuRetire, {.u8_void = (u8 (*)(void))StartMenuSafariZoneRetireCallback}},
-    [MENU_ACTION_PLAYER_LINK] = {gText_MenuPlayer, {.u8_void = (u8 (*)(void))StartMenuLinkModePlayerNameCallback}},
-    [MENU_ACTION_REST_FRONTIER] = {gText_MenuRest, {.u8_void = (u8 (*)(void))StartMenuSaveCallback}},
-    [MENU_ACTION_RETIRE_FRONTIER] = {gText_MenuRetire, {.u8_void = (u8 (*)(void))StartMenuBattlePyramidRetireCallback}},
-    [MENU_ACTION_PYRAMID_BAG] = {gText_MenuBag, {.u8_void = (u8 (*)(void))StartMenuBattlePyramidBagCallback}},
-};

@@ -4,7 +4,6 @@
 #include "item_menu.h"
 #include "constants/songs.h"
 
-#define STRINGS_SAVING_STATUS __attribute__((section(".rodata.strings_saving_status"), aligned(1)))
 #define STRINGS_DECIMAL_POINT __attribute__((section(".rodata.strings_decimal_point"), aligned(1)))
 #define STRINGS_QUESTION_MARKS __attribute__((section(".rodata.strings_question_marks"), aligned(1)))
 #define STRINGS_CONTEST_RESULTS __attribute__((section(".rodata.strings_contest_results"), aligned(1)))
@@ -62,10 +61,10 @@
 #define STRINGS_EXPANDED_PLACEHOLDER_TEXT __attribute__((section(".rodata.strings_expanded_placeholder_text"), aligned(1), used))
 #define STRINGS_POKEMON_NAMES_TEXT __attribute__((section(".rodata.strings_pokemon_names_text"), aligned(1), used))
 
-STRINGS_SAVING_STATUS const u8 gText_SavingPlayer[] = _("しゅじんこう");
-STRINGS_SAVING_STATUS const u8 gText_SavingBadges[] = _("もっているバッジ");
-STRINGS_SAVING_STATUS const u8 gText_SavingPokedex[] = _("ポケモンずかん");
-STRINGS_SAVING_STATUS const u8 gText_SavingTime[8] = _("プレイじかん");
+
+
+
+
 STRINGS_DECIMAL_POINT const u8 gText_DecimalPoint[] = _(",");
 STRINGS_QUESTION_MARKS const u8 gText_ThreeQuestionMarks[] = _("？？？");
 STRINGS_CONTEST_RESULTS const u8 gText_CDot[] = _("C,");
@@ -2547,35 +2546,33 @@ STRINGS_BATTLE_RECORDS const u8 gText_WinLoseDraw[] = _("かち　　　　ま�
 
 #undef STRINGS_BATTLE_RECORDS
 
-__attribute__((section(".rodata.strings_reset_rtc"), aligned(1))) const u8 gText_Day[] = _("にち");
 
-__attribute__((section(".rodata.strings_reset_rtc"), aligned(1))) const u8 gText_Colon3[] = _(":");
 
-__attribute__((section(".rodata.strings_reset_rtc"), aligned(1))) const u8 gText_Confirm2[] = _("けってい");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuPokedex[] = _("ずかん");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuPokemon[] = _("ポケモン");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuBag[] = _("バッグ");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuPokenav[] = _("ポケナビ");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuPlayer[] = _("{PLAYER}");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuSave[] = _("レポート");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuOption[] = _("せってい");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuExit[] = _("とじる");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuRetire[] = _("リタイア");
 
-__attribute__((section(".rodata.strings_start_menu"), aligned(1))) const u8 gText_MenuRest[] = _("やすむ");
 
-__attribute__((section(".rodata.strings_safari_ball_stock"), aligned(1))) const u8 gText_SafariBallStock[] = _(
-    "サファリボール\n"
-    "のこり　{STR_VAR_1}コ");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #define STRINGS_RECORD_MIXING __attribute__((section(".rodata.strings_record_mixing"), aligned(1)))
 
@@ -2659,19 +2656,17 @@ const u8 gText_HealthboxGender_None[] STRINGS_HEALTHBOX_TEXT = _("{COLOR DYNAMIC
 
 #undef STRINGS_HEALTHBOX_TEXT
 
-#define STRINGS_START_MENU_FLOOR_TEXTS __attribute__((section(".rodata.strings_start_menu_floor_texts"), aligned(1)))
 
-const u8 gText_BattlePyramidFloor[] STRINGS_START_MENU_FLOOR_TEXTS = _("バトルピラミッド\n{STR_VAR_1}");
-const u8 gText_Floor1[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　1だんめ");
-const u8 gText_Floor2[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　2だんめ");
-const u8 gText_Floor3[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　3だんめ");
-const u8 gText_Floor4[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　4だんめ");
-const u8 gText_Floor5[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　5だんめ");
-const u8 gText_Floor6[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　6だんめ");
-const u8 gText_Floor7[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　7だんめ");
-const u8 gText_Peak[] STRINGS_START_MENU_FLOOR_TEXTS = _("げんざい　ちょうじょう");
 
-#undef STRINGS_START_MENU_FLOOR_TEXTS
+
+
+
+
+
+
+
+
+
 
 
 __attribute__((section(".rodata.frontier_record_text.gText_RecordsLv50"), aligned(4), used)) const u8 gText_RecordsLv50[] = _("　レベル50");

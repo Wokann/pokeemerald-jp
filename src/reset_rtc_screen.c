@@ -75,15 +75,176 @@ static void VBlankCB(void);
 static void Task_ResetRtcScreen(u8 taskId);
 static void InitResetRtcScreenBgAndWindows(void);
 
-static const struct BgTemplate sBgTemplates[1];
-static const struct WindowTemplate sWindowTemplates[3];
-static const struct WindowTemplate sInputTimeWindow;
-static const struct ResetRtcInputMap sInputMap[5];
-static const struct SpritePalette sSpritePalette_Arrow;
-static const struct SpriteTemplate sSpriteTemplate_Arrow;
 
 #define sTaskId data[0]
 #define sState  data[1]
+
+static const struct BgTemplate sBgTemplates[]  =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+};
+
+static const struct WindowTemplate sWindowTemplates[]  =
+{
+    {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 19,
+        .height = 9,
+        .paletteNum = 15,
+        .baseBlock = 0x155,
+    },
+    {
+        .bg = 0,
+        .tilemapLeft = 4,
+        .tilemapTop = 15,
+        .width = 22,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0xFD,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const struct WindowTemplate sInputTimeWindow  =
+{
+    .bg = 0,
+    .tilemapLeft = 4,
+    .tilemapTop = 9,
+    .width = 21,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0xD3,
+};
+
+const u8 gText_Day[] = _("にち");
+
+const u8 gText_Colon3[] = _(":");
+
+const u8 gText_Confirm2[] = _("けってい");
+
+static const struct ResetRtcInputMap sInputMap[]  =
+{
+    [SELECTION_DAYS - 1] = {
+        .dataIndex = DATAIDX_DAYS,
+        .minVal = 1,
+        .maxVal = 9999,
+        .left = 0,
+        .right = 2,
+        .unk = 0,
+    },
+    [SELECTION_HOURS - 1] = {
+        .dataIndex = DATAIDX_HOURS,
+        .minVal = 0,
+        .maxVal = 23,
+        .left = 1,
+        .right = 3,
+        .unk = 0,
+    },
+    [SELECTION_MINS - 1] = {
+        .dataIndex = DATAIDX_MINS,
+        .minVal = 0,
+        .maxVal = 59,
+        .left = 2,
+        .right = 4,
+        .unk = 0,
+    },
+    [SELECTION_SECS - 1] = {
+        .dataIndex = DATAIDX_SECS,
+        .minVal = 0,
+        .maxVal = 59,
+        .left = 3,
+        .right = 5,
+        .unk = 0,
+    },
+    [SELECTION_CONFIRM - 1] = {
+        .dataIndex = DATAIDX_CONFIRM,
+        .minVal = 0,
+        .maxVal = 0,
+        .left = 4,
+        .right = 0,
+        .unk = 6,
+    },
+};
+
+static const struct OamData sOamData_Arrow  =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x8),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const u8 sArrowDown_Gfx[]  = INCGFX_U8("graphics/reset_rtc_screen/arrow_down.png", ".4bpp");
+
+static const u8 sArrowRight_Gfx[]  = INCGFX_U8("graphics/reset_rtc_screen/arrow_right.png", ".4bpp");
+
+static const u16 sArrow_Pal[]  = INCGFX_U16("graphics/reset_rtc_screen/arrow.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_Arrow[]  =
+{
+    obj_frame_tiles(sArrowDown_Gfx),
+    obj_frame_tiles(sArrowRight_Gfx)
+};
+
+static const struct SpritePalette sSpritePalette_Arrow  =
+{
+    sArrow_Pal, PALTAG_ARROW
+};
+
+static const union AnimCmd sAnim_Arrow_Down[]  =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Arrow_Up[]  =
+{
+    ANIMCMD_FRAME(0, 30, .vFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Arrow_Right[]  =
+{
+    ANIMCMD_FRAME(1, 30),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_Arrow[]  =
+{
+    [ARROW_DOWN]  = sAnim_Arrow_Down,
+    [ARROW_UP]    = sAnim_Arrow_Up,
+    [ARROW_RIGHT] = sAnim_Arrow_Right,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Arrow  =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_ARROW,
+    .oam = &sOamData_Arrow,
+    .anims = sAnims_Arrow,
+    .images = sPicTable_Arrow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
 
 static void SpriteCB_Cursor_UpOrRight(struct Sprite *sprite)
 {
@@ -592,169 +753,3 @@ static void Task_ResetRtcScreen(u8 taskId)
 
 #undef tState
 #undef tSubTaskId
-
-#define RESET_RTC_SCREEN_TEMPLATES __attribute__((section(".rodata.reset_rtc_screen_templates"), aligned(4)))
-#define RESET_RTC_SCREEN_DATA __attribute__((section(".rodata.reset_rtc_screen_data"), aligned(4)))
-
-static const struct BgTemplate sBgTemplates[] RESET_RTC_SCREEN_TEMPLATES =
-{
-    {
-        .bg = 0,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0,
-    },
-};
-
-static const struct WindowTemplate sWindowTemplates[] RESET_RTC_SCREEN_TEMPLATES =
-{
-    {
-        .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 1,
-        .width = 19,
-        .height = 9,
-        .paletteNum = 15,
-        .baseBlock = 0x155,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 4,
-        .tilemapTop = 15,
-        .width = 22,
-        .height = 4,
-        .paletteNum = 15,
-        .baseBlock = 0xFD,
-    },
-    DUMMY_WIN_TEMPLATE,
-};
-
-static const struct WindowTemplate sInputTimeWindow RESET_RTC_SCREEN_TEMPLATES =
-{
-    .bg = 0,
-    .tilemapLeft = 4,
-    .tilemapTop = 9,
-    .width = 21,
-    .height = 2,
-    .paletteNum = 15,
-    .baseBlock = 0xD3,
-};
-
-static const struct ResetRtcInputMap sInputMap[] RESET_RTC_SCREEN_DATA =
-{
-    [SELECTION_DAYS - 1] = {
-        .dataIndex = DATAIDX_DAYS,
-        .minVal = 1,
-        .maxVal = 9999,
-        .left = 0,
-        .right = 2,
-        .unk = 0,
-    },
-    [SELECTION_HOURS - 1] = {
-        .dataIndex = DATAIDX_HOURS,
-        .minVal = 0,
-        .maxVal = 23,
-        .left = 1,
-        .right = 3,
-        .unk = 0,
-    },
-    [SELECTION_MINS - 1] = {
-        .dataIndex = DATAIDX_MINS,
-        .minVal = 0,
-        .maxVal = 59,
-        .left = 2,
-        .right = 4,
-        .unk = 0,
-    },
-    [SELECTION_SECS - 1] = {
-        .dataIndex = DATAIDX_SECS,
-        .minVal = 0,
-        .maxVal = 59,
-        .left = 3,
-        .right = 5,
-        .unk = 0,
-    },
-    [SELECTION_CONFIRM - 1] = {
-        .dataIndex = DATAIDX_CONFIRM,
-        .minVal = 0,
-        .maxVal = 0,
-        .left = 4,
-        .right = 0,
-        .unk = 6,
-    },
-};
-
-static const struct OamData sOamData_Arrow RESET_RTC_SCREEN_DATA =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(8x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(8x8),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const u8 sArrowDown_Gfx[] RESET_RTC_SCREEN_DATA = INCGFX_U8("graphics/reset_rtc_screen/arrow_down.png", ".4bpp");
-static const u8 sArrowRight_Gfx[] RESET_RTC_SCREEN_DATA = INCGFX_U8("graphics/reset_rtc_screen/arrow_right.png", ".4bpp");
-static const u16 sArrow_Pal[] RESET_RTC_SCREEN_DATA = INCGFX_U16("graphics/reset_rtc_screen/arrow.pal", ".gbapal");
-
-static const struct SpriteFrameImage sPicTable_Arrow[] RESET_RTC_SCREEN_DATA =
-{
-    obj_frame_tiles(sArrowDown_Gfx),
-    obj_frame_tiles(sArrowRight_Gfx)
-};
-
-static const struct SpritePalette sSpritePalette_Arrow RESET_RTC_SCREEN_DATA =
-{
-    sArrow_Pal, PALTAG_ARROW
-};
-
-static const union AnimCmd sAnim_Arrow_Down[] RESET_RTC_SCREEN_DATA =
-{
-    ANIMCMD_FRAME(0, 30),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_Arrow_Up[] RESET_RTC_SCREEN_DATA =
-{
-    ANIMCMD_FRAME(0, 30, .vFlip = TRUE),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnim_Arrow_Right[] RESET_RTC_SCREEN_DATA =
-{
-    ANIMCMD_FRAME(1, 30),
-    ANIMCMD_JUMP(0),
-};
-
-
-static const union AnimCmd *const sAnims_Arrow[] RESET_RTC_SCREEN_DATA =
-{
-    [ARROW_DOWN]  = sAnim_Arrow_Down,
-    [ARROW_UP]    = sAnim_Arrow_Up,
-    [ARROW_RIGHT] = sAnim_Arrow_Right,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Arrow RESET_RTC_SCREEN_DATA =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = PALTAG_ARROW,
-    .oam = &sOamData_Arrow,
-    .anims = sAnims_Arrow,
-    .images = sPicTable_Arrow,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
-};
-
-#undef RESET_RTC_SCREEN_TEMPLATES
-#undef RESET_RTC_SCREEN_DATA

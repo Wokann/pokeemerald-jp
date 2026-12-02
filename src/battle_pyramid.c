@@ -1356,7 +1356,7 @@ __attribute__((naked)) void sub_081A95A0(void)
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
         "	push {lr}\n\t"
-        "	bl sub_0809F6AC\n\t"
+        "	bl ShowBattlePyramidStartMenu\n\t"
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"

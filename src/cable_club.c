@@ -62,7 +62,7 @@ extern const u8 gText_ConfirmStartLinkWithXPlayers[];
 extern const u8 gText_AwaitingLinkup[];
 extern struct LinkPlayer gLocalLinkPlayer;
 extern const u8 gText_PleaseWaitForLink[];
-extern void sub_0809FDEC(void);
+extern void CB2_SetUpSaveAfterLinkBattle(void);
 
 // {B_COPY_VAR_1}にん　せつぞく$
 
@@ -911,7 +911,7 @@ void CB2_ReturnFromCableClubBattle(void)
     else
         gMain.savedCallback = CB2_ReturnToFieldFromMultiplayer;
 
-    SetMainCallback2(sub_0809FDEC);
+    SetMainCallback2(CB2_SetUpSaveAfterLinkBattle);
 }
 
 void CleanupLinkRoomState(void)
