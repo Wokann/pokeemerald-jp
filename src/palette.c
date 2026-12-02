@@ -17,7 +17,6 @@ enum
 // The full functionality of this system is unknown.
 
 #define NUM_PALETTE_STRUCTS 16
-#define PALETTE_STATIC_DATA __attribute__((section(".rodata.palette_static_data")))
 
 struct PaletteStructTemplate
 {
@@ -57,20 +56,21 @@ static void UpdateBlendRegisters(void);
 static bool8 IsSoftwarePaletteFadeFinishing(void);
 static void Task_BlendPalettesGradually(u8 taskId);
 
-// JP ROM-resident RAM (bound in sym_ewram_jp.txt).
-u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE] __attribute__((section(".bss.gPlttBufferUnfaded"), aligned(4), used)) = {0};
-u16 gPlttBufferFaded[PLTT_BUFFER_SIZE] __attribute__((section(".bss.gPlttBufferFaded"), aligned(4), used)) = {0};
-static struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS] __attribute__((section(".bss.sPaletteStructs"), used)) = {0};
-struct PaletteFadeControl gPaletteFade __attribute__((section(".bss.gPaletteFade"), used)) = {0};
-static u32 sPlttBufferTransferPending __attribute__((section(".bss.sPlttBufferTransferPending"), used)) = 0;
-u8 gPaletteDecompressionBuffer[PLTT_SIZE] __attribute__((section(".bss.gPaletteDecompressionBuffer"), aligned(2), used)) = {0};
+// Palette buffers require aligned word reads in BlendPalette.
+ALIGNED(4) EWRAM_DATA u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE] = {0};
+ALIGNED(4) EWRAM_DATA u16 gPlttBufferFaded[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS] = {0};
+EWRAM_DATA struct PaletteFadeControl gPaletteFade = {0};
+static EWRAM_DATA u32 sFiller = 0;
+static EWRAM_DATA u32 sPlttBufferTransferPending = 0;
+EWRAM_DATA u8 ALIGNED(2) gPaletteDecompressionBuffer[PLTT_SIZE] = {0};
 
-PALETTE_STATIC_DATA static const struct PaletteStructTemplate sDummyPaletteStructTemplate = {
+static const struct PaletteStructTemplate sDummyPaletteStructTemplate = {
     .id = 0xFFFF,
     .state = 1,
 };
 
-PALETTE_STATIC_DATA static const u8 sRoundedDownGrayscaleMap[] = {
+static const u8 sRoundedDownGrayscaleMap[] = {
      0,  0,  0,  0,  0,
      5,  5,  5,  5,  5,
     11, 11, 11, 11, 11,

@@ -2819,7 +2819,7 @@ SECTIONS {
         src/reset_rtc_screen.o(.rodata);
         src/start_menu.o(.rodata);
         src/tileset_anims.o(.rodata);
-        src/palette.o(.rodata.palette_static_data);
+        src/palette.o(.rodata);
         src/sound.o(.rodata.sound_fanfare_data);
         src/battle_anim.o(.rodata.battle_anim_oam_data);
         src/battle_anim.o(.rodata.battle_anim_pic_table);
