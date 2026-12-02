@@ -229,14 +229,8 @@ AS_OBJS := $(patsubst asm/%.s,$(OBJ_DIR)/asm/%.o,$(ASFILE))
 C_ASM_SRCS := $(wildcard $(C_SUBDIR)/*.s $(C_SUBDIR)/*/*.s $(C_SUBDIR)/*/*/*.s)
 C_ASM_OBJS := $(patsubst src/%.s,$(OBJ_DIR)/src/%.o,$(C_ASM_SRCS))
 C_ASM_PREPROC_OBJS := $(OBJ_DIR)/src/rom_header.o $(OBJ_DIR)/src/crt0.o
-# Modules fully converted and wired into the build.  Add a module here
-# once every function in its asm file has been converted to C (or the
-# asm file has been split so the C functions fill a contiguous ROM
-# range), then remove the asm object from ld_script_jp.txt.
-# US sources copied for reference but not yet ported to JP: their functions
-# still live in asm/, so exclude them from the build until converted.
-UNPORTED_SRCS :=
-C_SRCS := $(filter-out $(UNPORTED_SRCS),$(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c))
+# Discover source files; the linker script controls their native ROM order.
+C_SRCS := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_BUILDDIR := $(OBJ_DIR)/src
 C_OBJECTS := $(patsubst src/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 C_OBJECTS := $(filter-out $(C_BUILDDIR)/libisagbprn.o,$(C_OBJECTS))
@@ -968,7 +962,6 @@ $(C_BUILDDIR)/agb_flash_mx.o: CFLAGS := -O -mthumb-interwork -fhex-asm
 $(C_BUILDDIR)/siirtc.o: CFLAGS := -mthumb-interwork
 
 
-$(C_BUILDDIR)/title_screen.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 # JP byte matching requires agbcc's debug flag for GenerateInitialRentalMons
 # to retain the original 0x180-byte register allocation.
@@ -979,28 +972,22 @@ $(C_BUILDDIR)/pokemon_storage_system.o: CFLAGS := -mthumb-interwork -O2 -fhex-as
 $(C_BUILDDIR)/party_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 
-$(C_BUILDDIR)/party_menu.o: Makefile charmap.txt include/graphics.h
 $(C_BUILDDIR)/slot_machine.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 
-$(C_BUILDDIR)/shop.o: src/shop.c Makefile
 $(C_BUILDDIR)/librfu_intr.o: CC1 := tools/agbcc/bin/agbcc_arm
 $(C_BUILDDIR)/librfu_intr.o: CFLAGS := -O2 -mthumb-interwork -quiet
 
 
-$(C_BUILDDIR)/script_menu.o: Makefile
 $(C_BUILDDIR)/field_player_avatar_tail.o: CPPFLAGS += -DFIELD_PLAYER_AVATAR_TAIL
-$(C_BUILDDIR)/battle_ai_script_commands.o: src/battle_ai_script_commands.c include/data.h
 $(C_BUILDDIR)/battle_dome.o: include/global.h include/battle_dome.h include/bg.h \
 	include/constants/battle_dome.h include/constants/moves.h include/event_data.h include/window.h \
 	include/graphics.h include/sprite.h include/scanline_effect.h include/strings.h include/constants/frontier_util.h
-$(C_BUILDDIR)/rayquaza_scene.o: src/rayquaza_scene.c include/graphics.h
 $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 
-$(C_BUILDDIR)/battle_message.o: src/battle_message.c charmap.txt Makefile
 
 $(C_BUILDDIR)/battle_message.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/cable_car.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1011,7 +998,6 @@ $(C_BUILDDIR)/battle_anim_mons.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffu
 $(C_BUILDDIR)/battle_anim_ghost.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 
-$(C_BUILDDIR)/battle_anim_water.o: src/battle_anim_water.c Makefile charmap.txt graphics/battle_anims/unused/water.bin
 $(C_BUILDDIR)/starter_choose.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/fldeff_flash.o: \
 	graphics/cave_transition/white.pal.gbapal \
@@ -1047,7 +1033,6 @@ $(C_BUILDDIR)/libc/stdlib/dtoa.o \
 $(C_BUILDDIR)/libc/arm/syscalls.o: Makefile src/libc/rom_init.h
 
 # The split compiler lookup tables also depend on their build configuration.
-$(C_BUILDDIR)/libgcc/libgcc2.o: src/libgcc/libgcc2.c Makefile
 
 # Match the official agbcc newlib build: each libc function is compiled
 # from its own newlib source with old_agbcc -O2 -fno-builtin.
@@ -1068,7 +1053,9 @@ $(C_BUILDDIR)/libisagbprn_b.o: CPPFLAGS += -DLIBISAGBPRN_PART_B
 include sound/song_order.mk
 SONG_OBJS := $(patsubst sound/songs/midi/%.s,$(OBJ_DIR)/sound/songs/midi/%.o,$(SONG_SRCS))
 
-DATA_OBJS := $(OBJ_DIR)/data/event_scripts.o $(OBJ_DIR)/data/battle_anim_scripts.o $(OBJ_DIR)/data/battle_scripts_1.o $(OBJ_DIR)/data/field_effect_scripts.o $(OBJ_DIR)/data/battle_scripts_2.o $(OBJ_DIR)/data/battle_ai_scripts.o $(OBJ_DIR)/data/contest_ai_scripts.o $(OBJ_DIR)/data/mystery_event_script_cmd_table.o $(OBJ_DIR)/data/maps.o $(OBJ_DIR)/data/map_events.o  $(OBJ_DIR)/data/mystery_gift.o $(OBJ_DIR)/data/sound_data.o $(OBJ_DIR)/data/rom_padding.o $(OBJ_DIR)/data/rom_tail.o $(OBJ_DIR)/data/multiboot_ereader.o $(OBJ_DIR)/data/multiboot_berry_glitch_fix.o
+DATA_ASM_SUBDIR := data
+DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
+DATA_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(OBJ_DIR)/data/%.o,$(DATA_ASM_SRCS))
 
 OBJFILE := $(AS_OBJS) $(C_ASM_OBJS) $(C_OBJECTS) $(SONG_OBJS) $(DATA_OBJS)
 OBJFILE_REL := $(patsubst $(OBJ_DIR)/%,%,$(OBJFILE))
@@ -1128,8 +1115,8 @@ clean: clean-tools
 $(OBJFILE) $(ELF) $(ROM): | tools
 $(OBJFILE): | include/constants/region_map_sections.h
 
-# Match pokeemerald's generic LZ77 asset rule.  Individual C targets declare
-# their generated .lz prerequisites so a clean checkout rebuilds them safely.
+# Match pokeemerald's generic LZ77 asset rule; generated dependencies
+# track the resources required by each source file.
 %.lz: % | tools
 	$(GFX) $< $@
 
@@ -1223,7 +1210,6 @@ graphics/interface/%.png.gbapal: graphics/interface/%.png | tools
 # Keep the JP Egg Hatch graphics reproducible from tracked PNG/PAL inputs.
 
 
-$(C_BUILDDIR)/egg_hatch.o: src/egg_hatch.c
 
 # Keep Evolution Sparkle graphics reproducible from the tracked PNG input.
 
@@ -1234,7 +1220,6 @@ $(C_BUILDDIR)/egg_hatch.o: src/egg_hatch.c
 # Keep the Pokedex caught-ball graphic reproducible from its tracked PNG input.
 
 
-$(C_BUILDDIR)/pokedex.o: include/battle_main.h include/pokedex.h src/data/pokemon/pokedex_orders.h src/data/pokemon/pokedex_text.h src/data/pokemon/pokedex_entries.h
 
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary $< $@
@@ -1255,16 +1240,13 @@ $(C_ASM_PREPROC_OBJS): $(OBJ_DIR)/src/%.o: src/%.s Makefile $(PREPROC) charmap.t
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(PREPROC) -i $< charmap.txt < $< | $(AS) $(ASFLAGS) -o $@ -
 
-$(C_BUILDDIR)/rom_header_gf.o: src/rom_header_gf.c Makefile
 
 $(SONG_OBJS): $(OBJ_DIR)/sound/songs/midi/%.o: sound/songs/midi/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(C_BUILDDIR)/item.o: src/data/items.h src/data/text/item_descriptions.h
 
 
-$(C_BUILDDIR)/battle_script_commands.o: src/battle_script_commands.c charmap.txt Makefile
 
 $(C_BUILDDIR)/pokenav_region_map.d: include/constants/region_map_sections.h
 
@@ -1275,70 +1257,51 @@ $(C_BUILDDIR)/field_specials.d: include/constants/heal_locations.h
 $(C_BUILDDIR)/pokenav_conditions_gfx_tail.o: CPPFLAGS += -DPOKENAV_CONDITIONS_GFX_TAIL
 
 
-$(C_BUILDDIR)/braille.o: src/braille.c Makefile charmap.txt
 
 
-$(C_BUILDDIR)/pokemon_summary_screen.o: include/constants/pokemon.h include/global.h src/data/text/nature_names.h src/data/text/move_descriptions.h include/pokemon_summary_screen.h include/constants/moves.h include/graphics.h
 $(C_BUILDDIR)/graphics.o: src/data/graphics/rayquaza_scene.h src/data/graphics/berries.h src/data/graphics/pokeballs.h graphics/summary_screen/effect_battle.bin graphics/summary_screen/effect_contest.bin graphics/summary_screen/effect_cancel.bin graphics/battle_anims/sprites/flying_dirt.png.4bpp.lz graphics/battle_anims/sprites/flying_dirt.png.gbapal.lz graphics/battle_anims/backgrounds/sandstorm_brew.bin.lz graphics/battle_anims/backgrounds/sandstorm_brew.png.4bpp.lz graphics/battle_anims/sprites/metal_sound_waves.png.4bpp.lz graphics/battle_anims/sprites/metal_sound_waves.png.gbapal.lz graphics/battle_anims/backgrounds/ice.png.4bpp.lz graphics/battle_anims/backgrounds/ice.png.gbapal.lz graphics/battle_anims/backgrounds/ice.bin.lz graphics/battle_anims/sprites/icicle_spear.png.4bpp.lz graphics/battle_anims/sprites/icicle_spear.png.gbapal.lz graphics/contest/nextturn.png.4bpp.lz graphics/contest/nextturn_numbers.png.4bpp graphics/contest/nextturn_random.png.4bpp graphics/contest/applause.png.4bpp.lz graphics/contest/applause_meter.png.4bpp graphics/contest/nextturn.png.gbapal graphics/battle_anims/unused/unknown_1.bin graphics/battle_anims/unused/unknown_2.bin graphics/battle_anims/unused/unknown_3.bin graphics/battle_anims/sprites/splash.png.4bpp.lz graphics/battle_anims/sprites/splash.png.gbapal.lz graphics/battle_anims/sprites/sweat_bead.png.4bpp.lz graphics/battle_anims/sprites/pokeblock.png.4bpp.lz graphics/battle_anims/sprites/pokeblock.png.gbapal.lz graphics/battle_anims/sprites/gem_1.png.4bpp.lz graphics/battle_anims/sprites/gem_2.png.4bpp.lz graphics/battle_anims/sprites/gem_3.png.4bpp.lz graphics/battle_anims/sprites/gem_1.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.png.4bpp.lz graphics/battle_anims/backgrounds/in_air.png.gbapal.lz graphics/battle_anims/backgrounds/in_air.bin.lz graphics/battle_anims/sprites/protect.png.4bpp.lz graphics/battle_anims/sprites/protect.png.gbapal.lz graphics/battle_anims/backgrounds/water_muddy.pal.gbapal.lz graphics/pokemon/egg/icon.png.4bpp graphics/battle_anims/backgrounds/ghost.png.4bpp.lz graphics/battle_anims/backgrounds/ghost.png.gbapal.lz graphics/battle_anims/backgrounds/ghost.bin.lz graphics/battle_anims/sprites/whip_hit.pal.gbapal.lz graphics/battle_anims/backgrounds/solarbeam.pal.gbapal.lz graphics/battle_anims/backgrounds/solarbeam.bin.lz graphics/battle_anims/backgrounds/cosmic.png.gbapal.lz graphics/battle_anims/backgrounds/cosmic.png.4bpp.lz graphics/battle_anims/backgrounds/cosmic.bin.lz graphics/battle_anims/sprites/slam_hit_2.png.gbapal.lz graphics/battle_anims/sprites/slam_hit_2.png.4bpp.lz graphics/battle_anims/backgrounds/fog.bin.lz graphics/battle_anims/sprites/weather_ball.png.gbapal.lz graphics/battle_anims/sprites/weather_ball.png.4bpp.lz graphics/battle_anims/backgrounds/scary_face_player.bin.lz graphics/battle_anims/backgrounds/scary_face_opponent.bin.lz graphics/battle_anims/backgrounds/scary_face_contest.bin.lz graphics/battle_anims/sprites/hail.png.4bpp.lz graphics/battle_anims/sprites/hail.png.gbapal.lz graphics/battle_anims/sprites/green_spike.png.4bpp.lz graphics/battle_anims/sprites/green_spike.png.gbapal.lz graphics/battle_anims/sprites/white_circle_of_light.pal.gbapal.lz graphics/battle_anims/sprites/glowy_blue_orb.pal.gbapal.lz graphics/battle_anims/sprites/recycle.png.4bpp.lz graphics/battle_anims/sprites/recycle.png.gbapal.lz graphics/battle_anims/sprites/red_particles.png.4bpp.lz graphics/battle_anims/sprites/red_particles.png.gbapal.lz graphics/battle_anims/sprites/dirt_mound.png.4bpp.lz graphics/battle_anims/sprites/dirt_mound.png.gbapal.lz graphics/battle_anims/backgrounds/fissure.png.4bpp.lz graphics/battle_anims/backgrounds/fissure.png.gbapal.lz graphics/battle_anims/backgrounds/fissure.bin.lz graphics/battle_anims/sprites/bird.png.4bpp.lz graphics/battle_anims/sprites/bird.png.gbapal.lz graphics/battle_anims/sprites/cross_impact.png.4bpp.lz graphics/battle_anims/sprites/cross_impact.png.gbapal.lz graphics/battle_anims/backgrounds/water.png.4bpp.lz graphics/battle_anims/backgrounds/water.png.gbapal.lz graphics/battle_anims/backgrounds/water_opponent.bin.lz graphics/battle_anims/backgrounds/water_player.bin.lz graphics/battle_anims/backgrounds/water_contest.bin.lz graphics/battle_anims/sprites/slash_2.pal.gbapal.lz graphics/battle_anims/sprites/white_shadow.png.4bpp.lz graphics/battle_anims/sprites/white_shadow.png.gbapal.lz $(wildcard graphics/bag/* graphics/berries/* graphics/pokeblock/* graphics/pokenav/*.lz graphics/pokenav/*.gbapal graphics/pokenav/left_headers/*.lz graphics/pokenav/left_headers/*.gbapal graphics/unused/cherry.* graphics/unused/jp/menu_specialized/* graphics/pokemon/icon_palettes/*.gbapal)
 
 
-$(C_BUILDDIR)/sound_check.o: src/data/sound_check.h
 
 
-$(C_BUILDDIR)/field_weather.o: $(wildcard graphics/weather/drought/*)
 
 
-$(C_BUILDDIR)/field_effect.o: src/field_effect.c
 
 
-$(C_BUILDDIR)/item_menu_icons.o: $(wildcard graphics/bag/rotating_ball.* graphics/unused/cherry.*)
 
 
-$(C_BUILDDIR)/pokenav_match_call_list.o: src/data/text/match_call_messages.h
 
 
-$(C_BUILDDIR)/menu_specialized.o: include/pokemon_summary_screen.h
 
 
-$(C_BUILDDIR)/trainer_hill.o: src/data/battle_frontier/trainer_hill.h $(wildcard graphics/trainer_hill/maps_jp/floor_?/*)
 
 $(C_BUILDDIR)/trade.d: src/data/trade.h
 
 
-$(C_BUILDDIR)/trade.o: src/trade.c src/data/trade.h Makefile charmap.txt
 
 
-$(C_BUILDDIR)/contest.o: src/contest.c src/data/contest_opponents.h src/data/contest_text_tables.h charmap.txt Makefile
 
 
 # Encode the JP-only unused task-overflow text while preserving the module code.
-$(C_BUILDDIR)/battle_anim_status_effects.o: src/battle_anim_status_effects.c Makefile charmap.txt
 
 # JP fixed-width default names in strings.c use _()/__() charmap literals.
-$(C_BUILDDIR)/strings.o: include/strings.h
 
 
-$(C_BUILDDIR)/reset_rtc_screen.o: src/reset_rtc_screen.c charmap.txt
 
 
 $(C_BUILDDIR)/pokemon_storage_system.o: graphics_file_rules.mk src/data/wallpapers.h include/constants/moves.h include/constants/maps.h include/constants/map_groups.h
 
 
-$(C_BUILDDIR)/move_relearner.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/credits.o: src/data/credits.h
 
 
-$(C_BUILDDIR)/event_object_movement.o: src/event_object_movement.c Makefile charmap.txt
 
 
 $(C_BUILDDIR)/rotating_gate.o: graphics/rotating_gates/l1.png.4bpp graphics/rotating_gates/l2.png.4bpp graphics/rotating_gates/l3.png.4bpp graphics/rotating_gates/l4.png.4bpp graphics/rotating_gates/t1.png.4bpp graphics/rotating_gates/t2.png.4bpp graphics/rotating_gates/t3.png.4bpp graphics/rotating_gates/t4.png.4bpp
 
-$(C_BUILDDIR)/easy_chat.o: src/easy_chat.c Makefile charmap.txt
 
 
-$(C_BUILDDIR)/battle_interface.o: src/battle_interface.c Makefile charmap.txt
 
 
 $(OBJ_DIR)/data/event_scripts.d: data/event_scripts.s | tools
@@ -1526,7 +1489,6 @@ $(C_BUILDDIR)/use_pokeblock.o: $(JP_USE_POKEBLOCK_ASSETS) graphics/pokeblock/use
 $(C_BUILDDIR)/mon_markings.o: src/mon_markings.c charmap.txt $(JP_MON_MARKINGS_COMBO_ASSETS)
 
 
-$(C_BUILDDIR)/battle_records.o: graphics/trainer_hill/records_window.bin
 
 include audio_rules.mk
 include graphics_file_rules.mk
@@ -2560,9 +2522,7 @@ $(JP_BATTLE_ANIM_FAMILY_ASSETS): %.lz: % Makefile | tools
 $(C_BUILDDIR)/graphics.o: $(JP_BATTLE_ANIM_FAMILY_ASSETS)
 
 
-$(C_BUILDDIR)/evolution_scene.o: $(JP_EVOLUTION_SCENE_ASSETS)
 
-$(C_BUILDDIR)/pokemon.o: src/pokemon.c charmap.txt include/battle.h include/constants/abilities.h include/constants/battle_frontier.h include/constants/battle_move_effects.h include/constants/item_effects.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/tms_hms.h include/constants/trainers.h include/global.h include/pokemon.h src/data/battle_moves.h src/data/pokemon/cry_ids.h src/data/pokemon/evolution.h src/data/pokemon/experience_tables.h src/data/pokemon/item_effects.h src/data/pokemon/level_up_learnset_pointers.h src/data/pokemon/level_up_learnsets.h src/data/pokemon/species_info.h src/data/pokemon/tmhm_learnsets.h src/data/pokemon/trainer_class_lookups.h Makefile
 
 JP_FRONTIER_UI_ASSETS := graphics/battle_frontier/arena_judgment_symbols.png.4bpp.lz \
 	graphics/battle_frontier/arena_judgment_symbols.png.gbapal.lz \
@@ -2615,9 +2575,7 @@ $(filter %.lz,$(JP_FRONTIER_UI_ASSETS)): %.lz: % Makefile | tools
 
 $(C_BUILDDIR)/graphics.o: $(JP_FRONTIER_UI_ASSETS)
 
-$(C_BUILDDIR)/graphics.o: src/data/graphics/intro_scene.h
 
-$(C_BUILDDIR)/intro_credits_graphics.o: include/intro_credits_graphics.h include/graphics.h
 
 JP_BATTLE_ENTRY_ASSETS := graphics/battle_environment/building/anim_map.bin.lz \
 	graphics/battle_environment/building/anim_tiles.png.4bpp.lz \
@@ -4109,7 +4067,6 @@ $(JP_ITEM_ICON_ASSETS): %.lz: % Makefile | tools
 	$(GFX) $< $@
 
 $(C_BUILDDIR)/graphics.o: src/data/graphics/items.h $(JP_ITEM_ICON_ASSETS)
-$(C_BUILDDIR)/item_icon.o: src/data/item_icon_table.h include/graphics.h
 
 JP_ROULETTE_ASSETS := graphics/roulette/azurill.png.gbapal \
 	graphics/roulette/ball.png.4bpp.lz \
@@ -4254,16 +4211,12 @@ $(filter %.lz,$(JP_MAIL_ASSETS)): %.lz: % Makefile | tools
 $(C_BUILDDIR)/graphics.o: src/data/graphics/mail.h $(JP_MAIL_ASSETS)
 
 
-$(C_BUILDDIR)/mail.o: src/mail.c charmap.txt include/graphics.h
 
 
-$(C_BUILDDIR)/pokedex_cry_screen.o: graphics/pokedex/cry_meter_map.bin
 
 
-$(C_BUILDDIR)/give_gift_ribbon_to_party.o: src/give_gift_ribbon_to_party.c Makefile
 
 
-$(C_BUILDDIR)/field_special_scene.o: src/field_special_scene.c Makefile
 
 JP_TILESET_GFX_ROOT := $(OBJ_DIR)/incgfx/
 
@@ -4272,7 +4225,6 @@ JP_TILESET_GFX_ROOT := $(OBJ_DIR)/incgfx/
 # keeps its canonical source pathname; encoded banks live in the build cache.
 
 
-$(C_BUILDDIR)/tilesets.o: src/data/tilesets/graphics.h src/data/tilesets/metatiles.h src/data/tilesets/headers.h
 
 # Animated Pokemon front pictures use the same image inputs as pokeemerald.
 JP_ANIM_MON_FRONT_PIC_PNGS := $(wildcard graphics/pokemon/*/anim_front.png graphics/pokemon/*/*/anim_front.png)
@@ -4556,7 +4508,6 @@ $(JP_POKENAV_OPTIONS_GFX): $(JP_POKENAV_OPTIONS_DIR)/options.4bpp Makefile | too
 	$(GFX) $< $@
 
 
-$(C_BUILDDIR)/pokedex_area_region_map.o: src/pokedex_area_region_map.c Makefile charmap.txt
 
 
 $(C_BUILDDIR)/pokemon_storage_system.d: src/data/wallpapers.h graphics_file_rules.mk
@@ -4604,7 +4555,6 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/dodrio_berry_picking/dodrio.png.4bpp.lz: $(JP_GR
 	$(GFX) $< $@
 
 
-$(C_BUILDDIR)/data.o: src/data/pokemon_graphics/unused_anims.h src/data/pokemon_graphics/front_pic_coordinates.h src/data/pokemon_graphics/still_front_pic_table.h src/data/pokemon_graphics/back_pic_coordinates.h src/data/pokemon_graphics/back_pic_table.h src/data/pokemon_graphics/palette_table.h src/data/pokemon_graphics/shiny_palette_table.h src/data/trainer_graphics/front_pic_anims.h src/data/trainer_graphics/front_pic_tables.h src/data/trainer_graphics/back_pic_anims.h src/data/trainer_graphics/back_pic_tables.h src/data/pokemon_graphics/enemy_mon_elevation.h src/data/pokemon_graphics/front_pic_anims.h src/data/pokemon_graphics/front_pic_table.h src/data/pokemon_graphics/unknown_table.h src/data/trainer_parties.h src/data/text/trainer_class_names.h src/data/trainers.h src/data/text/species_names.h src/data/text/move_names.h
 
 
 $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool.png.4bpp.rl: $(JP_GRAPHICS_GFX_ROOT)graphics/picture_frame/cool.png.4bpp $(GFX)
@@ -5426,10 +5376,8 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/berry_blender/arrow.png.4bpp: graphics/berry_ble
 	$(GFX) $< $@
 
 
-$(C_BUILDDIR)/battle_main.o: include/constants/abilities.h include/constants/battle.h include/global.h src/data/text/abilities.h
 
 
-$(C_BUILDDIR)/daycare.o: src/daycare.c include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/global.h include/pokemon.h src/data/pokemon/egg_moves.h Makefile charmap.txt
 
 
 $(C_BUILDDIR)/digit_obj_util.o: $(PREPROC)
@@ -5464,18 +5412,13 @@ $(JP_GRAPHICS_GFX_ROOT)graphics/birch_speech/shadow.png.4bpp.lz: $(JP_GRAPHICS_G
 	@$(GFX) $< $@
 
 
-$(C_BUILDDIR)/ereader_helpers.o: include/trainer_hill.h include/global.h include/constants/easy_chat.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/trainer_hill.h include/constants/trainers.h
 
 
-$(C_BUILDDIR)/rtc.o: include/rtc.h include/siirtc.h
 
 
-$(C_BUILDDIR)/battle_interface.o: src/battle_interface.c include/strings.h
-
-$(C_BUILDDIR)/tv.o: include/tv.h include/strings.h
 
 
-$(C_BUILDDIR)/fieldmap.o: src/fieldmap.c Makefile charmap.txt
+
 
 
 
@@ -5489,153 +5432,73 @@ $(C_BUILDDIR)/libc/locale/locale.o: src/libc/locale/locale.c Makefile src/libc/r
 $(C_BUILDDIR)/libc/stdlib/mallocr.o: src/libc/stdlib/mallocr.c Makefile src/libc/rom_init.h tools/agbcc-src/libc/include/reent.h tools/agbcc-src/libc/include/sys/reent.h tools/agbcc-src/libc/include/malloc.h tools/agbcc-src/libc/include/_ansi.h
 
 
-$(C_BUILDDIR)/battle_tower.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/apprentice.o \
-$(C_BUILDDIR)/battle_anim.o \
-$(C_BUILDDIR)/battle_pyramid_bag.o \
-$(C_BUILDDIR)/berry_crush.o \
-$(C_BUILDDIR)/berry_fix_program.o \
-$(C_BUILDDIR)/cable_club.o \
-$(C_BUILDDIR)/contest.o \
-$(C_BUILDDIR)/contest_util.o \
-$(C_BUILDDIR)/decoration.o \
-$(C_BUILDDIR)/easy_chat.o \
-$(C_BUILDDIR)/evolution_scene.o \
-$(C_BUILDDIR)/field_specials.o \
-$(C_BUILDDIR)/frontier_pass.o \
-$(C_BUILDDIR)/hall_of_fame.o \
-$(C_BUILDDIR)/intro.o \
-$(C_BUILDDIR)/item_menu.o \
-$(C_BUILDDIR)/item_use.o \
-$(C_BUILDDIR)/main_menu.o \
-$(C_BUILDDIR)/player_pc.o \
-$(C_BUILDDIR)/pokeblock.o \
-$(C_BUILDDIR)/pokedex.o \
-$(C_BUILDDIR)/pokemon_summary_screen.o \
-$(C_BUILDDIR)/rayquaza_scene.o \
-$(C_BUILDDIR)/record_mixing.o \
-$(C_BUILDDIR)/roulette.o \
-$(C_BUILDDIR)/secret_base.o \
-$(C_BUILDDIR)/shop.o \
-$(C_BUILDDIR)/start_menu.o \
-$(C_BUILDDIR)/task.o: include/task.h Makefile
 
 
-$(C_BUILDDIR)/berry_blender.o \
-$(C_BUILDDIR)/intro.o \
-$(C_BUILDDIR)/rayquaza_scene.o \
-$(C_BUILDDIR)/roulette.o \
-$(C_BUILDDIR)/sprite.o \
-$(C_BUILDDIR)/use_pokeblock.o: include/sprite.h Makefile
 
 
-$(C_BUILDDIR)/battle_anim.o \
-$(C_BUILDDIR)/battle_factory_screen.o \
-$(C_BUILDDIR)/battle_pyramid.o \
-$(C_BUILDDIR)/contest.o \
-$(C_BUILDDIR)/evolution_graphics.o \
-$(C_BUILDDIR)/evolution_scene.o \
-$(C_BUILDDIR)/intro.o \
-$(C_BUILDDIR)/palette.o \
-$(C_BUILDDIR)/pokedex.o \
-$(C_BUILDDIR)/pokedex_area_screen.o \
-$(C_BUILDDIR)/pokemon_storage_system.o \
-$(C_BUILDDIR)/region_map.o: include/palette.h Makefile
 
 
-$(C_BUILDDIR)/window.o: src/window.c include/window.h Makefile
 
 
-$(C_BUILDDIR)/bg.o: src/bg.c include/bg.h Makefile
 
 
-$(C_BUILDDIR)/dma3_manager.o: src/dma3_manager.c include/dma3.h Makefile
 
 
-$(C_BUILDDIR)/gpu_regs.o: src/gpu_regs.c include/gpu_regs.h Makefile
 
 
-$(C_BUILDDIR)/librfu_rfu.o: src/librfu_rfu.c include/librfu.h Makefile
 
 
-$(C_BUILDDIR)/script.o: src/script.c include/script.h Makefile
 
 
-$(C_BUILDDIR)/mystery_event_script.o: src/mystery_event_script.c include/mystery_event_script.h Makefile
 
 
-$(C_BUILDDIR)/scrcmd.o: src/scrcmd.c include/script.h Makefile
-
-$(C_BUILDDIR)/graphics.o: charmap.txt Makefile
 
 
-$(C_BUILDDIR)/frontier_util.o: src/frontier_util.c include/frontier_util.h include/strings.h Makefile
 
 
-$(C_BUILDDIR)/battle_pike.o: src/battle_pike.c include/battle_pike.h Makefile
 
 
-$(C_BUILDDIR)/battle_factory.o: src/battle_factory.c include/battle_factory.h Makefile
+
 
 # Complete Battle Arena header and signed-rating table dependencies.
-$(C_BUILDDIR)/battle_arena.o: Makefile
 
 
 # Shared C text owner and full header/source dependency chains.
 
 
-$(C_BUILDDIR)/field_region_map.o: Makefile
 
 
-$(C_BUILDDIR)/lilycove_lady.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/option_menu.o: Makefile
 
 
-$(C_BUILDDIR)/pokenav_match_call_list.o: Makefile
 
 
-$(C_BUILDDIR)/trainer_hill.o: Makefile
 
 
-$(C_BUILDDIR)/walda_phrase.o: Makefile
 
-$(C_BUILDDIR)/wallclock.o: Makefile charmap.txt
 
 # Rebuild editable native graphic sources through the actual resource cache.
 
 
-$(C_BUILDDIR)/battle_anim_effects_3.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/berry_tag_screen.o: Makefile charmap.txt
-
-$(C_BUILDDIR)/contest.o: Makefile charmap.txt
-
-$(C_BUILDDIR)/graphics.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/menu.o: Makefile charmap.txt
-
-$(C_BUILDDIR)/pokemon_summary_screen.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/save_failed_screen.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/text_window.o: Makefile charmap.txt
-
-$(C_BUILDDIR)/util.o: src/util.c Makefile charmap.txt
 
 
-$(C_BUILDDIR)/util.o: Makefile charmap.txt
 
 
-$(C_BUILDDIR)/graphics.o: src/data/graphics/berry_fix.h
-$(C_BUILDDIR)/berry_fix_graphics.o: src/berry_fix_graphics.c include/graphics.h Makefile
+
+
+
+
 
 
 # These translation units emit their native function order directly.
