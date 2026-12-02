@@ -22,11 +22,9 @@ src/play_time.o(.bss);
 src/overworld.o(.bss);
 src/field_camera.o(.bss);
 src/script.o(.bss);
-/* Original boundary before scrcmd; byte ownership remains unproved. */
-. += 0x3;
+. = ALIGN(4);
 src/scrcmd.o(.bss);
-/* Original boundary before tileset_anims; byte ownership remains unproved. */
-. += 0x3;
+. = ALIGN(4);
 src/tileset_anims.o(.bss);
 src/sound.o(.bss.sCurrentMapMusic);
 src/sound.o(.bss.sNextMapMusic);
@@ -267,9 +265,9 @@ src/berry_blender.o(common_data);
 src/overworld.o(common_data);
 src/fieldmap.o(common_data);
 src/field_camera.o(common_data);
-. += 0x2;
-gSelectedObjectEvent = .;
-. += 0x4;
+. = ALIGN(4);
+src/field_control_avatar.o(common_data);
+. = ALIGN(4);
 gUnknown_3005B54 = .;
 . += 0x4;
 src/sound.o(.bss.gDisableMusic);

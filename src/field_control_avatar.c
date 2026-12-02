@@ -35,8 +35,10 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
-static u8 sWildEncounterImmunitySteps __attribute__((section(".bss.sWildEncounterImmunitySteps"), aligned(1), used)) = 0;
-static u16 sPrevMetatileBehavior __attribute__((section(".bss.sPrevMetatileBehavior"), aligned(2), used)) = 0;
+static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
+static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
+
+COMMON_DATA u8 gSelectedObjectEvent = 0;
 
 static void GetPlayerPosition(struct MapPosition *);
 static void GetInFrontOfPlayerPosition(struct MapPosition *);
