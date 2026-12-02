@@ -1,5 +1,5 @@
 src/malloc.o(ewram_data);
-src/decompress.o(.bss.gDecompressionBuffer);
+src/decompress.o(ewram_data);
 src/main.o(ewram_data);
 src/window.o(ewram_data);
 src/text.o(ewram_data);
@@ -35,8 +35,7 @@ src/dodrio_berry_picking.o(ewram_data);
 src/pokemon_jump.o(ewram_data);
 src/main_menu.o(ewram_data);
 src/battle_controllers.o(ewram_data);
-sOamWork = .;
-. += 0x4;
+src/digit_obj_util.o(ewram_data);
 src/battle_main.o(.bss.gBattle_BG0_X);
 src/battle_main.o(.bss.gBattle_BG0_Y);
 src/battle_main.o(.bss.gBattle_BG1_X);

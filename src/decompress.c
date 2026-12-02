@@ -7,7 +7,7 @@
 
 extern void LZ77UnCompWram(const u32 *src, void *dest);
 extern void LZ77UnCompVram(const u32 *src, void *dest);
-u8 gDecompressionBuffer[0x4000] __attribute__((section(".bss.gDecompressionBuffer"), aligned(4))) = {0};
+EWRAM_DATA ALIGNED(4) u8 gDecompressionBuffer[0x4000] = {0};
 
 // Keep the JP shared decompression workspace at 0x0201C000.
 typedef char DecompressionBufferJpSize[(sizeof(gDecompressionBuffer) == 0x4000) ? 1 : -1];

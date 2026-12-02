@@ -41,16 +41,12 @@ static void DrawNumObjsMinusInBack(struct DigitPrinter *objWork, s32 num, bool32
 static bool32 SharesTileWithAnyActive(u32 id);
 static bool32 SharesPalWithAnyActive(u32 id);
 
-// JP: EWRAM @ 0x02022AC4 (defined in sym_ewram_jp.txt)
-extern struct DigitPrinterAlloc *sOamWork;
+static EWRAM_DATA struct DigitPrinterAlloc *sOamWork = {0};
 
 static const u8 sTilesPerImage[4][4];
 
 // JP: IWRAM statics used by DrawNumObjsMinusInFront
 // (US source declares them as function-local `static int`s).
-extern int sMinusInFrontOamId;
-extern int sMinusInFrontCurDigit;
-extern int sMinusInFrontFirstDigit;
 
 // code
 bool32 DigitObjUtil_Init(u32 count)
@@ -247,10 +243,13 @@ static void DrawNumObjsLeadingZeros(struct DigitPrinter *objWork, s32 num, bool3
 static void DrawNumObjsMinusInFront(struct DigitPrinter *objWork, s32 num, bool32 sign)
 {
     u32 pow10 = objWork->pow10;
+    static int oamId;
+    static int curDigit;
+    static int firstDigit;
 
-    sMinusInFrontOamId = objWork->firstOamId;
-    sMinusInFrontCurDigit = 0;
-    sMinusInFrontFirstDigit = -1;
+    oamId = objWork->firstOamId;
+    curDigit = 0;
+    firstDigit = -1;
 
     while (pow10 != 0)
     {
@@ -258,31 +257,31 @@ static void DrawNumObjsMinusInFront(struct DigitPrinter *objWork, s32 num, bool3
         num -= (digit * pow10);
         pow10 /= 10;
 
-        if (digit != 0 || sMinusInFrontFirstDigit != -1 || pow10 == 0)
+        if (digit != 0 || firstDigit != -1 || pow10 == 0)
         {
-            gMain.oamBuffer[sMinusInFrontOamId].tileNum = (digit * objWork->tilesPerImage) + objWork->tileStart;
-            gMain.oamBuffer[sMinusInFrontOamId].affineMode = ST_OAM_AFFINE_OFF;
+            gMain.oamBuffer[oamId].tileNum = (digit * objWork->tilesPerImage) + objWork->tileStart;
+            gMain.oamBuffer[oamId].affineMode = ST_OAM_AFFINE_OFF;
 
-            if (sMinusInFrontFirstDigit == -1)
-                sMinusInFrontFirstDigit = sMinusInFrontCurDigit;
+            if (firstDigit == -1)
+                firstDigit = curDigit;
         }
         else
         {
-            gMain.oamBuffer[sMinusInFrontOamId].affineMode = ST_OAM_AFFINE_ERASE;
+            gMain.oamBuffer[oamId].affineMode = ST_OAM_AFFINE_ERASE;
         }
 
-        sMinusInFrontOamId++;
-        sMinusInFrontCurDigit++;
+        oamId++;
+        curDigit++;
     }
 
     if (sign)
     {
-        gMain.oamBuffer[sMinusInFrontOamId].affineMode = ST_OAM_AFFINE_OFF;
-        gMain.oamBuffer[sMinusInFrontOamId].x = objWork->x + ((sMinusInFrontFirstDigit - 1) * objWork->xDelta);
+        gMain.oamBuffer[oamId].affineMode = ST_OAM_AFFINE_OFF;
+        gMain.oamBuffer[oamId].x = objWork->x + ((firstDigit - 1) * objWork->xDelta);
     }
     else
     {
-        gMain.oamBuffer[sMinusInFrontOamId].affineMode = ST_OAM_AFFINE_ERASE;
+        gMain.oamBuffer[oamId].affineMode = ST_OAM_AFFINE_ERASE;
     }
 }
 
@@ -432,7 +431,7 @@ u8 GetTilesPerImage(u32 shape, u32 size)
     return sTilesPerImage[shape][size];
 }
 
-static const u8 sTilesPerImage[4][4] __attribute__((section(".rodata.digit_obj_util_tiles"))) =
+static const u8 sTilesPerImage[4][4] =
 {
     [ST_OAM_SQUARE]      = {
         [ST_OAM_SIZE_0] = 0x01,

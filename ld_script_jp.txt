@@ -3493,10 +3493,9 @@ SECTIONS {
         src/minigame_countdown.o(.rodata);
         src/rtc.o(.rodata);
         src/main_menu.o(.rodata);
-        src/digit_obj_util.o(.rodata.digit_obj_util_tiles);
+        src/digit_obj_util.o(.rodata);
         src/data.o(.rodata);
-        src/battle_bg.o(.rodata.battle_bg_interface_data);
-        src/battle_bg.o(.rodata.battle_bg_environment_data);
+        src/battle_bg.o(.rodata);
         src/battle_main.o(.rodata.battle_main_init_data);
         src/battle_main.o(.rodata.battle_main_oam_data);
         src/battle_main.o(.rodata.battle_main_anim_data);

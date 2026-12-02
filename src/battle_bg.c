@@ -34,8 +34,6 @@ struct BattleBackground
 };
 
 #define TAG_VS_LETTERS 10000
-#define BATTLE_BG_ENVIRONMENT_DATA __attribute__((section(".rodata.battle_bg_environment_data")))
-#define BATTLE_BG_INTERFACE_DATA __attribute__((section(".rodata.battle_bg_interface_data")))
 
 extern const u32 gBattleTextboxTiles[];
 extern const u32 gBattleTextboxTilemap[];
@@ -62,9 +60,9 @@ extern const u8 gText_Draw[];
 
 void SpriteCallbackDummy_3(struct Sprite *sprite);
 
-static const u16 sUnrefArray[] BATTLE_BG_INTERFACE_DATA = {0x0300, 0x0000};
+static const u16 sUnrefArray[] = {0x0300, 0x0000};
 
-static const struct OamData sVsLetter_V_OamData BATTLE_BG_INTERFACE_DATA =
+static const struct OamData sVsLetter_V_OamData =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -81,7 +79,7 @@ static const struct OamData sVsLetter_V_OamData BATTLE_BG_INTERFACE_DATA =
     .affineParam = 0,
 };
 
-static const struct OamData sVsLetter_S_OamData BATTLE_BG_INTERFACE_DATA =
+static const struct OamData sVsLetter_S_OamData =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -98,13 +96,13 @@ static const struct OamData sVsLetter_S_OamData BATTLE_BG_INTERFACE_DATA =
     .affineParam = 0,
 };
 
-static const union AffineAnimCmd sVsLetterAffineAnimCmds0[] BATTLE_BG_INTERFACE_DATA =
+static const union AffineAnimCmd sVsLetterAffineAnimCmds0[] =
 {
     AFFINEANIMCMD_FRAME(0x0080, 0x0080, 0x00, 0x00),
     AFFINEANIMCMD_END,
 };
 
-static const union AffineAnimCmd sVsLetterAffineAnimCmds1[] BATTLE_BG_INTERFACE_DATA =
+static const union AffineAnimCmd sVsLetterAffineAnimCmds1[] =
 {
     AFFINEANIMCMD_FRAME(0x0080, 0x0080, 0x00, 0x00),
     AFFINEANIMCMD_FRAME(0x0018, 0x0018, 0x00, 0x80),
@@ -112,13 +110,13 @@ static const union AffineAnimCmd sVsLetterAffineAnimCmds1[] BATTLE_BG_INTERFACE_
     AFFINEANIMCMD_END,
 };
 
-static const union AffineAnimCmd *const sVsLetterAffineAnimTable[] BATTLE_BG_INTERFACE_DATA =
+static const union AffineAnimCmd *const sVsLetterAffineAnimTable[] =
 {
     sVsLetterAffineAnimCmds0,
     sVsLetterAffineAnimCmds1,
 };
 
-static const struct SpriteTemplate sVsLetter_V_SpriteTemplate BATTLE_BG_INTERFACE_DATA =
+static const struct SpriteTemplate sVsLetter_V_SpriteTemplate =
 {
     .tileTag = TAG_VS_LETTERS,
     .paletteTag = TAG_VS_LETTERS,
@@ -129,7 +127,7 @@ static const struct SpriteTemplate sVsLetter_V_SpriteTemplate BATTLE_BG_INTERFAC
     .callback = SpriteCallbackDummy_3
 };
 
-static const struct SpriteTemplate sVsLetter_S_SpriteTemplate BATTLE_BG_INTERFACE_DATA =
+static const struct SpriteTemplate sVsLetter_S_SpriteTemplate =
 {
     .tileTag = TAG_VS_LETTERS,
     .paletteTag = TAG_VS_LETTERS,
@@ -140,12 +138,12 @@ static const struct SpriteTemplate sVsLetter_S_SpriteTemplate BATTLE_BG_INTERFAC
     .callback = SpriteCallbackDummy_3
 };
 
-static const struct CompressedSpriteSheet sVsLettersSpriteSheet BATTLE_BG_INTERFACE_DATA =
+static const struct CompressedSpriteSheet sVsLettersSpriteSheet =
 {
     gVsLettersGfx, 0x1000, TAG_VS_LETTERS
 };
 
-const struct BgTemplate gBattleBgTemplates[] BATTLE_BG_INTERFACE_DATA =
+const struct BgTemplate gBattleBgTemplates[] =
 {
     {
         .bg = 0,
@@ -185,7 +183,7 @@ const struct BgTemplate gBattleBgTemplates[] BATTLE_BG_INTERFACE_DATA =
     },
 };
 
-static const struct WindowTemplate sStandardBattleWindowTemplates[] BATTLE_BG_INTERFACE_DATA =
+static const struct WindowTemplate sStandardBattleWindowTemplates[] =
 {
     [B_WIN_MSG] = {
         .bg = 0,
@@ -406,7 +404,7 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] BATTLE_BG_IN
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sBattleArenaWindowTemplates[] BATTLE_BG_INTERFACE_DATA =
+static const struct WindowTemplate sBattleArenaWindowTemplates[] =
 {
     [B_WIN_MSG] = {
         .bg = 0,
@@ -618,13 +616,13 @@ static const struct WindowTemplate sBattleArenaWindowTemplates[] BATTLE_BG_INTER
     DUMMY_WIN_TEMPLATE
 };
 
-const struct WindowTemplate *const gBattleWindowTemplates[] BATTLE_BG_INTERFACE_DATA =
+const struct WindowTemplate *const gBattleWindowTemplates[] =
 {
     [B_WIN_TYPE_NORMAL] = sStandardBattleWindowTemplates,
     [B_WIN_TYPE_ARENA]  = sBattleArenaWindowTemplates,
 };
 
-static const struct BattleBackground sBattleEnvironmentTable[] BATTLE_BG_ENVIRONMENT_DATA =
+static const struct BattleBackground sBattleEnvironmentTable[] =
 {
     [BATTLE_ENVIRONMENT_GRASS] =
     {
@@ -708,7 +706,6 @@ static const struct BattleBackground sBattleEnvironmentTable[] BATTLE_BG_ENVIRON
     },
 };
 
-#undef BATTLE_BG_ENVIRONMENT_DATA
 
 // JP globals (sym files) and helpers still in asm.
 extern u8 gBattleEnvironment;
