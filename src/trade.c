@@ -106,9 +106,6 @@ struct TradeMenu
     u16 tilemapBuffer[BG_SCREEN_SIZE / 2];
 };
 
-extern struct TradeMenu *sTradeMenu;
-extern u8 *sMenuTextTileBuffer;
-extern u8 *sMenuTextTileBuffers[];
 static void RedrawPartyWindow(u8 whichParty);
 extern void VBlankCB_TradeMenu(void);
 
@@ -133,6 +130,12 @@ enum {
     GFXTAG_CHOOSE_PKMN_EMPTY_3,
     NUM_MENU_TEXT_SPRITES
 };
+
+static EWRAM_DATA u8 *sMenuTextTileBuffer = NULL;
+static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {NULL};
+EWRAM_DATA struct Mail gTradeMail[PARTY_SIZE] = {0};
+EWRAM_DATA u8 gSelectedTradeMonPositions[2] = {0};
+static EWRAM_DATA struct TradeMenu *sTradeMenu = NULL;
 
 enum {
     TEXT_CANCEL,
@@ -277,7 +280,7 @@ struct TradeAnim
     u8 filler_FF;           // 0xFF
 };
 
-extern struct TradeAnim *gUnknown_2031F40;
+static EWRAM_DATA struct TradeAnim *sTradeAnim = NULL;
 
 // JP in-game trade data. Each entry is 0x3C bytes; the leading fields differ
 // from the US struct (nickname is at 0x00 and otName at 0x2B, with no mail
@@ -410,7 +413,6 @@ static const u8 sTradeTextColors[];
 static const struct BgTemplate sBgTemplates[];
 static const struct WindowTemplate sWindowTemplates[];
 static const struct WindowTemplate sTradeYesNoWindowTemplate;
-static const u8 sTradeDebugTextPool[140];
 static const u8 sSelectedMonLevelGenderCoords[2][2];
 static const u16 sPokeball_Pal[];
 static const u8 sPokeball_Gfx[];
@@ -3261,7 +3263,7 @@ static void SetTradeBGAffine(void)
 {
     struct BgAffineDstData affine;
 
-    DoBgAffineSet(&affine, gUnknown_2031F40->texX * 0x100, gUnknown_2031F40->texY * 0x100, gUnknown_2031F40->scrX, gUnknown_2031F40->scrY, gUnknown_2031F40->sXY, gUnknown_2031F40->sXY, gUnknown_2031F40->alpha);
+    DoBgAffineSet(&affine, sTradeAnim->texX * 0x100, sTradeAnim->texY * 0x100, sTradeAnim->scrX, sTradeAnim->scrY, sTradeAnim->sXY, sTradeAnim->sXY, sTradeAnim->alpha);
     SetGpuReg(REG_OFFSET_BG2PA, (u16)affine.pa);
     SetGpuReg(REG_OFFSET_BG2PB, (u16)affine.pb);
     SetGpuReg(REG_OFFSET_BG2PC, (u16)affine.pc);
@@ -3274,14 +3276,14 @@ static void SetTradeGpuRegs(void)
 {
     u16 dispcnt;
 
-    SetGpuReg(REG_OFFSET_BG1VOFS, (u16)gUnknown_2031F40->bg1vofs);
-    SetGpuReg(REG_OFFSET_BG1HOFS, (u16)gUnknown_2031F40->bg1hofs);
+    SetGpuReg(REG_OFFSET_BG1VOFS, (u16)sTradeAnim->bg1vofs);
+    SetGpuReg(REG_OFFSET_BG1HOFS, (u16)sTradeAnim->bg1hofs);
 
     dispcnt = GetGpuReg(REG_OFFSET_DISPCNT);
     if ((dispcnt & 7) == DISPCNT_MODE_0)
     {
-        SetGpuReg(REG_OFFSET_BG2VOFS, (u16)gUnknown_2031F40->bg2vofs);
-        SetGpuReg(REG_OFFSET_BG2HOFS, (u16)gUnknown_2031F40->bg2hofs);
+        SetGpuReg(REG_OFFSET_BG2VOFS, (u16)sTradeAnim->bg2vofs);
+        SetGpuReg(REG_OFFSET_BG2HOFS, (u16)sTradeAnim->bg2hofs);
     }
     else
     {
@@ -3299,28 +3301,28 @@ static void VBlankCB_TradeAnim(void)
 
 static void ClearLinkTimeoutTimer(void)
 {
-    gUnknown_2031F40->linkTimeoutTimer = 0;
-    gUnknown_2031F40->linkTimeoutZero1 = 0;
-    gUnknown_2031F40->linkTimeoutZero2 = 0;
+    sTradeAnim->linkTimeoutTimer = 0;
+    sTradeAnim->linkTimeoutZero1 = 0;
+    sTradeAnim->linkTimeoutZero2 = 0;
 }
 
 static void CheckForLinkTimeout(void)
 {
-    if (gUnknown_2031F40->linkTimeoutZero1 == gUnknown_2031F40->linkTimeoutZero2)
-        gUnknown_2031F40->linkTimeoutTimer++;
+    if (sTradeAnim->linkTimeoutZero1 == sTradeAnim->linkTimeoutZero2)
+        sTradeAnim->linkTimeoutTimer++;
     else
-        gUnknown_2031F40->linkTimeoutTimer = 0;
+        sTradeAnim->linkTimeoutTimer = 0;
 
-    if (gUnknown_2031F40->linkTimeoutTimer > 300)
+    if (sTradeAnim->linkTimeoutTimer > 300)
     {
         CloseLink();
         SetMainCallback2(CB2_LinkError);
-        gUnknown_2031F40->linkTimeoutTimer = 0;
-        gUnknown_2031F40->linkTimeoutZero2 = 0;
-        gUnknown_2031F40->linkTimeoutZero1 = 0;
+        sTradeAnim->linkTimeoutTimer = 0;
+        sTradeAnim->linkTimeoutZero2 = 0;
+        sTradeAnim->linkTimeoutZero1 = 0;
     }
 
-    gUnknown_2031F40->linkTimeoutZero2 = gUnknown_2031F40->linkTimeoutZero1;
+    sTradeAnim->linkTimeoutZero2 = sTradeAnim->linkTimeoutZero1;
 }
 
 static u32 TradeGetMultiplayerId(void)
@@ -3361,14 +3363,14 @@ static void LoadTradeMonPic(u8 whichParty, u8 state)
             HandleLoadSpecialPokePic_DontHandleDeoxys(&gMonFrontPicTable[species], gMonSpritesGfxPtr->sprites.ptr[whichParty * 2 + B_POSITION_OPPONENT_LEFT], species, personality);
 
         LoadCompressedSpritePalette(GetMonSpritePalStruct(mon));
-        gUnknown_2031F40->monSpecies[whichParty] = species;
-        gUnknown_2031F40->monPersonalities[whichParty] = personality;
+        sTradeAnim->monSpecies[whichParty] = species;
+        sTradeAnim->monPersonalities[whichParty] = personality;
         break;
     case 1:
         SetMultiuseSpriteTemplateToPokemon(GetMonSpritePalStruct(mon)->tag, pos);
-        gUnknown_2031F40->monSpriteIds[whichParty] = CreateSprite(&gMultiuseSpriteTemplate, 120, 60, 6);
-        gSprites[gUnknown_2031F40->monSpriteIds[whichParty]].invisible = TRUE;
-        gSprites[gUnknown_2031F40->monSpriteIds[whichParty]].callback = SpriteCallbackDummy;
+        sTradeAnim->monSpriteIds[whichParty] = CreateSprite(&gMultiuseSpriteTemplate, 120, 60, 6);
+        gSprites[sTradeAnim->monSpriteIds[whichParty]].invisible = TRUE;
+        gSprites[sTradeAnim->monSpriteIds[whichParty]].callback = SpriteCallbackDummy;
         break;
     }
 }
@@ -3383,7 +3385,7 @@ void CB2_LinkTrade(void)
             gLinkType = LINKTYPE_TRADE_DISCONNECTED;
             CloseLink();
         }
-        gUnknown_2031F40 = AllocZeroed(sizeof(*gUnknown_2031F40));
+        sTradeAnim = AllocZeroed(sizeof(*sTradeAnim));
         AllocateMonSpritesGfx();
         ResetTasks();
         ResetSpriteData();
@@ -3392,25 +3394,25 @@ void CB2_LinkTrade(void)
         TradeAnimInit_LoadGfx();
         ClearLinkTimeoutTimer();
         gMain.state++;
-        gUnknown_2031F40->neverRead_8C = 0;
-        gUnknown_2031F40->state = 0;
-        gUnknown_2031F40->isLinkTrade = TRUE;
-        gUnknown_2031F40->texX = 64;
-        gUnknown_2031F40->texY = 64;
-        gUnknown_2031F40->neverRead_D8 = 0;
-        gUnknown_2031F40->neverRead_DA = 0;
-        gUnknown_2031F40->scrX = DISPLAY_WIDTH / 2;
-        gUnknown_2031F40->scrY = DISPLAY_HEIGHT / 2;
-        gUnknown_2031F40->sXY = 256;
-        gUnknown_2031F40->alpha = 0;
+        sTradeAnim->neverRead_8C = 0;
+        sTradeAnim->state = 0;
+        sTradeAnim->isLinkTrade = TRUE;
+        sTradeAnim->texX = 64;
+        sTradeAnim->texY = 64;
+        sTradeAnim->neverRead_D8 = 0;
+        sTradeAnim->neverRead_DA = 0;
+        sTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        sTradeAnim->scrY = DISPLAY_HEIGHT / 2;
+        sTradeAnim->sXY = 256;
+        sTradeAnim->alpha = 0;
         break;
     case 1:
         if (!gReceivedRemoteLinkPlayers)
         {
-            gUnknown_2031F40->isCableTrade = TRUE;
+            sTradeAnim->isCableTrade = TRUE;
             OpenLink();
             gMain.state++;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
         }
         else
         {
@@ -3418,9 +3420,9 @@ void CB2_LinkTrade(void)
         }
         break;
     case 2:
-        if (++gUnknown_2031F40->timer > 60)
+        if (++sTradeAnim->timer > 60)
         {
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
             gMain.state++;
         }
         break;
@@ -3429,7 +3431,7 @@ void CB2_LinkTrade(void)
         {
             if (GetLinkPlayerCount_2() >= GetSavedPlayerCount())
             {
-                if (++gUnknown_2031F40->timer > 30)
+                if (++sTradeAnim->timer > 30)
                 {
                     CheckShouldAdvanceLinkState();
                     gMain.state++;
@@ -3451,9 +3453,9 @@ void CB2_LinkTrade(void)
             gMain.state++;
         break;
     case 5:
-        gUnknown_2031F40->playerFinishStatus = 0;
-        gUnknown_2031F40->partnerFinishStatus = 0;
-        gUnknown_2031F40->scheduleLinkTransfer = 0;
+        sTradeAnim->playerFinishStatus = 0;
+        sTradeAnim->partnerFinishStatus = 0;
+        sTradeAnim->scheduleLinkTransfer = 0;
         LoadTradeMonPic(TRADE_PLAYER, 0);
         gMain.state++;
         break;
@@ -3554,25 +3556,25 @@ void CB2_InGameTrade(void)
         StringCopy(gLinkPlayers[0].name, gSaveBlock2Ptr->playerName);
         GetMonData3(&gEnemyParty[0], MON_DATA_OT_NAME, otName);
         StringCopy(gLinkPlayers[1].name, otName);
-        gUnknown_2031F40 = AllocZeroed(sizeof(*gUnknown_2031F40));
+        sTradeAnim = AllocZeroed(sizeof(*sTradeAnim));
         AllocateMonSpritesGfx();
         ResetTasks();
         ResetSpriteData();
         FreeAllSpritePalettes();
         SetVBlankCallback(VBlankCB_TradeAnim);
         TradeAnimInit_LoadGfx();
-        gUnknown_2031F40->isLinkTrade = FALSE;
-        gUnknown_2031F40->neverRead_8C = 0;
-        gUnknown_2031F40->state = 0;
-        gUnknown_2031F40->texX = 64;
-        gUnknown_2031F40->texY = 64;
-        gUnknown_2031F40->neverRead_D8 = 0;
-        gUnknown_2031F40->neverRead_DA = 0;
-        gUnknown_2031F40->scrX = DISPLAY_WIDTH / 2;
-        gUnknown_2031F40->scrY = DISPLAY_HEIGHT / 2;
-        gUnknown_2031F40->sXY = 256;
-        gUnknown_2031F40->alpha = 0;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->isLinkTrade = FALSE;
+        sTradeAnim->neverRead_8C = 0;
+        sTradeAnim->state = 0;
+        sTradeAnim->texX = 64;
+        sTradeAnim->texY = 64;
+        sTradeAnim->neverRead_D8 = 0;
+        sTradeAnim->neverRead_DA = 0;
+        sTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        sTradeAnim->scrY = DISPLAY_HEIGHT / 2;
+        sTradeAnim->sXY = 256;
+        sTradeAnim->alpha = 0;
+        sTradeAnim->timer = 0;
         gMain.state = 5;
         break;
     case 1:
@@ -3661,7 +3663,7 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
     if (playerMail != MAIL_NONE)
         ClearMail(&gSaveBlock1Ptr->mail[playerMail]);
 
-    SWAP(*playerMon, *partnerMon, gUnknown_2031F40->tempMon);
+    SWAP(*playerMon, *partnerMon, sTradeAnim->tempMon);
 
     // By default, a Pokémon received from a trade will have 70 Friendship.
     // Eggs use Friendship to track egg cycles, so don't set this on Eggs.
@@ -3679,17 +3681,17 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
 
 static void HandleLinkDataSend(void)
 {
-    switch (gUnknown_2031F40->scheduleLinkTransfer)
+    switch (sTradeAnim->scheduleLinkTransfer)
     {
     case 1:
         if (IsLinkTaskFinished())
         {
-            SendBlock(BitmaskAllOtherLinkPlayers(), gUnknown_2031F40->linkData, sizeof(gUnknown_2031F40->linkData));
-            gUnknown_2031F40->scheduleLinkTransfer++;
+            SendBlock(BitmaskAllOtherLinkPlayers(), sTradeAnim->linkData, sizeof(sTradeAnim->linkData));
+            sTradeAnim->scheduleLinkTransfer++;
         }
         // fallthrough
     case 2:
-        gUnknown_2031F40->scheduleLinkTransfer = 0;
+        sTradeAnim->scheduleLinkTransfer = 0;
         break;
     }
 }
@@ -3709,8 +3711,8 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
     switch (state)
     {
     case 0:
-        gUnknown_2031F40->bg2vofs = 0;
-        gUnknown_2031F40->bg2hofs = 180;
+        sTradeAnim->bg2vofs = 0;
+        sTradeAnim->bg2hofs = 180;
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256);
         LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), 3 * PLTT_SIZE_4BPP);
@@ -3718,13 +3720,13 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
         DmaCopy16Defvars(3, gTradePlatform_Tilemap, (void *) BG_SCREEN_ADDR(18), 0x1000);
         break;
     case 1:
-        gUnknown_2031F40->bg1hofs = 0;
-        gUnknown_2031F40->bg1vofs = 348;
+        sTradeAnim->bg1hofs = 0;
+        sTradeAnim->bg1vofs = 348;
         SetGpuReg(REG_OFFSET_BG1VOFS, 348);
         SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(5) | BGCNT_TXT256x512);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(18) | BGCNT_TXT256x512);
 
-        if (gUnknown_2031F40->isCableTrade)
+        if (sTradeAnim->isCableTrade)
         {
             DmaCopy16Defvars(3, sGbaMapCable, (void *) BG_SCREEN_ADDR(5), 0x1000);
         }
@@ -3737,9 +3739,9 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
         break;
     case 2:
-        gUnknown_2031F40->bg1vofs = 0;
-        gUnknown_2031F40->bg1hofs = 0;
-        if (!gUnknown_2031F40->isCableTrade)
+        sTradeAnim->bg1vofs = 0;
+        sTradeAnim->bg1hofs = 0;
+        if (!sTradeAnim->isCableTrade)
         {
             SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
             LZ77UnCompVram(sWirelessCloseup_Map, (void *) BG_SCREEN_ADDR(5));
@@ -3756,21 +3758,21 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
         LoadPalette(sWirelessSignalNone_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         LZ77UnCompVram(sWirelessSignal_Gfx, (void *) BG_CHAR_ADDR(1));
         LZ77UnCompVram(sWirelessSignal_Tilemap, (void *) BG_SCREEN_ADDR(18));
-        gUnknown_2031F40->bg2vofs = 80;
+        sTradeAnim->bg2vofs = 80;
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
         break;
     case 4:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18) | BGCNT_AFF128x128);
-        gUnknown_2031F40->texX = 64;
-        gUnknown_2031F40->texY = 92;
-        gUnknown_2031F40->sXY = 32;
-        gUnknown_2031F40->gbaScale = 1024;
-        gUnknown_2031F40->alpha = 0;
+        sTradeAnim->texX = 64;
+        sTradeAnim->texY = 92;
+        sTradeAnim->sXY = 32;
+        sTradeAnim->gbaScale = 1024;
+        sTradeAnim->alpha = 0;
 
         DmaCopyLarge16(3, sGbaAffine_Gfx, (void *) BG_CHAR_ADDR(1), 0x2840, 0x1000);
 
-        if (gUnknown_2031F40->isCableTrade)
+        if (sTradeAnim->isCableTrade)
         {
             DmaCopy16Defvars(3, sGbaAffineMapCable, (void *) BG_SCREEN_ADDR(18), 0x100);
         }
@@ -3780,23 +3782,23 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
         }
         break;
     case 5:
-        gUnknown_2031F40->bg1vofs = 0;
-        gUnknown_2031F40->bg1hofs = 0;
+        sTradeAnim->bg1vofs = 0;
+        sTradeAnim->bg1hofs = 0;
         break;
     case 6:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18) | BGCNT_AFF128x128);
-        gUnknown_2031F40->texX = 64;
-        gUnknown_2031F40->texY = 92;
-        gUnknown_2031F40->sXY = 256;
-        gUnknown_2031F40->gbaScale = 128;
-        gUnknown_2031F40->scrX = 120;
-        gUnknown_2031F40->scrY = 80;
-        gUnknown_2031F40->alpha = 0;
+        sTradeAnim->texX = 64;
+        sTradeAnim->texY = 92;
+        sTradeAnim->sXY = 256;
+        sTradeAnim->gbaScale = 128;
+        sTradeAnim->scrX = 120;
+        sTradeAnim->scrY = 80;
+        sTradeAnim->alpha = 0;
 
         DmaCopyLarge16(3, sGbaAffine_Gfx, (void *) BG_CHAR_ADDR(1), 0x2840, 0x1000);
 
-        if (gUnknown_2031F40->isCableTrade)
+        if (sTradeAnim->isCableTrade)
         {
             DmaCopy16Defvars(3, sGbaAffineMapCable, (void *) BG_SCREEN_ADDR(18), 0x100);
         }
@@ -3806,8 +3808,8 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
         }
         break;
     case 7:
-        gUnknown_2031F40->bg2vofs = 0;
-        gUnknown_2031F40->bg2hofs = 0;
+        sTradeAnim->bg2vofs = 0;
+        sTradeAnim->bg2hofs = 0;
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256);
         LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), 3 * PLTT_SIZE_4BPP);
@@ -3832,7 +3834,7 @@ static void SetTradeSceneStrings(void)
     u8 name[POKEMON_NAME_BUFFER_SIZE];
     const struct InGameTrade *ingameTrade;
 
-    if (gUnknown_2031F40->isLinkTrade)
+    if (sTradeAnim->isLinkTrade)
     {
         u8 mpId = GetMultiplayerId();
         StringCopy(gStringVar1, gLinkPlayers[mpId ^ 1].name);
@@ -3853,7 +3855,7 @@ static void SetTradeSceneStrings(void)
 
 static bool8 DoTradeAnim(void)
 {
-    if (gUnknown_2031F40->isCableTrade)
+    if (sTradeAnim->isCableTrade)
         return DoTradeAnim_Cable();
     else
         return DoTradeAnim_Wireless();
@@ -3942,57 +3944,57 @@ static bool8 DoTradeAnim_Cable(void)
 {
     u16 evoTarget;
 
-    switch (gUnknown_2031F40->state)
+    switch (sTradeAnim->state)
     {
     case STATE_START:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 = -180;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[gUnknown_2031F40->monSpecies[TRADE_PLAYER]].y_offset;
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->cachedMapMusic = GetCurrentMapMusic();
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = -180;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[sTradeAnim->monSpecies[TRADE_PLAYER]].y_offset;
+        sTradeAnim->state++;
+        sTradeAnim->cachedMapMusic = GetCurrentMapMusic();
         PlayNewMapMusic(MUS_EVOLUTION);
         break;
     case STATE_MON_SLIDE_IN:
-        if (gUnknown_2031F40->bg2hofs > 0)
+        if (sTradeAnim->bg2hofs > 0)
         {
             // Sliding
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 += 3;
-            gUnknown_2031F40->bg2hofs -= 3;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += 3;
+            sTradeAnim->bg2hofs -= 3;
         }
         else
         {
             // Pokémon has arrived onscreen
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 = 0;
-            gUnknown_2031F40->bg2hofs = 0;
-            gUnknown_2031F40->state = STATE_SEND_MSG;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = 0;
+            sTradeAnim->bg2hofs = 0;
+            sTradeAnim->state = STATE_SEND_MSG;
         }
         break;
     case STATE_SEND_MSG:
         StringExpandPlaceholders(gStringVar4, gText_XWillBeSentToY);
         DrawTextOnTradeWindow(0, gStringVar4, 0);
 
-        if (gUnknown_2031F40->monSpecies[TRADE_PLAYER] != SPECIES_EGG)
-            PlayCry_Normal(gUnknown_2031F40->monSpecies[TRADE_PLAYER], 0);
+        if (sTradeAnim->monSpecies[TRADE_PLAYER] != SPECIES_EGG)
+            PlayCry_Normal(sTradeAnim->monSpecies[TRADE_PLAYER], 0);
 
-        gUnknown_2031F40->state = STATE_BYE_BYE;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->state = STATE_BYE_BYE;
+        sTradeAnim->timer = 0;
         break;
     case STATE_BYE_BYE:
-        if (++gUnknown_2031F40->timer == 80)
+        if (++sTradeAnim->timer == 80)
         {
-            gUnknown_2031F40->releasePokeballSpriteId = CreateTradePokeballSprite(gUnknown_2031F40->monSpriteIds[TRADE_PLAYER], gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, 0x14, 0xfffff);
-            gUnknown_2031F40->state++;
+            sTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(sTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, 0x14, 0xfffff);
+            sTradeAnim->state++;
             StringExpandPlaceholders(gStringVar4, gText_ByeByeVar1);
             DrawTextOnTradeWindow(0, gStringVar4, 0);
         }
         break;
     case STATE_POKEBALL_DEPART:
-        if (gSprites[gUnknown_2031F40->releasePokeballSpriteId].callback == SpriteCallbackDummy)
+        if (gSprites[sTradeAnim->releasePokeballSpriteId].callback == SpriteCallbackDummy)
         {
-            gUnknown_2031F40->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, 32, 0);
-            gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
-            DestroySprite(&gSprites[gUnknown_2031F40->releasePokeballSpriteId]);
-            gUnknown_2031F40->state++;
+            sTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, 32, 0);
+            gSprites[sTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
+            DestroySprite(&gSprites[sTradeAnim->releasePokeballSpriteId]);
+            sTradeAnim->state++;
         }
         break;
     case STATE_POKEBALL_DEPART_WAIT:
@@ -4000,7 +4002,7 @@ static bool8 DoTradeAnim_Cable(void)
         break;
     case STATE_FADE_OUT_TO_GBA_SEND:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_SEND:
         if (!gPaletteFade.active)
@@ -4008,66 +4010,66 @@ static bool8 DoTradeAnim_Cable(void)
             SetTradeSequenceBgGpuRegs(4);
             FillWindowPixelBuffer(0, PIXEL_FILL(15));
             CopyWindowToVram(0, COPYWIN_FULL);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_GBA_SEND:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_GBA_SEND:
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state = STATE_GBA_ZOOM_OUT;
+            sTradeAnim->state = STATE_GBA_ZOOM_OUT;
         break;
     case STATE_GBA_ZOOM_OUT:
-        if (gUnknown_2031F40->gbaScale > 0x100)
+        if (sTradeAnim->gbaScale > 0x100)
         {
-            gUnknown_2031F40->gbaScale -= 0x34;
+            sTradeAnim->gbaScale -= 0x34;
         }
         else
         {
             SetTradeSequenceBgGpuRegs(1);
-            gUnknown_2031F40->gbaScale = 0x80;
-            gUnknown_2031F40->state++;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->gbaScale = 0x80;
+            sTradeAnim->state++;
+            sTradeAnim->timer = 0;
         }
-        gUnknown_2031F40->sXY = 0x8000 / gUnknown_2031F40->gbaScale;
+        sTradeAnim->sXY = 0x8000 / sTradeAnim->gbaScale;
         break;
     case STATE_GBA_FLASH_SEND:
-        if (++gUnknown_2031F40->timer > 20)
+        if (++sTradeAnim->timer > 20)
         {
             SetTradeBGAffine();
-            gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
-            gUnknown_2031F40->state++;
+            sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
+            sTradeAnim->state++;
         }
         break;
     case STATE_GBA_STOP_FLASH_SEND:
-        if (gSprites[gUnknown_2031F40->connectionSpriteId2].animEnded)
+        if (gSprites[sTradeAnim->connectionSpriteId2].animEnded)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND |
                                          BLDCNT_TGT2_BG1 |
                                          BLDCNT_TGT2_BG2);
             SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(12, 4));
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_PAN_AWAY_GBA:
-        if (--gUnknown_2031F40->bg1vofs == 316)
-            gUnknown_2031F40->state++;
+        if (--sTradeAnim->bg1vofs == 316)
+            sTradeAnim->state++;
 
-        if (gUnknown_2031F40->bg1vofs == 328)
-            gUnknown_2031F40->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 128, 65, 0);
+        if (sTradeAnim->bg1vofs == 328)
+            sTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 128, 65, 0);
         break;
     case STATE_CREATE_LINK_MON_LEAVING:
-        gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 128, 80, 3);
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 128, 80, 0);
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->connectionSpriteId2], ANIM_LINKMON_SMALL);
-        gUnknown_2031F40->state++;
+        sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 128, 80, 3);
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 128, 80, 0);
+        StartSpriteAnim(&gSprites[sTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
+        sTradeAnim->state++;
         break;
     case STATE_LINK_MON_TRAVEL_OUT:
-        if ((gUnknown_2031F40->bg1vofs -= 2) == 166)
-            gUnknown_2031F40->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
+        if ((sTradeAnim->bg1vofs -= 2) == 166)
+            sTradeAnim->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
 
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 |
                                       DISPCNT_OBJ_1D_MAP |
@@ -4075,125 +4077,125 @@ static bool8 DoTradeAnim_Cable(void)
                                       DISPCNT_OBJ_ON);
         break;
     case STATE_LINK_MON_TRAVEL_OFFSCREEN:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y -= 2;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y -= 2;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y < -8)
-            gUnknown_2031F40->state = STATE_FADE_OUT_TO_CROSSING;
+        gSprites[sTradeAnim->connectionSpriteId1].y -= 2;
+        gSprites[sTradeAnim->connectionSpriteId2].y -= 2;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y < -8)
+            sTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
         break;
     case STATE_FADE_OUT_TO_CROSSING:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
         break;
     case STATE_WAIT_FADE_OUT_TO_CROSSING:
         if (!gPaletteFade.active)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetTradeSequenceBgGpuRegs(2);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_CROSSING:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 111, 170, 0);
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 129, -10, 0);
-        gUnknown_2031F40->state++;
+        sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 111, 170, 0);
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 129, -10, 0);
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_CROSSING:
         if (!gPaletteFade.active)
         {
             PlaySE(SE_WARP_OUT);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
         break;
     case STATE_CROSSING_LINK_MONS_ENTER:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 <= -90)
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 <= -90)
         {
-            gSprites[gUnknown_2031F40->connectionSpriteId1].data[1] = 1;
-            gSprites[gUnknown_2031F40->connectionSpriteId2].data[1] = 1;
-            gUnknown_2031F40->state++;
+            gSprites[sTradeAnim->connectionSpriteId1].data[1] = 1;
+            gSprites[sTradeAnim->connectionSpriteId2].data[1] = 1;
+            sTradeAnim->state++;
         }
         break;
     case STATE_CROSSING_BLEND_WHITE_1:
         BlendPalettes(0x1, 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_BLEND_WHITE_2:
         BlendPalettes(0x1, 0, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_BLEND_WHITE_3:
         BlendPalettes(0x1, 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_CREATE_MON_PICS:
-        if (!IsMonSpriteNotFlipped(gUnknown_2031F40->monSpecies[TRADE_PLAYER]))
+        if (!IsMonSpriteNotFlipped(sTradeAnim->monSpecies[TRADE_PLAYER]))
         {
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-            CalcCenterToCornerVec(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
-            StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], 0);
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+            CalcCenterToCornerVec(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
+            StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
         }
         else
         {
-            StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], 0);
+            StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
         }
-        StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]], 0);
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x = 60;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x = 180;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y = 192;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y = -32;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
-        gUnknown_2031F40->state++;
+        StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x = 60;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 180;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y = 192;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y = -32;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_MON_PICS_MOVE:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y2 += 3;
-        if (gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 < -DISPLAY_HEIGHT
-         && gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 += 3;
+        if (gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -DISPLAY_HEIGHT
+         && gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
         {
             PlaySE(SE_WARP_IN);
         }
-        if (gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 < -222)
+        if (gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -222)
         {
-            gSprites[gUnknown_2031F40->connectionSpriteId1].data[1] = 0;
-            gSprites[gUnknown_2031F40->connectionSpriteId2].data[1] = 0;
-            gUnknown_2031F40->state++;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
+            gSprites[sTradeAnim->connectionSpriteId1].data[1] = 0;
+            gSprites[sTradeAnim->connectionSpriteId2].data[1] = 0;
+            sTradeAnim->state++;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
             BlendPalettes(0x1, 0, RGB_WHITEALPHA);
         }
         break;
     case STATE_CROSSING_LINK_MONS_EXIT:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 <= -222)
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 <= -222)
         {
             BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-            gUnknown_2031F40->state++;
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            sTradeAnim->state++;
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
         }
         break;
     case STATE_CREATE_LINK_MON_ARRIVING:
         if (!gPaletteFade.active)
         {
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             SetTradeSequenceBgGpuRegs(1);
-            gUnknown_2031F40->bg1vofs = 166;
-            gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 128, -20, 3);
-            gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 128, -20, 0);
-            StartSpriteAnim(&gSprites[gUnknown_2031F40->connectionSpriteId2], ANIM_LINKMON_SMALL);
+            sTradeAnim->bg1vofs = 166;
+            sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 128, -20, 3);
+            sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 128, -20, 0);
+            StartSpriteAnim(&gSprites[sTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
         }
         break;
     case STATE_FADE_OUT_TO_GBA_RECV:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4201,71 +4203,71 @@ static bool8 DoTradeAnim_Cable(void)
                                       DISPCNT_BG1_ON |
                                       DISPCNT_OBJ_ON);
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_LINK_MON_TRAVEL_IN:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 += 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 + gSprites[gUnknown_2031F40->connectionSpriteId1].y == 64)
-            gUnknown_2031F40->state++;
+        gSprites[sTradeAnim->connectionSpriteId1].y2 += 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 + gSprites[sTradeAnim->connectionSpriteId1].y == 64)
+            sTradeAnim->state++;
         break;
     case STATE_PAN_TO_GBA:
-        if ((gUnknown_2031F40->bg1vofs += 2) > 316)
+        if ((sTradeAnim->bg1vofs += 2) > 316)
         {
-            gUnknown_2031F40->bg1vofs = 316;
-            gUnknown_2031F40->state++;
+            sTradeAnim->bg1vofs = 316;
+            sTradeAnim->state++;
         }
         break;
     case STATE_DESTROY_LINK_MON:
-        DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-        DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->timer = 0;
+        DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+        DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
+        sTradeAnim->state++;
+        sTradeAnim->timer = 0;
         break;
     case STATE_LINK_MON_ARRIVED_DELAY:
-        if (++gUnknown_2031F40->timer == 10)
-            gUnknown_2031F40->state++;
+        if (++sTradeAnim->timer == 10)
+            sTradeAnim->state++;
         break;
     case STATE_MOVE_GBA_TO_CENTER:
-        if (++gUnknown_2031F40->bg1vofs > 348)
+        if (++sTradeAnim->bg1vofs > 348)
         {
-            gUnknown_2031F40->bg1vofs = 348;
-            gUnknown_2031F40->state++;
+            sTradeAnim->bg1vofs = 348;
+            sTradeAnim->state++;
         }
-        if (gUnknown_2031F40->bg1vofs == 328 && gUnknown_2031F40->isCableTrade)
+        if (sTradeAnim->bg1vofs == 328 && sTradeAnim->isCableTrade)
         {
-            gUnknown_2031F40->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 128, 65, 0);
-            gSprites[gUnknown_2031F40->cableEndSpriteId].callback = SpriteCB_CableEndReceiving;
+            sTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 128, 65, 0);
+            gSprites[sTradeAnim->cableEndSpriteId].callback = SpriteCB_CableEndReceiving;
         }
         break;
     case STATE_GBA_FLASH_RECV:
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
-        gUnknown_2031F40->state = STATE_GBA_STOP_FLASH_RECV;
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
+        sTradeAnim->state = STATE_GBA_STOP_FLASH_RECV;
         break;
     case STATE_GBA_STOP_FLASH_RECV:
-        if (gSprites[gUnknown_2031F40->connectionSpriteId2].animEnded)
+        if (gSprites[sTradeAnim->connectionSpriteId2].animEnded)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetTradeSequenceBgGpuRegs(6);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             PlaySE(SE_M_SAND_ATTACK);
         }
         break;
     case STATE_GBA_ZOOM_IN:
-        if (gUnknown_2031F40->gbaScale < 0x400)
+        if (sTradeAnim->gbaScale < 0x400)
         {
-            gUnknown_2031F40->gbaScale += 0x34;
+            sTradeAnim->gbaScale += 0x34;
         }
         else
         {
-            gUnknown_2031F40->gbaScale = 0x400;
-            gUnknown_2031F40->state++;
+            sTradeAnim->gbaScale = 0x400;
+            sTradeAnim->state++;
         }
-        gUnknown_2031F40->sXY = 0x8000 / gUnknown_2031F40->gbaScale;
+        sTradeAnim->sXY = 0x8000 / sTradeAnim->gbaScale;
         break;
     case STATE_FADE_OUT_TO_NEW_MON:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
         break;
 
     case STATE_WAIT_FADE_OUT_TO_NEW_MON:
@@ -4274,13 +4276,13 @@ static bool8 DoTradeAnim_Cable(void)
             SetTradeSequenceBgGpuRegs(5);
             SetTradeSequenceBgGpuRegs(7);
             gPaletteFade.bufferTransferDisabled = TRUE;
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_NEW_MON:
         gPaletteFade.bufferTransferDisabled = FALSE;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_NEW_MON:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4288,42 +4290,42 @@ static bool8 DoTradeAnim_Cable(void)
                                       DISPCNT_BG2_ON |
                                       DISPCNT_OBJ_ON);
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_POKEBALL_ARRIVE:
-        gUnknown_2031F40->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, -8, 0);
-        gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].data[3] = 74;
-        gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId], 1);
-        StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId], 2);
-        BlendPalettes(1 << (16 + gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, -8, 0);
+        gSprites[sTradeAnim->bouncingPokeballSpriteId].data[3] = 74;
+        gSprites[sTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
+        StartSpriteAnim(&gSprites[sTradeAnim->bouncingPokeballSpriteId], 1);
+        StartSpriteAffineAnim(&gSprites[sTradeAnim->bouncingPokeballSpriteId], 2);
+        BlendPalettes(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
+        sTradeAnim->state++;
+        sTradeAnim->timer = 0;
         break;
     case STATE_FADE_POKEBALL_TO_NORMAL:
-        BeginNormalPaletteFade(1 << (16 + gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        BeginNormalPaletteFade(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
+        sTradeAnim->state++;
         break;
     case STATE_POKEBALL_ARRIVE_WAIT:
-        if (gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
+        if (gSprites[sTradeAnim->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
         {
-            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[gUnknown_2031F40->monSpecies[TRADE_PARTNER]],
+            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[sTradeAnim->monSpecies[TRADE_PARTNER]],
                                         gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_RIGHT],
-                                        gUnknown_2031F40->monSpecies[TRADE_PARTNER],
-                                        gUnknown_2031F40->monPersonalities[TRADE_PARTNER]);
-            gUnknown_2031F40->state++;
+                                        sTradeAnim->monSpecies[TRADE_PARTNER],
+                                        sTradeAnim->monPersonalities[TRADE_PARTNER]);
+            sTradeAnim->state++;
         }
         break;
     case STATE_SHOW_NEW_MON:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x = 120;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[gUnknown_2031F40->monSpecies[TRADE_PARTNER]].y_offset + 60;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x2 = 0;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y2 = 0;
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]], 0);
-        CreatePokeballSpriteToReleaseMon(gUnknown_2031F40->monSpriteIds[TRADE_PARTNER], gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, 20, PALETTES_BG | (0xF << 16), gUnknown_2031F40->monSpecies[TRADE_PARTNER]);
-        FreeSpriteOamMatrix(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId]);
-        DestroySprite(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId]);
-        gUnknown_2031F40->state++;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 120;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[sTradeAnim->monSpecies[TRADE_PARTNER]].y_offset + 60;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x2 = 0;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 = 0;
+        StartSpriteAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
+        CreatePokeballSpriteToReleaseMon(sTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, 20, PALETTES_BG | (0xF << 16), sTradeAnim->monSpecies[TRADE_PARTNER]);
+        FreeSpriteOamMatrix(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
+        DestroySprite(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
+        sTradeAnim->state++;
         break;
     case STATE_NEW_MON_MSG:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4333,70 +4335,70 @@ static bool8 DoTradeAnim_Cable(void)
                                       DISPCNT_OBJ_ON);
         StringExpandPlaceholders(gStringVar4, gText_XSentOverY);
         DrawTextOnTradeWindow(0, gStringVar4, 0);
-        gUnknown_2031F40->state = STATE_DELAY_FOR_MON_ANIM;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->state = STATE_DELAY_FOR_MON_ANIM;
+        sTradeAnim->timer = 0;
         break;
     case STATE_DELAY_FOR_MON_ANIM:
-        if (++gUnknown_2031F40->timer > 60)
+        if (++sTradeAnim->timer > 60)
         {
-            gUnknown_2031F40->state = STATE_WAIT_FOR_MON_CRY;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->state = STATE_WAIT_FOR_MON_CRY;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_WAIT_FOR_MON_CRY:
         if (IsCryFinished())
-            gUnknown_2031F40->state = STATE_TAKE_CARE_OF_MON;
+            sTradeAnim->state = STATE_TAKE_CARE_OF_MON;
         break;
     case STATE_TAKE_CARE_OF_MON:
-        if (++gUnknown_2031F40->timer == 10)
+        if (++sTradeAnim->timer == 10)
             PlayFanfare(MUS_EVOLVED);
 
-        if (gUnknown_2031F40->timer == 250)
+        if (sTradeAnim->timer == 250)
         {
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             StringExpandPlaceholders(gStringVar4, gText_TakeGoodCareOfX);
             DrawTextOnTradeWindow(0, gStringVar4, 0);
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_AFTER_NEW_MON_DELAY:
-        if (++gUnknown_2031F40->timer == 60)
-            gUnknown_2031F40->state++;
+        if (++sTradeAnim->timer == 60)
+            sTradeAnim->state++;
         break;
     case STATE_CHECK_RIBBONS:
         CheckPartnersMonForRibbons();
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_END_LINK_TRADE:
-        if (gUnknown_2031F40->isLinkTrade)
+        if (sTradeAnim->isLinkTrade)
             return TRUE;
         else if (JOY_NEW(A_BUTTON))
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_TRY_EVOLUTION: // Only if in-game trade, link trades use CB2_TryLinkTradeEvolution
         TradeMons(gSpecialVar_0x8005, 0);
         gCB2_AfterEvolution = CB2_InGameTradeAnim;
         evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
         if (evoTarget != SPECIES_NONE)
-            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gUnknown_2031F40->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
-        gUnknown_2031F40->state++;
+            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, sTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+        sTradeAnim->state++;
         break;
     case STATE_FADE_OUT_END:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_END:
         if (!gPaletteFade.active)
         {
-            PlayNewMapMusic(gUnknown_2031F40->cachedMapMusic);
-            if (gUnknown_2031F40)
+            PlayNewMapMusic(sTradeAnim->cachedMapMusic);
+            if (sTradeAnim)
             {
                 FreeAllWindowBuffers();
                 Free(GetBgTilemapBuffer(3));
                 Free(GetBgTilemapBuffer(1));
                 Free(GetBgTilemapBuffer(0));
                 FreeMonSpritesGfx();
-                FREE_AND_SET_NULL(gUnknown_2031F40);
+                FREE_AND_SET_NULL(sTradeAnim);
             }
             SetMainCallback2(CB2_ReturnToField);
             BufferInGameTradeMonName();
@@ -4415,55 +4417,55 @@ static bool8 DoTradeAnim_Wireless(void)
 {
     u16 evoTarget;
 
-    switch (gUnknown_2031F40->state)
+    switch (sTradeAnim->state)
     {
     case STATE_START:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 = -180;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[gUnknown_2031F40->monSpecies[TRADE_PLAYER]].y_offset;
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->cachedMapMusic = GetCurrentMapMusic();
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = -180;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[sTradeAnim->monSpecies[TRADE_PLAYER]].y_offset;
+        sTradeAnim->state++;
+        sTradeAnim->cachedMapMusic = GetCurrentMapMusic();
         PlayNewMapMusic(MUS_EVOLUTION);
         break;
     case STATE_MON_SLIDE_IN:
-        if (gUnknown_2031F40->bg2hofs > 0)
+        if (sTradeAnim->bg2hofs > 0)
         {
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 += 3;
-            gUnknown_2031F40->bg2hofs -= 3;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += 3;
+            sTradeAnim->bg2hofs -= 3;
         }
         else
         {
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x2 = 0;
-            gUnknown_2031F40->bg2hofs = 0;
-            gUnknown_2031F40->state = STATE_SEND_MSG;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = 0;
+            sTradeAnim->bg2hofs = 0;
+            sTradeAnim->state = STATE_SEND_MSG;
         }
         break;
     case STATE_SEND_MSG:
         StringExpandPlaceholders(gStringVar4, gText_XWillBeSentToY);
         DrawTextOnTradeWindow(0, gStringVar4, 0);
 
-        if (gUnknown_2031F40->monSpecies[TRADE_PLAYER] != SPECIES_EGG)
-            PlayCry_Normal(gUnknown_2031F40->monSpecies[TRADE_PLAYER], 0);
+        if (sTradeAnim->monSpecies[TRADE_PLAYER] != SPECIES_EGG)
+            PlayCry_Normal(sTradeAnim->monSpecies[TRADE_PLAYER], 0);
 
-        gUnknown_2031F40->state = STATE_BYE_BYE;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->state = STATE_BYE_BYE;
+        sTradeAnim->timer = 0;
         break;
     case STATE_BYE_BYE:
-        if (++gUnknown_2031F40->timer == 80)
+        if (++sTradeAnim->timer == 80)
         {
-            gUnknown_2031F40->releasePokeballSpriteId = CreateTradePokeballSprite(gUnknown_2031F40->monSpriteIds[TRADE_PLAYER], gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, 0x14, 0xfffff);
-            gUnknown_2031F40->state++;
+            sTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(sTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, 0x14, 0xfffff);
+            sTradeAnim->state++;
             StringExpandPlaceholders(gStringVar4, gText_ByeByeVar1);
             DrawTextOnTradeWindow(0, gStringVar4, 0);
         }
         break;
     case STATE_POKEBALL_DEPART:
-        if (gSprites[gUnknown_2031F40->releasePokeballSpriteId].callback == SpriteCallbackDummy)
+        if (gSprites[sTradeAnim->releasePokeballSpriteId].callback == SpriteCallbackDummy)
         {
-            gUnknown_2031F40->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, 32, 0);
-            gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
-            DestroySprite(&gSprites[gUnknown_2031F40->releasePokeballSpriteId]);
-            gUnknown_2031F40->state++;
+            sTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, 32, 0);
+            gSprites[sTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
+            DestroySprite(&gSprites[sTradeAnim->releasePokeballSpriteId]);
+            sTradeAnim->state++;
         }
         break;
     case STATE_POKEBALL_DEPART_WAIT:
@@ -4471,7 +4473,7 @@ static bool8 DoTradeAnim_Wireless(void)
         break;
     case STATE_FADE_OUT_TO_GBA_SEND:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_SEND:
         if (!gPaletteFade.active)
@@ -4479,43 +4481,43 @@ static bool8 DoTradeAnim_Wireless(void)
             SetTradeSequenceBgGpuRegs(4);
             FillWindowPixelBuffer(0, PIXEL_FILL(15));
             CopyWindowToVram(0, COPYWIN_FULL);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_GBA_SEND:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_GBA_SEND:
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state = STATE_GBA_ZOOM_OUT;
+            sTradeAnim->state = STATE_GBA_ZOOM_OUT;
         break;
     case STATE_GBA_ZOOM_OUT:
-        if (gUnknown_2031F40->gbaScale > 0x100)
+        if (sTradeAnim->gbaScale > 0x100)
         {
-            gUnknown_2031F40->gbaScale -= 0x34;
+            sTradeAnim->gbaScale -= 0x34;
         }
         else
         {
             SetTradeSequenceBgGpuRegs(1);
-            gUnknown_2031F40->gbaScale = 0x80;
-            gUnknown_2031F40->state = STATE_GBA_FLASH_SEND_WIRELESS;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->gbaScale = 0x80;
+            sTradeAnim->state = STATE_GBA_FLASH_SEND_WIRELESS;
+            sTradeAnim->timer = 0;
         }
-        gUnknown_2031F40->sXY = 0x8000 / gUnknown_2031F40->gbaScale;
+        sTradeAnim->sXY = 0x8000 / sTradeAnim->gbaScale;
         break;
     case STATE_GBA_FLASH_SEND_WIRELESS:
-        if (++gUnknown_2031F40->timer > 20)
+        if (++sTradeAnim->timer > 20)
         {
             SetTradeSequenceBgGpuRegs(3);
-            gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Short, 120, 80, 0);
-            gUnknown_2031F40->state++;
+            sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Short, 120, 80, 0);
+            sTradeAnim->state++;
         }
         break;
     case STATE_GBA_STOP_FLASH_SEND_WIRELESS:
-        if (gSprites[gUnknown_2031F40->connectionSpriteId2].animEnded)
+        if (gSprites[sTradeAnim->connectionSpriteId2].animEnded)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 |
                                          BLDCNT_TGT1_OBJ |
                                          BLDCNT_EFFECT_BLEND |
@@ -4524,27 +4526,27 @@ static bool8 DoTradeAnim_Wireless(void)
 
             // Start wireless signal effect
             CreateTask(Task_AnimateWirelessSignal, 5);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_WAIT_WIRELESS_SIGNAL_SEND:
         if (!FuncIsActiveTask(Task_AnimateWirelessSignal))
-            gUnknown_2031F40->state = STATE_PAN_AWAY_GBA;
+            sTradeAnim->state = STATE_PAN_AWAY_GBA;
         break;
     case STATE_PAN_AWAY_GBA:
-        if (--gUnknown_2031F40->bg1vofs == 316)
-            gUnknown_2031F40->state++;
+        if (--sTradeAnim->bg1vofs == 316)
+            sTradeAnim->state++;
         break;
     case STATE_CREATE_LINK_MON_LEAVING:
-        gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 120, 80, 3);
-        gSprites[gUnknown_2031F40->connectionSpriteId1].callback = SpriteCB_LinkMonGlowWireless;
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 120, 80, 0);
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->connectionSpriteId2], ANIM_LINKMON_SMALL);
-        gUnknown_2031F40->state++;
+        sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 120, 80, 3);
+        gSprites[sTradeAnim->connectionSpriteId1].callback = SpriteCB_LinkMonGlowWireless;
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 120, 80, 0);
+        StartSpriteAnim(&gSprites[sTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
+        sTradeAnim->state++;
         break;
     case STATE_LINK_MON_TRAVEL_OUT:
-        if ((gUnknown_2031F40->bg1vofs -= 3) == 166)
-            gUnknown_2031F40->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
+        if ((sTradeAnim->bg1vofs -= 3) == 166)
+            sTradeAnim->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
 
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 |
                                       DISPCNT_OBJ_1D_MAP |
@@ -4552,129 +4554,129 @@ static bool8 DoTradeAnim_Wireless(void)
                                       DISPCNT_OBJ_ON);
         break;
     case STATE_LINK_MON_TRAVEL_OFFSCREEN:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y -= 2;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y -= 2;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y < -8)
-            gUnknown_2031F40->state = STATE_FADE_OUT_TO_CROSSING;
+        gSprites[sTradeAnim->connectionSpriteId1].y -= 2;
+        gSprites[sTradeAnim->connectionSpriteId2].y -= 2;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y < -8)
+            sTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
         break;
     case STATE_FADE_OUT_TO_CROSSING:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
         break;
     case STATE_WAIT_FADE_OUT_TO_CROSSING:
         if (!gPaletteFade.active)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetTradeSequenceBgGpuRegs(2);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_CROSSING:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 111, 170, 0);
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 129, -10, 0);
-        gUnknown_2031F40->state++;
+        sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 111, 170, 0);
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 129, -10, 0);
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_CROSSING:
         if (!gPaletteFade.active)
         {
             PlaySE(SE_WARP_OUT);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
         break;
     case STATE_CROSSING_LINK_MONS_ENTER:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 <= -90)
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 <= -90)
         {
-            gSprites[gUnknown_2031F40->connectionSpriteId1].data[1] = 1;
-            gSprites[gUnknown_2031F40->connectionSpriteId2].data[1] = 1;
-            gUnknown_2031F40->state++;
+            gSprites[sTradeAnim->connectionSpriteId1].data[1] = 1;
+            gSprites[sTradeAnim->connectionSpriteId2].data[1] = 1;
+            sTradeAnim->state++;
             CreateTask(Task_OpenCenterWhiteColumn, 5);
         }
         break;
     case STATE_CROSSING_BLEND_WHITE_1:
         BlendPalettes(0x8, 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_BLEND_WHITE_2:
         BlendPalettes(0x8, 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_BLEND_WHITE_3:
         BlendPalettes(0x8, 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_CREATE_MON_PICS:
-        if (!IsMonSpriteNotFlipped(gUnknown_2031F40->monSpecies[TRADE_PLAYER]))
+        if (!IsMonSpriteNotFlipped(sTradeAnim->monSpecies[TRADE_PLAYER]))
         {
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-            CalcCenterToCornerVec(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
-            StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], 0);
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+            CalcCenterToCornerVec(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
+            StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
         }
         else
         {
-            StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]], 0);
+            StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
         }
-        StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]], 0);
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].x = 40;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x = 200;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y = 192;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y = -32;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
-        gUnknown_2031F40->state++;
+        StartSpriteAffineAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x = 40;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 200;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y = 192;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y = -32;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
+        sTradeAnim->state++;
         break;
     case STATE_CROSSING_MON_PICS_MOVE:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y2 += 3;
-        if (gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 < -DISPLAY_HEIGHT
-         && gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 += 3;
+        if (gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -DISPLAY_HEIGHT
+         && gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
         {
             PlaySE(SE_WARP_IN);
         }
-        if (gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].y2 < -222)
+        if (gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -222)
         {
-            gSprites[gUnknown_2031F40->connectionSpriteId1].data[1] = 0;
-            gSprites[gUnknown_2031F40->connectionSpriteId2].data[1] = 0;
-            gUnknown_2031F40->state++;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
-            gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
+            gSprites[sTradeAnim->connectionSpriteId1].data[1] = 0;
+            gSprites[sTradeAnim->connectionSpriteId2].data[1] = 0;
+            sTradeAnim->state++;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
             CreateTask(Task_CloseCenterWhiteColumn, 5);
         }
         break;
     case STATE_CROSSING_LINK_MONS_EXIT:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 -= 3;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 3;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 <= -222)
+        gSprites[sTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 <= -222)
         {
             BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-            gUnknown_2031F40->state++;
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            sTradeAnim->state++;
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
         }
         break;
     case STATE_CREATE_LINK_MON_ARRIVING:
         if (!gPaletteFade.active)
         {
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             SetTradeSequenceBgGpuRegs(1);
-            gUnknown_2031F40->bg1vofs = 166;
+            sTradeAnim->bg1vofs = 166;
             SetTradeSequenceBgGpuRegs(3);
-            gUnknown_2031F40->bg2vofs = 412;
-            gUnknown_2031F40->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 120, -20, 3);
-            gSprites[gUnknown_2031F40->connectionSpriteId1].callback = SpriteCB_LinkMonGlowWireless;
-            gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 120, -20, 0);
-            StartSpriteAnim(&gSprites[gUnknown_2031F40->connectionSpriteId2], ANIM_LINKMON_SMALL);
+            sTradeAnim->bg2vofs = 412;
+            sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 120, -20, 3);
+            gSprites[sTradeAnim->connectionSpriteId1].callback = SpriteCB_LinkMonGlowWireless;
+            sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 120, -20, 0);
+            StartSpriteAnim(&gSprites[sTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
         }
         break;
     case STATE_FADE_OUT_TO_GBA_RECV:
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4682,15 +4684,15 @@ static bool8 DoTradeAnim_Wireless(void)
                                       DISPCNT_BG1_ON |
                                       DISPCNT_OBJ_ON);
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_LINK_MON_TRAVEL_IN:
-        gSprites[gUnknown_2031F40->connectionSpriteId1].y2 += 4;
-        gSprites[gUnknown_2031F40->connectionSpriteId2].y2 += 4;
-        if (gSprites[gUnknown_2031F40->connectionSpriteId1].y2 + gSprites[gUnknown_2031F40->connectionSpriteId1].y == 64)
+        gSprites[sTradeAnim->connectionSpriteId1].y2 += 4;
+        gSprites[sTradeAnim->connectionSpriteId2].y2 += 4;
+        if (gSprites[sTradeAnim->connectionSpriteId1].y2 + gSprites[sTradeAnim->connectionSpriteId1].y == 64)
         {
-            gUnknown_2031F40->state = STATE_PAN_TO_GBA_WIRELESS;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->state = STATE_PAN_TO_GBA_WIRELESS;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_PAN_TO_GBA_WIRELESS:
@@ -4699,71 +4701,71 @@ static bool8 DoTradeAnim_Wireless(void)
                                       DISPCNT_BG1_ON |
                                       DISPCNT_BG2_ON |
                                       DISPCNT_OBJ_ON);
-        gUnknown_2031F40->bg1vofs += 3;
-        gUnknown_2031F40->bg2vofs += 3;
-        if (++gUnknown_2031F40->timer == 10)
+        sTradeAnim->bg1vofs += 3;
+        sTradeAnim->bg2vofs += 3;
+        if (++sTradeAnim->timer == 10)
         {
             u8 taskId = CreateTask(Task_AnimateWirelessSignal, 5);
             gTasks[taskId].tSignalComingBack = TRUE;
         }
-        if (gUnknown_2031F40->bg1vofs > 316)
+        if (sTradeAnim->bg1vofs > 316)
         {
-            gUnknown_2031F40->bg1vofs = 316;
-            gUnknown_2031F40->state++;
+            sTradeAnim->bg1vofs = 316;
+            sTradeAnim->state++;
         }
         break;
     case STATE_DESTROY_LINK_MON_WIRELESS:
-        DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId1]);
-        DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->timer = 0;
+        DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
+        DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
+        sTradeAnim->state++;
+        sTradeAnim->timer = 0;
         break;
     case STATE_WAIT_WIRELESS_SIGNAL_RECV:
         if (!FuncIsActiveTask(Task_AnimateWirelessSignal))
         {
-            gUnknown_2031F40->state = STATE_LINK_MON_ARRIVED_DELAY;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->state = STATE_LINK_MON_ARRIVED_DELAY;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_LINK_MON_ARRIVED_DELAY:
-        if (++gUnknown_2031F40->timer == 10)
-            gUnknown_2031F40->state++;
+        if (++sTradeAnim->timer == 10)
+            sTradeAnim->state++;
         break;
     case STATE_MOVE_GBA_TO_CENTER:
-        if (++gUnknown_2031F40->bg1vofs > 348)
+        if (++sTradeAnim->bg1vofs > 348)
         {
-            gUnknown_2031F40->bg1vofs = 348;
-            gUnknown_2031F40->state++;
+            sTradeAnim->bg1vofs = 348;
+            sTradeAnim->state++;
         }
         break;
     case STATE_GBA_FLASH_RECV:
-        gUnknown_2031F40->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
-        gUnknown_2031F40->state = STATE_GBA_STOP_FLASH_RECV;
+        sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 120, 80, 0);
+        sTradeAnim->state = STATE_GBA_STOP_FLASH_RECV;
         break;
     case STATE_GBA_STOP_FLASH_RECV:
-        if (gSprites[gUnknown_2031F40->connectionSpriteId2].animEnded)
+        if (gSprites[sTradeAnim->connectionSpriteId2].animEnded)
         {
-            DestroySprite(&gSprites[gUnknown_2031F40->connectionSpriteId2]);
+            DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
             SetTradeSequenceBgGpuRegs(6);
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             PlaySE(SE_M_SAND_ATTACK);
         }
         break;
     case STATE_GBA_ZOOM_IN:
-        if (gUnknown_2031F40->gbaScale < 0x400)
+        if (sTradeAnim->gbaScale < 0x400)
         {
-            gUnknown_2031F40->gbaScale += 0x34;
+            sTradeAnim->gbaScale += 0x34;
         }
         else
         {
-            gUnknown_2031F40->gbaScale = 0x400;
-            gUnknown_2031F40->state++;
+            sTradeAnim->gbaScale = 0x400;
+            sTradeAnim->state++;
         }
-        gUnknown_2031F40->sXY = 0x8000 / gUnknown_2031F40->gbaScale;
+        sTradeAnim->sXY = 0x8000 / sTradeAnim->gbaScale;
         break;
     case STATE_FADE_OUT_TO_NEW_MON:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
+        sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
         break;
     case STATE_WAIT_FADE_OUT_TO_NEW_MON:
         if (!gPaletteFade.active)
@@ -4771,13 +4773,13 @@ static bool8 DoTradeAnim_Wireless(void)
             SetTradeSequenceBgGpuRegs(5);
             SetTradeSequenceBgGpuRegs(7);
             gPaletteFade.bufferTransferDisabled = TRUE;
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         }
         break;
     case STATE_FADE_IN_TO_NEW_MON:
         gPaletteFade.bufferTransferDisabled = FALSE;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_NEW_MON:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4785,42 +4787,42 @@ static bool8 DoTradeAnim_Wireless(void)
                                       DISPCNT_BG2_ON |
                                       DISPCNT_OBJ_ON);
         if (!gPaletteFade.active)
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_POKEBALL_ARRIVE:
-        gUnknown_2031F40->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, -8, 0);
-        gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].data[3] = 74;
-        gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId], 1);
-        StartSpriteAffineAnim(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId], 2);
-        BlendPalettes(1 << (16 + gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 120, -8, 0);
+        gSprites[sTradeAnim->bouncingPokeballSpriteId].data[3] = 74;
+        gSprites[sTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
+        StartSpriteAnim(&gSprites[sTradeAnim->bouncingPokeballSpriteId], 1);
+        StartSpriteAffineAnim(&gSprites[sTradeAnim->bouncingPokeballSpriteId], 2);
+        BlendPalettes(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
+        sTradeAnim->state++;
+        sTradeAnim->timer = 0;
         break;
     case STATE_FADE_POKEBALL_TO_NORMAL:
-        BeginNormalPaletteFade(1 << (16 + gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
-        gUnknown_2031F40->state++;
+        BeginNormalPaletteFade(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
+        sTradeAnim->state++;
         break;
     case STATE_POKEBALL_ARRIVE_WAIT:
-        if (gSprites[gUnknown_2031F40->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
+        if (gSprites[sTradeAnim->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
         {
-            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[gUnknown_2031F40->monSpecies[TRADE_PARTNER]],
+            HandleLoadSpecialPokePic_2(&gMonFrontPicTable[sTradeAnim->monSpecies[TRADE_PARTNER]],
                                         gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_RIGHT],
-                                        gUnknown_2031F40->monSpecies[TRADE_PARTNER],
-                                        gUnknown_2031F40->monPersonalities[TRADE_PARTNER]);
-            gUnknown_2031F40->state++;
+                                        sTradeAnim->monSpecies[TRADE_PARTNER],
+                                        sTradeAnim->monPersonalities[TRADE_PARTNER]);
+            sTradeAnim->state++;
         }
         break;
     case STATE_SHOW_NEW_MON:
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x = 120;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[gUnknown_2031F40->monSpecies[TRADE_PARTNER]].y_offset + 60;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].x2 = 0;
-        gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].y2 = 0;
-        StartSpriteAnim(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]], 0);
-        CreatePokeballSpriteToReleaseMon(gUnknown_2031F40->monSpriteIds[TRADE_PARTNER], gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, 20, PALETTES_BG | (0xF << 16), gUnknown_2031F40->monSpecies[TRADE_PARTNER]);
-        FreeSpriteOamMatrix(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId]);
-        DestroySprite(&gSprites[gUnknown_2031F40->bouncingPokeballSpriteId]);
-        gUnknown_2031F40->state++;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 120;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[sTradeAnim->monSpecies[TRADE_PARTNER]].y_offset + 60;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x2 = 0;
+        gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 = 0;
+        StartSpriteAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
+        CreatePokeballSpriteToReleaseMon(sTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, 20, PALETTES_BG | (0xF << 16), sTradeAnim->monSpecies[TRADE_PARTNER]);
+        FreeSpriteOamMatrix(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
+        DestroySprite(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
+        sTradeAnim->state++;
         break;
     case STATE_NEW_MON_MSG:
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
@@ -4830,70 +4832,70 @@ static bool8 DoTradeAnim_Wireless(void)
                                       DISPCNT_OBJ_ON);
         StringExpandPlaceholders(gStringVar4, gText_XSentOverY);
         DrawTextOnTradeWindow(0, gStringVar4, 0);
-        gUnknown_2031F40->state = STATE_DELAY_FOR_MON_ANIM;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->state = STATE_DELAY_FOR_MON_ANIM;
+        sTradeAnim->timer = 0;
         break;
     case STATE_DELAY_FOR_MON_ANIM:
-        if (++gUnknown_2031F40->timer > 60)
+        if (++sTradeAnim->timer > 60)
         {
-            gUnknown_2031F40->state = STATE_WAIT_FOR_MON_CRY;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->state = STATE_WAIT_FOR_MON_CRY;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_WAIT_FOR_MON_CRY:
         if (IsCryFinished())
-            gUnknown_2031F40->state = STATE_TAKE_CARE_OF_MON;
+            sTradeAnim->state = STATE_TAKE_CARE_OF_MON;
         break;
     case STATE_TAKE_CARE_OF_MON:
-        if (++gUnknown_2031F40->timer == 10)
+        if (++sTradeAnim->timer == 10)
             PlayFanfare(MUS_EVOLVED);
 
-        if (gUnknown_2031F40->timer == 250)
+        if (sTradeAnim->timer == 250)
         {
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
             StringExpandPlaceholders(gStringVar4, gText_TakeGoodCareOfX);
             DrawTextOnTradeWindow(0, gStringVar4, 0);
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
         }
         break;
     case STATE_AFTER_NEW_MON_DELAY:
-        if (++gUnknown_2031F40->timer == 60)
-            gUnknown_2031F40->state++;
+        if (++sTradeAnim->timer == 60)
+            sTradeAnim->state++;
         break;
     case STATE_CHECK_RIBBONS:
         CheckPartnersMonForRibbons();
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_END_LINK_TRADE:
-        if (gUnknown_2031F40->isLinkTrade)
+        if (sTradeAnim->isLinkTrade)
             return TRUE;
         else if (JOY_NEW(A_BUTTON))
-            gUnknown_2031F40->state++;
+            sTradeAnim->state++;
         break;
     case STATE_TRY_EVOLUTION: // Only if in-game trade, link trades use CB2_TryLinkTradeEvolution
         TradeMons(gSpecialVar_0x8005, 0);
         gCB2_AfterEvolution = CB2_InGameTradeAnim;
         evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
         if (evoTarget != SPECIES_NONE)
-            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gUnknown_2031F40->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
-        gUnknown_2031F40->state++;
+            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, sTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+        sTradeAnim->state++;
         break;
     case STATE_FADE_OUT_END:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gUnknown_2031F40->state++;
+        sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_END:
         if (!gPaletteFade.active)
         {
-            PlayNewMapMusic(gUnknown_2031F40->cachedMapMusic);
-            if (gUnknown_2031F40)
+            PlayNewMapMusic(sTradeAnim->cachedMapMusic);
+            if (sTradeAnim)
             {
                 FreeAllWindowBuffers();
                 Free(GetBgTilemapBuffer(3));
                 Free(GetBgTilemapBuffer(1));
                 Free(GetBgTilemapBuffer(0));
                 FreeMonSpritesGfx();
-                FREE_AND_SET_NULL(gUnknown_2031F40);
+                FREE_AND_SET_NULL(sTradeAnim);
             }
             SetMainCallback2(CB2_ReturnToField);
             BufferInGameTradeMonName();
@@ -4916,7 +4918,7 @@ static void CB2_TryLinkTradeEvolution(void)
         gCB2_AfterEvolution = CB2_SaveAndEndTrade;
         evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
         if (evoTarget != SPECIES_NONE)
-            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gUnknown_2031F40->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, sTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
         else if (IsWirelessTrade())
             SetMainCallback2(CB2_SaveAndEndWirelessTrade);
         else
@@ -4942,14 +4944,14 @@ static void HandleLinkDataReceive(void)
             SetMainCallback2(CB2_TryLinkTradeEvolution);
 
         if (gBlockRecvBuffer[0][0] == LINKCMD_READY_FINISH_TRADE)
-            gUnknown_2031F40->playerFinishStatus = STATUS_READY;
+            sTradeAnim->playerFinishStatus = STATUS_READY;
 
         ResetBlockReceivedFlag(0);
     }
     if (recvStatus & (1 << 1))
     {
         if (gBlockRecvBuffer[1][0] == LINKCMD_READY_FINISH_TRADE)
-            gUnknown_2031F40->partnerFinishStatus = STATUS_READY;
+            sTradeAnim->partnerFinishStatus = STATUS_READY;
 
         ResetBlockReceivedFlag(1);
     }
@@ -5001,7 +5003,7 @@ static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *sprite)
         if (sprite->data[0] == 23)
         {
             DestroySprite(sprite);
-            gUnknown_2031F40->state = 14; // STATE_FADE_OUT_TO_GBA_SEND
+            sTradeAnim->state = 14; // STATE_FADE_OUT_TO_GBA_SEND
         }
     }
 }
@@ -5130,13 +5132,13 @@ static void CB2_UpdateLinkTrade(void)
 {
     if (DoTradeAnim() == TRUE)
     {
-        DestroySprite(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PLAYER]]);
-        FreeSpriteOamMatrix(&gSprites[gUnknown_2031F40->monSpriteIds[TRADE_PARTNER]]);
+        DestroySprite(&gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]]);
+        FreeSpriteOamMatrix(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]]);
         TradeMons(gSelectedTradeMonPositions[TRADE_PLAYER], gSelectedTradeMonPositions[TRADE_PARTNER] % PARTY_SIZE);
         if (!IsWirelessTrade())
         {
-            gUnknown_2031F40->linkData[0] = LINKCMD_READY_FINISH_TRADE;
-            gUnknown_2031F40->scheduleLinkTransfer = 1;
+            sTradeAnim->linkData[0] = LINKCMD_READY_FINISH_TRADE;
+            sTradeAnim->scheduleLinkTransfer = 1;
         }
         SetMainCallback2(CB2_WaitTradeComplete);
     }
@@ -5160,12 +5162,12 @@ static void CB2_WaitTradeComplete(void)
     {
         HandleLinkDataReceive();
         // JP reads both finish-status bytes as one u16; 0x0101 = both STATUS_READY.
-        if (mpId == 0 && *(u16 *)&gUnknown_2031F40->playerFinishStatus == 0x0101)
+        if (mpId == 0 && *(u16 *)&sTradeAnim->playerFinishStatus == 0x0101)
         {
-            gUnknown_2031F40->linkData[0] = LINKCMD_CONFIRM_FINISH_TRADE;
-            SendBlock(BitmaskAllOtherLinkPlayers(), gUnknown_2031F40->linkData, sizeof(gUnknown_2031F40->linkData));
-            gUnknown_2031F40->playerFinishStatus = STATUS_CANCEL;
-            gUnknown_2031F40->partnerFinishStatus = STATUS_CANCEL;
+            sTradeAnim->linkData[0] = LINKCMD_CONFIRM_FINISH_TRADE;
+            SendBlock(BitmaskAllOtherLinkPlayers(), sTradeAnim->linkData, sizeof(sTradeAnim->linkData));
+            sTradeAnim->playerFinishStatus = STATUS_CANCEL;
+            sTradeAnim->partnerFinishStatus = STATUS_CANCEL;
         }
     }
     RunTasks();
@@ -5186,13 +5188,13 @@ static void CB2_SaveAndEndTrade(void)
     case 1:
         SetTradeLinkStandbyCallback(0);
         gMain.state = 100;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->timer = 0;
         break;
     case 100:
-        if (++gUnknown_2031F40->timer > 180)
+        if (++sTradeAnim->timer > 180)
         {
             gMain.state = 101;
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
         }
         if (_IsLinkTaskFinished())
             gMain.state = 2;
@@ -5215,10 +5217,10 @@ static void CB2_SaveAndEndTrade(void)
         SetContinueGameWarpStatusToDynamicWarp();
         LinkFullSave_Init();
         gMain.state++;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->timer = 0;
         break;
     case 51:
-        if (++gUnknown_2031F40->timer == 5)
+        if (++sTradeAnim->timer == 5)
             gMain.state++;
         break;
     case 52:
@@ -5229,34 +5231,34 @@ static void CB2_SaveAndEndTrade(void)
         }
         else
         {
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
             gMain.state = 51;
         }
         break;
     case 4:
         LinkFullSave_ReplaceLastSector();
         gMain.state = 40;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->timer = 0;
         break;
     case 40:
-        if (++gUnknown_2031F40->timer > 50)
+        if (++sTradeAnim->timer > 50)
         {
             if (GetMultiplayerId() == 0)
-                gUnknown_2031F40->timer = Random() % 30;
+                sTradeAnim->timer = Random() % 30;
             else
-                gUnknown_2031F40->timer = 0;
+                sTradeAnim->timer = 0;
             gMain.state = 41;
         }
         break;
     case 41:
-        if (gUnknown_2031F40->timer == 0)
+        if (sTradeAnim->timer == 0)
         {
             SetTradeLinkStandbyCallback(1);
             gMain.state = 42;
         }
         else
         {
-            gUnknown_2031F40->timer--;
+            sTradeAnim->timer--;
         }
         break;
     case 42:
@@ -5267,7 +5269,7 @@ static void CB2_SaveAndEndTrade(void)
         }
         break;
     case 5:
-        if (++gUnknown_2031F40->timer > 60)
+        if (++sTradeAnim->timer > 60)
         {
             gMain.state++;
             SetTradeLinkStandbyCallback(2);
@@ -5329,7 +5331,7 @@ static void CB2_FreeTradeAnim(void)
         Free(GetBgTilemapBuffer(1));
         Free(GetBgTilemapBuffer(0));
         FreeMonSpritesGfx();
-        FREE_AND_SET_NULL(gUnknown_2031F40);
+        FREE_AND_SET_NULL(sTradeAnim);
         if (gWirelessCommType)
             DestroyWirelessStatusIndicatorSprite();
         SetMainCallback2(gMain.savedCallback);
@@ -5376,10 +5378,10 @@ void LoadTradeAnimGfx(void)
 void DrawTextOnTradeWindow(u8 windowId, const u8 *str, u8 speed)
 {
     FillWindowPixelBuffer(windowId, PIXEL_FILL(15));
-    gUnknown_2031F40->textColors[0] = TEXT_DYNAMIC_COLOR_6;
-    gUnknown_2031F40->textColors[1] = TEXT_COLOR_WHITE;
-    gUnknown_2031F40->textColors[2] = TEXT_COLOR_GREEN;
-    AddTextPrinterParameterized4(windowId, FONT_NORMAL, 0, 2, 0, 0, gUnknown_2031F40->textColors, speed, str);
+    sTradeAnim->textColors[0] = TEXT_DYNAMIC_COLOR_6;
+    sTradeAnim->textColors[1] = TEXT_COLOR_WHITE;
+    sTradeAnim->textColors[2] = TEXT_COLOR_GREEN;
+    AddTextPrinterParameterized4(windowId, FONT_NORMAL, 0, 2, 0, 0, sTradeAnim->textColors, speed, str);
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
@@ -5425,19 +5427,19 @@ static void Task_OpenCenterWhiteColumn(u8 taskId)
 
     if (data[0] == 0)
     {
-        gUnknown_2031F40->wirelessWinLeft = gUnknown_2031F40->wirelessWinRight = 0x78;
-        gUnknown_2031F40->wirelessWinTop = 0;
-        gUnknown_2031F40->wirelessWinBottom = 0xA0;
+        sTradeAnim->wirelessWinLeft = sTradeAnim->wirelessWinRight = 0x78;
+        sTradeAnim->wirelessWinTop = 0;
+        sTradeAnim->wirelessWinBottom = 0xA0;
         SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
         SetGpuReg(REG_OFFSET_WINOUT, 0x10);
         SetGpuReg(REG_OFFSET_WININ, 0x13);
     }
-    SetGpuReg(REG_OFFSET_WIN0H, gUnknown_2031F40->wirelessWinRight | (gUnknown_2031F40->wirelessWinLeft << 8));
-    SetGpuReg(REG_OFFSET_WIN0V, gUnknown_2031F40->wirelessWinBottom | (gUnknown_2031F40->wirelessWinTop << 8));
+    SetGpuReg(REG_OFFSET_WIN0H, sTradeAnim->wirelessWinRight | (sTradeAnim->wirelessWinLeft << 8));
+    SetGpuReg(REG_OFFSET_WIN0V, sTradeAnim->wirelessWinBottom | (sTradeAnim->wirelessWinTop << 8));
     data[0]++;
-    gUnknown_2031F40->wirelessWinLeft -= 5;
-    gUnknown_2031F40->wirelessWinRight += 5;
-    if (gUnknown_2031F40->wirelessWinLeft <= 0x4F)
+    sTradeAnim->wirelessWinLeft -= 5;
+    sTradeAnim->wirelessWinRight += 5;
+    if (sTradeAnim->wirelessWinLeft <= 0x4F)
         DestroyTask(taskId);
 }
 
@@ -5447,22 +5449,22 @@ static void Task_CloseCenterWhiteColumn(u8 taskId)
 
     if (data[0] == 0)
     {
-        gUnknown_2031F40->wirelessWinLeft = 0x50;
-        gUnknown_2031F40->wirelessWinRight = 0xA0;
+        sTradeAnim->wirelessWinLeft = 0x50;
+        sTradeAnim->wirelessWinRight = 0xA0;
         SetGpuReg(REG_OFFSET_WINOUT, 0x10);
         SetGpuReg(REG_OFFSET_WININ, 0x13);
     }
 
-    SetGpuReg(REG_OFFSET_WIN0H, gUnknown_2031F40->wirelessWinRight | (gUnknown_2031F40->wirelessWinLeft << 8));
-    SetGpuReg(REG_OFFSET_WIN0V, gUnknown_2031F40->wirelessWinBottom | (gUnknown_2031F40->wirelessWinTop << 8));
+    SetGpuReg(REG_OFFSET_WIN0H, sTradeAnim->wirelessWinRight | (sTradeAnim->wirelessWinLeft << 8));
+    SetGpuReg(REG_OFFSET_WIN0V, sTradeAnim->wirelessWinBottom | (sTradeAnim->wirelessWinTop << 8));
 
-    if (gUnknown_2031F40->wirelessWinLeft != 0x78)
+    if (sTradeAnim->wirelessWinLeft != 0x78)
     {
         data[0]++;
-        gUnknown_2031F40->wirelessWinLeft += 5;
-        gUnknown_2031F40->wirelessWinRight -= 5;
+        sTradeAnim->wirelessWinLeft += 5;
+        sTradeAnim->wirelessWinRight -= 5;
 
-        if (gUnknown_2031F40->wirelessWinLeft > 0x73)
+        if (sTradeAnim->wirelessWinLeft > 0x73)
             BlendPalettes(0x8, 0, RGB_WHITEALPHA);
     }
     else
@@ -5484,7 +5486,7 @@ static void CB2_SaveAndEndWirelessTrade(void)
     case 1:
         SetTradeLinkStandbyCallback(0);
         gMain.state = 2;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->timer = 0;
         break;
     case 2:
         if (_IsLinkTaskFinished())
@@ -5494,11 +5496,11 @@ static void CB2_SaveAndEndWirelessTrade(void)
             DrawTextOnTradeWindow(0, gStringVar4, 0);
             IncrementGameStat(GAME_STAT_POKEMON_TRADES);
             LinkFullSave_Init();
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
         }
         break;
     case 3:
-        if (++gUnknown_2031F40->timer == 5)
+        if (++sTradeAnim->timer == 5)
             gMain.state = 4;
         break;
     case 4:
@@ -5508,34 +5510,34 @@ static void CB2_SaveAndEndWirelessTrade(void)
         }
         else
         {
-            gUnknown_2031F40->timer = 0;
+            sTradeAnim->timer = 0;
             gMain.state = 3;
         }
         break;
     case 5:
         LinkFullSave_ReplaceLastSector();
         gMain.state = 6;
-        gUnknown_2031F40->timer = 0;
+        sTradeAnim->timer = 0;
         break;
     case 6:
-        if (++gUnknown_2031F40->timer > 10)
+        if (++sTradeAnim->timer > 10)
         {
             if (GetMultiplayerId() == 0)
-                gUnknown_2031F40->timer = Random() % 30;
+                sTradeAnim->timer = Random() % 30;
             else
-                gUnknown_2031F40->timer = 0;
+                sTradeAnim->timer = 0;
             gMain.state = 7;
         }
         break;
     case 7:
-        if (gUnknown_2031F40->timer == 0)
+        if (sTradeAnim->timer == 0)
         {
             SetTradeLinkStandbyCallback(1);
             gMain.state = 8;
         }
         else
         {
-            gUnknown_2031F40->timer--;
+            sTradeAnim->timer--;
         }
         break;
     case 8:
@@ -5546,7 +5548,7 @@ static void CB2_SaveAndEndWirelessTrade(void)
         }
         break;
     case 9:
-        if (++gUnknown_2031F40->timer > 60)
+        if (++sTradeAnim->timer > 60)
         {
             gMain.state++;
             SetTradeLinkStandbyCallback(2);

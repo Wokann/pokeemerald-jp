@@ -11,7 +11,6 @@
 #define STRINGS_QUESTION_MARKS __attribute__((section(".rodata.strings_question_marks"), aligned(1)))
 #define STRINGS_CONTEST_RESULTS __attribute__((section(".rodata.strings_contest_results"), aligned(1)))
 
-#define STRINGS_TRADE_MESSAGES __attribute__((section(".rodata.strings_trade_messages"), aligned(1)))
 
 #define STRINGS_EREADER_TEXT __attribute__((section(".rodata.strings_ereader_text"), aligned(1)))
 #define STRINGS_MINIGAME_TEXT __attribute__((section(".rodata.strings_minigame_text"), aligned(1)))
@@ -85,13 +84,9 @@ STRINGS_CONTEST_RESULTS const u8 gText_CommunicationStandby[] = _("つうしん�
 STRINGS_CONTEST_RESULTS const u8 gText_ColorDarkGray[] = _("{COLOR 0x02}");
 STRINGS_CONTEST_RESULTS const u8 gText_ColorDynamic6WhiteDynamic5[] = _("{COLOR_HIGHLIGHT_SHADOW 0x0F 0x01 0x0E}");
 
-STRINGS_TRADE_MESSAGES const u8 gText_XWillBeSentToY[] = _(
-    "{STR_VAR_1}に\n"
-    "{STR_VAR_2}を　おくります！");
-STRINGS_TRADE_MESSAGES const u8 gText_ByeByeVar1[] = _("ばいばい　{STR_VAR_2}！");
-STRINGS_TRADE_MESSAGES const u8 gText_XSentOverY[] = _(
-    "{STR_VAR_1}から\n"
-    "{STR_VAR_3}が　おくられてきた！");
+
+
+
 #define STRINGS_EVOLUTION_COMMUNICATION __attribute__((section(".rodata.strings_evolution_communication"), aligned(1)))
 
 STRINGS_EVOLUTION_COMMUNICATION const u8 gText_CommunicationStandby5[] = _("つうしんたいきちゅうです");
@@ -2603,8 +2598,7 @@ STRINGS_RECORD_MIXING const u8 gText_RecordMixingComplete[] = _(
 
 
 
-#define TRADE_DATA(name) __attribute__((section(".rodata.trade." #name), aligned(1)))
-const u8 gText_TakeGoodCareOfX[] TRADE_DATA(gText_TakeGoodCareOfX) = _("{STR_VAR_3}を　かわいがって　あげてね！");
+
 
 #define BB_DATA(name) __attribute__((section(".rodata.blender." #name), aligned(1)))
 const u8 gText_BlenderMaxSpeedRecord[] BB_DATA(gText_BlenderMaxSpeedRecord) = _("きのみブレンダー\nさいこうそくど　ランキング！");

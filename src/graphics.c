@@ -1972,18 +1972,17 @@ const u32 gWallClock_Gfx[] WALLCLOCK_GRAPHICS = INCGFX_U32("graphics/wallclock/c
 
 #undef WALLCLOCK_GRAPHICS
 
-#define TRADE_DATA(name) __attribute__((section(".rodata.trade." #name), aligned(1)))
-const u16 gTradeMenu_Pal[] TRADE_DATA(gTradeMenu_Pal) = INCGFX_U16("graphics/trade/menu.pal", ".gbapal");
-const u16 gTradeCursor_Pal[] TRADE_DATA(gTradeCursor_Pal) = INCGFX_U16("graphics/trade/cursor.pal", ".gbapal");
-const u8 gTradeMenu_Gfx[] TRADE_DATA(gTradeMenu_Gfx) = INCGFX_U8("graphics/trade/menu.png", ".4bpp");
-const u16 gTradeMenu_Tilemap[] TRADE_DATA(gTradeMenu_Tilemap) = INCBIN_U16("graphics/trade/menu.bin");
-const u16 gTradeMenuMonBox_Tilemap[] TRADE_DATA(gTradeMenuMonBox_Tilemap) = INCBIN_U16("graphics/trade/menu_mon_box.bin");
-const u8 gTradeCursor_Gfx[] TRADE_DATA(gTradeCursor_Gfx) = INCGFX_U8("graphics/trade/cursor.png", ".4bpp");
-const u16 gTradeUnused_Tilemap[] TRADE_DATA(gTradeUnused_Tilemap) = INCBIN_U16("graphics/trade/unused.bin");
-const u16 gTradeGba_Pal[] TRADE_DATA(gTradeGba_Pal) = INCGFX_U16("graphics/trade/gba.pal", ".gbapal");
-const u16 gTradeGba2_Pal[] TRADE_DATA(gTradeGba2_Pal) = INCGFX_U16("graphics/trade/gba_pal2.pal", ".gbapal");
-const u8 gTradeGba_Gfx[] TRADE_DATA(gTradeGba_Gfx) = INCGFX_U8("graphics/trade/gba.png", ".4bpp");
-static const u16 sEmptyPal[16] TRADE_DATA(sEmptyPal) = {0};
+
+
+
+
+
+
+
+
+
+
+
 
 #define BB_DATA(name) __attribute__((section(".rodata.blender." #name), aligned(1)))
 const u16 gBerryBlenderMiscPalette[] BB_DATA(gBerryBlenderMiscPalette) = INCGFX_U16("graphics/berry_blender/misc.pal", ".gbapal");
