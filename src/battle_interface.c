@@ -198,11 +198,8 @@ enum
     PAL_STATUS_BRN
 };
 
-#define BATTLE_INTERFACE_HEALTHBOX_DATA __attribute__((section(".rodata.battle_interface_healthbox")))
-#define BATTLE_INTERFACE_HEALTHBAR_DATA __attribute__((section(".rodata.battle_interface_healthbar")))
-#define BATTLE_INTERFACE_SUBSPRITES_DATA __attribute__((section(".rodata.battle_interface_subsprites"), aligned(1)))
 
-static const struct OamData sOamData_64x32 BATTLE_INTERFACE_HEALTHBOX_DATA =
+static const struct OamData sOamData_64x32 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -219,7 +216,7 @@ static const struct OamData sOamData_64x32 BATTLE_INTERFACE_HEALTHBOX_DATA =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] BATTLE_INTERFACE_HEALTHBOX_DATA =
+static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] =
 {
     {
         .tileTag = TAG_HEALTHBOX_PLAYER1_TILE,
@@ -241,7 +238,7 @@ static const struct SpriteTemplate sHealthboxPlayerSpriteTemplates[2] BATTLE_INT
     },
 };
 
-static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] BATTLE_INTERFACE_HEALTHBOX_DATA =
+static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] =
 {
     {
         .tileTag = TAG_HEALTHBOX_OPPONENT1_TILE,
@@ -263,7 +260,7 @@ static const struct SpriteTemplate sHealthboxOpponentSpriteTemplates[2] BATTLE_I
     },
 };
 
-static const struct SpriteTemplate sHealthboxSafariSpriteTemplate BATTLE_INTERFACE_HEALTHBOX_DATA =
+static const struct SpriteTemplate sHealthboxSafariSpriteTemplate =
 {
     .tileTag = TAG_HEALTHBOX_SAFARI_TILE,
     .paletteTag = TAG_HEALTHBOX_PAL,
@@ -274,7 +271,7 @@ static const struct SpriteTemplate sHealthboxSafariSpriteTemplate BATTLE_INTERFA
     .callback = SpriteCallbackDummy,
 };
 
-static const struct OamData sOamData_Healthbar BATTLE_INTERFACE_HEALTHBOX_DATA =
+static const struct OamData sOamData_Healthbar =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -291,7 +288,7 @@ static const struct OamData sOamData_Healthbar BATTLE_INTERFACE_HEALTHBOX_DATA =
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT] BATTLE_INTERFACE_HEALTHBAR_DATA =
+static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT] =
 {
     {
         .tileTag = TAG_HEALTHBAR_PLAYER1_TILE,
@@ -332,7 +329,7 @@ static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT]
 };
 
 // JP battle-interface subsprite/status-summary data at 0x082FCC18-0x082FCE0C.
-static const struct Subsprite sUnused_Subsprites_0[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sUnused_Subsprites_0[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 1},
     {.x = 48, .y = 0, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 32, .priority = 1},
@@ -341,7 +338,7 @@ static const struct Subsprite sUnused_Subsprites_0[] BATTLE_INTERFACE_SUBSPRITES
     {.x = 48, .y = 32, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 56, .priority = 1},
 };
 
-static const struct Subsprite sUnused_Subsprites_2[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sUnused_Subsprites_2[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 64, .priority = 1},
     {.x = 48, .y = 0, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 96, .priority = 1},
@@ -350,32 +347,32 @@ static const struct Subsprite sUnused_Subsprites_2[] BATTLE_INTERFACE_SUBSPRITES
     {.x = 48, .y = 32, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 120, .priority = 1},
 };
 
-static const struct Subsprite sUnused_Subsprites_1[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sUnused_Subsprites_1[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 1},
     {.x = 48, .y = 0, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 32, .priority = 1},
 };
 
-static const struct Subsprite sUnused_Subsprites_3[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sUnused_Subsprites_3[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0, .priority = 1},
     {.x = 48, .y = 0, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .tileOffset = 32, .priority = 1},
 };
 
-static const struct Subsprite sHealthBar_Subsprites_Player[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sHealthBar_Subsprites_Player[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 1},
     {.x = 16, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 1},
 };
 
-static const struct Subsprite sHealthBar_Subsprites_Opponent[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sHealthBar_Subsprites_Opponent[] =
 {
     {.x = -16, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 1},
     {.x = 16, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 1},
     {.x = -32, .y = 0, .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .tileOffset = 8, .priority = 1},
 };
 
-static const struct SubspriteTable sUnused_SubspriteTable[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SubspriteTable sUnused_SubspriteTable[] =
 {
     {ARRAY_COUNT(sUnused_Subsprites_0), sUnused_Subsprites_0},
     {ARRAY_COUNT(sUnused_Subsprites_1), sUnused_Subsprites_1},
@@ -383,13 +380,13 @@ static const struct SubspriteTable sUnused_SubspriteTable[] BATTLE_INTERFACE_SUB
     {ARRAY_COUNT(sUnused_Subsprites_3), sUnused_Subsprites_3},
 };
 
-static const struct SubspriteTable sHealthBar_SubspriteTables[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SubspriteTable sHealthBar_SubspriteTables[] =
 {
     [B_SIDE_PLAYER] = {ARRAY_COUNT(sHealthBar_Subsprites_Player), sHealthBar_Subsprites_Player},
     [B_SIDE_OPPONENT] = {ARRAY_COUNT(sHealthBar_Subsprites_Opponent), sHealthBar_Subsprites_Opponent},
 };
 
-static const struct Subsprite sStatusSummaryBar_Subsprites_Enter[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sStatusSummaryBar_Subsprites_Enter[] =
 {
     {.x = 32 * -3, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 1},
     {.x = 32 * -2, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 1},
@@ -397,7 +394,7 @@ static const struct Subsprite sStatusSummaryBar_Subsprites_Enter[] BATTLE_INTERF
     {.x = 0, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 12, .priority = 1},
 };
 
-static const struct Subsprite sStatusSummaryBar_Subsprites_Exit[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct Subsprite sStatusSummaryBar_Subsprites_Exit[] =
 {
     {.x = 32 * -3, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 1},
     {.x = 32 * -2, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 1},
@@ -407,39 +404,39 @@ static const struct Subsprite sStatusSummaryBar_Subsprites_Exit[] BATTLE_INTERFA
     {.x = 32 * 2, .y = 0, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 12, .priority = 1},
 };
 
-static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Enter[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Enter[] =
 {
     {ARRAY_COUNT(sStatusSummaryBar_Subsprites_Enter), sStatusSummaryBar_Subsprites_Enter},
 };
 
-static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Exit[] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Exit[] =
 {
     {ARRAY_COUNT(sStatusSummaryBar_Subsprites_Exit), sStatusSummaryBar_Subsprites_Exit},
 };
 
-static const u8 sUnusedStatusSummary[] BATTLE_INTERFACE_SUBSPRITES_DATA = INCGFX_U8("graphics/battle_interface/unused_status_summary.png", ".4bpp");
+static const u8 sUnusedStatusSummary[] = INCGFX_U8("graphics/battle_interface/unused_status_summary.png", ".4bpp");
 
-static const struct CompressedSpriteSheet sStatusSummaryBarSpriteSheet BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct CompressedSpriteSheet sStatusSummaryBarSpriteSheet =
 {
     gBattleInterface_BallStatusBarGfx, 0x200, TAG_STATUS_SUMMARY_BAR_TILE,
 };
 
-static const struct SpritePalette sStatusSummaryBarSpritePal BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SpritePalette sStatusSummaryBarSpritePal =
 {
     gBattleInterface_BallStatusBarPal, TAG_STATUS_SUMMARY_BAR_PAL,
 };
 
-static const struct SpritePalette sStatusSummaryBallsSpritePal BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SpritePalette sStatusSummaryBallsSpritePal =
 {
     gBattleInterface_BallDisplayPal, TAG_STATUS_SUMMARY_BALLS_PAL,
 };
 
-static const struct SpriteSheet sStatusSummaryBallsSpriteSheet BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SpriteSheet sStatusSummaryBallsSpriteSheet =
 {
     &gHealthboxElementsGfxTable[HEALTHBOX_GFX_STATUS_BALL], 0x80, TAG_STATUS_SUMMARY_BALLS_TILE,
 };
 
-static const struct OamData sOamData_Unused64x32 BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct OamData sOamData_Unused64x32 =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -456,7 +453,7 @@ static const struct OamData sOamData_Unused64x32 BATTLE_INTERFACE_SUBSPRITES_DAT
     .affineParam = 0,
 };
 
-static const struct OamData sOamData_StatusSummaryBalls BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct OamData sOamData_StatusSummaryBalls =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -473,7 +470,7 @@ static const struct OamData sOamData_StatusSummaryBalls BATTLE_INTERFACE_SUBSPRI
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sStatusSummaryBarSpriteTemplates[2] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SpriteTemplate sStatusSummaryBarSpriteTemplates[2] =
 {
     {
         .tileTag = TAG_STATUS_SUMMARY_BAR_TILE,
@@ -495,7 +492,7 @@ static const struct SpriteTemplate sStatusSummaryBarSpriteTemplates[2] BATTLE_IN
     },
 };
 
-static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] BATTLE_INTERFACE_SUBSPRITES_DATA =
+static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] =
 {
     {
         .tileTag = TAG_STATUS_SUMMARY_BALLS_TILE,
@@ -517,49 +514,62 @@ static const struct SpriteTemplate sStatusSummaryBallsSpriteTemplates[2] BATTLE_
     },
 };
 
-struct StatusSummaryTextData
+// Fixed-size JP text templates intentionally have no EOS; remaining bytes are spaces.
+static const u8 sLvTextTemplate[0x1E] = __("{COLOR WHITE}{HIGHLIGHT DARK_GRAY}");
+static const u8 sEmptyWhiteText_GrayHighlight[0x14] = __("{COLOR WHITE}{HIGHLIGHT DARK_GRAY}");
+static const u8 sEmptyWhiteText_TransparentHighlight[0x14] = __("{COLOR WHITE}{HIGHLIGHT TRANSPARENT}");
+static const u16 sStatusIconColors[5] =
 {
-    u8 lv[0x1E];
-    u8 emptyWhiteGray[0x14];
-    u8 emptyWhiteTransparent[0x14];
-    u16 statusIconColors[5];
+    [PAL_STATUS_PSN] = RGB(24, 12, 24),
+    [PAL_STATUS_PAR] = RGB(23, 23, 3),
+    [PAL_STATUS_SLP] = RGB(20, 20, 17),
+    [PAL_STATUS_FRZ] = RGB(17, 22, 28),
+    [PAL_STATUS_BRN] = RGB(28, 14, 10),
 };
 
-// This target aligns each C symbol to four bytes, while the JP text fields do
-// not. Keep them in one object to preserve their byte-exact original offsets.
-const struct StatusSummaryTextData gStatusSummaryTextData BATTLE_INTERFACE_SUBSPRITES_DATA =
-{
-    {
-        0xFC, 0x01, 0x01, 0xFC, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    },
-    {
-        0xFC, 0x01, 0x01, 0xFC, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-    },
-    {
-        0xFC, 0x01, 0x01, 0xFC, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-    },
-    {
-        [PAL_STATUS_PSN] = RGB(24, 12, 24),
-        [PAL_STATUS_PAR] = RGB(23, 23, 3),
-        [PAL_STATUS_SLP] = RGB(20, 20, 17),
-        [PAL_STATUS_FRZ] = RGB(17, 22, 28),
-        [PAL_STATUS_BRN] = RGB(28, 14, 10),
-    },
-};
 
-// Keep a separate compiler view of this packed field for the JP halfword load.
-extern const u16 sStatusIconColors[5] __asm__("gStatusSummaryTextData + 0x46");
-#define sLvTextTemplate gStatusSummaryTextData.lv
-#define sEmptyWhiteText_GrayHighlight gStatusSummaryTextData.emptyWhiteGray
-#define sEmptyWhiteText_TransparentHighlight gStatusSummaryTextData.emptyWhiteTransparent
+// Because the healthbox is too large to fit into one sprite, it is divided into two sprites.
+// healthboxLeft  or healthboxMain  is the left part that is used as the 'main' sprite.
+// healthboxRight or healthboxOther is the right part of the healthbox.
+// There's also the third sprite under name of healthbarSprite that refers to the healthbar visible on the healtbox.
+
+// data fields for healthboxMain
+// oam.affineParam holds healthboxRight spriteId
+
+// data fields for healthboxRight
+
+// data fields for healthbar
+
+
+// Syncs the position of healthbar accordingly with the healthbox.
+
+
+// Prints mon's nature, catch and flee rate. Probably used to test pokeblock-related features.
+
+
+// Slide the party summary tray back offscreen
+
+
+// These two functions seem as if they were made for testing the health bar.
+
+
+// JP 0x08073AE4: the C reconstruction reaches the original ABI, but agbcc emits a
+// 0x294 control/literal layout instead of the ROM-required 0x29c layout.
+
+
+// JP byte-exact safari-ball text rendering on healthboxes (naked asm:
+// JP uses RenderTextFont9 and GetHealthboxElementGfxPtr, unlike US).
+
+
+// JP 0x08074320: agbcc cannot retain the ROM's r8/r5 loop allocation and
+// OBJ_VRAM0 base sequence (the closest tested C layout was 0xcc, not 0xd0).
+
 
 static s32 DummiedOutFunction(s16 unused1, s16 unused2, s32 unused3)
 {
     return 9;
 }
+
 
 static void Debug_DrawNumber(s16 number, u16 *dest, bool8 unk)
 {
@@ -630,6 +640,7 @@ static void Debug_DrawNumber(s16 number, u16 *dest, bool8 unk)
     }
 }
 
+
 static void UNUSED Debug_DrawNumberPair(s16 number1, s16 number2, u16 *dest)
 {
     dest[4] = 0x1E;
@@ -637,188 +648,11 @@ static void UNUSED Debug_DrawNumberPair(s16 number1, s16 number2, u16 *dest)
     Debug_DrawNumber(number1, dest + 5, TRUE);
 }
 
-// Because the healthbox is too large to fit into one sprite, it is divided into two sprites.
-// healthboxLeft  or healthboxMain  is the left part that is used as the 'main' sprite.
-// healthboxRight or healthboxOther is the right part of the healthbox.
-// There's also the third sprite under name of healthbarSprite that refers to the healthbar visible on the healtbox.
-
-// data fields for healthboxMain
-// oam.affineParam holds healthboxRight spriteId
 #define hMain_HealthBarSpriteId     data[5]
 #define hMain_Battler               data[6]
-#define hMain_Data7                 data[7]
-
-// data fields for healthboxRight
 #define hOther_HealthBoxSpriteId    data[5]
-
-// data fields for healthbar
 #define hBar_HealthBoxSpriteId      data[5]
 #define hBar_Data6                  data[6]
-
-static void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
-{
-    u8 battler, healthBarSpriteId;
-
-    if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL)
-        return;
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-        return;
-
-    battler = gSprites[healthboxSpriteId].hMain_Battler;
-    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
-        return;
-    if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES)), FLAG_GET_CAUGHT))
-        return;
-
-    healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
-
-    if (noStatus)
-        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_STATUS_BALL_CAUGHT), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
-    else
-        CpuFill32(0, (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
-}
-
-static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
-{
-    u8 ret = statusElementId;
-
-    switch (statusElementId)
-    {
-    case HEALTHBOX_GFX_STATUS_PSN_BATTLER0:
-        if (battler == 0)
-            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER0;
-        else if (battler == 1)
-            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER1;
-        else if (battler == 2)
-            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER2;
-        else
-            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER3;
-        break;
-    case HEALTHBOX_GFX_STATUS_PRZ_BATTLER0:
-        if (battler == 0)
-            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER0;
-        else if (battler == 1)
-            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER1;
-        else if (battler == 2)
-            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER2;
-        else
-            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER3;
-        break;
-    case HEALTHBOX_GFX_STATUS_SLP_BATTLER0:
-        if (battler == 0)
-            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER0;
-        else if (battler == 1)
-            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER1;
-        else if (battler == 2)
-            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER2;
-        else
-            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER3;
-        break;
-    case HEALTHBOX_GFX_STATUS_FRZ_BATTLER0:
-        if (battler == 0)
-            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER0;
-        else if (battler == 1)
-            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER1;
-        else if (battler == 2)
-            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER2;
-        else
-            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER3;
-        break;
-    case HEALTHBOX_GFX_STATUS_BRN_BATTLER0:
-        if (battler == 0)
-            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER0;
-        else if (battler == 1)
-            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER1;
-        else if (battler == 2)
-            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER2;
-        else
-            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER3;
-        break;
-    }
-
-    return ret;
-}
-
-static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
-{
-    s32 i;
-    u8 battler, healthBarSpriteId;
-    u32 status, pltAdder;
-    const u8 *statusGfxPtr;
-    s16 tileNumAdder;
-    u8 statusPalId;
-
-    battler = gSprites[healthboxSpriteId].hMain_Battler;
-    healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
-    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
-    {
-        status = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_STATUS);
-        if (!IsDoubleBattle())
-            tileNumAdder = 0x1A;
-        else
-            tileNumAdder = 0x12;
-    }
-    else
-    {
-        status = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_STATUS);
-        tileNumAdder = 0x11;
-    }
-
-    if (status & STATUS1_SLEEP)
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_SLP_BATTLER0, battler));
-        statusPalId = PAL_STATUS_SLP;
-    }
-    else if (status & STATUS1_PSN_ANY)
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_PSN_BATTLER0, battler));
-        statusPalId = PAL_STATUS_PSN;
-    }
-    else if (status & STATUS1_BURN)
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_BRN_BATTLER0, battler));
-        statusPalId = PAL_STATUS_BRN;
-    }
-    else if (status & STATUS1_FREEZE)
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_FRZ_BATTLER0, battler));
-        statusPalId = PAL_STATUS_FRZ;
-    }
-    else if (status & STATUS1_PARALYSIS)
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_PRZ_BATTLER0, battler));
-        statusPalId = PAL_STATUS_PAR;
-    }
-    else
-    {
-        statusGfxPtr = GetHealthboxElementGfxPtr(HEALTHBOX_GFX_39);
-
-        for (i = 0; i < 3; i++)
-            CpuCopy32(statusGfxPtr, (void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder + i) * TILE_SIZE_4BPP), 32);
-
-        if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_1), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 64);
-
-        TryAddPokeballIconToHealthbox(healthboxSpriteId, TRUE);
-        return;
-    }
-
-    pltAdder = PLTT_ID(gSprites[healthboxSpriteId].oam.paletteNum);
-    pltAdder += battler + 12;
-
-    FillPalette(sStatusIconColors[statusPalId], OBJ_PLTT_OFFSET + pltAdder, PLTT_SIZEOF(1));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_OFFSET + pltAdder], (u16 *)OBJ_PLTT + pltAdder, PLTT_SIZEOF(1));
-    CpuCopy32(statusGfxPtr, (void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder) * TILE_SIZE_4BPP), 96);
-    if (IsDoubleBattle() == TRUE || GetBattlerSide(battler) == B_SIDE_OPPONENT)
-    {
-        if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
-        {
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_0), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 32);
-            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_65), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 1) * TILE_SIZE_4BPP), 32);
-        }
-    }
-    TryAddPokeballIconToHealthbox(healthboxSpriteId, FALSE);
-}
 
 u8 CreateBattlerHealthboxSprites(u8 battler)
 {
@@ -904,6 +738,11 @@ u8 CreateBattlerHealthboxSprites(u8 battler)
     return healthboxLeftSpriteId;
 }
 
+#undef hMain_HealthBarSpriteId
+#undef hMain_Battler
+#undef hBar_HealthBoxSpriteId
+#undef hBar_Data6
+
 u8 CreateSafariPlayerHealthboxSprites(void)
 {
     u8 healthboxLeftSpriteId, healthboxRightSpriteId;
@@ -924,12 +763,16 @@ u8 CreateSafariPlayerHealthboxSprites(void)
     return healthboxLeftSpriteId;
 }
 
+#undef hOther_HealthBoxSpriteId
+
 const u8 *GetHealthboxElementGfxPtr(u8 elementId)
 {
     return gHealthboxElementsGfxTable[elementId];
 }
 
-// Syncs the position of healthbar accordingly with the healthbox.
+#define hBar_HealthBoxSpriteId      data[5]
+#define hBar_Data6                  data[6]
+
 static void SpriteCB_HealthBar(struct Sprite *sprite)
 {
     u8 healthboxSpriteId = sprite->hBar_HealthBoxSpriteId;
@@ -955,6 +798,10 @@ static void SpriteCB_HealthBar(struct Sprite *sprite)
     sprite->y2 = gSprites[healthboxSpriteId].y2;
 }
 
+#undef hBar_HealthBoxSpriteId
+#undef hBar_Data6
+#define hOther_HealthBoxSpriteId    data[5]
+
 static void SpriteCB_HealthBoxOther(struct Sprite *sprite)
 {
     u8 healthboxMainSpriteId = sprite->hOther_HealthBoxSpriteId;
@@ -966,6 +813,8 @@ static void SpriteCB_HealthBoxOther(struct Sprite *sprite)
     sprite->y2 = gSprites[healthboxMainSpriteId].y2;
 }
 
+#undef hOther_HealthBoxSpriteId
+
 void SetBattleBarStruct(u8 battler, u8 healthboxSpriteId, s32 maxVal, s32 oldVal, s32 receivedValue)
 {
     gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId = healthboxSpriteId;
@@ -975,12 +824,15 @@ void SetBattleBarStruct(u8 battler, u8 healthboxSpriteId, s32 maxVal, s32 oldVal
     gBattleSpritesDataPtr->battleBars[battler].currValue = -32768;
 }
 
+#define hMain_HealthBarSpriteId     data[5]
+
 void SetHealthboxSpriteInvisible(u8 healthboxSpriteId)
 {
     gSprites[healthboxSpriteId].invisible = TRUE;
     gSprites[gSprites[healthboxSpriteId].hMain_HealthBarSpriteId].invisible = TRUE;
     gSprites[gSprites[healthboxSpriteId].oam.affineParam].invisible = TRUE;
 }
+
 
 void SetHealthboxSpriteVisible(u8 healthboxSpriteId)
 {
@@ -989,11 +841,15 @@ void SetHealthboxSpriteVisible(u8 healthboxSpriteId)
     gSprites[gSprites[healthboxSpriteId].oam.affineParam].invisible = FALSE;
 }
 
+#undef hMain_HealthBarSpriteId
+
 static void UpdateSpritePos(u8 spriteId, s16 x, s16 y)
 {
     gSprites[spriteId].x = x;
     gSprites[spriteId].y = y;
 }
+
+#define hMain_HealthBarSpriteId     data[5]
 
 void DestoryHealthboxSprite(u8 healthboxSpriteId)
 {
@@ -1002,10 +858,14 @@ void DestoryHealthboxSprite(u8 healthboxSpriteId)
     DestroySprite(&gSprites[healthboxSpriteId]);
 }
 
+#undef hMain_HealthBarSpriteId
+
 void DummyBattleInterfaceFunc(u8 healthboxSpriteId, bool8 isDoubleBattleBattlerOnly)
 {
 
 }
+
+#define hMain_HealthBarSpriteId     data[5]
 
 void UpdateOamPriorityInAllHealthboxes(u8 priority)
 {
@@ -1022,6 +882,8 @@ void UpdateOamPriorityInAllHealthboxes(u8 priority)
         gSprites[healthbarSpriteId].oam.priority = priority;
     }
 }
+
+#undef hMain_HealthBarSpriteId
 
 void InitBattlerHealthboxCoords(u8 battler)
 {
@@ -1055,6 +917,8 @@ void InitBattlerHealthboxCoords(u8 battler)
 
     UpdateSpritePos(gHealthboxSpriteIds[battler], x, y);
 }
+
+#define hMain_Battler               data[6]
 
 static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
 {
@@ -1106,6 +970,7 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
     }
 }
 
+
 void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
 {
     u8 text[20];
@@ -1147,6 +1012,7 @@ void UpdateHpTextInHealthbox(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
         }
     }
 }
+
 
 static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8 maxOrCurrent)
 {
@@ -1207,7 +1073,8 @@ static void UpdateHpTextInHealthboxInDoubles(u8 healthboxSpriteId, s16 value, u8
     }
 }
 
-// Prints mon's nature, catch and flee rate. Probably used to test pokeblock-related features.
+#define hMain_HealthBarSpriteId     data[5]
+
 static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
 {
     u8 text[20];
@@ -1271,6 +1138,9 @@ static void PrintSafariMonInfo(u8 healthboxSpriteId, struct Pokemon *mon)
         }
     }
 }
+
+#undef hMain_Battler
+#define hMain_Data7                 data[7]
 
 void SwapHpBarsWithHpText(void)
 {
@@ -1340,11 +1210,12 @@ void SwapHpBarsWithHpText(void)
     }
 }
 
+#undef hMain_HealthBarSpriteId
+#undef hMain_Data7
 #define tBattler                data[0]
 #define tSummaryBarSpriteId     data[1]
 #define tBallIconSpriteId(n)    data[3 + n]
 #define tIsBattleStart          data[10]
-#define tBlend                  data[15]
 
 u8 CreatePartyStatusSummarySprites(u8 battler, struct HpAndStatus *partyInfo, bool8 skipPlayer, bool8 isBattleStart)
 {
@@ -1566,7 +1437,8 @@ u8 CreatePartyStatusSummarySprites(u8 battler, struct HpAndStatus *partyInfo, bo
     return taskId;
 }
 
-// Slide the party summary tray back offscreen
+#define tBlend                  data[15]
+
 void Task_HidePartyStatusSummary(u8 taskId)
 {
     u8 ballIconSpriteIds[PARTY_SIZE];
@@ -1623,6 +1495,11 @@ void Task_HidePartyStatusSummary(u8 taskId)
     }
 }
 
+#undef tBattler
+#undef tSummaryBarSpriteId
+#undef tBallIconSpriteId
+#undef tIsBattleStart
+
 static void Task_HidePartyStatusSummary_BattleStart_1(u8 taskId)
 {
     if ((gTasks[taskId].data[11]++ % 2) == 0)
@@ -1635,6 +1512,10 @@ static void Task_HidePartyStatusSummary_BattleStart_1(u8 taskId)
     if (gTasks[taskId].tBlend == 0)
         gTasks[taskId].func = Task_HidePartyStatusSummary_BattleStart_2;
 }
+
+#define tBattler                data[0]
+#define tSummaryBarSpriteId     data[1]
+#define tBallIconSpriteId(n)    data[3 + n]
 
 static void Task_HidePartyStatusSummary_BattleStart_2(u8 taskId)
 {
@@ -1675,6 +1556,7 @@ static void Task_HidePartyStatusSummary_BattleStart_2(u8 taskId)
     }
 }
 
+
 static void Task_HidePartyStatusSummary_DuringBattle(u8 taskId)
 {
     u8 ballIconSpriteIds[PARTY_SIZE];
@@ -1707,17 +1589,17 @@ static void Task_HidePartyStatusSummary_DuringBattle(u8 taskId)
     }
 }
 
+#undef tBlend
 #undef tBattler
 #undef tSummaryBarSpriteId
 #undef tBallIconSpriteId
-#undef tIsBattleStart
-#undef tBlend
 
 static void SpriteCB_StatusSummaryBar_Enter(struct Sprite *sprite)
 {
     if (sprite->x2 != 0)
         sprite->x2 += sprite->data[0];
 }
+
 
 static void SpriteCB_StatusSummaryBar_Exit(struct Sprite *sprite)
 {
@@ -1728,6 +1610,7 @@ static void SpriteCB_StatusSummaryBar_Exit(struct Sprite *sprite)
         sprite->x2 -= sprite->data[1] >> 4;
     sprite->data[1] &= 0xF;
 }
+
 
 static void SpriteCB_StatusSummaryBalls_Enter(struct Sprite *sprite)
 {
@@ -1774,6 +1657,7 @@ static void SpriteCB_StatusSummaryBalls_Enter(struct Sprite *sprite)
     }
 }
 
+
 static void SpriteCB_StatusSummaryBalls_Exit(struct Sprite *sprite)
 {
     u8 var1;
@@ -1800,6 +1684,7 @@ static void SpriteCB_StatusSummaryBalls_Exit(struct Sprite *sprite)
     }
 }
 
+
 static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
 {
     u8 barSpriteId = sprite->data[0];
@@ -1808,396 +1693,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     sprite->y2 = gSprites[barSpriteId].y2;
 }
 
-void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elementId)
-{
-    s32 maxHp, currHp;
-    u8 battler = gSprites[healthboxSpriteId].hMain_Battler;
 
-    if (elementId == HEALTHBOX_ALL && !IsDoubleBattle())
-        GetBattlerSide(battler); // Pointless function call.
-
-    if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
-    {
-        u8 isDoubles;
-
-        if (elementId == HEALTHBOX_LEVEL || elementId == HEALTHBOX_ALL)
-            UpdateLvlInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_LEVEL));
-        if (elementId == HEALTHBOX_CURRENT_HP || elementId == HEALTHBOX_ALL)
-            UpdateHpTextInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_HP), HP_CURRENT);
-        if (elementId == HEALTHBOX_MAX_HP || elementId == HEALTHBOX_ALL)
-            UpdateHpTextInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_MAX_HP), HP_MAX);
-        if (elementId == HEALTHBOX_HEALTH_BAR || elementId == HEALTHBOX_ALL)
-        {
-            LoadBattleBarGfx(0);
-            maxHp = GetMonData(mon, MON_DATA_MAX_HP);
-            currHp = GetMonData(mon, MON_DATA_HP);
-            SetBattleBarStruct(battler, healthboxSpriteId, maxHp, currHp, 0);
-            MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
-        }
-        isDoubles = IsDoubleBattle();
-        if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL))
-        {
-            u16 species;
-            u32 exp, currLevelExp;
-            s32 currExpBarValue, maxExpBarValue;
-            u8 level;
-
-            LoadBattleBarGfx(3);
-            species = GetMonData(mon, MON_DATA_SPECIES);
-            level = GetMonData(mon, MON_DATA_LEVEL);
-            exp = GetMonData(mon, MON_DATA_EXP);
-            currLevelExp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
-            currExpBarValue = exp - currLevelExp;
-            maxExpBarValue = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - currLevelExp;
-            SetBattleBarStruct(battler, healthboxSpriteId, maxExpBarValue, currExpBarValue, isDoubles);
-            MoveBattleBar(battler, healthboxSpriteId, EXP_BAR, 0);
-        }
-        if (elementId == HEALTHBOX_NICK || elementId == HEALTHBOX_ALL)
-            UpdateNickInHealthbox(healthboxSpriteId, mon);
-        if (elementId == HEALTHBOX_STATUS_ICON || elementId == HEALTHBOX_ALL)
-            UpdateStatusIconInHealthbox(healthboxSpriteId);
-        if (elementId == HEALTHBOX_SAFARI_ALL_TEXT)
-            AddTextPrinterAndCreateWindowOnHealthbox(healthboxSpriteId);
-        if (elementId == HEALTHBOX_SAFARI_ALL_TEXT || elementId == HEALTHBOX_SAFARI_BALLS_TEXT)
-            UpdateLeftNoOfBallsTextOnHealthbox(healthboxSpriteId);
-    }
-    else
-    {
-        if (elementId == HEALTHBOX_LEVEL || elementId == HEALTHBOX_ALL)
-            UpdateLvlInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_LEVEL));
-        if (elementId == HEALTHBOX_HEALTH_BAR || elementId == HEALTHBOX_ALL)
-        {
-            LoadBattleBarGfx(0);
-            maxHp = GetMonData(mon, MON_DATA_MAX_HP);
-            currHp = GetMonData(mon, MON_DATA_HP);
-            SetBattleBarStruct(battler, healthboxSpriteId, maxHp, currHp, 0);
-            MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
-        }
-        if (elementId == HEALTHBOX_NICK || elementId == HEALTHBOX_ALL)
-            UpdateNickInHealthbox(healthboxSpriteId, mon);
-        if (elementId == HEALTHBOX_STATUS_ICON || elementId == HEALTHBOX_ALL)
-            UpdateStatusIconInHealthbox(healthboxSpriteId);
-    }
-}
-
-#define B_EXPBAR_PIXELS 64
-#define B_HEALTHBAR_PIXELS 48
-
-s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
-{
-    s32 currentBarValue;
-
-    if (whichBar == HEALTH_BAR) // health bar
-    {
-        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    B_HEALTHBAR_PIXELS / 8, 1);
-    }
-    else // exp bar
-    {
-        u16 expFraction = GetScaledExpFraction(gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    gBattleSpritesDataPtr->battleBars[battler].maxValue, 8);
-        if (expFraction == 0)
-            expFraction = 1;
-        expFraction = abs(gBattleSpritesDataPtr->battleBars[battler].receivedValue / expFraction);
-
-        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    B_EXPBAR_PIXELS / 8, expFraction);
-    }
-
-    if (whichBar == EXP_BAR || (whichBar == HEALTH_BAR && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars))
-        MoveBattleBarGraphically(battler, whichBar);
-
-    if (currentBarValue == -1)
-        gBattleSpritesDataPtr->battleBars[battler].currValue = 0;
-
-    return currentBarValue;
-}
-
-static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
-{
-    u8 array[8];
-    u8 filledPixelsCount, level;
-    u8 barElementId;
-    u8 i;
-
-    switch (whichBar)
-    {
-    case HEALTH_BAR:
-        filledPixelsCount = CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                            gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                            gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                            &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                            array, B_HEALTHBAR_PIXELS / 8);
-
-        if (filledPixelsCount > (B_HEALTHBAR_PIXELS * 50 / 100)) // more than 50 % hp
-            barElementId = HEALTHBOX_GFX_HP_BAR_GREEN;
-        else if (filledPixelsCount > (B_HEALTHBAR_PIXELS * 20 / 100)) // more than 20% hp
-            barElementId = HEALTHBOX_GFX_HP_BAR_YELLOW;
-        else
-            barElementId = HEALTHBOX_GFX_HP_BAR_RED; // 20 % or less
-
-        for (i = 0; i < 6; i++)
-        {
-            u8 healthbarSpriteId = gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId;
-            if (i < 2)
-                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
-            else
-                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
-        }
-        break;
-    case EXP_BAR:
-        CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    array, B_EXPBAR_PIXELS / 8);
-        level = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_LEVEL);
-        if (level == MAX_LEVEL)
-        {
-            for (i = 0; i < 8; i++)
-                array[i] = 0;
-        }
-        for (i = 0; i < 8; i++)
-        {
-            if (i < 4)
-                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + (gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum + 0x24 + i) * TILE_SIZE_4BPP), 32);
-            else
-                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + 0xB80 + (i + gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
-        }
-        break;
-    }
-}
-
-static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 scale, u16 toAdd)
-{
-    s32 ret, newValue;
-    scale *= 8;
-
-    if (*currValue == -32768) // first function call
-    {
-        if (maxValue < scale)
-            *currValue = Q_24_8(oldValue);
-        else
-            *currValue = oldValue;
-    }
-
-    newValue = oldValue - receivedValue;
-    if (newValue < 0)
-        newValue = 0;
-    else if (newValue > maxValue)
-        newValue = maxValue;
-
-    if (maxValue < scale)
-    {
-        if (newValue == Q_24_8_TO_INT(*currValue) && (*currValue & 0xFF) == 0)
-            return -1;
-    }
-    else
-    {
-        if (newValue == *currValue) // we're done, the bar's value has been updated
-            return -1;
-    }
-
-    if (maxValue < scale) // handle cases of max var having less pixels than the whole bar
-    {
-        s32 toAdd = Q_24_8(maxValue) / scale;
-
-        if (receivedValue < 0) // fill bar right
-        {
-            *currValue += toAdd;
-            ret = Q_24_8_TO_INT(*currValue);
-            if (ret >= newValue)
-            {
-                *currValue = Q_24_8(newValue);
-                ret = newValue;
-            }
-        }
-        else // move bar left
-        {
-            *currValue -= toAdd;
-            ret = Q_24_8_TO_INT(*currValue);
-            // try round up
-            if ((*currValue & 0xFF) > 0)
-                ret++;
-            if (ret <= newValue)
-            {
-                *currValue = Q_24_8(newValue);
-                ret = newValue;
-            }
-        }
-    }
-    else
-    {
-        if (receivedValue < 0) // fill bar right
-        {
-            *currValue += toAdd;
-            if (*currValue > newValue)
-                *currValue = newValue;
-            ret = *currValue;
-        }
-        else // move bar left
-        {
-            *currValue -= toAdd;
-            if (*currValue < newValue)
-                *currValue = newValue;
-            ret = *currValue;
-        }
-    }
-
-    return ret;
-}
-
-static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 *pixelsArray, u8 scale)
-{
-    u8 pixels, filledPixels, totalPixels;
-    u8 i;
-
-    s32 newValue = oldValue - receivedValue;
-    if (newValue < 0)
-        newValue = 0;
-    else if (newValue > maxValue)
-        newValue = maxValue;
-
-    totalPixels = scale * 8;
-
-    for (i = 0; i < scale; i++)
-        pixelsArray[i] = 0;
-
-    if (maxValue < totalPixels)
-        pixels = (*currValue * totalPixels / maxValue) >> 8;
-    else
-        pixels = *currValue * totalPixels / maxValue;
-
-    filledPixels = pixels;
-
-    if (filledPixels == 0 && newValue > 0)
-    {
-        pixelsArray[0] = 1;
-        filledPixels = 1;
-    }
-    else
-    {
-        for (i = 0; i < scale; i++)
-        {
-            if (pixels >= 8)
-            {
-                pixelsArray[i] = 8;
-            }
-            else
-            {
-                pixelsArray[i] = pixels;
-                break;
-            }
-            pixels -= 8;
-        }
-    }
-
-    return filledPixels;
-}
-
-// These two functions seem as if they were made for testing the health bar.
-static s16 UNUSED Debug_TestHealthBar(struct TestingBar *barInfo, s32 *currValue, u16 *dest, s32 unused)
-{
-    s16 ret, var;
-
-    ret = CalcNewBarValue(barInfo->maxValue,
-                    barInfo->oldValue,
-                    barInfo->receivedValue,
-                    currValue, B_HEALTHBAR_PIXELS / 8, 1);
-    Debug_TestHealthBar_Helper(barInfo, currValue, dest);
-
-    if (barInfo->maxValue < B_HEALTHBAR_PIXELS)
-        var = *currValue >> 8;
-    else
-        var = *currValue;
-
-    DummiedOutFunction(barInfo->maxValue, var, unused);
-
-    return ret;
-}
-
-static void Debug_TestHealthBar_Helper(struct TestingBar *barInfo, s32 *currValue, u16 *dest)
-{
-    u8 pixels[6];
-    u16 src[6];
-    u8 i;
-
-    CalcBarFilledPixels(barInfo->maxValue, barInfo->oldValue,
-                barInfo->receivedValue, currValue, pixels, B_HEALTHBAR_PIXELS / 8);
-
-    for (i = 0; i < 6; i++)
-        src[i] = (barInfo->unkC_0 << 12) | (barInfo->unk10 + pixels[i]);
-
-    CpuCopy16(src, dest, sizeof(src));
-}
-
-static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8 scale)
-{
-    s32 newVal, result;
-    s8 oldToMax, newToMax;
-
-    scale *= 8;
-    newVal = oldValue - receivedValue;
-
-    if (newVal < 0)
-        newVal = 0;
-    else if (newVal > maxValue)
-        newVal = maxValue;
-
-    oldToMax = oldValue * scale / maxValue;
-    newToMax = newVal * scale / maxValue;
-    result = oldToMax - newToMax;
-
-    return abs(result);
-}
-
-u8 GetScaledHPFraction(s16 hp, s16 maxhp, u8 scale)
-{
-    u8 result = hp * scale / maxhp;
-
-    if (result == 0 && hp > 0)
-        return 1;
-
-    return result;
-}
-
-u8 GetHPBarLevel(s16 hp, s16 maxhp)
-{
-    u8 result;
-
-    if (hp == maxhp)
-    {
-        result = HP_BAR_FULL;
-    }
-    else
-    {
-        u8 fraction = GetScaledHPFraction(hp, maxhp, B_HEALTHBAR_PIXELS);
-        if (fraction > (B_HEALTHBAR_PIXELS * 50 / 100)) // more than 50 % hp
-            result = HP_BAR_GREEN;
-        else if (fraction > (B_HEALTHBAR_PIXELS * 20 / 100)) // more than 20% hp
-            result = HP_BAR_YELLOW;
-        else if (fraction > 0)
-            result = HP_BAR_RED;
-        else
-            result = HP_BAR_EMPTY;
-    }
-
-    return result;
-}
-
-// JP 0x08073AE4: the C reconstruction reaches the original ABI, but agbcc emits a
-// 0x294 control/literal layout instead of the ROM-required 0x29c layout.
 #ifndef NONMATCHING
 __attribute__((naked)) void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 {
@@ -2582,8 +2078,179 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 }
 #endif
 
-// JP byte-exact safari-ball text rendering on healthboxes (naked asm:
-// JP uses RenderTextFont9 and GetHealthboxElementGfxPtr, unlike US).
+#define hMain_HealthBarSpriteId     data[5]
+#define hMain_Battler               data[6]
+
+static void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
+{
+    u8 battler, healthBarSpriteId;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL)
+        return;
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        return;
+
+    battler = gSprites[healthboxSpriteId].hMain_Battler;
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        return;
+    if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES)), FLAG_GET_CAUGHT))
+        return;
+
+    healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
+
+    if (noStatus)
+        CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_STATUS_BALL_CAUGHT), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
+    else
+        CpuFill32(0, (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 8) * TILE_SIZE_4BPP), 32);
+}
+
+
+static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
+{
+    s32 i;
+    u8 battler, healthBarSpriteId;
+    u32 status, pltAdder;
+    const u8 *statusGfxPtr;
+    s16 tileNumAdder;
+    u8 statusPalId;
+
+    battler = gSprites[healthboxSpriteId].hMain_Battler;
+    healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+    {
+        status = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_STATUS);
+        if (!IsDoubleBattle())
+            tileNumAdder = 0x1A;
+        else
+            tileNumAdder = 0x12;
+    }
+    else
+    {
+        status = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_STATUS);
+        tileNumAdder = 0x11;
+    }
+
+    if (status & STATUS1_SLEEP)
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_SLP_BATTLER0, battler));
+        statusPalId = PAL_STATUS_SLP;
+    }
+    else if (status & STATUS1_PSN_ANY)
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_PSN_BATTLER0, battler));
+        statusPalId = PAL_STATUS_PSN;
+    }
+    else if (status & STATUS1_BURN)
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_BRN_BATTLER0, battler));
+        statusPalId = PAL_STATUS_BRN;
+    }
+    else if (status & STATUS1_FREEZE)
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_FRZ_BATTLER0, battler));
+        statusPalId = PAL_STATUS_FRZ;
+    }
+    else if (status & STATUS1_PARALYSIS)
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(GetStatusIconForBattlerId(HEALTHBOX_GFX_STATUS_PRZ_BATTLER0, battler));
+        statusPalId = PAL_STATUS_PAR;
+    }
+    else
+    {
+        statusGfxPtr = GetHealthboxElementGfxPtr(HEALTHBOX_GFX_39);
+
+        for (i = 0; i < 3; i++)
+            CpuCopy32(statusGfxPtr, (void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder + i) * TILE_SIZE_4BPP), 32);
+
+        if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
+            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_1), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 64);
+
+        TryAddPokeballIconToHealthbox(healthboxSpriteId, TRUE);
+        return;
+    }
+
+    pltAdder = PLTT_ID(gSprites[healthboxSpriteId].oam.paletteNum);
+    pltAdder += battler + 12;
+
+    FillPalette(sStatusIconColors[statusPalId], OBJ_PLTT_OFFSET + pltAdder, PLTT_SIZEOF(1));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_OFFSET + pltAdder], (u16 *)OBJ_PLTT + pltAdder, PLTT_SIZEOF(1));
+    CpuCopy32(statusGfxPtr, (void *)(OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + tileNumAdder) * TILE_SIZE_4BPP), 96);
+    if (IsDoubleBattle() == TRUE || GetBattlerSide(battler) == B_SIDE_OPPONENT)
+    {
+        if (!gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
+        {
+            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_0), (void *)(OBJ_VRAM0 + gSprites[healthBarSpriteId].oam.tileNum * TILE_SIZE_4BPP), 32);
+            CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_65), (void *)(OBJ_VRAM0 + (gSprites[healthBarSpriteId].oam.tileNum + 1) * TILE_SIZE_4BPP), 32);
+        }
+    }
+    TryAddPokeballIconToHealthbox(healthboxSpriteId, FALSE);
+}
+
+#undef hMain_HealthBarSpriteId
+#undef hMain_Battler
+
+static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
+{
+    u8 ret = statusElementId;
+
+    switch (statusElementId)
+    {
+    case HEALTHBOX_GFX_STATUS_PSN_BATTLER0:
+        if (battler == 0)
+            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER0;
+        else if (battler == 1)
+            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER1;
+        else if (battler == 2)
+            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER2;
+        else
+            ret = HEALTHBOX_GFX_STATUS_PSN_BATTLER3;
+        break;
+    case HEALTHBOX_GFX_STATUS_PRZ_BATTLER0:
+        if (battler == 0)
+            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER0;
+        else if (battler == 1)
+            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER1;
+        else if (battler == 2)
+            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER2;
+        else
+            ret = HEALTHBOX_GFX_STATUS_PRZ_BATTLER3;
+        break;
+    case HEALTHBOX_GFX_STATUS_SLP_BATTLER0:
+        if (battler == 0)
+            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER0;
+        else if (battler == 1)
+            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER1;
+        else if (battler == 2)
+            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER2;
+        else
+            ret = HEALTHBOX_GFX_STATUS_SLP_BATTLER3;
+        break;
+    case HEALTHBOX_GFX_STATUS_FRZ_BATTLER0:
+        if (battler == 0)
+            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER0;
+        else if (battler == 1)
+            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER1;
+        else if (battler == 2)
+            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER2;
+        else
+            ret = HEALTHBOX_GFX_STATUS_FRZ_BATTLER3;
+        break;
+    case HEALTHBOX_GFX_STATUS_BRN_BATTLER0:
+        if (battler == 0)
+            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER0;
+        else if (battler == 1)
+            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER1;
+        else if (battler == 2)
+            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER2;
+        else
+            ret = HEALTHBOX_GFX_STATUS_BRN_BATTLER3;
+        break;
+    }
+
+    return ret;
+}
+
+#define hMain_Battler               data[6]
 
 void AddTextPrinterAndCreateWindowOnHealthbox(u8 healthboxSpriteId)
 {
@@ -2623,8 +2290,8 @@ void AddTextPrinterAndCreateWindowOnHealthbox(u8 healthboxSpriteId)
     }
 }
 
-// JP 0x08074320: agbcc cannot retain the ROM's r8/r5 loop allocation and
-// OBJ_VRAM0 base sequence (the closest tested C layout was 0xcc, not 0xd0).
+#undef hMain_Battler
+
 __attribute__((naked)) void UpdateLeftNoOfBallsTextOnHealthbox(u8 healthboxSpriteId)
 {
     __asm__(".syntax unified\n\t"
@@ -2724,3 +2391,410 @@ __attribute__((naked)) void UpdateLeftNoOfBallsTextOnHealthbox(u8 healthboxSprit
         ".syntax divided\n\t"
     );
 }
+
+#define hMain_Battler               data[6]
+
+void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elementId)
+{
+    s32 maxHp, currHp;
+    u8 battler = gSprites[healthboxSpriteId].hMain_Battler;
+
+    if (elementId == HEALTHBOX_ALL && !IsDoubleBattle())
+        GetBattlerSide(battler); // Pointless function call.
+
+    if (GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_PLAYER)
+    {
+        u8 isDoubles;
+
+        if (elementId == HEALTHBOX_LEVEL || elementId == HEALTHBOX_ALL)
+            UpdateLvlInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_LEVEL));
+        if (elementId == HEALTHBOX_CURRENT_HP || elementId == HEALTHBOX_ALL)
+            UpdateHpTextInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_HP), HP_CURRENT);
+        if (elementId == HEALTHBOX_MAX_HP || elementId == HEALTHBOX_ALL)
+            UpdateHpTextInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_MAX_HP), HP_MAX);
+        if (elementId == HEALTHBOX_HEALTH_BAR || elementId == HEALTHBOX_ALL)
+        {
+            LoadBattleBarGfx(0);
+            maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+            currHp = GetMonData(mon, MON_DATA_HP);
+            SetBattleBarStruct(battler, healthboxSpriteId, maxHp, currHp, 0);
+            MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
+        }
+        isDoubles = IsDoubleBattle();
+        if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL))
+        {
+            u16 species;
+            u32 exp, currLevelExp;
+            s32 currExpBarValue, maxExpBarValue;
+            u8 level;
+
+            LoadBattleBarGfx(3);
+            species = GetMonData(mon, MON_DATA_SPECIES);
+            level = GetMonData(mon, MON_DATA_LEVEL);
+            exp = GetMonData(mon, MON_DATA_EXP);
+            currLevelExp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+            currExpBarValue = exp - currLevelExp;
+            maxExpBarValue = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - currLevelExp;
+            SetBattleBarStruct(battler, healthboxSpriteId, maxExpBarValue, currExpBarValue, isDoubles);
+            MoveBattleBar(battler, healthboxSpriteId, EXP_BAR, 0);
+        }
+        if (elementId == HEALTHBOX_NICK || elementId == HEALTHBOX_ALL)
+            UpdateNickInHealthbox(healthboxSpriteId, mon);
+        if (elementId == HEALTHBOX_STATUS_ICON || elementId == HEALTHBOX_ALL)
+            UpdateStatusIconInHealthbox(healthboxSpriteId);
+        if (elementId == HEALTHBOX_SAFARI_ALL_TEXT)
+            AddTextPrinterAndCreateWindowOnHealthbox(healthboxSpriteId);
+        if (elementId == HEALTHBOX_SAFARI_ALL_TEXT || elementId == HEALTHBOX_SAFARI_BALLS_TEXT)
+            UpdateLeftNoOfBallsTextOnHealthbox(healthboxSpriteId);
+    }
+    else
+    {
+        if (elementId == HEALTHBOX_LEVEL || elementId == HEALTHBOX_ALL)
+            UpdateLvlInHealthbox(healthboxSpriteId, GetMonData(mon, MON_DATA_LEVEL));
+        if (elementId == HEALTHBOX_HEALTH_BAR || elementId == HEALTHBOX_ALL)
+        {
+            LoadBattleBarGfx(0);
+            maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+            currHp = GetMonData(mon, MON_DATA_HP);
+            SetBattleBarStruct(battler, healthboxSpriteId, maxHp, currHp, 0);
+            MoveBattleBar(battler, healthboxSpriteId, HEALTH_BAR, 0);
+        }
+        if (elementId == HEALTHBOX_NICK || elementId == HEALTHBOX_ALL)
+            UpdateNickInHealthbox(healthboxSpriteId, mon);
+        if (elementId == HEALTHBOX_STATUS_ICON || elementId == HEALTHBOX_ALL)
+            UpdateStatusIconInHealthbox(healthboxSpriteId);
+    }
+}
+
+#undef hMain_Battler
+#define B_EXPBAR_PIXELS 64
+#define B_HEALTHBAR_PIXELS 48
+
+s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
+{
+    s32 currentBarValue;
+
+    if (whichBar == HEALTH_BAR) // health bar
+    {
+        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                    B_HEALTHBAR_PIXELS / 8, 1);
+    }
+    else // exp bar
+    {
+        u16 expFraction = GetScaledExpFraction(gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                    gBattleSpritesDataPtr->battleBars[battler].maxValue, 8);
+        if (expFraction == 0)
+            expFraction = 1;
+        expFraction = abs(gBattleSpritesDataPtr->battleBars[battler].receivedValue / expFraction);
+
+        currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                    B_EXPBAR_PIXELS / 8, expFraction);
+    }
+
+    if (whichBar == EXP_BAR || (whichBar == HEALTH_BAR && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars))
+        MoveBattleBarGraphically(battler, whichBar);
+
+    if (currentBarValue == -1)
+        gBattleSpritesDataPtr->battleBars[battler].currValue = 0;
+
+    return currentBarValue;
+}
+
+#define hMain_HealthBarSpriteId     data[5]
+
+static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
+{
+    u8 array[8];
+    u8 filledPixelsCount, level;
+    u8 barElementId;
+    u8 i;
+
+    switch (whichBar)
+    {
+    case HEALTH_BAR:
+        filledPixelsCount = CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                            gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                            gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                            &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                            array, B_HEALTHBAR_PIXELS / 8);
+
+        if (filledPixelsCount > (B_HEALTHBAR_PIXELS * 50 / 100)) // more than 50 % hp
+            barElementId = HEALTHBOX_GFX_HP_BAR_GREEN;
+        else if (filledPixelsCount > (B_HEALTHBAR_PIXELS * 20 / 100)) // more than 20% hp
+            barElementId = HEALTHBOX_GFX_HP_BAR_YELLOW;
+        else
+            barElementId = HEALTHBOX_GFX_HP_BAR_RED; // 20 % or less
+
+        for (i = 0; i < 6; i++)
+        {
+            u8 healthbarSpriteId = gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].hMain_HealthBarSpriteId;
+            if (i < 2)
+                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
+                          (void *)(OBJ_VRAM0 + (gSprites[healthbarSpriteId].oam.tileNum + 2 + i) * TILE_SIZE_4BPP), 32);
+            else
+                CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
+                          (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
+        }
+        break;
+    case EXP_BAR:
+        CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
+                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
+                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
+                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
+                    array, B_EXPBAR_PIXELS / 8);
+        level = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_LEVEL);
+        if (level == MAX_LEVEL)
+        {
+            for (i = 0; i < 8; i++)
+                array[i] = 0;
+        }
+        for (i = 0; i < 8; i++)
+        {
+            if (i < 4)
+                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
+                          (void *)(OBJ_VRAM0 + (gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum + 0x24 + i) * TILE_SIZE_4BPP), 32);
+            else
+                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
+                          (void *)(OBJ_VRAM0 + 0xB80 + (i + gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
+        }
+        break;
+    }
+}
+
+#undef B_EXPBAR_PIXELS
+#undef B_HEALTHBAR_PIXELS
+#undef hMain_HealthBarSpriteId
+
+static s32 CalcNewBarValue(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 scale, u16 toAdd)
+{
+    s32 ret, newValue;
+    scale *= 8;
+
+    if (*currValue == -32768) // first function call
+    {
+        if (maxValue < scale)
+            *currValue = Q_24_8(oldValue);
+        else
+            *currValue = oldValue;
+    }
+
+    newValue = oldValue - receivedValue;
+    if (newValue < 0)
+        newValue = 0;
+    else if (newValue > maxValue)
+        newValue = maxValue;
+
+    if (maxValue < scale)
+    {
+        if (newValue == Q_24_8_TO_INT(*currValue) && (*currValue & 0xFF) == 0)
+            return -1;
+    }
+    else
+    {
+        if (newValue == *currValue) // we're done, the bar's value has been updated
+            return -1;
+    }
+
+    if (maxValue < scale) // handle cases of max var having less pixels than the whole bar
+    {
+        s32 toAdd = Q_24_8(maxValue) / scale;
+
+        if (receivedValue < 0) // fill bar right
+        {
+            *currValue += toAdd;
+            ret = Q_24_8_TO_INT(*currValue);
+            if (ret >= newValue)
+            {
+                *currValue = Q_24_8(newValue);
+                ret = newValue;
+            }
+        }
+        else // move bar left
+        {
+            *currValue -= toAdd;
+            ret = Q_24_8_TO_INT(*currValue);
+            // try round up
+            if ((*currValue & 0xFF) > 0)
+                ret++;
+            if (ret <= newValue)
+            {
+                *currValue = Q_24_8(newValue);
+                ret = newValue;
+            }
+        }
+    }
+    else
+    {
+        if (receivedValue < 0) // fill bar right
+        {
+            *currValue += toAdd;
+            if (*currValue > newValue)
+                *currValue = newValue;
+            ret = *currValue;
+        }
+        else // move bar left
+        {
+            *currValue -= toAdd;
+            if (*currValue < newValue)
+                *currValue = newValue;
+            ret = *currValue;
+        }
+    }
+
+    return ret;
+}
+
+
+static u8 CalcBarFilledPixels(s32 maxValue, s32 oldValue, s32 receivedValue, s32 *currValue, u8 *pixelsArray, u8 scale)
+{
+    u8 pixels, filledPixels, totalPixels;
+    u8 i;
+
+    s32 newValue = oldValue - receivedValue;
+    if (newValue < 0)
+        newValue = 0;
+    else if (newValue > maxValue)
+        newValue = maxValue;
+
+    totalPixels = scale * 8;
+
+    for (i = 0; i < scale; i++)
+        pixelsArray[i] = 0;
+
+    if (maxValue < totalPixels)
+        pixels = (*currValue * totalPixels / maxValue) >> 8;
+    else
+        pixels = *currValue * totalPixels / maxValue;
+
+    filledPixels = pixels;
+
+    if (filledPixels == 0 && newValue > 0)
+    {
+        pixelsArray[0] = 1;
+        filledPixels = 1;
+    }
+    else
+    {
+        for (i = 0; i < scale; i++)
+        {
+            if (pixels >= 8)
+            {
+                pixelsArray[i] = 8;
+            }
+            else
+            {
+                pixelsArray[i] = pixels;
+                break;
+            }
+            pixels -= 8;
+        }
+    }
+
+    return filledPixels;
+}
+
+#define B_HEALTHBAR_PIXELS 48
+
+static s16 UNUSED Debug_TestHealthBar(struct TestingBar *barInfo, s32 *currValue, u16 *dest, s32 unused)
+{
+    s16 ret, var;
+
+    ret = CalcNewBarValue(barInfo->maxValue,
+                    barInfo->oldValue,
+                    barInfo->receivedValue,
+                    currValue, B_HEALTHBAR_PIXELS / 8, 1);
+    Debug_TestHealthBar_Helper(barInfo, currValue, dest);
+
+    if (barInfo->maxValue < B_HEALTHBAR_PIXELS)
+        var = *currValue >> 8;
+    else
+        var = *currValue;
+
+    DummiedOutFunction(barInfo->maxValue, var, unused);
+
+    return ret;
+}
+
+
+static void Debug_TestHealthBar_Helper(struct TestingBar *barInfo, s32 *currValue, u16 *dest)
+{
+    u8 pixels[6];
+    u16 src[6];
+    u8 i;
+
+    CalcBarFilledPixels(barInfo->maxValue, barInfo->oldValue,
+                barInfo->receivedValue, currValue, pixels, B_HEALTHBAR_PIXELS / 8);
+
+    for (i = 0; i < 6; i++)
+        src[i] = (barInfo->unkC_0 << 12) | (barInfo->unk10 + pixels[i]);
+
+    CpuCopy16(src, dest, sizeof(src));
+}
+
+#undef B_HEALTHBAR_PIXELS
+
+static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8 scale)
+{
+    s32 newVal, result;
+    s8 oldToMax, newToMax;
+
+    scale *= 8;
+    newVal = oldValue - receivedValue;
+
+    if (newVal < 0)
+        newVal = 0;
+    else if (newVal > maxValue)
+        newVal = maxValue;
+
+    oldToMax = oldValue * scale / maxValue;
+    newToMax = newVal * scale / maxValue;
+    result = oldToMax - newToMax;
+
+    return abs(result);
+}
+
+
+u8 GetScaledHPFraction(s16 hp, s16 maxhp, u8 scale)
+{
+    u8 result = hp * scale / maxhp;
+
+    if (result == 0 && hp > 0)
+        return 1;
+
+    return result;
+}
+
+#define B_HEALTHBAR_PIXELS 48
+
+u8 GetHPBarLevel(s16 hp, s16 maxhp)
+{
+    u8 result;
+
+    if (hp == maxhp)
+    {
+        result = HP_BAR_FULL;
+    }
+    else
+    {
+        u8 fraction = GetScaledHPFraction(hp, maxhp, B_HEALTHBAR_PIXELS);
+        if (fraction > (B_HEALTHBAR_PIXELS * 50 / 100)) // more than 50 % hp
+            result = HP_BAR_GREEN;
+        else if (fraction > (B_HEALTHBAR_PIXELS * 20 / 100)) // more than 20% hp
+            result = HP_BAR_YELLOW;
+        else if (fraction > 0)
+            result = HP_BAR_RED;
+        else
+            result = HP_BAR_EMPTY;
+    }
+
+    return result;
+}
+
+#undef B_HEALTHBAR_PIXELS

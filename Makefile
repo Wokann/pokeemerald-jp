@@ -1043,7 +1043,7 @@ $(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 # Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o util.o daycare.o egg_hatch.o egg_hatch_graphics.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
+$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o util.o daycare.o egg_hatch.o egg_hatch_graphics.o battle_interface.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1321,7 +1321,7 @@ $(C_BUILDDIR)/libisagbprn_a.o $(C_BUILDDIR)/libisagbprn_putc.o $(C_BUILDDIR)/lib
 # battle_interface is wired function-by-function (see ld_script_jp.txt), so
 # each function gets its own section and the still-asm functions stay in
 # asm/battle_interface_mid.s.
-$(C_BUILDDIR)/battle_interface.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
+$(C_BUILDDIR)/battle_interface.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 
 # link is wired function-by-function (see ld_script_jp.txt); the still-asm
 # functions (ProcessRecvCmds onward) stay in asm/link_mid.s.
@@ -2091,9 +2091,6 @@ $(C_BUILDDIR)/trainer_see.o: src/trainer_see.c Makefile charmap.txt
 	@rm -f $(C_BUILDDIR)/trainer_see.pre.c $(C_BUILDDIR)/trainer_see.preproc.c $(C_BUILDDIR)/trainer_see.gen.s
 
 $(C_BUILDDIR)/battle_interface.o: src/battle_interface.c Makefile charmap.txt
-	@mkdir -p $(C_BUILDDIR)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; \
-		printf '.text\n\t.align\t2, 0\n'; } | awk '/^\t\.size\t/{print; print "\t.align\t2, 0"; next} {print}' | $(AS) $(ASFLAGS) -o $@ -
 
 $(C_BUILDDIR)/link.d: src/link.c Makefile | tools
 	@mkdir -p $(dir $@)
