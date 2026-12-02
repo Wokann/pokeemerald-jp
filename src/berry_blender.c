@@ -1,4 +1,7 @@
 #include "global.h"
+#include "berry_blender.h"
+#include "constants/berry.h"
+#include "window.h"
 #include "link.h"
 #include "bg.h"
 #include "sprite.h"
@@ -63,6 +66,20 @@ enum {
     WIN_MSG = BLENDER_MAX_PLAYERS,
     WIN_RESULTS,
 };
+
+struct BerryBlender;
+
+static EWRAM_DATA struct BerryBlender *sBerryBlender = NULL;
+static EWRAM_DATA s32 sDebug_PokeblockFactorFlavors[FLAVOR_COUNT] = {0};
+static EWRAM_DATA s32 sDebug_PokeblockFactorFlavorsAfterRPM[FLAVOR_COUNT] = {0};
+static EWRAM_DATA u32 sDebug_PokeblockFactorRPM = 0;
+
+static s16 sPokeblockFlavors[FLAVOR_COUNT + 1];
+static s16 sPokeblockPresentFlavors[FLAVOR_COUNT + 1];
+static s16 sDebug_MaxRPMStage;
+static s16 sDebug_GameTimeStage;
+
+COMMON_DATA u8 gInGameOpponentsNo = 0;
 
 static const u16 sBlenderCenter_Pal[];
 static const u8 sBlenderCenter_Tilemap[];
@@ -191,73 +208,6 @@ static const u8 sJPText_BadTvReady[];
 static const u8 sJPText_Flavors[][5];
 static const u8 sUnused[];
 static const struct WindowTemplate sBlenderRecordWindowTemplate;
-#include "berry_blender.h"
-#include "constants/berry.h"
-#include "window.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// JP-only bytes after the ten masks; not consumed by the native modulo-10 reader.
-
-
-
-
-
 
 __attribute__((naked)) void Blender_ControlHitPitch(void)
 {
@@ -280,7 +230,7 @@ __attribute__((naked)) void Blender_ControlHitPitch(void)
         "	.align 2, 0\n\t"
         "_0807F190: .4byte gMPlayInfo_SE2\n\t"
         "_0807F194: .4byte 0x0000FFFF\n\t"
-        "_0807F198: .4byte gUnknown_2031F44\n\t"
+        "_0807F198: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -341,7 +291,7 @@ __attribute__((naked)) void VBlankCB0_BerryBlender(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807F20C: .4byte gUnknown_2031F44\n\t"
+        "_0807F20C: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -365,7 +315,7 @@ __attribute__((naked)) void LoadBerryBlenderGfx(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807F22C: .4byte gUnknown_2031F44\n\t"
+        "_0807F22C: .4byte sBerryBlender\n\t"
         "_0807F230: .4byte _0807F234\n\t"
         "_0807F234:\n\t"
         "	.4byte _0807F25C\n\t"
@@ -396,7 +346,7 @@ __attribute__((naked)) void LoadBerryBlenderGfx(void)
         "	b _0807F39E\n\t"
         "	.align 2, 0\n\t"
         "_0807F280: .4byte gBerryBlenderCenter_Gfx\n\t"
-        "_0807F284: .4byte gUnknown_2031F44\n\t"
+        "_0807F284: .4byte sBerryBlender\n\t"
         "_0807F288: .4byte 0x000011B8\n\t"
         "_0807F28C:\n\t"
         "	ldr r1, _0807F2B0\n\t"
@@ -526,7 +476,7 @@ __attribute__((naked)) void LoadBerryBlenderGfx(void)
         "_0807F3A8: .4byte sSpriteSheet_PlayerArrow\n\t"
         "_0807F3AC: .4byte sSpriteSheet_Particles\n\t"
         "_0807F3B0: .4byte sSpriteSheet_ScoreSymbols\n\t"
-        "_0807F3B4: .4byte gUnknown_2031F44\n\t"
+        "_0807F3B4: .4byte sBerryBlender\n\t"
         "_0807F3B8:\n\t"
         "	ldr r0, _0807F3E8\n\t"
         "	bl LoadSpriteSheet\n\t"
@@ -552,7 +502,7 @@ __attribute__((naked)) void LoadBerryBlenderGfx(void)
         "_0807F3EC: .4byte sSpriteSheet_Start\n\t"
         "_0807F3F0: .4byte sSpritePal_PlayerArrow\n\t"
         "_0807F3F4: .4byte sSpritePal_BlenderMisc\n\t"
-        "_0807F3F8: .4byte gUnknown_2031F44\n\t"
+        "_0807F3F8: .4byte sBerryBlender\n\t"
         "_0807F3FC: .4byte 0x000011B8\n\t"
         "_0807F400:\n\t"
         "	movs r0, #0\n\t"
@@ -687,7 +637,7 @@ __attribute__((naked)) void DoBerryBlending()
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807F4F0: .4byte gUnknown_2031F44\n\t"
+        "_0807F4F0: .4byte sBerryBlender\n\t"
         "_0807F4F4: .4byte 0x000011DC\n\t"
         "_0807F4F8: .4byte gSpecialVar_0x8004\n\t"
         "_0807F4FC: .4byte sub_0807F500 + 1\n\t"
@@ -715,7 +665,7 @@ __attribute__((naked)) void sub_0807F500(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807F51C: .4byte gUnknown_2031F44\n\t"
+        "_0807F51C: .4byte sBerryBlender\n\t"
         "_0807F520: .4byte _0807F524\n\t"
         "_0807F524:\n\t"
         "	.4byte _0807F540\n\t"
@@ -792,7 +742,7 @@ __attribute__((naked)) void sub_0807F500(void)
         "	b _0807F71A\n\t"
         "	.align 2, 0\n\t"
         "_0807F5D8: .4byte sBgTemplates\n\t"
-        "_0807F5DC: .4byte gUnknown_2031F44\n\t"
+        "_0807F5DC: .4byte sBerryBlender\n\t"
         "_0807F5E0: .4byte 0x000009B4\n\t"
         "_0807F5E4:\n\t"
         "	bl LoadBerryBlenderGfx\n\t"
@@ -850,7 +800,7 @@ __attribute__((naked)) void sub_0807F500(void)
         "	b _0807F6D8\n\t"
         "	.align 2, 0\n\t"
         "_0807F654: .4byte sPlayerArrowPos\n\t"
-        "_0807F658: .4byte gUnknown_2031F44\n\t"
+        "_0807F658: .4byte sBerryBlender\n\t"
         "_0807F65C: .4byte sSpriteTemplate_PlayerArrow\n\t"
         "_0807F660: .4byte gSprites\n\t"
         "_0807F664: .4byte gReceivedRemoteLinkPlayers\n\t"
@@ -913,7 +863,7 @@ __attribute__((naked)) void sub_0807F500(void)
         "	strb r0, [r1]\n\t"
         "	b _0807F71A\n\t"
         "	.align 2, 0\n\t"
-        "_0807F6E4: .4byte gUnknown_2031F44\n\t"
+        "_0807F6E4: .4byte sBerryBlender\n\t"
         "_0807F6E8:\n\t"
         "	ldr r0, _0807F734\n\t"
         "	ldrb r1, [r0, #7]\n\t"
@@ -947,7 +897,7 @@ __attribute__((naked)) void sub_0807F500(void)
         "	.align 2, 0\n\t"
         "_0807F734: .4byte gPaletteFade\n\t"
         "_0807F738: .4byte sub_0807F9AC + 1\n\t"
-        "_0807F73C: .4byte gUnknown_2031F44\n\t"
+        "_0807F73C: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -1170,7 +1120,7 @@ __attribute__((naked)) void Blender_SetPlayerNamesLocal(void)
         "	strb r1, [r0]\n\t"
         "	b _0807F992\n\t"
         "	.align 2, 0\n\t"
-        "_0807F8B0: .4byte gUnknown_3005AF8\n\t"
+        "_0807F8B0: .4byte gInGameOpponentsNo\n\t"
         "_0807F8B4:\n\t"
         "	ldr r0, _0807F8E8\n\t"
         "	strb r1, [r0]\n\t"
@@ -1196,8 +1146,8 @@ __attribute__((naked)) void Blender_SetPlayerNamesLocal(void)
         "	bl StringCopy\n\t"
         "	b _0807F992\n\t"
         "	.align 2, 0\n\t"
-        "_0807F8E8: .4byte gUnknown_3005AF8\n\t"
-        "_0807F8EC: .4byte gUnknown_2031F44\n\t"
+        "_0807F8E8: .4byte gInGameOpponentsNo\n\t"
+        "_0807F8EC: .4byte sBerryBlender\n\t"
         "_0807F8F0: .4byte gLinkPlayers + 8\n\t"
         "_0807F8F4: .4byte gSaveBlock2Ptr\n\t"
         "_0807F8F8: .4byte sText_Master\n\t"
@@ -1234,8 +1184,8 @@ __attribute__((naked)) void Blender_SetPlayerNamesLocal(void)
         "	bl StringCopy\n\t"
         "	b _0807F992\n\t"
         "	.align 2, 0\n\t"
-        "_0807F940: .4byte gUnknown_3005AF8\n\t"
-        "_0807F944: .4byte gUnknown_2031F44\n\t"
+        "_0807F940: .4byte gInGameOpponentsNo\n\t"
+        "_0807F944: .4byte sBerryBlender\n\t"
         "_0807F948: .4byte gLinkPlayers + 8\n\t"
         "_0807F94C: .4byte gSaveBlock2Ptr\n\t"
         "_0807F950: .4byte sText_Dude\n\t"
@@ -1272,8 +1222,8 @@ __attribute__((naked)) void Blender_SetPlayerNamesLocal(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807F998: .4byte gUnknown_3005AF8\n\t"
-        "_0807F99C: .4byte gUnknown_2031F44\n\t"
+        "_0807F998: .4byte gInGameOpponentsNo\n\t"
+        "_0807F99C: .4byte sBerryBlender\n\t"
         "_0807F9A0: .4byte gLinkPlayers + 8\n\t"
         "_0807F9A4: .4byte gSaveBlock2Ptr\n\t"
         "_0807F9A8: .4byte sText_Miss\n\t"
@@ -1326,7 +1276,7 @@ __attribute__((naked)) void sub_0807F9AC(void)
         "	bl SetMainCallback2\n\t"
         "	b _0807FA16\n\t"
         "	.align 2, 0\n\t"
-        "_0807FA00: .4byte gUnknown_2031F44\n\t"
+        "_0807FA00: .4byte sBerryBlender\n\t"
         "_0807FA04: .4byte 0x000011DC\n\t"
         "_0807FA08: .4byte gSpecialVar_0x8004\n\t"
         "_0807FA0C: .4byte sub_0807FA20 + 1\n\t"
@@ -1363,7 +1313,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807FA3C: .4byte gUnknown_2031F44\n\t"
+        "_0807FA3C: .4byte sBerryBlender\n\t"
         "_0807FA40: .4byte _0807FA44\n\t"
         "_0807FA44:\n\t"
         "	.4byte _0807FA9C\n\t"
@@ -1440,7 +1390,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	.align 2, 0\n\t"
         "_0807FAFC: .4byte gLinkType\n\t"
         "_0807FB00: .4byte 0x00004422\n\t"
-        "_0807FB04: .4byte gUnknown_2031F44\n\t"
+        "_0807FB04: .4byte sBerryBlender\n\t"
         "_0807FB08:\n\t"
         "	bl LoadBerryBlenderGfx\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -1456,7 +1406,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	bl sub_08082744\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FB24: .4byte gUnknown_2031F44\n\t"
+        "_0807FB24: .4byte sBerryBlender\n\t"
         "_0807FB28:\n\t"
         "	movs r5, #0\n\t"
         "	ldr r4, _0807FB8C\n\t"
@@ -1508,7 +1458,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	b _0807FF00\n\t"
         "	.align 2, 0\n\t"
         "_0807FB8C: .4byte sPlayerArrowPos\n\t"
-        "_0807FB90: .4byte gUnknown_2031F44\n\t"
+        "_0807FB90: .4byte sBerryBlender\n\t"
         "_0807FB94: .4byte sSpriteTemplate_PlayerArrow\n\t"
         "_0807FB98: .4byte gSprites\n\t"
         "_0807FB9C: .4byte gReceivedRemoteLinkPlayers\n\t"
@@ -1554,7 +1504,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	str r2, [r0]\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FBF4: .4byte gUnknown_2031F44\n\t"
+        "_0807FBF4: .4byte sBerryBlender\n\t"
         "_0807FBF8: .4byte 0x000011B4\n\t"
         "_0807FBFC: .4byte sText_CommunicationStandby\n\t"
         "_0807FC00:\n\t"
@@ -1589,7 +1539,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	str r6, [r0]\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FC44: .4byte gUnknown_2031F44\n\t"
+        "_0807FC44: .4byte sBerryBlender\n\t"
         "_0807FC48: .4byte gSpecialVar_ItemId\n\t"
         "_0807FC4C: .4byte gBlockSendBuffer\n\t"
         "_0807FC50:\n\t"
@@ -1640,7 +1590,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	lsls r6, r6, #1\n\t"
         "	b _0807FCDC\n\t"
         "	.align 2, 0\n\t"
-        "_0807FCB0: .4byte gUnknown_2031F44\n\t"
+        "_0807FCB0: .4byte sBerryBlender\n\t"
         "_0807FCB4:\n\t"
         "	ldr r0, [r7]\n\t"
         "	lsls r4, r5, #4\n\t"
@@ -1726,7 +1676,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	adds r1, r1, r2\n\t"
         "	b _0807FF04\n\t"
         "	.align 2, 0\n\t"
-        "_0807FD5C: .4byte gUnknown_2031F44\n\t"
+        "_0807FD5C: .4byte sBerryBlender\n\t"
         "_0807FD60: .4byte sPlayerIdMap\n\t"
         "_0807FD64:\n\t"
         "	ldr r3, [r2]\n\t"
@@ -1788,7 +1738,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	str r1, [r0]\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FDD8: .4byte gUnknown_2031F44\n\t"
+        "_0807FDD8: .4byte sBerryBlender\n\t"
         "_0807FDDC:\n\t"
         "	bl IsLinkTaskFinished\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -1812,7 +1762,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	bl ShowBg\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FE0C: .4byte gUnknown_2031F44\n\t"
+        "_0807FE0C: .4byte sBerryBlender\n\t"
         "_0807FE10:\n\t"
         "	movs r1, #0x80\n\t"
         "	lsls r1, r1, #3\n\t"
@@ -1879,7 +1829,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	ldr r0, [r4]\n\t"
         "	b _0807FEC6\n\t"
         "	.align 2, 0\n\t"
-        "_0807FE98: .4byte gUnknown_2031F44\n\t"
+        "_0807FE98: .4byte sBerryBlender\n\t"
         "_0807FE9C: .4byte sArrowStartPos\n\t"
         "_0807FEA0: .4byte sArrowStartPosIds\n\t"
         "_0807FEA4:\n\t"
@@ -1907,7 +1857,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	bl sub_080826D0\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FED4: .4byte gUnknown_2031F44\n\t"
+        "_0807FED4: .4byte sBerryBlender\n\t"
         "_0807FED8:\n\t"
         "	ldr r0, _0807FEE8\n\t"
         "	movs r2, #0x10\n\t"
@@ -1936,7 +1886,7 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	strb r0, [r1]\n\t"
         "	b _0807FF4E\n\t"
         "	.align 2, 0\n\t"
-        "_0807FF0C: .4byte gUnknown_2031F44\n\t"
+        "_0807FF0C: .4byte sBerryBlender\n\t"
         "_0807FF10:\n\t"
         "	ldr r5, _0807FF84\n\t"
         "	ldr r3, [r5]\n\t"
@@ -1989,9 +1939,9 @@ __attribute__((naked)) void sub_0807FA20(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0807FF84: .4byte gUnknown_2031F44\n\t"
+        "_0807FF84: .4byte sBerryBlender\n\t"
         "_0807FF88: .4byte sub_080812B4 + 1\n\t"
-        "_0807FF8C: .4byte SPECIAL_CloseBattlePikeCurtain\n\t"
+        "_0807FF8C: .4byte 0x00000193\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2060,7 +2010,7 @@ __attribute__((naked)) void sub_0807FF90(void)
         "	.align 2, 0\n\t"
         "_0808001C: .4byte VBlankCB0_BerryBlender + 1\n\t"
         "_08080020: .4byte sBgTemplates\n\t"
-        "_08080024: .4byte gUnknown_2031F44\n\t"
+        "_08080024: .4byte sBerryBlender\n\t"
         "_08080028: .4byte 0x000009B4\n\t"
         ".syntax divided\n\t"
     );
@@ -2100,7 +2050,7 @@ __attribute__((naked)) void sub_0808002C(void)
         "	movs r0, #2\n\t"
         "	b _08080076\n\t"
         "	.align 2, 0\n\t"
-        "_08080068: .4byte gUnknown_2031F44\n\t"
+        "_08080068: .4byte sBerryBlender\n\t"
         "_0808006C: .4byte sArrowHitRangeStart\n\t"
         "_08080070:\n\t"
         "	movs r0, #1\n\t"
@@ -2294,7 +2244,7 @@ __attribute__((naked)) void sub_08080154(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080801BC: .4byte gUnknown_2031F44\n\t"
+        "_080801BC: .4byte sBerryBlender\n\t"
         "_080801C0: .4byte sPlayerIdMap\n\t"
         ".syntax divided\n\t"
     );
@@ -2411,7 +2361,7 @@ __attribute__((naked)) void Blender_PrintPlayerNames(void)
         "	b _080802C2\n\t"
         "	.align 2, 0\n\t"
         "_0808029C: .4byte gReceivedRemoteLinkPlayers\n\t"
-        "_080802A0: .4byte gUnknown_2031F44\n\t"
+        "_080802A0: .4byte sBerryBlender\n\t"
         "_080802A4: .4byte gLinkPlayers + 8\n\t"
         "_080802A8: .4byte gSprites\n\t"
         "_080802AC:\n\t"
@@ -2472,7 +2422,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808030C: .4byte gUnknown_2031F44\n\t"
+        "_0808030C: .4byte sBerryBlender\n\t"
         "_08080310: .4byte _08080314\n\t"
         "_08080314:\n\t"
         "	.4byte _0808036C\n\t"
@@ -2562,7 +2512,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	b _080806CE\n\t"
         "	.align 2, 0\n\t"
         "_080803F0: .4byte gSpecialVar_ItemId\n\t"
-        "_080803F4: .4byte gUnknown_2031F44\n\t"
+        "_080803F4: .4byte sBerryBlender\n\t"
         "_080803F8: .4byte gLinkType\n\t"
         "_080803FC: .4byte 0x00004422\n\t"
         "_08080400:\n\t"
@@ -2580,7 +2530,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	bl sub_08082744\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_0808041C: .4byte gUnknown_2031F44\n\t"
+        "_0808041C: .4byte sBerryBlender\n\t"
         "_08080420:\n\t"
         "	movs r4, #0\n\t"
         "	ldr r5, _08080464\n\t"
@@ -2616,7 +2566,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	b _080806CA\n\t"
         "	.align 2, 0\n\t"
         "_08080464: .4byte sPlayerArrowPos\n\t"
-        "_08080468: .4byte gUnknown_2031F44\n\t"
+        "_08080468: .4byte sBerryBlender\n\t"
         "_0808046C: .4byte sSpriteTemplate_PlayerArrow\n\t"
         "_08080470: .4byte gSprites\n\t"
         "_08080474:\n\t"
@@ -2640,7 +2590,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	str r4, [r0]\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_0808049C: .4byte gUnknown_2031F44\n\t"
+        "_0808049C: .4byte sBerryBlender\n\t"
         "_080804A0:\n\t"
         "	ldr r4, _080804D0\n\t"
         "	ldr r1, [r4]\n\t"
@@ -2667,7 +2617,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	strb r0, [r1]\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_080804D0: .4byte gUnknown_2031F44\n\t"
+        "_080804D0: .4byte sBerryBlender\n\t"
         "_080804D4: .4byte gPaletteFade\n\t"
         "_080804D8:\n\t"
         "	ldr r2, _080804F0\n\t"
@@ -2682,7 +2632,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	strb r3, [r0]\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_080804F0: .4byte gUnknown_2031F44\n\t"
+        "_080804F0: .4byte sBerryBlender\n\t"
         "_080804F4:\n\t"
         "	lsls r1, r1, #1\n\t"
         "	adds r0, r3, #0\n\t"
@@ -2734,7 +2684,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	b _080806CE\n\t"
         "	.align 2, 0\n\t"
         "_08080550: .4byte sPlayerIdMap\n\t"
-        "_08080554: .4byte gUnknown_2031F44\n\t"
+        "_08080554: .4byte sBerryBlender\n\t"
         "_08080558:\n\t"
         "	ldr r3, [r2]\n\t"
         "	movs r2, #0x84\n\t"
@@ -2792,7 +2742,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	str r1, [r0]\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_080805C8: .4byte gUnknown_2031F44\n\t"
+        "_080805C8: .4byte sBerryBlender\n\t"
         "_080805CC:\n\t"
         "	ldr r4, _080805F4\n\t"
         "	ldr r1, [r4]\n\t"
@@ -2811,7 +2761,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	bl ShowBg\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_080805F4: .4byte gUnknown_2031F44\n\t"
+        "_080805F4: .4byte sBerryBlender\n\t"
         "_080805F8:\n\t"
         "	movs r1, #0x80\n\t"
         "	lsls r1, r1, #3\n\t"
@@ -2881,7 +2831,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	bl sub_080826D0\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_08080688: .4byte gUnknown_2031F44\n\t"
+        "_08080688: .4byte sBerryBlender\n\t"
         "_0808068C: .4byte sArrowStartPos\n\t"
         "_08080690: .4byte sArrowStartPosIds\n\t"
         "_08080694:\n\t"
@@ -2903,7 +2853,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	bl sub_080826D0\n\t"
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
-        "_080806B8: .4byte gUnknown_2031F44\n\t"
+        "_080806B8: .4byte sBerryBlender\n\t"
         "_080806BC:\n\t"
         "	ldr r0, _080806D8\n\t"
         "	movs r2, #0x10\n\t"
@@ -2921,7 +2871,7 @@ __attribute__((naked)) void sub_080802F0(void)
         "	b _080807CA\n\t"
         "	.align 2, 0\n\t"
         "_080806D8: .4byte sSpriteTemplate_CountdownNumbers\n\t"
-        "_080806DC: .4byte gUnknown_2031F44\n\t"
+        "_080806DC: .4byte sBerryBlender\n\t"
         "_080806E0:\n\t"
         "	bl sub_08080814\n\t"
         "	ldr r5, _08080738\n\t"
@@ -2963,8 +2913,8 @@ __attribute__((naked)) void sub_080802F0(void)
         "	adds r1, r1, r3\n\t"
         "	b _0808075E\n\t"
         "	.align 2, 0\n\t"
-        "_08080738: .4byte gUnknown_2031F44\n\t"
-        "_0808073C: .4byte SPECIAL_LeadMonHasEffortRibbon\n\t"
+        "_08080738: .4byte sBerryBlender\n\t"
+        "_0808073C: .4byte 0x00000123\n\t"
         "_08080740: .4byte sub_080812B4 + 1\n\t"
         "_08080744: .4byte gSpecialVar_0x8004\n\t"
         "_08080748: .4byte sub_08080C40 + 1\n\t"
@@ -3056,8 +3006,8 @@ __attribute__((naked)) void sub_080802F0(void)
         "	.align 2, 0\n\t"
         "_08080804: .4byte sLocalOpponentTasks\n\t"
         "_08080808: .4byte gSpecialVar_0x8004\n\t"
-        "_0808080C: .4byte gUnknown_2031F44\n\t"
-        "_08080810: .4byte SPECIAL_CloseBattlePikeCurtain\n\t"
+        "_0808080C: .4byte sBerryBlender\n\t"
+        "_08080810: .4byte 0x00000193\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -3223,11 +3173,11 @@ __attribute__((naked)) void sub_080808C0(void)
         "	ldr r0, _08080944\n\t"
         "	b _0808094C\n\t"
         "	.align 2, 0\n\t"
-        "_0808092C: .4byte gUnknown_2031F44\n\t"
+        "_0808092C: .4byte sBerryBlender\n\t"
         "_08080930: .4byte gTasks\n\t"
-        "_08080934: .4byte SPECIAL_LeadMonHasEffortRibbon\n\t"
+        "_08080934: .4byte 0x00000123\n\t"
         "_08080938: .4byte 0x0000028F\n\t"
-        "_0808093C: .4byte SPECIAL_TurnOnTVScreen\n\t"
+        "_0808093C: .4byte 0x000001F3\n\t"
         "_08080940: .4byte gRecvCmds\n\t"
         "_08080944: .4byte 0x00004523\n\t"
         "_08080948:\n\t"
@@ -3389,13 +3339,13 @@ __attribute__((naked)) void sub_080809EC(void)
         "	strh r0, [r1, #0x24]\n\t"
         "	b _08080ACC\n\t"
         "	.align 2, 0\n\t"
-        "_08080A70: .4byte gUnknown_2031F44\n\t"
+        "_08080A70: .4byte sBerryBlender\n\t"
         "_08080A74: .4byte 0x0000FFFF\n\t"
         "_08080A78: .4byte sArrowHitRangeStart\n\t"
         "_08080A7C: .4byte gTasks\n\t"
-        "_08080A80: .4byte SPECIAL_LeadMonHasEffortRibbon\n\t"
+        "_08080A80: .4byte 0x00000123\n\t"
         "_08080A84: .4byte 0x0000028F\n\t"
-        "_08080A88: .4byte SPECIAL_TurnOnTVScreen\n\t"
+        "_08080A88: .4byte 0x000001F3\n\t"
         "_08080A8C: .4byte gRecvCmds\n\t"
         "_08080A90: .4byte 0x00004523\n\t"
         "_08080A94:\n\t"
@@ -3536,13 +3486,13 @@ __attribute__((naked)) void sub_08080B14(void)
         "	strh r0, [r1, #0x34]\n\t"
         "	b _08080BFA\n\t"
         "	.align 2, 0\n\t"
-        "_08080B94: .4byte gUnknown_2031F44\n\t"
+        "_08080B94: .4byte sBerryBlender\n\t"
         "_08080B98: .4byte 0x0000FFFF\n\t"
         "_08080B9C: .4byte sArrowHitRangeStart\n\t"
         "_08080BA0: .4byte gTasks\n\t"
-        "_08080BA4: .4byte SPECIAL_LeadMonHasEffortRibbon\n\t"
+        "_08080BA4: .4byte 0x00000123\n\t"
         "_08080BA8: .4byte 0x0000028F\n\t"
-        "_08080BAC: .4byte SPECIAL_TurnOnTVScreen\n\t"
+        "_08080BAC: .4byte 0x000001F3\n\t"
         "_08080BB0: .4byte gRecvCmds\n\t"
         "_08080BB4: .4byte 0x00004523\n\t"
         "_08080BB8:\n\t"
@@ -3652,7 +3602,7 @@ __attribute__((naked)) void sub_08080C40(void)
         "	strh r0, [r2, #8]\n\t"
         "	b _08080C9A\n\t"
         "	.align 2, 0\n\t"
-        "_08080C7C: .4byte gUnknown_2031F44\n\t"
+        "_08080C7C: .4byte sBerryBlender\n\t"
         "_08080C80: .4byte gTasks\n\t"
         "_08080C84: .4byte gRecvCmds\n\t"
         "_08080C88: .4byte 0x00004523\n\t"
@@ -3835,7 +3785,7 @@ __attribute__((naked)) void sub_08080D8C(void)
         "	strh r0, [r5]\n\t"
         "	b _08080EBC\n\t"
         "	.align 2, 0\n\t"
-        "_08080DF0: .4byte gUnknown_2031F44\n\t"
+        "_08080DF0: .4byte sBerryBlender\n\t"
         "_08080DF4: .4byte 0x000005DB\n\t"
         "_08080DF8: .4byte sNumPlayersToSpeedDivisor\n\t"
         "_08080DFC:\n\t"
@@ -3903,7 +3853,7 @@ __attribute__((naked)) void sub_08080D8C(void)
         "	adds r0, r5, r0\n\t"
         "	b _08080EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08080E84: .4byte gUnknown_2031F44\n\t"
+        "_08080E84: .4byte sBerryBlender\n\t"
         "_08080E88: .4byte 0x000005DB\n\t"
         "_08080E8C: .4byte sNumPlayersToSpeedDivisor\n\t"
         "_08080E90:\n\t"
@@ -3934,7 +3884,7 @@ __attribute__((naked)) void sub_08080D8C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08080EC4: .4byte gUnknown_2031F44\n\t"
+        "_08080EC4: .4byte sBerryBlender\n\t"
         "_08080EC8: .4byte sNumPlayersToSpeedDivisor\n\t"
         ".syntax divided\n\t"
     );
@@ -4109,7 +4059,7 @@ __attribute__((naked)) void sub_08080F10(void)
         "_08080FF4: .4byte gSendCmd\n\t"
         "_08080FF8: .4byte gRecvCmds\n\t"
         "_08080FFC: .4byte 0x00004444\n\t"
-        "_08081000: .4byte gUnknown_2031F44\n\t"
+        "_08081000: .4byte sBerryBlender\n\t"
         "_08081004: .4byte 0x00005432\n\t"
         "_08081008: .4byte 0x00004523\n\t"
         "_0808100C: .4byte 0x03E70000\n\t"
@@ -4207,7 +4157,7 @@ __attribute__((naked)) void sub_08080F10(void)
         "_080810C8: .4byte 0x00002345\n\t"
         "_080810CC: .4byte 0x000003E6\n\t"
         "_080810D0: .4byte 0x00004523\n\t"
-        "_080810D4: .4byte gUnknown_2031F44\n\t"
+        "_080810D4: .4byte sBerryBlender\n\t"
         "_080810D8: .4byte 0x000005DC\n\t"
         "_080810DC: .4byte 0xFFFFFD12\n\t"
         "_080810E0: .4byte gMPlayInfo_BGM\n\t"
@@ -4270,7 +4220,7 @@ __attribute__((naked)) void sub_08080F10(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08081150: .4byte gMPlayInfo_BGM\n\t"
-        "_08081154: .4byte gUnknown_2031F44\n\t"
+        "_08081154: .4byte sBerryBlender\n\t"
         "_08081158: .4byte gSpecialVar_0x8004\n\t"
         "_0808115C: .4byte gRecvCmds\n\t"
         ".syntax divided\n\t"
@@ -4323,10 +4273,10 @@ __attribute__((naked)) void sub_08081160(void)
         "	b _080811D6\n\t"
         "	.align 2, 0\n\t"
         "_080811B0: .4byte gReceivedRemoteLinkPlayers\n\t"
-        "_080811B4: .4byte gUnknown_2031F44\n\t"
+        "_080811B4: .4byte sBerryBlender\n\t"
         "_080811B8: .4byte gSaveBlock2Ptr\n\t"
         "_080811BC: .4byte gMain\n\t"
-        "_080811C0: .4byte SPECIAL_GetBattlePyramidHint\n\t"
+        "_080811C0: .4byte 0x00000201\n\t"
         "_080811C4:\n\t"
         "	ldr r0, _08081218\n\t"
         "	ldrh r1, [r0, #0x2e]\n\t"
@@ -4372,7 +4322,7 @@ __attribute__((naked)) void sub_08081160(void)
         "	b _08081244\n\t"
         "	.align 2, 0\n\t"
         "_08081218: .4byte gMain\n\t"
-        "_0808121C: .4byte gUnknown_2031F44\n\t"
+        "_0808121C: .4byte sBerryBlender\n\t"
         "_08081220: .4byte gSprites\n\t"
         "_08081224: .4byte gSendCmd\n\t"
         "_08081228: .4byte 0x00004523\n\t"
@@ -4444,7 +4394,7 @@ __attribute__((naked)) void sub_08081160(void)
         "_080812A4: .4byte 0x00002345\n\t"
         "_080812A8: .4byte gUnknown_2031F75\n\t"
         "_080812AC: .4byte gMain\n\t"
-        "_080812B0: .4byte SPECIAL_LeadMonHasEffortRibbon\n\t"
+        "_080812B0: .4byte 0x00000123\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4533,7 +4483,7 @@ __attribute__((naked)) void sub_080812B4(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808136C: .4byte gUnknown_2031F44\n\t"
+        "_0808136C: .4byte sBerryBlender\n\t"
         "_08081370: .4byte 0x00057E03\n\t"
         "_08081374: .4byte 0x000003E7\n\t"
         "_08081378: .4byte CB2_HandleBlenderEndGame + 1\n\t"
@@ -4807,7 +4757,7 @@ __attribute__((naked)) void CalculatePokeblockColor(void)
         "	lsls r0, r2, #0x10\n\t"
         "	b _0808157E\n\t"
         "	.align 2, 0\n\t"
-        "_08081550: .4byte gUnknown_3000DF8\n\t"
+        "_08081550: .4byte sPokeblockPresentFlavors\n\t"
         "_08081554:\n\t"
         "	cmp r0, #1\n\t"
         "	bne _0808155C\n\t"
@@ -4897,7 +4847,7 @@ __attribute__((naked)) void sub_080815CC(void)
         "	strh r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080815D4: .4byte gUnknown_3000E04\n\t"
+        "_080815D4: .4byte sDebug_MaxRPMStage\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4911,7 +4861,7 @@ __attribute__((naked)) void sub_080815D8(void)
         "	ldrsh r0, [r0, r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080815E0: .4byte gUnknown_3000E04\n\t"
+        "_080815E0: .4byte sDebug_MaxRPMStage\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4924,7 +4874,7 @@ __attribute__((naked)) void sub_080815E4(void)
         "	strh r0, [r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080815EC: .4byte gUnknown_3000E06\n\t"
+        "_080815EC: .4byte sDebug_GameTimeStage\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -4938,7 +4888,7 @@ __attribute__((naked)) void sub_080815F0(void)
         "	ldrsh r0, [r0, r1]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_080815F8: .4byte gUnknown_3000E06\n\t"
+        "_080815F8: .4byte sDebug_GameTimeStage\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5049,7 +4999,7 @@ __attribute__((naked)) void Blender_CalculatePokeblock(void)
         "	strh r4, [r1]\n\t"
         "	b _080816C0\n\t"
         "	.align 2, 0\n\t"
-        "_080816B8: .4byte gUnknown_3000DE8\n\t"
+        "_080816B8: .4byte sPokeblockFlavors\n\t"
         "_080816BC:\n\t"
         "	subs r0, r2, r3\n\t"
         "	strh r0, [r1]\n\t"
@@ -5164,11 +5114,11 @@ __attribute__((naked)) void Blender_CalculatePokeblock(void)
         "	strh r3, [r1]\n\t"
         "	b _080817BA\n\t"
         "	.align 2, 0\n\t"
-        "_080817A0: .4byte gUnknown_3000DE8\n\t"
-        "_080817A4: .4byte gUnknown_2031F48\n\t"
-        "_080817A8: .4byte SPECIAL_GetDaysUntilPacifidlogTMAvailable\n\t"
-        "_080817AC: .4byte gUnknown_2031F70\n\t"
-        "_080817B0: .4byte gUnknown_2031F5C\n\t"
+        "_080817A0: .4byte sPokeblockFlavors\n\t"
+        "_080817A4: .4byte sDebug_PokeblockFactorFlavors\n\t"
+        "_080817A8: .4byte 0x0000014D\n\t"
+        "_080817AC: .4byte sDebug_PokeblockFactorRPM\n\t"
+        "_080817B0: .4byte sDebug_PokeblockFactorFlavorsAfterRPM\n\t"
         "_080817B4: .4byte sBlackPokeblockFlavorFlags\n\t"
         "_080817B8:\n\t"
         "	strh r2, [r1]\n\t"
@@ -5226,7 +5176,7 @@ __attribute__((naked)) void Blender_CalculatePokeblock(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808181C: .4byte gUnknown_3000DE8\n\t"
+        "_0808181C: .4byte sPokeblockFlavors\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -5251,8 +5201,6 @@ __attribute__((naked)) void Debug_CalculatePokeblock(void)
     );
 }
 
-
-
 __attribute__((naked)) void sub_0808183C(void)
 {
     __asm__(".syntax unified\n\t"
@@ -5273,7 +5221,7 @@ __attribute__((naked)) void sub_0808183C(void)
         "	movs r2, #5\n\t"
         "	b _080818B6\n\t"
         "	.align 2, 0\n\t"
-        "_0808185C: .4byte gUnknown_2031F44\n\t"
+        "_0808185C: .4byte sBerryBlender\n\t"
         "_08081860: .4byte 0x00000383\n\t"
         "_08081864:\n\t"
         "	ldr r3, _08081878\n\t"
@@ -5511,7 +5459,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08081A18: .4byte gUnknown_2031F44\n\t"
+        "_08081A18: .4byte sBerryBlender\n\t"
         "_08081A1C: .4byte _08081A20\n\t"
         "_08081A20:\n\t"
         "	.4byte _08081A54\n\t"
@@ -5555,7 +5503,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	blo _08081A68\n\t"
         "	b _08081E74\n\t"
         "	.align 2, 0\n\t"
-        "_08081A8C: .4byte gUnknown_2031F44\n\t"
+        "_08081A8C: .4byte sBerryBlender\n\t"
         "_08081A90: .4byte gSpecialVar_0x8004\n\t"
         "_08081A94:\n\t"
         "	ldr r4, _08081AC4\n\t"
@@ -5582,7 +5530,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	adds r0, #1\n\t"
         "	b _08081AD2\n\t"
         "	.align 2, 0\n\t"
-        "_08081AC4: .4byte gUnknown_2031F44\n\t"
+        "_08081AC4: .4byte sBerryBlender\n\t"
         "_08081AC8: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_08081ACC:\n\t"
         "	adds r1, r2, #0\n\t"
@@ -5600,7 +5548,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	bl Blender_ControlHitPitch\n\t"
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08081AE8: .4byte gUnknown_2031F44\n\t"
+        "_08081AE8: .4byte sBerryBlender\n\t"
         "_08081AEC: .4byte gMPlayInfo_SE2\n\t"
         "_08081AF0:\n\t"
         "	bl GetMultiplayerId\n\t"
@@ -5689,7 +5637,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	.align 2, 0\n\t"
         "_08081B94: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_08081B98: .4byte gWirelessCommType\n\t"
-        "_08081B9C: .4byte gUnknown_2031F44\n\t"
+        "_08081B9C: .4byte sBerryBlender\n\t"
         "_08081BA0: .4byte 0x000011BC\n\t"
         "_08081BA4: .4byte 0x000011C4\n\t"
         "_08081BA8:\n\t"
@@ -5721,7 +5669,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	ldr r1, [r4]\n\t"
         "	b _08081E78\n\t"
         "	.align 2, 0\n\t"
-        "_08081BE0: .4byte gUnknown_2031F44\n\t"
+        "_08081BE0: .4byte sBerryBlender\n\t"
         "_08081BE4:\n\t"
         "	bl GetBlockReceivedStatus\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -5787,7 +5735,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	bls _08081C32\n\t"
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08081C60: .4byte gUnknown_2031F44\n\t"
+        "_08081C60: .4byte sBerryBlender\n\t"
         "_08081C64: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_08081C68: .4byte gWirelessCommType\n\t"
         "_08081C6C: .4byte gBlockRecvBuffer\n\t"
@@ -5807,7 +5755,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
         "_08081C8C: .4byte gBlockRecvBuffer\n\t"
-        "_08081C90: .4byte gUnknown_2031F44\n\t"
+        "_08081C90: .4byte sBerryBlender\n\t"
         "_08081C94:\n\t"
         "	bl Blender_PrintBlendingRanking\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -5831,7 +5779,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	bl IncrementGameStat\n\t"
         "	b _08081E74\n\t"
         "	.align 2, 0\n\t"
-        "_08081CC0: .4byte gUnknown_3005AF8\n\t"
+        "_08081CC0: .4byte gInGameOpponentsNo\n\t"
         "_08081CC4:\n\t"
         "	movs r0, #0x21\n\t"
         "	bl IncrementGameStat\n\t"
@@ -5856,7 +5804,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	ldr r1, [r6]\n\t"
         "	b _08081E78\n\t"
         "	.align 2, 0\n\t"
-        "_08081CF4: .4byte gUnknown_2031F44\n\t"
+        "_08081CF4: .4byte sBerryBlender\n\t"
         "_08081CF8: .4byte 0x000011B4\n\t"
         "_08081CFC: .4byte sText_WouldLikeToBlendAnotherBerry\n\t"
         "_08081D00:\n\t"
@@ -5873,7 +5821,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	ldr r1, [r4]\n\t"
         "	b _08081E78\n\t"
         "	.align 2, 0\n\t"
-        "_08081D1C: .4byte gUnknown_2031F44\n\t"
+        "_08081D1C: .4byte sBerryBlender\n\t"
         "_08081D20: .4byte sYesNoWindowTemplate_ContinuePlaying\n\t"
         "_08081D24:\n\t"
         "	bl Menu_ProcessInputNoWrapClearOnChoose\n\t"
@@ -5926,7 +5874,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	bls _08081D5A\n\t"
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08081D84: .4byte gUnknown_2031F44\n\t"
+        "_08081D84: .4byte sBerryBlender\n\t"
         "_08081D88:\n\t"
         "	ldr r1, _08081DC8\n\t"
         "	ldr r0, [r1]\n\t"
@@ -5960,7 +5908,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	bls _08081D9C\n\t"
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08081DC8: .4byte gUnknown_2031F44\n\t"
+        "_08081DC8: .4byte sBerryBlender\n\t"
         "_08081DCC:\n\t"
         "	ldr r6, _08081DFC\n\t"
         "	adds r0, r6, #0\n\t"
@@ -5985,7 +5933,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	b _08081E30\n\t"
         "	.align 2, 0\n\t"
         "_08081DFC: .4byte gSendCmd\n\t"
-        "_08081E00: .4byte gUnknown_2031F44\n\t"
+        "_08081E00: .4byte sBerryBlender\n\t"
         "_08081E04: .4byte 0x00009999\n\t"
         "_08081E08:\n\t"
         "	bl GetFirstFreePokeblockSlot\n\t"
@@ -6039,9 +5987,9 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	ldr r0, [r2]\n\t"
         "	b _08081EB8\n\t"
         "	.align 2, 0\n\t"
-        "_08081E68: .4byte gUnknown_3005AF8\n\t"
+        "_08081E68: .4byte gInGameOpponentsNo\n\t"
         "_08081E6C: .4byte CB2_HandlePlayerPlayAgainChoice + 1\n\t"
-        "_08081E70: .4byte gUnknown_2031F44\n\t"
+        "_08081E70: .4byte sBerryBlender\n\t"
         "_08081E74:\n\t"
         "	ldr r0, _08081E84\n\t"
         "	ldr r1, [r0]\n\t"
@@ -6053,7 +6001,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	strb r0, [r1]\n\t"
         "	b _08081EBA\n\t"
         "	.align 2, 0\n\t"
-        "_08081E84: .4byte gUnknown_2031F44\n\t"
+        "_08081E84: .4byte sBerryBlender\n\t"
         "_08081E88:\n\t"
         "	ldr r6, _08081F08\n\t"
         "	ldr r4, [r6]\n\t"
@@ -6109,7 +6057,7 @@ __attribute__((naked)) void CB2_HandleBlenderEndGame(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08081F08: .4byte gUnknown_2031F44\n\t"
+        "_08081F08: .4byte sBerryBlender\n\t"
         "_08081F0C: .4byte 0x000011B4\n\t"
         "_08081F10: .4byte sText_CommunicationStandby\n\t"
         "_08081F14: .4byte CB2_HandlePlayerLinkPlayAgainChoice + 1\n\t"
@@ -6139,7 +6087,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08081F38: .4byte gUnknown_2031F44\n\t"
+        "_08081F38: .4byte sBerryBlender\n\t"
         "_08081F3C: .4byte _08081F40\n\t"
         "_08081F40:\n\t"
         "	.4byte _08081F5C\n\t"
@@ -6159,7 +6107,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	movs r0, #1\n\t"
         "	b _08082028\n\t"
         "	.align 2, 0\n\t"
-        "_08081F70: .4byte gUnknown_2031F44\n\t"
+        "_08081F70: .4byte sBerryBlender\n\t"
         "_08081F74:\n\t"
         "	bl IsLinkTaskFinished\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -6178,7 +6126,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	strb r0, [r1]\n\t"
         "	b _08082058\n\t"
         "	.align 2, 0\n\t"
-        "_08081F98: .4byte gUnknown_2031F44\n\t"
+        "_08081F98: .4byte sBerryBlender\n\t"
         "_08081F9C: .4byte gSoftResetDisabled\n\t"
         "_08081FA0:\n\t"
         "	bl WriteSaveBlock2\n\t"
@@ -6186,7 +6134,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	ldr r2, [r0]\n\t"
         "	b _0808201E\n\t"
         "	.align 2, 0\n\t"
-        "_08081FAC: .4byte gUnknown_2031F44\n\t"
+        "_08081FAC: .4byte sBerryBlender\n\t"
         "_08081FB0:\n\t"
         "	ldr r1, [r4]\n\t"
         "	movs r2, #0x84\n\t"
@@ -6225,7 +6173,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	str r1, [r0]\n\t"
         "	b _08082058\n\t"
         "	.align 2, 0\n\t"
-        "_08081FFC: .4byte gUnknown_2031F44\n\t"
+        "_08081FFC: .4byte sBerryBlender\n\t"
         "_08082000:\n\t"
         "	ldr r0, _08082018\n\t"
         "	ldr r1, [r0]\n\t"
@@ -6240,7 +6188,7 @@ __attribute__((naked)) void LinkPlayAgainHandleSaving(void)
         "	str r0, [r1]\n\t"
         "	b _08082058\n\t"
         "	.align 2, 0\n\t"
-        "_08082018: .4byte gUnknown_2031F44\n\t"
+        "_08082018: .4byte sBerryBlender\n\t"
         "_0808201C:\n\t"
         "	ldr r2, [r4]\n\t"
         "_0808201E:\n\t"
@@ -6305,7 +6253,7 @@ __attribute__((naked)) void CB2_HandlePlayerLinkPlayAgainChoice(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082080: .4byte gUnknown_2031F44\n\t"
+        "_08082080: .4byte sBerryBlender\n\t"
         "_08082084: .4byte _08082088\n\t"
         "_08082088:\n\t"
         "	.4byte _080820BC\n\t"
@@ -6489,7 +6437,7 @@ __attribute__((naked)) void CB2_HandlePlayerLinkPlayAgainChoice(void)
         "	str r2, [r0]\n\t"
         "	b _080822F8\n\t"
         "	.align 2, 0\n\t"
-        "_08082214: .4byte gUnknown_2031F44\n\t"
+        "_08082214: .4byte sBerryBlender\n\t"
         "_08082218:\n\t"
         "	bl LinkPlayAgainHandleSaving\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -6501,7 +6449,7 @@ __attribute__((naked)) void CB2_HandlePlayerLinkPlayAgainChoice(void)
         "	ldr r1, [r0]\n\t"
         "	b _080822D8\n\t"
         "	.align 2, 0\n\t"
-        "_08082230: .4byte gUnknown_2031F44\n\t"
+        "_08082230: .4byte sBerryBlender\n\t"
         "_08082234:\n\t"
         "	ldr r1, [r6]\n\t"
         "	adds r1, #0x63\n\t"
@@ -6526,7 +6474,7 @@ __attribute__((naked)) void CB2_HandlePlayerLinkPlayAgainChoice(void)
         "	ldr r1, [r0]\n\t"
         "	b _080822D8\n\t"
         "	.align 2, 0\n\t"
-        "_08082264: .4byte gUnknown_2031F44\n\t"
+        "_08082264: .4byte sBerryBlender\n\t"
         "_08082268:\n\t"
         "	ldr r0, _080822A8\n\t"
         "	ldrb r1, [r0, #7]\n\t"
@@ -6621,7 +6569,7 @@ __attribute__((naked)) void CB2_HandlePlayerLinkPlayAgainChoice(void)
         "	.align 2, 0\n\t"
         "_08082334: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_08082338: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic + 1\n\t"
-        "_0808233C: .4byte gUnknown_2031F44\n\t"
+        "_0808233C: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6646,7 +6594,7 @@ __attribute__((naked)) void CB2_HandlePlayerPlayAgainChoice(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808235C: .4byte gUnknown_2031F44\n\t"
+        "_0808235C: .4byte sBerryBlender\n\t"
         "_08082360: .4byte _08082364\n\t"
         "_08082364:\n\t"
         "	.4byte _08082390\n\t"
@@ -6760,7 +6708,7 @@ __attribute__((naked)) void CB2_HandlePlayerPlayAgainChoice(void)
         "	strb r0, [r1]\n\t"
         "	b _080824AE\n\t"
         "	.align 2, 0\n\t"
-        "_08082460: .4byte gUnknown_2031F44\n\t"
+        "_08082460: .4byte sBerryBlender\n\t"
         "_08082464:\n\t"
         "	ldr r0, _08082484\n\t"
         "	ldrb r1, [r0, #7]\n\t"
@@ -6818,7 +6766,7 @@ __attribute__((naked)) void CB2_HandlePlayerPlayAgainChoice(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080824E8: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic + 1\n\t"
-        "_080824EC: .4byte gUnknown_2031F44\n\t"
+        "_080824EC: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -6870,7 +6818,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	b _08082564\n\t"
         "	.align 2, 0\n\t"
         "_0808254C: .4byte 0x0000AAAA\n\t"
-        "_08082550: .4byte gUnknown_2031F44\n\t"
+        "_08082550: .4byte sBerryBlender\n\t"
         "_08082554:\n\t"
         "	ldr r2, _0808256C\n\t"
         "	ldr r0, [r2]\n\t"
@@ -6886,7 +6834,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	ldr r1, _08082570\n\t"
         "	b _08082580\n\t"
         "	.align 2, 0\n\t"
-        "_0808256C: .4byte gUnknown_2031F44\n\t"
+        "_0808256C: .4byte sBerryBlender\n\t"
         "_08082570: .4byte 0x00001111\n\t"
         "_08082574:\n\t"
         "	ldr r0, _080825AC\n\t"
@@ -6923,7 +6871,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	b _08082610\n\t"
         "	.align 2, 0\n\t"
         "_080825AC: .4byte 0x00002222\n\t"
-        "_080825B0: .4byte gUnknown_2031F44\n\t"
+        "_080825B0: .4byte sBerryBlender\n\t"
         "_080825B4: .4byte 0x00001111\n\t"
         "_080825B8:\n\t"
         "	ldr r6, _080825E4\n\t"
@@ -7008,7 +6956,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	ldr r4, _08082660\n\t"
         "	b _0808266A\n\t"
         "	.align 2, 0\n\t"
-        "_0808265C: .4byte gUnknown_2031F44\n\t"
+        "_0808265C: .4byte sBerryBlender\n\t"
         "_08082660: .4byte 0x00007779\n\t"
         "_08082664:\n\t"
         "	adds r0, r5, #1\n\t"
@@ -7041,7 +6989,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	strh r0, [r4, #2]\n\t"
         "	b _080826C0\n\t"
         "	.align 2, 0\n\t"
-        "_080826A0: .4byte gUnknown_2031F44\n\t"
+        "_080826A0: .4byte sBerryBlender\n\t"
         "_080826A4: .4byte gSendCmd\n\t"
         "_080826A8: .4byte 0x00002222\n\t"
         "_080826AC:\n\t"
@@ -7061,7 +7009,7 @@ __attribute__((naked)) void sub_080824F0(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080826C8: .4byte 0x00001111\n\t"
-        "_080826CC: .4byte gUnknown_2031F44\n\t"
+        "_080826CC: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7118,7 +7066,7 @@ __attribute__((naked)) void sub_080826D0(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082730: .4byte gUnknown_2031F44\n\t"
+        "_08082730: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7133,7 +7081,7 @@ __attribute__((naked)) u16 GetBlenderArrowPosition()
         "	ldrh r0, [r0]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_08082740: .4byte gUnknown_2031F44\n\t"
+        "_08082740: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7187,7 +7135,7 @@ __attribute__((naked)) void sub_08082744(void)
         "	.align 2, 0\n\t"
         "_0808279C: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_080827A0: .4byte gWirelessCommType\n\t"
-        "_080827A4: .4byte gUnknown_2031F44\n\t"
+        "_080827A4: .4byte sBerryBlender\n\t"
         "_080827A8: .4byte gSendCmd\n\t"
         "_080827AC:\n\t"
         "	ldr r3, _080827E0\n\t"
@@ -7217,7 +7165,7 @@ __attribute__((naked)) void sub_08082744(void)
         "	b _08082806\n\t"
         "	.align 2, 0\n\t"
         "_080827E0: .4byte gRecvCmds\n\t"
-        "_080827E4: .4byte gUnknown_2031F44\n\t"
+        "_080827E4: .4byte sBerryBlender\n\t"
         "_080827E8:\n\t"
         "	ldr r0, _0808280C\n\t"
         "	ldr r1, [r0]\n\t"
@@ -7238,7 +7186,7 @@ __attribute__((naked)) void sub_08082744(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_0808280C: .4byte gUnknown_2031F44\n\t"
+        "_0808280C: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7277,7 +7225,7 @@ __attribute__((naked)) void BerryBlender_SetBackgroundsPos(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082854: .4byte gUnknown_2031F44\n\t"
+        "_08082854: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7434,7 +7382,7 @@ __attribute__((naked)) void sub_080828A0(void)
         "	.align 2, 0\n\t"
         "_0808296C: .4byte gSineTable\n\t"
         "_08082970: .4byte gSprites\n\t"
-        "_08082974: .4byte gUnknown_2031F44\n\t"
+        "_08082974: .4byte sBerryBlender\n\t"
         "_08082978: .4byte sSpriteTemplate_Particles\n\t"
         "_0808297C: .4byte gSprites + 0x1c\n\t"
         "_08082980: .4byte sub_08082858 + 1\n\t"
@@ -7543,7 +7491,7 @@ __attribute__((naked)) void Blender_SetParticipantBerryData(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082A28: .4byte gUnknown_2031F44\n\t"
+        "_08082A28: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7714,7 +7662,7 @@ __attribute__((naked)) void sub_08082ADC(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082B58: .4byte gUnknown_2031F44\n\t"
+        "_08082B58: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7745,7 +7693,7 @@ __attribute__((naked)) void sub_08082B5C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082B88: .4byte gUnknown_2031F44\n\t"
+        "_08082B88: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -7933,7 +7881,7 @@ __attribute__((naked)) void sub_08082C4C(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082CCC: .4byte gUnknown_2031F44\n\t"
+        "_08082CCC: .4byte sBerryBlender\n\t"
         "_08082CD0: .4byte 0x06006458\n\t"
         "_08082CD4: .4byte 0x00008072\n\t"
         ".syntax divided\n\t"
@@ -8017,7 +7965,7 @@ __attribute__((naked)) void sub_08082D28(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082D4C: .4byte gUnknown_2031F44\n\t"
+        "_08082D4C: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -8118,7 +8066,7 @@ __attribute__((naked)) void sub_08082D9C(void)
         "	movs r0, #0\n\t"
         "	b _08082E0C\n\t"
         "	.align 2, 0\n\t"
-        "_08082DF4: .4byte gUnknown_2031F44\n\t"
+        "_08082DF4: .4byte sBerryBlender\n\t"
         "_08082DF8:\n\t"
         "	movs r1, #0x8e\n\t"
         "	lsls r1, r1, #1\n\t"
@@ -8158,7 +8106,7 @@ __attribute__((naked)) void sub_08082E14(void)
         "	strh r1, [r0, #0x26]\n\t"
         "	bx lr\n\t"
         "	.align 2, 0\n\t"
-        "_08082E30: .4byte gUnknown_2031F44\n\t"
+        "_08082E30: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -8191,7 +8139,7 @@ __attribute__((naked)) void TryUpdateBerryBlenderRecord(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08082E60: .4byte gSaveBlock1Ptr\n\t"
-        "_08082E64: .4byte gUnknown_2031F44\n\t"
+        "_08082E64: .4byte sBerryBlender\n\t"
         "_08082E68: .4byte 0x000009BC\n\t"
         ".syntax divided\n\t"
     );
@@ -8221,7 +8169,7 @@ __attribute__((naked)) void Blender_PrintBlendingResults(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08082E90: .4byte gUnknown_2031F44\n\t"
+        "_08082E90: .4byte sBerryBlender\n\t"
         "_08082E94: .4byte _08082E98\n\t"
         "_08082E98:\n\t"
         "	.4byte _08082EB4\n\t"
@@ -8296,7 +8244,7 @@ __attribute__((naked)) void Blender_PrintBlendingResults(void)
         "	str r0, [r2]\n\t"
         "	b _08083248\n\t"
         "	.align 2, 0\n\t"
-        "_08082F2C: .4byte gUnknown_2031F44\n\t"
+        "_08082F2C: .4byte sBerryBlender\n\t"
         "_08082F30: .4byte gSprites\n\t"
         "_08082F34:\n\t"
         "	ldr r1, _08083154\n\t"
@@ -8547,7 +8495,7 @@ __attribute__((naked)) void Blender_PrintBlendingResults(void)
         "	b _0808328C\n\t"
         "	.align 2, 0\n\t"
         "_08083154: .4byte sText_BlendingResults\n\t"
-        "_08083158: .4byte gUnknown_2031F44\n\t"
+        "_08083158: .4byte sBerryBlender\n\t"
         "_0808315C: .4byte sUnused + 5\n\t"
         "_08083160: .4byte sText_Dot\n\t"
         "_08083164: .4byte gLinkPlayers + 8\n\t"
@@ -8656,7 +8604,7 @@ __attribute__((naked)) void Blender_PrintBlendingResults(void)
         "	strb r0, [r1]\n\t"
         "	b _0808328C\n\t"
         "	.align 2, 0\n\t"
-        "_08083250: .4byte gUnknown_2031F44\n\t"
+        "_08083250: .4byte sBerryBlender\n\t"
         "_08083254: .4byte sub_080838C4 + 1\n\t"
         "_08083258: .4byte gSpecialVar_ItemId\n\t"
         "_0808325C: .4byte 0x000011B4\n\t"
@@ -8848,7 +8796,7 @@ __attribute__((naked)) void Blender_SortScores(void)
         "	mov sl, r3\n\t"
         "	b _080833D8\n\t"
         "	.align 2, 0\n\t"
-        "_080833C4: .4byte gUnknown_2031F44\n\t"
+        "_080833C4: .4byte sBerryBlender\n\t"
         "_080833C8:\n\t"
         "	mov r4, sp\n\t"
         "	adds r0, r4, r5\n\t"
@@ -8962,7 +8910,7 @@ __attribute__((naked)) void Blender_SortScores(void)
         "	movs r3, #0\n\t"
         "	b _080834B0\n\t"
         "	.align 2, 0\n\t"
-        "_080834A0: .4byte gUnknown_2031F44\n\t"
+        "_080834A0: .4byte sBerryBlender\n\t"
         "_080834A4: .4byte gReceivedRemoteLinkPlayers\n\t"
         "_080834A8:\n\t"
         "	bl GetMultiplayerId\n\t"
@@ -9008,7 +8956,7 @@ __attribute__((naked)) void Blender_SortScores(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_080834F8: .4byte gUnknown_2031F44\n\t"
+        "_080834F8: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -9036,7 +8984,7 @@ __attribute__((naked)) void Blender_PrintBlendingRanking(void)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08083520: .4byte gUnknown_2031F44\n\t"
+        "_08083520: .4byte sBerryBlender\n\t"
         "_08083524: .4byte _08083528\n\t"
         "_08083528:\n\t"
         "	.4byte _08083544\n\t"
@@ -9301,7 +9249,7 @@ __attribute__((naked)) void Blender_PrintBlendingRanking(void)
         "	.align 2, 0\n\t"
         "_0808374C: .4byte sText_Ranking\n\t"
         "_08083750: .4byte sSpriteTemplate_ScoreSymbols\n\t"
-        "_08083754: .4byte gUnknown_2031F44\n\t"
+        "_08083754: .4byte sBerryBlender\n\t"
         "_08083758: .4byte gSprites\n\t"
         "_0808375C: .4byte SpriteCallbackDummy + 1\n\t"
         "_08083760: .4byte sUnused + 10\n\t"
@@ -9339,7 +9287,7 @@ __attribute__((naked)) void Blender_PrintBlendingRanking(void)
         "	b _080837B6\n\t"
         "	.align 2, 0\n\t"
         "_080837A4: .4byte gMain\n\t"
-        "_080837A8: .4byte gUnknown_2031F44\n\t"
+        "_080837A8: .4byte sBerryBlender\n\t"
         "_080837AC:\n\t"
         "	ldr r1, [r2]\n\t"
         "	movs r0, #0\n\t"
@@ -9516,8 +9464,8 @@ __attribute__((naked)) void sub_080838C4(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_08083910: .4byte gTasks\n\t"
-        "_08083914: .4byte SPECIAL_BufferFavorLadyPlayerName\n\t"
-        "_08083918: .4byte gUnknown_2031F44\n\t"
+        "_08083914: .4byte 0x0000016F\n\t"
+        "_08083918: .4byte sBerryBlender\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -9614,7 +9562,7 @@ __attribute__((naked)) void TryAddContestLinkTvShow(void)
         "	b _08083A4C\n\t"
         "	.align 2, 0\n\t"
         "_080839D4: .4byte gReceivedRemoteLinkPlayers\n\t"
-        "_080839D8: .4byte gUnknown_2031F44\n\t"
+        "_080839D8: .4byte sBerryBlender\n\t"
         "_080839DC: .4byte gLinkPlayers + 8\n\t"
         "_080839E0:\n\t"
         "	mov r0, r8\n\t"
@@ -9839,801 +9787,4 @@ __attribute__((naked)) void Blender_PrintText(void)
     );
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// The Japanese layout has a distinct record-window arrangement, but the
-// data serves the same unused bookkeeping and record-display roles as US.
-
-// JP data follows function emission to preserve the existing agbcc output.
-#define BB_DATA(name) __attribute__((section(".rodata.blender." #name), aligned(1)))
-static const u16 sBlenderCenter_Pal[] BB_DATA(sBlenderCenter_Pal) = INCGFX_U16("graphics/berry_blender/center.png", ".gbapal");
-
-static const u8 sBlenderCenter_Tilemap[] BB_DATA(sBlenderCenter_Tilemap) = INCBIN_U8("graphics/berry_blender/center_map.bin");
-
-static const u16 sBlenderOuter_Pal[] BB_DATA(sBlenderOuter_Pal) = INCGFX_U16("graphics/berry_blender/outer.png", ".gbapal");
-
-static const u16 sUnused_Pal[] BB_DATA(sUnused_Pal) = INCGFX_U16("graphics/berry_blender/unused.pal", ".gbapal");
-
-static const u16 sEmpty_Pal[16 * 14] BB_DATA(sEmpty_Pal) = {0};
-
-static const u8 sUnusedText_YesNo[] BB_DATA(sUnusedText_YesNo) = _("はい　\nいいえ");
-
-static const u8 sUnusedText_2[] BB_DATA(sUnusedText_2) = _("▶");
-
-static const u8 sUnusedText_Space[] BB_DATA(sUnusedText_Space) = _("　");
-
-static const u8 sUnusedText_Terminating[] BB_DATA(sUnusedText_Terminating) = _("しゅうりょうまちです　　　");
-
-static const u8 sUnusedText_LinkPartnerNotFound[] BB_DATA(sUnusedText_LinkPartnerNotFound) = _("あいてがみつからないようです\nもういちどやりなおしてください\p");
-
-static const u8 sText_BerryBlenderStart[] BB_DATA(sText_BerryBlenderStart) = _(
-    "きのみブレンダーを　きどうします\p"
-    "バッグから　きのみブレンダーに　いれる\n"
-    "きのみを　えらんでください\p");
-
-static const u8 sJPText_Cool[] BB_DATA(sJPText_Cool) = _("カッコイ");
-
-static const u8 sJPText_Cute[] BB_DATA(sJPText_Cute) = _("カワイイ");
-
-static const u8 sJPText_Beautiful[] BB_DATA(sJPText_Beautiful) = _("ウツクシ");
-
-static const u8 sJPText_Smart[] BB_DATA(sJPText_Smart) = _("カシコイ");
-
-static const u8 sJPText_Tough[] BB_DATA(sJPText_Tough) = _("タクマシ");
-
-static const u8 sText_NewParagraph[] BB_DATA(sText_NewParagraph) = _("\p");
-
-static const u8 sText_WasMade[] BB_DATA(sText_WasMade) = _("　ができた！");
-
-static const u8 sJPText_LegacyName1[10] BB_DATA(sJPText_LegacyName1) = _("てつじ");
-
-static const u8 sJPText_LegacyName2[10] BB_DATA(sJPText_LegacyName2) = _("あきと");
-
-static const u8 sJPText_LegacyName3[10] BB_DATA(sJPText_LegacyName3) = _("シゲル");
-
-static const u8 sJPText_LegacyName4[10] BB_DATA(sJPText_LegacyName4) = _("ヨシノリ");
-
-static const u8 sJPText_PokLabel2[6] BB_DATA(sJPText_PokLabel2) = _("2Pok");
-
-static const u8 sJPText_PokLabel3[6] BB_DATA(sJPText_PokLabel3) = _("3Pok");
-
-static const u8 sJPText_PokLabel4[6] BB_DATA(sJPText_PokLabel4) = _("4Pok");
-
-static const u8 sJPText_PlayerLabel1[4] BB_DATA(sJPText_PlayerLabel1) = _("1P");
-
-static const u8 sJPText_PlayerLabel2[4] BB_DATA(sJPText_PlayerLabel2) = _("2P");
-
-static const u8 sJPText_PlayerLabel3[4] BB_DATA(sJPText_PlayerLabel3) = _("3P");
-
-static const u8 sJPText_PlayerLabel4[4] BB_DATA(sJPText_PlayerLabel4) = _("4P");
-
-static const u8 sText_Mister[] BB_DATA(sText_Mister) = _("おじさん");
-
-static const u8 sText_Laddie[] BB_DATA(sText_Laddie) = _("　おとこのこ");
-
-static const u8 sText_Lassie[] BB_DATA(sText_Lassie) = _("おんなのこ");
-
-static const u8 sText_Master[6] BB_DATA(sText_Master) = _("めいじん");
-
-static const u8 sText_Dude[] BB_DATA(sText_Dude) = _("おにいさん");
-
-static const u8 sText_Miss[] BB_DATA(sText_Miss) = _("おばさん");
-
-static const u8 sText_PressAToStart[] BB_DATA(sText_PressAToStart) = _("　Aボタンで　スタートします");
-
-static const u8 sText_PleaseWaitAWhile[] BB_DATA(sText_PleaseWaitAWhile) = _("しょうしょうおまちください");
-
-static const u8 sText_CommunicationStandby[] BB_DATA(sText_CommunicationStandby) = _("つうしんたいきちゅうです");
-
-static const u8 sText_WouldLikeToBlendAnotherBerry[] BB_DATA(sText_WouldLikeToBlendAnotherBerry) = _(
-    "もういちど　きのみを　まぜますか？\n"
-    "　　　　");
-
-static const u8 sText_RunOutOfBerriesForBlending[] BB_DATA(sText_RunOutOfBerriesForBlending) = _(
-    "きのみブレンダーに　いれる　きのみが\n"
-    "ないので　これいじょう　できません\p");
-
-static const u8 sText_YourPokeblockCaseIsFull[] BB_DATA(sText_YourPokeblockCaseIsFull) = _("ポロックケースが　いっぱいの　ようです\p");
-
-static const u8 sText_HasNoBerriesToPut[] BB_DATA(sText_HasNoBerriesToPut) = _(
-    "は　きのみブレンダーに\n"
-    "いれる　きのみがないようです");
-
-static const u8 sText_ApostropheSPokeblockCaseIsFull[] BB_DATA(sText_ApostropheSPokeblockCaseIsFull) = _(
-    "は　ポロックケースが\n"
-    "いっぱいの　ようです\p");
-
-static const u8 sText_BlendingResults[] BB_DATA(sText_BlendingResults) = _("まぜたけっか");
-
-static const u8 sText_BerryUsed[] BB_DATA(sText_BerryUsed) = _("いれた　たね");
-
-static const u8 sText_SpaceBerry[] BB_DATA(sText_SpaceBerry) = _("のみ");
-
-static const u8 sText_Time[] BB_DATA(sText_Time) = _("じかん");
-
-static const u8 sText_Min[] BB_DATA(sText_Min) = _("ふん");
-
-static const u8 sText_Sec[] BB_DATA(sText_Sec) = _("びょう");
-
-static const u8 sText_MaximumSpeed[] BB_DATA(sText_MaximumSpeed) = _("さいこうそくど");
-
-static const u8 sText_RPM[] BB_DATA(sText_RPM) = _("rpm");
-
-static const u8 sText_Dot[] BB_DATA(sText_Dot) = _(",");
-
-static const u8 sText_NewLine[] BB_DATA(sText_NewLine) = _("\n");
-
-static const u8 sText_Space[] BB_DATA(sText_Space) = _("　");
-
-static const u8 sText_Ranking[] BB_DATA(sText_Ranking) = _("ランキング");
-
-static const u8 sText_TheLevelIs[] BB_DATA(sText_TheLevelIs) = _("レベル");
-
-static const u8 sText_TheFeelIs[] BB_DATA(sText_TheFeelIs) = _("で　なめらかさは");
-
-static const u8 sText_Dot2[4] BB_DATA(sText_Dot2) = _("だ");
-
-static const struct BgTemplate sBgTemplates[3] BB_DATA(sBgTemplates) =
-{
-    {
-        .bg = 0,
-        .charBaseIndex = 3,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0,
-    },
-    {
-        .bg = 1,
-        .charBaseIndex = 2,
-        .mapBaseIndex = 12,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 1,
-        .baseTile = 0,
-    },
-    {
-        .bg = 2,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 8,
-        .screenSize = 1,
-        .paletteMode = 1,
-        .priority = 0,
-        .baseTile = 0,
-    }
-};
-
-static const struct WindowTemplate sWindowTemplates[] BB_DATA(sWindowTemplates) =
-{
-    {
-        .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 6,
-        .width = 7,
-        .height = 2,
-        .paletteNum = 14,
-        .baseBlock = 40,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 22,
-        .tilemapTop = 6,
-        .width = 7,
-        .height = 2,
-        .paletteNum = 14,
-        .baseBlock = 54,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 12,
-        .width = 7,
-        .height = 2,
-        .paletteNum = 14,
-        .baseBlock = 68,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 22,
-        .tilemapTop = 12,
-        .width = 7,
-        .height = 2,
-        .paletteNum = 14,
-        .baseBlock = 82,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 4,
-        .tilemapTop = 15,
-        .width = 22,
-        .height = 4,
-        .paletteNum = 14,
-        .baseBlock = 96,
-    },
-    {
-        .bg = 0,
-        .tilemapLeft = 5,
-        .tilemapTop = 3,
-        .width = 21,
-        .height = 14,
-        .paletteNum = 14,
-        .baseBlock = 96,
-    },
-    {
-        .bg = 255,
-        .tilemapLeft = 0,
-        .tilemapTop = 0,
-        .width = 0,
-        .height = 0,
-        .paletteNum = 0,
-        .baseBlock = 0,
-    },
-};
-
-static const struct WindowTemplate sYesNoWindowTemplate_ContinuePlaying BB_DATA(sYesNoWindowTemplate_ContinuePlaying) =
-{
-        .bg = 0,
-        .tilemapLeft = 21,
-        .tilemapTop = 9,
-        .width = 5,
-        .height = 4,
-        .paletteNum = 14,
-        .baseBlock = 184,
-    };
-
-static const s8 sPlayerArrowQuadrant[BLENDER_MAX_PLAYERS][2] BB_DATA(sPlayerArrowQuadrant) =
-{
-    {-1, -1},
-    { 1, -1},
-    {-1,  1},
-    { 1,  1}
-};
-
-static const u8 sPlayerArrowPos[BLENDER_MAX_PLAYERS][2] BB_DATA(sPlayerArrowPos) =
-{
-    { 72,  32},
-    {168,  32},
-    { 72, 128},
-    {168, 128}
-};
-
-static const u8 sPlayerIdMap[BLENDER_MAX_PLAYERS - 1][BLENDER_MAX_PLAYERS] BB_DATA(sPlayerIdMap) =
-{
-    {NO_PLAYER, 0, 1, NO_PLAYER}, // 2 Players
-    {NO_PLAYER, 0, 1,         2}, // 3 Players
-    {        0, 1, 2,         3}  // 4 Players
-};
-
-static const u16 sArrowStartPos[] BB_DATA(sArrowStartPos) = {
-    0,
-    MAX_ARROW_POS / 4 * 3, // 0xC000
-    MAX_ARROW_POS / 4,     // 0x4000
-    MAX_ARROW_POS / 4 * 2  // 0x8000
-};
-
-static const u8 sArrowStartPosIds[BLENDER_MAX_PLAYERS - 1] BB_DATA(sArrowStartPosIds) = {1, 1, 0};
-
-static const u8 sArrowHitRangeStart[BLENDER_MAX_PLAYERS] BB_DATA(sArrowHitRangeStart) = {32, 224, 96, 160};
-
-static const TaskFunc sLocalOpponentTasks[] BB_DATA(sLocalOpponentTasks) =
-{
-    (TaskFunc)sub_080808C0,
-    (TaskFunc)sub_080809EC,
-    (TaskFunc)sub_08080B14,
-};
-
-static const struct OamData sOam_PlayerArrow BB_DATA(sOam_PlayerArrow) =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
-    .tileNum = 0,
-    .priority = 1,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopLeft[] BB_DATA(sAnim_PlayerArrow_TopLeft) =
-{
-    ANIMCMD_FRAME(16, 5, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopRight[] BB_DATA(sAnim_PlayerArrow_TopRight) =
-{
-    ANIMCMD_FRAME(16, 5, .vFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomLeft[] BB_DATA(sAnim_PlayerArrow_BottomLeft) =
-{
-    ANIMCMD_FRAME(16, 5, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomRight[] BB_DATA(sAnim_PlayerArrow_BottomRight) =
-{
-    ANIMCMD_FRAME(16, 5, 0, 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopLeft_Flash[] BB_DATA(sAnim_PlayerArrow_TopLeft_Flash) =
-{
-    ANIMCMD_FRAME(48, 2, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_FRAME(32, 5, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_FRAME(48, 3, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_FRAME(16, 5, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopRight_Flash[] BB_DATA(sAnim_PlayerArrow_TopRight_Flash) =
-{
-    ANIMCMD_FRAME(48, 2, .vFlip = TRUE),
-    ANIMCMD_FRAME(32, 5, .vFlip = TRUE),
-    ANIMCMD_FRAME(48, 3, .vFlip = TRUE),
-    ANIMCMD_FRAME(16, 5, .vFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomLeft_Flash[] BB_DATA(sAnim_PlayerArrow_BottomLeft_Flash) =
-{
-    ANIMCMD_FRAME(48, 2, .hFlip = TRUE),
-    ANIMCMD_FRAME(32, 5, .hFlip = TRUE),
-    ANIMCMD_FRAME(48, 3, .hFlip = TRUE),
-    ANIMCMD_FRAME(16, 5, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomRight_Flash[] BB_DATA(sAnim_PlayerArrow_BottomRight_Flash) =
-{
-    ANIMCMD_FRAME(48, 2, 0, 0),
-    ANIMCMD_FRAME(32, 5, 0, 0),
-    ANIMCMD_FRAME(48, 3, 0, 0),
-    ANIMCMD_FRAME(16, 5, 0, 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopLeft_Off[] BB_DATA(sAnim_PlayerArrow_TopLeft_Off) =
-{
-    ANIMCMD_FRAME(0, 5, .vFlip = TRUE, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_TopRight_Off[] BB_DATA(sAnim_PlayerArrow_TopRight_Off) =
-{
-    ANIMCMD_FRAME(0, 5, .vFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomLeft_Off[] BB_DATA(sAnim_PlayerArrow_BottomLeft_Off) =
-{
-    ANIMCMD_FRAME(0, 5, .hFlip = TRUE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_PlayerArrow_BottomRight_Off[] BB_DATA(sAnim_PlayerArrow_BottomRight_Off) =
-{
-    ANIMCMD_FRAME(0, 5, 0, 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_PlayerArrow[] BB_DATA(sAnims_PlayerArrow) =
-{
-    sAnim_PlayerArrow_TopLeft,
-    sAnim_PlayerArrow_TopRight,
-    sAnim_PlayerArrow_BottomLeft,
-    sAnim_PlayerArrow_BottomRight,
-    sAnim_PlayerArrow_TopLeft_Flash,
-    sAnim_PlayerArrow_TopRight_Flash,
-    sAnim_PlayerArrow_BottomLeft_Flash,
-    sAnim_PlayerArrow_BottomRight_Flash,
-    sAnim_PlayerArrow_TopLeft_Off,
-    sAnim_PlayerArrow_TopRight_Off,
-    sAnim_PlayerArrow_BottomLeft_Off,
-    sAnim_PlayerArrow_BottomRight_Off
-};
-
-static const struct SpriteSheet sSpriteSheet_PlayerArrow BB_DATA(sSpriteSheet_PlayerArrow) =
-{
-    gBerryBlenderPlayerArrow_Gfx, 0x800, GFXTAG_PLAYER_ARROW
-};
-
-static const struct SpritePalette sSpritePal_BlenderMisc BB_DATA(sSpritePal_BlenderMisc) =
-{
-    gBerryBlenderMiscPalette, PALTAG_MISC
-};
-
-static const struct SpritePalette sSpritePal_PlayerArrow BB_DATA(sSpritePal_PlayerArrow) =
-{
-    gBerryBlenderArrowPalette, PALTAG_PLAYER_ARROW
-};
-
-static const struct SpriteTemplate sSpriteTemplate_PlayerArrow BB_DATA(sSpriteTemplate_PlayerArrow) =
-{
-    .tileTag = GFXTAG_PLAYER_ARROW,
-    .paletteTag = PALTAG_PLAYER_ARROW,
-    .oam = &sOam_PlayerArrow,
-    .anims = sAnims_PlayerArrow,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = (void (*)(struct Sprite *))sub_08082E14
-};
-
-static const struct OamData sOam_ScoreSymbols BB_DATA(sOam_ScoreSymbols) =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x16),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x16),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_ScoreSymbols_Good[] BB_DATA(sAnim_ScoreSymbols_Good) =
-{
-    ANIMCMD_FRAME(0, 20),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ScoreSymbols_Miss[] BB_DATA(sAnim_ScoreSymbols_Miss) =
-{
-    ANIMCMD_FRAME(4, 20, 1, 0),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ScoreSymbols_BestFlash[] BB_DATA(sAnim_ScoreSymbols_BestFlash) =
-{
-    ANIMCMD_FRAME(8, 4),
-    ANIMCMD_FRAME(12, 4),
-    ANIMCMD_FRAME(8, 4),
-    ANIMCMD_FRAME(12, 4),
-    ANIMCMD_FRAME(8, 4),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_ScoreSymbols_BestStatic[] BB_DATA(sAnim_ScoreSymbols_BestStatic) =
-{
-    ANIMCMD_FRAME(8, 4),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_ScoreSymbols[] BB_DATA(sAnims_ScoreSymbols) =
-{
-    [SCOREANIM_GOOD]        = sAnim_ScoreSymbols_Good,
-    [SCOREANIM_MISS]        = sAnim_ScoreSymbols_Miss,
-    [SCOREANIM_BEST_FLASH]  = sAnim_ScoreSymbols_BestFlash,
-    [SCOREANIM_BEST_STATIC] = sAnim_ScoreSymbols_BestStatic,
-};
-
-static const struct SpriteSheet sSpriteSheet_ScoreSymbols BB_DATA(sSpriteSheet_ScoreSymbols) =
-{
-    gBerryBlenderScoreSymbols_Gfx, 0x200, GFXTAG_SCORE_SYMBOLS
-};
-
-static const struct SpriteTemplate sSpriteTemplate_ScoreSymbols BB_DATA(sSpriteTemplate_ScoreSymbols) =
-{
-    .tileTag = GFXTAG_SCORE_SYMBOLS,
-    .paletteTag = PALTAG_MISC,
-    .oam = &sOam_ScoreSymbols,
-    .anims = sAnims_ScoreSymbols,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = (void (*)(struct Sprite *))sub_08082984
-};
-
-static const struct OamData sOam_Particles BB_DATA(sOam_Particles) =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(8x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(8x8),
-    .tileNum = 0,
-    .priority = 1,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_SparkleCrossToX[] BB_DATA(sAnim_SparkleCrossToX) =
-{
-    ANIMCMD_FRAME(0, 3),
-    ANIMCMD_FRAME(1, 4),
-    ANIMCMD_FRAME(3, 5),
-    ANIMCMD_FRAME(1, 4),
-    ANIMCMD_FRAME(0, 3),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_SparkleXToCross[] BB_DATA(sAnim_SparkleXToCross) =
-{
-    ANIMCMD_FRAME(0, 3),
-    ANIMCMD_FRAME(2, 4),
-    ANIMCMD_FRAME(4, 5),
-    ANIMCMD_FRAME(2, 4),
-    ANIMCMD_FRAME(0, 3),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_SparkleFull[] BB_DATA(sAnim_SparkleFull) =
-{
-    ANIMCMD_FRAME(0, 2),
-    ANIMCMD_FRAME(1, 2),
-    ANIMCMD_FRAME(2, 2),
-    ANIMCMD_FRAME(4, 4),
-    ANIMCMD_FRAME(3, 3),
-    ANIMCMD_FRAME(2, 2),
-    ANIMCMD_FRAME(1, 2),
-    ANIMCMD_FRAME(0, 2),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_GreenArrow[] BB_DATA(sAnim_GreenArrow) =
-{
-    ANIMCMD_FRAME(5, 5, 1, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_GreenDot[] BB_DATA(sAnim_GreenDot) =
-{
-    ANIMCMD_FRAME(6, 5, 1, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_Particles[] BB_DATA(sAnims_Particles) =
-{
-    sAnim_SparkleCrossToX, // Only this effect is ever used, rest go unused
-    sAnim_SparkleXToCross,
-    sAnim_SparkleFull,
-    sAnim_GreenArrow,
-    sAnim_GreenDot,
-};
-
-static const struct SpriteSheet sSpriteSheet_Particles BB_DATA(sSpriteSheet_Particles) =
-{
-    gBerryBlenderParticles_Gfx, 0xE0, GFXTAG_PARTICLES
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Particles BB_DATA(sSpriteTemplate_Particles) =
-{
-    .tileTag = GFXTAG_PARTICLES,
-    .paletteTag = PALTAG_MISC,
-    .oam = &sOam_Particles,
-    .anims = sAnims_Particles,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy
-};
-
-static const struct OamData sOam_CountdownNumbers BB_DATA(sOam_CountdownNumbers) =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
-    .tileNum = 0,
-    .priority = 1,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_CountdownNumbers_3[] BB_DATA(sAnim_CountdownNumbers_3) =
-{
-    ANIMCMD_FRAME(32, 30),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_CountdownNumbers_2[] BB_DATA(sAnim_CountdownNumbers_2) =
-{
-    ANIMCMD_FRAME(16, 30),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_CountdownNumbers_1[] BB_DATA(sAnim_CountdownNumbers_1) =
-{
-    ANIMCMD_FRAME(0, 30),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_CountdownNumbers[] BB_DATA(sAnims_CountdownNumbers) =
-{
-    sAnim_CountdownNumbers_3,
-    sAnim_CountdownNumbers_2,
-    sAnim_CountdownNumbers_1,
-};
-
-static const struct SpriteSheet sSpriteSheet_CountdownNumbers BB_DATA(sSpriteSheet_CountdownNumbers) =
-{
-    gBerryBlenderCountdownNumbers_Gfx, 0x600, GFXTAG_COUNTDOWN_NUMBERS
-};
-
-static const struct SpriteTemplate sSpriteTemplate_CountdownNumbers BB_DATA(sSpriteTemplate_CountdownNumbers) =
-{
-    .tileTag = GFXTAG_COUNTDOWN_NUMBERS,
-    .paletteTag = PALTAG_MISC,
-    .oam = &sOam_CountdownNumbers,
-    .anims = sAnims_CountdownNumbers,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = (void (*)(struct Sprite *))sub_08082A2C
-};
-
-static const struct OamData sOam_Start BB_DATA(sOam_Start) =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x32),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x32),
-    .tileNum = 0,
-    .priority = 1,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_Start[] BB_DATA(sAnim_Start) =
-{
-    ANIMCMD_FRAME(0, 30),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sAnims_Start[] BB_DATA(sAnims_Start) =
-{
-    sAnim_Start,
-};
-
-static const struct SpriteSheet sSpriteSheet_Start BB_DATA(sSpriteSheet_Start) =
-{
-    gBerryBlenderStart_Gfx, 0x400, GFXTAG_START
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Start BB_DATA(sSpriteTemplate_Start) =
-{
-    .tileTag = GFXTAG_START,
-    .paletteTag = PALTAG_MISC,
-    .oam = &sOam_Start,
-    .anims = sAnims_Start,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = (void (*)(struct Sprite *))sub_08082ADC
-};
-
-static const s16 sBerrySpriteData[][5] BB_DATA(sBerrySpriteData) =
-{
-    {-10,  20,  10,   2,   1},
-    {250,  20,  10,  -2,   1},
-    {-10, 140,  10,   2,  -1},
-    {250, 140,  10,  -2,  -1},
-};
-
-static const u8 sOpponentBerrySets[NUM_NPC_BERRIES * 2][3] BB_DATA(sOpponentBerrySets) =
-{
-    // These sets are used if the player chose one of the 5 NPC berries
-    {ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1, ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1},   // player chose Cheri Berry
-    {ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1, ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1},   // player chose Chesto Berry
-    {ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1},  // player chose Pecha Berry
-    {ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1},   // player chose Rawst Berry
-    {ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1},  // player chose Aspear Berry
-
-    // These sets are used if the player chose a different berry (set is selected by player's berry % 5)
-    {ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1,  ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1},   // player chose Leppa, Figy, ...
-    {ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1},  // player chose Oran, Wiki, ...
-    {ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1},   // player chose Persim, Mago, ...
-    {ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1},  // player chose Lum, Aguav, ...
-    {ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1},   // player chose Sitrus, Iapapa, ...
-};
-
-static const u8 sBerryMasterBerries[] BB_DATA(sBerryMasterBerries) = {
-    ITEM_TO_BERRY(ITEM_SPELON_BERRY) - 1,
-    ITEM_TO_BERRY(ITEM_PAMTRE_BERRY) - 1,
-    ITEM_TO_BERRY(ITEM_WATMEL_BERRY) - 1,
-    ITEM_TO_BERRY(ITEM_DURIN_BERRY) - 1,
-    ITEM_TO_BERRY(ITEM_BELUE_BERRY) - 1
-};
-
-static const u8 sNumPlayersToSpeedDivisor[] BB_DATA(sNumPlayersToSpeedDivisor) = {1, 1, 2, 3, 4};
-
-static const u8 sBlackPokeblockFlavorFlags[] BB_DATA(sBlackPokeblockFlavorFlags) =
-{
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_BITTER) | (1 << FLAVOR_SWEET),
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_SWEET) | (1 << FLAVOR_DRY),
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_DRY) | (1 << FLAVOR_SPICY),
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_BITTER) | (1 << FLAVOR_DRY),
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_BITTER) | (1 << FLAVOR_SPICY),
-    (1 << FLAVOR_BITTER) | (1 << FLAVOR_SWEET) | (1 << FLAVOR_DRY),
-    (1 << FLAVOR_BITTER) | (1 << FLAVOR_SWEET) | (1 << FLAVOR_SPICY),
-    (1 << FLAVOR_BITTER) | (1 << FLAVOR_DRY) | (1 << FLAVOR_SPICY),
-    (1 << FLAVOR_SWEET) | (1 << FLAVOR_DRY) | (1 << FLAVOR_SPICY),
-    (1 << FLAVOR_SOUR) | (1 << FLAVOR_SWEET) | (1 << FLAVOR_SPICY),
-};
-
-static const u8 sJPBlackPokeblockFlavorExtraData[] BB_DATA(sJPBlackPokeblockFlavorExtraData) = {11, 10, 3, 15, 8, 255};
-
-static const u8 sJPText_SavingDontTurnOffPower[] BB_DATA(sJPText_SavingDontTurnOffPower) = _(
-    "ポケモンレポートに　かきこんでいます　　　　\n"
-    "でんげんを　きらないで　ください　　　　　　");
-
-static const u8 sJPText_GoodTvReady[] BB_DATA(sJPText_GoodTvReady) = _(
-    "\n"
-    "いいTVができました　");
-
-static const u8 sJPText_BadTvReady[] BB_DATA(sJPText_BadTvReady) = _(
-    "\n"
-    "ダメTVができました　");
-
-static const u8 sJPText_Flavors[][5] BB_DATA(sJPText_Flavors) = {
-    _("からい"),
-    _("しぶい"),
-    _("あまい"),
-    _("にがい"),
-    _("すっぱい"),
-};
-
-static const u8 sUnused[] BB_DATA(sUnused) = {
-    6, 6, 6, 6, 5,
-    3, 3, 3, 2, 2,
-    3, 3, 3, 3, 2,
-};
-
-static const struct WindowTemplate sBlenderRecordWindowTemplate BB_DATA(sBlenderRecordWindowTemplate) = {
-    .bg = 0,
-    .tilemapLeft = 6,
-    .tilemapTop = 4,
-    .width = 16,
-    .height = 12,
-    .paletteNum = 15,
-    .baseBlock = 8,
-};
+#include "data/berry_blender.h"

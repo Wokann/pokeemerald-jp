@@ -2600,9 +2600,8 @@ STRINGS_RECORD_MIXING const u8 gText_RecordMixingComplete[] = _(
 
 
 
-#define BB_DATA(name) __attribute__((section(".rodata.blender." #name), aligned(1)))
-const u8 gText_BlenderMaxSpeedRecord[] BB_DATA(gText_BlenderMaxSpeedRecord) = _("きのみブレンダー\nさいこうそくど　ランキング！");
-const u8 gText_234Players[] BB_DATA(gText_234Players) = _("ふたり\nさんにん\nよにん");
+
+
 
 
 
