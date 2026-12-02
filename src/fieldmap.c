@@ -25,14 +25,13 @@ struct ConnectionFlags
     u8 east:1;
 };
 
-// JP: these live in the JP EWRAM/data sections; wired via ld_script_jp.txt
-static u16 sBackupMapData[MAX_MAP_DATA_SIZE] __attribute__((section(".bss.sBackupMapData"), aligned(4))) = {0};
-struct MapHeader gMapHeader __attribute__((section(".bss.gMapHeader"), aligned(4))) = {0};
-struct Camera gCamera __attribute__((section(".bss.gCamera"), aligned(4))) = {0};
-static struct ConnectionFlags sMapConnectionFlags __attribute__((section(".bss.sMapConnectionFlags"), aligned(4))) = {0};
-static u32 sFiller __attribute__((section(".bss.sFiller"), aligned(4), used)) = 0;
-struct BackupMapLayout gBackupMapLayout __attribute__((section(".bss.gBackupMapLayout"), aligned(4))) = {0};
-static const struct ConnectionFlags sDummyConnectionFlags __attribute__((section(".rodata.fieldmap_constants"), aligned(1))) = {0};
+EWRAM_DATA static u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
+EWRAM_DATA struct MapHeader gMapHeader = {0};
+EWRAM_DATA struct Camera gCamera = {0};
+EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};
+EWRAM_DATA static u32 UNUSED sFiller = 0;
+COMMON_DATA ALIGNED(16) struct BackupMapLayout gBackupMapLayout = {0};
+static const struct ConnectionFlags sDummyConnectionFlags = {0};
 STATIC_ASSERT(sizeof(struct ConnectionFlags) == 4, MapConnectionFlagsJpCopyLayout);
 
 static void InitMapLayoutData(const struct MapHeader *mapHeader);

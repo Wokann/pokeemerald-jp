@@ -6,7 +6,7 @@
 #define TILE_FLAG_SURFABLE       (1 << 1)
 #define TILE_FLAG_UNUSED         (1 << 2) // Roughly all of the traversable metatiles. Set but never read
 
-static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] __attribute__((section(".rodata.metatile_bit_attributes"), aligned(1))) =
+static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] =
 {
     [MB_NORMAL]                          = TILE_FLAG_UNUSED,
     [MB_TALL_GRASS]                      = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
@@ -209,7 +209,7 @@ bool8 MetatileBehavior_IsReflective(u8 metatileBehavior)
         return FALSE;
 }
 
-bool8 MetatileBehavior_IsIce(u8 metatileBehavior)
+bool8 MetatileBehavior_IsIce_2(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_ICE)
         return TRUE;
@@ -350,7 +350,7 @@ bool8 MetatileBehavior_IsForcedMovementTile(u8 metatileBehavior)
         return FALSE;
 }
 
-bool8 MetatileBehavior_IsIce_2(u8 metatileBehavior)
+bool8 MetatileBehavior_IsIce(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_ICE)
         return TRUE;
