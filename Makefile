@@ -1043,7 +1043,7 @@ $(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 # Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
+$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1147,8 +1147,6 @@ $(C_BUILDDIR)/tileset_anims.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/mystery_gift_server.o $(C_BUILDDIR)/mystery_gift_link.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/wonder_news.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/union_room_chat.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/berry_crush.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/dodrio_berry_picking.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1231,7 +1229,6 @@ $(C_BUILDDIR)/lilycove_lady.o: CC1 = $(PREPROC) -i src/lilycove_lady.c charmap.t
 $(C_BUILDDIR)/apprentice.o: CC1 = $(PREPROC) -i src/apprentice.c charmap.txt | $(CC)
 $(C_BUILDDIR)/battle_tower.o: CC1 = $(PREPROC) -i src/battle_tower.c charmap.txt | $(CC)
 $(C_BUILDDIR)/braille.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/mystery_gift_client.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/librfu_sio32id.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/berry_fix_program.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/contest_link_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -1313,8 +1310,6 @@ $(C_BUILDDIR)/battle_interface.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffu
 # functions (ProcessRecvCmds onward) stay in asm/link_mid.s.
 
 
-$(C_BUILDDIR)/mystery_gift.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
-$(C_BUILDDIR)/mystery_gift_view.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 
 # link_rfu_3 is wired function-by-function (see ld_script_jp.txt); the
 # still-asm functions stay in asm/link_rfu.s.
@@ -2106,17 +2101,7 @@ $(C_BUILDDIR)/fonts.d: src/fonts.c Makefile | tools
 
 
 
-$(C_BUILDDIR)/mystery_gift_view.o: src/mystery_gift_view.c Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/mystery_gift_view.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mystery_gift_view.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/mystery_gift_view.gen.s
 
-$(C_BUILDDIR)/mystery_gift_scripts.o: src/mystery_gift_scripts.c Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/mystery_gift_scripts.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/mystery_gift_scripts.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/mystery_gift_scripts.gen.s
 
 $(C_BUILDDIR)/union_room_chat.o: src/union_room_chat.c Makefile
 	@mkdir -p $(dir $@)
@@ -8113,6 +8098,10 @@ $(C_BUILDDIR)/libc/%.d: src/libc/%.c Makefile | tools
 $(C_BUILDDIR)/libc/mprec.d: src/libc/mprec.c Makefile | tools
 	@mkdir -p $(dir $@)
 	cpp -M -MT $(patsubst %.d,%.o,$@) -MT $@ -I tools/agbcc-src/libc/include -I tools/agbcc-src/ginclude -I tools/agbcc-src/libc/stdlib -D__IEEE_LITTLE_ENDIAN -nostdinc -undef -x c $< > $@
+
+$(addprefix $(C_BUILDDIR)/,mystery_gift.d mystery_gift_view.d mystery_gift_server.d mystery_gift_client.d mystery_gift_link.d mystery_gift_scripts.d wonder_news.d): $(C_BUILDDIR)/%.d: src/%.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
 
 -include $(filter-out $(MAKEFILE_LIST),$(C_DEPFILES))
 

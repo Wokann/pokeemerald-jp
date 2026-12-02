@@ -158,10 +158,6 @@ static u32 GetRewardType(struct WonderNewsMetadata *data)
     }
 }
 
-#define WONDER_NEWS_ASSERT_DATA __attribute__((section(".rodata.wonder_news_assert"), aligned(4)))
+static const char sAssertFile[] ALIGNED(4) = "menews_jisan.c";
 
-static const char sAssertFile[] WONDER_NEWS_ASSERT_DATA = "menews_jisan.c";
-
-static const char sAssertExpr[] WONDER_NEWS_ASSERT_DATA = "0";
-
-#undef WONDER_NEWS_ASSERT_DATA
+static const char sAssertExpr[] ALIGNED(4) = "0";

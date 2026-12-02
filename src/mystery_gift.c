@@ -15,7 +15,7 @@
 #define GAME_DATA_VALID_GIFT_TYPE_1 (1 << 2)
 #define GAME_DATA_VALID_GIFT_TYPE_2 (1 << 9)
 
-extern EWRAM_DATA bool32 sStatsEnabled; // 0x02022924
+static EWRAM_DATA bool32 sStatsEnabled = FALSE;
 static const u16 sReceivedGiftFlags[]; // 0x082C3304
 extern void WonderNews_Reset(void);
 extern bool32 ValidateSavedRamScript(void);
@@ -615,9 +615,7 @@ static void IncrementCardStatForNewTrainer(u32 stat, u32 trainerId, u32 *trainer
         IncrementCardStat(stat);
 }
 
-#define MYSTERY_GIFT_CORE_DATA __attribute__((section(".rodata.mystery_gift_core"), aligned(4)))
-
-static const u16 sReceivedGiftFlags[] MYSTERY_GIFT_CORE_DATA =
+static const u16 sReceivedGiftFlags[] ALIGNED(4) =
 {
     FLAG_RECEIVED_AURORA_TICKET,
     FLAG_RECEIVED_MYSTIC_TICKET,
@@ -641,8 +639,6 @@ static const u16 sReceivedGiftFlags[] MYSTERY_GIFT_CORE_DATA =
     FLAG_WONDER_CARD_UNUSED_17,
 };
 
-static const char sMeventAssertFile[] MYSTERY_GIFT_CORE_DATA = "mevent.c";
+static const char sMeventAssertFile[] ALIGNED(4) = "mevent.c";
 
-static const char sMeventAssertExpr0[] MYSTERY_GIFT_CORE_DATA = "0";
-
-#undef MYSTERY_GIFT_CORE_DATA
+static const char sMeventAssertExpr0[] ALIGNED(4) = "0";

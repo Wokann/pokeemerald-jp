@@ -3,44 +3,41 @@
 #include "mystery_gift_server.h"
 #include "mystery_gift.h"
 
-#define MYSTERY_GIFT_SCRIPTS_DATA __attribute__((section(".rodata.mystery_gift_scripts"), aligned(4)))
-
 // JP initialization copies 0x400 bytes starting at Init; keep these scripts adjacent.
-static const u8 sText_CanceledReadingCard[] MYSTERY_GIFT_SCRIPTS_DATA = _("カードの　よみこみを\nキャンセル　しました");
-
+static const u8 sText_CanceledReadingCard[] ALIGNED(4) = _("カードの　よみこみを\nキャンセル　しました");
 
 //==================
 // Client scripts
 //==================
 
-const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[] MYSTERY_GIFT_SCRIPTS_DATA = {
+const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[] ALIGNED(4) = {
     {CLI_RECV, MG_LINKID_CLIENT_SCRIPT},
     {CLI_COPY_RECV}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_SendGameData[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_SendGameData[] ALIGNED(4) = {
     {CLI_LOAD_GAME_DATA},
     {CLI_SEND_LOADED},
     {CLI_RECV, MG_LINKID_CLIENT_SCRIPT},
     {CLI_COPY_RECV}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_CantAccept[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_CantAccept[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_CANT_ACCEPT}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_CommError[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_CommError[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_COMM_ERROR}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_NothingSent[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_NothingSent[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_NOTHING_SENT}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_SaveCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_SaveCard[] ALIGNED(4) = {
     {CLI_RECV, MG_LINKID_CARD},
     {CLI_SAVE_CARD},
     {CLI_RECV, MG_LINKID_RAM_SCRIPT},
@@ -49,7 +46,7 @@ static const struct MysteryGiftClientCmd sClientScript_SaveCard[] MYSTERY_GIFT_S
     {CLI_RETURN, CLI_MSG_CARD_RECEIVED}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_SaveNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_SaveNews[] ALIGNED(4) = {
     {CLI_RECV, MG_LINKID_NEWS},
     {CLI_SAVE_NEWS},
     {CLI_SEND_LOADED}, // Send whether or not the News was saved (read by sServerScript_SendNews)
@@ -57,17 +54,17 @@ static const struct MysteryGiftClientCmd sClientScript_SaveNews[] MYSTERY_GIFT_S
     {CLI_COPY_RECV}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_HadNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_HadNews[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_HAD_NEWS}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_NewsReceived[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_NewsReceived[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_NEWS_RECEIVED}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_AskToss[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_AskToss[] ALIGNED(4) = {
     {CLI_ASK_TOSS},
     {CLI_LOAD_TOSS_RESPONSE},
     {CLI_SEND_LOADED},
@@ -75,30 +72,29 @@ static const struct MysteryGiftClientCmd sClientScript_AskToss[] MYSTERY_GIFT_SC
     {CLI_COPY_RECV}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_Canceled[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_Canceled[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_COMM_CANCELED}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_HadCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_HadCard[] ALIGNED(4) = {
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_HAD_CARD}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_DynamicError[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_DynamicError[] ALIGNED(4) = {
     {CLI_RECV, MG_LINKID_DYNAMIC_MSG},
     {CLI_COPY_MSG},
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_BUFFER_FAILURE}
 };
 
-static const struct MysteryGiftClientCmd sClientScript_DynamicSuccess[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftClientCmd sClientScript_DynamicSuccess[] ALIGNED(4) = {
     {CLI_RECV, MG_LINKID_DYNAMIC_MSG},
     {CLI_COPY_MSG},
     {CLI_SEND_READY_END},
     {CLI_RETURN, CLI_MSG_BUFFER_SUCCESS}
 };
-
 
 //==================
 // Server scripts
@@ -108,28 +104,28 @@ static const struct MysteryGiftClientCmd sClientScript_DynamicSuccess[] MYSTERY_
 // (a script/text size and pointer to send to the client)
 #define PTR_ARG(pointer) .parameter = sizeof(pointer), .ptr = pointer
 
-static const struct MysteryGiftServerCmd sServerScript_CantSend[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_CantSend[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_CantAccept)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_CANT_SEND_GIFT_1}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_CommError[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_CommError[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_CommError)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_COMM_ERROR}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_ClientCanceledNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_ClientCanceledNews[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_Canceled)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_CLIENT_CANCELED}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_ClientCanceledCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_ClientCanceledCard[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_DynamicError)},
     {SVR_SEND},
     {SVR_LOAD_MSG, PTR_ARG(sText_CanceledReadingCard)},
@@ -138,14 +134,14 @@ static const struct MysteryGiftServerCmd sServerScript_ClientCanceledCard[] MYST
     {SVR_RETURN, SVR_MSG_CLIENT_CANCELED}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_HasNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_HasNews[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_HadNews)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_HAS_NEWS}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_SendNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_SendNews[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_SaveNews)},
     {SVR_SEND},
     {SVR_LOAD_NEWS},
@@ -159,7 +155,7 @@ static const struct MysteryGiftServerCmd sServerScript_SendNews[] MYSTERY_GIFT_S
     {SVR_RETURN, SVR_MSG_NEWS_SENT}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_SendCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_SendCard[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_SaveCard)},
     {SVR_SEND},
     {SVR_LOAD_CARD},
@@ -170,7 +166,7 @@ static const struct MysteryGiftServerCmd sServerScript_SendCard[] MYSTERY_GIFT_S
     {SVR_RETURN, SVR_MSG_CARD_SENT}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_TossPrompt[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_TossPrompt[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_AskToss)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_RESPONSE},
@@ -179,21 +175,21 @@ static const struct MysteryGiftServerCmd sServerScript_TossPrompt[] MYSTERY_GIFT
     {SVR_GOTO, .ptr = sServerScript_ClientCanceledCard} // Kept old card, cancel new one
 };
 
-static const struct MysteryGiftServerCmd sServerScript_HasCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_HasCard[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_HadCard)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_HAS_CARD}
 };
 
-static const struct MysteryGiftServerCmd sServerScript_NothingSent[] MYSTERY_GIFT_SCRIPTS_DATA = {
+static const struct MysteryGiftServerCmd sServerScript_NothingSent[] ALIGNED(4) = {
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_NothingSent)},
     {SVR_SEND},
     {SVR_RECV, MG_LINKID_READY_END},
     {SVR_RETURN, SVR_MSG_NOTHING_SENT}
 };
 
-const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderNews[] MYSTERY_GIFT_SCRIPTS_DATA = {
+const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderNews[] ALIGNED(4) = {
     {SVR_COPY_SAVED_NEWS},
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_SendGameData)},
     {SVR_SEND},
@@ -204,7 +200,7 @@ const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderNews[] MYST
     {SVR_GOTO, .ptr = sServerScript_SendNews}
 };
 
-const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderCard[] MYSTERY_GIFT_SCRIPTS_DATA = {
+const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderCard[] ALIGNED(4) = {
     {SVR_COPY_SAVED_CARD},
     {SVR_COPY_SAVED_RAM_SCRIPT},
     {SVR_LOAD_CLIENT_SCRIPT, PTR_ARG(sClientScript_SendGameData)},
@@ -218,5 +214,3 @@ const struct MysteryGiftServerCmd gMysteryGiftServerScript_SendWonderCard[] MYST
     {SVR_GOTO_IF_EQ, HAS_NO_CARD, sServerScript_SendCard},
     {SVR_GOTO, .ptr = sServerScript_HasCard} // HAS_SAME_CARD
 };
-
-#undef MYSTERY_GIFT_SCRIPTS_DATA

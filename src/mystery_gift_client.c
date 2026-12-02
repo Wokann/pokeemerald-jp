@@ -35,7 +35,7 @@ struct MeventClientData
     u32 unk4C;
 };
 
-extern EWRAM_DATA struct MeventClientData *gUnknown_2022934;
+static EWRAM_DATA struct MeventClientData *sClient = NULL;
 extern const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[];
 
 static u32 (*const sClientFuncs[])(void *);
@@ -49,41 +49,41 @@ void mevent_client_free_resources(void *data);
 
 void mevent_client_do_init(void *arg)
 {
-    gUnknown_2022934 = AllocZeroed(0x50);
-    mevent_client_init(gUnknown_2022934, 1, 0);
-    gUnknown_2022934->unk4C = arg;
+    sClient = AllocZeroed(0x50);
+    mevent_client_init(sClient, 1, 0);
+    sClient->unk4C = arg;
 }
 
 u32 mevent_client_do_exec(u16 *result)
 {
     u32 status;
 
-    if (gUnknown_2022934 == NULL)
+    if (sClient == NULL)
         return 6;
-    status = mevent_client_exec(gUnknown_2022934);
+    status = mevent_client_exec(sClient);
     if (status == 6)
     {
-        *result = gUnknown_2022934->result;
-        mevent_client_free_resources(gUnknown_2022934);
-        Free(gUnknown_2022934);
-        gUnknown_2022934 = NULL;
+        *result = sClient->result;
+        mevent_client_free_resources(sClient);
+        Free(sClient);
+        sClient = NULL;
     }
     return status;
 }
 
 void mevent_client_inc_flag(void)
 {
-    gUnknown_2022934->unkC++;
+    sClient->unkC++;
 }
 
 void *mevent_client_get_buffer(void)
 {
-    return gUnknown_2022934->unk20;
+    return sClient->unk20;
 }
 
 void mevent_client_set_param(u32 param)
 {
-    gUnknown_2022934->result = param;
+    sClient->result = param;
 }
 
 void mevent_client_init(void *data, s32 a, s32 b)
@@ -330,9 +330,7 @@ u32 mevent_client_exec(void *data)
     return funcs[cli->unk8](data);
 }
 
-#define MYSTERY_GIFT_CLIENT_DATA __attribute__((section(".rodata.mystery_gift_client"), aligned(4)))
-
-static u32 (*const sClientFuncs[])(void *) MYSTERY_GIFT_CLIENT_DATA = {
+static u32 (*const sClientFuncs[])(void *) ALIGNED(4) = {
     mainseq_0,
     Client_Done,
     Client_Recv,
@@ -342,5 +340,3 @@ static u32 (*const sClientFuncs[])(void *) MYSTERY_GIFT_CLIENT_DATA = {
     mainseq_6,
     mainseq_7,
 };
-
-#undef MYSTERY_GIFT_CLIENT_DATA

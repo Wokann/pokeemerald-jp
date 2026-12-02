@@ -6,7 +6,7 @@
 #include "script.h"
 #include "util.h"
 
-// JP-only mevent server. The original source was mevent_server.c; the
+// JP retains the mevent_server.c assertion strings; the
 // assert strings embedded in the ROM preserve its variable names
 // (svr->mainseqno, cmd->parameter/cmd->flag, ME_SEND_BUF_SIZE,
 // func_tbl).
@@ -71,7 +71,7 @@ struct MeventCmd
     u32 parameter;
 };
 
-extern EWRAM_DATA struct MeventServerData *gUnknown_2022930;
+static EWRAM_DATA struct MeventServerData *sServer = NULL;
 
 void mevent_srv_init_common(void *data, const u8 *script, s32 a, s32 b);
 u32 mevent_srv_exec_common(void *data);
@@ -86,29 +86,29 @@ void MysteryGiftLink_InitRecv(struct MeventServerSub *sub, u32 a, void *buffer);
 
 void mevent_srv_init_wnews(void)
 {
-    gUnknown_2022930 = AllocZeroed(0x60);
-    mevent_srv_init_common(gUnknown_2022930, gMysteryGiftServerScript_SendWonderNews, 0, 1);
+    sServer = AllocZeroed(0x60);
+    mevent_srv_init_common(sServer, gMysteryGiftServerScript_SendWonderNews, 0, 1);
 }
 
 void mevent_srv_new_wcard(void)
 {
-    gUnknown_2022930 = AllocZeroed(0x60);
-    mevent_srv_init_common(gUnknown_2022930, gMysteryGiftServerScript_SendWonderCard, 0, 1);
+    sServer = AllocZeroed(0x60);
+    mevent_srv_init_common(sServer, gMysteryGiftServerScript_SendWonderCard, 0, 1);
 }
 
 u32 mevent_srv_common_do_exec(u16 *result)
 {
     u32 status;
 
-    if (gUnknown_2022930 == NULL)
+    if (sServer == NULL)
         return 3;
-    status = mevent_srv_exec_common(gUnknown_2022930);
+    status = mevent_srv_exec_common(sServer);
     if (status == 3)
     {
-        *result = gUnknown_2022930->result;
-        mevent_srv_free_resources(gUnknown_2022930);
-        Free(gUnknown_2022930);
-        gUnknown_2022930 = NULL;
+        *result = sServer->result;
+        mevent_srv_free_resources(sServer);
+        Free(sServer);
+        sServer = NULL;
     }
     return status;
 }
@@ -188,19 +188,6 @@ u32 common_mainseq_3(void *data)
     if (mevent_srv_sub_send(&svr->sub))
         svr->mainseqno = 4;
     return 1;
-}
-
-u32 mevent_srv_exec_common(void *data)
-{
-    struct MeventServerData *svr = data;
-    u32 status;
-
-    if (svr->mainseqno > 4)
-        AGBAssert(sAssertFile, 0x228, sAssertExprMainseq, TRUE);
-    status = sServerFuncs[svr->mainseqno](svr);
-    if (svr->mainseqno > 4)
-        AGBAssert(sAssertFile, 0x22A, sAssertExprMainseq, TRUE);
-    return status;
 }
 
 u32 common_mainseq_4(void *data)
@@ -386,19 +373,30 @@ u32 common_mainseq_4(void *data)
     return 1;
 }
 
-#define MYSTERY_GIFT_SERVER_DATA __attribute__((section(".rodata.mystery_gift_server"), aligned(4)))
+u32 mevent_srv_exec_common(void *data)
+{
+    struct MeventServerData *svr = data;
+    u32 status;
 
-static const char sAssertFile[] MYSTERY_GIFT_SERVER_DATA = "mevent_server.c";
+    if (svr->mainseqno > 4)
+        AGBAssert(sAssertFile, 0x228, sAssertExprMainseq, TRUE);
+    status = sServerFuncs[svr->mainseqno](svr);
+    if (svr->mainseqno > 4)
+        AGBAssert(sAssertFile, 0x22A, sAssertExprMainseq, TRUE);
+    return status;
+}
 
-static const char sAssertExprSize[] MYSTERY_GIFT_SERVER_DATA = "size <= ME_SEND_BUF_SIZE";
+static const char sAssertFile[] ALIGNED(4) = "mevent_server.c";
 
-static const char sAssertExprParameter[] MYSTERY_GIFT_SERVER_DATA = "cmd->parameter == NULL";
+static const char sAssertExprSize[] ALIGNED(4) = "size <= ME_SEND_BUF_SIZE";
 
-static const char sAssertExprFlag[] MYSTERY_GIFT_SERVER_DATA = "cmd->flag == FALSE";
+static const char sAssertExprParameter[] ALIGNED(4) = "cmd->parameter == NULL";
 
-static const char sAssertExprFlagAndParameter[] MYSTERY_GIFT_SERVER_DATA = "cmd->flag == FALSE && cmd->parameter == NULL";
+static const char sAssertExprFlag[] ALIGNED(4) = "cmd->flag == FALSE";
 
-static u32 (*const sServerFuncs[])(void *) MYSTERY_GIFT_SERVER_DATA = {
+static const char sAssertExprFlagAndParameter[] ALIGNED(4) = "cmd->flag == FALSE && cmd->parameter == NULL";
+
+static u32 (*const sServerFuncs[])(void *) ALIGNED(4) = {
     Server_Init,
     Server_Done,
     common_mainseq_2,
@@ -406,6 +404,4 @@ static u32 (*const sServerFuncs[])(void *) MYSTERY_GIFT_SERVER_DATA = {
     common_mainseq_4,
 };
 
-static const char sAssertExprMainseq[] MYSTERY_GIFT_SERVER_DATA = "svr->mainseqno < NELEMS(func_tbl)";
-
-#undef MYSTERY_GIFT_SERVER_DATA
+static const char sAssertExprMainseq[] ALIGNED(4) = "svr->mainseqno < NELEMS(func_tbl)";
