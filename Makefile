@@ -1148,7 +1148,7 @@ $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ff
 
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/berry_fix_graphics.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/main_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
+$(C_BUILDDIR)/main_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/battle_controllers.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_main.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
@@ -7182,11 +7182,10 @@ $(C_BUILDDIR)/list_menu.d: src/list_menu.c Makefile charmap.txt | tools
 
 -include $(C_BUILDDIR)/list_menu.d
 
-$(C_BUILDDIR)/main_menu.o: src/main_menu.c charmap.txt $(PREPROC) | tools
+$(C_BUILDDIR)/main_menu.o: src/main_menu.c Makefile charmap.txt $(PREPROC) | tools
 	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(CC) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/main_menu.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/main_menu.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/main_menu.gen.s
+	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
+
 
 $(C_BUILDDIR)/main_menu.d: src/main_menu.c Makefile charmap.txt | tools
 	@mkdir -p $(dir $@)

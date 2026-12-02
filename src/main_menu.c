@@ -68,7 +68,7 @@ extern u8 sub_081984B0(u8 windowId, u8 fontId, u8 x, u8 y, u8 lineHeight, u8 ite
 extern void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 left, u8 top, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos);
 extern void Task_DisplayMainMenu(u8 taskId);
 void Task_MainMenuCheckSaveFile(u8 taskId);
-extern u16 sCurrItemAndOptionMenuCheck;
+
 static const u8 sTextColor_Headers[3];
 static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu;
 extern void MainMenu_FormatSavegameText(void);
@@ -89,8 +89,7 @@ extern void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 extern void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId);
 extern void Task_NewGameBirchSpeech_AreYouReady(u8 taskId);
 extern void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId);
-extern u8 sBirchSpeechMainTaskId;
-extern u8 sStartedPokeBallTask;
+
 
 static void Task_HighlightSelectedMainMenuItem(u8 taskId);
 static bool8 HandleMainMenuInput(u8 taskId);
@@ -157,6 +156,11 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 
 #define NUM_PRESET_NAMES 20
 #define BIRCH_DLG_BASE_TILE_NUM 0xE4
+
+static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
+static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
+
+static u8 sBirchSpeechMainTaskId;
 
 #define tPlayerSpriteId data[2]
 #define tPlayerGender data[6]
@@ -291,6 +295,114 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     CreateTask(Task_MainMenuCheckSaveFile, 0);
 
     return 0;
+}
+
+void Task_MainMenuCheckSaveFile(u8 taskId)
+{
+    register u32 taskOffset asm("r6");
+    register u32 paletteFadeActive asm("r5");
+    register void *address asm("r0");
+    s16 *data;
+
+    // Keep agbcc's JP register allocation for the three long-lived task values.
+    __asm__ volatile(
+        ".syntax unified\n\t"
+        "lsls r0, %1, #2\n\t"
+        "adds r0, r0, %1\n\t"
+        "lsls %0, r0, #3\n\t"
+        ".syntax divided"
+        : "=r"(taskOffset)
+        : "r"(taskId)
+        : "r0");
+    data = (s16 *)((u8 *)gTasks[0].data + taskOffset);
+    address = &gPaletteFade;
+    __asm__ volatile(
+        ".syntax unified\n\t"
+        "ldrb r1, [r0, #7]\n\t"
+        "movs r0, #0x80\n\t"
+        "ands r0, r1\n\t"
+        "lsls r0, r0, #0x18\n\t"
+        "lsrs %0, r0, #0x18\n\t"
+        ".syntax divided"
+        : "=r"(paletteFadeActive), "+r"(address)
+        :
+        : "r1");
+
+    if (!paletteFadeActive)
+    {
+        SetGpuReg(REG_OFFSET_WIN0H, 0);
+        SetGpuReg(REG_OFFSET_WIN0V, 0);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 7);
+
+        if (IsWirelessAdapterConnected())
+            tWirelessAdapterConnected = TRUE;
+
+        switch (gSaveFileStatus)
+        {
+        case SAVE_STATUS_OK:
+            tMenuType = HAS_SAVED_GAME;
+            if (!tWirelessAdapterConnected && IsMysteryEventEnabled())
+                tMenuType++;
+            if (IsMysteryGiftEnabled())
+                tMenuType++;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
+            break;
+        case SAVE_STATUS_CORRUPT:
+            CreateMainMenuErrorWindow(gText_SaveFileErased);
+            tMenuType = paletteFadeActive;
+            address = (u8 *)gTasks + taskOffset;
+            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
+            break;
+        case SAVE_STATUS_ERROR:
+            CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
+            address = (u8 *)gTasks + taskOffset;
+            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
+            tMenuType = HAS_SAVED_GAME;
+            if (!tWirelessAdapterConnected && IsMysteryEventEnabled() == TRUE)
+                tMenuType++;
+            if (IsMysteryGiftEnabled() == TRUE)
+                tMenuType++;
+            break;
+        case SAVE_STATUS_EMPTY:
+        default:
+            tMenuType = HAS_NO_SAVED_GAME;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
+            break;
+        case SAVE_STATUS_NO_FLASH:
+            CreateMainMenuErrorWindow(gJPText_No1MSubCircuit);
+            address = (u8 *)gTasks + taskOffset;
+            ((struct Task *)address)->tMenuType = paletteFadeActive;
+            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
+            break;
+        }
+
+        if (sCurrItemAndOptionMenuCheck & OPTION_MENU_FLAG)
+        {
+            switch (tMenuType)
+            {
+            case HAS_NO_SAVED_GAME:
+            case HAS_SAVED_GAME:
+                sCurrItemAndOptionMenuCheck = tMenuType + 1;
+                break;
+            case HAS_MYSTERY_GIFT:
+                if (IsMysteryEventEnabled()
+                 || (tWirelessAdapterConnected && IsMysteryGiftEnabled()))
+                    sCurrItemAndOptionMenuCheck = 3;
+                break;
+            case HAS_MYSTERY_EVENTS:
+                sCurrItemAndOptionMenuCheck = 4;
+                break;
+            }
+        }
+
+        sCurrItemAndOptionMenuCheck &= ~OPTION_MENU_FLAG;
+        tCurrItem = sCurrItemAndOptionMenuCheck;
+        tItemCount = tMenuType + 2;
+    }
 }
 
 static void Task_WaitForBatteryDryErrorWindow(u8 taskId)
@@ -975,14 +1087,6 @@ static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
     }
 }
 
-static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)
-{
-    if (*(printer->currentChar - 2) == EXT_CTRL_CODE_PAUSE && !sStartedPokeBallTask)
-    {
-        sStartedPokeBallTask = TRUE;
-        CreateTask(Task_NewGameBirchSpeechSub_InitPokeBall, 0);
-    }
-}
 
 static void Task_NewGameBirchSpeechSub_InitPokeBall(u8 taskId)
 {
@@ -1832,6 +1936,15 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
+static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)
+{
+    if (*(printer->currentChar - 2) == EXT_CTRL_CODE_PAUSE && !sStartedPokeBallTask)
+    {
+        sStartedPokeBallTask = TRUE;
+        CreateTask(Task_NewGameBirchSpeechSub_InitPokeBall, 0);
+    }
+}
+
 void CreateYesNoMenuParameterized(u8 x, u8 y, u16 baseTileNum, u16 baseBlock, u8 yesNoPalNum, u8 winPalNum)
 {
     struct WindowTemplate template = CreateWindowTemplate(0, x + 1, y + 1, 5, 4, winPalNum, baseBlock);
@@ -1913,138 +2026,20 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 #undef tWirelessAdapterConnected
 #undef tArrowTaskIsScrolled
 
-#define tMenuType                  data[0]
-#define tCurrItem                  data[1]
-#define tItemCount                 data[12]
-#define tWirelessAdapterConnected  data[15]
 
-
-void Task_MainMenuCheckSaveFile(u8 taskId)
-{
-    register u32 taskOffset asm("r6");
-    register u32 paletteFadeActive asm("r5");
-    register void *address asm("r0");
-    s16 *data;
-
-    // Keep agbcc's JP register allocation for the three long-lived task values.
-    __asm__ volatile(
-        ".syntax unified\n\t"
-        "lsls r0, %1, #2\n\t"
-        "adds r0, r0, %1\n\t"
-        "lsls %0, r0, #3\n\t"
-        ".syntax divided"
-        : "=r"(taskOffset)
-        : "r"(taskId)
-        : "r0");
-    data = (s16 *)((u8 *)gTasks[0].data + taskOffset);
-    address = &gPaletteFade;
-    __asm__ volatile(
-        ".syntax unified\n\t"
-        "ldrb r1, [r0, #7]\n\t"
-        "movs r0, #0x80\n\t"
-        "ands r0, r1\n\t"
-        "lsls r0, r0, #0x18\n\t"
-        "lsrs %0, r0, #0x18\n\t"
-        ".syntax divided"
-        : "=r"(paletteFadeActive), "+r"(address)
-        :
-        : "r1");
-
-    if (!paletteFadeActive)
-    {
-        SetGpuReg(REG_OFFSET_WIN0H, 0);
-        SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 7);
-
-        if (IsWirelessAdapterConnected())
-            tWirelessAdapterConnected = TRUE;
-
-        switch (gSaveFileStatus)
-        {
-        case SAVE_STATUS_OK:
-            tMenuType = HAS_SAVED_GAME;
-            if (!tWirelessAdapterConnected && IsMysteryEventEnabled())
-                tMenuType++;
-            if (IsMysteryGiftEnabled())
-                tMenuType++;
-            gTasks[taskId].func = Task_MainMenuCheckBattery;
-            break;
-        case SAVE_STATUS_CORRUPT:
-            CreateMainMenuErrorWindow(gText_SaveFileErased);
-            tMenuType = paletteFadeActive;
-            address = (u8 *)gTasks + taskOffset;
-            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
-            break;
-        case SAVE_STATUS_ERROR:
-            CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
-            address = (u8 *)gTasks + taskOffset;
-            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
-            tMenuType = HAS_SAVED_GAME;
-            if (!tWirelessAdapterConnected && IsMysteryEventEnabled() == TRUE)
-                tMenuType++;
-            if (IsMysteryGiftEnabled() == TRUE)
-                tMenuType++;
-            break;
-        case SAVE_STATUS_EMPTY:
-        default:
-            tMenuType = HAS_NO_SAVED_GAME;
-            gTasks[taskId].func = Task_MainMenuCheckBattery;
-            break;
-        case SAVE_STATUS_NO_FLASH:
-            CreateMainMenuErrorWindow(gJPText_No1MSubCircuit);
-            address = (u8 *)gTasks + taskOffset;
-            ((struct Task *)address)->tMenuType = paletteFadeActive;
-            ((struct Task *)address)->func = Task_WaitForBatteryDryErrorWindow;
-            break;
-        }
-
-        if (sCurrItemAndOptionMenuCheck & OPTION_MENU_FLAG)
-        {
-            switch (tMenuType)
-            {
-            case HAS_NO_SAVED_GAME:
-            case HAS_SAVED_GAME:
-                sCurrItemAndOptionMenuCheck = tMenuType + 1;
-                break;
-            case HAS_MYSTERY_GIFT:
-                if (IsMysteryEventEnabled()
-                 || (tWirelessAdapterConnected && IsMysteryGiftEnabled()))
-                    sCurrItemAndOptionMenuCheck = 3;
-                break;
-            case HAS_MYSTERY_EVENTS:
-                sCurrItemAndOptionMenuCheck = 4;
-                break;
-            }
-        }
-
-        sCurrItemAndOptionMenuCheck &= ~OPTION_MENU_FLAG;
-        tCurrItem = sCurrItemAndOptionMenuCheck;
-        tItemCount = tMenuType + 2;
-    }
-}
-
-#undef tMenuType
-#undef tCurrItem
-#undef tItemCount
-#undef tWirelessAdapterConnected
-
-static const u16 sBirchSpeechBgPals[][16] __attribute__((section(".rodata.main_menu_data"))) =
+static const u16 sBirchSpeechBgPals[][16] =
 {
     INCGFX_U16("graphics/birch_speech/bg0.pal", ".gbapal"),
     INCGFX_U16("graphics/birch_speech/bg1.pal", ".gbapal"),
 };
-static const u32 sBirchSpeechShadowGfx[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.lz");
+static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.lz");
 
-static const u32 sBirchSpeechBgMap[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U32("graphics/birch_speech/map.bin", ".lz");
+static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".lz");
 
 // JP retains two unused bytes outside the compressed map.
-static const u8 sUnusedBirchSpeechBgMap[] __attribute__((section(".rodata.main_menu_data"))) = {0x0A, 0xFF};
+static const u8 sUnusedBirchSpeechBgMap[] = {0x0A, 0xFF};
 
-static const u16 sBirchSpeechBgGradientPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
+static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
 
 
 #define MENU_LEFT 2
@@ -2069,7 +2064,7 @@ static const u16 sBirchSpeechBgGradientPal[] __attribute__((section(".rodata.mai
 #define MENU_WIDTH_ERROR 26
 #define MENU_HEIGHT_ERROR 4
 
-static const struct WindowTemplate sWindowTemplates_MainMenu[] __attribute__((section(".rodata.main_menu_data"), aligned(4))) =
+static const struct WindowTemplate sWindowTemplates_MainMenu[] ALIGNED(4) =
 {
     // No saved game
     // NEW GAME
@@ -2155,7 +2150,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] __attribute__((se
     },
     DUMMY_WIN_TEMPLATE
 };
-static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] __attribute__((section(".rodata.main_menu_data"))) =
+static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
 {
     {
         .bg = 0,
@@ -2187,21 +2182,21 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] __attribute_
     DUMMY_WIN_TEMPLATE
 };
 
-static const u16 sMainMenuBgPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
+static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
 
-static const u16 sMainMenuTextPal[] __attribute__((section(".rodata.main_menu_data"))) = INCGFX_U16("graphics/interface/main_menu_text.pal", ".gbapal");
+static const u16 sMainMenuTextPal[] = INCGFX_U16("graphics/interface/main_menu_text.pal", ".gbapal");
 
-static const u8 sTextColor_Headers[3] __attribute__((section(".rodata.main_menu_data"))) =
+static const u8 sTextColor_Headers[3] =
 {
     TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3,
 };
 
-static const u8 sTextColor_MenuInfo[3] __attribute__((section(".rodata.main_menu_data"))) =
+static const u8 sTextColor_MenuInfo[3] =
 {
     TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3,
 };
 
-static const struct BgTemplate sMainMenuBgTemplates[] __attribute__((section(".rodata.main_menu_data"), aligned(4))) =
+static const struct BgTemplate sMainMenuBgTemplates[] ALIGNED(4) =
 {
     {
         .bg = 0,
@@ -2223,7 +2218,7 @@ static const struct BgTemplate sMainMenuBgTemplates[] __attribute__((section(".r
     },
 };
 
-static const struct BgTemplate sBirchBgTemplate __attribute__((section(".rodata.main_menu_data"))) =
+static const struct BgTemplate sBirchBgTemplate =
 {
     .bg = 0,
     .charBaseIndex = 3,
@@ -2234,7 +2229,7 @@ static const struct BgTemplate sBirchBgTemplate __attribute__((section(".rodata.
     .baseTile = 0
 };
 
-static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu __attribute__((section(".rodata.main_menu_data"))) =
+static const struct ScrollArrowsTemplate sScrollArrowsTemplate_MainMenu =
 {
     2, 0x78, 8, 3, 0x78, 0x98, 3, 4, 1, 1, 0,
 };
@@ -2279,24 +2274,24 @@ extern const u8 gText_DefaultName_Mutsumi[];
 extern const u8 gText_DefaultName_Monica[];
 extern const u8 gText_DefaultName_Yuume[];
 
-static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] __attribute__((section(".rodata.main_menu_data"))) =
+static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] =
 {
     AFFINEANIMCMD_FRAME(-2, -2, 0, 0x30),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] __attribute__((section(".rodata.main_menu_data"))) =
+static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 {
     sSpriteAffineAnim_PlayerShrink,
 };
 
-static const struct MenuAction sMenuActions_Gender[] __attribute__((section(".rodata.main_menu_data"))) =
+static const struct MenuAction sMenuActions_Gender[] =
 {
     {gText_BirchBoy, {NULL}},
     {gText_BirchGirl, {NULL}}
 };
 
-static const u8 *const sMalePresetNames[] __attribute__((section(".rodata.main_menu_data"))) =
+static const u8 *const sMalePresetNames[] =
 {
     gText_DefaultName_Itsuo,
     gText_DefaultName_Gyoku,
@@ -2320,7 +2315,7 @@ static const u8 *const sMalePresetNames[] __attribute__((section(".rodata.main_m
     gText_DefaultName_Ryouta,
 };
 
-static const u8 *const sFemalePresetNames[] __attribute__((section(".rodata.main_menu_data"))) =
+static const u8 *const sFemalePresetNames[] =
 {
     gText_DefaultName_Aiko,
     gText_DefaultName_Ayana,
