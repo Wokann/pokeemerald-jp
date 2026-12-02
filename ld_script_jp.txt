@@ -3033,8 +3033,7 @@ SECTIONS {
         src/trade.o(.rodata);
         src/berry_blender.o(.rodata);
         src/new_game.o(.rodata);
-        src/overworld.o(.rodata.overworld_dummy_warp_data);
-        src/overworld.o(.rodata.overworld_movement_tables);
+        src/overworld.o(.rodata);
         src/graphics.o(.rodata.tileset_general_data);
         src/tilesets.o(.rodata.tileset_graphics);
         src/tilesets.o(.rodata.tileset_metatiles);

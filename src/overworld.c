@@ -12,37 +12,39 @@ extern u16 KeyInterCB_SelfIdle(u32 key);
 #include "field_screen_effect.h"
 #include "scanline_effect.h"
 
-#define OVERWORLD_DUMMY_WARP_DATA __attribute__((section(".rodata.overworld_dummy_warp_data")))
-#define OVERWORLD_MOVEMENT_TABLES __attribute__((section(".rodata.overworld_movement_tables")))
 
+
+#define OVERWORLD_ASM_STRINGIFY_(value) #value
+#define OVERWORLD_ASM_STRINGIFY(value) OVERWORLD_ASM_STRINGIFY_(value)
 
 #define linkDirection(obj) ((u8 *)obj)[offsetof(typeof(*obj), range)] // -> rangeX
 
-static void *sUnusedOverworldCallback __attribute__((section(".bss.sUnusedOverworldCallback"), aligned(4), used)) = NULL;
-static u8 sPlayerLinkStates[MAX_LINK_PLAYERS] __attribute__((section(".bss.sPlayerLinkStates"), aligned(1), used)) = {0};
-static u16 (*sPlayerKeyInterceptCallback)(u32) __attribute__((section(".bss.sPlayerKeyInterceptCallback"), aligned(4), used)) = NULL;
-static bool8 sReceivingFromLink __attribute__((section(".bss.sReceivingFromLink"), aligned(1), used)) = FALSE;
-static u8 sRfuKeepAliveTimer __attribute__((section(".bss.sRfuKeepAliveTimer"), aligned(1), used)) = 0;
-u16 *gOverworldTilemapBuffer_Bg2 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg2"), aligned(4), used)) = NULL;
-u16 *gOverworldTilemapBuffer_Bg1 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg1"), aligned(4), used)) = NULL;
-u16 *gOverworldTilemapBuffer_Bg3 __attribute__((section(".bss.gOverworldTilemapBuffer_Bg3"), aligned(4), used)) = NULL;
-u16 gHeldKeyCodeToSend __attribute__((section(".bss.gHeldKeyCodeToSend"), aligned(2), used)) = 0;
-void (*gFieldCallback)(void) __attribute__((section(".bss.gFieldCallback"), aligned(4), used)) = NULL;
-bool8 (*gFieldCallback2)(void) __attribute__((section(".bss.gFieldCallback2"), aligned(4), used)) = NULL;
-u8 gLocalLinkPlayerId __attribute__((section(".bss.gLocalLinkPlayerId"), aligned(1), used)) = 0;
-u8 gFieldLinkPlayerCount __attribute__((section(".bss.gFieldLinkPlayerCount"), aligned(1), used)) = 0;
-static u8 sObjectEventLoadFlag __attribute__((section(".bss.sObjectEventLoadFlag"), aligned(1), used)) = 0;
-struct WarpData gLastUsedWarp __attribute__((section(".bss.gLastUsedWarp"), aligned(2), used)) = {0};
-static struct WarpData sWarpDestination __attribute__((section(".bss.sWarpDestination"), aligned(2), used)) = {0};
-static struct WarpData sFixedDiveWarp __attribute__((section(".bss.sFixedDiveWarp"), aligned(2), used)) = {0};
-static struct WarpData sFixedHoleWarp __attribute__((section(".bss.sFixedHoleWarp"), aligned(2), used)) = {0};
-static u16 sLastMapSectionId __attribute__((section(".bss.sLastMapSectionId"), aligned(2), used)) = 0;
-static struct InitialPlayerAvatarState sInitialPlayerAvatarState __attribute__((section(".bss.sInitialPlayerAvatarState"), aligned(1), used)) = {0};
-static u16 sAmbientCrySpecies __attribute__((section(".bss.sAmbientCrySpecies"), aligned(2), used)) = 0;
-static bool8 sIsAmbientCryWaterMon __attribute__((section(".bss.sIsAmbientCryWaterMon"), aligned(1), used)) = FALSE;
-struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4] __attribute__((section(".bss.gLinkPlayerObjectEvents"), aligned(1), used)) = {0};
+static void *sUnusedOverworldCallback;
+static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
+static u16 (*sPlayerKeyInterceptCallback)(u32);
+static bool8 sReceivingFromLink;
+static u8 sRfuKeepAliveTimer;
+COMMON_DATA u16 *gOverworldTilemapBuffer_Bg2 = NULL;
+COMMON_DATA u16 *gOverworldTilemapBuffer_Bg1 = NULL;
+COMMON_DATA u16 *gOverworldTilemapBuffer_Bg3 = NULL;
+COMMON_DATA u16 gHeldKeyCodeToSend = 0;
+COMMON_DATA void (*gFieldCallback)(void) = NULL;
+COMMON_DATA bool8 (*gFieldCallback2)(void) = NULL;
+COMMON_DATA u8 gLocalLinkPlayerId = 0;
+// Preserve the original four-byte COMMON allocation alignment.
+COMMON_DATA ALIGNED(4) u8 gFieldLinkPlayerCount = 0;
+EWRAM_DATA static u8 sObjectEventLoadFlag = 0;
+EWRAM_DATA struct WarpData gLastUsedWarp = {0};
+EWRAM_DATA static struct WarpData sWarpDestination = {0};
+EWRAM_DATA static struct WarpData sFixedDiveWarp = {0};
+EWRAM_DATA static struct WarpData sFixedHoleWarp = {0};
+EWRAM_DATA static u16 sLastMapSectionId = 0;
+EWRAM_DATA static struct InitialPlayerAvatarState sInitialPlayerAvatarState = {0};
+EWRAM_DATA static u16 sAmbientCrySpecies = 0;
+EWRAM_DATA static bool8 sIsAmbientCryWaterMon = FALSE;
+EWRAM_DATA struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4] = {0};
 
-// agbcc rounds this two-byte-member aggregate to the JP four-byte slot.
+// The normal agbcc aggregate size matches the four-byte JP state.
 STATIC_ASSERT(sizeof(struct InitialPlayerAvatarState) == 4, InitialPlayerAvatarStateJpSize);
 
 extern struct MapHeader *const *const gMapGroups[];
@@ -56,7 +58,7 @@ bool8 FacingHandler_ForcedFacingChange(struct LinkPlayerObjectEvent *, struct Ob
 void MovementStatusHandler_EnterFreeMode(struct LinkPlayerObjectEvent *, struct ObjectEvent *);
 void MovementStatusHandler_TryAdvanceScript(struct LinkPlayerObjectEvent *, struct ObjectEvent *);
 
-OVERWORLD_DUMMY_WARP_DATA static const struct WarpData sDummyWarpData =
+static const struct WarpData sDummyWarpData =
 {
     .mapGroup = MAP_GROUP(MAP_UNDEFINED),
     .mapNum = MAP_NUM(MAP_UNDEFINED),
@@ -65,12 +67,12 @@ OVERWORLD_DUMMY_WARP_DATA static const struct WarpData sDummyWarpData =
     .y = -1,
 };
 
-OVERWORLD_DUMMY_WARP_DATA static const u32 sUnusedData[] =
+static const u32 sUnusedData[] =
 {
     1200, 3600, 1200, 2400, 50, 80, -44, 44,
 };
 
-OVERWORLD_MOVEMENT_TABLES const struct UCoords32 gDirectionToVectors[] =
+const struct UCoords32 gDirectionToVectors[] =
 {
     [DIR_NONE] =
     {
@@ -119,7 +121,7 @@ OVERWORLD_MOVEMENT_TABLES const struct UCoords32 gDirectionToVectors[] =
     },
 };
 
-OVERWORLD_MOVEMENT_TABLES static const struct BgTemplate sOverworldBgTemplates[] =
+static const struct BgTemplate sOverworldBgTemplates[] =
 {
     {
         .bg = 0,
@@ -159,7 +161,7 @@ OVERWORLD_MOVEMENT_TABLES static const struct BgTemplate sOverworldBgTemplates[]
     },
 };
 
-OVERWORLD_MOVEMENT_TABLES static const struct ScanlineEffectParams sFlashEffectParams =
+static const struct ScanlineEffectParams sFlashEffectParams =
 {
     &REG_WIN0H,
     ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_RELOAD) << 16) | 1,
@@ -167,14 +169,14 @@ OVERWORLD_MOVEMENT_TABLES static const struct ScanlineEffectParams sFlashEffectP
     0,
 };
 
-OVERWORLD_MOVEMENT_TABLES static u8 (*const sLinkPlayerMovementModes[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8) =
+static u8 (*const sLinkPlayerMovementModes[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8) =
 {
     [MOVEMENT_MODE_FREE] = MovementEventModeCB_Normal,
     [MOVEMENT_MODE_FROZEN] = MovementEventModeCB_Ignored,
     [MOVEMENT_MODE_SCRIPTED] = MovementEventModeCB_Scripted,
 };
 
-OVERWORLD_MOVEMENT_TABLES static bool8 (*const sLinkPlayerFacingHandlers[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8) =
+static bool8 (*const sLinkPlayerFacingHandlers[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *, u8) =
 {
     FacingHandler_DoNothing,
     FacingHandler_DpadMovement,
@@ -189,7 +191,7 @@ OVERWORLD_MOVEMENT_TABLES static bool8 (*const sLinkPlayerFacingHandlers[])(stru
     FacingHandler_ForcedFacingChange,
 };
 
-OVERWORLD_MOVEMENT_TABLES static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *) =
+static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, struct ObjectEvent *) =
 {
     MovementStatusHandler_EnterFreeMode,
     MovementStatusHandler_TryAdvanceScript,
@@ -2119,7 +2121,7 @@ __attribute__((naked)) u16 GetLocationMusic(struct WarpData *warp)
         "	ldr r0, _08084FF0\n\t"
         "	b _08085036\n\t"
         "	.align 2, 0\n\t"
-        "_08084FF0: .4byte SPECIAL_ShowScrollableMultichoice\n\t"
+        "_08084FF0: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_ABNORMAL_WEATHER) "\n\t"
         "_08084FF4:\n\t"
         "	adds r0, r4, #0\n\t"
         "	bl IsInfiltratedSpaceCenter\n\t"
@@ -2130,7 +2132,7 @@ __attribute__((naked)) u16 GetLocationMusic(struct WarpData *warp)
         "	ldr r0, _08085008\n\t"
         "	b _08085036\n\t"
         "	.align 2, 0\n\t"
-        "_08085008: .4byte SPECIAL_ClearLinkContestFlags\n\t"
+        "_08085008: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_ENCOUNTER_MAGMA) "\n\t"
         "_0808500C:\n\t"
         "	adds r0, r4, #0\n\t"
         "	bl IsInfiltratedWeatherInstitute\n\t"
@@ -2181,7 +2183,7 @@ __attribute__((naked)) u16 GetCurrLocationDefaultMusic(void)
         "	b _08085098\n\t"
         "	.align 2, 0\n\t"
         "_0808505C: .4byte gSaveBlock1Ptr\n\t"
-        "_08085060: .4byte SPECIAL_SetMirageTowerVisibility\n\t"
+        "_08085060: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_DESERT) "\n\t"
         "_08085064:\n\t"
         "	ldr r4, _0808507C\n\t"
         "	ldr r0, [r4]\n\t"
@@ -2262,7 +2264,7 @@ __attribute__((naked)) void Overworld_PlaySpecialMapMusic(void)
         "	adds r4, r0, #0\n\t"
         "	b _0808513E\n\t"
         "	.align 2, 0\n\t"
-        "_08085110: .4byte SPECIAL_ShowScrollableMultichoice\n\t"
+        "_08085110: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_ABNORMAL_WEATHER) "\n\t"
         "_08085114: .4byte 0x0000FFFF\n\t"
         "_08085118: .4byte gSaveBlock1Ptr\n\t"
         "_0808511C:\n\t"
@@ -2274,7 +2276,7 @@ __attribute__((naked)) void Overworld_PlaySpecialMapMusic(void)
         "	ldr r4, _0808512C\n\t"
         "	b _0808513E\n\t"
         "	.align 2, 0\n\t"
-        "_0808512C: .4byte SPECIAL_BufferTMHMMoveName\n\t"
+        "_0808512C: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_UNDERWATER) "\n\t"
         "_08085130:\n\t"
         "	movs r0, #8\n\t"
         "	bl TestPlayerAvatarFlags\n\t"
@@ -2295,7 +2297,7 @@ __attribute__((naked)) void Overworld_PlaySpecialMapMusic(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08085158: .4byte SPECIAL_HasAnotherPlayerGivenFavorLadyItem\n\t"
+        "_08085158: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_SURF) "\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2360,10 +2362,10 @@ __attribute__((naked)) void TransitionMapMusic(void)
         "	b _080851F8\n\t"
         "	.align 2, 0\n\t"
         "_080851DC: .4byte 0x00004001\n\t"
-        "_080851E0: .4byte SPECIAL_ShowScrollableMultichoice\n\t"
+        "_080851E0: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_ABNORMAL_WEATHER) "\n\t"
         "_080851E4: .4byte 0x0000FFFF\n\t"
-        "_080851E8: .4byte SPECIAL_BufferTMHMMoveName\n\t"
-        "_080851EC: .4byte SPECIAL_HasAnotherPlayerGivenFavorLadyItem\n\t"
+        "_080851E8: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_UNDERWATER) "\n\t"
+        "_080851EC: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_SURF) "\n\t"
         "_080851F0:\n\t"
         "	adds r0, r4, #0\n\t"
         "	movs r1, #8\n\t"
@@ -2481,7 +2483,7 @@ __attribute__((naked)) void TryFadeOutOldMapMusic(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080852EC: .4byte 0x00004001\n\t"
-        "_080852F0: .4byte SPECIAL_HasAnotherPlayerGivenFavorLadyItem\n\t"
+        "_080852F0: .4byte " OVERWORLD_ASM_STRINGIFY(MUS_SURF) "\n\t"
         "_080852F4: .4byte 0x000040CA\n\t"
         "_080852F8: .4byte gSaveBlock1Ptr\n\t"
         "_080852FC: .4byte 0x0000FFFF\n\t"
@@ -2587,7 +2589,7 @@ __attribute__((naked)) void UpdateAmbientCry(s16 *state, u16 *delayCounter)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_080853C4: .4byte 0x080853C8\n\t"
+        "_080853C4: .4byte _080853C8\n\t"
         "_080853C8: @ jump table\n\t"
         "	.4byte _080853DC @ case 0\n\t"
         "	.4byte _080853F0 @ case 1\n\t"
@@ -3806,7 +3808,7 @@ __attribute__((naked)) bool32 LoadMapInStepsLink(u8 *a0)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08085D74: .4byte 0x08085D78\n\t"
+        "_08085D74: .4byte _08085D78\n\t"
         "_08085D78: @ jump table\n\t"
         "	.4byte _08085DB0 @ case 0\n\t"
         "	.4byte _08085DC6 @ case 1\n\t"
@@ -3937,7 +3939,7 @@ __attribute__((naked)) bool32 LoadMapInStepsLocal(u8 *a0, bool32 a1)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08085E98: .4byte 0x08085E9C\n\t"
+        "_08085E98: .4byte _08085E9C\n\t"
         "_08085E9C: @ jump table\n\t"
         "	.4byte _08085ED4 @ case 0\n\t"
         "	.4byte _08085EE0 @ case 1\n\t"
@@ -4123,7 +4125,7 @@ __attribute__((naked)) bool32 ReturnToFieldLink(u8 *a0)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08086014: .4byte 0x08086018\n\t"
+        "_08086014: .4byte _08086018\n\t"
         "_08086018: @ jump table\n\t"
         "	.4byte _08086050 @ case 0\n\t"
         "	.4byte _0808605E @ case 1\n\t"
@@ -4452,7 +4454,7 @@ __attribute__((naked)) void InitOverworldGraphicsRegisters(void)
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
         "_080862D4: .4byte 0x00001F1F\n\t"
-        "_080862D8: .4byte SPECIAL_RetrieveLotteryNumber\n\t"
+        "_080862D8: .4byte 0x00000101\n\t"
         "_080862DC: .4byte 0x0000FFFF\n\t"
         "_080862E0: .4byte gOverworldBackgroundLayerFlags\n\t"
         "_080862E4: .4byte 0x0000070D\n\t"
@@ -5074,7 +5076,7 @@ __attribute__((naked)) void HandleLinkPlayerKeyInput(u32 playerId, u16 key, stru
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08086710: .4byte 0x08086714\n\t"
+        "_08086710: .4byte _08086714\n\t"
         "_08086714: @ jump table\n\t"
         "	.4byte _0808676C @ case 0\n\t"
         "	.4byte _08086816 @ case 1\n\t"
@@ -6995,7 +6997,7 @@ __attribute__((naked)) u8 FlipVerticalAndClearForced(u8 a0, u8 a1)
         "	ldr r0, [r0]\n\t"
         "	mov pc, r0\n\t"
         "	.align 2, 0\n\t"
-        "_08087460: .4byte 0x08087464\n\t"
+        "_08087460: .4byte _08087464\n\t"
         "_08087464: @ jump table\n\t"
         "	.4byte _0808748C @ case 0\n\t"
         "	.4byte _08087490 @ case 1\n\t"
@@ -7143,7 +7145,7 @@ __attribute__((naked)) void CreateLinkPlayerSprite(u8 a0, u8 a1)
         "	.align 2, 0\n\t"
         "_08087564: .4byte gLinkPlayerObjectEvents\n\t"
         "_08087568: .4byte gObjectEvents\n\t"
-        "_0808756C: .4byte 0x08087570\n\t"
+        "_0808756C: .4byte _08087570\n\t"
         "_08087570: @ jump table\n\t"
         "	.4byte _08087590 @ case 0\n\t"
         "	.4byte _08087590 @ case 1\n\t"
