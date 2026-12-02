@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -1891,7 +1891,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -2655,6 +2655,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -4750,7 +4755,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4760,7 +4765,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "src/tilesets.c",
@@ -12016,6 +12021,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -14489,7 +14499,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -14556,7 +14566,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -14897,6 +14907,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -17130,12 +17145,12 @@
         {
           "path": "src/berry_crush.c",
           "selector": "file",
-          "sha256": "5f8b1c5d773c440bdc5efc4f03d0f269538f733bdb6712e79af4fc6afd7fc0fc"
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         },
         {
           "path": "src/berry_powder.c",
           "selector": "file",
-          "sha256": "b0a8fec400cbbbeb30cf46a255d8c747c076e357f4e823b9db17f2161d2ca917"
+          "sha256": "18a5de9f187dc3202c88e44c470dc20730926899a1d7e6d193e1c36c61e9db0a"
         },
         {
           "path": "src/field_control_avatar.c",
@@ -17622,7 +17637,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -17647,7 +17662,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -20833,7 +20848,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20858,7 +20873,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -21249,6 +21264,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -24059,7 +24079,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24084,7 +24104,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -24465,6 +24485,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -26166,7 +26191,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26191,7 +26216,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -26522,6 +26547,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -29468,7 +29498,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29493,7 +29523,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -29824,6 +29854,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -32463,7 +32498,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32488,7 +32523,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -32829,6 +32864,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -35326,7 +35366,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35351,7 +35391,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -35797,6 +35837,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -37307,7 +37352,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37332,7 +37377,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -37703,6 +37748,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -39559,7 +39609,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39584,7 +39634,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -39950,6 +40000,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -42048,7 +42103,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42073,7 +42128,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -42439,6 +42494,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -44647,7 +44707,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44672,7 +44732,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -45058,6 +45118,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -45409,7 +45474,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "fabb85b8601b2d462b78c75689203e9a35d8bb37c38cabda4c85a1f48699a41c"
+            "makefile_sha256": "1b590da88a84f60cec48d86120b1f150e944a5f267952d32b223e4189c479aee"
           }
         },
         {
@@ -45844,7 +45909,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "fabb85b8601b2d462b78c75689203e9a35d8bb37c38cabda4c85a1f48699a41c"
+          "sha256": "1b590da88a84f60cec48d86120b1f150e944a5f267952d32b223e4189c479aee"
         },
         {
           "path": "asm/macros.inc",
@@ -47669,7 +47734,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47694,7 +47759,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -48080,6 +48145,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -49932,7 +50002,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49957,7 +50027,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -50738,6 +50808,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -54382,7 +54457,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -54407,7 +54482,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -56232,6 +56307,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -63596,7 +63676,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -63621,7 +63701,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -65950,6 +66030,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -76483,7 +76568,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76508,7 +76593,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -80045,6 +80130,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -92087,7 +92177,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -92112,7 +92202,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -95839,6 +95929,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -107833,7 +107928,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -107858,7 +107953,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -109954,6 +110049,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -118536,7 +118636,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -118561,7 +118661,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -120130,6 +120230,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -126153,7 +126258,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -126178,7 +126283,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -128029,6 +128134,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -134092,7 +134202,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -134117,7 +134227,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -135401,6 +135511,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -140705,7 +140820,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -140730,7 +140845,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -143481,6 +143596,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -148356,7 +148476,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148381,7 +148501,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -148900,6 +149020,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -153383,7 +153508,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -153408,7 +153533,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -156621,6 +156746,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -163043,7 +163173,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -163068,7 +163198,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -166314,6 +166444,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -173157,7 +173292,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -173182,7 +173317,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -176109,6 +176244,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -182810,7 +182950,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -182835,7 +182975,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -185227,6 +185367,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -191645,7 +191790,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -191670,7 +191815,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -194953,6 +195098,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -201918,7 +202068,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -201943,7 +202093,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -205992,6 +206142,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -214315,7 +214470,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -214340,7 +214495,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -217920,6 +218075,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -225147,7 +225307,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -225172,7 +225332,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -228948,6 +229108,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -236092,7 +236257,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -236117,7 +236282,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -239357,6 +239522,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -248532,7 +248702,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -248557,7 +248727,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -255537,6 +255707,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -266854,7 +267029,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -266879,7 +267054,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -270453,6 +270628,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -278113,7 +278293,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -278138,7 +278318,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -281297,6 +281477,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -288151,7 +288336,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -288176,7 +288361,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -291445,6 +291630,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -296880,7 +297070,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -296905,7 +297095,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -298900,6 +299090,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -303400,7 +303595,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -303425,7 +303620,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/secondary/meteor_falls/metatile_attributes.bin",
@@ -305170,6 +305365,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -310099,7 +310299,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -310124,7 +310324,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -311396,6 +311596,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -315471,7 +315676,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -315496,7 +315701,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -317395,6 +317600,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -322140,7 +322350,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -322165,7 +322375,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -323782,6 +323992,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -327696,7 +327911,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -327721,7 +327936,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -329333,6 +329548,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -333299,7 +333519,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -333324,7 +333544,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -335493,6 +335713,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -340241,7 +340466,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -340266,7 +340491,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -342803,6 +343028,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -348216,7 +348446,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -348241,7 +348471,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -351027,6 +351257,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -355286,7 +355521,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -355311,7 +355546,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -356780,6 +357015,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -359785,7 +360025,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -359810,7 +360050,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -360807,6 +361047,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -363551,7 +363796,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -363576,7 +363821,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -364714,6 +364959,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -368126,7 +368376,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -368151,7 +368401,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -369860,6 +370110,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -372926,7 +373181,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372951,7 +373206,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -374200,6 +374455,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -376629,7 +376889,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -376654,7 +376914,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -377926,6 +378186,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -380721,7 +380986,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -380746,7 +381011,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -381918,6 +382183,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -384580,7 +384850,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -384605,7 +384875,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -385632,6 +385902,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -388141,7 +388416,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -388166,7 +388441,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -389116,6 +389391,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -391807,7 +392087,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -391832,7 +392112,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -393062,6 +393342,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -395768,7 +396053,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -395793,7 +396078,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -396767,6 +397052,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -399246,7 +399536,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -399271,7 +399561,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -400253,6 +400543,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -402829,7 +403124,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -402854,7 +403149,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -404205,6 +404500,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -408669,7 +408969,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -408694,7 +408994,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -412070,6 +412370,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -417198,7 +417503,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -417223,7 +417528,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -418728,6 +419033,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -421516,7 +421826,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -421541,7 +421851,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -422519,6 +422829,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -425375,7 +425690,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425400,7 +425715,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -426127,6 +426442,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -429030,7 +429350,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -429055,7 +429375,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -431104,6 +431424,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -434553,7 +434878,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -434578,7 +434903,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -434824,6 +435149,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -436581,7 +436911,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436606,7 +436936,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -437273,6 +437603,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -439585,7 +439920,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439610,7 +439945,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -439856,6 +440191,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -443134,7 +443474,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -443159,7 +443499,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -444595,6 +444935,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -447753,7 +448098,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447778,7 +448123,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -448049,6 +448394,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -450314,7 +450664,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -450339,7 +450689,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -450585,6 +450935,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -452970,7 +453325,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452995,7 +453350,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -453241,6 +453596,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -455725,7 +456085,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455750,7 +456110,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -456196,6 +456556,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -458318,7 +458683,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -458343,7 +458708,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -458589,6 +458954,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -460642,7 +461012,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -460667,7 +461037,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -460913,6 +461283,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "native_spans": [
@@ -466284,7 +466659,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
+          "sha256": "0b3fe714a21fcc72b2b5bd1b2170aca2ec2c970a94453c61df796871a20b3588"
         },
         {
           "path": "src/battle_tower.c",
@@ -466349,7 +466724,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "src/metatile_behavior.c",
@@ -468868,6 +469243,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -474180,7 +474560,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "src/item.c",
@@ -477142,6 +477522,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {
@@ -480452,7 +480837,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
+          "sha256": "be7f70232670be399cb02d353ef179ee1a0c66897a4c35dce9f8f080911d6353"
         },
         {
           "path": "src/item.c",
@@ -482301,6 +482686,11 @@
           "path": "src/union_room_chat.c",
           "selector": "file",
           "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
+        },
+        {
+          "path": "src/berry_crush.c",
+          "selector": "file",
+          "sha256": "2bfd6502b0e7a54924ebaae10ee010a3ec39fce464f26bc6442cacea7758d581"
         }
       ],
       "us_reference": {

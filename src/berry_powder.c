@@ -13,9 +13,7 @@
 
 #define MAX_BERRY_POWDER 99999
 
-// JP ROM data (the vendor window id stays in EWRAM; the UNUSED bg/window
-// templates are unreferenced and stay in the ROM data region)
-extern u8 sBerryPowderVendorWindowId;
+static EWRAM_DATA u8 sBerryPowderVendorWindowId = 0;
 extern const u8 gText_Powder[];
 
 static u32 DecryptBerryPowder(u32 *powder)
