@@ -17,7 +17,7 @@ bool8 IsPlayerStandingStill(void)
 }
 
 // Freeze player once their movement is finished
-void Task_FreezePlayer(u8 taskId)
+static void Task_FreezePlayer(u8 taskId)
 {
     if (IsPlayerStandingStill())
     {
@@ -51,7 +51,7 @@ void FreezeObjects_WaitForPlayer(void)
 #define tObjectId     data[2]
 
 // Freeze selected object and player once their movement is finished
-void Task_FreezeSelectedObjectAndPlayer(u8 taskId)
+static void Task_FreezeSelectedObjectAndPlayer(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -127,7 +127,7 @@ void Script_ClearHeldMovement(void)
 }
 
 // Freeze designated object and player once their movement is finished
-void Task_FreezeObjectAndPlayer(u8 taskId)
+static void Task_FreezeObjectAndPlayer(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     u8 objectEventId = task->tObjectId;

@@ -6,49 +6,51 @@
 
 #include "graphics.h"
 
-const u8 gTextWindowFrame1_Gfx[] __attribute__((section(".rodata.gTextWindowFrame1_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/1.png", ".4bpp");
-static const u8 sTextWindowFrame2_Gfx[] __attribute__((section(".rodata.sTextWindowFrame2_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/2.png", ".4bpp");
-static const u8 sTextWindowFrame3_Gfx[] __attribute__((section(".rodata.sTextWindowFrame3_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/3.png", ".4bpp");
-static const u8 sTextWindowFrame4_Gfx[] __attribute__((section(".rodata.sTextWindowFrame4_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/4.png", ".4bpp");
-static const u8 sTextWindowFrame5_Gfx[] __attribute__((section(".rodata.sTextWindowFrame5_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/5.png", ".4bpp");
-static const u8 sTextWindowFrame6_Gfx[] __attribute__((section(".rodata.sTextWindowFrame6_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/6.png", ".4bpp");
-static const u8 sTextWindowFrame7_Gfx[] __attribute__((section(".rodata.sTextWindowFrame7_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/7.png", ".4bpp");
-static const u8 sTextWindowFrame8_Gfx[] __attribute__((section(".rodata.sTextWindowFrame8_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/8.png", ".4bpp");
-static const u8 sTextWindowFrame9_Gfx[] __attribute__((section(".rodata.sTextWindowFrame9_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/9.png", ".4bpp");
-static const u8 sTextWindowFrame10_Gfx[] __attribute__((section(".rodata.sTextWindowFrame10_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/10.png", ".4bpp");
-static const u8 sTextWindowFrame11_Gfx[] __attribute__((section(".rodata.sTextWindowFrame11_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/11.png", ".4bpp");
-static const u8 sTextWindowFrame12_Gfx[] __attribute__((section(".rodata.sTextWindowFrame12_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/12.png", ".4bpp");
-static const u8 sTextWindowFrame13_Gfx[] __attribute__((section(".rodata.sTextWindowFrame13_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/13.png", ".4bpp");
-static const u8 sTextWindowFrame14_Gfx[] __attribute__((section(".rodata.sTextWindowFrame14_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/14.png", ".4bpp");
-static const u8 sTextWindowFrame15_Gfx[] __attribute__((section(".rodata.sTextWindowFrame15_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/15.png", ".4bpp");
-static const u8 sTextWindowFrame16_Gfx[] __attribute__((section(".rodata.sTextWindowFrame16_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/16.png", ".4bpp");
-static const u8 sTextWindowFrame17_Gfx[] __attribute__((section(".rodata.sTextWindowFrame17_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/17.png", ".4bpp");
-static const u8 sTextWindowFrame18_Gfx[] __attribute__((section(".rodata.sTextWindowFrame18_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/18.png", ".4bpp");
-static const u8 sTextWindowFrame19_Gfx[] __attribute__((section(".rodata.sTextWindowFrame19_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/19.png", ".4bpp");
-static const u8 sTextWindowFrame20_Gfx[] __attribute__((section(".rodata.sTextWindowFrame20_Gfx"), aligned(1))) = INCGFX_U8("graphics/text_window/20.png", ".4bpp");
+const u8 gTextWindowFrame1_Gfx[] = INCGFX_U8("graphics/text_window/1.png", ".4bpp");
+static const u8 sTextWindowFrame2_Gfx[] = INCGFX_U8("graphics/text_window/2.png", ".4bpp");
+static const u8 sTextWindowFrame3_Gfx[] = INCGFX_U8("graphics/text_window/3.png", ".4bpp");
+static const u8 sTextWindowFrame4_Gfx[] = INCGFX_U8("graphics/text_window/4.png", ".4bpp");
+static const u8 sTextWindowFrame5_Gfx[] = INCGFX_U8("graphics/text_window/5.png", ".4bpp");
+static const u8 sTextWindowFrame6_Gfx[] = INCGFX_U8("graphics/text_window/6.png", ".4bpp");
+static const u8 sTextWindowFrame7_Gfx[] = INCGFX_U8("graphics/text_window/7.png", ".4bpp");
+static const u8 sTextWindowFrame8_Gfx[] = INCGFX_U8("graphics/text_window/8.png", ".4bpp");
+static const u8 sTextWindowFrame9_Gfx[] = INCGFX_U8("graphics/text_window/9.png", ".4bpp");
+static const u8 sTextWindowFrame10_Gfx[] = INCGFX_U8("graphics/text_window/10.png", ".4bpp");
+static const u8 sTextWindowFrame11_Gfx[] = INCGFX_U8("graphics/text_window/11.png", ".4bpp");
+static const u8 sTextWindowFrame12_Gfx[] = INCGFX_U8("graphics/text_window/12.png", ".4bpp");
+static const u8 sTextWindowFrame13_Gfx[] = INCGFX_U8("graphics/text_window/13.png", ".4bpp");
+static const u8 sTextWindowFrame14_Gfx[] = INCGFX_U8("graphics/text_window/14.png", ".4bpp");
+static const u8 sTextWindowFrame15_Gfx[] = INCGFX_U8("graphics/text_window/15.png", ".4bpp");
+static const u8 sTextWindowFrame16_Gfx[] = INCGFX_U8("graphics/text_window/16.png", ".4bpp");
+static const u8 sTextWindowFrame17_Gfx[] = INCGFX_U8("graphics/text_window/17.png", ".4bpp");
+static const u8 sTextWindowFrame18_Gfx[] = INCGFX_U8("graphics/text_window/18.png", ".4bpp");
+static const u8 sTextWindowFrame19_Gfx[] = INCGFX_U8("graphics/text_window/19.png", ".4bpp");
+static const u8 sTextWindowFrame20_Gfx[] = INCGFX_U8("graphics/text_window/20.png", ".4bpp");
 
-const u16 gTextWindowFrame1_Pal[] __attribute__((section(".rodata.gTextWindowFrame1_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/1.png", ".gbapal");
-static const u16 sTextWindowFrame2_Pal[] __attribute__((section(".rodata.sTextWindowFrame2_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/2.png", ".gbapal");
-static const u16 sTextWindowFrame3_Pal[] __attribute__((section(".rodata.sTextWindowFrame3_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/3.png", ".gbapal");
-static const u16 sTextWindowFrame4_Pal[] __attribute__((section(".rodata.sTextWindowFrame4_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/4.png", ".gbapal");
-static const u16 sTextWindowFrame5_Pal[] __attribute__((section(".rodata.sTextWindowFrame5_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/5.png", ".gbapal");
-static const u16 sTextWindowFrame6_Pal[] __attribute__((section(".rodata.sTextWindowFrame6_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/6.png", ".gbapal");
-static const u16 sTextWindowFrame7_Pal[] __attribute__((section(".rodata.sTextWindowFrame7_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/7.png", ".gbapal");
-static const u16 sTextWindowFrame8_Pal[] __attribute__((section(".rodata.sTextWindowFrame8_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/8.png", ".gbapal");
-static const u16 sTextWindowFrame9_Pal[] __attribute__((section(".rodata.sTextWindowFrame9_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/9.png", ".gbapal");
-static const u16 sTextWindowFrame10_Pal[] __attribute__((section(".rodata.sTextWindowFrame10_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/10.png", ".gbapal");
-static const u16 sTextWindowFrame11_Pal[] __attribute__((section(".rodata.sTextWindowFrame11_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/11.png", ".gbapal");
-static const u16 sTextWindowFrame12_Pal[] __attribute__((section(".rodata.sTextWindowFrame12_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/12.png", ".gbapal");
-static const u16 sTextWindowFrame13_Pal[] __attribute__((section(".rodata.sTextWindowFrame13_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/13.png", ".gbapal");
-static const u16 sTextWindowFrame14_Pal[] __attribute__((section(".rodata.sTextWindowFrame14_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/14.png", ".gbapal");
-static const u16 sTextWindowFrame15_Pal[] __attribute__((section(".rodata.sTextWindowFrame15_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/15.png", ".gbapal");
-static const u16 sTextWindowFrame16_Pal[] __attribute__((section(".rodata.sTextWindowFrame16_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/16.png", ".gbapal");
-static const u16 sTextWindowFrame17_Pal[] __attribute__((section(".rodata.sTextWindowFrame17_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/17.png", ".gbapal");
-static const u16 sTextWindowFrame18_Pal[] __attribute__((section(".rodata.sTextWindowFrame18_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/18.png", ".gbapal");
-static const u16 sTextWindowFrame19_Pal[] __attribute__((section(".rodata.sTextWindowFrame19_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/19.png", ".gbapal");
-static const u16 sTextWindowFrame20_Pal[] __attribute__((section(".rodata.sTextWindowFrame20_Pal"), aligned(1))) = INCGFX_U16("graphics/text_window/20.png", ".gbapal");
+const u16 gTextWindowFrame1_Pal[] = INCGFX_U16("graphics/text_window/1.png", ".gbapal");
+static const u16 sTextWindowFrame2_Pal[] = INCGFX_U16("graphics/text_window/2.png", ".gbapal");
+static const u16 sTextWindowFrame3_Pal[] = INCGFX_U16("graphics/text_window/3.png", ".gbapal");
+static const u16 sTextWindowFrame4_Pal[] = INCGFX_U16("graphics/text_window/4.png", ".gbapal");
+static const u16 sTextWindowFrame5_Pal[] = INCGFX_U16("graphics/text_window/5.png", ".gbapal");
+static const u16 sTextWindowFrame6_Pal[] = INCGFX_U16("graphics/text_window/6.png", ".gbapal");
+static const u16 sTextWindowFrame7_Pal[] = INCGFX_U16("graphics/text_window/7.png", ".gbapal");
+static const u16 sTextWindowFrame8_Pal[] = INCGFX_U16("graphics/text_window/8.png", ".gbapal");
+static const u16 sTextWindowFrame9_Pal[] = INCGFX_U16("graphics/text_window/9.png", ".gbapal");
+static const u16 sTextWindowFrame10_Pal[] = INCGFX_U16("graphics/text_window/10.png", ".gbapal");
+static const u16 sTextWindowFrame11_Pal[] = INCGFX_U16("graphics/text_window/11.png", ".gbapal");
+static const u16 sTextWindowFrame12_Pal[] = INCGFX_U16("graphics/text_window/12.png", ".gbapal");
+static const u16 sTextWindowFrame13_Pal[] = INCGFX_U16("graphics/text_window/13.png", ".gbapal");
+static const u16 sTextWindowFrame14_Pal[] = INCGFX_U16("graphics/text_window/14.png", ".gbapal");
+static const u16 sTextWindowFrame15_Pal[] = INCGFX_U16("graphics/text_window/15.png", ".gbapal");
+static const u16 sTextWindowFrame16_Pal[] = INCGFX_U16("graphics/text_window/16.png", ".gbapal");
+static const u16 sTextWindowFrame17_Pal[] = INCGFX_U16("graphics/text_window/17.png", ".gbapal");
+static const u16 sTextWindowFrame18_Pal[] = INCGFX_U16("graphics/text_window/18.png", ".gbapal");
+static const u16 sTextWindowFrame19_Pal[] = INCGFX_U16("graphics/text_window/19.png", ".gbapal");
+static const u16 sTextWindowFrame20_Pal[] = INCGFX_U16("graphics/text_window/20.png", ".gbapal");
 
-static const u16 sTextWindowPalettes[][16] __attribute__((section(".rodata.sTextWindowPalettes"), aligned(1))) =
+const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
+
+static const u16 sTextWindowPalettes[][16] =
 {
     INCGFX_U16("graphics/text_window/message_box.png", ".gbapal"),
     INCGFX_U16("graphics/text_window/text_pal1.pal", ".gbapal"),
@@ -57,8 +59,31 @@ static const u16 sTextWindowPalettes[][16] __attribute__((section(".rodata.sText
     INCGFX_U16("graphics/text_window/text_pal4.pal", ".gbapal"),
 };
 
-// Keep the JP table's external declaration here for matching code generation.
-extern const struct TilesPal sWindowFrames[];
+const u16 gMessageBox_Pal[] = INCGFX_U16("graphics/text_window/message_box.png", ".gbapal");
+
+static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
+{
+    {gTextWindowFrame1_Gfx, gTextWindowFrame1_Pal},
+    {sTextWindowFrame2_Gfx, sTextWindowFrame2_Pal},
+    {sTextWindowFrame3_Gfx, sTextWindowFrame3_Pal},
+    {sTextWindowFrame4_Gfx, sTextWindowFrame4_Pal},
+    {sTextWindowFrame5_Gfx, sTextWindowFrame5_Pal},
+    {sTextWindowFrame6_Gfx, sTextWindowFrame6_Pal},
+    {sTextWindowFrame7_Gfx, sTextWindowFrame7_Pal},
+    {sTextWindowFrame8_Gfx, sTextWindowFrame8_Pal},
+    {sTextWindowFrame9_Gfx, sTextWindowFrame9_Pal},
+    {sTextWindowFrame10_Gfx, sTextWindowFrame10_Pal},
+    {sTextWindowFrame11_Gfx, sTextWindowFrame11_Pal},
+    {sTextWindowFrame12_Gfx, sTextWindowFrame12_Pal},
+    {sTextWindowFrame13_Gfx, sTextWindowFrame13_Pal},
+    {sTextWindowFrame14_Gfx, sTextWindowFrame14_Pal},
+    {sTextWindowFrame15_Gfx, sTextWindowFrame15_Pal},
+    {sTextWindowFrame16_Gfx, sTextWindowFrame16_Pal},
+    {sTextWindowFrame17_Gfx, sTextWindowFrame17_Pal},
+    {sTextWindowFrame18_Gfx, sTextWindowFrame18_Pal},
+    {sTextWindowFrame19_Gfx, sTextWindowFrame19_Pal},
+    {sTextWindowFrame20_Gfx, sTextWindowFrame20_Pal},
+};
 
 const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 {
@@ -172,27 +197,3 @@ void LoadUserWindowBorderGfxOnBg(u8 bg, u16 destOffset, u8 palOffset)
     LoadBgTiles(bg, sWindowFrames[gSaveBlock2Ptr->optionsWindowFrameType].tiles, 0x120, destOffset);
     LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, palOffset, PLTT_SIZE_4BPP);
 }
-
-const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] __attribute__((section(".rodata.sWindowFrames"), aligned(1))) =
-{
-    {gTextWindowFrame1_Gfx, gTextWindowFrame1_Pal},
-    {sTextWindowFrame2_Gfx, sTextWindowFrame2_Pal},
-    {sTextWindowFrame3_Gfx, sTextWindowFrame3_Pal},
-    {sTextWindowFrame4_Gfx, sTextWindowFrame4_Pal},
-    {sTextWindowFrame5_Gfx, sTextWindowFrame5_Pal},
-    {sTextWindowFrame6_Gfx, sTextWindowFrame6_Pal},
-    {sTextWindowFrame7_Gfx, sTextWindowFrame7_Pal},
-    {sTextWindowFrame8_Gfx, sTextWindowFrame8_Pal},
-    {sTextWindowFrame9_Gfx, sTextWindowFrame9_Pal},
-    {sTextWindowFrame10_Gfx, sTextWindowFrame10_Pal},
-    {sTextWindowFrame11_Gfx, sTextWindowFrame11_Pal},
-    {sTextWindowFrame12_Gfx, sTextWindowFrame12_Pal},
-    {sTextWindowFrame13_Gfx, sTextWindowFrame13_Pal},
-    {sTextWindowFrame14_Gfx, sTextWindowFrame14_Pal},
-    {sTextWindowFrame15_Gfx, sTextWindowFrame15_Pal},
-    {sTextWindowFrame16_Gfx, sTextWindowFrame16_Pal},
-    {sTextWindowFrame17_Gfx, sTextWindowFrame17_Pal},
-    {sTextWindowFrame18_Gfx, sTextWindowFrame18_Pal},
-    {sTextWindowFrame19_Gfx, sTextWindowFrame19_Pal},
-    {sTextWindowFrame20_Gfx, sTextWindowFrame20_Pal},
-};

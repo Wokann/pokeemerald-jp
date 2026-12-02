@@ -1691,23 +1691,6 @@ NAMING_SCREEN_JP_RESOURCES const u32 gNamingScreenKeyboardAlphabet_Tilemap[] = I
 
 #undef NAMING_SCREEN_JP_RESOURCES
 
-// These resources are logically owned by text_window.c. They are emitted
-// here only because adding data definitions to that matched code unit changes
-// agbcc output; dedicated linker sections preserve their original JP order.
-#define MESSAGE_BOX_GFX __attribute__((section(".rodata.message_box_gfx"), aligned(1)))
-
-MESSAGE_BOX_GFX const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
-
-#undef MESSAGE_BOX_GFX
-
-
-#define MESSAGE_BOX_PAL __attribute__((section(".rodata.message_box_pal"), aligned(1)))
-
-MESSAGE_BOX_PAL const u16 gMessageBox_Pal[] =
-INCGFX_U16("graphics/text_window/message_box.png", ".gbapal");
-
-#undef MESSAGE_BOX_PAL
-
 // These script-command tables remain externally referenced by matched code in
 // scrcmd.c/script.c. Emit their typed data here to keep that codegen stable.
 
