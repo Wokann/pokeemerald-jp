@@ -2814,13 +2814,8 @@ SECTIONS {
         src/event_object_movement.o(.rodata);
         src/text_window.o(.rodata);
         src/scrcmd.o(.rodata);
-        src/coord_event_weather.o(.rodata.coord_event_weather_data.sCoordEventWeatherFuncs);
-        src/field_tasks.o(.rodata.field_tasks_data.sPerStepCallbacks);
-        src/field_tasks.o(.rodata.field_tasks_data.sHalfSubmergedBridgeMetatileOffsets);
-        src/field_tasks.o(.rodata.field_tasks_data.sFullySubmergedBridgeMetatileOffsets);
-        src/field_tasks.o(.rodata.field_tasks_data.sFloatingBridgeMetatileOffsets);
-        src/field_tasks.o(.rodata.field_tasks_data.sSootopolisGymIceRowVars);
-        src/field_tasks.o(.rodata.field_tasks_data.sMuddySlopeMetatiles);
+        src/coord_event_weather.o(.rodata);
+        src/field_tasks.o(.rodata);
         src/reset_rtc_screen.o(.rodata.reset_rtc_screen_templates);
         src/strings.o(.rodata.strings_reset_rtc);
         src/reset_rtc_screen.o(.rodata.reset_rtc_screen_data);

@@ -37,9 +37,8 @@ static void SootopolisGymIcePerStepCallback(u8);
 static void CrackedFloorPerStepCallback(u8);
 static void Task_MuddySlope(u8);
 
-#define FIELD_TASKS_DATA(name) __attribute__((section(".rodata.field_tasks_data." #name)))
 
-static const TaskFunc sPerStepCallbacks[] FIELD_TASKS_DATA(sPerStepCallbacks) =
+static const TaskFunc sPerStepCallbacks[] =
 {
     [STEP_CB_DUMMY]             = DummyPerStepCallback,
     [STEP_CB_ASH]               = AshGrassPerStepCallback,
@@ -51,7 +50,7 @@ static const TaskFunc sPerStepCallbacks[] FIELD_TASKS_DATA(sPerStepCallbacks) =
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
 };
 
-static const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[] FIELD_TASKS_DATA(sHalfSubmergedBridgeMetatileOffsets) =
+static const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffsets[] =
 {
     { 0,  0, METATILE_Pacifidlog_HalfSubmergedLogs_VerticalTop}, {0, 1, METATILE_Pacifidlog_HalfSubmergedLogs_VerticalBottom},
     { 0, -1, METATILE_Pacifidlog_HalfSubmergedLogs_VerticalTop}, {0, 0, METATILE_Pacifidlog_HalfSubmergedLogs_VerticalBottom},
@@ -59,7 +58,7 @@ static const struct PacifidlogMetatileOffsets sHalfSubmergedBridgeMetatileOffset
     {-1,  0, METATILE_Pacifidlog_HalfSubmergedLogs_HorizontalLeft}, {0, 0, METATILE_Pacifidlog_HalfSubmergedLogs_HorizontalRight},
 };
 
-static const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[] FIELD_TASKS_DATA(sFullySubmergedBridgeMetatileOffsets) =
+static const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffsets[] =
 {
     { 0,  0, METATILE_Pacifidlog_SubmergedLogs_VerticalTop}, {0, 1, METATILE_Pacifidlog_SubmergedLogs_VerticalBottom},
     { 0, -1, METATILE_Pacifidlog_SubmergedLogs_VerticalTop}, {0, 0, METATILE_Pacifidlog_SubmergedLogs_VerticalBottom},
@@ -67,7 +66,7 @@ static const struct PacifidlogMetatileOffsets sFullySubmergedBridgeMetatileOffse
     {-1,  0, METATILE_Pacifidlog_SubmergedLogs_HorizontalLeft}, {0, 0, METATILE_Pacifidlog_SubmergedLogs_HorizontalRight},
 };
 
-static const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[] FIELD_TASKS_DATA(sFloatingBridgeMetatileOffsets) =
+static const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[] =
 {
     { 0,  0, METATILE_Pacifidlog_FloatingLogs_VerticalTop}, {0, 1, METATILE_Pacifidlog_FloatingLogs_VerticalBottom},
     { 0, -1, METATILE_Pacifidlog_FloatingLogs_VerticalTop}, {0, 0, METATILE_Pacifidlog_FloatingLogs_VerticalBottom},
@@ -75,7 +74,7 @@ static const struct PacifidlogMetatileOffsets sFloatingBridgeMetatileOffsets[] F
     {-1,  0, METATILE_Pacifidlog_FloatingLogs_HorizontalLeft}, {0, 0, METATILE_Pacifidlog_FloatingLogs_HorizontalRight},
 };
 
-static const u16 sSootopolisGymIceRowVars[] FIELD_TASKS_DATA(sSootopolisGymIceRowVars) =
+static const u16 sSootopolisGymIceRowVars[] =
 {
     0, 0, 0, 0, 0, 0,
     VAR_TEMP_1, VAR_TEMP_2, VAR_TEMP_3, VAR_TEMP_4,
@@ -86,7 +85,7 @@ static const u16 sSootopolisGymIceRowVars[] FIELD_TASKS_DATA(sSootopolisGymIceRo
     0, 0, 0, 0, 0, 0,
 };
 
-static const u16 sMuddySlopeMetatiles[] FIELD_TASKS_DATA(sMuddySlopeMetatiles) =
+static const u16 sMuddySlopeMetatiles[] =
 {
     METATILE_General_MuddySlope_Frame0,
     METATILE_General_MuddySlope_Frame3,
@@ -94,7 +93,6 @@ static const u16 sMuddySlopeMetatiles[] FIELD_TASKS_DATA(sMuddySlopeMetatiles) =
     METATILE_General_MuddySlope_Frame1,
 };
 
-#undef FIELD_TASKS_DATA
 
 #define tCallbackId data[0]
 

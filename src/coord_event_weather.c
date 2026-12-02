@@ -1,8 +1,7 @@
 #include "global.h"
 #include "constants/weather.h"
 #include "coord_event_weather.h"
-
-extern void SetWeather(u8 weather);
+#include "field_weather.h"
 
 struct CoordEventWeather
 {
@@ -10,7 +9,6 @@ struct CoordEventWeather
     void (*func)(void);
 };
 
-#define COORD_EVENT_WEATHER_DATA(name) __attribute__((section(".rodata.coord_event_weather_data." #name)))
 
 static void CoordEventWeather_Clouds(void)
 {
@@ -77,7 +75,7 @@ static void CoordEventWeather_Route123Cycle(void)
     SetWeather(WEATHER_ROUTE123_CYCLE);
 }
 
-static const struct CoordEventWeather sCoordEventWeatherFuncs[] COORD_EVENT_WEATHER_DATA(sCoordEventWeatherFuncs) =
+static const struct CoordEventWeather sCoordEventWeatherFuncs[] =
 {
     { COORD_EVENT_WEATHER_SUNNY_CLOUDS,      CoordEventWeather_Clouds },
     { COORD_EVENT_WEATHER_SUNNY,             CoordEventWeather_Sunny },
@@ -94,7 +92,6 @@ static const struct CoordEventWeather sCoordEventWeatherFuncs[] COORD_EVENT_WEAT
     { COORD_EVENT_WEATHER_ROUTE123_CYCLE,    CoordEventWeather_Route123Cycle },
 };
 
-#undef COORD_EVENT_WEATHER_DATA
 
 void DoCoordEventWeather(u8 coordEventWeather)
 {
