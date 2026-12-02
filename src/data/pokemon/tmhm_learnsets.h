@@ -16,7 +16,7 @@ struct TMHMLearnset
 const union {
     struct TMHMLearnset learnset;
     u32 as_u32s[sizeof(struct TMHMLearnset) / sizeof(u32)];
-} gTMHMLearnsets[NUM_SPECIES] TMHM_LEARNSET_DATA =
+} gTMHMLearnsets[NUM_SPECIES] =
 {
     [SPECIES_NONE] = {},
 

@@ -1,4 +1,4 @@
-const struct BattleMove gBattleMoves[MOVES_COUNT] BATTLE_MOVE_DATA =
+const struct BattleMove gBattleMoves[MOVES_COUNT] =
 {
     [MOVE_NONE] =
     {

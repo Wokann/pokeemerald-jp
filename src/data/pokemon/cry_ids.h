@@ -1,4 +1,4 @@
-const u16 gSpeciesIdToCryId[] CRY_ID_DATA =
+const u16 gSpeciesIdToCryId[] =
 {
     [SPECIES_TREECKO - 277] = 273,
     [SPECIES_GROVYLE - 277] = 274,

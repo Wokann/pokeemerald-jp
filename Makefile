@@ -1043,7 +1043,7 @@ $(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 # Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
+$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -3381,10 +3381,6 @@ $(C_BUILDDIR)/evolution_scene.o: src/evolution_scene.c charmap.txt $(JP_EVOLUTIO
 	@rm -f $(C_BUILDDIR)/evolution_scene.gen.s
 
 $(C_BUILDDIR)/pokemon.o: src/pokemon.c charmap.txt include/battle.h include/constants/abilities.h include/constants/battle_frontier.h include/constants/battle_move_effects.h include/constants/item_effects.h include/constants/items.h include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/constants/tms_hms.h include/constants/trainers.h include/global.h include/pokemon.h src/data/battle_moves.h src/data/pokemon/cry_ids.h src/data/pokemon/evolution.h src/data/pokemon/experience_tables.h src/data/pokemon/item_effects.h src/data/pokemon/level_up_learnset_pointers.h src/data/pokemon/level_up_learnsets.h src/data/pokemon/species_info.h src/data/pokemon/tmhm_learnsets.h src/data/pokemon/trainer_class_lookups.h Makefile
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/pokemon.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/pokemon.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/pokemon.gen.s
 
 JP_FRONTIER_UI_ASSETS := graphics/battle_frontier/arena_judgment_symbols.png.4bpp.lz \
 	graphics/battle_frontier/arena_judgment_symbols.png.gbapal.lz \

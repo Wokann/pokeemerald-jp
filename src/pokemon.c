@@ -10,34 +10,28 @@
 #include "constants/pokedex.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
+#include "constants/abilities.h"
+#include "constants/battle_frontier.h"
+#include "constants/battle_move_effects.h"
+#include "constants/item_effects.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
+#include "constants/tms_hms.h"
 
-static u8 sLearningMoveTableID __attribute__((section(".bss.sLearningMoveTableID"), aligned(1), used)) = 0;
-u8 gPlayerPartyCount __attribute__((section(".bss.gPlayerPartyCount"), aligned(1), used)) = 0;
-u8 gEnemyPartyCount __attribute__((section(".bss.gEnemyPartyCount"), aligned(1), used)) = 0;
-struct Pokemon gPlayerParty[PARTY_SIZE] __attribute__((section(".bss.gPlayerParty"), aligned(4), used)) = {0};
-struct Pokemon gEnemyParty[PARTY_SIZE] __attribute__((section(".bss.gEnemyParty"), aligned(4), used)) = {0};
-struct SpriteTemplate gMultiuseSpriteTemplate __attribute__((section(".bss.gMultiuseSpriteTemplate"), aligned(4), used)) = {0};
-static struct MonSpritesGfxManager *sMonSpritesGfxManagers[MON_SPR_GFX_MANAGERS_COUNT] __attribute__((section(".bss.sMonSpritesGfxManagers"), aligned(4), used)) = {NULL};
+EWRAM_DATA static u8 sLearningMoveTableID = 0;
+EWRAM_DATA u8 gPlayerPartyCount = 0;
+EWRAM_DATA u8 gEnemyPartyCount = 0;
+EWRAM_DATA struct Pokemon gPlayerParty[PARTY_SIZE] = {0};
+EWRAM_DATA struct Pokemon gEnemyParty[PARTY_SIZE] = {0};
+EWRAM_DATA struct SpriteTemplate gMultiuseSpriteTemplate = {0};
+EWRAM_DATA static struct MonSpritesGfxManager *sMonSpritesGfxManagers[MON_SPR_GFX_MANAGERS_COUNT] = {NULL};
 STATIC_ASSERT(sizeof(struct MonSpritesGfxManager) == 20, PokemonSpriteManagerRecordJpSize);
 STATIC_ASSERT(sizeof(gPlayerParty) == 600, PokemonPlayerPartyJpSize);
 STATIC_ASSERT(sizeof(gEnemyParty) == 600, PokemonEnemyPartyJpSize);
 STATIC_ASSERT(sizeof(sMonSpritesGfxManagers) == 8, PokemonSpriteManagersJpSize);
 
 // This JP-only unused text has no established runtime purpose.
-static const u8 sUnusedGameFreakName[6] __attribute__((section(".rodata.pokemon_unused_game_freak_name"), aligned(1))) = _("ゲーフリ");
 
-#define POKEDEX_ORDER_DATA __attribute__((section(".rodata.pokedex_order_data")))
-#define POKEMON_SPINDA_DATA __attribute__((section(".rodata.pokemon_spinda_data")))
-#define POKEMON_NATURE_STAT_DATA __attribute__((section(".rodata.pokemon_nature_stat_data")))
-#define POKEMON_FRONT_ANIMATION_TABLE_DATA __attribute__((section(".rodata.pokemon_front_animation_table_data"), aligned(1)))
-#define POKEMON_PP_UP_AND_STAT_STAGE_DATA __attribute__((section(".rodata.pokemon_pp_up_and_stat_stage_data"), aligned(1)))
-#define POKEMON_BATTLER_SUPPORT_DATA __attribute__((section(".rodata.pokemon_battler_support_data"), aligned(1)))
-#define POKEMON_BATTLER_SPRITE_TEMPLATE_DATA __attribute__((section(".rodata.pokemon_battler_sprite_template_data"), aligned(1)))
-#define POKEMON_TRAINER_BACK_SPRITE_TEMPLATE_DATA __attribute__((section(".rodata.pokemon_trainer_back_sprite_template_data"), aligned(1)))
-#define POKEMON_BATTLER_MISC_DATA __attribute__((section(".rodata.pokemon_battler_misc_data"), aligned(1)))
-#define POKEMON_HM_AND_ALTERING_CAVE_DATA __attribute__((section(".rodata.pokemon_hm_and_altering_cave_data"), aligned(1)))
-#define POKEMON_SPRITE_TEMPLATE_64X64_OAM_DATA __attribute__((section(".rodata.pokemon_sprite_template_64x64_oam_data"), aligned(1)))
-#define POKEMON_SPRITE_TEMPLATE_64X64_DATA __attribute__((section(".rodata.pokemon_sprite_template_64x64_data"), aligned(1)))
 
 struct SpeciesItem
 {
@@ -47,454 +41,6 @@ struct SpeciesItem
 
 // SPECIES_NONE is ignored in these tables, so decrement the species before lookup.
 
-POKEMON_FRONT_ANIMATION_TABLE_DATA static const u8 sMonFrontAnimIdsTable[NUM_SPECIES - 1] =
-{
-    [SPECIES_BULBASAUR - 1]   = ANIM_V_JUMPS_H_JUMPS,
-    [SPECIES_IVYSAUR - 1]     = ANIM_V_STRETCH,
-    [SPECIES_VENUSAUR - 1]    = ANIM_ROTATE_UP_SLAM_DOWN,
-    [SPECIES_CHARMANDER - 1]  = ANIM_V_JUMPS_SMALL,
-    [SPECIES_CHARMELEON - 1]  = ANIM_BACK_AND_LUNGE,
-    [SPECIES_CHARIZARD - 1]   = ANIM_V_SHAKE,
-    [SPECIES_SQUIRTLE - 1]    = ANIM_SWING_CONCAVE,
-    [SPECIES_WARTORTLE - 1]   = ANIM_SHRINK_GROW,
-    [SPECIES_BLASTOISE - 1]   = ANIM_V_SHAKE_TWICE,
-    [SPECIES_CATERPIE - 1]    = ANIM_SWING_CONCAVE,
-    [SPECIES_METAPOD - 1]     = ANIM_SWING_CONCAVE,
-    [SPECIES_BUTTERFREE - 1]  = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_WEEDLE - 1]      = ANIM_H_SLIDE_SLOW,
-    [SPECIES_KAKUNA - 1]      = ANIM_GLOW_ORANGE,
-    [SPECIES_BEEDRILL - 1]    = ANIM_H_VIBRATE,
-    [SPECIES_PIDGEY - 1]      = ANIM_V_SLIDE_SLOW,
-    [SPECIES_PIDGEOTTO - 1]   = ANIM_V_STRETCH,
-    [SPECIES_PIDGEOT - 1]     = ANIM_FRONT_FLIP,
-    [SPECIES_RATTATA - 1]     = ANIM_RAPID_H_HOPS,
-    [SPECIES_RATICATE - 1]    = ANIM_FIGURE_8,
-    [SPECIES_SPEAROW - 1]     = ANIM_RISING_WOBBLE,
-    [SPECIES_FEAROW - 1]      = ANIM_FIGURE_8,
-    [SPECIES_EKANS - 1]       = ANIM_H_STRETCH,
-    [SPECIES_ARBOK - 1]       = ANIM_V_STRETCH,
-    [SPECIES_PIKACHU - 1]     = ANIM_FLASH_YELLOW,
-    [SPECIES_RAICHU - 1]      = ANIM_V_STRETCH,
-    [SPECIES_SANDSHREW - 1]   = ANIM_SWING_CONCAVE_FAST_SHORT,
-    [SPECIES_SANDSLASH - 1]   = ANIM_V_STRETCH,
-    [SPECIES_NIDORAN_F - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_NIDORINA - 1]    = ANIM_V_STRETCH,
-    [SPECIES_NIDOQUEEN - 1]   = ANIM_H_SHAKE,
-    [SPECIES_NIDORAN_M - 1]   = ANIM_GROW_VIBRATE,
-    [SPECIES_NIDORINO - 1]    = ANIM_SHRINK_GROW,
-    [SPECIES_NIDOKING - 1]    = ANIM_H_SHAKE,
-    [SPECIES_CLEFAIRY - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_CLEFABLE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL_SLOW,
-    [SPECIES_VULPIX - 1]      = ANIM_V_STRETCH,
-    [SPECIES_NINETALES - 1]   = ANIM_V_SHAKE,
-    [SPECIES_JIGGLYPUFF - 1]  = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_WIGGLYTUFF - 1]  = ANIM_H_JUMPS,
-    [SPECIES_ZUBAT - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GOLBAT - 1]      = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_ODDISH - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GLOOM - 1]       = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_VILEPLUME - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_PARAS - 1]       = ANIM_H_SLIDE_SLOW,
-    [SPECIES_PARASECT - 1]    = ANIM_H_SHAKE,
-    [SPECIES_VENONAT - 1]     = ANIM_V_JUMPS_H_JUMPS,
-    [SPECIES_VENOMOTH - 1]    = ANIM_ZIGZAG_SLOW,
-    [SPECIES_DIGLETT - 1]     = ANIM_V_SHAKE,
-    [SPECIES_DUGTRIO - 1]     = ANIM_H_SHAKE_SLOW,
-    [SPECIES_MEOWTH - 1]      = ANIM_V_JUMPS_SMALL,
-    [SPECIES_PERSIAN - 1]     = ANIM_V_STRETCH,
-    [SPECIES_PSYDUCK - 1]     = ANIM_V_JUMPS_H_JUMPS,
-    [SPECIES_GOLDUCK - 1]     = ANIM_H_SHAKE_SLOW,
-    [SPECIES_MANKEY - 1]      = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_PRIMEAPE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_GROWLITHE - 1]   = ANIM_BACK_AND_LUNGE,
-    [SPECIES_ARCANINE - 1]    = ANIM_H_VIBRATE,
-    [SPECIES_POLIWAG - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_POLIWHIRL - 1]   = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_POLIWRATH - 1]   = ANIM_V_SHAKE_TWICE,
-    [SPECIES_ABRA - 1]        = ANIM_H_JUMPS,
-    [SPECIES_KADABRA - 1]     = ANIM_GROW_VIBRATE,
-    [SPECIES_ALAKAZAM - 1]    = ANIM_V_STRETCH,
-    [SPECIES_MACHOP - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MACHOKE - 1]     = ANIM_V_SHAKE,
-    [SPECIES_MACHAMP - 1]     = ANIM_H_JUMPS,
-    [SPECIES_BELLSPROUT - 1]  = ANIM_V_STRETCH,
-    [SPECIES_WEEPINBELL - 1]  = ANIM_SWING_CONVEX,
-    [SPECIES_VICTREEBEL - 1]  = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_TENTACOOL - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_TENTACRUEL - 1]  = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GEODUDE - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_GRAVELER - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_GOLEM - 1]       = ANIM_ROTATE_UP_SLAM_DOWN,
-    [SPECIES_PONYTA - 1]      = ANIM_GLOW_ORANGE,
-    [SPECIES_RAPIDASH - 1]    = ANIM_CIRCULAR_VIBRATE,
-    [SPECIES_SLOWPOKE - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_SLOWBRO - 1]     = ANIM_SWING_CONCAVE,
-    [SPECIES_MAGNEMITE - 1]   = ANIM_TUMBLING_FRONT_FLIP_TWICE,
-    [SPECIES_MAGNETON - 1]    = ANIM_FLASH_YELLOW,
-    [SPECIES_FARFETCHD - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_DODUO - 1]       = ANIM_H_SHAKE_SLOW,
-    [SPECIES_DODRIO - 1]      = ANIM_LUNGE_GROW,
-    [SPECIES_SEEL - 1]        = ANIM_SWING_CONCAVE,
-    [SPECIES_DEWGONG - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_GRIMER - 1]      = ANIM_H_SLIDE_SLOW,
-    [SPECIES_MUK - 1]         = ANIM_DEEP_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SHELLDER - 1]    = ANIM_TWIST,
-    [SPECIES_CLOYSTER - 1]    = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_GASTLY - 1]      = ANIM_GLOW_BLACK,
-    [SPECIES_HAUNTER - 1]     = ANIM_FLICKER_INCREASING,
-    [SPECIES_GENGAR - 1]      = ANIM_GROW_IN_STAGES,
-    [SPECIES_ONIX - 1]        = ANIM_RAPID_H_HOPS,
-    [SPECIES_DROWZEE - 1]     = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
-    [SPECIES_HYPNO - 1]       = ANIM_GROW_VIBRATE,
-    [SPECIES_KRABBY - 1]      = ANIM_H_SLIDE,
-    [SPECIES_KINGLER - 1]     = ANIM_ZIGZAG_SLOW,
-    [SPECIES_VOLTORB - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_ELECTRODE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_EXEGGCUTE - 1]   = ANIM_H_SLIDE_SLOW,
-    [SPECIES_EXEGGUTOR - 1]   = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_CUBONE - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_MAROWAK - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES,
-    [SPECIES_HITMONLEE - 1]   = ANIM_H_STRETCH,
-    [SPECIES_HITMONCHAN - 1]  = ANIM_GROW_VIBRATE,
-    [SPECIES_LICKITUNG - 1]   = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_KOFFING - 1]     = ANIM_SHRINK_GROW,
-    [SPECIES_WEEZING - 1]     = ANIM_V_SLIDE,
-    [SPECIES_RHYHORN - 1]     = ANIM_V_SHAKE,
-    [SPECIES_RHYDON - 1]      = ANIM_SHRINK_GROW,
-    [SPECIES_CHANSEY - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_TANGELA - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_KANGASKHAN - 1]  = ANIM_V_STRETCH,
-    [SPECIES_HORSEA - 1]      = ANIM_TWIST,
-    [SPECIES_SEADRA - 1]      = ANIM_V_SLIDE,
-    [SPECIES_GOLDEEN - 1]     = ANIM_SWING_CONVEX,
-    [SPECIES_SEAKING - 1]     = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_STARYU - 1]      = ANIM_TWIST_TWICE,
-    [SPECIES_STARMIE - 1]     = ANIM_TWIST,
-    [SPECIES_MR_MIME - 1]     = ANIM_H_SLIDE_SLOW,
-    [SPECIES_SCYTHER - 1]     = ANIM_H_VIBRATE,
-    [SPECIES_JYNX - 1]        = ANIM_V_STRETCH,
-    [SPECIES_ELECTABUZZ - 1]  = ANIM_FLASH_YELLOW,
-    [SPECIES_MAGMAR - 1]      = ANIM_H_SHAKE,
-    [SPECIES_PINSIR - 1]      = ANIM_GROW_VIBRATE,
-    [SPECIES_TAUROS - 1]      = ANIM_V_SHAKE_TWICE,
-    [SPECIES_MAGIKARP - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
-    [SPECIES_GYARADOS - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
-    [SPECIES_LAPRAS - 1]      = ANIM_V_STRETCH,
-    [SPECIES_DITTO - 1]       = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_EEVEE - 1]       = ANIM_V_STRETCH,
-    [SPECIES_VAPOREON - 1]    = ANIM_V_STRETCH,
-    [SPECIES_JOLTEON - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_FLAREON - 1]     = ANIM_V_STRETCH,
-    [SPECIES_PORYGON - 1]     = ANIM_V_JUMPS_SMALL,
-    [SPECIES_OMANYTE - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
-    [SPECIES_OMASTAR - 1]     = ANIM_GROW_VIBRATE,
-    [SPECIES_KABUTO - 1]      = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_KABUTOPS - 1]    = ANIM_H_SHAKE,
-    [SPECIES_AERODACTYL - 1]  = ANIM_V_SLIDE_SLOW,
-    [SPECIES_SNORLAX - 1]     = ANIM_SWING_CONCAVE,
-    [SPECIES_ARTICUNO - 1]    = ANIM_GROW_VIBRATE,
-    [SPECIES_ZAPDOS - 1]      = ANIM_FLASH_YELLOW,
-    [SPECIES_MOLTRES - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_DRATINI - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_DRAGONAIR - 1]   = ANIM_V_SHAKE,
-    [SPECIES_DRAGONITE - 1]   = ANIM_V_SLIDE_SLOW,
-    [SPECIES_MEWTWO - 1]      = ANIM_GROW_VIBRATE,
-    [SPECIES_MEW - 1]         = ANIM_SWING_CONVEX,
-    [SPECIES_CHIKORITA - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_BAYLEEF - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MEGANIUM - 1]    = ANIM_V_STRETCH,
-    [SPECIES_CYNDAQUIL - 1]   = ANIM_V_JUMPS_SMALL,
-    [SPECIES_QUILAVA - 1]     = ANIM_V_STRETCH,
-    [SPECIES_TYPHLOSION - 1]  = ANIM_V_SHAKE,
-    [SPECIES_TOTODILE - 1]    = ANIM_H_JUMPS,
-    [SPECIES_CROCONAW - 1]    = ANIM_H_SHAKE,
-    [SPECIES_FERALIGATR - 1]  = ANIM_H_SHAKE,
-    [SPECIES_SENTRET - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_FURRET - 1]      = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_HOOTHOOT - 1]    = ANIM_V_SLIDE_SLOW,
-    [SPECIES_NOCTOWL - 1]     = ANIM_V_STRETCH,
-    [SPECIES_LEDYBA - 1]      = ANIM_V_JUMPS_SMALL,
-    [SPECIES_LEDIAN - 1]      = ANIM_V_SLIDE_SLOW,
-    [SPECIES_SPINARAK - 1]    = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
-    [SPECIES_ARIADOS - 1]     = ANIM_H_SHAKE,
-    [SPECIES_CROBAT - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_CHINCHOU - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_LANTURN - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
-    [SPECIES_PICHU - 1]       = ANIM_V_JUMPS_BIG,
-    [SPECIES_CLEFFA - 1]      = ANIM_V_JUMPS_SMALL,
-    [SPECIES_IGGLYBUFF - 1]   = ANIM_SWING_CONCAVE_FAST,
-    [SPECIES_TOGEPI - 1]      = ANIM_SWING_CONCAVE,
-    [SPECIES_TOGETIC - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_NATU - 1]        = ANIM_H_JUMPS,
-    [SPECIES_XATU - 1]        = ANIM_GROW_VIBRATE,
-    [SPECIES_MAREEP - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_FLAAFFY - 1]     = ANIM_V_JUMPS_BIG,
-    [SPECIES_AMPHAROS - 1]    = ANIM_FLASH_YELLOW,
-    [SPECIES_BELLOSSOM - 1]   = ANIM_SWING_CONCAVE,
-    [SPECIES_MARILL - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_AZUMARILL - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL_SLOW,
-    [SPECIES_SUDOWOODO - 1]   = ANIM_H_SLIDE_SLOW,
-    [SPECIES_POLITOED - 1]    = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_HOPPIP - 1]      = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_SKIPLOOM - 1]    = ANIM_RISING_WOBBLE,
-    [SPECIES_JUMPLUFF - 1]    = ANIM_V_SLIDE_WOBBLE_SMALL,
-    [SPECIES_AIPOM - 1]       = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_SUNKERN - 1]     = ANIM_V_JUMPS_SMALL,
-    [SPECIES_SUNFLORA - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_YANMA - 1]       = ANIM_FIGURE_8,
-    [SPECIES_WOOPER - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_QUAGSIRE - 1]    = ANIM_H_STRETCH,
-    [SPECIES_ESPEON - 1]      = ANIM_GROW_VIBRATE,
-    [SPECIES_UMBREON - 1]     = ANIM_V_SHAKE,
-    [SPECIES_MURKROW - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SLOWKING - 1]    = ANIM_SHRINK_GROW,
-    [SPECIES_MISDREAVUS - 1]  = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_UNOWN - 1]       = ANIM_ZIGZAG_FAST,
-    [SPECIES_WOBBUFFET - 1]   = ANIM_DEEP_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GIRAFARIG - 1]   = ANIM_V_JUMPS_BIG,
-    [SPECIES_PINECO - 1]      = ANIM_SWING_CONCAVE,
-    [SPECIES_FORRETRESS - 1]  = ANIM_V_SHAKE,
-    [SPECIES_DUNSPARCE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GLIGAR - 1]      = ANIM_SHRINK_GROW,
-    [SPECIES_STEELIX - 1]     = ANIM_H_SHAKE,
-    [SPECIES_SNUBBULL - 1]    = ANIM_V_STRETCH,
-    [SPECIES_GRANBULL - 1]    = ANIM_V_SHAKE,
-    [SPECIES_QWILFISH - 1]    = ANIM_GROW_IN_STAGES,
-    [SPECIES_SCIZOR - 1]      = ANIM_H_VIBRATE,
-    [SPECIES_SHUCKLE - 1]     = ANIM_SWING_CONCAVE,
-    [SPECIES_HERACROSS - 1]   = ANIM_LUNGE_GROW,
-    [SPECIES_SNEASEL - 1]     = ANIM_H_STRETCH,
-    [SPECIES_TEDDIURSA - 1]   = ANIM_V_STRETCH,
-    [SPECIES_URSARING - 1]    = ANIM_V_SHAKE,
-    [SPECIES_SLUGMA - 1]      = ANIM_V_STRETCH,
-    [SPECIES_MAGCARGO - 1]    = ANIM_V_STRETCH,
-    [SPECIES_SWINUB - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_PILOSWINE - 1]   = ANIM_H_SHAKE,
-    [SPECIES_CORSOLA - 1]     = ANIM_H_SLIDE,
-    [SPECIES_REMORAID - 1]    = ANIM_V_JUMPS_SMALL,
-    [SPECIES_OCTILLERY - 1]   = ANIM_V_STRETCH,
-    [SPECIES_DELIBIRD - 1]    = ANIM_V_JUMPS_SMALL,
-    [SPECIES_MANTINE - 1]     = ANIM_SWING_CONVEX,
-    [SPECIES_SKARMORY - 1]    = ANIM_V_STRETCH,
-    [SPECIES_HOUNDOUR - 1]    = ANIM_V_STRETCH,
-    [SPECIES_HOUNDOOM - 1]    = ANIM_V_SHAKE,
-    [SPECIES_KINGDRA - 1]     = ANIM_CIRCLE_INTO_BG,
-    [SPECIES_PHANPY - 1]      = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_DONPHAN - 1]     = ANIM_V_SHAKE_TWICE,
-    [SPECIES_PORYGON2 - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_STANTLER - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SMEARGLE - 1]    = ANIM_H_JUMPS,
-    [SPECIES_TYROGUE - 1]     = ANIM_H_STRETCH,
-    [SPECIES_HITMONTOP - 1]   = ANIM_H_VIBRATE,
-    [SPECIES_SMOOCHUM - 1]    = ANIM_GROW_VIBRATE,
-    [SPECIES_ELEKID - 1]      = ANIM_FLASH_YELLOW,
-    [SPECIES_MAGBY - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MILTANK - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_BLISSEY - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_RAIKOU - 1]      = ANIM_FLASH_YELLOW,
-    [SPECIES_ENTEI - 1]       = ANIM_GROW_VIBRATE,
-    [SPECIES_SUICUNE - 1]     = ANIM_V_SHAKE,
-    [SPECIES_LARVITAR - 1]    = ANIM_V_JUMPS_SMALL,
-    [SPECIES_PUPITAR - 1]     = ANIM_V_SHAKE,
-    [SPECIES_TYRANITAR - 1]   = ANIM_H_SHAKE,
-    [SPECIES_LUGIA - 1]       = ANIM_GROW_IN_STAGES,
-    [SPECIES_HO_OH - 1]       = ANIM_GROW_VIBRATE,
-    [SPECIES_CELEBI - 1]      = ANIM_RISING_WOBBLE,
-    [SPECIES_TREECKO - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GROVYLE - 1]     = ANIM_V_STRETCH,
-    [SPECIES_SCEPTILE - 1]    = ANIM_V_SHAKE,
-    [SPECIES_TORCHIC - 1]     = ANIM_H_STRETCH,
-    [SPECIES_COMBUSKEN - 1]   = ANIM_V_JUMPS_H_JUMPS,
-    [SPECIES_BLAZIKEN - 1]    = ANIM_H_SHAKE,
-    [SPECIES_MUDKIP - 1]      = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_MARSHTOMP - 1]   = ANIM_V_SLIDE,
-    [SPECIES_SWAMPERT - 1]    = ANIM_V_JUMPS_BIG,
-    [SPECIES_POOCHYENA - 1]   = ANIM_V_SHAKE,
-    [SPECIES_MIGHTYENA - 1]   = ANIM_V_SHAKE,
-    [SPECIES_ZIGZAGOON - 1]   = ANIM_H_SLIDE,
-    [SPECIES_LINOONE - 1]     = ANIM_GROW_VIBRATE,
-    [SPECIES_WURMPLE - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SILCOON - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_BEAUTIFLY - 1]   = ANIM_V_SLIDE,
-    [SPECIES_CASCOON - 1]     = ANIM_V_SLIDE,
-    [SPECIES_DUSTOX - 1]      = ANIM_V_JUMPS_H_JUMPS,
-    [SPECIES_LOTAD - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_LOMBRE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_LUDICOLO - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_SEEDOT - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES,
-    [SPECIES_NUZLEAF - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SHIFTRY - 1]     = ANIM_H_VIBRATE,
-    [SPECIES_NINCADA - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_NINJASK - 1]     = ANIM_H_SLIDE_SLOW,
-    [SPECIES_SHEDINJA - 1]    = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_TAILLOW - 1]     = ANIM_V_JUMPS_BIG,
-    [SPECIES_SWELLOW - 1]     = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_SHROOMISH - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_BRELOOM - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SPINDA - 1]      = ANIM_H_JUMPS,
-    [SPECIES_WINGULL - 1]     = ANIM_H_PIVOT,
-    [SPECIES_PELIPPER - 1]    = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_SURSKIT - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MASQUERAIN - 1]  = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_WAILMER - 1]     = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_WAILORD - 1]     = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_SKITTY - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_DELCATTY - 1]    = ANIM_V_STRETCH,
-    [SPECIES_KECLEON - 1]     = ANIM_FLICKER_INCREASING,
-    [SPECIES_BALTOY - 1]      = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_CLAYDOL - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
-    [SPECIES_NOSEPASS - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_TORKOAL - 1]     = ANIM_V_STRETCH,
-    [SPECIES_SABLEYE - 1]     = ANIM_GLOW_BLACK,
-    [SPECIES_BARBOACH - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_WHISCASH - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_LUVDISC - 1]     = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_CORPHISH - 1]    = ANIM_V_SHAKE,
-    [SPECIES_CRAWDAUNT - 1]   = ANIM_GROW_VIBRATE,
-    [SPECIES_FEEBAS - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_MILOTIC - 1]     = ANIM_GLOW_BLUE,
-    [SPECIES_CARVANHA - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_SHARPEDO - 1]    = ANIM_H_JUMPS_V_STRETCH_TWICE,
-    [SPECIES_TRAPINCH - 1]    = ANIM_V_SHAKE,
-    [SPECIES_VIBRAVA - 1]     = ANIM_H_SHAKE,
-    [SPECIES_FLYGON - 1]      = ANIM_ZIGZAG_SLOW,
-    [SPECIES_MAKUHITA - 1]    = ANIM_SWING_CONCAVE,
-    [SPECIES_HARIYAMA - 1]    = ANIM_ROTATE_UP_TO_SIDES,
-    [SPECIES_ELECTRIKE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MANECTRIC - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_NUMEL - 1]       = ANIM_V_SLIDE,
-    [SPECIES_CAMERUPT - 1]    = ANIM_V_SHAKE,
-    [SPECIES_SPHEAL - 1]      = ANIM_SPIN,
-    [SPECIES_SEALEO - 1]      = ANIM_V_STRETCH,
-    [SPECIES_WALREIN - 1]     = ANIM_H_SHAKE,
-    [SPECIES_CACNEA - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_CACTURNE - 1]    = ANIM_V_SLIDE,
-    [SPECIES_SNORUNT - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_GLALIE - 1]      = ANIM_ZIGZAG_FAST,
-    [SPECIES_LUNATONE - 1]    = ANIM_SWING_CONVEX_FAST,
-    [SPECIES_SOLROCK - 1]     = ANIM_ROTATE_TO_SIDES_TWICE,
-    [SPECIES_AZURILL - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SPOINK - 1]      = ANIM_H_JUMPS_V_STRETCH_TWICE,
-    [SPECIES_GRUMPIG - 1]     = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_PLUSLE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MINUN - 1]       = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_MAWILE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_MEDITITE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
-    [SPECIES_MEDICHAM - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_SWABLU - 1]      = ANIM_V_SLIDE,
-    [SPECIES_ALTARIA - 1]     = ANIM_H_STRETCH,
-    [SPECIES_WYNAUT - 1]      = ANIM_H_JUMPS_V_STRETCH,
-    [SPECIES_DUSKULL - 1]     = ANIM_ZIGZAG_FAST,
-    [SPECIES_DUSCLOPS - 1]    = ANIM_H_VIBRATE,
-    [SPECIES_ROSELIA - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_SLAKOTH - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_VIGOROTH - 1]    = ANIM_H_JUMPS,
-    [SPECIES_SLAKING - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_GULPIN - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_SWALOT - 1]      = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_TROPIUS - 1]     = ANIM_V_SHAKE,
-    [SPECIES_WHISMUR - 1]     = ANIM_H_SLIDE,
-    [SPECIES_LOUDRED - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
-    [SPECIES_EXPLOUD - 1]     = ANIM_V_SHAKE_TWICE,
-    [SPECIES_CLAMPERL - 1]    = ANIM_TWIST,
-    [SPECIES_HUNTAIL - 1]     = ANIM_GROW_VIBRATE,
-    [SPECIES_GOREBYSS - 1]    = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_ABSOL - 1]       = ANIM_CIRCULAR_VIBRATE,
-    [SPECIES_SHUPPET - 1]     = ANIM_V_SLIDE_WOBBLE,
-    [SPECIES_BANETTE - 1]     = ANIM_SWING_CONVEX,
-    [SPECIES_SEVIPER - 1]     = ANIM_V_STRETCH,
-    [SPECIES_ZANGOOSE - 1]    = ANIM_GROW_VIBRATE,
-    [SPECIES_RELICANTH - 1]   = ANIM_TIP_MOVE_FORWARD,
-    [SPECIES_ARON - 1]        = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_LAIRON - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_AGGRON - 1]      = ANIM_V_SHAKE_TWICE,
-    [SPECIES_CASTFORM - 1]    = ANIM_H_SLIDE_WOBBLE,
-    [SPECIES_VOLBEAT - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_ILLUMISE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
-    [SPECIES_LILEEP - 1]      = ANIM_V_STRETCH,
-    [SPECIES_CRADILY - 1]     = ANIM_V_SHAKE_TWICE,
-    [SPECIES_ANORITH - 1]     = ANIM_TWIST,
-    [SPECIES_ARMALDO - 1]     = ANIM_V_SHAKE,
-    [SPECIES_RALTS - 1]       = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
-    [SPECIES_KIRLIA - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_GARDEVOIR - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
-    [SPECIES_BAGON - 1]       = ANIM_V_SHAKE_TWICE,
-    [SPECIES_SHELGON - 1]     = ANIM_V_SLIDE,
-    [SPECIES_SALAMENCE - 1]   = ANIM_H_SHAKE,
-    [SPECIES_BELDUM - 1]      = ANIM_H_SHAKE,
-    [SPECIES_METANG - 1]      = ANIM_V_SLIDE,
-    [SPECIES_METAGROSS - 1]   = ANIM_V_SHAKE,
-    [SPECIES_REGIROCK - 1]    = ANIM_CIRCULAR_STRETCH_TWICE,
-    [SPECIES_REGICE - 1]      = ANIM_FOUR_PETAL,
-    [SPECIES_REGISTEEL - 1]   = ANIM_GROW_VIBRATE,
-    [SPECIES_KYOGRE - 1]      = ANIM_SWING_CONCAVE_FAST_SHORT,
-    [SPECIES_GROUDON - 1]     = ANIM_V_SHAKE,
-    [SPECIES_RAYQUAZA - 1]    = ANIM_H_SHAKE,
-    [SPECIES_LATIAS - 1]      = ANIM_SWING_CONCAVE_FAST_SHORT,
-    [SPECIES_LATIOS - 1]      = ANIM_V_SHAKE,
-    [SPECIES_JIRACHI - 1]     = ANIM_SWING_CONVEX,
-    [SPECIES_DEOXYS - 1]      = ANIM_H_PIVOT,
-    [SPECIES_CHIMECHO - 1]    = ANIM_H_SLIDE_WOBBLE,
-};
-
-POKEMON_FRONT_ANIMATION_TABLE_DATA static const u8 sMonAnimationDelayTable[NUM_SPECIES - 1] =
-{
-    [SPECIES_BLASTOISE - 1]  = 50,
-    [SPECIES_WEEDLE - 1]     = 10,
-    [SPECIES_KAKUNA - 1]     = 20,
-    [SPECIES_BEEDRILL - 1]   = 35,
-    [SPECIES_PIDGEOTTO - 1]  = 25,
-    [SPECIES_FEAROW - 1]     = 2,
-    [SPECIES_EKANS - 1]      = 30,
-    [SPECIES_NIDORAN_F - 1]  = 28,
-    [SPECIES_NIDOKING - 1]   = 25,
-    [SPECIES_PARAS - 1]      = 10,
-    [SPECIES_PARASECT - 1]   = 45,
-    [SPECIES_VENONAT - 1]    = 20,
-    [SPECIES_DIGLETT - 1]    = 25,
-    [SPECIES_DUGTRIO - 1]    = 35,
-    [SPECIES_MEOWTH - 1]     = 40,
-    [SPECIES_PERSIAN - 1]    = 20,
-    [SPECIES_MANKEY - 1]     = 20,
-    [SPECIES_GROWLITHE - 1]  = 30,
-    [SPECIES_ARCANINE - 1]   = 40,
-    [SPECIES_POLIWHIRL - 1]  = 5,
-    [SPECIES_WEEPINBELL - 1] = 3,
-    [SPECIES_MUK - 1]        = 45,
-    [SPECIES_SHELLDER - 1]   = 20,
-    [SPECIES_HAUNTER - 1]    = 23,
-    [SPECIES_DROWZEE - 1]    = 48,
-    [SPECIES_HYPNO - 1]      = 40,
-    [SPECIES_HITMONCHAN - 1] = 25,
-    [SPECIES_SCYTHER - 1]    = 10,
-    [SPECIES_TAUROS - 1]     = 10,
-    [SPECIES_TYPHLOSION - 1] = 20,
-    [SPECIES_FERALIGATR - 1] = 5,
-    [SPECIES_NATU - 1]       = 30,
-    [SPECIES_MAREEP - 1]     = 50,
-    [SPECIES_AMPHAROS - 1]   = 10,
-    [SPECIES_POLITOED - 1]   = 40,
-    [SPECIES_DUNSPARCE - 1]  = 10,
-    [SPECIES_STEELIX - 1]    = 45,
-    [SPECIES_QWILFISH - 1]   = 39,
-    [SPECIES_SCIZOR - 1]     = 19,
-    [SPECIES_OCTILLERY - 1]  = 20,
-    [SPECIES_SMOOCHUM - 1]   = 40,
-    [SPECIES_TYRANITAR - 1]  = 10,
-    [SPECIES_LUGIA - 1]      = 20,
-    [SPECIES_WAILORD - 1]    = 10,
-    [SPECIES_KECLEON - 1]    = 30,
-    [SPECIES_MILOTIC - 1]    = 45,
-    [SPECIES_SPHEAL - 1]     = 15,
-    [SPECIES_SNORUNT - 1]    = 20,
-    [SPECIES_GRUMPIG - 1]    = 15,
-    [SPECIES_WYNAUT - 1]     = 15,
-    [SPECIES_DUSCLOPS - 1]   = 30,
-    [SPECIES_ABSOL - 1]      = 45,
-    [SPECIES_SALAMENCE - 1]  = 70,
-    [SPECIES_KYOGRE - 1]     = 60,
-    [SPECIES_RAYQUAZA - 1]   = 60,
-};
 
 #define PP_UP_SHIFTS(val)           val,        (val) << 2,        (val) << 4,        (val) << 6
 #define PP_UP_SHIFTS_INV(val) (u8)~(val), (u8)~((val) << 2), (u8)~((val) << 4), (u8)~((val) << 6)
@@ -506,303 +52,24 @@ POKEMON_FRONT_ANIMATION_TABLE_DATA static const u8 sMonAnimationDelayTable[NUM_S
 // gPPUpGetMask - A mask to get the number of PP Ups applied to that move slot
 // gPPUpClearMask - A mask to clear the number of PP Ups applied to that move slot
 // gPPUpAddValues - A value to add to the PP Bonuses byte to apply 1 PP Up to that move slot
-POKEMON_PP_UP_AND_STAT_STAGE_DATA const u8 gPPUpGetMask[MAX_MON_MOVES]   = {PP_UP_SHIFTS(3)};
-POKEMON_PP_UP_AND_STAT_STAGE_DATA const u8 gPPUpClearMask[MAX_MON_MOVES] = {PP_UP_SHIFTS_INV(3)};
-POKEMON_PP_UP_AND_STAT_STAGE_DATA const u8 gPPUpAddValues[MAX_MON_MOVES] = {PP_UP_SHIFTS(1)};
 
-POKEMON_PP_UP_AND_STAT_STAGE_DATA const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2] =
-{
-    {10, 40}, // -6, MIN_STAT_STAGE
-    {10, 35}, // -5
-    {10, 30}, // -4
-    {10, 25}, // -3
-    {10, 20}, // -2
-    {10, 15}, // -1
-    {10, 10}, //  0, DEFAULT_STAT_STAGE
-    {15, 10}, // +1
-    {20, 10}, // +2
-    {25, 10}, // +3
-    {30, 10}, // +4
-    {35, 10}, // +5
-    {40, 10}, // +6, MAX_STAT_STAGE
-};
-
-POKEMON_BATTLER_SUPPORT_DATA static const u16 sDeoxysBaseStats[] =
-{
-    [STAT_HP]    = 50,
-    [STAT_ATK]   = 95,
-    [STAT_DEF]   = 90,
-    [STAT_SPEED] = 180,
-    [STAT_SPATK] = 95,
-    [STAT_SPDEF] = 90,
-};
 
 // The classes used by other players in the Union Room.
 // These should correspond with the overworld graphics in sUnionRoomObjGfxIds.
-POKEMON_BATTLER_SUPPORT_DATA const u16 gUnionRoomFacilityClasses[NUM_UNION_ROOM_CLASSES * GENDER_COUNT] =
-{
-    // Male classes
-    FACILITY_CLASS_COOLTRAINER_M,
-    FACILITY_CLASS_BLACK_BELT,
-    FACILITY_CLASS_CAMPER,
-    FACILITY_CLASS_YOUNGSTER,
-    FACILITY_CLASS_PSYCHIC_M,
-    FACILITY_CLASS_BUG_CATCHER,
-    FACILITY_CLASS_PKMN_BREEDER_M,
-    FACILITY_CLASS_GUITARIST,
-    // Female classes
-    FACILITY_CLASS_COOLTRAINER_F,
-    FACILITY_CLASS_HEX_MANIAC,
-    FACILITY_CLASS_PICNICKER,
-    FACILITY_CLASS_LASS,
-    FACILITY_CLASS_PSYCHIC_F,
-    FACILITY_CLASS_BATTLE_GIRL,
-    FACILITY_CLASS_PKMN_BREEDER_F,
-    FACILITY_CLASS_BEAUTY
-};
 
-POKEMON_BATTLER_SUPPORT_DATA static const u8 sHoldEffectToType[][2] =
-{
-    {HOLD_EFFECT_BUG_POWER, TYPE_BUG},
-    {HOLD_EFFECT_STEEL_POWER, TYPE_STEEL},
-    {HOLD_EFFECT_GROUND_POWER, TYPE_GROUND},
-    {HOLD_EFFECT_ROCK_POWER, TYPE_ROCK},
-    {HOLD_EFFECT_GRASS_POWER, TYPE_GRASS},
-    {HOLD_EFFECT_DARK_POWER, TYPE_DARK},
-    {HOLD_EFFECT_FIGHTING_POWER, TYPE_FIGHTING},
-    {HOLD_EFFECT_ELECTRIC_POWER, TYPE_ELECTRIC},
-    {HOLD_EFFECT_WATER_POWER, TYPE_WATER},
-    {HOLD_EFFECT_FLYING_POWER, TYPE_FLYING},
-    {HOLD_EFFECT_POISON_POWER, TYPE_POISON},
-    {HOLD_EFFECT_ICE_POWER, TYPE_ICE},
-    {HOLD_EFFECT_GHOST_POWER, TYPE_GHOST},
-    {HOLD_EFFECT_PSYCHIC_POWER, TYPE_PSYCHIC},
-    {HOLD_EFFECT_FIRE_POWER, TYPE_FIRE},
-    {HOLD_EFFECT_DRAGON_POWER, TYPE_DRAGON},
-    {HOLD_EFFECT_NORMAL_POWER, TYPE_NORMAL},
-};
-
-POKEMON_BATTLER_SPRITE_TEMPLATE_DATA const struct SpriteTemplate gBattlerSpriteTemplates[MAX_BATTLERS_COUNT] =
-{
-    [B_POSITION_PLAYER_LEFT] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gBattlerPicTable_PlayerLeft,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [B_POSITION_OPPONENT_LEFT] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpriteOpponentSide,
-        .anims = NULL,
-        .images = gBattlerPicTable_OpponentLeft,
-        .affineAnims = gAffineAnims_BattleSpriteOpponentSide,
-        .callback = SpriteCB_WildMon,
-    },
-    [B_POSITION_PLAYER_RIGHT] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gBattlerPicTable_PlayerRight,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [B_POSITION_OPPONENT_RIGHT] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpriteOpponentSide,
-        .anims = NULL,
-        .images = gBattlerPicTable_OpponentRight,
-        .affineAnims = gAffineAnims_BattleSpriteOpponentSide,
-        .callback = SpriteCB_WildMon
-    },
-};
-
-POKEMON_TRAINER_BACK_SPRITE_TEMPLATE_DATA static const struct SpriteTemplate sTrainerBackSpriteTemplates[] =
-{
-    [TRAINER_BACK_PIC_BRENDAN] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_Brendan,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_MAY] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_May,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_RED] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_Red,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_LEAF] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_Leaf,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_RubySapphireBrendan,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_RubySapphireMay,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_WALLY] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_Wally,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-    [TRAINER_BACK_PIC_STEVEN] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattleSpritePlayerSide,
-        .anims = NULL,
-        .images = gTrainerBackPicTable_Steven,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_BattleSpriteStartSlideLeft,
-    },
-};
 
 #define NUM_SECRET_BASE_CLASSES 5
-POKEMON_BATTLER_MISC_DATA static const u8 sSecretBaseFacilityClasses[GENDER_COUNT][NUM_SECRET_BASE_CLASSES] =
-{
-    [MALE] = {
-        FACILITY_CLASS_YOUNGSTER,
-        FACILITY_CLASS_BUG_CATCHER,
-        FACILITY_CLASS_RICH_BOY,
-        FACILITY_CLASS_CAMPER,
-        FACILITY_CLASS_COOLTRAINER_M
-    },
-    [FEMALE] = {
-        FACILITY_CLASS_LASS,
-        FACILITY_CLASS_SCHOOL_KID_F,
-        FACILITY_CLASS_LADY,
-        FACILITY_CLASS_PICNICKER,
-        FACILITY_CLASS_COOLTRAINER_F
-    }
-};
 
-POKEMON_BATTLER_MISC_DATA static const u8 sGetMonDataEVConstants[] =
-{
-    MON_DATA_HP_EV,
-    MON_DATA_ATK_EV,
-    MON_DATA_DEF_EV,
-    MON_DATA_SPEED_EV,
-    MON_DATA_SPDEF_EV,
-    MON_DATA_SPATK_EV
-};
 
 // For stat-raising items.
-POKEMON_BATTLER_MISC_DATA static const u8 sStatsToRaise[] =
-{
-    STAT_ATK, STAT_ATK, STAT_SPEED, STAT_DEF, STAT_SPATK, STAT_ACC
-};
+
 
 // 3 modifiers each for how much to change friendship for different ranges:
 // 0-99, 100-199, 200+.
-POKEMON_BATTLER_MISC_DATA static const s8 sFriendshipEventModifiers[][3] =
-{
-    [FRIENDSHIP_EVENT_GROW_LEVEL]      = { 5,  3,  2},
-    [FRIENDSHIP_EVENT_VITAMIN]         = { 5,  3,  2},
-    [FRIENDSHIP_EVENT_BATTLE_ITEM]     = { 1,  1,  0},
-    [FRIENDSHIP_EVENT_LEAGUE_BATTLE]   = { 3,  2,  1},
-    [FRIENDSHIP_EVENT_LEARN_TMHM]      = { 1,  1,  0},
-    [FRIENDSHIP_EVENT_WALKING]         = { 1,  1,  1},
-    [FRIENDSHIP_EVENT_FAINT_SMALL]     = {-1, -1, -1},
-    [FRIENDSHIP_EVENT_FAINT_FIELD_PSN] = {-5, -5, -10},
-    [FRIENDSHIP_EVENT_FAINT_LARGE]     = {-5, -5, -10},
-};
+
 
 #define HM_MOVES_END 0xFFFF
 
-POKEMON_HM_AND_ALTERING_CAVE_DATA static const u16 sHMMoves[] =
-{
-    MOVE_CUT,
-    MOVE_FLY,
-    MOVE_SURF,
-    MOVE_STRENGTH,
-    MOVE_FLASH,
-    MOVE_ROCK_SMASH,
-    MOVE_WATERFALL,
-    MOVE_DIVE,
-    HM_MOVES_END,
-};
-
-POKEMON_HM_AND_ALTERING_CAVE_DATA static const struct SpeciesItem sAlteringCaveWildMonHeldItems[] =
-{
-    {SPECIES_NONE,      ITEM_NONE},
-    {SPECIES_MAREEP,    ITEM_GANLON_BERRY},
-    {SPECIES_PINECO,    ITEM_APICOT_BERRY},
-    {SPECIES_HOUNDOUR,  ITEM_BIG_MUSHROOM},
-    {SPECIES_TEDDIURSA, ITEM_PETAYA_BERRY},
-    {SPECIES_AIPOM,     ITEM_BERRY_JUICE},
-    {SPECIES_SHUCKLE,   ITEM_BERRY_JUICE},
-    {SPECIES_STANTLER,  ITEM_PETAYA_BERRY},
-    {SPECIES_SMEARGLE,  ITEM_SALAC_BERRY},
-};
-
-POKEMON_SPRITE_TEMPLATE_64X64_OAM_DATA static const struct OamData sOamData_64x64 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-POKEMON_SPRITE_TEMPLATE_64X64_DATA static const struct SpriteTemplate sSpriteTemplate_64x64 =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = TAG_NONE,
-    .oam = &sOamData_64x64,
-    .anims = gDummySpriteAnimTable,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
-};
 
 struct CombinedMove
 {
@@ -811,11 +78,6 @@ struct CombinedMove
     u16 newMove;
 };
 
-POKEDEX_ORDER_DATA static const struct CombinedMove sCombinedMoves[2] =
-{
-    {MOVE_EMBER, MOVE_GUST, MOVE_HEAT_WAVE},
-    {0xFFFF, 0xFFFF, 0xFFFF}
-};
 
 // NOTE: The order of the elements in the 3 arrays below is irrelevant.
 // To reorder the pokedex, see the values in include/constants/pokedex.h.
@@ -825,7 +87,24 @@ POKEDEX_ORDER_DATA static const struct CombinedMove sCombinedMoves[2] =
 #define HOENN_TO_NATIONAL(name)     [HOENN_DEX_##name - 1] = NATIONAL_DEX_##name
 
 // Assigns all species to the Hoenn Dex Index (Summary No. for Hoenn Dex)
-POKEDEX_ORDER_DATA static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
+
+
+// Assigns all species to the National Dex Index (Summary No. for National Dex)
+
+
+// Assigns all Hoenn Dex Indexes to a National Dex Index
+
+
+
+#include "data/battle_moves.h"
+
+static const struct CombinedMove sCombinedMoves[2] =
+{
+    {MOVE_EMBER, MOVE_GUST, MOVE_HEAT_WAVE},
+    {0xFFFF, 0xFFFF, 0xFFFF}
+};
+
+static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
 {
     SPECIES_TO_HOENN(BULBASAUR),
     SPECIES_TO_HOENN(IVYSAUR),
@@ -1240,8 +519,7 @@ POKEDEX_ORDER_DATA static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(CHIMECHO),
 };
 
-// Assigns all species to the National Dex Index (Summary No. for National Dex)
-POKEDEX_ORDER_DATA static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
+static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
 {
     SPECIES_TO_NATIONAL(BULBASAUR),
     SPECIES_TO_NATIONAL(IVYSAUR),
@@ -1656,8 +934,7 @@ POKEDEX_ORDER_DATA static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1
     SPECIES_TO_NATIONAL(CHIMECHO),
 };
 
-// Assigns all Hoenn Dex Indexes to a National Dex Index
-POKEDEX_ORDER_DATA static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
+static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
 {
     HOENN_TO_NATIONAL(TREECKO),
     HOENN_TO_NATIONAL(GROVYLE),
@@ -2072,7 +1349,7 @@ POKEDEX_ORDER_DATA static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(OLD_UNOWN_Z),
 };
 
-const ALIGNED(4) struct SpindaSpot gSpindaSpotGraphics[] POKEMON_SPINDA_DATA =
+const ALIGNED(4) struct SpindaSpot gSpindaSpotGraphics[] =
 {
     {
         .x = 16,
@@ -2100,7 +1377,9 @@ const ALIGNED(4) struct SpindaSpot gSpindaSpotGraphics[] POKEMON_SPINDA_DATA =
     },
 };
 
-const ALIGNED(4) s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] POKEMON_NATURE_STAT_DATA =
+#include "data/pokemon/item_effects.h"
+
+const ALIGNED(4) s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
 {                      // Attack  Defense  Speed  Sp.Atk  Sp.Def
     [NATURE_HARDY]   = {    0,      0,      0,      0,      0   },
     [NATURE_LONELY]  = {   +1,     -1,      0,      0,      0   },
@@ -2127,6 +1406,765 @@ const ALIGNED(4) s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] POKEMON_NATU
     [NATURE_SASSY]   = {    0,      0,     -1,      0,     +1   },
     [NATURE_CAREFUL] = {    0,      0,      0,     -1,     +1   },
     [NATURE_QUIRKY]  = {    0,      0,      0,      0,      0   },
+};
+
+#include "data/pokemon/tmhm_learnsets.h"
+
+#include "data/pokemon/trainer_class_lookups.h"
+
+#include "data/pokemon/cry_ids.h"
+
+#include "data/pokemon/experience_tables.h"
+
+#include "data/pokemon/species_info.h"
+
+#include "data/pokemon/level_up_learnsets.h"
+
+#include "data/pokemon/evolution.h"
+
+#include "data/pokemon/level_up_learnset_pointers.h"
+
+static const u8 sMonFrontAnimIdsTable[NUM_SPECIES - 1] =
+{
+    [SPECIES_BULBASAUR - 1]   = ANIM_V_JUMPS_H_JUMPS,
+    [SPECIES_IVYSAUR - 1]     = ANIM_V_STRETCH,
+    [SPECIES_VENUSAUR - 1]    = ANIM_ROTATE_UP_SLAM_DOWN,
+    [SPECIES_CHARMANDER - 1]  = ANIM_V_JUMPS_SMALL,
+    [SPECIES_CHARMELEON - 1]  = ANIM_BACK_AND_LUNGE,
+    [SPECIES_CHARIZARD - 1]   = ANIM_V_SHAKE,
+    [SPECIES_SQUIRTLE - 1]    = ANIM_SWING_CONCAVE,
+    [SPECIES_WARTORTLE - 1]   = ANIM_SHRINK_GROW,
+    [SPECIES_BLASTOISE - 1]   = ANIM_V_SHAKE_TWICE,
+    [SPECIES_CATERPIE - 1]    = ANIM_SWING_CONCAVE,
+    [SPECIES_METAPOD - 1]     = ANIM_SWING_CONCAVE,
+    [SPECIES_BUTTERFREE - 1]  = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_WEEDLE - 1]      = ANIM_H_SLIDE_SLOW,
+    [SPECIES_KAKUNA - 1]      = ANIM_GLOW_ORANGE,
+    [SPECIES_BEEDRILL - 1]    = ANIM_H_VIBRATE,
+    [SPECIES_PIDGEY - 1]      = ANIM_V_SLIDE_SLOW,
+    [SPECIES_PIDGEOTTO - 1]   = ANIM_V_STRETCH,
+    [SPECIES_PIDGEOT - 1]     = ANIM_FRONT_FLIP,
+    [SPECIES_RATTATA - 1]     = ANIM_RAPID_H_HOPS,
+    [SPECIES_RATICATE - 1]    = ANIM_FIGURE_8,
+    [SPECIES_SPEAROW - 1]     = ANIM_RISING_WOBBLE,
+    [SPECIES_FEAROW - 1]      = ANIM_FIGURE_8,
+    [SPECIES_EKANS - 1]       = ANIM_H_STRETCH,
+    [SPECIES_ARBOK - 1]       = ANIM_V_STRETCH,
+    [SPECIES_PIKACHU - 1]     = ANIM_FLASH_YELLOW,
+    [SPECIES_RAICHU - 1]      = ANIM_V_STRETCH,
+    [SPECIES_SANDSHREW - 1]   = ANIM_SWING_CONCAVE_FAST_SHORT,
+    [SPECIES_SANDSLASH - 1]   = ANIM_V_STRETCH,
+    [SPECIES_NIDORAN_F - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_NIDORINA - 1]    = ANIM_V_STRETCH,
+    [SPECIES_NIDOQUEEN - 1]   = ANIM_H_SHAKE,
+    [SPECIES_NIDORAN_M - 1]   = ANIM_GROW_VIBRATE,
+    [SPECIES_NIDORINO - 1]    = ANIM_SHRINK_GROW,
+    [SPECIES_NIDOKING - 1]    = ANIM_H_SHAKE,
+    [SPECIES_CLEFAIRY - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_CLEFABLE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL_SLOW,
+    [SPECIES_VULPIX - 1]      = ANIM_V_STRETCH,
+    [SPECIES_NINETALES - 1]   = ANIM_V_SHAKE,
+    [SPECIES_JIGGLYPUFF - 1]  = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_WIGGLYTUFF - 1]  = ANIM_H_JUMPS,
+    [SPECIES_ZUBAT - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GOLBAT - 1]      = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_ODDISH - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GLOOM - 1]       = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_VILEPLUME - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_PARAS - 1]       = ANIM_H_SLIDE_SLOW,
+    [SPECIES_PARASECT - 1]    = ANIM_H_SHAKE,
+    [SPECIES_VENONAT - 1]     = ANIM_V_JUMPS_H_JUMPS,
+    [SPECIES_VENOMOTH - 1]    = ANIM_ZIGZAG_SLOW,
+    [SPECIES_DIGLETT - 1]     = ANIM_V_SHAKE,
+    [SPECIES_DUGTRIO - 1]     = ANIM_H_SHAKE_SLOW,
+    [SPECIES_MEOWTH - 1]      = ANIM_V_JUMPS_SMALL,
+    [SPECIES_PERSIAN - 1]     = ANIM_V_STRETCH,
+    [SPECIES_PSYDUCK - 1]     = ANIM_V_JUMPS_H_JUMPS,
+    [SPECIES_GOLDUCK - 1]     = ANIM_H_SHAKE_SLOW,
+    [SPECIES_MANKEY - 1]      = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_PRIMEAPE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_GROWLITHE - 1]   = ANIM_BACK_AND_LUNGE,
+    [SPECIES_ARCANINE - 1]    = ANIM_H_VIBRATE,
+    [SPECIES_POLIWAG - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_POLIWHIRL - 1]   = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_POLIWRATH - 1]   = ANIM_V_SHAKE_TWICE,
+    [SPECIES_ABRA - 1]        = ANIM_H_JUMPS,
+    [SPECIES_KADABRA - 1]     = ANIM_GROW_VIBRATE,
+    [SPECIES_ALAKAZAM - 1]    = ANIM_V_STRETCH,
+    [SPECIES_MACHOP - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MACHOKE - 1]     = ANIM_V_SHAKE,
+    [SPECIES_MACHAMP - 1]     = ANIM_H_JUMPS,
+    [SPECIES_BELLSPROUT - 1]  = ANIM_V_STRETCH,
+    [SPECIES_WEEPINBELL - 1]  = ANIM_SWING_CONVEX,
+    [SPECIES_VICTREEBEL - 1]  = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_TENTACOOL - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_TENTACRUEL - 1]  = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GEODUDE - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_GRAVELER - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_GOLEM - 1]       = ANIM_ROTATE_UP_SLAM_DOWN,
+    [SPECIES_PONYTA - 1]      = ANIM_GLOW_ORANGE,
+    [SPECIES_RAPIDASH - 1]    = ANIM_CIRCULAR_VIBRATE,
+    [SPECIES_SLOWPOKE - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_SLOWBRO - 1]     = ANIM_SWING_CONCAVE,
+    [SPECIES_MAGNEMITE - 1]   = ANIM_TUMBLING_FRONT_FLIP_TWICE,
+    [SPECIES_MAGNETON - 1]    = ANIM_FLASH_YELLOW,
+    [SPECIES_FARFETCHD - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_DODUO - 1]       = ANIM_H_SHAKE_SLOW,
+    [SPECIES_DODRIO - 1]      = ANIM_LUNGE_GROW,
+    [SPECIES_SEEL - 1]        = ANIM_SWING_CONCAVE,
+    [SPECIES_DEWGONG - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_GRIMER - 1]      = ANIM_H_SLIDE_SLOW,
+    [SPECIES_MUK - 1]         = ANIM_DEEP_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SHELLDER - 1]    = ANIM_TWIST,
+    [SPECIES_CLOYSTER - 1]    = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_GASTLY - 1]      = ANIM_GLOW_BLACK,
+    [SPECIES_HAUNTER - 1]     = ANIM_FLICKER_INCREASING,
+    [SPECIES_GENGAR - 1]      = ANIM_GROW_IN_STAGES,
+    [SPECIES_ONIX - 1]        = ANIM_RAPID_H_HOPS,
+    [SPECIES_DROWZEE - 1]     = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
+    [SPECIES_HYPNO - 1]       = ANIM_GROW_VIBRATE,
+    [SPECIES_KRABBY - 1]      = ANIM_H_SLIDE,
+    [SPECIES_KINGLER - 1]     = ANIM_ZIGZAG_SLOW,
+    [SPECIES_VOLTORB - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_ELECTRODE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_EXEGGCUTE - 1]   = ANIM_H_SLIDE_SLOW,
+    [SPECIES_EXEGGUTOR - 1]   = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_CUBONE - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_MAROWAK - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES,
+    [SPECIES_HITMONLEE - 1]   = ANIM_H_STRETCH,
+    [SPECIES_HITMONCHAN - 1]  = ANIM_GROW_VIBRATE,
+    [SPECIES_LICKITUNG - 1]   = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_KOFFING - 1]     = ANIM_SHRINK_GROW,
+    [SPECIES_WEEZING - 1]     = ANIM_V_SLIDE,
+    [SPECIES_RHYHORN - 1]     = ANIM_V_SHAKE,
+    [SPECIES_RHYDON - 1]      = ANIM_SHRINK_GROW,
+    [SPECIES_CHANSEY - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_TANGELA - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_KANGASKHAN - 1]  = ANIM_V_STRETCH,
+    [SPECIES_HORSEA - 1]      = ANIM_TWIST,
+    [SPECIES_SEADRA - 1]      = ANIM_V_SLIDE,
+    [SPECIES_GOLDEEN - 1]     = ANIM_SWING_CONVEX,
+    [SPECIES_SEAKING - 1]     = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_STARYU - 1]      = ANIM_TWIST_TWICE,
+    [SPECIES_STARMIE - 1]     = ANIM_TWIST,
+    [SPECIES_MR_MIME - 1]     = ANIM_H_SLIDE_SLOW,
+    [SPECIES_SCYTHER - 1]     = ANIM_H_VIBRATE,
+    [SPECIES_JYNX - 1]        = ANIM_V_STRETCH,
+    [SPECIES_ELECTABUZZ - 1]  = ANIM_FLASH_YELLOW,
+    [SPECIES_MAGMAR - 1]      = ANIM_H_SHAKE,
+    [SPECIES_PINSIR - 1]      = ANIM_GROW_VIBRATE,
+    [SPECIES_TAUROS - 1]      = ANIM_V_SHAKE_TWICE,
+    [SPECIES_MAGIKARP - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
+    [SPECIES_GYARADOS - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+    [SPECIES_LAPRAS - 1]      = ANIM_V_STRETCH,
+    [SPECIES_DITTO - 1]       = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_EEVEE - 1]       = ANIM_V_STRETCH,
+    [SPECIES_VAPOREON - 1]    = ANIM_V_STRETCH,
+    [SPECIES_JOLTEON - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_FLAREON - 1]     = ANIM_V_STRETCH,
+    [SPECIES_PORYGON - 1]     = ANIM_V_JUMPS_SMALL,
+    [SPECIES_OMANYTE - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
+    [SPECIES_OMASTAR - 1]     = ANIM_GROW_VIBRATE,
+    [SPECIES_KABUTO - 1]      = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_KABUTOPS - 1]    = ANIM_H_SHAKE,
+    [SPECIES_AERODACTYL - 1]  = ANIM_V_SLIDE_SLOW,
+    [SPECIES_SNORLAX - 1]     = ANIM_SWING_CONCAVE,
+    [SPECIES_ARTICUNO - 1]    = ANIM_GROW_VIBRATE,
+    [SPECIES_ZAPDOS - 1]      = ANIM_FLASH_YELLOW,
+    [SPECIES_MOLTRES - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_DRATINI - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_DRAGONAIR - 1]   = ANIM_V_SHAKE,
+    [SPECIES_DRAGONITE - 1]   = ANIM_V_SLIDE_SLOW,
+    [SPECIES_MEWTWO - 1]      = ANIM_GROW_VIBRATE,
+    [SPECIES_MEW - 1]         = ANIM_SWING_CONVEX,
+    [SPECIES_CHIKORITA - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_BAYLEEF - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MEGANIUM - 1]    = ANIM_V_STRETCH,
+    [SPECIES_CYNDAQUIL - 1]   = ANIM_V_JUMPS_SMALL,
+    [SPECIES_QUILAVA - 1]     = ANIM_V_STRETCH,
+    [SPECIES_TYPHLOSION - 1]  = ANIM_V_SHAKE,
+    [SPECIES_TOTODILE - 1]    = ANIM_H_JUMPS,
+    [SPECIES_CROCONAW - 1]    = ANIM_H_SHAKE,
+    [SPECIES_FERALIGATR - 1]  = ANIM_H_SHAKE,
+    [SPECIES_SENTRET - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_FURRET - 1]      = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_HOOTHOOT - 1]    = ANIM_V_SLIDE_SLOW,
+    [SPECIES_NOCTOWL - 1]     = ANIM_V_STRETCH,
+    [SPECIES_LEDYBA - 1]      = ANIM_V_JUMPS_SMALL,
+    [SPECIES_LEDIAN - 1]      = ANIM_V_SLIDE_SLOW,
+    [SPECIES_SPINARAK - 1]    = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
+    [SPECIES_ARIADOS - 1]     = ANIM_H_SHAKE,
+    [SPECIES_CROBAT - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_CHINCHOU - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_LANTURN - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
+    [SPECIES_PICHU - 1]       = ANIM_V_JUMPS_BIG,
+    [SPECIES_CLEFFA - 1]      = ANIM_V_JUMPS_SMALL,
+    [SPECIES_IGGLYBUFF - 1]   = ANIM_SWING_CONCAVE_FAST,
+    [SPECIES_TOGEPI - 1]      = ANIM_SWING_CONCAVE,
+    [SPECIES_TOGETIC - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_NATU - 1]        = ANIM_H_JUMPS,
+    [SPECIES_XATU - 1]        = ANIM_GROW_VIBRATE,
+    [SPECIES_MAREEP - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_FLAAFFY - 1]     = ANIM_V_JUMPS_BIG,
+    [SPECIES_AMPHAROS - 1]    = ANIM_FLASH_YELLOW,
+    [SPECIES_BELLOSSOM - 1]   = ANIM_SWING_CONCAVE,
+    [SPECIES_MARILL - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_AZUMARILL - 1]   = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL_SLOW,
+    [SPECIES_SUDOWOODO - 1]   = ANIM_H_SLIDE_SLOW,
+    [SPECIES_POLITOED - 1]    = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_HOPPIP - 1]      = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_SKIPLOOM - 1]    = ANIM_RISING_WOBBLE,
+    [SPECIES_JUMPLUFF - 1]    = ANIM_V_SLIDE_WOBBLE_SMALL,
+    [SPECIES_AIPOM - 1]       = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_SUNKERN - 1]     = ANIM_V_JUMPS_SMALL,
+    [SPECIES_SUNFLORA - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_YANMA - 1]       = ANIM_FIGURE_8,
+    [SPECIES_WOOPER - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_QUAGSIRE - 1]    = ANIM_H_STRETCH,
+    [SPECIES_ESPEON - 1]      = ANIM_GROW_VIBRATE,
+    [SPECIES_UMBREON - 1]     = ANIM_V_SHAKE,
+    [SPECIES_MURKROW - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SLOWKING - 1]    = ANIM_SHRINK_GROW,
+    [SPECIES_MISDREAVUS - 1]  = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_UNOWN - 1]       = ANIM_ZIGZAG_FAST,
+    [SPECIES_WOBBUFFET - 1]   = ANIM_DEEP_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GIRAFARIG - 1]   = ANIM_V_JUMPS_BIG,
+    [SPECIES_PINECO - 1]      = ANIM_SWING_CONCAVE,
+    [SPECIES_FORRETRESS - 1]  = ANIM_V_SHAKE,
+    [SPECIES_DUNSPARCE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GLIGAR - 1]      = ANIM_SHRINK_GROW,
+    [SPECIES_STEELIX - 1]     = ANIM_H_SHAKE,
+    [SPECIES_SNUBBULL - 1]    = ANIM_V_STRETCH,
+    [SPECIES_GRANBULL - 1]    = ANIM_V_SHAKE,
+    [SPECIES_QWILFISH - 1]    = ANIM_GROW_IN_STAGES,
+    [SPECIES_SCIZOR - 1]      = ANIM_H_VIBRATE,
+    [SPECIES_SHUCKLE - 1]     = ANIM_SWING_CONCAVE,
+    [SPECIES_HERACROSS - 1]   = ANIM_LUNGE_GROW,
+    [SPECIES_SNEASEL - 1]     = ANIM_H_STRETCH,
+    [SPECIES_TEDDIURSA - 1]   = ANIM_V_STRETCH,
+    [SPECIES_URSARING - 1]    = ANIM_V_SHAKE,
+    [SPECIES_SLUGMA - 1]      = ANIM_V_STRETCH,
+    [SPECIES_MAGCARGO - 1]    = ANIM_V_STRETCH,
+    [SPECIES_SWINUB - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_PILOSWINE - 1]   = ANIM_H_SHAKE,
+    [SPECIES_CORSOLA - 1]     = ANIM_H_SLIDE,
+    [SPECIES_REMORAID - 1]    = ANIM_V_JUMPS_SMALL,
+    [SPECIES_OCTILLERY - 1]   = ANIM_V_STRETCH,
+    [SPECIES_DELIBIRD - 1]    = ANIM_V_JUMPS_SMALL,
+    [SPECIES_MANTINE - 1]     = ANIM_SWING_CONVEX,
+    [SPECIES_SKARMORY - 1]    = ANIM_V_STRETCH,
+    [SPECIES_HOUNDOUR - 1]    = ANIM_V_STRETCH,
+    [SPECIES_HOUNDOOM - 1]    = ANIM_V_SHAKE,
+    [SPECIES_KINGDRA - 1]     = ANIM_CIRCLE_INTO_BG,
+    [SPECIES_PHANPY - 1]      = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_DONPHAN - 1]     = ANIM_V_SHAKE_TWICE,
+    [SPECIES_PORYGON2 - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_STANTLER - 1]    = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SMEARGLE - 1]    = ANIM_H_JUMPS,
+    [SPECIES_TYROGUE - 1]     = ANIM_H_STRETCH,
+    [SPECIES_HITMONTOP - 1]   = ANIM_H_VIBRATE,
+    [SPECIES_SMOOCHUM - 1]    = ANIM_GROW_VIBRATE,
+    [SPECIES_ELEKID - 1]      = ANIM_FLASH_YELLOW,
+    [SPECIES_MAGBY - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MILTANK - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_BLISSEY - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_RAIKOU - 1]      = ANIM_FLASH_YELLOW,
+    [SPECIES_ENTEI - 1]       = ANIM_GROW_VIBRATE,
+    [SPECIES_SUICUNE - 1]     = ANIM_V_SHAKE,
+    [SPECIES_LARVITAR - 1]    = ANIM_V_JUMPS_SMALL,
+    [SPECIES_PUPITAR - 1]     = ANIM_V_SHAKE,
+    [SPECIES_TYRANITAR - 1]   = ANIM_H_SHAKE,
+    [SPECIES_LUGIA - 1]       = ANIM_GROW_IN_STAGES,
+    [SPECIES_HO_OH - 1]       = ANIM_GROW_VIBRATE,
+    [SPECIES_CELEBI - 1]      = ANIM_RISING_WOBBLE,
+    [SPECIES_TREECKO - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GROVYLE - 1]     = ANIM_V_STRETCH,
+    [SPECIES_SCEPTILE - 1]    = ANIM_V_SHAKE,
+    [SPECIES_TORCHIC - 1]     = ANIM_H_STRETCH,
+    [SPECIES_COMBUSKEN - 1]   = ANIM_V_JUMPS_H_JUMPS,
+    [SPECIES_BLAZIKEN - 1]    = ANIM_H_SHAKE,
+    [SPECIES_MUDKIP - 1]      = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_MARSHTOMP - 1]   = ANIM_V_SLIDE,
+    [SPECIES_SWAMPERT - 1]    = ANIM_V_JUMPS_BIG,
+    [SPECIES_POOCHYENA - 1]   = ANIM_V_SHAKE,
+    [SPECIES_MIGHTYENA - 1]   = ANIM_V_SHAKE,
+    [SPECIES_ZIGZAGOON - 1]   = ANIM_H_SLIDE,
+    [SPECIES_LINOONE - 1]     = ANIM_GROW_VIBRATE,
+    [SPECIES_WURMPLE - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SILCOON - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_BEAUTIFLY - 1]   = ANIM_V_SLIDE,
+    [SPECIES_CASCOON - 1]     = ANIM_V_SLIDE,
+    [SPECIES_DUSTOX - 1]      = ANIM_V_JUMPS_H_JUMPS,
+    [SPECIES_LOTAD - 1]       = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_LOMBRE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_LUDICOLO - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_SEEDOT - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES,
+    [SPECIES_NUZLEAF - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SHIFTRY - 1]     = ANIM_H_VIBRATE,
+    [SPECIES_NINCADA - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_NINJASK - 1]     = ANIM_H_SLIDE_SLOW,
+    [SPECIES_SHEDINJA - 1]    = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_TAILLOW - 1]     = ANIM_V_JUMPS_BIG,
+    [SPECIES_SWELLOW - 1]     = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_SHROOMISH - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_BRELOOM - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SPINDA - 1]      = ANIM_H_JUMPS,
+    [SPECIES_WINGULL - 1]     = ANIM_H_PIVOT,
+    [SPECIES_PELIPPER - 1]    = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_SURSKIT - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MASQUERAIN - 1]  = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_WAILMER - 1]     = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_WAILORD - 1]     = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_SKITTY - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_DELCATTY - 1]    = ANIM_V_STRETCH,
+    [SPECIES_KECLEON - 1]     = ANIM_FLICKER_INCREASING,
+    [SPECIES_BALTOY - 1]      = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_CLAYDOL - 1]     = ANIM_V_SLIDE_WOBBLE_SMALL,
+    [SPECIES_NOSEPASS - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_TORKOAL - 1]     = ANIM_V_STRETCH,
+    [SPECIES_SABLEYE - 1]     = ANIM_GLOW_BLACK,
+    [SPECIES_BARBOACH - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_WHISCASH - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_LUVDISC - 1]     = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_CORPHISH - 1]    = ANIM_V_SHAKE,
+    [SPECIES_CRAWDAUNT - 1]   = ANIM_GROW_VIBRATE,
+    [SPECIES_FEEBAS - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_MILOTIC - 1]     = ANIM_GLOW_BLUE,
+    [SPECIES_CARVANHA - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_SHARPEDO - 1]    = ANIM_H_JUMPS_V_STRETCH_TWICE,
+    [SPECIES_TRAPINCH - 1]    = ANIM_V_SHAKE,
+    [SPECIES_VIBRAVA - 1]     = ANIM_H_SHAKE,
+    [SPECIES_FLYGON - 1]      = ANIM_ZIGZAG_SLOW,
+    [SPECIES_MAKUHITA - 1]    = ANIM_SWING_CONCAVE,
+    [SPECIES_HARIYAMA - 1]    = ANIM_ROTATE_UP_TO_SIDES,
+    [SPECIES_ELECTRIKE - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MANECTRIC - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_NUMEL - 1]       = ANIM_V_SLIDE,
+    [SPECIES_CAMERUPT - 1]    = ANIM_V_SHAKE,
+    [SPECIES_SPHEAL - 1]      = ANIM_SPIN,
+    [SPECIES_SEALEO - 1]      = ANIM_V_STRETCH,
+    [SPECIES_WALREIN - 1]     = ANIM_H_SHAKE,
+    [SPECIES_CACNEA - 1]      = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_CACTURNE - 1]    = ANIM_V_SLIDE,
+    [SPECIES_SNORUNT - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_GLALIE - 1]      = ANIM_ZIGZAG_FAST,
+    [SPECIES_LUNATONE - 1]    = ANIM_SWING_CONVEX_FAST,
+    [SPECIES_SOLROCK - 1]     = ANIM_ROTATE_TO_SIDES_TWICE,
+    [SPECIES_AZURILL - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SPOINK - 1]      = ANIM_H_JUMPS_V_STRETCH_TWICE,
+    [SPECIES_GRUMPIG - 1]     = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_PLUSLE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MINUN - 1]       = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_MAWILE - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_MEDITITE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
+    [SPECIES_MEDICHAM - 1]    = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_SWABLU - 1]      = ANIM_V_SLIDE,
+    [SPECIES_ALTARIA - 1]     = ANIM_H_STRETCH,
+    [SPECIES_WYNAUT - 1]      = ANIM_H_JUMPS_V_STRETCH,
+    [SPECIES_DUSKULL - 1]     = ANIM_ZIGZAG_FAST,
+    [SPECIES_DUSCLOPS - 1]    = ANIM_H_VIBRATE,
+    [SPECIES_ROSELIA - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_SLAKOTH - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_VIGOROTH - 1]    = ANIM_H_JUMPS,
+    [SPECIES_SLAKING - 1]     = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_GULPIN - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_SWALOT - 1]      = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_TROPIUS - 1]     = ANIM_V_SHAKE,
+    [SPECIES_WHISMUR - 1]     = ANIM_H_SLIDE,
+    [SPECIES_LOUDRED - 1]     = ANIM_BOUNCE_ROTATE_TO_SIDES_SLOW,
+    [SPECIES_EXPLOUD - 1]     = ANIM_V_SHAKE_TWICE,
+    [SPECIES_CLAMPERL - 1]    = ANIM_TWIST,
+    [SPECIES_HUNTAIL - 1]     = ANIM_GROW_VIBRATE,
+    [SPECIES_GOREBYSS - 1]    = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_ABSOL - 1]       = ANIM_CIRCULAR_VIBRATE,
+    [SPECIES_SHUPPET - 1]     = ANIM_V_SLIDE_WOBBLE,
+    [SPECIES_BANETTE - 1]     = ANIM_SWING_CONVEX,
+    [SPECIES_SEVIPER - 1]     = ANIM_V_STRETCH,
+    [SPECIES_ZANGOOSE - 1]    = ANIM_GROW_VIBRATE,
+    [SPECIES_RELICANTH - 1]   = ANIM_TIP_MOVE_FORWARD,
+    [SPECIES_ARON - 1]        = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_LAIRON - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_AGGRON - 1]      = ANIM_V_SHAKE_TWICE,
+    [SPECIES_CASTFORM - 1]    = ANIM_H_SLIDE_WOBBLE,
+    [SPECIES_VOLBEAT - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_ILLUMISE - 1]    = ANIM_BOUNCE_ROTATE_TO_SIDES,
+    [SPECIES_LILEEP - 1]      = ANIM_V_STRETCH,
+    [SPECIES_CRADILY - 1]     = ANIM_V_SHAKE_TWICE,
+    [SPECIES_ANORITH - 1]     = ANIM_TWIST,
+    [SPECIES_ARMALDO - 1]     = ANIM_V_SHAKE,
+    [SPECIES_RALTS - 1]       = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+    [SPECIES_KIRLIA - 1]      = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_GARDEVOIR - 1]   = ANIM_V_SQUISH_AND_BOUNCE,
+    [SPECIES_BAGON - 1]       = ANIM_V_SHAKE_TWICE,
+    [SPECIES_SHELGON - 1]     = ANIM_V_SLIDE,
+    [SPECIES_SALAMENCE - 1]   = ANIM_H_SHAKE,
+    [SPECIES_BELDUM - 1]      = ANIM_H_SHAKE,
+    [SPECIES_METANG - 1]      = ANIM_V_SLIDE,
+    [SPECIES_METAGROSS - 1]   = ANIM_V_SHAKE,
+    [SPECIES_REGIROCK - 1]    = ANIM_CIRCULAR_STRETCH_TWICE,
+    [SPECIES_REGICE - 1]      = ANIM_FOUR_PETAL,
+    [SPECIES_REGISTEEL - 1]   = ANIM_GROW_VIBRATE,
+    [SPECIES_KYOGRE - 1]      = ANIM_SWING_CONCAVE_FAST_SHORT,
+    [SPECIES_GROUDON - 1]     = ANIM_V_SHAKE,
+    [SPECIES_RAYQUAZA - 1]    = ANIM_H_SHAKE,
+    [SPECIES_LATIAS - 1]      = ANIM_SWING_CONCAVE_FAST_SHORT,
+    [SPECIES_LATIOS - 1]      = ANIM_V_SHAKE,
+    [SPECIES_JIRACHI - 1]     = ANIM_SWING_CONVEX,
+    [SPECIES_DEOXYS - 1]      = ANIM_H_PIVOT,
+    [SPECIES_CHIMECHO - 1]    = ANIM_H_SLIDE_WOBBLE,
+};
+
+static const u8 sMonAnimationDelayTable[NUM_SPECIES - 1] =
+{
+    [SPECIES_BLASTOISE - 1]  = 50,
+    [SPECIES_WEEDLE - 1]     = 10,
+    [SPECIES_KAKUNA - 1]     = 20,
+    [SPECIES_BEEDRILL - 1]   = 35,
+    [SPECIES_PIDGEOTTO - 1]  = 25,
+    [SPECIES_FEAROW - 1]     = 2,
+    [SPECIES_EKANS - 1]      = 30,
+    [SPECIES_NIDORAN_F - 1]  = 28,
+    [SPECIES_NIDOKING - 1]   = 25,
+    [SPECIES_PARAS - 1]      = 10,
+    [SPECIES_PARASECT - 1]   = 45,
+    [SPECIES_VENONAT - 1]    = 20,
+    [SPECIES_DIGLETT - 1]    = 25,
+    [SPECIES_DUGTRIO - 1]    = 35,
+    [SPECIES_MEOWTH - 1]     = 40,
+    [SPECIES_PERSIAN - 1]    = 20,
+    [SPECIES_MANKEY - 1]     = 20,
+    [SPECIES_GROWLITHE - 1]  = 30,
+    [SPECIES_ARCANINE - 1]   = 40,
+    [SPECIES_POLIWHIRL - 1]  = 5,
+    [SPECIES_WEEPINBELL - 1] = 3,
+    [SPECIES_MUK - 1]        = 45,
+    [SPECIES_SHELLDER - 1]   = 20,
+    [SPECIES_HAUNTER - 1]    = 23,
+    [SPECIES_DROWZEE - 1]    = 48,
+    [SPECIES_HYPNO - 1]      = 40,
+    [SPECIES_HITMONCHAN - 1] = 25,
+    [SPECIES_SCYTHER - 1]    = 10,
+    [SPECIES_TAUROS - 1]     = 10,
+    [SPECIES_TYPHLOSION - 1] = 20,
+    [SPECIES_FERALIGATR - 1] = 5,
+    [SPECIES_NATU - 1]       = 30,
+    [SPECIES_MAREEP - 1]     = 50,
+    [SPECIES_AMPHAROS - 1]   = 10,
+    [SPECIES_POLITOED - 1]   = 40,
+    [SPECIES_DUNSPARCE - 1]  = 10,
+    [SPECIES_STEELIX - 1]    = 45,
+    [SPECIES_QWILFISH - 1]   = 39,
+    [SPECIES_SCIZOR - 1]     = 19,
+    [SPECIES_OCTILLERY - 1]  = 20,
+    [SPECIES_SMOOCHUM - 1]   = 40,
+    [SPECIES_TYRANITAR - 1]  = 10,
+    [SPECIES_LUGIA - 1]      = 20,
+    [SPECIES_WAILORD - 1]    = 10,
+    [SPECIES_KECLEON - 1]    = 30,
+    [SPECIES_MILOTIC - 1]    = 45,
+    [SPECIES_SPHEAL - 1]     = 15,
+    [SPECIES_SNORUNT - 1]    = 20,
+    [SPECIES_GRUMPIG - 1]    = 15,
+    [SPECIES_WYNAUT - 1]     = 15,
+    [SPECIES_DUSCLOPS - 1]   = 30,
+    [SPECIES_ABSOL - 1]      = 45,
+    [SPECIES_SALAMENCE - 1]  = 70,
+    [SPECIES_KYOGRE - 1]     = 60,
+    [SPECIES_RAYQUAZA - 1]   = 60,
+};
+
+const u8 gPPUpGetMask[MAX_MON_MOVES]   = {PP_UP_SHIFTS(3)};
+
+const u8 gPPUpClearMask[MAX_MON_MOVES] = {PP_UP_SHIFTS_INV(3)};
+
+const u8 gPPUpAddValues[MAX_MON_MOVES] = {PP_UP_SHIFTS(1)};
+
+const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2] =
+{
+    {10, 40}, // -6, MIN_STAT_STAGE
+    {10, 35}, // -5
+    {10, 30}, // -4
+    {10, 25}, // -3
+    {10, 20}, // -2
+    {10, 15}, // -1
+    {10, 10}, //  0, DEFAULT_STAT_STAGE
+    {15, 10}, // +1
+    {20, 10}, // +2
+    {25, 10}, // +3
+    {30, 10}, // +4
+    {35, 10}, // +5
+    {40, 10}, // +6, MAX_STAT_STAGE
+};
+
+static const u8 sUnusedGameFreakName[6]  = _("ゲーフリ");
+
+static const u16 sDeoxysBaseStats[] =
+{
+    [STAT_HP]    = 50,
+    [STAT_ATK]   = 95,
+    [STAT_DEF]   = 90,
+    [STAT_SPEED] = 180,
+    [STAT_SPATK] = 95,
+    [STAT_SPDEF] = 90,
+};
+
+const u16 gUnionRoomFacilityClasses[NUM_UNION_ROOM_CLASSES * GENDER_COUNT] =
+{
+    // Male classes
+    FACILITY_CLASS_COOLTRAINER_M,
+    FACILITY_CLASS_BLACK_BELT,
+    FACILITY_CLASS_CAMPER,
+    FACILITY_CLASS_YOUNGSTER,
+    FACILITY_CLASS_PSYCHIC_M,
+    FACILITY_CLASS_BUG_CATCHER,
+    FACILITY_CLASS_PKMN_BREEDER_M,
+    FACILITY_CLASS_GUITARIST,
+    // Female classes
+    FACILITY_CLASS_COOLTRAINER_F,
+    FACILITY_CLASS_HEX_MANIAC,
+    FACILITY_CLASS_PICNICKER,
+    FACILITY_CLASS_LASS,
+    FACILITY_CLASS_PSYCHIC_F,
+    FACILITY_CLASS_BATTLE_GIRL,
+    FACILITY_CLASS_PKMN_BREEDER_F,
+    FACILITY_CLASS_BEAUTY
+};
+
+static const u8 sHoldEffectToType[][2] =
+{
+    {HOLD_EFFECT_BUG_POWER, TYPE_BUG},
+    {HOLD_EFFECT_STEEL_POWER, TYPE_STEEL},
+    {HOLD_EFFECT_GROUND_POWER, TYPE_GROUND},
+    {HOLD_EFFECT_ROCK_POWER, TYPE_ROCK},
+    {HOLD_EFFECT_GRASS_POWER, TYPE_GRASS},
+    {HOLD_EFFECT_DARK_POWER, TYPE_DARK},
+    {HOLD_EFFECT_FIGHTING_POWER, TYPE_FIGHTING},
+    {HOLD_EFFECT_ELECTRIC_POWER, TYPE_ELECTRIC},
+    {HOLD_EFFECT_WATER_POWER, TYPE_WATER},
+    {HOLD_EFFECT_FLYING_POWER, TYPE_FLYING},
+    {HOLD_EFFECT_POISON_POWER, TYPE_POISON},
+    {HOLD_EFFECT_ICE_POWER, TYPE_ICE},
+    {HOLD_EFFECT_GHOST_POWER, TYPE_GHOST},
+    {HOLD_EFFECT_PSYCHIC_POWER, TYPE_PSYCHIC},
+    {HOLD_EFFECT_FIRE_POWER, TYPE_FIRE},
+    {HOLD_EFFECT_DRAGON_POWER, TYPE_DRAGON},
+    {HOLD_EFFECT_NORMAL_POWER, TYPE_NORMAL},
+};
+
+const struct SpriteTemplate gBattlerSpriteTemplates[MAX_BATTLERS_COUNT] =
+{
+    [B_POSITION_PLAYER_LEFT] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gBattlerPicTable_PlayerLeft,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [B_POSITION_OPPONENT_LEFT] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpriteOpponentSide,
+        .anims = NULL,
+        .images = gBattlerPicTable_OpponentLeft,
+        .affineAnims = gAffineAnims_BattleSpriteOpponentSide,
+        .callback = SpriteCB_WildMon,
+    },
+    [B_POSITION_PLAYER_RIGHT] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gBattlerPicTable_PlayerRight,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [B_POSITION_OPPONENT_RIGHT] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpriteOpponentSide,
+        .anims = NULL,
+        .images = gBattlerPicTable_OpponentRight,
+        .affineAnims = gAffineAnims_BattleSpriteOpponentSide,
+        .callback = SpriteCB_WildMon
+    },
+};
+
+static const struct SpriteTemplate sTrainerBackSpriteTemplates[] =
+{
+    [TRAINER_BACK_PIC_BRENDAN] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_Brendan,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_MAY] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_May,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_RED] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_Red,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_LEAF] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_Leaf,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_RubySapphireBrendan,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_RubySapphireMay,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_WALLY] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_Wally,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+    [TRAINER_BACK_PIC_STEVEN] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattleSpritePlayerSide,
+        .anims = NULL,
+        .images = gTrainerBackPicTable_Steven,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_BattleSpriteStartSlideLeft,
+    },
+};
+
+static const u8 sSecretBaseFacilityClasses[GENDER_COUNT][NUM_SECRET_BASE_CLASSES] =
+{
+    [MALE] = {
+        FACILITY_CLASS_YOUNGSTER,
+        FACILITY_CLASS_BUG_CATCHER,
+        FACILITY_CLASS_RICH_BOY,
+        FACILITY_CLASS_CAMPER,
+        FACILITY_CLASS_COOLTRAINER_M
+    },
+    [FEMALE] = {
+        FACILITY_CLASS_LASS,
+        FACILITY_CLASS_SCHOOL_KID_F,
+        FACILITY_CLASS_LADY,
+        FACILITY_CLASS_PICNICKER,
+        FACILITY_CLASS_COOLTRAINER_F
+    }
+};
+
+static const u8 sGetMonDataEVConstants[] =
+{
+    MON_DATA_HP_EV,
+    MON_DATA_ATK_EV,
+    MON_DATA_DEF_EV,
+    MON_DATA_SPEED_EV,
+    MON_DATA_SPDEF_EV,
+    MON_DATA_SPATK_EV
+};
+
+static const u8 sStatsToRaise[] =
+{
+    STAT_ATK, STAT_ATK, STAT_SPEED, STAT_DEF, STAT_SPATK, STAT_ACC
+};
+
+static const s8 sFriendshipEventModifiers[][3] =
+{
+    [FRIENDSHIP_EVENT_GROW_LEVEL]      = { 5,  3,  2},
+    [FRIENDSHIP_EVENT_VITAMIN]         = { 5,  3,  2},
+    [FRIENDSHIP_EVENT_BATTLE_ITEM]     = { 1,  1,  0},
+    [FRIENDSHIP_EVENT_LEAGUE_BATTLE]   = { 3,  2,  1},
+    [FRIENDSHIP_EVENT_LEARN_TMHM]      = { 1,  1,  0},
+    [FRIENDSHIP_EVENT_WALKING]         = { 1,  1,  1},
+    [FRIENDSHIP_EVENT_FAINT_SMALL]     = {-1, -1, -1},
+    [FRIENDSHIP_EVENT_FAINT_FIELD_PSN] = {-5, -5, -10},
+    [FRIENDSHIP_EVENT_FAINT_LARGE]     = {-5, -5, -10},
+};
+
+static const u16 sHMMoves[] =
+{
+    MOVE_CUT,
+    MOVE_FLY,
+    MOVE_SURF,
+    MOVE_STRENGTH,
+    MOVE_FLASH,
+    MOVE_ROCK_SMASH,
+    MOVE_WATERFALL,
+    MOVE_DIVE,
+    HM_MOVES_END,
+};
+
+static const struct SpeciesItem sAlteringCaveWildMonHeldItems[] =
+{
+    {SPECIES_NONE,      ITEM_NONE},
+    {SPECIES_MAREEP,    ITEM_GANLON_BERRY},
+    {SPECIES_PINECO,    ITEM_APICOT_BERRY},
+    {SPECIES_HOUNDOUR,  ITEM_BIG_MUSHROOM},
+    {SPECIES_TEDDIURSA, ITEM_PETAYA_BERRY},
+    {SPECIES_AIPOM,     ITEM_BERRY_JUICE},
+    {SPECIES_SHUCKLE,   ITEM_BERRY_JUICE},
+    {SPECIES_STANTLER,  ITEM_PETAYA_BERRY},
+    {SPECIES_SMEARGLE,  ITEM_SALAC_BERRY},
+};
+
+static const struct OamData sOamData_64x64 =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_64x64 =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_NONE,
+    .oam = &sOamData_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
 };
 
 __attribute__((naked)) void ZeroBoxMonData(struct BoxPokemon *boxMon)
@@ -4966,12 +5004,10 @@ __attribute__((naked)) u8 GetLevelFromBoxMonExp(struct BoxPokemon *boxMon)
     );
 }
 
-
 u16 GiveMoveToMon(struct Pokemon *mon, u16 move)
 {
     return GiveMoveToBoxMon(&mon->box, move);
 }
-
 
 __attribute__((naked)) u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
 {
@@ -5151,6 +5187,7 @@ __attribute__((naked)) void SetBattleMonMoveSlot(struct BattlePokemon *mon, u16 
         ".syntax divided\n\t"
     );
 }
+
 __attribute__((naked)) void GiveMonInitialMoveset(struct Pokemon *mon)
 {
     __asm__(".syntax unified\n\t"
@@ -5163,10 +5200,6 @@ __attribute__((naked)) void GiveMonInitialMoveset(struct Pokemon *mon)
         ".syntax divided\n\t"
     );
 }
-
-
-
-
 
 void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
 {
@@ -5188,7 +5221,6 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
             DeleteFirstMoveAndGiveMoveToBoxMon(boxMon, move);
     }
 }
-
 
 __attribute__((naked)) u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
 {
@@ -6837,12 +6869,10 @@ __attribute__((naked)) u8 GetDefaultMoveTarget(u8 battler)
     );
 }
 
-
 u8 GetMonGender(struct Pokemon *mon)
 {
     return GetBoxMonGender(&mon->box);
 }
-
 
 __attribute__((naked)) u8 GetBoxMonGender(struct BoxPokemon *boxMon)
 {
@@ -16691,6 +16721,7 @@ __attribute__((naked)) bool8 IsOtherTrainer(u32 otId, u8 *otName)
         ".syntax divided\n\t"
     );
 }
+
 __attribute__((naked)) void MonRestorePP(struct Pokemon *mon)
 {
     __asm__(".syntax unified\n\t"
@@ -16703,10 +16734,6 @@ __attribute__((naked)) void MonRestorePP(struct Pokemon *mon)
         ".syntax divided\n\t"
     );
 }
-
-
-
-
 
 void BoxMonRestorePP(struct BoxPokemon *boxMon)
 {
@@ -16723,7 +16750,6 @@ void BoxMonRestorePP(struct BoxPokemon *boxMon)
         }
     }
 }
-
 
 __attribute__((naked)) void SetMonPreventsSwitchingString()
 {
@@ -17635,7 +17661,6 @@ __attribute__((naked)) u16 FacilityClassToPicIndex(u16 facilityClass)
     );
 }
 
-
 u16 PlayerGenderToFrontTrainerPicId(u8 playerGender)
 {
     if (playerGender != MALE)
@@ -17643,7 +17668,6 @@ u16 PlayerGenderToFrontTrainerPicId(u8 playerGender)
     else
         return FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN);
 }
-
 
 __attribute__((naked)) void HandleSetPokedexFlag(u16 nationalNum, u8 caseId, u32 personality)
 {
@@ -18383,52 +18407,3 @@ __attribute__((naked)) u8 *MonSpritesGfxManager_GetSpritePtr(u8 managerId, u8 sp
         ".syntax divided\n\t"
     );
 }
-
-// Keep the native JP data order while retaining the existing code layout.
-#include "constants/abilities.h"
-#include "constants/battle_frontier.h"
-#include "constants/battle_move_effects.h"
-#include "constants/item_effects.h"
-#include "constants/pokemon.h"
-#include "constants/species.h"
-#include "constants/tms_hms.h"
-
-#define BATTLE_MOVE_DATA __attribute__((section(".rodata.pokemon_battle_moves")))
-#include "data/battle_moves.h"
-#undef BATTLE_MOVE_DATA
-
-#define ITEM_EFFECT_DATA __attribute__((section(".rodata.pokemon_item_effects")))
-#include "data/pokemon/item_effects.h"
-#undef ITEM_EFFECT_DATA
-
-#define TMHM_LEARNSET_DATA __attribute__((section(".rodata.pokemon_tmhm_learnsets")))
-#include "data/pokemon/tmhm_learnsets.h"
-#undef TMHM_LEARNSET_DATA
-
-#define TRAINER_CLASS_LOOKUP_DATA __attribute__((section(".rodata.pokemon_trainer_class_lookups")))
-#include "data/pokemon/trainer_class_lookups.h"
-#undef TRAINER_CLASS_LOOKUP_DATA
-
-#define CRY_ID_DATA __attribute__((section(".rodata.pokemon_cry_ids")))
-#include "data/pokemon/cry_ids.h"
-#undef CRY_ID_DATA
-
-#define EXPERIENCE_TABLE_DATA __attribute__((section(".rodata.pokemon_experience_tables")))
-#include "data/pokemon/experience_tables.h"
-#undef EXPERIENCE_TABLE_DATA
-
-#define SPECIES_INFO_DATA __attribute__((section(".rodata.pokemon_species_info")))
-#include "data/pokemon/species_info.h"
-#undef SPECIES_INFO_DATA
-
-#define LEVEL_UP_LEARNSET_DATA __attribute__((section(".rodata.pokemon_level_up_learnsets")))
-#include "data/pokemon/level_up_learnsets.h"
-#undef LEVEL_UP_LEARNSET_DATA
-
-#define EVOLUTION_DATA __attribute__((section(".rodata.pokemon_evolution")))
-#include "data/pokemon/evolution.h"
-#undef EVOLUTION_DATA
-
-#define LEVEL_UP_POINTER_DATA __attribute__((section(".rodata.level_up_learnset_pointers")))
-#include "data/pokemon/level_up_learnset_pointers.h"
-#undef LEVEL_UP_POINTER_DATA

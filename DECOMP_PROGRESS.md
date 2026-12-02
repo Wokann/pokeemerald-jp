@@ -25,10 +25,10 @@
 
 ## 自然段与文件归属
 
-- 链接脚本具名选择器（包含本地 include）：.text=2649、.rodata=1884、.bss=399；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
+- 链接脚本具名选择器（包含本地 include）：.text=2649、.rodata=1861、.bss=392；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
 - 实际 JP ELF/map 输入证据：map_ELF_extents_consistent。
-- 正长度链接输入段：5984；实际具名输入：.text=2647、.rodata=2035、.bss=399。
-- 当前对象内没有具名输入段的对象数：600/855（只观察发射形式，不代表语义归属或高级化完成）。
+- 正长度链接输入段：5956；实际具名输入：.text=2647、.rodata=2012、.bss=392。
+- 当前对象内没有具名输入段的对象数：601/855（只观察发射形式，不代表语义归属或高级化完成）。
 - 同一当前对象分散在 rodata 中的连续区间示例：`src/graphics.o`=67、`src/strings.o`=48、`src/pokemon_storage_system.o`=8、`src/easy_chat.o`=7、`src/frontier_pass.o`=6。这些是待审查布局，不据此自动指定目标文件。
 - 真实主题归属与细粒度资源边界完成率：unavailable；本统计不作语义验收。普通段、ROM 字节匹配、C 还原率及归属复核须分别验证。
 
@@ -80,7 +80,7 @@ flock /tmp/pokeemerald-jp-build.lock bash -lc 'make clean && make -j16 && make c
 
 ## 本阶段的链接清理与临时数据片段
 
-本阶段清除了 ld_script_jp.txt 的 692 条具名赋值，以及其两个 sym include 中的 11 条自赋值／兼容别名；三个文件均无“名字 = 另一个名字”赋值。累计核验并恢复了 64 个代码单元的正常编译链和普通 .text 输出（含此前 3 个原本已有普通 .text 的单元），删除逐函数结束对齐过滤。具名源码选择器仍有 .text 2649、.rodata 1884、.bss 399；这些计数含待核验的平台特殊段，不能直接等同于已确认的临时段数量。
+本阶段清除了 ld_script_jp.txt 的 692 条具名赋值，以及其两个 sym include 中的 11 条自赋值／兼容别名；三个文件均无“名字 = 另一个名字”赋值。累计核验并恢复了 65 个代码单元的正常编译链和普通 .text 输出（含此前 3 个原本已有普通 .text 的单元），删除逐函数结束对齐过滤。具名源码选择器仍有 .text 2649、.rodata 1861、.bss 392；这些计数含待核验的平台特殊段，不能直接等同于已确认的临时段数量。
 main_menu 已按 JP ROM 顺序移动两处既有函数定义，将 82 个逐函数代码段及一个专用只读段恢复为普通 .text/.rodata，同时去掉 -ffunction-sections 与逐函数结束对齐过滤。代码范围 0x0802F314–0x080324EC，只读数据范围 0x082D2588–0x082D2A58；图形/调色板可编辑来源及依赖生成链保留。三个私有状态归回本文件的 ewram_data/.bss，替代 sym 中的人工预留；真实类型和后继 int 对齐解释空隙，未添加填充字段。所有兼容赋值仍为零。此前已存在的 Task_MainMenuCheckSaveFile 固定寄存器/内联汇编保持原样，其语义还原与匹配依据仍待后续专门处理，不能因布局通过就宣称已清理该问题。SRC 和审计子工作树继续暂停。
 
 battle_controllers 已按 JP ROM 顺序恢复三个此前追加的消息封装函数，68 个宏展开函数体未改变；代码范围为 0x080324EC–0x08034370，普通 .text 长度 7812 字节。五个状态使用与 US 一致的 ewram_data 声明，自然覆盖 0x020229BC–0x02022AC4，类型所需的对齐取代人工 .+=1 补位；删除全部 5 个状态子 section 和 68 个函数子 section，构建使用普通编译配方和头文件依赖扫描。本单元没有独立 .rodata；函数内字面量池与跳表保留在其真实代码跨度内。兼容赋值仍为零，本批新增 C 实现为零。
@@ -98,6 +98,10 @@ battle_script_commands 已恢复完整的 JP 源码及自然输出顺序：285 �
 紧随 battle_script_commands 的六个连续单元已整体复核：battle_util2、battle_controller_player、battle_gfx_sfx_util、battle_controller_opponent、battle_ai_switch_items、battle_controller_link_opponent，代码连续覆盖 0x08056B38–0x08067658，共 370 个既有函数。保留实际源码顺序，删除六单元逐函数结束对齐过滤；四个临时只读表段恢复普通 .rodata，共 808 字节、13 个原生对象，分别维持各自在 JP ROM 中的独立数据位置，不把 text 顺序强加给 rodata。六个完整预处理单元仅数据段属性不同；实际代码、数据和分配段头逐字节一致，43 个函数尺寸元数据仅去掉误计入的 2 字节自然对齐，未新增 C 实现。
 
 这些单元没有自己的静态 RAM 存储。PlayerHandleHealthBarUpdate 的 gUnknown_203CA3C 经 JP 两处指针/读写语境、US 同函数及现有 battle_dome.h 的 u32 声明确认为 gPlayerPartyLostHP 对应状态；其初始化及实际存储归属在 Battle Dome，仍需随该 owner 的状态区迁移，不能归入 Player 控制器或假称已经清理。七个血条/调色板资源在 JP 和 US 均由 graphics.c 定义，继续保留其可编辑来源和正确的集中归属。Player/Opponent/Link 控制器的 JP 特有命令槽位与原始回调保持原样。
+
+pokemon 的完整代码/数据/RAM 单元已按 JP 原生次序复核：代码 0x08067658–0x0806EFB8；普通 .rodata 为 0x082ED220–0x082FA8CC，共 54,956 字节（54,946 字节既有数据及 10 字节真实内部对齐），516 个只读对象原地址/大小不变。恢复 battle_moves 与 data/pokemon 私有数据头的自然 include 顺序，移除十个私有头和主文件中用于排序的段属性；23 个数据具名选择器合为普通 .rodata，163 个源码函数的预处理体不变，没有把数据重新降为原始字节。
+
+七个已高级化状态恢复普通 EWRAM_DATA 声明，按原顺序自然生成 1,236 字节（含 1 字节内部对齐），范围 0x0202418C–0x02024660；删除七个 .bss.* 选择器及原手工 1 字节洞，保留双方各六只的 Pokemon 队伍数组、Sprite 模板、管理器指针及尺寸断言。移除本单元逐函数结束对齐过滤；四个函数尺寸元数据仅去掉误计入的自然对齐。GetMonData2 是 GetMonData3 裸汇编体导出的真实同入口 ABI 符号，头文件仅有声明并以参数个数选择调用；本批保留原约束，不计新增独立实现。
 
 以下两个文件是 event_object_movement 的临时 C 数据片段，使用普通 .rodata，保留已经还原的 C 数组、指针表和字符串。它们不是新确认的 JP 原始编译单元边界；所属主题剩余 rodata 的源码顺序恢复后，应归并回主文件或其正常私有数据头文件。旧过渡文件正则没有计入 _data_N.c，因此另列这 2 项，不以旧统计中的 tail=1 掩盖它们。
 
