@@ -1038,7 +1038,7 @@ $(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
 -include $(C_BUILDDIR)/m4a.d
 
 # Preserve native section output and US translation-unit end alignment.
-$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o decompress.o battle_bg.o battle_util.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
+$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o decompress.o battle_bg.o battle_util.o battle_util2.o battle_controller_player.o battle_gfx_sfx_util.o battle_controller_opponent.o battle_ai_switch_items.o battle_controller_link_opponent.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 

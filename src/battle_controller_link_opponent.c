@@ -28,7 +28,6 @@
 #include "constants/songs.h"
 #include "constants/trainers.h"
 
-#define BATTLE_CONTROLLER_LINK_OPPONENT_COMMANDS_DATA __attribute__((section(".rodata.battle_controller_link_opponent_commands")))
 
 #undef GetMonData
 #define GetMonData GetMonData3
@@ -109,7 +108,7 @@ static void Task_StartSendOutAnim(u8 taskId);
 static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
 static void EndDrawPartyStatusSummary(void);
 
-BATTLE_CONTROLLER_LINK_OPPONENT_COMMANDS_DATA static void (*const sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
+static void (*const sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = LinkOpponentHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = LinkOpponentHandleGetRawMonData,

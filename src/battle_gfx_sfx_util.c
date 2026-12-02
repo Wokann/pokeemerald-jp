@@ -5,36 +5,35 @@
 #include "graphics.h"
 #include "sprite.h"
 
-#define BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA __attribute__((section(".rodata.battle_gfx_sfx_util_healthbox")))
 
-const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox =
 {
     gHealthboxSinglesPlayerGfx, 0x1000, TAG_HEALTHBOX_PLAYER1_TILE,
 };
 
-const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentHealthbox BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheet_SinglesOpponentHealthbox =
 {
     gHealthboxSinglesOpponentGfx, 0x1000, TAG_HEALTHBOX_OPPONENT1_TILE,
 };
 
-const struct CompressedSpriteSheet sSpriteSheets_DoublesPlayerHealthbox[2] BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheets_DoublesPlayerHealthbox[2] =
 {
     {gHealthboxDoublesPlayerGfx, 0x0800, TAG_HEALTHBOX_PLAYER1_TILE},
     {gHealthboxDoublesPlayerGfx, 0x0800, TAG_HEALTHBOX_PLAYER2_TILE},
 };
 
-const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox[2] BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheets_DoublesOpponentHealthbox[2] =
 {
     {gHealthboxDoublesOpponentGfx, 0x0800, TAG_HEALTHBOX_OPPONENT1_TILE},
     {gHealthboxDoublesOpponentGfx, 0x0800, TAG_HEALTHBOX_OPPONENT2_TILE},
 };
 
-const struct CompressedSpriteSheet sSpriteSheet_SafariHealthbox BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheet_SafariHealthbox =
 {
     gHealthboxSafariGfx, 0x1000, TAG_HEALTHBOX_SAFARI_TILE,
 };
 
-const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_COUNT] BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_COUNT] =
 {
     {gBlankGfxCompressed, 0x0100, TAG_HEALTHBAR_PLAYER1_TILE},
     {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT1_TILE},
@@ -42,7 +41,7 @@ const struct CompressedSpriteSheet sSpriteSheets_HealthBar[MAX_BATTLERS_COUNT] B
     {gBlankGfxCompressed, 0x0120, TAG_HEALTHBAR_OPPONENT2_TILE},
 };
 
-const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] BATTLE_GFX_SFX_UTIL_HEALTHBOX_DATA =
+const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] =
 {
     {gBattleInterface_BallStatusBarPal, TAG_HEALTHBOX_PAL},
     {gBattleInterface_BallDisplayPal, TAG_HEALTHBAR_PAL},

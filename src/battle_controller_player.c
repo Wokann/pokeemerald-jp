@@ -2,7 +2,6 @@
 #include "battle_controllers.h"
 #include "constants/battle.h"
 
-#define PLAYER_CONTROLLER_COMMANDS_DATA __attribute__((section(".rodata.battle_controller_player_commands")))
 
 void PlayerHandleGetMonData(void);
 void PlayerHandleGetRawMonData(void);
@@ -62,7 +61,7 @@ void PlayerHandleResetActionMoveSelection(void);
 void PlayerHandleCmd55(void);
 void PlayerCmdEnd(void);
 
-PLAYER_CONTROLLER_COMMANDS_DATA static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
+static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = PlayerHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = PlayerHandleGetRawMonData,
@@ -123,7 +122,7 @@ PLAYER_CONTROLLER_COMMANDS_DATA static void (*const sPlayerBufferCommands[CONTRO
     [CONTROLLER_TERMINATOR_NOP]           = PlayerCmdEnd,
 };
 
-PLAYER_CONTROLLER_COMMANDS_DATA static const u8 sTargetIdentities[MAX_BATTLERS_COUNT] =
+static const u8 sTargetIdentities[MAX_BATTLERS_COUNT] =
 {
     B_POSITION_PLAYER_LEFT,
     B_POSITION_PLAYER_RIGHT,
@@ -132,7 +131,7 @@ PLAYER_CONTROLLER_COMMANDS_DATA static const u8 sTargetIdentities[MAX_BATTLERS_C
 };
 
 // Unknown unused data.
-PLAYER_CONTROLLER_COMMANDS_DATA static const u8 sUnused[] =
+static const u8 sUnused[] =
 {
     0x48, 0x48, 0x20, 0x5A, 0x50, 0x50, 0x50, 0x58,
 };

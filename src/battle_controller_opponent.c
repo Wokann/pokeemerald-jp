@@ -2,7 +2,6 @@
 #include "battle_controllers.h"
 #include "constants/battle.h"
 
-#define BATTLE_CONTROLLER_OPPONENT_COMMANDS_DATA __attribute__((section(".rodata.battle_controller_opponent_commands")))
 
 void OpponentHandleGetMonData(void);
 void OpponentHandleGetRawMonData(void);
@@ -64,7 +63,7 @@ void sub_080627D8(void);
 
 // The JP controller protocol uses a different command-slot order from the US build.
 // Keep this dispatch order byte-identical until individual command handlers are converted.
-BATTLE_CONTROLLER_OPPONENT_COMMANDS_DATA static void (*const sOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
+static void (*const sOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     /* 00 */ OpponentHandleGetMonData,
     /* 01 */ OpponentHandleGetRawMonData,
@@ -126,7 +125,7 @@ BATTLE_CONTROLLER_OPPONENT_COMMANDS_DATA static void (*const sOpponentBufferComm
 };
 
 // Unknown unused data.
-BATTLE_CONTROLLER_OPPONENT_COMMANDS_DATA static const u8 sUnused[] =
+static const u8 sUnused[] =
 {
     0xB0, 0xB0, 0xC8, 0x98, 0x28, 0x28, 0x28, 0x20,
 };

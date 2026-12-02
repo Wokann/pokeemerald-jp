@@ -3063,10 +3063,10 @@ SECTIONS {
         src/battle_util.o(.rodata);
         src/battle_script_commands.o(.rodata);
         . = ALIGN(4);
-        src/battle_controller_player.o(.rodata.battle_controller_player_commands);
+        src/battle_controller_player.o(.rodata);
         src/battle_anim_smokescreen.o(.rodata.battle_anim_smokescreen_data);
-        src/battle_controller_opponent.o(.rodata.battle_controller_opponent_commands);
-        src/battle_controller_link_opponent.o(.rodata.battle_controller_link_opponent_commands);
+        src/battle_controller_opponent.o(.rodata);
+        src/battle_controller_link_opponent.o(.rodata);
         src/pokemon.o(.rodata.pokemon_battle_moves);
         src/pokemon.o(.rodata.pokedex_order_data);
         src/pokemon.o(.rodata.pokemon_spinda_data);
@@ -3105,7 +3105,7 @@ SECTIONS {
         src/daycare.o(.rodata.daycare_level_symbol_data);
         src/egg_hatch.o(.rodata.egg_hatch_graphics);
         src/egg_hatch.o(.rodata.egg_hatch_static_data);
-        src/battle_gfx_sfx_util.o(.rodata.battle_gfx_sfx_util_healthbox);
+        src/battle_gfx_sfx_util.o(.rodata);
         src/battle_interface.o(.rodata.battle_interface_healthbox);
         src/battle_interface.o(.rodata.battle_interface_healthbar);
         src/battle_interface.o(.rodata.battle_interface_subsprites);
