@@ -187,16 +187,16 @@ struct UnionRoomChatSprites
 
 #define PALTAG_INTERFACE 0
 
-// Chat main function table (0x082C5064, in data/data_b.s).
+// Chat main function table.
 static void (*const sChatFuncs[])(void);
 
-// JP keyboard max row per page (0x082C508C, in data/data_b.s): {9, 9, 7, 9, 9}
+// JP keyboard max row per page : {9, 9, 7, 9, 9}
 static const u8 sKeyboardPageMaxRow[];
 
-// JP kana case-toggle table (0x082C5091, in data/data_b.s, 0xEF bytes).
+// JP kana case-toggle table (0xEF bytes).
 static const u8 sCaseToggleTable[];
 
-// JP keyboard text pointer table (0x082C5180, in data/data_b.s),
+// JP keyboard text pointer table ,
 // [page][row] with 4 pages x 10 rows of u8 pointers.
 static const u8 *const sUnionRoomKeyboardText[][UNION_ROOM_KB_ROW_COUNT];
 
@@ -210,11 +210,9 @@ enum {
 };
 
 // Chat state, EWRAM 0x02022938 (see sym_ewram_jp.txt).
-extern EWRAM_DATA struct UnionRoomChat *sChat;
+static EWRAM_DATA struct UnionRoomChat *sChat = NULL;
 
-extern void SetChatFunction(u16 funcId);
-
-
+static void SetChatFunction(u16 funcId);
 
 // JP "YES"/"NO" menu texts (0x085CAAD8 / 0x085CAADB).
 extern const u8 gText_Yes[];
@@ -240,9 +238,9 @@ static const struct SpriteTemplate sSpriteTemplate_RButtonIcon;
 static const struct SpriteTemplate sSpriteTemplate_RButtonLabels;
 static const u16 sUnionRoomChatInterfacePal[];
 
-u8 *GetRegisteredTextByRow(int row);
-u8 *GetLastCharOfMessagePtr(void);
-u16 GetNumOverflowCharsInMessage(void);
+static u8 *GetRegisteredTextByRow(int row);
+static u8 *GetLastCharOfMessagePtr(void);
+static u16 GetNumOverflowCharsInMessage(void);
 static u8 *GetEndOfMessagePtr(void);
 static void AppendTextToMessage(void);
 static void DeleteLastMessageCharacter(void);
@@ -251,137 +249,137 @@ static bool32 ChatMessageIsNotEmpty(void);
 static void RegisterTextAtRow(void);
 static void ResetMessageEntryBuffer(void);
 static void SaveRegisteredTexts(void);
-bool32 ProcessReceivedChatMessage(u8 *dest, u8 *recvMessage);
-u8 GetCurrentKeyboardPage(void);
-void GetCurrentKeyboardColAndRow(u8 *col, u8 *row);
-u8 *GetMessageEntryBuffer(void);
-int GetLengthOfMessageEntry(void);
-void GetBufferSelectionRegion(u32 *x, u32 *width);
-u8 *GetLimitedMessageStartPtr(void);
-u32 GetLimitedMessageStartPos(void);
-u8 *GetLastReceivedMessage(void);
-u8 GetReceivedPlayerIndex(void);
-int GetTextEntryCursorPosition(void);
-u8 *GetChatHostName(void);
-void Task_ReceiveChatMessage(u8 taskId);
+static bool32 ProcessReceivedChatMessage(u8 *dest, u8 *recvMessage);
+static u8 GetCurrentKeyboardPage(void);
+static void GetCurrentKeyboardColAndRow(u8 *col, u8 *row);
+static u8 *GetMessageEntryBuffer(void);
+static int GetLengthOfMessageEntry(void);
+static void GetBufferSelectionRegion(u32 *x, u32 *width);
+static u8 *GetLimitedMessageStartPtr(void);
+static u32 GetLimitedMessageStartPos(void);
+static u8 *GetLastReceivedMessage(void);
+static u8 GetReceivedPlayerIndex(void);
+static int GetTextEntryCursorPosition(void);
+static u8 *GetChatHostName(void);
+static void Task_ReceiveChatMessage(u8 taskId);
 
-extern EWRAM_DATA struct UnionRoomChatDisplay *sDisplay;
-extern EWRAM_DATA struct UnionRoomChatSprites *sSprites;
+static EWRAM_DATA struct UnionRoomChatDisplay *sDisplay = NULL;
+static EWRAM_DATA struct UnionRoomChatSprites *sSprites = NULL;
 static const u16 sBgTemplates[];
 static const struct WindowTemplate sWinTemplates[];
 static const struct SubtaskInfo sDisplaySubtasks[];
-extern bool32 Display_Dummy(u8 *state);
-extern bool32 TryAllocSprites(void);
-extern void FreeSprites(void);
-extern void InitScanlineEffect(void);
-extern void ResetGpuBgState(void);
-extern void SetBgTilemapBuffers(void);
-extern void ClearBg0(void);
-extern void LoadKeyboardWindowGfx(void);
-extern void LoadChatWindowGfx(void);
-extern void LoadChatUnkPalette(void);
-extern void LoadChatMessagesWindow(void);
-extern void DrawKeyboardWindow(void);
-extern void LoadKeyboardSwapWindow(void);
-extern void LoadTextEntryWindow(void);
-extern void CreateKeyboardCursorSprite(void);
-extern void CreateTextEntrySprites(void);
-extern void CreateRButtonSprites(void);
-extern void ShowKeyboardSwapMenu(void);
-extern void HideKeyboardSwapMenu(void);
-extern void SetKeyboardCursorInvisibility(bool32 invisible);
-extern bool32 SlideKeyboardPageOut(void);
-extern bool32 SlideKeyboardPageIn(void);
-extern void PrintCurrentKeyboardPage(void);
-extern void MoveKeyboardCursor(void);
-extern void UpdateRButtonLabel(void);
-extern void AddStdMessageWindow(int msgId, u16 bg0vofs);
-extern void AddYesNoMenuAt(u8 x, u8 y, u8 windowId);
-extern void HideStdMessageWindow(void);
-extern void HideYesNoMenuWindow(void);
-extern void DestroyStdMessageWindow(void);
-extern void DestroyYesNoMenuWindow(void);
-extern void UpdateSlidingKeyboard(s16 hofs);
-extern void FinishSlidingKeyboard(s16 hofs);
+static bool32 Display_Dummy(u8 *state);
+static bool32 TryAllocSprites(void);
+static void FreeSprites(void);
+static void InitScanlineEffect(void);
+static void ResetGpuBgState(void);
+static void SetBgTilemapBuffers(void);
+static void ClearBg0(void);
+static void LoadKeyboardWindowGfx(void);
+static void LoadChatWindowGfx(void);
+static void LoadChatUnkPalette(void);
+static void LoadChatMessagesWindow(void);
+static void DrawKeyboardWindow(void);
+static void LoadKeyboardSwapWindow(void);
+static void LoadTextEntryWindow(void);
+static void CreateKeyboardCursorSprite(void);
+static void CreateTextEntrySprites(void);
+static void CreateRButtonSprites(void);
+static void ShowKeyboardSwapMenu(void);
+static void HideKeyboardSwapMenu(void);
+static void SetKeyboardCursorInvisibility(bool32 invisible);
+static bool32 SlideKeyboardPageOut(void);
+static bool32 SlideKeyboardPageIn(void);
+static void PrintCurrentKeyboardPage(void);
+static void MoveKeyboardCursor(void);
+static void UpdateRButtonLabel(void);
+static void AddStdMessageWindow(int msgId, u16 bg0vofs);
+static void AddYesNoMenuAt(u8 x, u8 y, u8 windowId);
+static void HideStdMessageWindow(void);
+static void HideYesNoMenuWindow(void);
+static void DestroyStdMessageWindow(void);
+static void DestroyYesNoMenuWindow(void);
+static void UpdateSlidingKeyboard(s16 hofs);
+static void FinishSlidingKeyboard(s16 hofs);
 extern void sub_08198964(u8 a1, u8 a2, u8 a3, u8 a4, const u8 *text);
-extern void FillTextEntryWindow(u16 x, u16 width, u8 fillValue);
-extern void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor);
-extern void SetRegisteredTextPalette(bool32 enabled);
-extern void PrintChatMessage(u16 x, u8 *str, u8 colorIdx);
-extern void StartKeyboardCursorAnim(void);
-extern bool32 TryKeyboardCursorReopen(void);
+static void FillTextEntryWindow(u16 x, u16 width, u8 fillValue);
+static void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor);
+static void SetRegisteredTextPalette(bool32 enabled);
+static void PrintChatMessage(u16 x, u8 *str, u8 colorIdx);
+static void StartKeyboardCursorAnim(void);
+static bool32 TryKeyboardCursorReopen(void);
 
-bool8 TryAllocDisplay(void);
-bool32 IsDisplaySubtask0Active(void);
-void FreeDisplay(void);
-void InitDisplay(struct UnionRoomChatDisplay *display);
-void ResetDisplaySubtasks(void);
-void RunDisplaySubtasks(void);
-void StartDisplaySubtask(u16 subtaskId, u8 assignId);
-bool8 IsDisplaySubtaskActive(u8 id);
-bool32 Display_LoadGfx(u8 *state);
-bool32 Display_ShowKeyboardSwapMenu(u8 *state);
-bool32 Display_HideKeyboardSwapMenu(u8 *state);
-bool32 Display_SwitchPages(u8 *state);
-bool32 Display_MoveKeyboardCursor(u8 *state);
-bool32 Display_AskQuitChatting(u8 *state);
-bool32 Display_DestroyYesNoDialog(u8 *state);
-bool32 Display_UpdateMessageBuffer(u8 *state);
-bool32 Display_AskRegisterText(u8 *state);
-bool32 Display_CancelRegister(u8 *state);
-bool32 Display_ReturnToKeyboard(u8 *state);
-bool32 Display_ScrollChat(u8 *state);
-bool32 Display_AnimateKeyboardCursor(u8 *state);
-bool32 Display_PrintInputText(u8 *state);
-bool32 Display_PrintExitingChat(u8 *state);
-bool32 Display_PrintLeaderLeft(u8 *state);
-bool32 Display_AskSave(u8 *state);
-bool32 Display_AskOverwriteSave(u8 *state);
-bool32 Display_PrintSavingDontTurnOff(u8 *state);
-bool32 Display_PrintSavedTheGame(u8 *state);
-bool32 Display_AskConfirmLeaderLeave(u8 *state);
-void AddYesNoMenuAt(u8 left, u8 top, u8 initialCursorPos);
-void HideYesNoMenuWindow(void);
-void DestroyYesNoMenuWindow(void);
-s8 ProcessMenuInput(void);
-void HideStdMessageWindow(void);
-void DestroyStdMessageWindow(void);
-void FillTextEntryWindow(u16 x, u16 width, u8 fillValue);
+static bool8 TryAllocDisplay(void);
+static bool32 IsDisplaySubtask0Active(void);
+static void FreeDisplay(void);
+static void InitDisplay(struct UnionRoomChatDisplay *display);
+static void ResetDisplaySubtasks(void);
+static void RunDisplaySubtasks(void);
+static void StartDisplaySubtask(u16 subtaskId, u8 assignId);
+static bool8 IsDisplaySubtaskActive(u8 id);
+static bool32 Display_LoadGfx(u8 *state);
+static bool32 Display_ShowKeyboardSwapMenu(u8 *state);
+static bool32 Display_HideKeyboardSwapMenu(u8 *state);
+static bool32 Display_SwitchPages(u8 *state);
+static bool32 Display_MoveKeyboardCursor(u8 *state);
+static bool32 Display_AskQuitChatting(u8 *state);
+static bool32 Display_DestroyYesNoDialog(u8 *state);
+static bool32 Display_UpdateMessageBuffer(u8 *state);
+static bool32 Display_AskRegisterText(u8 *state);
+static bool32 Display_CancelRegister(u8 *state);
+static bool32 Display_ReturnToKeyboard(u8 *state);
+static bool32 Display_ScrollChat(u8 *state);
+static bool32 Display_AnimateKeyboardCursor(u8 *state);
+static bool32 Display_PrintInputText(u8 *state);
+static bool32 Display_PrintExitingChat(u8 *state);
+static bool32 Display_PrintLeaderLeft(u8 *state);
+static bool32 Display_AskSave(u8 *state);
+static bool32 Display_AskOverwriteSave(u8 *state);
+static bool32 Display_PrintSavingDontTurnOff(u8 *state);
+static bool32 Display_PrintSavedTheGame(u8 *state);
+static bool32 Display_AskConfirmLeaderLeave(u8 *state);
+static void AddYesNoMenuAt(u8 left, u8 top, u8 initialCursorPos);
+static void HideYesNoMenuWindow(void);
+static void DestroyYesNoMenuWindow(void);
+static s8 ProcessMenuInput(void);
+static void HideStdMessageWindow(void);
+static void DestroyStdMessageWindow(void);
+static void FillTextEntryWindow(u16 x, u16 width, u8 fillValue);
 u8 sub_081984B0(u8 windowId, u8 a2, u8 a3, u8 a4, u8 a5, u8 a6, u8 a7);
-void AddStdMessageWindow(int msgId, u16 bg0vofs);
-void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor);
-void PrintCurrentKeyboardPage(void);
-bool32 SlideKeyboardPageOut(void);
-bool32 SlideKeyboardPageIn(void);
-void ShowKeyboardSwapMenu(void);
-void HideKeyboardSwapMenu(void);
-void PrintChatMessage(u16 row, u8 *str, u8 colorIdx);
-void ResetGpuBgState(void);
-void SetBgTilemapBuffers(void);
-void ClearBg0(void);
-void LoadKeyboardWindowGfx(void);
-void LoadChatWindowGfx(void);
-void LoadChatUnkPalette(void);
-void LoadChatMessagesWindow(void);
-void DrawKeyboardWindow(void);
-void LoadTextEntryWindow(void);
-void LoadKeyboardSwapWindow(void);
-void InitScanlineEffect(void);
-void UpdateSlidingKeyboard(s16 hofs);
-void FinishSlidingKeyboard(s16 hofs);
-bool32 TryAllocSprites(void);
-void FreeSprites(void);
-void CreateKeyboardCursorSprite(void);
-void SetKeyboardCursorInvisibility(bool32 invisible);
-void MoveKeyboardCursor(void);
-void SetRegisteredTextPalette(bool32 registering);
-void StartKeyboardCursorAnim(void);
-bool32 TryKeyboardCursorReopen(void);
-void CreateTextEntrySprites(void);
-void CreateRButtonSprites(void);
-void UpdateRButtonLabel(void);
-static void SpriteCB_TextEntryCursor_internal(struct Sprite *sprite);
-static void SpriteCB_TextEntryArrow_internal(struct Sprite *sprite);
+static void AddStdMessageWindow(int msgId, u16 bg0vofs);
+static void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor);
+static void PrintCurrentKeyboardPage(void);
+static bool32 SlideKeyboardPageOut(void);
+static bool32 SlideKeyboardPageIn(void);
+static void ShowKeyboardSwapMenu(void);
+static void HideKeyboardSwapMenu(void);
+static void PrintChatMessage(u16 row, u8 *str, u8 colorIdx);
+static void ResetGpuBgState(void);
+static void SetBgTilemapBuffers(void);
+static void ClearBg0(void);
+static void LoadKeyboardWindowGfx(void);
+static void LoadChatWindowGfx(void);
+static void LoadChatUnkPalette(void);
+static void LoadChatMessagesWindow(void);
+static void DrawKeyboardWindow(void);
+static void LoadTextEntryWindow(void);
+static void LoadKeyboardSwapWindow(void);
+static void InitScanlineEffect(void);
+static void UpdateSlidingKeyboard(s16 hofs);
+static void FinishSlidingKeyboard(s16 hofs);
+static bool32 TryAllocSprites(void);
+static void FreeSprites(void);
+static void CreateKeyboardCursorSprite(void);
+static void SetKeyboardCursorInvisibility(bool32 invisible);
+static void MoveKeyboardCursor(void);
+static void SetRegisteredTextPalette(bool32 registering);
+static void StartKeyboardCursorAnim(void);
+static bool32 TryKeyboardCursorReopen(void);
+static void CreateTextEntrySprites(void);
+static void CreateRButtonSprites(void);
+static void UpdateRButtonLabel(void);
+static void SpriteCB_TextEntryCursor(struct Sprite *sprite);
+static void SpriteCB_TextEntryArrow(struct Sprite *sprite);
 static void PrepareSendBuffer_Null(u8 *buffer);
 static void PrepareSendBuffer_Join(u8 *buffer);
 static void PrepareSendBuffer_Chat(u8 *buffer);
@@ -394,18 +392,21 @@ static void CB2_LoadInterface(void);
 static void VBlankCB_UnionRoomChatMain(void);
 static void CB2_UnionRoomChatMain(void);
 static void Task_HandlePlayerInput(u8 taskId);
-static void Chat_Join_internal(void);
-static void Chat_HandleInput_internal(void);
-static void Chat_Switch_internal(void);
-static void Chat_AskQuitChatting_internal(void);
-static void Chat_Exit_internal(void);
-static void Chat_Drop_internal(void);
-static void Chat_Disbanded_internal(void);
-static void Chat_SendMessage_internal(void);
-static void Chat_Register_internal(void);
-static void Chat_SaveAndExit_internal(void);
-void SetChatFunction(u16 funcId);
+static void Chat_Join(void);
+static void Chat_HandleInput(void);
+static void Chat_Switch(void);
+static void Chat_AskQuitChatting(void);
+static void Chat_Exit(void);
+static void Chat_Drop(void);
+static void Chat_Disbanded(void);
+static void Chat_SendMessage(void);
+static void Chat_Register(void);
+static void Chat_SaveAndExit(void);
+static void SetChatFunction(u16 funcId);
 static bool32 HandleDPadInput(void);
+
+static void FreeUnionRoomChat(void);
+static int GetShouldShowCaseToggleIcon(void);
 
 void EnterUnionRoomChat(void)
 {
@@ -438,9 +439,7 @@ static void InitUnionRoomChat(struct UnionRoomChat *chat)
         StringCopy(chat->registeredTexts[i], gSaveBlock1Ptr->registeredTexts[i]);
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801DC54 = FreeUnionRoomChat` ld alias.
-void FreeUnionRoomChat(void)
+static void FreeUnionRoomChat(void)
 {
     DestroyTask(sChat->handleInputTask);
     DestroyTask(sChat->receiveMessagesTask);
@@ -522,7 +521,7 @@ static void Task_HandlePlayerInput(u8 taskId)
     sChatFuncs[sChat->funcId]();
 }
 
-static void Chat_Join_internal(void)
+static void Chat_Join(void)
 {
     switch (sChat->funcState)
     {
@@ -544,7 +543,7 @@ static void Chat_Join_internal(void)
     }
 }
 
-static void Chat_HandleInput_internal(void)
+static void Chat_HandleInput(void)
 {
     bool8 updateMsgActive, cursorBlinkActive;
 
@@ -608,7 +607,7 @@ static void Chat_HandleInput_internal(void)
     }
 }
 
-static void Chat_Switch_internal(void)
+static void Chat_Switch(void)
 {
     s16 input;
     bool32 shouldSwitchPages;
@@ -670,7 +669,7 @@ static void Chat_Switch_internal(void)
     }
 }
 
-static void Chat_AskQuitChatting_internal(void)
+static void Chat_AskQuitChatting(void)
 {
     s8 input;
 
@@ -766,7 +765,7 @@ static void Chat_AskQuitChatting_internal(void)
     }
 }
 
-static void Chat_Exit_internal(void)
+static void Chat_Exit(void)
 {
     switch (sChat->funcState)
     {
@@ -823,7 +822,7 @@ static void Chat_Exit_internal(void)
     }
 }
 
-static void Chat_Drop_internal(void)
+static void Chat_Drop(void)
 {
     switch (sChat->funcState)
     {
@@ -858,7 +857,7 @@ static void Chat_Drop_internal(void)
     }
 }
 
-static void Chat_Disbanded_internal(void)
+static void Chat_Disbanded(void)
 {
     switch (sChat->funcState)
     {
@@ -904,7 +903,7 @@ static void Chat_Disbanded_internal(void)
     }
 }
 
-static void Chat_SendMessage_internal(void)
+static void Chat_SendMessage(void)
 {
     switch (sChat->funcState)
     {
@@ -938,7 +937,7 @@ static void Chat_SendMessage_internal(void)
     }
 }
 
-static void Chat_Register_internal(void)
+static void Chat_Register(void)
 {
     switch (sChat->funcState)
     {
@@ -1001,7 +1000,7 @@ static void Chat_Register_internal(void)
     }
 }
 
-static void Chat_SaveAndExit_internal(void)
+static void Chat_SaveAndExit(void)
 {
     s8 input;
 
@@ -1116,9 +1115,7 @@ static void Chat_SaveAndExit_internal(void)
     }
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801E9F8 = SetChatFunction` ld alias.
-void SetChatFunction(u16 funcId)
+static void SetChatFunction(u16 funcId)
 {
     sChat->funcId = funcId;
     sChat->funcState = 0;
@@ -1278,9 +1275,7 @@ static void SaveRegisteredTexts(void)
         StringCopy(gSaveBlock1Ptr->registeredTexts[i], sChat->registeredTexts[i]);
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801EC7C = GetRegisteredTextByRow` ld alias.
-u8 *GetRegisteredTextByRow(int row)
+static u8 *GetRegisteredTextByRow(int row)
 {
     return sChat->registeredTexts[row];
 }
@@ -1294,9 +1289,7 @@ static u8 *GetEndOfMessagePtr(void)
     return str;
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801ECB8 = GetLastCharOfMessagePtr` ld alias.
-u8 *GetLastCharOfMessagePtr(void)
+static u8 *GetLastCharOfMessagePtr(void)
 {
     u8 *currChar = sChat->messageEntryBuffer;
     u8 *lastChar = currChar;
@@ -1311,9 +1304,7 @@ u8 *GetLastCharOfMessagePtr(void)
     return lastChar;
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801ECE8 = GetNumOverflowCharsInMessage` ld alias.
-u16 GetNumOverflowCharsInMessage(void)
+static u16 GetNumOverflowCharsInMessage(void)
 {
     u8 *str;
     u32 i, numChars, strLength;
@@ -1378,9 +1369,7 @@ static void PrepareSendBuffer_Disband(u8 *buffer)
     buffer[1 + (PLAYER_NAME_LENGTH + 1)] = sChat->multiplayerId;
 }
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801EE08 = ProcessReceivedChatMessage` ld alias.
-bool32 ProcessReceivedChatMessage(u8 *dest, u8 *recvMessage)
+static bool32 ProcessReceivedChatMessage(u8 *dest, u8 *recvMessage)
 {
     u8 *tempStr;
     u8 cmd = *recvMessage;
@@ -1421,31 +1410,29 @@ bool32 ProcessReceivedChatMessage(u8 *dest, u8 *recvMessage)
     return FALSE;
 }
 
-// The remaining accessors are non-static so the still-asm functions can
-// reach them via the sub_0801EEB0..sub_0801EFE0 ld aliases.
-u8 GetCurrentKeyboardPage(void)
+static u8 GetCurrentKeyboardPage(void)
 {
     return sChat->currentPage;
 }
 
-void GetCurrentKeyboardColAndRow(u8 *col, u8 *row)
+static void GetCurrentKeyboardColAndRow(u8 *col, u8 *row)
 {
     *col = sChat->currentCol;
     *row = sChat->currentRow;
 }
 
-u8 *GetMessageEntryBuffer(void)
+static u8 *GetMessageEntryBuffer(void)
 {
     return sChat->messageEntryBuffer;
 }
 
-int GetLengthOfMessageEntry(void)
+static int GetLengthOfMessageEntry(void)
 {
     u8 *str = GetMessageEntryBuffer();
     return StringLength_Multibyte(str);
 }
 
-void GetBufferSelectionRegion(u32 *x, u32 *width)
+static void GetBufferSelectionRegion(u32 *x, u32 *width)
 {
     int diff = sChat->bufferCursorPos - sChat->lastBufferCursorPos;
     if (diff < 0)
@@ -1460,7 +1447,7 @@ void GetBufferSelectionRegion(u32 *x, u32 *width)
     *width = diff;
 }
 
-u8 *GetLimitedMessageStartPtr(void)
+static u8 *GetLimitedMessageStartPtr(void)
 {
     u32 numChars = (u16)GetNumOverflowCharsInMessage();
     u8 *str = sChat->messageEntryBuffer;
@@ -1474,7 +1461,7 @@ u8 *GetLimitedMessageStartPtr(void)
     return str;
 }
 
-u32 GetLimitedMessageStartPos(void)
+static u32 GetLimitedMessageStartPos(void)
 {
     u16 numChars = GetNumOverflowCharsInMessage();
     u8 *str = sChat->messageEntryBuffer;
@@ -1490,24 +1477,24 @@ u32 GetLimitedMessageStartPos(void)
     return pos;
 }
 
-u8 *GetLastReceivedMessage(void)
+static u8 *GetLastReceivedMessage(void)
 {
     return sChat->receivedMessage;
 }
 
-u8 GetReceivedPlayerIndex(void)
+static u8 GetReceivedPlayerIndex(void)
 {
     return sChat->receivedPlayerIndex;
 }
 
-int GetTextEntryCursorPosition(void)
+static int GetTextEntryCursorPosition(void)
 {
     return sChat->bufferCursorPos;
 }
 
 // JP-only: classify the last typed character for the kana input mode
 // (0 = kana range, 1 = katakana range, 2/3 = other ranges).
-int sub_0801EFA4(void)
+static int GetShouldShowCaseToggleIcon(void)
 {
     s32 ch = *GetLastCharOfMessagePtr();
     if ((u8)(ch - 1) <= 0x4F)
@@ -1519,7 +1506,7 @@ int sub_0801EFA4(void)
     return 3;
 }
 
-u8 *GetChatHostName(void)
+static u8 *GetChatHostName(void)
 {
     return sChat->hostName;
 }
@@ -1545,9 +1532,7 @@ void InitUnionRoomChatRegisteredTexts(void)
 #define tLinkPlayerCount     data[4]
 #define tNextState           data[5]
 
-// Non-static so the still-asm functions can reach it via the
-// `sub_0801F0C4 = Task_ReceiveChatMessage` ld alias.
-void Task_ReceiveChatMessage(u8 taskId)
+static void Task_ReceiveChatMessage(u8 taskId)
 {
     u8 *buffer;
     s16 *data = gTasks[taskId].data;
@@ -1663,9 +1648,7 @@ void Task_ReceiveChatMessage(u8 taskId)
 #undef tI
 #undef tState
 
-// The display subsystem helpers are non-static so the still-asm functions
-// can reach them via the sub_0801F2E0..sub_0801F454 ld aliases.
-bool8 TryAllocDisplay(void)
+static bool8 TryAllocDisplay(void)
 {
     sDisplay = Alloc(sizeof(*sDisplay));
     if (sDisplay && TryAllocSprites())
@@ -1686,12 +1669,12 @@ bool8 TryAllocDisplay(void)
     }
 }
 
-bool32 IsDisplaySubtask0Active(void)
+static bool32 IsDisplaySubtask0Active(void)
 {
     return IsDisplaySubtaskActive(0);
 }
 
-void FreeDisplay(void)
+static void FreeDisplay(void)
 {
     FreeSprites();
     if (sDisplay)
@@ -1704,14 +1687,14 @@ void FreeDisplay(void)
     gScanlineEffect.state = 3;
 }
 
-void InitDisplay(struct UnionRoomChatDisplay *display)
+static void InitDisplay(struct UnionRoomChatDisplay *display)
 {
     display->yesNoMenuWindowId = WINDOW_NONE;
     display->messageWindowId = WINDOW_NONE;
     display->currLine = 0;
 }
 
-void ResetDisplaySubtasks(void)
+static void ResetDisplaySubtasks(void)
 {
     int i;
 
@@ -1726,7 +1709,7 @@ void ResetDisplaySubtasks(void)
     }
 }
 
-void RunDisplaySubtasks(void)
+static void RunDisplaySubtasks(void)
 {
     int i;
 
@@ -1740,7 +1723,7 @@ void RunDisplaySubtasks(void)
     }
 }
 
-void StartDisplaySubtask(u16 subtaskId, u8 assignId)
+static void StartDisplaySubtask(u16 subtaskId, u8 assignId)
 {
     u32 i;
 
@@ -1757,12 +1740,12 @@ void StartDisplaySubtask(u16 subtaskId, u8 assignId)
     }
 }
 
-bool8 IsDisplaySubtaskActive(u8 id)
+static bool8 IsDisplaySubtaskActive(u8 id)
 {
     return sDisplay->subtasks[id].active;
 }
 
-bool32 Display_LoadGfx(u8 *state)
+static bool32 Display_LoadGfx(u8 *state)
 {
     if (FreeTempTileDataBuffersIfPossible() == TRUE)
         return TRUE;
@@ -1807,7 +1790,7 @@ bool32 Display_LoadGfx(u8 *state)
     return TRUE;
 }
 
-bool32 Display_ShowKeyboardSwapMenu(u8 *state)
+static bool32 Display_ShowKeyboardSwapMenu(u8 *state)
 {
     switch (*state)
     {
@@ -1823,7 +1806,7 @@ bool32 Display_ShowKeyboardSwapMenu(u8 *state)
     return TRUE;
 }
 
-bool32 Display_HideKeyboardSwapMenu(u8 *state)
+static bool32 Display_HideKeyboardSwapMenu(u8 *state)
 {
     switch (*state)
     {
@@ -1839,7 +1822,7 @@ bool32 Display_HideKeyboardSwapMenu(u8 *state)
     return TRUE;
 }
 
-bool32 Display_SwitchPages(u8 *state)
+static bool32 Display_SwitchPages(u8 *state)
 {
     switch (*state)
     {
@@ -1869,13 +1852,13 @@ bool32 Display_SwitchPages(u8 *state)
     return TRUE;
 }
 
-bool32 Display_MoveKeyboardCursor(u8 *state)
+static bool32 Display_MoveKeyboardCursor(u8 *state)
 {
     MoveKeyboardCursor();
     return FALSE;
 }
 
-bool32 Display_AskQuitChatting(u8 *state)
+static bool32 Display_AskQuitChatting(u8 *state)
 {
     switch (*state)
     {
@@ -1892,7 +1875,7 @@ bool32 Display_AskQuitChatting(u8 *state)
     return TRUE;
 }
 
-bool32 Display_DestroyYesNoDialog(u8 *state)
+static bool32 Display_DestroyYesNoDialog(u8 *state)
 {
     switch (*state)
     {
@@ -1914,7 +1897,7 @@ bool32 Display_DestroyYesNoDialog(u8 *state)
     return TRUE;
 }
 
-bool32 Display_UpdateMessageBuffer(u8 *state)
+static bool32 Display_UpdateMessageBuffer(u8 *state)
 {
     u32 x, width;
     u8 *str;
@@ -1941,7 +1924,7 @@ bool32 Display_UpdateMessageBuffer(u8 *state)
     return TRUE;
 }
 
-bool32 Display_AskRegisterText(u8 *state)
+static bool32 Display_AskRegisterText(u8 *state)
 {
     u16 x;
     u8 *str;
@@ -1982,7 +1965,7 @@ bool32 Display_AskRegisterText(u8 *state)
     return TRUE;
 }
 
-bool32 Display_CancelRegister(u8 *state)
+static bool32 Display_CancelRegister(u8 *state)
 {
     u16 x;
     u8 *str;
@@ -2028,7 +2011,7 @@ bool32 Display_CancelRegister(u8 *state)
     return TRUE;
 }
 
-bool32 Display_ReturnToKeyboard(u8 *state)
+static bool32 Display_ReturnToKeyboard(u8 *state)
 {
     switch (*state)
     {
@@ -2046,7 +2029,7 @@ bool32 Display_ReturnToKeyboard(u8 *state)
     }
 }
 
-bool32 Display_ScrollChat(u8 *state)
+static bool32 Display_ScrollChat(u8 *state)
 {
     u16 row;
     u8 *str;
@@ -2105,7 +2088,7 @@ bool32 Display_ScrollChat(u8 *state)
     return TRUE;
 }
 
-bool32 Display_AnimateKeyboardCursor(u8 *state)
+static bool32 Display_AnimateKeyboardCursor(u8 *state)
 {
     switch (*state)
     {
@@ -2120,7 +2103,7 @@ bool32 Display_AnimateKeyboardCursor(u8 *state)
     return TRUE;
 }
 
-bool32 Display_PrintInputText(u8 *state)
+static bool32 Display_PrintInputText(u8 *state)
 {
     switch (*state)
     {
@@ -2136,7 +2119,7 @@ bool32 Display_PrintInputText(u8 *state)
     return TRUE;
 }
 
-bool32 Display_PrintExitingChat(u8 *state)
+static bool32 Display_PrintExitingChat(u8 *state)
 {
     switch (*state)
     {
@@ -2152,7 +2135,7 @@ bool32 Display_PrintExitingChat(u8 *state)
     return TRUE;
 }
 
-bool32 Display_PrintLeaderLeft(u8 *state)
+static bool32 Display_PrintLeaderLeft(u8 *state)
 {
     switch (*state)
     {
@@ -2170,7 +2153,7 @@ bool32 Display_PrintLeaderLeft(u8 *state)
     return TRUE;
 }
 
-bool32 Display_AskSave(u8 *state)
+static bool32 Display_AskSave(u8 *state)
 {
     switch (*state)
     {
@@ -2187,7 +2170,7 @@ bool32 Display_AskSave(u8 *state)
     return TRUE;
 }
 
-bool32 Display_AskOverwriteSave(u8 *state)
+static bool32 Display_AskOverwriteSave(u8 *state)
 {
     switch (*state)
     {
@@ -2204,7 +2187,7 @@ bool32 Display_AskOverwriteSave(u8 *state)
     return TRUE;
 }
 
-bool32 Display_PrintSavingDontTurnOff(u8 *state)
+static bool32 Display_PrintSavingDontTurnOff(u8 *state)
 {
     switch (*state)
     {
@@ -2220,7 +2203,7 @@ bool32 Display_PrintSavingDontTurnOff(u8 *state)
     return TRUE;
 }
 
-bool32 Display_PrintSavedTheGame(u8 *state)
+static bool32 Display_PrintSavedTheGame(u8 *state)
 {
     switch (*state)
     {
@@ -2238,7 +2221,7 @@ bool32 Display_PrintSavedTheGame(u8 *state)
     return TRUE;
 }
 
-bool32 Display_AskConfirmLeaderLeave(u8 *state)
+static bool32 Display_AskConfirmLeaderLeave(u8 *state)
 {
     switch (*state)
     {
@@ -2255,12 +2238,12 @@ bool32 Display_AskConfirmLeaderLeave(u8 *state)
     return TRUE;
 }
 
-bool32 Display_Dummy(u8 *state)
+static bool32 Display_Dummy(u8 *state)
 {
     return FALSE;
 }
 
-void AddYesNoMenuAt(u8 left, u8 top, u8 initialCursorPos)
+static void AddYesNoMenuAt(u8 left, u8 top, u8 initialCursorPos)
 {
     struct WindowTemplate template;
     template.bg = 0;
@@ -2282,7 +2265,7 @@ void AddYesNoMenuAt(u8 left, u8 top, u8 initialCursorPos)
     }
 }
 
-void HideYesNoMenuWindow(void)
+static void HideYesNoMenuWindow(void)
 {
     if (sDisplay->yesNoMenuWindowId != WINDOW_NONE)
     {
@@ -2291,7 +2274,7 @@ void HideYesNoMenuWindow(void)
     }
 }
 
-void DestroyYesNoMenuWindow(void)
+static void DestroyYesNoMenuWindow(void)
 {
     if (sDisplay->yesNoMenuWindowId != WINDOW_NONE)
     {
@@ -2300,37 +2283,12 @@ void DestroyYesNoMenuWindow(void)
     }
 }
 
-s8 ProcessMenuInput(void)
+static s8 ProcessMenuInput(void)
 {
     return Menu_ProcessInput();
 }
 
-void HideStdMessageWindow(void)
-{
-    if (sDisplay->messageWindowId != WINDOW_NONE)
-    {
-        ClearStdWindowAndFrameToTransparent(sDisplay->messageWindowId, FALSE);
-        ClearWindowTilemap(sDisplay->messageWindowId);
-    }
-
-    ChangeBgY(0, 0, BG_COORD_SET);
-}
-
-void DestroyStdMessageWindow(void)
-{
-    if (sDisplay->messageWindowId != WINDOW_NONE)
-    {
-        RemoveWindow(sDisplay->messageWindowId);
-        sDisplay->messageWindowId = WINDOW_NONE;
-    }
-}
-
-void FillTextEntryWindow(u16 x, u16 width, u8 fillValue)
-{
-    FillWindowPixelRect(WIN_TEXT_ENTRY, fillValue, x * 8, 1, width * 8, 14);
-}
-
-void AddStdMessageWindow(int msgId, u16 bg0vofs)
+static void AddStdMessageWindow(int msgId, u16 bg0vofs)
 {
     const u8 *str;
     int windowId;
@@ -2398,9 +2356,34 @@ void AddStdMessageWindow(int msgId, u16 bg0vofs)
     sDisplay->messageWindowId = windowId;
 }
 
+static void HideStdMessageWindow(void)
+{
+    if (sDisplay->messageWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sDisplay->messageWindowId, FALSE);
+        ClearWindowTilemap(sDisplay->messageWindowId);
+    }
+
+    ChangeBgY(0, 0, BG_COORD_SET);
+}
+
+static void DestroyStdMessageWindow(void)
+{
+    if (sDisplay->messageWindowId != WINDOW_NONE)
+    {
+        RemoveWindow(sDisplay->messageWindowId);
+        sDisplay->messageWindowId = WINDOW_NONE;
+    }
+}
+
+static void FillTextEntryWindow(u16 x, u16 width, u8 fillValue)
+{
+    FillWindowPixelRect(WIN_TEXT_ENTRY, fillValue, x * 8, 1, width * 8, 14);
+}
+
 // JP draws the message text directly with FONT_SMALL (no EXT_CTRL_CODE
 // letter-spacing prefix and no FillTextEntryWindow pre-fill, unlike US).
-void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor)
+static void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor)
 {
     u8 color[3];
     color[0] = bgColor;
@@ -2412,7 +2395,7 @@ void DrawTextEntryMessage(u16 x, u8 *str, u8 bgColor, u8 fgColor, u8 shadowColor
 
 // JP prints the keyboard rows at x=6 with 11px row spacing and renders
 // the register page from sDisplay->expandedPlaceholdersBuffer.
-void PrintCurrentKeyboardPage(void)
+static void PrintCurrentKeyboardPage(void)
 {
     u8 page;
     int i;
@@ -2444,7 +2427,7 @@ void PrintCurrentKeyboardPage(void)
     }
 }
 
-bool32 SlideKeyboardPageOut(void)
+static bool32 SlideKeyboardPageOut(void)
 {
     if (sDisplay->bg1hofs <= 0x37)
     {
@@ -2462,7 +2445,7 @@ bool32 SlideKeyboardPageOut(void)
     return FALSE;
 }
 
-bool32 SlideKeyboardPageIn(void)
+static bool32 SlideKeyboardPageIn(void)
 {
     if (sDisplay->bg1hofs > 0)
     {
@@ -2480,7 +2463,7 @@ bool32 SlideKeyboardPageIn(void)
     return FALSE;
 }
 
-void ShowKeyboardSwapMenu(void)
+static void ShowKeyboardSwapMenu(void)
 {
     FillWindowPixelBuffer(WIN_SWAP_MENU, PIXEL_FILL(1));
     DrawTextBorderOuter(WIN_SWAP_MENU, 1, 13);
@@ -2489,14 +2472,14 @@ void ShowKeyboardSwapMenu(void)
     PutWindowTilemap(WIN_SWAP_MENU);
 }
 
-void HideKeyboardSwapMenu(void)
+static void HideKeyboardSwapMenu(void)
 {
     ClearStdWindowAndFrameToTransparent(WIN_SWAP_MENU, FALSE);
     ClearWindowTilemap(WIN_SWAP_MENU);
 }
 
 // JP chat history rows are 12px apart (US uses 15) and print with FONT_SMALL.
-void PrintChatMessage(u16 row, u8 *str, u8 colorIdx)
+static void PrintChatMessage(u16 row, u8 *str, u8 colorIdx)
 {
     u8 color[3];
     color[0] = TEXT_COLOR_WHITE;
@@ -2506,7 +2489,7 @@ void PrintChatMessage(u16 row, u8 *str, u8 colorIdx)
     AddTextPrinterParameterized3(WIN_CHAT_HISTORY, FONT_SMALL, 0, row * 12, color, -1, str);
 }
 
-void ResetGpuBgState(void)
+static void ResetGpuBgState(void)
 {
     ChangeBgX(0, 0, BG_COORD_SET);
     ChangeBgY(0, 0, BG_COORD_SET);
@@ -2531,7 +2514,7 @@ void ResetGpuBgState(void)
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
 }
 
-void SetBgTilemapBuffers(void)
+static void SetBgTilemapBuffers(void)
 {
     SetBgTilemapBuffer(0, sDisplay->bg0Buffer);
     SetBgTilemapBuffer(1, sDisplay->bg1Buffer);
@@ -2539,14 +2522,14 @@ void SetBgTilemapBuffers(void)
     SetBgTilemapBuffer(2, sDisplay->bg2Buffer);
 }
 
-void ClearBg0(void)
+static void ClearBg0(void)
 {
     RequestDma3Fill(0, (void *)BG_CHAR_ADDR(0), 0x20, 1);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
     CopyBgTilemapBufferToVram(0);
 }
 
-void LoadKeyboardWindowGfx(void)
+static void LoadKeyboardWindowGfx(void)
 {
     LoadPalette(gUnionRoomChat_Keyboard_Pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
     LoadPalette(gUnionRoomChat_InputText_Pal, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
@@ -2555,7 +2538,7 @@ void LoadKeyboardWindowGfx(void)
     CopyBgTilemapBufferToVram(1);
 }
 
-void LoadChatWindowGfx(void)
+static void LoadChatWindowGfx(void)
 {
     u8 *ptr;
 
@@ -2571,13 +2554,13 @@ void LoadChatWindowGfx(void)
     CopyBgTilemapBufferToVram(2);
 }
 
-void LoadChatUnkPalette(void)
+static void LoadChatUnkPalette(void)
 {
     LoadPalette(sChatMessagesWindow_Pal, BG_PLTT_ID(8), 0x20);
     RequestDma3Fill(0, (void *)BG_CHAR_ADDR(1) + TILE_SIZE_4BPP, TILE_SIZE_4BPP, 1);
 }
 
-void LoadChatMessagesWindow(void)
+static void LoadChatMessagesWindow(void)
 {
     LoadPalette(sUnusedPalette, BG_PLTT_ID(15), 0x20);
     PutWindowTilemap(WIN_CHAT_HISTORY);
@@ -2585,14 +2568,14 @@ void LoadChatMessagesWindow(void)
     CopyWindowToVram(WIN_CHAT_HISTORY, COPYWIN_FULL);
 }
 
-void DrawKeyboardWindow(void)
+static void DrawKeyboardWindow(void)
 {
     PutWindowTilemap(WIN_KEYBOARD);
     PrintCurrentKeyboardPage();
     CopyWindowToVram(WIN_KEYBOARD, COPYWIN_FULL);
 }
 
-void LoadTextEntryWindow(void)
+static void LoadTextEntryWindow(void)
 {
     int i;
     u8 unused[2];
@@ -2607,7 +2590,7 @@ void LoadTextEntryWindow(void)
     CopyWindowToVram(WIN_TEXT_ENTRY, COPYWIN_FULL);
 }
 
-void LoadKeyboardSwapWindow(void)
+static void LoadKeyboardSwapWindow(void)
 {
     FillWindowPixelBuffer(WIN_SWAP_MENU, PIXEL_FILL(1));
     LoadUserWindowBorderGfx(WIN_SWAP_MENU, 1, BG_PLTT_ID(13));
@@ -2615,7 +2598,7 @@ void LoadKeyboardSwapWindow(void)
     LoadPalette(gStandardMenuPalette, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
 }
 
-void InitScanlineEffect(void)
+static void InitScanlineEffect(void)
 {
     struct ScanlineEffectParams params;
     params.dmaControl = SCANLINE_EFFECT_DMACNT_16BIT;
@@ -2627,13 +2610,13 @@ void InitScanlineEffect(void)
     ScanlineEffect_SetParams(params);
 }
 
-void UpdateSlidingKeyboard(s16 hofs)
+static void UpdateSlidingKeyboard(s16 hofs)
 {
     CpuFill16(hofs, gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer], 0x120);
     CpuFill16(0,       gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer] + 0x90, 0x20);
 }
 
-void FinishSlidingKeyboard(s16 hofs)
+static void FinishSlidingKeyboard(s16 hofs)
 {
     CpuFill16(hofs, gScanlineEffectRegBuffers[0],         0x120);
     CpuFill16(0,       gScanlineEffectRegBuffers[0] +  0x90, 0x20);
@@ -2641,7 +2624,7 @@ void FinishSlidingKeyboard(s16 hofs)
     CpuFill16(0,       gScanlineEffectRegBuffers[0] + 0x450, 0x20);
 }
 
-bool32 TryAllocSprites(void)
+static bool32 TryAllocSprites(void)
 {
     u32 i;
     for (i = 0; i < 5; i++)
@@ -2655,25 +2638,25 @@ bool32 TryAllocSprites(void)
     return TRUE;
 }
 
-void FreeSprites(void)
+static void FreeSprites(void)
 {
     if (sSprites)
         Free(sSprites);
 }
 
-void CreateKeyboardCursorSprite(void)
+static void CreateKeyboardCursorSprite(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_KeyboardCursor, 10, 24, 0);
     sSprites->keyboardCursor = &gSprites[spriteId];
 }
 
-void SetKeyboardCursorInvisibility(bool32 invisible)
+static void SetKeyboardCursorInvisibility(bool32 invisible)
 {
     sSprites->keyboardCursor->invisible = invisible;
 }
 
 // JP keyboard cursor rows are 11px apart (US uses 12).
-void MoveKeyboardCursor(void)
+static void MoveKeyboardCursor(void)
 {
     u8 x, y;
     u8 page = GetCurrentKeyboardPage();
@@ -2692,14 +2675,14 @@ void MoveKeyboardCursor(void)
     }
 }
 
-void SetRegisteredTextPalette(bool32 registering)
+static void SetRegisteredTextPalette(bool32 registering)
 {
     const u16 *palette = &sUnionRoomChatInterfacePal[registering * 2 + 1]; // JP registers texts at +1 offset into the cursor palette
     u8 index = IndexOfSpritePaletteTag(PALTAG_INTERFACE);
     LoadPalette(palette, OBJ_PLTT_ID(index) + 1, PLTT_SIZEOF(2));
 }
 
-void StartKeyboardCursorAnim(void)
+static void StartKeyboardCursorAnim(void)
 {
     if (GetCurrentKeyboardPage() != UNION_ROOM_KB_PAGE_REGISTER)
         StartSpriteAnim(sSprites->keyboardCursor, 1);
@@ -2709,7 +2692,7 @@ void StartKeyboardCursorAnim(void)
     sSprites->cursorBlinkTimer = 0;
 }
 
-bool32 TryKeyboardCursorReopen(void)
+static bool32 TryKeyboardCursorReopen(void)
 {
     if (sSprites->cursorBlinkTimer > 3)
         return FALSE;
@@ -2727,7 +2710,7 @@ bool32 TryKeyboardCursorReopen(void)
     return TRUE;
 }
 
-void CreateTextEntrySprites(void)
+static void CreateTextEntrySprites(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_TextEntryCursor, 76, 152, 2);
     sSprites->textEntryCursor = &gSprites[spriteId];
@@ -2735,7 +2718,7 @@ void CreateTextEntrySprites(void)
     sSprites->textEntryArrow = &gSprites[spriteId];
 }
 
-static void SpriteCB_TextEntryCursor_internal(struct Sprite *sprite)
+static void SpriteCB_TextEntryCursor(struct Sprite *sprite)
 {
     int pos = GetTextEntryCursorPosition();
     if (pos == MAX_MESSAGE_LENGTH)
@@ -2749,7 +2732,7 @@ static void SpriteCB_TextEntryCursor_internal(struct Sprite *sprite)
     }
 }
 
-static void SpriteCB_TextEntryArrow_internal(struct Sprite *sprite)
+static void SpriteCB_TextEntryArrow(struct Sprite *sprite)
 {
     if (++sprite->data[0] > 4)
     {
@@ -2759,7 +2742,7 @@ static void SpriteCB_TextEntryArrow_internal(struct Sprite *sprite)
     }
 }
 
-void CreateRButtonSprites(void)
+static void CreateRButtonSprites(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_RButtonIcon, 8, 152, 3);
     sSprites->rButtonIcon = &gSprites[spriteId];
@@ -2768,7 +2751,7 @@ void CreateRButtonSprites(void)
     sSprites->rButtonLabel->invisible = TRUE;
 }
 
-void UpdateRButtonLabel(void)
+static void UpdateRButtonLabel(void)
 {
     if (GetCurrentKeyboardPage() == UNION_ROOM_KB_PAGE_REGISTER)
     {
@@ -2784,7 +2767,7 @@ void UpdateRButtonLabel(void)
     }
     else
     {
-        int anim = sub_0801EFA4();
+        int anim = GetShouldShowCaseToggleIcon();
         if (anim == 3)
         {
             sSprites->rButtonLabel->invisible = TRUE;
@@ -2797,24 +2780,7 @@ void UpdateRButtonLabel(void)
     }
 }
 
-// Global aliases for the chat main function table (union_room8v).
-void Chat_Join(void) __attribute__((alias("Chat_Join_internal")));
-void Chat_HandleInput(void) __attribute__((alias("Chat_HandleInput_internal")));
-void Chat_Switch(void) __attribute__((alias("Chat_Switch_internal")));
-void Chat_AskQuitChatting(void) __attribute__((alias("Chat_AskQuitChatting_internal")));
-void Chat_SendMessage(void) __attribute__((alias("Chat_SendMessage_internal")));
-void Chat_Register(void) __attribute__((alias("Chat_Register_internal")));
-void Chat_Exit(void) __attribute__((alias("Chat_Exit_internal")));
-void Chat_Drop(void) __attribute__((alias("Chat_Drop_internal")));
-void Chat_Disbanded(void) __attribute__((alias("Chat_Disbanded_internal")));
-void Chat_SaveAndExit(void) __attribute__((alias("Chat_SaveAndExit_internal")));
-
-void SpriteCB_TextEntryCursor(struct Sprite *sprite) __attribute__((alias("SpriteCB_TextEntryCursor_internal")));
-void SpriteCB_TextEntryArrow(struct Sprite *sprite) __attribute__((alias("SpriteCB_TextEntryArrow_internal")));
-
-#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_keys")))
-
-static void (*const sChatFuncs[])(void) UNION_ROOM_CHAT_DATA = {
+static void (*const sChatFuncs[])(void) = {
     Chat_Join,
     Chat_HandleInput,
     Chat_Switch,
@@ -2827,9 +2793,9 @@ static void (*const sChatFuncs[])(void) UNION_ROOM_CHAT_DATA = {
     Chat_SaveAndExit,
 };
 
-static const u8 sKeyboardPageMaxRow[UNION_ROOM_KB_PAGE_COUNT] UNION_ROOM_CHAT_DATA = { 0x09, 0x09, 0x07, 0x09, 0x09 };
+static const u8 sKeyboardPageMaxRow[UNION_ROOM_KB_PAGE_COUNT] = { 0x09, 0x09, 0x07, 0x09, 0x09 };
 
-static const u8 sCaseToggleTable[239] UNION_ROOM_CHAT_DATA = {
+static const u8 sCaseToggleTable[239] = {
     0x00, 0x2F, 0x30, 0x31, 0x32, 0x33, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C,
     0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x42, 0x50, 0x44, 0x45, 0x15, 0x16, 0x17,
     0x18, 0x19, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x1F, 0x20, 0x21, 0x22, 0x23,
@@ -2852,7 +2818,7 @@ static const u8 sCaseToggleTable[239] UNION_ROOM_CHAT_DATA = {
     0xCA, 0xCB, 0xCC, 0xCD, 0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4,
 };
 
-static const u8 *const sUnionRoomKeyboardText[UNION_ROOM_KB_PAGE_COUNT - 1][UNION_ROOM_KB_ROW_COUNT] UNION_ROOM_CHAT_DATA =
+static const u8 *const sUnionRoomKeyboardText[UNION_ROOM_KB_PAGE_COUNT - 1][UNION_ROOM_KB_ROW_COUNT] =
 {
     {
         gText_UnionRoomChatKeyboard_Hiragana1,
@@ -2904,23 +2870,33 @@ static const u8 *const sUnionRoomKeyboardText[UNION_ROOM_KB_PAGE_COUNT - 1][UNIO
     },
 };
 
-#undef UNION_ROOM_CHAT_DATA
+const u16 gUnionRoomChat_Keyboard_Pal[] = INCGFX_U16("graphics/union_room_chat/keyboard.png", ".gbapal");
 
-#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_interface")))
+const u32 gUnionRoomChat_Keyboard_Gfx[] = INCGFX_U32("graphics/union_room_chat/keyboard.png", ".4bpp.lz");
 
-static const u16 sChatMessagesWindow_Pal[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/chat_messages_window.pal", ".gbapal");
+const u32 gUnionRoomChat_Keyboard_Tilemap[] = INCGFX_U32("graphics/union_room_chat/keyboard.bin", ".lz");
 
-static const u16 sUnusedPalette[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/unused.pal", ".gbapal");
+const u16 gUnionRoomChat_InputText_Pal[] = INCGFX_U16("graphics/union_room_chat/input_text.pal", ".gbapal");
+
+const u16 gUnionRoomChat_Background_Pal[] = INCGFX_U16("graphics/union_room_chat/background.png", ".gbapal");
+
+const u32 gUnionRoomChat_Background_Gfx[] = INCGFX_U32("graphics/union_room_chat/background.png", ".4bpp.lz", "-num_tiles 38");
+
+const u32 gUnionRoomChat_Background_Tilemap[] = INCGFX_U32("graphics/union_room_chat/background.bin", ".lz");
+
+static const u16 sChatMessagesWindow_Pal[] = INCGFX_U16("graphics/union_room_chat/chat_messages_window.pal", ".gbapal");
+
+static const u16 sUnusedPalette[] = INCGFX_U16("graphics/union_room_chat/unused.pal", ".gbapal");
 
 // JP retains bit 14 in the fourth BG record.
-static const u16 sBgTemplates[] UNION_ROOM_CHAT_DATA = {
+static const u16 sBgTemplates[] = {
     0x0070, 0x0000,
     0x11FD, 0x0000,
     0x217A, 0x0000,
     0x70F7, 0x0000,
 };
 
-static const struct WindowTemplate sWinTemplates[] UNION_ROOM_CHAT_DATA = {
+static const struct WindowTemplate sWinTemplates[] = {
     { .bg = 3, .tilemapLeft = 8, .tilemapTop = 1, .width = 21, .height = 18, .paletteNum = 15, .baseBlock = 0x0001 },
     { .bg = 1, .tilemapLeft = 9, .tilemapTop = 18, .width = 15, .height = 2, .paletteNum = 12, .baseBlock = 0x0074 },
     { .bg = 1, .tilemapLeft = 0, .tilemapTop = 2, .width = 6, .height = 14, .paletteNum = 7, .baseBlock = 0x0020 },
@@ -2928,7 +2904,7 @@ static const struct WindowTemplate sWinTemplates[] UNION_ROOM_CHAT_DATA = {
     DUMMY_WIN_TEMPLATE,
 };
 
-static const struct SubtaskInfo sDisplaySubtasks[] UNION_ROOM_CHAT_DATA = {
+static const struct SubtaskInfo sDisplaySubtasks[] = {
     { 0, Display_LoadGfx },
     { 3, Display_ShowKeyboardSwapMenu },
     { 4, Display_HideKeyboardSwapMenu },
@@ -2952,7 +2928,7 @@ static const struct SubtaskInfo sDisplaySubtasks[] UNION_ROOM_CHAT_DATA = {
     { 20, Display_AskConfirmLeaderLeave },
 };
 
-static const struct MessageWindowInfo sDisplayStdMessages[] UNION_ROOM_CHAT_DATA = {
+static const struct MessageWindowInfo sDisplayStdMessages[] = {
     { gText_QuitChatting, 1, 0, 0, 1, 2, 0, 0 },
     { gText_RegisterTextWhere, 1, 0, 0, 1, 2, 0, 0 },
     { gText_RegisterTextHere, 1, 0, 0, 1, 2, 0, 0 },
@@ -2966,7 +2942,7 @@ static const struct MessageWindowInfo sDisplayStdMessages[] UNION_ROOM_CHAT_DATA
     { gText_IfLeaderLeavesChatEnds, 2, 0, 0, 1, 2, 0, 1 },
 };
 
-static const struct MenuAction sKeyboardPageTitleTexts[6] UNION_ROOM_CHAT_DATA = {
+static const struct MenuAction sKeyboardPageTitleTexts[6] = {
     { gText_Hiragana, NULL },
     { gText_Katakana, NULL },
     { gText_ABC, NULL },
@@ -2975,21 +2951,19 @@ static const struct MenuAction sKeyboardPageTitleTexts[6] UNION_ROOM_CHAT_DATA =
     { gText_Exit2, NULL },
 };
 
-static const u16 sUnionRoomChatInterfacePal[] UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/interface.pal", ".gbapal");
+static const u16 sUnionRoomChatInterfacePal[] = INCGFX_U16("graphics/union_room_chat/interface.pal", ".gbapal");
 
-static const u32 sKeyboardCursorTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/keyboard_cursor.png", ".4bpp.lz");
+static const u32 sKeyboardCursorTiles[] = INCGFX_U32("graphics/union_room_chat/keyboard_cursor.png", ".4bpp.lz");
 
-static const u32 sTextEntryCursorTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/text_entry_cursor.png", ".4bpp.lz");
+static const u32 sTextEntryCursorTiles[] = INCGFX_U32("graphics/union_room_chat/text_entry_cursor.png", ".4bpp.lz");
 
-static const u32 sTextEntryArrowTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/text_entry_arrow.png", ".4bpp.lz");
+static const u32 sTextEntryArrowTiles[] = INCGFX_U32("graphics/union_room_chat/text_entry_arrow.png", ".4bpp.lz");
 
-static const u32 sRButtonGfxTiles[] UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/r_button.png", ".4bpp.lz");
+static const u32 sRButtonGfxTiles[] = INCGFX_U32("graphics/union_room_chat/r_button.png", ".4bpp.lz");
 
-#undef UNION_ROOM_CHAT_DATA
+const u32 gUnionRoomChat_RButtonLabels[] = INCGFX_U32("graphics/union_room_chat/r_button_labels.png", ".4bpp.lz");
 
-#define UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.union_room_chat_sprites")))
-
-static const struct CompressedSpriteSheet sSpriteSheets[] UNION_ROOM_CHAT_DATA = {
+static const struct CompressedSpriteSheet sSpriteSheets[] = {
     { sKeyboardCursorTiles,          0x1000, 0 },
     { sTextEntryArrowTiles,          0x0040, 1 },
     { sTextEntryCursorTiles,         0x0040, 2 },
@@ -2997,26 +2971,26 @@ static const struct CompressedSpriteSheet sSpriteSheets[] UNION_ROOM_CHAT_DATA =
     { gUnionRoomChat_RButtonLabels,  0x0400, 4 },
 };
 
-static const struct SpritePalette sSpritePalette UNION_ROOM_CHAT_DATA = { sUnionRoomChatInterfacePal, 0 };
+static const struct SpritePalette sSpritePalette = { sUnionRoomChatInterfacePal, 0 };
 
-static const struct OamData sOam_KeyboardCursor UNION_ROOM_CHAT_DATA = { .shape = 1, .size = 3, .priority = 1 };
+static const struct OamData sOam_KeyboardCursor = { .shape = 1, .size = 3, .priority = 1 };
 
-static const union AnimCmd sAnim_KeyboardCursor_Open[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x00, 30), ANIMCMD_END };
+static const union AnimCmd sAnim_KeyboardCursor_Open[] = { ANIMCMD_FRAME(0x00, 30), ANIMCMD_END };
 
-static const union AnimCmd sAnim_KeyboardCursor_Closed[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x20, 30), ANIMCMD_END };
+static const union AnimCmd sAnim_KeyboardCursor_Closed[] = { ANIMCMD_FRAME(0x20, 30), ANIMCMD_END };
 
-static const union AnimCmd sAnim_KeyboardCursorWide_Open[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x40, 30), ANIMCMD_END };
+static const union AnimCmd sAnim_KeyboardCursorWide_Open[] = { ANIMCMD_FRAME(0x40, 30), ANIMCMD_END };
 
-static const union AnimCmd sAnim_KeyboardCursorWide_Closed[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x60, 30), ANIMCMD_END };
+static const union AnimCmd sAnim_KeyboardCursorWide_Closed[] = { ANIMCMD_FRAME(0x60, 30), ANIMCMD_END };
 
-static const union AnimCmd *const sAnims_KeyboardCursor[] UNION_ROOM_CHAT_DATA = {
+static const union AnimCmd *const sAnims_KeyboardCursor[] = {
     sAnim_KeyboardCursor_Open,
     sAnim_KeyboardCursor_Closed,
     sAnim_KeyboardCursorWide_Open,
     sAnim_KeyboardCursorWide_Closed,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_KeyboardCursor UNION_ROOM_CHAT_DATA = {
+static const struct SpriteTemplate sSpriteTemplate_KeyboardCursor = {
     .tileTag = 0,
     .paletteTag = 0,
     .oam = &sOam_KeyboardCursor,
@@ -3026,9 +3000,9 @@ static const struct SpriteTemplate sSpriteTemplate_KeyboardCursor UNION_ROOM_CHA
     .callback = SpriteCallbackDummy,
 };
 
-static const struct OamData sOam_TextEntrySprite UNION_ROOM_CHAT_DATA = { .shape = 2, .size = 0, .priority = 2 };
+static const struct OamData sOam_TextEntrySprite = { .shape = 2, .size = 0, .priority = 2 };
 
-static const struct SpriteTemplate sSpriteTemplate_TextEntryCursor UNION_ROOM_CHAT_DATA = {
+static const struct SpriteTemplate sSpriteTemplate_TextEntryCursor = {
     .tileTag = 2,
     .paletteTag = 0,
     .oam = &sOam_TextEntrySprite,
@@ -3038,7 +3012,7 @@ static const struct SpriteTemplate sSpriteTemplate_TextEntryCursor UNION_ROOM_CH
     .callback = SpriteCB_TextEntryCursor,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_TextEntryArrow UNION_ROOM_CHAT_DATA = {
+static const struct SpriteTemplate sSpriteTemplate_TextEntryArrow = {
     .tileTag = 1,
     .paletteTag = 0,
     .oam = &sOam_TextEntrySprite,
@@ -3048,26 +3022,26 @@ static const struct SpriteTemplate sSpriteTemplate_TextEntryArrow UNION_ROOM_CHA
     .callback = SpriteCB_TextEntryArrow,
 };
 
-static const struct OamData sOam_RButtonIcon UNION_ROOM_CHAT_DATA = { .shape = 0, .size = 1, .priority = 2 };
+static const struct OamData sOam_RButtonIcon = { .shape = 0, .size = 1, .priority = 2 };
 
-static const struct OamData sOam_RButtonLabel UNION_ROOM_CHAT_DATA = { .shape = 1, .size = 2, .priority = 2 };
+static const struct OamData sOam_RButtonLabel = { .shape = 1, .size = 2, .priority = 2 };
 
-static const union AnimCmd sAnim_ToggleCaseIcon[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x00, 2), ANIMCMD_END };
+static const union AnimCmd sAnim_ToggleCaseIcon[] = { ANIMCMD_FRAME(0x00, 2), ANIMCMD_END };
 
-static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate1[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x08, 2), ANIMCMD_END };
+static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate1[] = { ANIMCMD_FRAME(0x08, 2), ANIMCMD_END };
 
-static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate2[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x10, 2), ANIMCMD_END };
+static const union AnimCmd sAnim_ToggleCaseIcon_Duplicate2[] = { ANIMCMD_FRAME(0x10, 2), ANIMCMD_END };
 
-static const union AnimCmd sAnim_RegisterIcon[] UNION_ROOM_CHAT_DATA = { ANIMCMD_FRAME(0x18, 2), ANIMCMD_END };
+static const union AnimCmd sAnim_RegisterIcon[] = { ANIMCMD_FRAME(0x18, 2), ANIMCMD_END };
 
-static const union AnimCmd *const sAnims_RButtonLabels[] UNION_ROOM_CHAT_DATA = {
+static const union AnimCmd *const sAnims_RButtonLabels[] = {
     sAnim_ToggleCaseIcon,
     sAnim_ToggleCaseIcon_Duplicate1,
     sAnim_ToggleCaseIcon_Duplicate2,
     sAnim_RegisterIcon,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_RButtonIcon UNION_ROOM_CHAT_DATA = {
+static const struct SpriteTemplate sSpriteTemplate_RButtonIcon = {
     .tileTag = 3,
     .paletteTag = 0,
     .oam = &sOam_RButtonIcon,
@@ -3077,7 +3051,7 @@ static const struct SpriteTemplate sSpriteTemplate_RButtonIcon UNION_ROOM_CHAT_D
     .callback = SpriteCallbackDummy,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_RButtonLabels UNION_ROOM_CHAT_DATA = {
+static const struct SpriteTemplate sSpriteTemplate_RButtonLabels = {
     .tileTag = 4,
     .paletteTag = 0,
     .oam = &sOam_RButtonLabel,
@@ -3086,5 +3060,3 @@ static const struct SpriteTemplate sSpriteTemplate_RButtonLabels UNION_ROOM_CHAT
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
-
-#undef UNION_ROOM_CHAT_DATA

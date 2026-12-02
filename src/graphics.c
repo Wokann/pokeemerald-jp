@@ -2005,29 +2005,7 @@ const u32 gBerryBlenderCenter_Gfx[] BB_DATA(gBerryBlenderCenter_Gfx) = INCGFX_U3
 const u32 gBerryBlenderOuter_Gfx[] BB_DATA(gBerryBlenderOuter_Gfx) = INCGFX_U32("graphics/berry_blender/outer.png", ".4bpp.lz");
 const u32 gBerryBlenderOuter_Tilemap[] BB_DATA(gBerryBlenderOuter_Tilemap) = INCGFX_U32("graphics/berry_blender/outer_map.bin", ".lz");
 
-#define GRAPHICS_UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.graphics_union_room_chat_bg")))
 
-const u16 gUnionRoomChat_Keyboard_Pal[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/keyboard.png", ".gbapal");
-
-const u32 gUnionRoomChat_Keyboard_Gfx[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/keyboard.png", ".4bpp.lz");
-
-const u32 gUnionRoomChat_Keyboard_Tilemap[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/keyboard.bin", ".lz");
-
-const u16 gUnionRoomChat_InputText_Pal[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/input_text.pal", ".gbapal");
-
-const u16 gUnionRoomChat_Background_Pal[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U16("graphics/union_room_chat/background.png", ".gbapal");
-
-const u32 gUnionRoomChat_Background_Gfx[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/background.png", ".4bpp.lz", "-num_tiles 38");
-
-const u32 gUnionRoomChat_Background_Tilemap[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/background.bin", ".lz");
-
-#undef GRAPHICS_UNION_ROOM_CHAT_DATA
-
-#define GRAPHICS_UNION_ROOM_CHAT_DATA __attribute__((section(".rodata.graphics_union_room_chat_labels")))
-
-const u32 gUnionRoomChat_RButtonLabels[] GRAPHICS_UNION_ROOM_CHAT_DATA = INCGFX_U32("graphics/union_room_chat/r_button_labels.png", ".4bpp.lz");
-
-#undef GRAPHICS_UNION_ROOM_CHAT_DATA
 
 // Retained tail data; JP has different zero-filled spans from US.
 #define GRAPHICS_ROM_TAIL_DATA __attribute__((section(".rodata.rom_tail_unused"), aligned(1)))

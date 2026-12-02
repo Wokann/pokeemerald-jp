@@ -1866,7 +1866,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -1891,7 +1891,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -2650,6 +2650,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -4745,7 +4750,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -4755,7 +4760,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "src/tilesets.c",
@@ -12006,6 +12011,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -14479,7 +14489,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "data/maps/PetalburgCity_Gym/map.json",
@@ -14546,7 +14556,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -14882,6 +14892,11 @@
           "path": "include/list_menu.h",
           "selector": "file",
           "sha256": "b6bd45a86e27ca8c738594ff96c21f56a9e81154c978461e3fb48de573a908e8"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -17607,7 +17622,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -17632,7 +17647,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -18004,6 +18019,11 @@
           "path": "include/list_menu.h",
           "selector": "file",
           "sha256": "b6bd45a86e27ca8c738594ff96c21f56a9e81154c978461e3fb48de573a908e8"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -20813,7 +20833,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -20838,7 +20858,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -21224,6 +21244,11 @@
           "path": "include/list_menu.h",
           "selector": "file",
           "sha256": "b6bd45a86e27ca8c738594ff96c21f56a9e81154c978461e3fb48de573a908e8"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -24034,7 +24059,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -24059,7 +24084,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -24435,6 +24460,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -26136,7 +26166,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -26161,7 +26191,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -26487,6 +26517,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -29433,7 +29468,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -29458,7 +29493,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -29784,6 +29819,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -32423,7 +32463,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -32448,7 +32488,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -32784,6 +32824,11 @@
           "path": "include/fldeff.h",
           "selector": "file",
           "sha256": "a59ea2451d4d287bc9774c1a3f8d810fa5ae6a591de85bf2133673e827ee13d2"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -35281,7 +35326,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -35306,7 +35351,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -35747,6 +35792,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -37257,7 +37307,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -37282,7 +37332,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -37648,6 +37698,11 @@
           "path": "src/data/graphics/rayquaza_scene.h",
           "selector": "file",
           "sha256": "294a37b87cac71645cec55f6520b968f955bd330fdb40fdf7f1566668b2e76f7"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -39504,7 +39559,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -39529,7 +39584,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -39890,6 +39945,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -41988,7 +42048,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -42013,7 +42073,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -42374,6 +42434,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -44582,7 +44647,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -44607,7 +44672,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -44988,6 +45053,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -45339,7 +45409,7 @@
             "defines": {
               "FIELD_PLAYER_AVATAR_TAIL": 1
             },
-            "makefile_sha256": "5e5100f84c0606e5cd3e0b32b5dbf80c5f9b2ad0e2c3cf7b68a97dc100e0f90b"
+            "makefile_sha256": "fabb85b8601b2d462b78c75689203e9a35d8bb37c38cabda4c85a1f48699a41c"
           }
         },
         {
@@ -45774,7 +45844,7 @@
         {
           "path": "Makefile",
           "selector": "file",
-          "sha256": "5e5100f84c0606e5cd3e0b32b5dbf80c5f9b2ad0e2c3cf7b68a97dc100e0f90b"
+          "sha256": "fabb85b8601b2d462b78c75689203e9a35d8bb37c38cabda4c85a1f48699a41c"
         },
         {
           "path": "asm/macros.inc",
@@ -47599,7 +47669,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -47624,7 +47694,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -48005,6 +48075,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -49857,7 +49932,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -49882,7 +49957,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -50658,6 +50733,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -54302,7 +54382,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -54327,7 +54407,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -56147,6 +56227,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -63511,7 +63596,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -63536,7 +63621,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -65860,6 +65945,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -76393,7 +76483,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -76418,7 +76508,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -79950,6 +80040,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -91992,7 +92087,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -92017,7 +92112,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -95739,6 +95834,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -107733,7 +107833,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -107758,7 +107858,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -109849,6 +109949,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -118431,7 +118536,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -118456,7 +118561,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -120020,6 +120125,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -126043,7 +126153,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -126068,7 +126178,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -127914,6 +128024,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -133977,7 +134092,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -134002,7 +134117,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -135281,6 +135396,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -140585,7 +140705,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -140610,7 +140730,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -143356,6 +143476,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -148231,7 +148356,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -148256,7 +148381,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -148770,6 +148895,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -153253,7 +153383,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -153278,7 +153408,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -156486,6 +156616,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -162908,7 +163043,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -162933,7 +163068,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -166174,6 +166309,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -173017,7 +173157,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -173042,7 +173182,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -175964,6 +176104,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -182665,7 +182810,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -182690,7 +182835,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -185077,6 +185222,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -191495,7 +191645,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -191520,7 +191670,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -194798,6 +194948,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -201763,7 +201918,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -201788,7 +201943,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -205832,6 +205987,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -214155,7 +214315,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -214180,7 +214340,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -217755,6 +217915,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -224982,7 +225147,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -225007,7 +225172,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -228778,6 +228943,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -235922,7 +236092,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -235947,7 +236117,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -239182,6 +239352,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -248357,7 +248532,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -248382,7 +248557,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -255357,6 +255532,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -266674,7 +266854,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -266699,7 +266879,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -270268,6 +270448,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -277928,7 +278113,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -277953,7 +278138,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -281107,6 +281292,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -287961,7 +288151,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -287986,7 +288176,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -291250,6 +291440,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -296685,7 +296880,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -296710,7 +296905,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -298700,6 +298895,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -303200,7 +303400,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -303225,7 +303425,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/secondary/meteor_falls/metatile_attributes.bin",
@@ -304965,6 +305165,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -309894,7 +310099,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -309919,7 +310124,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -311186,6 +311391,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -315261,7 +315471,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -315286,7 +315496,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -317180,6 +317390,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -321925,7 +322140,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -321950,7 +322165,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -323562,6 +323777,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -327476,7 +327696,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -327501,7 +327721,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -329108,6 +329328,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -333074,7 +333299,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -333099,7 +333324,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -335263,6 +335488,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -340011,7 +340241,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -340036,7 +340266,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -342568,6 +342798,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -347981,7 +348216,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -348006,7 +348241,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -350787,6 +351022,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -355046,7 +355286,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -355071,7 +355311,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -356535,6 +356775,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -359540,7 +359785,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -359565,7 +359810,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -360557,6 +360802,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -363301,7 +363551,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -363326,7 +363576,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -364459,6 +364709,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -367871,7 +368126,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -367896,7 +368151,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -369600,6 +369855,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -372666,7 +372926,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -372691,7 +372951,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -373935,6 +374195,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -376364,7 +376629,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -376389,7 +376654,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -377656,6 +377921,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -380451,7 +380721,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -380476,7 +380746,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -381643,6 +381913,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -384305,7 +384580,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -384330,7 +384605,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -385352,6 +385627,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -387861,7 +388141,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -387886,7 +388166,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -388831,6 +389111,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -391522,7 +391807,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -391547,7 +391832,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -392772,6 +393057,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -395478,7 +395768,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -395503,7 +395793,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -396472,6 +396762,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -398951,7 +399246,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -398976,7 +399271,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -399953,6 +400248,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -402529,7 +402829,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -402554,7 +402854,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -403900,6 +404200,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -408364,7 +408669,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -408389,7 +408694,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -411760,6 +412065,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -416888,7 +417198,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -416913,7 +417223,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -418413,6 +418723,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -421201,7 +421516,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -421226,7 +421541,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -422199,6 +422514,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -425055,7 +425375,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -425080,7 +425400,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -425802,6 +426122,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -428705,7 +429030,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -428730,7 +429055,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -430774,6 +431099,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -434223,7 +434553,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -434248,7 +434578,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -434489,6 +434819,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -436246,7 +436581,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -436271,7 +436606,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/general/anim/flower/0.png",
@@ -436933,6 +437268,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -439245,7 +439585,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -439270,7 +439610,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -439511,6 +439851,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -442789,7 +443134,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -442814,7 +443159,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -444245,6 +444590,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -447403,7 +447753,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -447428,7 +447778,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -447694,6 +448044,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -449959,7 +450314,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -449984,7 +450339,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -450225,6 +450580,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -452610,7 +452970,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -452635,7 +452995,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -452876,6 +453236,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -455360,7 +455725,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -455385,7 +455750,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -455826,6 +456191,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -457948,7 +458318,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -457973,7 +458343,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -458214,6 +458584,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -460267,7 +460642,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/data/tilesets/headers.h",
@@ -460292,7 +460667,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "data/tilesets/primary/building/anim/tv_turned_on/0.png",
@@ -460533,6 +460908,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "native_spans": [
@@ -465904,7 +466284,7 @@
         {
           "path": "ld_script_jp.txt",
           "selector": "file",
-          "sha256": "1a33717a1d6663949b9465e3ea0818dc27d63f3ff0dbf76d66e3f0e2abdbea1f"
+          "sha256": "72b47eb5175b823f82a05b0333d7a856b7b6787f91fc423f06c0cd6a6ba5a8ab"
         },
         {
           "path": "src/battle_tower.c",
@@ -465969,7 +466349,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "src/metatile_behavior.c",
@@ -468483,6 +468863,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -473795,7 +474180,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "src/item.c",
@@ -476752,6 +477137,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
@@ -480062,7 +480452,7 @@
         {
           "path": "src/graphics.c",
           "selector": "file",
-          "sha256": "ce8b0b4266246ff2559b25625a95537d085d73ec11d743ac20a1107b41e1dca6"
+          "sha256": "005efa9d12409763c3f0fd57d4407c94554c84328f71dc3f9d07cee8239d0486"
         },
         {
           "path": "src/item.c",
@@ -481906,6 +482296,11 @@
           "path": "src/data/strings/union_room_battle.h",
           "selector": "file",
           "sha256": "97a37d1afc18dad54f41d8d33f75991ba7ff5871b2d3b254d20ae5a1d4820f79"
+        },
+        {
+          "path": "src/union_room_chat.c",
+          "selector": "file",
+          "sha256": "c110f699dc219b69fb7944d02cdfbac245e49bdcc6480ed3f7bc6c93040b09c4"
         }
       ],
       "us_reference": {
