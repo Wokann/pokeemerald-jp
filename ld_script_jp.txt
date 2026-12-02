@@ -2898,7 +2898,7 @@ SECTIONS {
         data/maps.o(.rodata.after_tilesets);
         src/fieldmap.o(.rodata);
         src/metatile_behavior.o(.rodata);
-        src/field_door.o(.rodata.field_door_data);
+        src/field_door.o(.rodata);
         src/field_player_avatar_tail.o(.rodata.field_player_avatar_tables);
         src/field_player_avatar_tail.o(.rodata);
         src/strings.o(.rodata.strings_fishing_bite);
