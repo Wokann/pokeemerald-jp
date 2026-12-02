@@ -29,7 +29,7 @@ typedef const u8 *(*ExpandPlaceholderFunc)(void);
 static const ExpandPlaceholderFunc sPlaceholderFuncs[];
 
 
-u8 *StringCopy10(u8 *dest, const u8 *src)
+u8 *StringCopy_Nickname(u8 *dest, const u8 *src)
 {
     u8 i;
     u32 limit = 5;

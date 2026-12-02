@@ -34,7 +34,7 @@ extern void PokeBallOpenParticleAnimation(u8 taskId);
 extern u32 gUnknown_300601C;
 extern u16 gUnknown_3006020;
 extern u16 gUnknown_3006024;
-extern u32 sub_080A6E74(bool8, bool8, bool8, bool8, bool8, bool8, bool8);
+extern u32 GetBattlePalettesMask(bool8, bool8, bool8, bool8, bool8, bool8, bool8);
 extern u32 CosAsU32(s16 angle, s16 magnitude) __asm__("Cos");
 extern void GreatBallOpenParticleAnimation(u8 taskId);
 extern void SafariBallOpenParticleAnimation(u8 taskId);
@@ -76,8 +76,8 @@ void PremierBallOpenParticleAnimation_Step1(struct Sprite *sprite);
 void DestroyBallOpenAnimationParticle(struct Sprite *sprite);
 extern const struct SpriteTemplate gWishStarSpriteTemplate;
 extern const struct SpriteTemplate gMiniTwinklingStarSpriteTemplate;
-extern void sub_080A4044(bool8 toBG2);
-extern void sub_080A63F8(struct BattleAnimBgData *out);
+extern void ResetBattleAnimBg(bool8 toBG2);
+extern void GetBattleAnimBg1Data(struct BattleAnimBgData *out);
 void sub_08171A90(struct Sprite *sprite);
 void sub_08171ACC(struct Sprite *sprite);
 void sub_08170618(u8 *paletteId1, u8 *paletteId2, u8 battler);
@@ -442,7 +442,7 @@ void unref_sub_8170478(u8 taskId)
     gSprites[spriteId3].callback = SpriteCallbackDummy;
     gSprites[spriteId4].callback = SpriteCallbackDummy;
 
-    sub_080A63F8(&animBgData);
+    GetBattleAnimBg1Data(&animBgData);
     AnimLoadCompressedBgTilemap(animBgData.bgId, UnusedLevelupAnimationTilemap);
     AnimLoadCompressedBgGfx(animBgData.bgId, UnusedLevelupAnimationGfx, animBgData.tilesOffset);
     LoadCompressedPalette(gCureBubblesPal, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
@@ -490,7 +490,7 @@ void sub_08170444(u8 taskId)
             SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gTasks[taskId].data[12], 16 - gTasks[taskId].data[12]));
             if (gTasks[taskId].data[12] == 0)
             {
-                sub_080A4044(FALSE);
+                ResetBattleAnimBg(FALSE);
                 gBattle_WIN0H = 0;
                 gBattle_WIN0V = 0;
                 SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR);
@@ -674,7 +674,7 @@ void AnimTask_SwitchOutBallEffect(u8 taskId)
         priority = gSprites[spriteId].oam.priority;
         subpriority = gSprites[spriteId].subpriority;
         gTasks[taskId].data[10] = AnimateBallOpenParticles(x, y + 32, priority, subpriority, ballId);
-        selectedPalettes = sub_080A6E74(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
+        selectedPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
         gTasks[taskId].data[11] = LaunchBallFadeMonTask(FALSE, gBattleAnimAttacker, selectedPalettes, ballId);
         gTasks[taskId].data[0]++;
         break;
@@ -2281,7 +2281,7 @@ void sub_08172F94(u8 taskId);
 void sub_08172FE0(struct Sprite *sprite);
 void sub_08173034(struct Sprite *sprite);
 
-void sub_08172CD4(u8 battler, struct Pokemon *mon)
+void TryShinyAnimation(u8 battler, struct Pokemon *mon)
 {
     bool8 isShiny;
     u32 otId;

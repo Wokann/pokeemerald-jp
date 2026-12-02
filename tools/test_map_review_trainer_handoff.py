@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """No-intro battles require the implicit shared root and exact JP return frame."""
 import json
 from pathlib import Path
@@ -54,9 +55,10 @@ class TrainerProfileTests(unittest.TestCase):
                   defeat_text='MauvilleCity_Text_WallyDefeat', address='0x081DDC7B', resume='0x081DDC85')])
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_all_map_and_shared_macro_forms_use_real_native_expansion(self):
         review = fixtures.review
-        manifest = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())
+        manifest = json.loads((ROOT / MANIFEST_PATH).read_text())
         batches = [b for b in manifest['batches'] if 'MauvilleCity' in b['maps'] and b['review_type'] == 'direct_map_v4']
         self.assertEqual(len(batches), 1, 'complete trainer handoff must be explicitly recorded')
         sources = [(ROOT / 'data/maps/MauvilleCity/scripts.inc').read_text()]

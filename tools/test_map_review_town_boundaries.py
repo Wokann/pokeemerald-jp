@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Shared sibling boundaries and alternate C objects require explicit evidence."""
 import copy
 import json
@@ -79,7 +80,7 @@ class SharedBoundaryTests(unittest.TestCase):
 
 class TownClosureTests(unittest.TestCase):
     def batch(self, name):
-        rows = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        rows = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         selected = [row for row in rows if name in row['maps'] and row['review_type'] == 'direct_map_v4']
         self.assertEqual(len(selected), 1)
         return selected[0]

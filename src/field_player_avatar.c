@@ -164,11 +164,11 @@ u8 GetForcedMovementByMetatileBehavior(void)
 }
 
 // JP: forced-movement handlers (batch 2). JP names for the mat jump/spin
-// handlers (0xBB/0xBC) and JP movement helpers PlayerGoSpeed1/2.
+// handlers (0xBB/0xBC) and JP movement helpers PlayerWalkNormal/2.
 u8 CheckForPlayerAvatarCollision(u8 direction);
 void PlayerJumpLedge(u8 direction);
-void PlayerGoSpeed1(u8 direction);
-void PlayerGoSpeed2(u8 direction);
+void PlayerWalkNormal(u8 direction);
+void PlayerWalkFast(u8 direction);
 void PlayerRideWaterCurrent(u8 direction);
 void DoPlayerMatJump(void);
 void DoPlayerMatSpin(void);
@@ -227,27 +227,27 @@ bool8 DoForcedMovementInCurrentDirection(void (*moveFunc)(u8))
 
 bool8 ForcedMovement_Slip(void)
 {
-    return DoForcedMovementInCurrentDirection(PlayerGoSpeed2);
+    return DoForcedMovementInCurrentDirection(PlayerWalkFast);
 }
 
 bool8 ForcedMovement_WalkSouth(void)
 {
-    return DoForcedMovement(DIR_SOUTH, PlayerGoSpeed1);
+    return DoForcedMovement(DIR_SOUTH, PlayerWalkNormal);
 }
 
 bool8 ForcedMovement_WalkNorth(void)
 {
-    return DoForcedMovement(DIR_NORTH, PlayerGoSpeed1);
+    return DoForcedMovement(DIR_NORTH, PlayerWalkNormal);
 }
 
 bool8 ForcedMovement_WalkWest(void)
 {
-    return DoForcedMovement(DIR_WEST, PlayerGoSpeed1);
+    return DoForcedMovement(DIR_WEST, PlayerWalkNormal);
 }
 
 bool8 ForcedMovement_WalkEast(void)
 {
-    return DoForcedMovement(DIR_EAST, PlayerGoSpeed1);
+    return DoForcedMovement(DIR_EAST, PlayerWalkNormal);
 }
 
 bool8 ForcedMovement_PushedSouthByCurrent(void)
@@ -281,22 +281,22 @@ bool8 ForcedMovement_Slide(u8 direction, void (*moveFunc)(u8))
 
 bool8 ForcedMovement_SlideSouth(void)
 {
-    return ForcedMovement_Slide(DIR_SOUTH, PlayerGoSpeed2);
+    return ForcedMovement_Slide(DIR_SOUTH, PlayerWalkFast);
 }
 
 bool8 ForcedMovement_SlideNorth(void)
 {
-    return ForcedMovement_Slide(DIR_NORTH, PlayerGoSpeed2);
+    return ForcedMovement_Slide(DIR_NORTH, PlayerWalkFast);
 }
 
 bool8 ForcedMovement_SlideWest(void)
 {
-    return ForcedMovement_Slide(DIR_WEST, PlayerGoSpeed2);
+    return ForcedMovement_Slide(DIR_WEST, PlayerWalkFast);
 }
 
 bool8 ForcedMovement_SlideEast(void)
 {
-    return ForcedMovement_Slide(DIR_EAST, PlayerGoSpeed2);
+    return ForcedMovement_Slide(DIR_EAST, PlayerWalkFast);
 }
 
 bool8 ForcedMovement_MatJump(void) // JP: mat jump
@@ -319,7 +319,7 @@ bool8 ForcedMovement_MuddySlope(void)
     {
         Bike_UpdateBikeCounterSpeed(0);
         playerObjEvent->facingDirectionLocked = TRUE;
-        return DoForcedMovement(DIR_SOUTH, PlayerGoSpeed2);
+        return DoForcedMovement(DIR_SOUTH, PlayerWalkFast);
     }
     return FALSE;
 }
@@ -398,7 +398,7 @@ void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
     {
         // same speed as running
-        PlayerGoSpeed2(direction); // JP: PlayerWalkFast
+        PlayerWalkFast(direction); // JP: PlayerWalkFast
         return;
     }
 
@@ -411,7 +411,7 @@ void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
     }
     else
     {
-        PlayerGoSpeed1(direction); // JP: PlayerWalkNormal
+        PlayerWalkNormal(direction); // JP: PlayerWalkNormal
     }
 }
 
@@ -632,7 +632,7 @@ void PlayerAvatarTransition_ReturnToField(struct ObjectEvent *objEvent)
     gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_CONTROLLABLE;
 }
 
-void UpdatePlayerAvatarTransitionState(void) // JP: sub_0808AEDC
+void UpdatePlayerAvatarTransitionState(void) // JP: UpdatePlayerAvatarTransitionState
 {
     gPlayerAvatar.tileTransitionState = T_NOT_MOVING;
     if (PlayerCheckIfAnimFinishedOrInactive()) // JP: 0x0808AFA0 (IsMovementOverridden)
@@ -650,7 +650,7 @@ void UpdatePlayerAvatarTransitionState(void) // JP: sub_0808AEDC
     }
 }
 
-bool8 PlayerAnimIsMultiFrameStationary(void) // JP: player_is_anim_in_certain_ranges
+bool8 PlayerAnimIsMultiFrameStationary(void) // JP: PlayerAnimIsMultiFrameStationary
 {
     u8 movementActionId = gObjectEvents[gPlayerAvatar.objectEventId].movementActionId;
 
@@ -664,7 +664,7 @@ bool8 PlayerAnimIsMultiFrameStationary(void) // JP: player_is_anim_in_certain_ra
         return FALSE;
 }
 
-bool8 PlayerAnimIsMultiFrameStationaryAndStateNotTurning(void) // JP: sub_0808AF7C
+bool8 PlayerAnimIsMultiFrameStationaryAndStateNotTurning(void) // JP: PlayerAnimIsMultiFrameStationaryAndStateNotTurning
 {
     if (PlayerAnimIsMultiFrameStationary() && gPlayerAvatar.runningState != TURN_DIRECTION)
         return TRUE;
@@ -694,7 +694,7 @@ u8 sub_08092EDC(u32 direction); // JP: GetWalkInPlaceSlowMovementAction
 u8 GetFaceDirectionMovementAction(u32 direction); // JP: GetFaceDirectionMovementAction
 u8 sub_08092F34(u32 direction); // JP: GetWalkInPlaceFastMovementAction
 u8 sub_08092E00(u32 direction); // JP: GetJump2MovementAction
-bool8 player_should_look_direction_be_enforced_upon_movement(void);
+bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void);
 void ObjectEventForceSetHeldMovement(struct ObjectEvent *objectEvent, u8 movementActionId);
 void PlayCollisionSoundIfNotFacingWarp(u8 direction);
 void PlayerSetCopyableMovement(u8 movement);
@@ -709,7 +709,7 @@ u8 PlayerGetCopyableMovement(void)
     return gObjectEvents[gPlayerAvatar.objectEventId].playerCopyableMovement;
 }
 
-void PlayerForceSetHeldMovement(u8 movementActionId) // JP: sub_0808B020
+void PlayerForceSetHeldMovement(u8 movementActionId) // JP: PlayerForceSetHeldMovement
 {
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], movementActionId);
 }
@@ -723,12 +723,12 @@ void PlayerSetAnimId(u8 movementActionId, u8 copyableMovement)
     }
 }
 
-void PlayerGoSpeed1(u8 direction) // JP: US PlayerWalkNormal
+void PlayerWalkNormal(u8 direction) // JP: US PlayerWalkNormal
 {
     PlayerSetAnimId(sub_08092CF8(direction), COPY_MOVE_WALK);
 }
 
-void PlayerGoSpeed2(u8 direction) // JP: US PlayerWalkFast
+void PlayerWalkFast(u8 direction) // JP: US PlayerWalkFast
 {
     PlayerSetAnimId(sub_08092D24(direction), COPY_MOVE_WALK);
 }
@@ -738,7 +738,7 @@ void PlayerRideWaterCurrent(u8 direction)
     PlayerSetAnimId(sub_08092D50(direction), COPY_MOVE_WALK);
 }
 
-void PlayerGoSpeed4(u8 direction) // JP: US PlayerWalkFaster
+void PlayerWalkFaster(u8 direction) // JP: US PlayerWalkFaster
 {
     PlayerSetAnimId(sub_08092D7C(direction), COPY_MOVE_WALK);
 }
@@ -786,11 +786,11 @@ void PlayerJumpLedge(u8 direction)
     PlayerSetAnimId(sub_08092E00(direction), COPY_MOVE_JUMP2);
 }
 
-void sub_0808B1C8(void) // JP: US PlayerFreeze
+void PlayerFreeze(void) // JP: US PlayerFreeze
 {
     if (gPlayerAvatar.tileTransitionState == T_TILE_CENTER || gPlayerAvatar.tileTransitionState == T_NOT_MOVING)
     {
-        if (player_should_look_direction_be_enforced_upon_movement())
+        if (IsPlayerNotUsingAcroBikeOnBumpySlope())
             PlayerForceSetHeldMovement(GetFaceDirectionMovementAction(gObjectEvents[gPlayerAvatar.objectEventId].facingDirection));
     }
 }
@@ -850,23 +850,23 @@ void PlayerAcroTurnJump(u8 direction)
     PlayerSetAnimId(sub_08092E58(direction), COPY_MOVE_FACE);
 }
 
-void sub_0808B2E4(u8 direction) // JP: US PlayerWheelieInPlace
+void PlayerWheelieInPlace(u8 direction) // JP: US PlayerWheelieInPlace
 {
     PlaySE(SE_WALL_HIT);
     PlayerSetAnimId(sub_080930C0(direction), COPY_MOVE_WALK);
 }
 
-void sub_0808B308(u8 direction) // JP: US PlayerPopWheelieWhileMoving
+void PlayerPopWheelieWhileMoving(u8 direction) // JP: US PlayerPopWheelieWhileMoving
 {
     PlayerSetAnimId(sub_080930EC(direction), COPY_MOVE_WALK);
 }
 
-void sub_0808B320(u8 direction) // JP: US PlayerWheelieMove
+void PlayerWheelieMove(u8 direction) // JP: US PlayerWheelieMove
 {
     PlayerSetAnimId(sub_08093118(direction), COPY_MOVE_WALK);
 }
 
-void sub_0808B338(u8 direction) // JP: US PlayerEndWheelieWhileMoving
+void PlayerEndWheelieWhileMoving(u8 direction) // JP: US PlayerEndWheelieWhileMoving
 {
     PlayerSetAnimId(sub_08093144(direction), COPY_MOVE_WALK);
 }
@@ -957,10 +957,10 @@ bool8 ForcedMovement_None(void);
 void DoPlayerAvatarTransition(void);
 void npc_clear_strange_bits(struct ObjectEvent *);
 void MoveEventObjectToMapCoords(struct ObjectEvent *, s16, s16);
-void SetEventObjectDirection(struct ObjectEvent *, u8);
+void SetObjectEventDirection(struct ObjectEvent *, u8);
 u8 GetEventObjectIdByXY(s16, s16);
 u8 SpawnSpecialEventObject(struct ObjectEventTemplate *);
-void EventObjectTurn(struct ObjectEvent *, u8);
+void ObjectEventTurn(struct ObjectEvent *, u8);
 // JP animation lookup call targets differ from the current US helper labels.
 u8 GetFishingDirectionAnimNumJP(u32) asm("GetWalkInPlaceNormalMovementAction");
 u8 GetAcroWheelieDirectionAnimNumJP(u32) asm("GetSlideMovementAction");
@@ -1010,7 +1010,7 @@ void MovePlayerToMapCoords(s16 x, s16 y) asm("sub_0808B5F4");
 u8 TestPlayerAvatarFlags(u8 flag);
 u8 GetPlayerAvatarFlags(void) asm("sub_0808B634");
 u8 GetPlayerAvatarSpriteId(void);
-void StopPlayerAvatar(void) asm("sub_0808B658");
+void StopPlayerAvatar(void);
 u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
 u8 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender);
 u8 GetFRLGAvatarGraphicsIdByGender(u8 gender);
@@ -1030,7 +1030,7 @@ void InitPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender);
 void SetPlayerInvisibility(bool8 invisible);
 void SetPlayerAvatarFieldMove(void);
 void SetPlayerAvatarFishing(u8 direction) asm("sub_0808BAC0");
-void PlayerUseAcroBikeOnBumpySlope(u8 direction) asm("sub_0808BB18");
+void PlayerUseAcroBikeOnBumpySlope(u8 direction);
 void SetPlayerAvatarWatering(u8 direction) asm("sub_0808BB8C");
 void HideShowWarpArrow(struct ObjectEvent *objectEvent) asm("sub_0808BBE4");
 void StartStrengthAnim(u8 objectEventId, u8 direction);
@@ -1047,7 +1047,7 @@ bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent 
 bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent);
 bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent);
 bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent);
-void CreateStopSurfingTask(u8 direction) asm("sub_0808C0B4");
+void CreateStopSurfingTask(u8 direction);
 void Task_StopSurfingInit(u8 taskId) asm("taskFF_0805D1D4");
 void Task_WaitStopSurfing(u8 taskId) asm("sub_0808C178");
 void StartFishing(u8 rod);
@@ -1181,7 +1181,7 @@ void StopPlayerAvatar(void)
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     npc_clear_strange_bits(playerObjEvent);
-    SetEventObjectDirection(playerObjEvent, playerObjEvent->facingDirection);
+    SetObjectEventDirection(playerObjEvent, playerObjEvent->facingDirection);
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
     {
         Bike_HandleBumpySlopeJump();
@@ -1356,7 +1356,7 @@ void InitPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender)
     objectEvent = &gObjectEvents[objectEventId];
     objectEvent->isPlayer = TRUE;
     objectEvent->warpArrowSpriteId = CreateWarpArrowSprite();
-    EventObjectTurn(objectEvent, direction);
+    ObjectEventTurn(objectEvent, direction);
     ClearPlayerAvatarInfo();
     gPlayerAvatar.runningState = NOT_MOVING;
     gPlayerAvatar.tileTransitionState = T_NOT_MOVING;
@@ -1855,7 +1855,7 @@ bool8 Fishing_StartEncounter(struct Task *task)
             struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
             ObjectEventSetGraphicsId(playerObjEvent, task->tPlayerGfxId);
-            EventObjectTurn(playerObjEvent, playerObjEvent->movementDirection);
+            ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
             if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
                 SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, FALSE, 0);
             gSprites[gPlayerAvatar.spriteId].x2 = 0;
@@ -1912,7 +1912,7 @@ bool8 Fishing_PutRodAway(struct Task *task)
         struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
         ObjectEventSetGraphicsId(playerObjEvent, task->tPlayerGfxId);
-        EventObjectTurn(playerObjEvent, playerObjEvent->movementDirection);
+        ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
         if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
             SetSurfBlob_PlayerOffset(gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId, FALSE, 0);
         gSprites[gPlayerAvatar.spriteId].x2 = 0;

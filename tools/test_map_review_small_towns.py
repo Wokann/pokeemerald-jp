@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """One contiguous town batch retains per-map scope and deduplicated evidence."""
 import copy
 import json
@@ -20,7 +21,7 @@ MAPS = ['FallarborTown', 'VerdanturfTown', 'PacifidlogTown']
 
 class SmallTownReviewTests(unittest.TestCase):
     def batch(self):
-        rows = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        rows = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         selected = [r for r in rows if set(r['maps']) & set(MAPS)]
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0]['maps'], MAPS)

@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Fortree's reveal/cry sequence and bridge callback retain JP byte identity."""
 import json
 from pathlib import Path
@@ -81,8 +82,9 @@ class FortreeStoryTests(unittest.TestCase):
                          address('FortreeBridgePerStepCallback') & ~1)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_recorded_local_and_shared_macro_closure(self):
-        batches = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        batches = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         matches = [b for b in batches if 'FortreeCity' in b['maps'] and b['review_type'] == 'direct_map_v4']
         self.assertEqual(len(matches), 1)
         sources = [(ROOT / 'data/maps/FortreeCity/scripts.inc').read_text()]

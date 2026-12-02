@@ -89,7 +89,7 @@ static __attribute__((section(".rodata.script_command_string_vars"), aligned(4),
 // JP-only helpers called by the JP-specific handlers (symbols exist in the
 // JP ROM; declared here so the C compiles).
 void ClearRamScript(void);
-void Overworld_SetFlashLevel(u16 level);
+void SetFlashLevel(s32 flashLevel);
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void DoMossdeepGymWarp(void);
 void DoSpinEnterWarp(void);
@@ -101,9 +101,9 @@ void SetObjectSubpriority(u8 localId, u8 mapNum, u8 mapGroup, u8 priority);
 void ResetObjectSubpriority(u8 localId, u8 mapNum, u8 mapGroup);
 void ShowContestPainting(void);
 u8 GetPriceReduction(u8 a);
-u8 GetCurrentApproachingTrainerEventObjectId(void);
-u16 IsUpdateLinkStateCBActive(void);
-void sub_08097FB8(void);
+u8 GetCurrentApproachingTrainerObjectEventId(void);
+bool32 IsOverworldLinkActive(void);
+void FreezeForApproachingTrainers(void);
 void sub_0808C9E4(u8 a);
 extern IWRAM_DATA u8 gSelectedObjectEvent;
 const u8 *gRamScriptRetAddr __attribute__((section(".bss.gRamScriptRetAddr"), used)) = NULL;
@@ -654,7 +654,7 @@ bool8 ScrCmd_animateflash(struct ScriptContext *ctx)
 
 bool8 ScrCmd_setflashlevel(struct ScriptContext *ctx)
 {
-    Overworld_SetFlashLevel(VarGet(ScriptReadHalfword(ctx)));
+    SetFlashLevel(VarGet(ScriptReadHalfword(ctx)));
     return FALSE;
 }
 
@@ -2173,7 +2173,7 @@ bool8 ScrCmd_freerotatingtilepuzzle(struct ScriptContext *ctx)
 
 bool8 ScrCmd_selectapproachingtrainer(struct ScriptContext *ctx)
 {
-    gSelectedObjectEvent = GetCurrentApproachingTrainerEventObjectId();
+    gSelectedObjectEvent = GetCurrentApproachingTrainerObjectEventId();
     return FALSE;
 }
 

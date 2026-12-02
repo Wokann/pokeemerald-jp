@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Story-map forms are measured, typed and rejected when not explicitly known."""
 from pathlib import Path
 import json
@@ -208,8 +209,9 @@ class StoryProfileTests(unittest.TestCase):
                 self.assertEqual(symbols['ProfileEnd_%d' % i] - symbols['ProfileStart_%d' % i], predicted, line)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_complete_first_map_shared_forms_and_wait_variants_match_real_macro_expansion(self):
-        manifest = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())
+        manifest = json.loads((ROOT / MANIFEST_PATH).read_text())
         batches = [b for b in manifest['batches'] if b['review_type'] == 'direct_map_v3' and 'PetalburgCity' in b['maps']]
         self.assertEqual(len(batches), 1, 'the full story-map closure must be explicitly recorded')
         samples = set()

@@ -790,7 +790,7 @@ __attribute__((naked)) void BattlePalaceGetTargetRetValue(void)
     );
 }
 
-__attribute__((naked)) void sub_0805D330(void)
+__attribute__((naked)) void SpriteCB_WaitForBattlerBallReleaseAnim(struct Sprite *sprite)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -882,7 +882,7 @@ __attribute__((naked)) void sub_0805D38C(void)
     );
 }
 
-__attribute__((naked)) void sub_0805D3C8(void)
+__attribute__((naked)) void SpriteCB_TrainerSlideIn(struct Sprite *sprite)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1441,7 +1441,7 @@ bool8 IsMoveWithoutAnimation(u16 move, u8 animationTurn)
 {
     return 0;
 }
-__attribute__((naked)) void mplay_80342A4(void)
+__attribute__((naked)) bool8 IsBattleSEPlaying(u8 battler)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1731,7 +1731,7 @@ __attribute__((naked)) void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8
         "	lsrs r7, r0, #0x18\n\t"
         "	movs r0, #1\n\t"
         "	mov r1, r8\n\t"
-        "	bl sub_08068438\n\t"
+        "	bl ShouldIgnoreDeoxysForm\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	mov r1, r8\n\t"
@@ -1886,7 +1886,7 @@ __attribute__((naked)) void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8
 }
 
 void nullsub_25(void) {}
-void sub_0805DB50(void) {}
+void BattleGfxSfxDummy2(u16 species) {}
 __attribute__((naked)) void DecompressTrainerFrontPic(u16 frontPicId, u8 battler)
 {
     __asm__(".syntax unified\n\t"
@@ -1975,7 +1975,7 @@ __attribute__((naked)) void DecompressTrainerBackPic(u16 backPicId, u8 battler)
     );
 }
 
-void sub_0805DBFC(void) {}
+void BattleGfxSfxDummy3(u8 gender) {}
 __attribute__((naked)) void FreeTrainerFrontPicPalette(u16 frontPicId)
 {
     __asm__(".syntax unified\n\t"
@@ -3496,7 +3496,7 @@ __attribute__((naked)) void HandleBattleLowHpMusicChange()
     );
 }
 
-__attribute__((naked)) void sub_0805E7B8(void)
+__attribute__((naked)) void SetBattlerSpriteAffineMode(u8 affineMode)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -3962,7 +3962,7 @@ __attribute__((naked)) void HideBattlerShadowSprite(u8 battler)
     );
 }
 
-__attribute__((naked)) void sub_0805EB30(void)
+__attribute__((naked)) void FillAroundBattleWindows(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Measured city scene forms do not guess field-effect argument widths."""
 import json
 from pathlib import Path
@@ -77,8 +78,9 @@ class CitySceneEffectTests(unittest.TestCase):
         self.assertEqual(rom[effect - 0x08000000 + 5], 4)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_full_recorded_macro_closure_not_just_local_samples(self):
-        batches = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        batches = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         matches = [b for b in batches if 'LilycoveCity' in b['maps'] and b['review_type'] == 'direct_map_v4']
         self.assertEqual(len(matches), 1)
         sources = [(ROOT / 'data/maps/LilycoveCity/scripts.inc').read_text()]

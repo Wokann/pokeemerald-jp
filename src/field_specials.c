@@ -370,7 +370,7 @@ bool32 ShouldDoWallyCall(void)
     return TRUE;
 }
 
-bool32 ShouldDoWinonaCall(void)
+bool32 ShouldDoScottFortreeCall(void)
 {
     if (FlagGet(FLAG_SCOTT_CALL_FORTREE_GYM))
     {
@@ -395,7 +395,7 @@ bool32 ShouldDoWinonaCall(void)
     return TRUE;
 }
 
-bool32 ShouldDoScottCall(void)
+bool32 ShouldDoScottBattleFrontierCall(void)
 {
     if (FlagGet(FLAG_SCOTT_CALL_BATTLE_FRONTIER))
     {
@@ -2182,7 +2182,7 @@ void SetShoalItemFlag(u16 unused)
     FlagSet(FLAG_SYS_SHOAL_ITEM);
 }
 
-__attribute__((naked)) void PutZigzagoonInPlayerParty(void)
+__attribute__((naked)) void LoadWallyZigzagoon(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -5583,7 +5583,7 @@ __attribute__((naked)) void ChangeDeoxysRockLevel(void)
         "	adds r0, r5, r0\n\t"
         "	ldrb r2, [r0]\n\t"
         "	movs r0, #1\n\t"
-        "	bl Overworld_SetEventObjTemplateCoords\n\t"
+        "	bl SetObjEventTemplateCoords\n\t"
         "	add sp, #4\n\t"
         "	pop {r4, r5}\n\t"
         "	pop {r0}\n\t"
@@ -5672,7 +5672,7 @@ __attribute__((naked)) void set_unknown_box_id(void)
     );
 }
 
-__attribute__((naked)) void get_unknown_box_id(void)
+__attribute__((naked)) u16 GetPCBoxToSendMon(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -5685,7 +5685,7 @@ __attribute__((naked)) void get_unknown_box_id(void)
     );
 }
 
-__attribute__((naked)) void sub_0813B254(void)
+__attribute__((naked)) bool8 ShouldShowBoxWasFullMessage(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -5750,7 +5750,7 @@ __attribute__((naked)) void sub_0813B298(void)
         "	bl GetBoxMonData\n\t"
         "	cmp r0, #0\n\t"
         "	bne _0813B2F8\n\t"
-        "	bl get_unknown_box_id\n\t"
+        "	bl GetPCBoxToSendMon\n\t"
         "	lsls r0, r0, #0x10\n\t"
         "	lsrs r0, r0, #0x10\n\t"
         "	cmp r0, r4\n\t"
@@ -5761,7 +5761,7 @@ __attribute__((naked)) void sub_0813B298(void)
         "	ldr r0, _0813B2F0\n\t"
         "	lsrs r1, r7, #0x10\n\t"
         "	bl VarSet\n\t"
-        "	bl sub_0813B254\n\t"
+        "	bl ShouldShowBoxWasFullMessage\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	b _0813B314\n\t"
@@ -6899,7 +6899,7 @@ void sub_0813BE68(struct LinkBattleRecords *linkRecords, u8 whichLinkTrainer, u8
     }
 }
 
-void sub_0813BF34(void)
+void UpdateTrainerFansAfterLinkBattle(void)
 {
     if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE) == 2)
     {

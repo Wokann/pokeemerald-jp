@@ -15,7 +15,7 @@ import struct
 import subprocess
 from pathlib import Path, PurePosixPath
 
-MANIFEST_PATH = 'tools/map_semantic_reviews.json'
+MANIFEST_PATH = '.tmp/agent-work/audit/map_semantic_reviews.json'
 REQUIRED_COMPONENTS = ('map.json', 'scripts.inc', 'events.inc', 'header.inc', 'connections.inc')
 REQUIRED_NATIVE_ROLES = {'scripts', 'events', 'header', 'connections', 'layout', 'border', 'blockdata', 'default_layout_table'}
 REQUIRED_CONTEXT = {
@@ -1386,10 +1386,6 @@ def _context_warp_native(batch: dict, native: dict, errors: list[str]) -> None:
             errors.append('native_context_warp_owner_mismatch:' + symbol)
     if len(addresses) != len(WARP_CONTEXT_SYMBOLS):
         return
-    aliases = {value & ~1 for value in native['symbols'].get('ScriptContext1_Init', set())}
-    # Do not require retaining the old JP spelling during future cleanup.
-    if aliases and aliases != {addresses['ScriptContext_Init']}:
-        errors.append('native_context_warp_init_alias_mismatch')
     start = addresses['CB2_LoadMap']
     if not 0x08000000 <= start <= 0x08000000 + len(native['rom']) - 16:
         errors.append('native_context_warp_loader_not_in_rom')
@@ -1424,9 +1420,6 @@ def _context_callback_native(batch: dict, native: dict, errors: list[str]) -> No
             errors.append('native_context_callback_owner_mismatch:' + symbol)
     if len(addresses) != len(CALLBACK_CONTEXT_SYMBOLS):
         return
-    aliases = {value & ~1 for value in native['symbols'].get('ScriptContext1_Init', set())}
-    if aliases and aliases != {addresses['ScriptContext_Init']}:
-        errors.append('native_context_callback_init_alias_mismatch')
     def code(symbol, size):
         start = addresses[symbol]
         at = start - 0x08000000

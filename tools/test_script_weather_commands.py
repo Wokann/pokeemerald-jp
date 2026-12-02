@@ -37,7 +37,7 @@ class ScriptWeatherCommandTests(unittest.TestCase):
         self.assertEqual(entries[0xA3], ("SCR_OP_RESETWEATHER", "ScrCmd_resetweather"))
         self.assertEqual(entries[0xA5], ("SCR_OP_DOWEATHER", "ScrCmd_doweather"))
 
-    def test_handlers_and_reset_alias_follow_the_actual_weather_behavior(self):
+    def test_handlers_and_real_definitions_follow_the_actual_weather_behavior(self):
         source = (ROOT / "src/scrcmd.c").read_text()
         for handler, callee in (
             ("ScrCmd_resetweather", "SetSavedWeatherFromCurrMapHeader"),
@@ -50,10 +50,11 @@ class ScriptWeatherCommandTests(unittest.TestCase):
                 )
                 self.assertIsNotNone(match)
                 self.assertEqual(match.group(1).split(), [callee + "();", "return", "FALSE;"])
-        self.assertIn(
-            "SetSavedWeatherFromCurrMapHeader = SetSav1WeatherFromCurrMapHeader;",
-            (ROOT / "ld_script_jp.txt").read_text(),
-        )
+        weather = (ROOT / "src/field_weather_effect.c").read_text()
+        self.assertRegex(weather, r"void SetSavedWeatherFromCurrMapHeader\(void\)\s*\{")
+        linker = (ROOT / "ld_script_jp.txt").read_text()
+        self.assertNotRegex(linker, r"(?m)^\s*SetSavedWeather\w*\s*=")
+
 
 
 if __name__ == "__main__":

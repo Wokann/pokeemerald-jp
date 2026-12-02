@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Address-aware shop/story review remains explicit and rejects false bounds."""
 import copy
 import json
@@ -90,9 +91,10 @@ class AddressedStoryProfileTests(unittest.TestCase):
         self.assertEqual(sum(p.kind == 'string' for p in profiles.values()), 78)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_complete_v4_city_and_shared_macro_forms_match_real_expansion(self):
         review = fixtures.review
-        manifest = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())
+        manifest = json.loads((ROOT / MANIFEST_PATH).read_text())
         batches = [b for b in manifest['batches'] if b['review_type'] == 'direct_map_v4' and 'SlateportCity' in b['maps']]
         self.assertEqual(len(batches), 1, 'the full city closure must be explicitly recorded')
         sources = [(ROOT / 'data/maps/SlateportCity/scripts.inc').read_text()]

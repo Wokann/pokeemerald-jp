@@ -10484,7 +10484,7 @@ __attribute__((naked)) void sub_080BF638(void)
     );
 }
 
-__attribute__((naked)) void CreateDexDisplayMonDataTask(void)
+__attribute__((naked)) u8 DisplayCaughtMonDexPage(u16 dexNum, u32 otId, u32 personality)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -10829,7 +10829,7 @@ __attribute__((naked)) void sub_080BF6F4(void)
         "	lsls r0, r0, #0x10\n\t"
         "	lsrs r0, r0, #0x10\n\t"
         "	movs r1, #0\n\t"
-        "	bl PlayCry1\n\t"
+        "	bl PlayCry_Normal\n\t"
         "	ldr r1, _080BF9DC\n\t"
         "	lsls r0, r7, #2\n\t"
         "	adds r0, r0, r7\n\t"

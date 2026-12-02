@@ -4187,7 +4187,7 @@ __attribute__((naked)) void FrontierSpeechToString(const u16 *words)
         "	movs r1, #3\n\t"
         "	movs r2, #2\n\t"
         "	movs r3, #0x14\n\t"
-        "	bl sub_0811F2A4\n\t"
+        "	bl CanPhraseFitInXRowsYCols\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08163824\n\t"
@@ -4828,7 +4828,7 @@ __attribute__((naked)) void DoSpecialTrainerBattle()
         "	bl PlayMapChosenOrBattleBGM\n\t"
         "	movs r0, #7\n\t"
         "_08163D38:\n\t"
-        "	bl sub_080B08F8\n\t"
+        "	bl GetSpecialBattleTransition\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	bl BattleTransition_StartOnField\n\t"
@@ -9349,7 +9349,7 @@ __attribute__((naked)) bool32 ValidateBattleTowerRecord(u8 recordId)
     );
 }
 
-__attribute__((naked)) void sub_08165F94(void)
+__attribute__((naked)) void TrySetLinkBattleTowerEnemyPartyLevel(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

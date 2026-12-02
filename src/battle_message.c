@@ -4798,7 +4798,7 @@ __attribute__((naked, section(".text.battle_message_tail"))) u32 BattleStringExp
         "	lsls r0, r0, #4\n\t"
         "	cmp r2, r0\n\t"
         "	bne _0814F124\n\t"
-        "	bl sub_080686F0\n\t"
+        "	bl GetUnionRoomTrainerClass\n\t"
         "	lsls r0, r0, #0x10\n\t"
         "	lsrs r0, r0, #0x10\n\t"
         "	b _0814F5BC\n\t"

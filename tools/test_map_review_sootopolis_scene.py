@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Complete city scenes keep measured warps, state comparisons and layout spans."""
 import copy
 import json
@@ -58,8 +59,9 @@ class SootopolisSceneTests(unittest.TestCase):
                                      rom[start - 0x08000000:stop - 0x08000000], label)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_both_complete_recorded_macro_closures_use_actual_native_expansion(self):
-        batches = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        batches = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         for name, count in [('MossdeepCity', 151), ('SootopolisCity', 395)]:
             selected = [b for b in batches if name in b['maps'] and b['review_type'] == 'direct_map_v4']
             self.assertEqual(len(selected), 1)
@@ -73,8 +75,9 @@ class SootopolisSceneTests(unittest.TestCase):
             native_forms.StoryProfileTests().check_native_forms(sorted(samples), version=4)
 
     @unittest.skipUnless((ROOT / 'pokeemerald_jp.elf').is_file(), 'requires native JP artifacts')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_runtime_layout_evidence_cannot_drop_any_resource_or_table_span(self):
-        batches = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        batches = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         selected = [b for b in batches if 'SootopolisCity' in b['maps'] and b['review_type'] == 'direct_map_v4']
         self.assertEqual(len(selected), 1)
         original = selected[0]

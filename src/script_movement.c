@@ -11,7 +11,7 @@
 // FreezeObjectEvent.  Rename these once that module is converted to C.
 bool8 ObjectEventIsHeldMovementActive(struct ObjectEvent *objectEvent);
 void UnfreezeEventObject(struct ObjectEvent *objectEvent);
-bool8 FreezeEventObject(struct ObjectEvent *objectEvent);
+bool8 FreezeObjectEvent(struct ObjectEvent *objectEvent);
 
 static void ScriptMovement_StartMoveObjects(u8 priority);
 static u8 GetMoveObjectsTaskId(void);
@@ -224,7 +224,7 @@ static void ScriptMovement_TakeStep(u8 taskId, u8 moveScrId, u8 objEventId, cons
     if (nextMoveActionId == MOVEMENT_ACTION_STEP_END)
     {
         SetMovementScriptFinished(taskId, moveScrId);
-        FreezeEventObject(&gObjectEvents[objEventId]);
+        FreezeObjectEvent(&gObjectEvents[objEventId]);
     }
     else
     {

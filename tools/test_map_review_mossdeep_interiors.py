@@ -289,7 +289,6 @@ class MossdeepNativeTests(unittest.TestCase):
         self.assertIn('native_context_callback_setter_mismatch',errors)
         data=self.native()|{'symbols':copy.deepcopy(self.symbols)}
         data['symbols']['ScriptContext_Init']={self.address('ScriptContext_Init')+4}
-        data['symbols'].pop('ScriptContext1_Init',None)
         errors=[]
         review._context_callback_native(batch,data,errors)
         self.assertIn('native_context_callback_missing_init_call',errors)

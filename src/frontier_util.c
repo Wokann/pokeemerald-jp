@@ -4772,7 +4772,7 @@ __attribute__((naked)) void sub_081A3AF0(void)
         "	b _081A3B2C\n\t"
         "	.align 2, 0\n\t"
         "_081A3B18: .4byte 0x000040CF\n\t"
-        "_081A3B1C: .4byte gUnknown_8C40000\n\t"
+        "_081A3B1C: .4byte 0x08C40000\n\t"
         "_081A3B20:\n\t"
         "	lsls r0, r4, #0x11\n\t"
         "	ldr r1, _081A3B34\n\t"
@@ -4784,7 +4784,7 @@ __attribute__((naked)) void sub_081A3AF0(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_081A3B34: .4byte gUnknown_8C50000\n\t"
+        "_081A3B34: .4byte 0x08C50000\n\t"
         ".syntax divided\n\t"
     );
 }

@@ -14,7 +14,7 @@
 
 #define SAVE_SLOT_LAYOUT __attribute__((section(".rodata.save_slot_layout"), aligned(4)))
 
-void save_serialize_map(void);
+void SaveMapView(void);
 
 u16 CalculateChecksum(void *, u16);
 bool8 ReadFlashSector(u8, struct SaveSector *);
@@ -938,7 +938,7 @@ void Task_LinkFullSave(u8 taskId)
         if (IsLinkTaskFinished())
         {
             if (!tInBattleTower)
-                save_serialize_map();
+                SaveMapView();
             tState = 3;
         }
         break;

@@ -339,7 +339,7 @@ u8 CheckValidityOfTradeMons(u8 *aliveMons, u8 playerPartyCount, u8 playerMonIdx,
 extern void sub_08198964(u8 a1, u8 a2, u8 a3, u8 a4, const u8 *text);
 extern u8 sub_081984B0(u8 windowId, u8 fontId, u8 left, u8 top, u8 cursorHeight, u8 numChoices, u8 initialCursorPos);
 extern void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 left, u8 top, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos);
-extern u8 *StringCopy10(u8 *dest, const u8 *src);
+extern u8 *StringCopy_Nickname(u8 *dest, const u8 *src);
 extern u8 *StringCopy(u8 *dest, const u8 *src);
 extern u8 *StringAppend(u8 *dest, const u8 *src);
 extern const u8 gMoveNames[][MOVE_NAME_LENGTH + 1];
@@ -1353,9 +1353,9 @@ static void DrawTradeMonNicknames(void)
     u8 str2[0xC];
 
     GetMonData(&gPlayerParty[sTradeMenu->cursorPosition], MON_DATA_NICKNAME, nickname);
-    StringCopy10(str1, nickname);
+    StringCopy_Nickname(str1, nickname);
     GetMonData(&gEnemyParty[sTradeMenu->partnerCursorPosition % PARTY_SIZE], MON_DATA_NICKNAME, nickname);
-    StringCopy10(str2, nickname);
+    StringCopy_Nickname(str2, nickname);
     StringCopy(nickname, str1);
     StringAppend(nickname, sText_TradeAnd);
     StringAppend(nickname, str2);
@@ -2231,7 +2231,7 @@ __attribute__((naked)) void sub_080790C8(u8 side)
         "	lsls r0, r0, #2\n\t"
         "	ldr r2, _0807928C\n\t"
         "	adds r0, r0, r2\n\t"
-        "	bl sub_080A66B4\n\t"
+        "	bl Trade_MoveSelectedMonToTarget\n\t"
         "	ldr r1, _0807929C\n\t"
         "	ldr r0, [sp, #0x58]\n\t"
         "	subs r2, r0, r7\n\t"
@@ -2505,7 +2505,7 @@ static u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
     }
 
     GetMonData3((struct Pokemon *)monAddr, MON_DATA_NICKNAME, nickname);
-    StringCopy10(str, nickname);
+    StringCopy_Nickname(str, nickname);
     gender = GetMonGender((struct Pokemon *)monAddr);
     level = (u8)GetMonData3((struct Pokemon *)monAddr, MON_DATA_LEVEL);
     tradeMenuPtr = &sTradeMenu;
@@ -2578,7 +2578,7 @@ static void PrintPartyNicknames(u8 whichParty)
     for (i = 0; i < sTradeMenu->partyCounts[whichParty]; i++)
     {
         GetMonData3(&party[i], MON_DATA_NICKNAME, temp);
-        StringCopy10(nickname, temp);
+        StringCopy_Nickname(nickname, temp);
         gender = GetMonGender(&party[i]);
         if (!sTradeMenu->isEgg[whichParty][i])
             AppendGenderSymbol(nickname, gender);
@@ -3837,17 +3837,17 @@ static void SetTradeSceneStrings(void)
         u8 mpId = GetMultiplayerId();
         StringCopy(gStringVar1, gLinkPlayers[mpId ^ 1].name);
         GetMonData3(&gEnemyParty[gSelectedTradeMonPositions[TRADE_PARTNER] % PARTY_SIZE], MON_DATA_NICKNAME, name);
-        StringCopy10(gStringVar3, name);
+        StringCopy_Nickname(gStringVar3, name);
         GetMonData3(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], MON_DATA_NICKNAME, name);
-        StringCopy10(gStringVar2, name);
+        StringCopy_Nickname(gStringVar2, name);
     }
     else
     {
         ingameTrade = &sIngameTrades[gSpecialVar_0x8004];
         StringCopy(gStringVar1, ingameTrade->otName);
-        StringCopy10(gStringVar3, ingameTrade->nickname);
+        StringCopy_Nickname(gStringVar3, ingameTrade->nickname);
         GetMonData3(&gPlayerParty[gSpecialVar_0x8005], MON_DATA_NICKNAME, name);
-        StringCopy10(gStringVar2, name);
+        StringCopy_Nickname(gStringVar2, name);
     }
 }
 
@@ -5044,7 +5044,7 @@ static void BufferInGameTradeMonName(void)
     u8 name[32];
     const struct InGameTrade *inGameTrade = &sIngameTrades[gSpecialVar_0x8004];
     GetMonData3(&gPlayerParty[gSpecialVar_0x8005], MON_DATA_NICKNAME, name);
-    StringCopy10(gStringVar1, name);
+    StringCopy_Nickname(gStringVar1, name);
     StringCopy(gStringVar2, gSpeciesNames[inGameTrade->species]);
 }
 

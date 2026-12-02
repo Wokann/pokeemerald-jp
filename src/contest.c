@@ -2280,7 +2280,7 @@ __attribute__((naked)) void sub_080D7CBC(void)
         "	cmp r0, #0\n\t"
         "	beq _080D7D78\n\t"
         "	adds r0, r2, #0\n\t"
-        "	bl sub_080DD94C\n\t"
+        "	bl IsContestantAllowedToCombo\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _080D7D78\n\t"
@@ -7269,7 +7269,7 @@ __attribute__((naked)) void sub_080DA330(void)
     );
 }
 
-__attribute__((naked)) void sub_080DA460(void)
+__attribute__((naked)) void SetLinkAIContestants(u8 contestType, u8 rank, bool32 isPostgame)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -7798,7 +7798,7 @@ __attribute__((naked)) void sub_080DA744(void)
     );
 }
 
-__attribute__((naked)) void sub_080DA800(void)
+__attribute__((naked)) void CalculateRound1Points(u8 contestCategory)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -12518,7 +12518,7 @@ __attribute__((naked)) void sub_080DC7E4(void)
         "	ands r0, r2\n\t"
         "	strb r0, [r1, #0x15]\n\t"
         "	adds r0, r6, #0\n\t"
-        "	bl sub_080DD94C\n\t"
+        "	bl IsContestantAllowedToCombo\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _080DCA46\n\t"
@@ -14635,7 +14635,7 @@ __attribute__((naked)) void sub_080DD890(void)
     );
 }
 
-__attribute__((naked)) void sub_080DD94C(void)
+__attribute__((naked)) bool8 IsContestantAllowedToCombo(u8 contestant)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

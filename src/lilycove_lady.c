@@ -2033,7 +2033,7 @@ __attribute__((naked)) void sub_0818E3F0(void)
         "	adds r0, r0, r1\n\t"
         "	ldr r1, [r0]\n\t"
         "	adds r0, r5, #0\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	pop {r4, r5}\n\t"
         "	pop {r0}\n\t"
         "	bx r0\n\t"

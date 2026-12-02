@@ -240,11 +240,11 @@ extern bool8 MovementAction_AcroWheelieInPlaceDown_Step0(struct ObjectEvent *, s
 extern bool8 MovementAction_AcroWheelieInPlaceUp_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroWheelieInPlaceLeft_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroWheelieInPlaceRight_Step0(struct ObjectEvent *, struct Sprite *);
-extern bool8 sub_08095A70_jp(struct ObjectEvent *, struct Sprite *);
+extern bool8 MovementAction_AcroPopWheelieMoveDown_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroPopWheelieMoveDown_Step1(struct ObjectEvent *, struct Sprite *);
-extern bool8 sub_08095AB0_jp(struct ObjectEvent *, struct Sprite *);
+extern bool8 MovementAction_AcroPopWheelieMoveUp_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroPopWheelieMoveUp_Step1(struct ObjectEvent *, struct Sprite *);
-extern bool8 sub_08095AF0_jp(struct ObjectEvent *, struct Sprite *);
+extern bool8 MovementAction_AcroPopWheelieMoveLeft_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroPopWheelieMoveLeft_Step1(struct ObjectEvent *, struct Sprite *);
 extern bool8 sub_08095B30(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_AcroPopWheelieMoveRight_Step1(struct ObjectEvent *, struct Sprite *);
@@ -1450,19 +1450,19 @@ MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieInPlaceRight,
 );
 
 MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveDown,
-    sub_08095A70_jp,
+    MovementAction_AcroPopWheelieMoveDown_Step0,
     MovementAction_AcroPopWheelieMoveDown_Step1,
     MovementAction_PauseSpriteAnim,
 );
 
 MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveUp,
-    sub_08095AB0_jp,
+    MovementAction_AcroPopWheelieMoveUp_Step0,
     MovementAction_AcroPopWheelieMoveUp_Step1,
     MovementAction_PauseSpriteAnim,
 );
 
 MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveLeft,
-    sub_08095AF0_jp,
+    MovementAction_AcroPopWheelieMoveLeft_Step0,
     MovementAction_AcroPopWheelieMoveLeft_Step1,
     MovementAction_PauseSpriteAnim,
 );

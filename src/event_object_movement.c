@@ -400,263 +400,29 @@ extern bool8 CopyablePlayerMovement_GoSpeed4(struct ObjectEvent *objectEvent, st
 // These JP lookup tables contain one sprite animation index for every direction,
 // including the four diagonal directions. Their exported names are retained for
 // the existing movement-action callers.
-#define EVENT_OBJECT_MOVEMENT_ACTION_TABLES __attribute__((section(".rodata.event_object_movement_action_tables"), aligned(1)))
+extern const u8 gJumpInPlaceMovementActions[9];
+extern const u8 gJumpInPlaceTurnAroundMovementActions[9];
+extern const u8 gJumpMovementActions[9];
+extern const u8 gJumpSpecialMovementActions[9];
+extern const u8 gPlayerRunMovementActions[9];
+extern const u8 gRideWaterCurrentMovementActions[9];
+extern const u8 gSlideMovementActions[9];
+extern const u8 gWalkFastMovementActions[9];
+extern const u8 gWalkFasterMovementActions[9];
+extern const u8 gWalkInPlaceFastMovementActions[9];
+extern const u8 gWalkInPlaceFasterMovementActions[9];
+extern const u8 gWalkInPlaceNormalMovementActions[9];
+extern const u8 gWalkInPlaceSlowMovementActions[9];
+extern const u8 gWalkNormalMovementActions[9];
+extern const u8 gWalkSlowMovementActions[9];
 
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gJumpInPlaceMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_FACE_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_FACE_SOUTH,
-    [DIR_NORTH] = ANIM_STD_FACE_NORTH,
-    [DIR_WEST] = ANIM_STD_FACE_WEST,
-    [DIR_EAST] = ANIM_STD_FACE_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_FACE_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_FACE_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_FACE_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_FACE_NORTH,
-};
 
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gJumpInPlaceTurnAroundMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_WEST,
-    [DIR_EAST] = ANIM_STD_GO_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gJumpMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_FAST_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_FAST_WEST,
-    [DIR_EAST] = ANIM_STD_GO_FAST_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_FAST_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_FAST_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gJumpSpecialMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_FASTER_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_FASTER_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_FASTER_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_FASTER_WEST,
-    [DIR_EAST] = ANIM_STD_GO_FASTER_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_FASTER_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_FASTER_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_FASTER_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_FASTER_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gPlayerRunMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_FASTEST_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_FASTEST_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_FASTEST_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_FASTEST_WEST,
-    [DIR_EAST] = ANIM_STD_GO_FASTEST_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_FASTEST_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_FASTEST_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_FASTEST_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_FASTEST_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gRideWaterCurrentMovementActions[] =
-{
-    [DIR_NONE] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
-    [DIR_SOUTH] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
-    [DIR_NORTH] = ANIM_GET_ON_OFF_POKEMON_NORTH,
-    [DIR_WEST] = ANIM_GET_ON_OFF_POKEMON_WEST,
-    [DIR_EAST] = ANIM_GET_ON_OFF_POKEMON_EAST,
-    [DIR_SOUTHWEST] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
-    [DIR_NORTHWEST] = ANIM_GET_ON_OFF_POKEMON_NORTH,
-    [DIR_NORTHEAST] = ANIM_GET_ON_OFF_POKEMON_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gSlideMovementActions[] =
-{
-    [DIR_NONE] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
-    [DIR_SOUTH] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
-    [DIR_NORTH] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
-    [DIR_WEST] = ANIM_BUNNY_HOP_BACK_WHEEL_WEST,
-    [DIR_EAST] = ANIM_BUNNY_HOP_BACK_WHEEL_EAST,
-    [DIR_SOUTHWEST] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
-    [DIR_NORTHWEST] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
-    [DIR_NORTHEAST] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkFastMovementActions[] =
-{
-    [DIR_NONE] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
-    [DIR_SOUTH] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
-    [DIR_NORTH] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
-    [DIR_WEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_WEST,
-    [DIR_EAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_EAST,
-    [DIR_SOUTHWEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
-    [DIR_NORTHWEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
-    [DIR_NORTHEAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkFasterMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
-    [DIR_SOUTH] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
-    [DIR_NORTH] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
-    [DIR_WEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_WEST,
-    [DIR_EAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_EAST,
-    [DIR_SOUTHWEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
-    [DIR_NORTHEAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkInPlaceFastMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
-    [DIR_SOUTH] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
-    [DIR_NORTH] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
-    [DIR_WEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_WEST,
-    [DIR_EAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_EAST,
-    [DIR_SOUTHWEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
-    [DIR_NORTHEAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkInPlaceFasterMovementActions[] =
-{
-    [DIR_NONE] = ANIM_MOVING_WHEELIE_SOUTH,
-    [DIR_SOUTH] = ANIM_MOVING_WHEELIE_SOUTH,
-    [DIR_NORTH] = ANIM_MOVING_WHEELIE_NORTH,
-    [DIR_WEST] = ANIM_MOVING_WHEELIE_WEST,
-    [DIR_EAST] = ANIM_MOVING_WHEELIE_EAST,
-    [DIR_SOUTHWEST] = ANIM_MOVING_WHEELIE_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_MOVING_WHEELIE_SOUTH,
-    [DIR_NORTHWEST] = ANIM_MOVING_WHEELIE_NORTH,
-    [DIR_NORTHEAST] = ANIM_MOVING_WHEELIE_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkInPlaceNormalMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_FACE_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_FACE_SOUTH,
-    [DIR_NORTH] = ANIM_STD_FACE_NORTH,
-    [DIR_WEST] = ANIM_STD_FACE_WEST,
-    [DIR_EAST] = ANIM_STD_FACE_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_FACE_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_FACE_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_FACE_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_FACE_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkInPlaceSlowMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_WEST,
-    [DIR_EAST] = ANIM_STD_GO_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkNormalMovementActions[] =
-{
-    [DIR_NONE] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_SOUTH] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_NORTH] = ANIM_STD_GO_FAST_NORTH,
-    [DIR_WEST] = ANIM_STD_GO_FAST_WEST,
-    [DIR_EAST] = ANIM_STD_GO_FAST_EAST,
-    [DIR_SOUTHWEST] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_STD_GO_FAST_SOUTH,
-    [DIR_NORTHWEST] = ANIM_STD_GO_FAST_NORTH,
-    [DIR_NORTHEAST] = ANIM_STD_GO_FAST_NORTH,
-};
-
-EVENT_OBJECT_MOVEMENT_ACTION_TABLES const u8 gWalkSlowMovementActions[] =
-{
-    [DIR_NONE] = ANIM_RUN_SOUTH,
-    [DIR_SOUTH] = ANIM_RUN_SOUTH,
-    [DIR_NORTH] = ANIM_RUN_NORTH,
-    [DIR_WEST] = ANIM_RUN_WEST,
-    [DIR_EAST] = ANIM_RUN_EAST,
-    [DIR_SOUTHWEST] = ANIM_RUN_SOUTH,
-    [DIR_SOUTHEAST] = ANIM_RUN_SOUTH,
-    [DIR_NORTHWEST] = ANIM_RUN_NORTH,
-    [DIR_NORTHEAST] = ANIM_RUN_NORTH,
-};
-
-#undef EVENT_OBJECT_MOVEMENT_ACTION_TABLES
-
-#define EVENT_OBJECT_MOVEMENT_DIRECTION_DATA __attribute__((section(".rodata.event_object_movement_direction_data"), aligned(1)))
 
 // Keep this packed: the JP ROM places a 9-byte lookup directly before two
 // unaligned function-pointer tables. The one source label below is used with
 // field offsets by the retained naked functions, rather than linker aliases.
-struct EventObjectMovementDirectionData
-{
-    u8 trainerFacingDirectionMovementTypes[9];
-    bool8 (*directionBlockedMetatileFuncs[4])(u8);
-    bool8 (*oppositeDirectionBlockedMetatileFuncs[4])(u8);
-    struct Coords16 directionToVectors[9];
-} __attribute__((packed));
 
-// The JP collision implementation uses these names in the opposite order from
-// the current US source, so retain the actual JP pointer sequences.
-EVENT_OBJECT_MOVEMENT_DIRECTION_DATA static const struct EventObjectMovementDirectionData sEventObjectMovementDirectionData =
-{
-    .trainerFacingDirectionMovementTypes =
-    {
-        [DIR_NONE] = MOVEMENT_TYPE_FACE_DOWN,
-        [DIR_SOUTH] = MOVEMENT_TYPE_FACE_DOWN,
-        [DIR_NORTH] = MOVEMENT_TYPE_FACE_UP,
-        [DIR_WEST] = MOVEMENT_TYPE_FACE_LEFT,
-        [DIR_EAST] = MOVEMENT_TYPE_FACE_RIGHT,
-        [DIR_SOUTHWEST] = MOVEMENT_TYPE_FACE_DOWN,
-        [DIR_SOUTHEAST] = MOVEMENT_TYPE_FACE_DOWN,
-        [DIR_NORTHWEST] = MOVEMENT_TYPE_FACE_UP,
-        [DIR_NORTHEAST] = MOVEMENT_TYPE_FACE_UP,
-    },
-    .directionBlockedMetatileFuncs =
-    {
-        MetatileBehavior_IsSouthBlocked,
-        MetatileBehavior_IsNorthBlocked,
-        MetatileBehavior_IsWestBlocked,
-        MetatileBehavior_IsEastBlocked,
-    },
-    .oppositeDirectionBlockedMetatileFuncs =
-    {
-        MetatileBehavior_IsNorthBlocked,
-        MetatileBehavior_IsSouthBlocked,
-        MetatileBehavior_IsEastBlocked,
-        MetatileBehavior_IsWestBlocked,
-    },
-    .directionToVectors =
-    {
-        [DIR_NONE] = {  0,  0 },
-        [DIR_SOUTH] = {  0,  1 },
-        [DIR_NORTH] = {  0, -1 },
-        [DIR_WEST] = { -1,  0 },
-        [DIR_EAST] = {  1,  0 },
-        [DIR_SOUTHWEST] = { -1,  1 },
-        [DIR_SOUTHEAST] = {  1,  1 },
-        [DIR_NORTHWEST] = { -1, -1 },
-        [DIR_NORTHEAST] = {  1, -1 },
-    },
-};
 
-#undef EVENT_OBJECT_MOVEMENT_DIRECTION_DATA
 
 // These five-direction movement-action tables are distinct from the preceding
 // JP nine-direction sprite-animation lookup tables. Keep their names local
@@ -751,6 +517,12 @@ EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA static const u8 sDirectionCompo
 
 extern u8 gUnknown_2037254; // sCurrentReflectionType
 extern u16 gUnknown_2037256; // sCurrentSpecialObjectPaletteTag
+extern const u8 sTrainerFacingDirectionMovementTypes[9];
+extern bool8 (*const sDirectionBlockedMetatileFuncs[4])(u8);
+extern bool8 (*const sOppositeDirectionBlockedMetatileFuncs[4])(u8);
+extern const s16 sStepTimes[5];
+extern const s8 sFigure8XOffsets[FIGURE_8_LENGTH];
+extern const s8 sFigure8YOffsets[FIGURE_8_LENGTH];
 extern const struct Coords16 sDirectionToVectors[];
 static u8 GetCollisionInDirection(struct ObjectEvent *, u8);
 extern u32 state_to_direction(u8, u8, u8);
@@ -1201,14 +973,14 @@ struct EventObjectLockedAnimState
     u8 reserved[3];
 };
 extern struct EventObjectLockedAnimState *gUnknown_2037258;
-void EventObjectClearHeldMovement(struct ObjectEvent *objectEvent);
+void ObjectEventClearHeldMovement(struct ObjectEvent *objectEvent);
 void UpdateEventObjectSpriteAnimPause(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 void TryEnableEventObjectAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 void UpdateEventObjSpriteVisibility(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 bool8 IsZCoordMismatchAt(u8 elevation, s16 x, s16 y);
 void InitObjectPriorityByZCoord(struct Sprite *sprite, u8 elevation);
-bool8 FreezeEventObject(struct ObjectEvent *objectEvent);
-void FreezeEventObjectsExceptOne(u8 objectEventId);
+bool8 FreezeObjectEvent(struct ObjectEvent *objectEvent);
+void FreezeObjectEventsExceptOne(u8 objectEventId);
 void UnfreezeEventObject(struct ObjectEvent *objectEvent);
 u8 MovementAction_StoreAndLockAnim_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementAction_FreeAndUnlockAnim_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -1242,7 +1014,7 @@ void RemoveEventObjectInternal(struct ObjectEvent *objectEvent);
 void get_berry_tree_graphics(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId);
 void npc_by_local_id_and_map_set_field_1_bit_x20(u8 localId, u8 mapNum, u8 mapGroup, bool8 invisible);
-void sub_0808E19C(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
+void SetObjectEventSpritePosByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
 void LoadEventObjectPalette(u16 paletteTag);
 u8 FindEventObjectPaletteIndexByTag(u16 tag);
 bool8 GetAvailableEventObjectId(u16 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId);
@@ -1262,12 +1034,12 @@ void SpriteCB_VirtualObject(struct Sprite *sprite);
 void LoadObjectEventPaletteSet(u16 *paletteTags);
 u8 sub_0808E264(const struct SpritePalette *spritePalette);
 void MoveEventObjectToMapCoords(struct ObjectEvent *objectEvent, s16 x, s16 y);
-void TryMoveEventObjectToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
+void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
 void UpdateEventObjectCoordsForCameraUpdate(void);
 struct Sprite *FindCameraObject(void);
 u8 CopySprite(struct Sprite *sprite, s16 x, s16 y, u8 subpriority);
 u8 CreateCopySpriteAt(struct Sprite *sprite, s16 x, s16 y, u8 subpriority);
-const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId);
+const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId);
 u16 GetEventObjectFlagIdByEventObjectId(u8 objectEventId);
 u8 sub_0808E9F0(u8 localId, u8 mapNum, u8 mapGroup);
 u8 sub_0808EA44(u8 localId, u8 mapNum, u8 mapGroup);
@@ -1384,7 +1156,6 @@ enum
 };
 
 #define EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA __attribute__((section(".rodata.event_object_movement_ground_effect_data"), aligned(1)))
-#define EVENT_OBJECT_MOVEMENT_JUMP_DATA __attribute__((section(".rodata.event_object_movement_jump_data"), aligned(1)))
 typedef bool8 (*GroundEffectMetatileFunc)(u8);
 typedef void (*GroundEffectFunc)(struct ObjectEvent *, struct Sprite *);
 typedef void (*GroundEffectTrackFunc)(struct ObjectEvent *, struct Sprite *, u8);
@@ -1556,93 +1327,19 @@ EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc *const sNpcSte
     sStep8Funcs,
 };
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const s16 sStepTimes[] =
-{
-    16, 8, 6, 4, 2,
-};
+
 
 // JP jump data begins two bytes past a 4-byte boundary. Packed storage
 // retains the pointer table at +0x32 without adding padding before the curves.
 // Keep the original physical split around the Figure-8 data.
-struct EventObjectMovementJumpData
-{
-    s8 jumpYHigh[16];
-    s8 jumpYLow[16];
-    s8 jumpYNormal[16];
-    u8 jumpYTablePadding[2];
-    const s8 *jumpYTable[3];
-    s16 jumpDistanceToTime[3];
-    u8 jumpDistanceToShift[4];
-    s16 jumpSpecialDistanceToTime[3];
-    u8 jumpSpecialDistanceToShift[4];
-    char sourceFile[10];
-    u8 sourceFilePadding[2];
-    char assertExpression[2];
-    u8 assertPadding[2];
-} __attribute__((packed));
 
-EVENT_OBJECT_MOVEMENT_JUMP_DATA static const struct EventObjectMovementJumpData sEventObjectMovementJumpData =
-{
-    .jumpYHigh =
-    {
-         -4,  -6,  -8, -10, -11, -12, -12, -12,
-        -11, -10,  -9,  -8,  -6,  -4,   0,   0,
-    },
-    .jumpYLow =
-    {
-         0,  -2,  -3,  -4,  -5,  -6,  -6,  -6,
-        -5,  -5,  -4,  -3,  -2,   0,   0,   0,
-    },
-    .jumpYNormal =
-    {
-        -2,  -4,  -6,  -8,  -9, -10, -10, -10,
-        -9,  -8,  -6,  -5,  -3,  -2,   0,   0,
-    },
-    .jumpYTable =
-    {
-        sEventObjectMovementJumpData.jumpYHigh,
-        sEventObjectMovementJumpData.jumpYLow,
-        sEventObjectMovementJumpData.jumpYNormal,
-    },
-    .jumpDistanceToTime = {16, 16, 32},
-    .jumpDistanceToShift = {0, 0, 1, 0},
-    .jumpSpecialDistanceToTime = {32, 32, 64},
-    .jumpSpecialDistanceToShift = {1, 1, 2, 0},
-    .sourceFile = "evobjmv.c",
-    .assertExpression = "0",
-};
-#undef EVENT_OBJECT_MOVEMENT_JUMP_DATA
 #undef EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA
 
-#define EVENT_OBJECT_MOVEMENT_FIGURE8_DATA __attribute__((section(".rodata.event_object_movement_figure8_data"), aligned(1)))
 
-static const s8 sFigure8XOffsets[FIGURE_8_LENGTH] EVENT_OBJECT_MOVEMENT_FIGURE8_DATA =
-{
-    1, 2, 2, 2, 2, 2, 2, 2,
-    2, 2, 2, 1, 2, 2, 1, 2,
-    2, 1, 2, 2, 1, 2, 1, 1,
-    2, 1, 1, 2, 1, 1, 2, 1,
-    1, 2, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 1,
-    0, 1, 1, 1, 0, 1, 1, 0,
-    1, 0, 1, 0, 1, 0, 0, 0,
-    0, 1, 0, 0, 0, 0, 0, 0,
-};
 
-static const s8 sFigure8YOffsets[FIGURE_8_LENGTH] EVENT_OBJECT_MOVEMENT_FIGURE8_DATA =
-{
-     0,  0,  1,  0,  0,  1,  0,  0,
-     1,  0,  1,  1,  0,  1,  1,  0,
-     1,  1,  0,  1,  1,  0,  1,  1,
-     0,  0,  1,  0,  0,  1,  0,  0,
-     1,  0,  0,  0,  0,  0,  0,  0,
-     0,  0,  0,  0,  0,  0,  0,  0,
-     0,  0, -1,  0,  0, -1,  0,  0,
-    -1,  0, -1, -1,  0, -1, -1,  0,
-    -1, -1, -1, -1, -1, -1, -1, -2,
-};
 
-#undef EVENT_OBJECT_MOVEMENT_FIGURE8_DATA
+
+
 
 extern bool8 MovementAction_AcroWheelieMoveDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 extern bool8 MovementAction_AcroWheelieMoveLeft_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -1680,7 +1377,7 @@ extern void CreateLevitateMovementTask(struct ObjectEvent *objectEvent);
 extern void DestroyExtraMovementTask(u8 taskId);
 extern void StartSpriteAnimInDirection(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 animNum);
 extern void SetAndStartSpriteAnim(struct Sprite *sprite, u8 animNum, u8 a);
-extern void EventObjectClearHeldMovement(struct ObjectEvent *objectEvent);
+extern void ObjectEventClearHeldMovement(struct ObjectEvent *objectEvent);
 extern bool8 ObjectEventSetHeldMovement(struct ObjectEvent *objectEvent, u8 specialAnimId);
 extern void ObjectEventClearHeldMovementIfActive(struct ObjectEvent *objectEvent);
 extern void ObjectEventSetSingleMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 movementActionId);
@@ -1772,7 +1469,7 @@ extern u8 sub_08092F08(u8 direction);
 extern u8 sub_08092EDC(u8 direction);
 extern u8 sub_08092F60(u8 direction);
 extern void sub_08093EC4(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 animNum, u16 delay);
-extern void sub_080B3CD0(struct ObjectEvent *objectEvent);
+extern void SetBuriedTrainerMovement(struct ObjectEvent *objectEvent);
 extern bool8 MovementAction_AcroPopWheelieMoveDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 extern bool8 MovementAction_AcroPopWheelieMoveUp_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 extern bool8 MovementAction_AcroPopWheelieMoveLeft_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -1799,7 +1496,7 @@ void ClearAllEventObjects(void)
 
 void ResetEventObjects(void)
 {
-    ClearLinkPlayerEventObjects();
+    ClearLinkPlayerObjectEvents();
     ClearAllEventObjects();
     ClearPlayerAvatarInfo();
     CreateReflectionEffectSprites();
@@ -1922,7 +1619,7 @@ u8 InitEventObjectStateFromTemplate(const struct ObjectEventTemplate *template, 
     objectEvent->mapNum = mapNum;
     objectEvent->trainerRange_berryTreeId = template->trainerRange_berryTreeId;
     objectEvent->previousMovementDirection = gInitialMovementTypeFacingDirections[template->movementType];
-    SetEventObjectDirection(objectEvent, objectEvent->previousMovementDirection);
+    SetObjectEventDirection(objectEvent, objectEvent->previousMovementDirection);
     SetEventObjectDynamicGraphicsId(objectEvent);
     if (sMovementTypeHasRange[objectEvent->movementType])
     {
@@ -2189,7 +1886,7 @@ u8 AddPseudoEventObject(u16 graphicsId, void (*callback)(struct Sprite *), s16 x
     return spriteId;
 }
 
-u8 sprite_new(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, u8 direction)
+u8 CreateVirtualObject(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevation, u8 direction)
 {
     u8 spriteId;
     struct Sprite *sprite;
@@ -2398,7 +2095,7 @@ void sub_0808DCFC(struct ObjectEvent *objectEvent)
     objectEvent->inShallowFlowingWater = FALSE;
     objectEvent->inSandPile = FALSE;
     objectEvent->inHotSprings = FALSE;
-    EventObjectClearHeldMovement(objectEvent);
+    ObjectEventClearHeldMovement(objectEvent);
 }
 
 void SetPlayerAvatarEventObjectIdAndObjectId(u8 objectEventId, u8 spriteId)
@@ -2456,9 +2153,9 @@ void EventObjectSetGraphicsIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup,
         ObjectEventSetGraphicsId(&gObjectEvents[objectEventId], graphicsId);
 }
 
-void EventObjectTurn(struct ObjectEvent *objectEvent, u8 direction)
+void ObjectEventTurn(struct ObjectEvent *objectEvent, u8 direction)
 {
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     if (!objectEvent->inanimate)
     {
         StartSpriteAnim(&gSprites[objectEvent->spriteId], GetJumpInPlaceMovementAction(objectEvent->facingDirection));
@@ -2466,17 +2163,17 @@ void EventObjectTurn(struct ObjectEvent *objectEvent, u8 direction)
     }
 }
 
-void EventObjectTurnByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 direction)
+void ObjectEventTurnByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 direction)
 {
     u8 objectEventId;
 
     if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
-        EventObjectTurn(&gObjectEvents[objectEventId], direction);
+        ObjectEventTurn(&gObjectEvents[objectEventId], direction);
 }
 
 void PlayerObjectTurn(struct PlayerAvatar *playerAvatar, u8 direction)
 {
-    EventObjectTurn(&gObjectEvents[playerAvatar->objectEventId], direction);
+    ObjectEventTurn(&gObjectEvents[playerAvatar->objectEventId], direction);
 }
 
 void get_berry_tree_graphics(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -2588,7 +2285,7 @@ void ResetObjectSubpriority(u8 localId, u8 mapNum, u8 mapGroup)
     }
 }
 
-void sub_0808E19C(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
+void SetObjectEventSpritePosByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
 {
     u8 objectEventId;
     struct Sprite *sprite;
@@ -2740,7 +2437,7 @@ void MoveEventObjectToMapCoords(struct ObjectEvent *objectEvent, s16 x, s16 y)
         CameraObjectReset();
 }
 
-void TryMoveEventObjectToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
+void TryMoveObjectEventToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y)
 {
     u8 objectEventId;
     if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
@@ -2751,7 +2448,7 @@ void TryMoveEventObjectToMapCoords(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s1
     }
 }
 
-void ShiftStillEventObjectCoords(struct ObjectEvent *objectEvent)
+void ShiftStillObjectEventCoords(struct ObjectEvent *objectEvent)
 {
     ShiftEventObjectCoords(objectEvent, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
 }
@@ -2942,7 +2639,7 @@ u8 CreateCopySpriteAt(struct Sprite *sprite, s16 x, s16 y, u8 subpriority)
 }
 
 
-void SetEventObjectDirection(struct ObjectEvent *objectEvent, u8 direction)
+void SetObjectEventDirection(struct ObjectEvent *objectEvent, u8 direction)
 {
     s8 d2;
     objectEvent->previousMovementDirection = objectEvent->facingDirection;
@@ -2959,7 +2656,7 @@ const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNum, u8 m
     return GetEventObjectTemplateByLocalIdAndMap(localId, mapNum, mapGroup)->script;
 }
 
-const u8 *GetEventObjectScriptPointerByEventObjectId(u8 objectEventId)
+const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId)
 {
     return GetObjectEventScriptPointerByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
 }
@@ -3142,7 +2839,7 @@ u16 GetObjectPaletteTag(u8 palSlot)
 
 void MovementType_None(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_None_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_None_callback);
 }
 
 
@@ -3153,7 +2850,7 @@ u8 MovementType_None_callback(struct ObjectEvent *objectEvent, struct Sprite *sp
 
 void MovementType_WanderAround(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_CopyPlayerInGrass_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_CopyPlayerInGrass_callback);
 }
 
 u8 MovementType_CopyPlayerInGrass_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3203,7 +2900,7 @@ bool8 MovementType_WanderAround_Step4(struct ObjectEvent *objectEvent, struct Sp
 
     memcpy(directions, gStandardDirections, sizeof directions);
     chosenDirection = directions[Random() & 3];
-    SetEventObjectDirection(objectEvent, chosenDirection);
+    SetObjectEventDirection(objectEvent, chosenDirection);
     sprite->sTypeFuncId = 5;
     if (GetCollisionInDirection(objectEvent, chosenDirection))
         sprite->sTypeFuncId = 1;
@@ -3447,7 +3144,7 @@ u8 TryGetTrainerEncounterDirection(struct ObjectEvent *objectEvent, u8 movementT
 
 void MovementType_LookAround(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_CopyPlayer_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_CopyPlayer_callback);
 }
 
 u8 MovementType_CopyPlayer_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3499,14 +3196,14 @@ bool8 MovementType_LookAround_Step4(struct ObjectEvent *objectEvent, struct Spri
     if (direction == DIR_NONE)
         direction = directions[Random() & 3];
 
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_WanderUpAndDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDirection_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDirection_callback);
 }
 
 u8 MovementType_FaceDirection_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3556,7 +3253,7 @@ bool8 MovementType_WanderUpAndDown_Step4(struct ObjectEvent *objectEvent, struct
     u8 directions[2];
     memcpy(directions, gUpAndDownDirections, sizeof directions);
     direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 5;
     if (GetCollisionInDirection(objectEvent, direction))
         sprite->sTypeFuncId = 1;
@@ -3585,7 +3282,7 @@ bool8 MovementType_WanderUpAndDown_Step6(struct ObjectEvent *objectEvent, struct
 
 void MovementType_WanderLeftAndRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownAndLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownAndLeft_callback);
 }
 
 u8 MovementType_FaceDownAndLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3635,7 +3332,7 @@ bool8 MovementType_WanderLeftAndRight_Step4(struct ObjectEvent *objectEvent, str
     u8 directions[2];
     memcpy(directions, gLeftAndRightDirections, sizeof directions);
     direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 5;
     if (GetCollisionInDirection(objectEvent, direction))
         sprite->sTypeFuncId = 1;
@@ -3663,7 +3360,7 @@ bool8 MovementType_WanderLeftAndRight_Step6(struct ObjectEvent *objectEvent, str
 
 void MovementType_FaceDirection(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownAndRight_callback);
 }
 
 u8 MovementType_FaceDownAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3707,7 +3404,7 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
         get_berry_tree_graphics(objectEvent, sprite);
         sprite->data[7] |= 1;
     }
-    UpdateEventObjectCurrentMovement(objectEvent, sprite, MovementType_FaceDownAndUp_callback);
+    UpdateObjectEventCurrentMovement(objectEvent, sprite, MovementType_FaceDownAndUp_callback);
 }
 
 u8 MovementType_FaceDownAndUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3808,7 +3505,7 @@ bool8 MovementType_BerryTreeGrowth_Step4(struct ObjectEvent *objectEvent, struct
 
 void MovementType_FaceDownAndUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownRightAndLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownRightAndLeft_callback);
 }
 
 u8 MovementType_FaceDownRightAndLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3859,14 +3556,14 @@ bool8 MovementType_FaceDownAndUp_Step4(struct ObjectEvent *objectEvent, struct S
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_SOUTH);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceLeftAndRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownUpAndLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownUpAndLeft_callback);
 }
 
 u8 MovementType_FaceDownUpAndLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3918,14 +3615,14 @@ bool8 MovementType_FaceLeftAndRight_Step4(struct ObjectEvent *objectEvent, struc
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_EAST_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceUpAndLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownUpAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceDownUpAndRight_callback);
 }
 
 u8 MovementType_FaceDownUpAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -3976,14 +3673,14 @@ bool8 MovementType_FaceUpAndLeft_Step4(struct ObjectEvent *objectEvent, struct S
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceUpAndRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceLeftAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceLeftAndRight_callback);
 }
 
 u8 MovementType_FaceLeftAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4034,14 +3731,14 @@ bool8 MovementType_FaceUpAndRight_Step4(struct ObjectEvent *objectEvent, struct 
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_EAST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceDownAndLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpAndLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpAndLeft_callback);
 }
 
 u8 MovementType_FaceUpAndLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4093,14 +3790,14 @@ bool8 MovementType_FaceDownAndLeft_Step4(struct ObjectEvent *objectEvent, struct
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_SOUTH_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceDownAndRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpAndRight_callback);
 }
 
 u8 MovementType_FaceUpAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4151,14 +3848,14 @@ bool8 MovementType_FaceDownAndRight_Step4(struct ObjectEvent *objectEvent, struc
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_SOUTH_EAST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 1];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceDownUpAndLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpRightAndLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpRightAndLeft_callback);
 }
 
 u8 MovementType_FaceUpRightAndLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4210,14 +3907,14 @@ bool8 MovementType_FaceDownUpAndLeft_Step4(struct ObjectEvent *objectEvent, stru
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_SOUTH_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 3];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceDownUpAndRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Hidden_Callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Hidden_Callback);
 }
 
 u8 MovementType_Hidden_Callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4268,14 +3965,14 @@ bool8 MovementType_FaceDownUpAndRight_Step4(struct ObjectEvent *objectEvent, str
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_SOUTH_EAST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 3];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceUpRightAndLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpLeftAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_FaceUpLeftAndRight_callback);
 }
 
 u8 MovementType_FaceUpLeftAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4326,14 +4023,14 @@ bool8 MovementType_FaceUpLeftAndRight_Step4(struct ObjectEvent *objectEvent, str
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_NORTH_EAST_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 3];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_FaceDownRightAndLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_JogInPlace_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_JogInPlace_callback);
 }
 
 u8 MovementType_JogInPlace_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4385,14 +4082,14 @@ bool8 MovementType_FaceDownLeftAndRight_Step4(struct ObjectEvent *objectEvent, s
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_SOUTH_EAST_WEST);
     if (direction == DIR_NONE)
         direction = directions[Random() & 3];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
 
 void MovementType_RotateCounterclockwise(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_LookAround_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_LookAround_callback);
 }
 
 u8 MovementType_LookAround_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4433,14 +4130,14 @@ bool8 MovementType_RotateCounterclockwise_Step3(struct ObjectEvent *objectEvent,
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_ANY);
     if (direction == DIR_NONE)
         direction = directions[objectEvent->facingDirection];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 0;
     return TRUE;
 }
 
 void MovementType_RotateClockwise(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RotateClockwise_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RotateClockwise_callback);
 }
 
 u8 MovementType_RotateClockwise_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4481,14 +4178,14 @@ bool8 MovementType_RotateClockwise_Step3(struct ObjectEvent *objectEvent, struct
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_ANY);
     if (direction == DIR_NONE)
         direction = directions[objectEvent->facingDirection];
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 0;
     return TRUE;
 }
 
 void MovementType_WalkBackAndForth(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RotateCounterclockwise_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RotateCounterclockwise_callback);
 }
 
 
@@ -4511,7 +4208,7 @@ bool8 MovementType_WalkBackAndForth_Step1(struct ObjectEvent *objectEvent, struc
     direction = gInitialMovementTypeFacingDirections[objectEvent->movementType];
     if (objectEvent->directionSequenceIndex)
         direction = GetOppositeDirection(direction);
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 2;
     return TRUE;
 }
@@ -4524,14 +4221,14 @@ bool8 MovementType_WalkBackAndForth_Step2(struct ObjectEvent *objectEvent, struc
     if (objectEvent->directionSequenceIndex && objectEvent->initialCoords.x == objectEvent->currentCoords.x && objectEvent->initialCoords.y == objectEvent->currentCoords.y)
     {
         objectEvent->directionSequenceIndex = 0;
-        SetEventObjectDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
+        SetObjectEventDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
     }
     collision = GetCollisionInDirection(objectEvent, objectEvent->movementDirection);
     movementActionId = sub_08092CF8(objectEvent->movementDirection);
     if (collision == COLLISION_OUTSIDE_RANGE)
     {
         objectEvent->directionSequenceIndex++;
-        SetEventObjectDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
+        SetObjectEventDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
         movementActionId = sub_08092CF8(objectEvent->movementDirection);
         collision = GetCollisionInDirection(objectEvent, objectEvent->movementDirection);
     }
@@ -4569,13 +4266,13 @@ bool8 MoveNextDirectionInSequence(struct ObjectEvent *objectEvent, struct Sprite
     if (objectEvent->directionSequenceIndex == 3 && objectEvent->initialCoords.x == objectEvent->currentCoords.x && objectEvent->initialCoords.y == objectEvent->currentCoords.y)
         objectEvent->directionSequenceIndex = 0;
 
-    SetEventObjectDirection(objectEvent, route[objectEvent->directionSequenceIndex]);
+    SetObjectEventDirection(objectEvent, route[objectEvent->directionSequenceIndex]);
     movementActionId = sub_08092CF8(objectEvent->movementDirection);
     collision = GetCollisionInDirection(objectEvent, objectEvent->movementDirection);
     if (collision == COLLISION_OUTSIDE_RANGE)
     {
         objectEvent->directionSequenceIndex++;
-        SetEventObjectDirection(objectEvent, route[objectEvent->directionSequenceIndex]);
+        SetObjectEventDirection(objectEvent, route[objectEvent->directionSequenceIndex]);
         movementActionId = sub_08092CF8(objectEvent->movementDirection);
         collision = GetCollisionInDirection(objectEvent, objectEvent->movementDirection);
     }
@@ -4601,7 +4298,7 @@ bool8 MovementType_WalkSequence_Step2(struct ObjectEvent *objectEvent, struct Sp
 
 void MovementType_WalkSequenceUpRightLeftDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, EventObjectCB2_BerryTree);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, EventObjectCB2_BerryTree);
 }
 
 u8 EventObjectCB2_BerryTree(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4621,7 +4318,7 @@ u8 MovementType_WalkSequenceUpRightLeftDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightLeftDownUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RunInPlace_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_RunInPlace_callback);
 }
 
 u8 MovementType_RunInPlace_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4641,7 +4338,7 @@ u8 MovementType_WalkSequenceRightLeftDownUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownUpRightLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkBackAndForth_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkBackAndForth_callback);
 }
 
 u8 MovementType_WalkBackAndForth_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4662,7 +4359,7 @@ u8 MovementType_WalkSequenceDownUpRightLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftDownUpRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkInPlace_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkInPlace_callback);
 }
 
 u8 MovementType_WalkInPlace_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4682,7 +4379,7 @@ u8 MovementType_WalkSequenceLeftDownUpRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceUpLeftRightDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownLeftRightUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownLeftRightUp_callback);
 }
 
 u8 MovementType_WalkSequenceDownLeftRightUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4702,7 +4399,7 @@ u8 MovementType_WalkSequenceUpLeftRightDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftRightDownUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownLeftUpRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownLeftUpRight_callback);
 }
 
 u8 MovementType_WalkSequenceDownLeftUpRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4722,7 +4419,7 @@ u8 MovementType_WalkSequenceLeftRightDownUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownUpLeftRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownRightLeftUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownRightLeftUp_callback);
 }
 
 u8 MovementType_WalkSequenceDownRightLeftUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4742,7 +4439,7 @@ u8 MovementType_WalkSequenceDownUpLeftRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightDownUpLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownRightUpLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownRightUpLeft_callback);
 }
 
 u8 MovementType_WalkSequenceDownRightUpLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4763,7 +4460,7 @@ u8 MovementType_WalkSequenceRightDownUpLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftUpDownRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownUpLeftRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceDownUpLeftRight_callback);
 }
 
 u8 MovementType_WalkSequenceDownUpLeftRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4783,7 +4480,7 @@ u8 MovementType_WalkSequenceLeftUpDownRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceUpDownRightLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftDownRightUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftDownRightUp_callback);
 }
 
 u8 MovementType_WalkSequenceLeftDownRightUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4803,7 +4500,7 @@ u8 MovementType_WalkSequenceUpDownRightLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightLeftUpDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftRightDownUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftRightDownUp_callback);
 }
 
 u8 MovementType_WalkSequenceLeftRightDownUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4823,7 +4520,7 @@ u8 MovementType_WalkSequenceRightLeftUpDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownRightLeftUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftUpDownRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceLeftUpDownRight_callback);
 }
 
 u8 MovementType_WalkSequenceLeftUpDownRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4843,7 +4540,7 @@ u8 MovementType_WalkSequenceDownRightLeftUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightUpDownLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightDownLeftUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightDownLeftUp_callback);
 }
 
 u8 MovementType_WalkSequenceRightDownLeftUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4864,7 +4561,7 @@ u8 MovementType_WalkSequenceRightUpDownLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceUpDownLeftRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightLeftDownUp_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightLeftDownUp_callback);
 }
 
 u8 MovementType_WalkSequenceRightLeftDownUp_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4884,7 +4581,7 @@ u8 MovementType_WalkSequenceUpDownLeftRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftRightUpDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightUpDownLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceRightUpDownLeft_callback);
 }
 
 u8 MovementType_WalkSequenceRightUpDownLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4904,7 +4601,7 @@ u8 MovementType_WalkSequenceLeftRightUpDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownLeftRightUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpDownLeftRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpDownLeftRight_callback);
 }
 
 u8 MovementType_WalkSequenceUpDownLeftRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4924,7 +4621,7 @@ u8 MovementType_WalkSequenceDownLeftRightUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceUpLeftDownRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpLeftDownRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpLeftDownRight_callback);
 }
 
 u8 MovementType_WalkSequenceUpLeftDownRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4944,7 +4641,7 @@ u8 MovementType_WalkSequenceUpLeftDownRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownRightUpLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpRightDownLeft_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSequenceUpRightDownLeft_callback);
 }
 
 u8 MovementType_WalkSequenceUpRightDownLeft_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4965,7 +4662,7 @@ u8 MovementType_WalkSequenceDownRightUpLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftDownRightUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSlowlyInPlace_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WalkSlowlyInPlace_callback);
 }
 
 u8 MovementType_WalkSlowlyInPlace_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -4985,7 +4682,7 @@ u8 MovementType_WalkSequenceLeftDownRightUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightUpLeftDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WanderLeftAndRight_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_WanderLeftAndRight_callback);
 }
 
 u8 MovementType_WanderLeftAndRight_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5005,7 +4702,7 @@ u8 MovementType_WalkSequenceRightUpLeftDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceUpRightDownLeft(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_080915BC);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_080915BC);
 }
 
 u8 sub_080915BC(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5025,7 +4722,7 @@ u8 MovementType_WalkSequenceUpRightDownLeft_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceDownLeftUpRight(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091648);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091648);
 }
 
 u8 sub_08091648(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5045,7 +4742,7 @@ u8 MovementType_WalkSequenceDownLeftUpRight_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceLeftUpRightDown(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetGroundEffectFlags_TallGrassOnBeginStep);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetGroundEffectFlags_TallGrassOnBeginStep);
 }
 
 u8 GetGroundEffectFlags_TallGrassOnBeginStep(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5066,7 +4763,7 @@ u8 MovementType_WalkSequenceLeftUpRightDown_Step1(struct ObjectEvent *objectEven
 
 void MovementType_WalkSequenceRightDownLeftUp(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091760);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091760);
 }
 
 u8 sub_08091760(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5086,7 +4783,7 @@ u8 MovementType_WalkSequenceRightDownLeftUp_Step1(struct ObjectEvent *objectEven
 
 void MovementType_CopyPlayer(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementAction_AcroPopWheelieMoveRight_Step0);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementAction_AcroPopWheelieMoveRight_Step0);
 }
 
 u8 MovementAction_AcroPopWheelieMoveRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5783,7 +5480,7 @@ __attribute__((naked)) bool8 CopyablePlayerMovement_Jump(struct ObjectEvent *obj
 
 void MovementType_CopyPlayerInGrass(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, StartFieldEffectForEventObject);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, StartFieldEffectForEventObject);
 }
 
 u8 StartFieldEffectForEventObject(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5845,7 +5542,7 @@ void MovementType_Hidden(struct Sprite *sprite)
         sprite->oam.priority = 3;
         sprite->data[7]++;
     }
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091FFC);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, sub_08091FFC);
 }
 
 bool8 sub_08091FFC(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5870,7 +5567,7 @@ bool8 MovementType_MoveInPlace_Step1(struct ObjectEvent *objectEvent, struct Spr
 
 void MovementType_WalkInPlace(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroPopWheelieFaceDirectionMovementAction);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroPopWheelieFaceDirectionMovementAction);
 }
 
 u8 GetAcroPopWheelieFaceDirectionMovementAction(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5888,7 +5585,7 @@ bool8 MovementType_WalkInPlace_Step0(struct ObjectEvent *objectEvent, struct Spr
 
 void MovementType_WalkSlowlyInPlace(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieFaceDirectionMovementAction);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieFaceDirectionMovementAction);
 }
 
 u8 GetAcroWheelieFaceDirectionMovementAction(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5907,7 +5604,7 @@ bool8 MovementType_WalkSlowlyInPlace_Step0(struct ObjectEvent *objectEvent, stru
 
 void MovementType_JogInPlace(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieHopFaceDirectionMovementAction);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieHopFaceDirectionMovementAction);
 }
 
 u8 GetAcroWheelieHopFaceDirectionMovementAction(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5925,7 +5622,7 @@ bool8 MovementType_JogInPlace_Step0(struct ObjectEvent *objectEvent, struct Spri
 
 void MovementType_RunInPlace(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieJumpDirectionMovementAction);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, GetAcroWheelieJumpDirectionMovementAction);
 }
 
 u8 GetAcroWheelieJumpDirectionMovementAction(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -5943,7 +5640,7 @@ bool8 MovementType_RunInPlace_Step0(struct ObjectEvent *objectEvent, struct Spri
 
 void MovementType_Invisible(struct Sprite *sprite)
 {
-    UpdateEventObjectCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Invisible_callback);
+    UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Invisible_callback);
 }
 
 u8 MovementType_Invisible_callback(struct ObjectEvent *objectEvent, struct Sprite *sprite)
@@ -6153,9 +5850,9 @@ void SetTrainerMovementType(struct ObjectEvent *objectEvent, u8 movementType)
     gSprites[objectEvent->spriteId].sTypeFuncId = 0;
 }
 
-__attribute__((section(".text.GroundEffect_DeepSandTracks"))) u8 GetTrainerFacingDirectionMovementType(u8 direction)
+u8 GetTrainerFacingDirectionMovementType(u8 direction)
 {
-    return sEventObjectMovementDirectionData.trainerFacingDirectionMovementTypes[direction];
+    return sTrainerFacingDirectionMovementTypes[direction];
 }
 
 u8 GetCollisionInDirection(struct ObjectEvent *objectEvent, u8 direction)
@@ -6265,8 +5962,8 @@ __attribute__((naked)) bool8 IsMetatileDirectionallyImpassable(struct ObjectEven
         "	movs r0, #1\n\t"
         "	b _0809278A\n\t"
         "	.align 2, 0\n\t"
-        "_08092780: .4byte sEventObjectMovementDirectionData + 0x9\n\t"
-        "_08092784: .4byte sEventObjectMovementDirectionData + 0x19\n\t"
+        "_08092780: .4byte sDirectionBlockedMetatileFuncs\n\t"
+        "_08092784: .4byte sOppositeDirectionBlockedMetatileFuncs\n\t"
         "_08092788:\n\t"
         "	movs r0, #0\n\t"
         "_0809278A:\n\t"
@@ -6439,10 +6136,10 @@ void ObjectEventForceSetHeldMovement(struct ObjectEvent *objectEvent, u8 movemen
 void ObjectEventClearHeldMovementIfActive(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->heldMovementActive)
-        EventObjectClearHeldMovement(objectEvent);
+        ObjectEventClearHeldMovement(objectEvent);
 }
 
-void EventObjectClearHeldMovement(struct ObjectEvent *objectEvent)
+void ObjectEventClearHeldMovement(struct ObjectEvent *objectEvent)
 {
     objectEvent->movementActionId = MOVEMENT_ACTION_NONE;
     objectEvent->heldMovementActive = FALSE;
@@ -6469,14 +6166,14 @@ u8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent)
 }
 
 
-u8 EventObjectGetHeldMovementActionId(struct ObjectEvent *objectEvent)
+u8 ObjectEventGetHeldMovementActionId(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->heldMovementActive)
         return objectEvent->movementActionId;
     return MOVEMENT_ACTION_NONE;
 }
 
-void UpdateEventObjectCurrentMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 (*callback)(struct ObjectEvent *, struct Sprite *))
+void UpdateObjectEventCurrentMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 (*callback)(struct ObjectEvent *, struct Sprite *))
 {
     DoGroundEffects_OnSpawn(objectEvent, sprite);
     TryEnableEventObjectAnim(objectEvent, sprite);
@@ -6859,8 +6556,8 @@ void ObjectEventSetSingleMovement(struct ObjectEvent *objectEvent, struct Sprite
 
 void FaceDirection(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction)
 {
-    SetEventObjectDirection(objectEvent, direction);
-    ShiftStillEventObjectCoords(objectEvent);
+    SetObjectEventDirection(objectEvent, direction);
+    ShiftStillObjectEventCoords(objectEvent);
     obj_npc_animation_step(objectEvent, sprite, GetJumpInPlaceTurnAroundMovementAction(objectEvent->facingDirection));
     sprite->animPaused = TRUE;
     sprite->sActionFuncId = 1;
@@ -6906,7 +6603,7 @@ void npc_apply_direction(struct ObjectEvent *objectEvent, struct Sprite *sprite,
 
     x = objectEvent->currentCoords.x;
     y = objectEvent->currentCoords.y;
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     MoveCoords(direction, &x, &y);
     ShiftEventObjectCoords(objectEvent, x, y);
     oamt_npc_ministep_reset(sprite, direction, speed);
@@ -6938,7 +6635,7 @@ bool8 UpdateMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *sprit
 {
     if (obj_npc_ministep(sprite))
     {
-        ShiftStillEventObjectCoords(objectEvent);
+        ShiftStillObjectEventCoords(objectEvent);
         objectEvent->triggerGroundEffectsOnStop = TRUE;
         sprite->animPaused = TRUE;
         return TRUE;
@@ -6953,7 +6650,7 @@ void sub_08093460(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 dir
 
     x = objectEvent->currentCoords.x;
     y = objectEvent->currentCoords.y;
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     MoveCoords(direction, &x, &y);
     ShiftEventObjectCoords(objectEvent, x, y);
     sub_0809704C(sprite, direction);
@@ -6972,7 +6669,7 @@ bool8 UpdateWalkSlow(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (UpdateWalkSlowAnim(sprite))
     {
-        ShiftStillEventObjectCoords(objectEvent);
+        ShiftStillObjectEventCoords(objectEvent);
         objectEvent->triggerGroundEffectsOnStop = TRUE;
         sprite->animPaused = TRUE;
         return TRUE;
@@ -7247,7 +6944,7 @@ void sub_08093934(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 dir
     memcpy(displacements, sJumpInitDisplacements, sizeof sJumpInitDisplacements);
     x = 0;
     y = 0;
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     MoveCoordsInDirection(direction, &x, &y, displacements[distance], displacements[distance]);
     ShiftEventObjectCoords(objectEvent, objectEvent->currentCoords.x + x, objectEvent->currentCoords.y + y);
     sub_080971AC(sprite, direction, distance, type);
@@ -7284,7 +6981,7 @@ u8 sub_08093A34(struct ObjectEvent *objectEvent, struct Sprite *sprite, u32 a)
     }
     else if (result == JUMP_FINISHED)
     {
-        ShiftStillEventObjectCoords(objectEvent);
+        ShiftStillObjectEventCoords(objectEvent);
         objectEvent->triggerGroundEffectsOnStop = TRUE;
         objectEvent->landingJump = TRUE;
         sprite->animPaused = TRUE;
@@ -7326,7 +7023,7 @@ static bool8 DoJumpInPlaceAnim(struct ObjectEvent *objectEvent, struct Sprite *s
     case JUMP_FINISHED:
         return TRUE;
     case JUMP_HALFWAY:
-        SetEventObjectDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
+        SetObjectEventDirection(objectEvent, GetOppositeDirection(objectEvent->movementDirection));
         obj_npc_animation_step(objectEvent, sprite, GetJumpInPlaceTurnAroundMovementAction(objectEvent->facingDirection));
     default:
         return FALSE;
@@ -7516,7 +7213,7 @@ bool8 MovementAction_WalkFastRight_Step1(struct ObjectEvent *objectEvent, struct
 
 void sub_08093EC4(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 animNum, u16 duration)
 {
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     npc_apply_anim_looping(objectEvent, sprite, animNum);
     sprite->animPaused = FALSE;
     sprite->sActionFuncId = 1;
@@ -7899,7 +7596,7 @@ bool8 MovementAction_PlayerRunRight_Step1(struct ObjectEvent *objectEvent, struc
 void StartSpriteAnimInDirection(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 animNum)
 {
     SetAndStartSpriteAnim(sprite, animNum, 0);
-    SetEventObjectDirection(objectEvent, direction);
+    SetObjectEventDirection(objectEvent, direction);
     sprite->sActionFuncId = 1;
 }
 
@@ -8345,7 +8042,7 @@ bool8 MovementAction_RevealTrainer_Step0(struct ObjectEvent *objectEvent, struct
 {
     if (objectEvent->movementType == MOVEMENT_TYPE_BURIED)
     {
-        sub_080B3CD0(objectEvent);
+        SetBuriedTrainerMovement(objectEvent);
         return FALSE;
     }
     if (objectEvent->movementType != MOVEMENT_TYPE_TREE_DISGUISE && objectEvent->movementType != MOVEMENT_TYPE_MOUNTAIN_DISGUISE)
@@ -8561,8 +8258,8 @@ bool8 MovementAction_WalkRightAffine_Step1(struct ObjectEvent *objectEvent, stru
 
 void AcroWheelieFaceDirection(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction)
 {
-    SetEventObjectDirection(objectEvent, direction);
-    ShiftStillEventObjectCoords(objectEvent);
+    SetObjectEventDirection(objectEvent, direction);
+    ShiftStillObjectEventCoords(objectEvent);
     obj_npc_animation_step(objectEvent, sprite, GetWalkInPlaceFastestMovementAction(direction));
     sprite->animPaused = TRUE;
     sprite->sActionFuncId = 1;
@@ -8680,7 +8377,7 @@ bool8 sub_0809547C(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (AnimateSpriteInFigure8(sprite))
     {
-        ShiftStillEventObjectCoords(objectEvent);
+        ShiftStillObjectEventCoords(objectEvent);
         objectEvent->triggerGroundEffectsOnStop = TRUE;
         sprite->animPaused = TRUE;
         return TRUE;
@@ -9913,7 +9610,7 @@ void DoGroundEffects_OnFinishStep(struct ObjectEvent *objectEvent, struct Sprite
     }
 }
 
-bool8 FreezeEventObject(struct ObjectEvent *objectEvent)
+bool8 FreezeObjectEvent(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->heldMovementActive || objectEvent->frozen)
     {
@@ -9935,15 +9632,15 @@ void FreezeObjectEvents(void)
     u8 i;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         if (gObjectEvents[i].active && i != gPlayerAvatar.objectEventId)
-            FreezeEventObject(&gObjectEvents[i]);
+            FreezeObjectEvent(&gObjectEvents[i]);
 }
 
-void FreezeEventObjectsExceptOne(u8 objectEventId)
+void FreezeObjectEventsExceptOne(u8 objectEventId)
 {
     u8 i;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         if (i != objectEventId && gObjectEvents[i].active && i != gPlayerAvatar.objectEventId)
-            FreezeEventObject(&gObjectEvents[i]);
+            FreezeObjectEvent(&gObjectEvents[i]);
 }
 
 void UnfreezeEventObject(struct ObjectEvent *objectEvent)
@@ -10375,10 +10072,10 @@ void sub_080976D8(struct Sprite *sprite)
     case 0:
         break;
     case 1:
-        sub_080976A0(sprite);
+        MoveUnionRoomObjectDown(sprite);
         break;
     case 2:
-        sub_08097664(sprite);
+        MoveUnionRoomObjectUp(sprite);
         break;
     default:
         sprite->data[3] = 0;
@@ -10551,7 +10248,7 @@ void DestroyExtraMovementTask(u8 taskId)
     DestroyTask(taskId);
 }
 
-void sub_080979FC(u8 objectEventId1, u8 objectEventId2)
+void FreezeObjectEventsExceptTwo(u8 objectEventId1, u8 objectEventId2)
 {
     u8 i;
 
@@ -10559,7 +10256,7 @@ void sub_080979FC(u8 objectEventId1, u8 objectEventId2)
     {
         if(i != objectEventId1 && i != objectEventId2 &&
             gObjectEvents[i].active && i != gPlayerAvatar.objectEventId)
-                FreezeEventObject(&gObjectEvents[i]);
+                FreezeObjectEvent(&gObjectEvents[i]);
     }
 }
 

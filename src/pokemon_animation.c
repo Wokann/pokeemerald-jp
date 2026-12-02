@@ -4688,7 +4688,7 @@ void SetHorizontalDip(struct Sprite *sprite)
     u16 index = Sin((s16)((sprite->data[2] * 128) / sprite->data[7]), sprite->data[5]);
 
     sprite->data[6] = -(index << 8);
-    sub_0817F29C(sprite, index, sprite->data[4], 0);
+    SetPosForRotation(sprite, index, sprite->data[4], 0);
     HandleSetAffineData(sprite, 256, 256, sprite->data[6]);
 }
 
@@ -4712,7 +4712,7 @@ void Anim_HorizontalDip(struct Sprite *sprite)
         sprite->data[0]++;
         if (sprite->data[3] <= sprite->data[0])
         {
-            sub_0817F628(sprite);
+            ResetSpriteAfterAnim(sprite);
             sprite->callback = SpriteCB_SetDummyOnAnimEnd;
             return;
         }
@@ -4749,7 +4749,7 @@ void Anim_HorizontalDip_Fast(struct Sprite *sprite)
         sprite->data[0]++;
         if (sprite->data[3] <= sprite->data[0])
         {
-            sub_0817F628(sprite);
+            ResetSpriteAfterAnim(sprite);
             sprite->callback = SpriteCB_SetDummyOnAnimEnd;
             return;
         }
@@ -4786,7 +4786,7 @@ void Anim_HorizontalDip_Twice(struct Sprite *sprite)
         sprite->data[0]++;
         if (sprite->data[3] <= sprite->data[0])
         {
-            sub_0817F628(sprite);
+            ResetSpriteAfterAnim(sprite);
             sprite->callback = SpriteCB_SetDummyOnAnimEnd;
             return;
         }
@@ -4946,7 +4946,7 @@ void JoltRight_3(struct Sprite *sprite)
     if (sprite->x2 <= 0)
     {
         sprite->x2 = 0;
-        sub_0817F628(sprite);
+        ResetSpriteAfterAnim(sprite);
         sprite->callback = SpriteCB_SetDummyOnAnimEnd;
     }
 
@@ -5041,7 +5041,7 @@ void ShakeFlashYellow(struct Sprite *sprite)
     }
 }
 
-extern void BackAnimBlendYellow(struct Sprite *sprite);
+extern void ShakeFlashYellow(struct Sprite *sprite);
 
 void Anim_ShakeFlashYellow_Fast(struct Sprite *sprite)
 {
@@ -5054,7 +5054,7 @@ void Anim_ShakeFlashYellow_Fast(struct Sprite *sprite)
         sprite->data[3] = 0;
     }
 
-    BackAnimBlendYellow(sprite);
+    ShakeFlashYellow(sprite);
 }
 
 void Anim_ShakeFlashYellow(struct Sprite *sprite)
@@ -5068,7 +5068,7 @@ void Anim_ShakeFlashYellow(struct Sprite *sprite)
         sprite->data[3] = 1;
     }
 
-    BackAnimBlendYellow(sprite);
+    ShakeFlashYellow(sprite);
 }
 
 void Anim_ShakeFlashYellow_Slow(struct Sprite *sprite)
@@ -5082,7 +5082,7 @@ void Anim_ShakeFlashYellow_Slow(struct Sprite *sprite)
         sprite->data[3] = 2;
     }
 
-    BackAnimBlendYellow(sprite);
+    ShakeFlashYellow(sprite);
 }
 
 void ShakeGlow_Blend(struct Sprite *sprite)
@@ -5126,8 +5126,8 @@ void ShakeGlow_Move(struct Sprite *sprite)
     }
 }
 
-extern void BackAnimBlend(struct Sprite *sprite);
-extern void sub_081847E0(struct Sprite *sprite);
+extern void ShakeGlow_Blend(struct Sprite *sprite);
+extern void ShakeGlow_Move(struct Sprite *sprite);
 
 void Anim_ShakeGlowRed_Fast(struct Sprite *sprite)
 {
@@ -5142,10 +5142,10 @@ void Anim_ShakeGlowRed_Fast(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5163,10 +5163,10 @@ void Anim_ShakeGlowRed(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5184,10 +5184,10 @@ void Anim_ShakeGlowRed_Slow(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5205,10 +5205,10 @@ void Anim_ShakeGlowGreen_Fast(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5226,10 +5226,10 @@ void Anim_ShakeGlowGreen(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5247,10 +5247,10 @@ void Anim_ShakeGlowGreen_Slow(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5268,10 +5268,10 @@ void Anim_ShakeGlowBlue_Fast(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5289,10 +5289,10 @@ void Anim_ShakeGlowBlue(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }
@@ -5310,10 +5310,10 @@ void Anim_ShakeGlowBlue_Slow(struct Sprite *sprite)
     }
 
     if (sprite->data[2] % 2 == 0)
-        BackAnimBlend(sprite);
+        ShakeGlow_Blend(sprite);
 
     if (sprite->data[2] >= (128 - sprite->data[0] * sprite->data[4]) / 2)
-        sub_081847E0(sprite);
+        ShakeGlow_Move(sprite);
 
     sprite->data[2]++;
 }

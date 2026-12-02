@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Early cave story gates, typed braille/hole warps and real JP ownership."""
 from pathlib import Path
 import json
@@ -261,9 +262,10 @@ class CaveNativeTests(unittest.TestCase):
         self.assertEqual(data[5:],b'\xff\x00\x00\x00\x00\x02')
         self.assertEqual(self.rom[0x264339:0x26433F],b'\x19\x22\x40\x01\x00\x02')
 
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_existing_underwater_review_is_not_duplicated(self):
         name='Underwater_SootopolisCity'
-        data=json.loads((ROOT/'tools/map_semantic_reviews.json').read_text())
+        data=json.loads((ROOT/MANIFEST_PATH).read_text())
         owners=[row for row in data['batches'] if name in row['maps']]
         self.assertEqual(len(owners),1)
         self.assertEqual(owners[0]['id'],'underwater_remaining_route_cave_ship_family')

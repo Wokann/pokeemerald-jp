@@ -3661,7 +3661,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
         },
         'texts': {0x081E847B: 'Route106_Text_TrainerTips'},
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route106']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'trainers': {
                 0x0099: 'TRAINER_DOUGLAS',
@@ -3689,7 +3689,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081E8589: 'Route107_EventScript_Camron',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route107']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'trainers': {
                 0x009A: 'TRAINER_DARRIN',
@@ -3718,7 +3718,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081E865F: 'Route108_EventScript_CoryRematch',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route108']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'trainers': {
                 0x009C: 'TRAINER_JEROME',
@@ -3795,7 +3795,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081E8DEB: 'Route109_Text_TrainerTipsSign',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route109']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x0095: 'FLAG_DELIVERED_DEVON_GOODS',
@@ -4004,7 +4004,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x0824361B: 'Common_Movement_ExclamationMark',
             0x0824361D: 'Common_Movement_Delay48',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'trainers': {
                 0x00E8: 'TRAINER_EDWARD',
@@ -4204,7 +4204,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081EB13A: 'Route112_Text_RouteSignLavaridge',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route112']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x009D: 'FLAG_FORCE_MIRAGE_TOWER_VISIBLE'},
             'vars': {
@@ -4265,7 +4265,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081EB454: 'Route113_Text_GlassWorkshopSign',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route113']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x009D: 'FLAG_FORCE_MIRAGE_TOWER_VISIBLE'},
             'vars': {
@@ -4343,7 +4343,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244745: 'AbnormalWeather_StartGroudonWeather',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x00E7: 'FLAG_RECEIVED_TM_ROAR',
@@ -4421,7 +4421,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244745: 'AbnormalWeather_StartGroudonWeather',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'vars': {
                 0x4037: 'VAR_ABNORMAL_WEATHER_LOCATION',
@@ -4531,7 +4531,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244745: 'AbnormalWeather_StartGroudonWeather',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x008E: 'FLAG_DEVON_GOODS_STOLEN',
@@ -4631,7 +4631,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x081EC7CD: 'Route117_Text_DayCareSign',
         },
         'external_texts': VERIFIED_SHARED_TEXT_BLOCKS['Route117']['labels'],
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x0086: 'FLAG_PENDING_DAYCARE_EGG'},
             'vars': {
@@ -4710,7 +4710,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x0824473D: 'AbnormalWeather_EventScript_HideMapNamePopup',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x00E3: 'FLAG_RECEIVED_GOOD_ROD'},
             'vars': {
@@ -4849,7 +4849,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08242F63: 'Common_EventScript_SetupRivalGfxId',
             0x08242F87: 'Common_EventScript_SetupRivalOnBikeGfxId',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x006E: 'FLAG_RECEIVED_HM_FLY',
@@ -5004,7 +5004,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244178: 'Common_EventScript_NopReturn',
             0x082540DF: 'GabbyAndTy_EventScript_UpdateLocation',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x00E4: 'FLAG_REGI_DOORS_OPENED',
@@ -5117,7 +5117,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
         'external_labels': {
             0x0824363B: 'Common_Movement_WalkInPlaceRight',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'vars': {
                 0x4074: 'VAR_ROUTE121_STATE',
@@ -5190,7 +5190,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
         'external_labels': {
             0x082430E0: 'Common_EventScript_ShowBagIsFull',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x00E8: 'FLAG_RECEIVED_TM_GIGA_DRAIN'},
             'vars': {
@@ -5247,7 +5247,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
         'external_labels': {
             0x08243106: 'Common_EventScript_SetAbnormalWeather',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x088A: 'FLAG_SYS_WEATHER_CTRL'},
             'vars': {
@@ -5294,7 +5294,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244741: 'AbnormalWeather_StartKyogreWeather',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x088A: 'FLAG_SYS_WEATHER_CTRL'},
             'vars': {
@@ -5341,7 +5341,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
         'external_labels': {
             0x08243106: 'Common_EventScript_SetAbnormalWeather',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x088A: 'FLAG_SYS_WEATHER_CTRL'},
             'vars': {
@@ -5387,7 +5387,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x08244741: 'AbnormalWeather_StartKyogreWeather',
             0x08244749: 'AbnormalWeather_EventScript_EndEventAndCleanup_1',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {0x088A: 'FLAG_SYS_WEATHER_CTRL'},
             'vars': {
@@ -5456,7 +5456,7 @@ MAP_VERIFIED_SEMANTIC_LABELS = {
             0x0824362B: 'Common_Movement_WalkInPlaceFasterRight',
             0x0824362D: 'Common_Movement_WalkInPlaceFasterDown',
         },
-        'specials': {'sub_080B3F60': 'PlayerFaceTrainerAfterBattle'},
+        'specials': {'PlayerFaceTrainerAfterBattle': 'PlayerFaceTrainerAfterBattle'},
         'symbols': {
             'flags': {
                 0x088A: 'FLAG_SYS_WEATHER_CTRL',

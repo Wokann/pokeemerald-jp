@@ -14,15 +14,15 @@ struct TilesetAnimDmaTransfer
     u16 size;
 };
 
-// Tileset animation state (JP EWRAM, aliased in ld_script_jp.txt).
 extern struct TilesetAnimDmaTransfer gUnknown_20372C4[20];
-extern u8 gUnknown_3000F34;
-extern u16 sPrimaryTilesetAnimCounter;
-extern u16 sPrimaryTilesetAnimCounterMax;
-extern void (*sPrimaryTilesetAnimCallback)(u16);
-extern u16 sSecondaryTilesetAnimCounter;
-extern u16 sSecondaryTilesetAnimCounterMax;
-extern void (*sSecondaryTilesetAnimCallback)(u16);
+
+static u8 sTilesetDMA3TransferBufferSize;
+static u16 sPrimaryTilesetAnimCounter;
+static u16 sPrimaryTilesetAnimCounterMax;
+static u16 sSecondaryTilesetAnimCounter;
+static u16 sSecondaryTilesetAnimCounterMax;
+static void (*sPrimaryTilesetAnimCallback)(u16);
+static void (*sSecondaryTilesetAnimCallback)(u16);
 extern void Phase2Task_Magma(u8 taskId);
 
 void _InitPrimaryTilesetAnimation(void);
@@ -78,30 +78,29 @@ void QueueAnimTiles_SootopolisGym_Waterfalls(u16 timer);
 void QueueAnimTiles_EliteFour_GroundLights(u16 timer);
 void QueueAnimTiles_EliteFour_WallLights(u16 timer);
 
-#define TILESET_ANIMS_DATA __attribute__((section(".rodata.tileset_anims_data")))
 
-const u16 gTilesetAnims_General_Flower_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
-const u16 gTilesetAnims_General_Flower_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
-const u16 gTilesetAnims_General_Flower_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/flower/2.png", ".4bpp");
-const u16 tileset_anims_space_0[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
+const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
+const u16 gTilesetAnims_General_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/2.png", ".4bpp");
+const u16 tileset_anims_space_0[16] = {};
 
-const u16 *const gTilesetAnims_General_Flower[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_General_Flower[] = {
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame1,
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame2
 };
 
-const u16 gTilesetAnims_General_Water_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/0.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/1.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/2.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/3.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/4.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/5.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/6.png", ".4bpp");
-const u16 gTilesetAnims_General_Water_Frame7[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/water/7.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/water/0.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/water/1.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/water/2.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/water/3.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame4[] = INCGFX_U16("data/tilesets/primary/general/anim/water/4.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame5[] = INCGFX_U16("data/tilesets/primary/general/anim/water/5.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame6[] = INCGFX_U16("data/tilesets/primary/general/anim/water/6.png", ".4bpp");
+const u16 gTilesetAnims_General_Water_Frame7[] = INCGFX_U16("data/tilesets/primary/general/anim/water/7.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_Water[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_General_Water[] = {
     gTilesetAnims_General_Water_Frame0,
     gTilesetAnims_General_Water_Frame1,
     gTilesetAnims_General_Water_Frame2,
@@ -112,15 +111,15 @@ const u16 *const gTilesetAnims_General_Water[] TILESET_ANIMS_DATA = {
     gTilesetAnims_General_Water_Frame7
 };
 
-const u16 gTilesetAnims_General_SandWaterEdge_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/0.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/1.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/2.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/3.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/4.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/5.png", ".4bpp");
-const u16 gTilesetAnims_General_SandWaterEdge_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/6.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/4.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/5.png", ".4bpp");
+const u16 gTilesetAnims_General_SandWaterEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/general/anim/sand_water_edge/6.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_SandWaterEdge[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_General_SandWaterEdge[] = {
     gTilesetAnims_General_SandWaterEdge_Frame0,
     gTilesetAnims_General_SandWaterEdge_Frame1,
     gTilesetAnims_General_SandWaterEdge_Frame2,
@@ -131,75 +130,75 @@ const u16 *const gTilesetAnims_General_SandWaterEdge[] TILESET_ANIMS_DATA = {
     gTilesetAnims_General_SandWaterEdge_Frame0
 };
 
-const u16 gTilesetAnims_General_Waterfall_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/0.png", ".4bpp");
-const u16 gTilesetAnims_General_Waterfall_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/1.png", ".4bpp");
-const u16 gTilesetAnims_General_Waterfall_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/2.png", ".4bpp");
-const u16 gTilesetAnims_General_Waterfall_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/3.png", ".4bpp");
+const u16 gTilesetAnims_General_Waterfall_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/0.png", ".4bpp");
+const u16 gTilesetAnims_General_Waterfall_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/1.png", ".4bpp");
+const u16 gTilesetAnims_General_Waterfall_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/2.png", ".4bpp");
+const u16 gTilesetAnims_General_Waterfall_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/waterfall/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_Waterfall[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_General_Waterfall[] = {
     gTilesetAnims_General_Waterfall_Frame0,
     gTilesetAnims_General_Waterfall_Frame1,
     gTilesetAnims_General_Waterfall_Frame2,
     gTilesetAnims_General_Waterfall_Frame3
 };
 
-const u16 gTilesetAnims_General_LandWaterEdge_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/0.png", ".4bpp");
-const u16 gTilesetAnims_General_LandWaterEdge_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/1.png", ".4bpp");
-const u16 gTilesetAnims_General_LandWaterEdge_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/2.png", ".4bpp");
-const u16 gTilesetAnims_General_LandWaterEdge_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_General_LandWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_General_LandWaterEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_General_LandWaterEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_General_LandWaterEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/land_water_edge/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_General_LandWaterEdge[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_General_LandWaterEdge[] = {
     gTilesetAnims_General_LandWaterEdge_Frame0,
     gTilesetAnims_General_LandWaterEdge_Frame1,
     gTilesetAnims_General_LandWaterEdge_Frame2,
     gTilesetAnims_General_LandWaterEdge_Frame3
 };
 
-const u16 gTilesetAnims_Lavaridge_Steam_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/0.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Steam_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/1.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Steam_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/2.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Steam_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/3.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Steam_Frame0[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/0.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Steam_Frame1[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/1.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Steam_Frame2[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/2.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Steam_Frame3[] = INCGFX_U16("data/tilesets/secondary/lavaridge/anim/steam/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Lavaridge_Steam[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Lavaridge_Steam[] = {
     gTilesetAnims_Lavaridge_Steam_Frame0,
     gTilesetAnims_Lavaridge_Steam_Frame1,
     gTilesetAnims_Lavaridge_Steam_Frame2,
     gTilesetAnims_Lavaridge_Steam_Frame3
 };
 
-const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/0.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/1.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/2.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame0[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/0.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame1[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/1.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_LogBridges_Frame2[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/log_bridges/2.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Pacifidlog_LogBridges[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Pacifidlog_LogBridges[] = {
     gTilesetAnims_Pacifidlog_LogBridges_Frame0,
     gTilesetAnims_Pacifidlog_LogBridges_Frame1,
     gTilesetAnims_Pacifidlog_LogBridges_Frame2,
     gTilesetAnims_Pacifidlog_LogBridges_Frame1
 };
 
-const u16 gTilesetAnims_Underwater_Seaweed_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/0.png", ".4bpp");
-const u16 gTilesetAnims_Underwater_Seaweed_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/1.png", ".4bpp");
-const u16 gTilesetAnims_Underwater_Seaweed_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/2.png", ".4bpp");
-const u16 gTilesetAnims_Underwater_Seaweed_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/3.png", ".4bpp");
+const u16 gTilesetAnims_Underwater_Seaweed_Frame0[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/0.png", ".4bpp");
+const u16 gTilesetAnims_Underwater_Seaweed_Frame1[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/1.png", ".4bpp");
+const u16 gTilesetAnims_Underwater_Seaweed_Frame2[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/2.png", ".4bpp");
+const u16 gTilesetAnims_Underwater_Seaweed_Frame3[] = INCGFX_U16("data/tilesets/secondary/underwater/anim/seaweed/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Underwater_Seaweed[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Underwater_Seaweed[] = {
     gTilesetAnims_Underwater_Seaweed_Frame0,
     gTilesetAnims_Underwater_Seaweed_Frame1,
     gTilesetAnims_Underwater_Seaweed_Frame2,
     gTilesetAnims_Underwater_Seaweed_Frame3
 };
 
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/0.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/1.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/2.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/3.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/4.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/5.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/6.png", ".4bpp");
-const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame7[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/7.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame0[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/0.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame1[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/1.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame2[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/2.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame3[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/3.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame4[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/4.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame5[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/5.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame6[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/6.png", ".4bpp");
+const u16 gTilesetAnims_Pacifidlog_WaterCurrents_Frame7[] = INCGFX_U16("data/tilesets/secondary/pacifidlog/anim/water_currents/7.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Pacifidlog_WaterCurrents[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Pacifidlog_WaterCurrents[] = {
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame0,
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame1,
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame2,
@@ -210,19 +209,19 @@ const u16 *const gTilesetAnims_Pacifidlog_WaterCurrents[] TILESET_ANIMS_DATA = {
     gTilesetAnims_Pacifidlog_WaterCurrents_Frame7
 };
 
-const u16 gTilesetAnims_Mauville_Flower1_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/0.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower1_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/1.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower1_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/2.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower1_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/3.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower1_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/4.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower2_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/0.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower2_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/1.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower2_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/2.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower2_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/3.png", ".4bpp");
-const u16 gTilesetAnims_Mauville_Flower2_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/4.png", ".4bpp");
-const u16 tileset_anims_space_1[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_Mauville_Flower1_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/0.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower1_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/1.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower1_Frame2[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/2.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower1_Frame3[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/3.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower1_Frame4[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_1/4.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower2_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/0.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower2_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/1.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower2_Frame2[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/2.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower2_Frame3[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/3.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Flower2_Frame4[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/flower_2/4.png", ".4bpp");
+const u16 tileset_anims_space_1[16] = {};
 
-u16 *const gTilesetAnims_Mauville_Flower1_VDests[] TILESET_ANIMS_DATA = {
+u16 *const gTilesetAnims_Mauville_Flower1_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 96)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 100)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 104)),
@@ -233,7 +232,7 @@ u16 *const gTilesetAnims_Mauville_Flower1_VDests[] TILESET_ANIMS_DATA = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 124))
 };
 
-u16 *const gTilesetAnims_Mauville_Flower2_VDests[] TILESET_ANIMS_DATA = {
+u16 *const gTilesetAnims_Mauville_Flower2_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 128)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 132)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 136)),
@@ -244,7 +243,7 @@ u16 *const gTilesetAnims_Mauville_Flower2_VDests[] TILESET_ANIMS_DATA = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156))
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower1[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Mauville_Flower1[] = {
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame1,
@@ -259,7 +258,7 @@ const u16 *const gTilesetAnims_Mauville_Flower1[] TILESET_ANIMS_DATA = {
     gTilesetAnims_Mauville_Flower1_Frame1
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower2[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Mauville_Flower2[] = {
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame1,
@@ -274,30 +273,30 @@ const u16 *const gTilesetAnims_Mauville_Flower2[] TILESET_ANIMS_DATA = {
     gTilesetAnims_Mauville_Flower2_Frame1
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower1_B[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Mauville_Flower1_B[] = {
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame0,
     gTilesetAnims_Mauville_Flower1_Frame4,
     gTilesetAnims_Mauville_Flower1_Frame4
 };
 
-const u16 *const gTilesetAnims_Mauville_Flower2_B[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Mauville_Flower2_B[] = {
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame0,
     gTilesetAnims_Mauville_Flower2_Frame4,
     gTilesetAnims_Mauville_Flower2_Frame4
 };
 
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/0.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/1.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/2.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/3.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/4.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/5.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/6.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_WindyWater_Frame7[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/7.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame0[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/0.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame1[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/1.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame2[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/2.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame3[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/3.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame4[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/4.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame5[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/5.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame6[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/6.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_WindyWater_Frame7[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/windy_water/7.png", ".4bpp");
 
-u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] TILESET_ANIMS_DATA = {
+u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 128)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 132)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 136)),
@@ -308,7 +307,7 @@ u16 *const gTilesetAnims_Rustboro_WindyWater_VDests[] TILESET_ANIMS_DATA = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 156))
 };
 
-const u16 *const gTilesetAnims_Rustboro_WindyWater[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Rustboro_WindyWater[] = {
     gTilesetAnims_Rustboro_WindyWater_Frame0,
     gTilesetAnims_Rustboro_WindyWater_Frame1,
     gTilesetAnims_Rustboro_WindyWater_Frame2,
@@ -319,43 +318,43 @@ const u16 *const gTilesetAnims_Rustboro_WindyWater[] TILESET_ANIMS_DATA = {
     gTilesetAnims_Rustboro_WindyWater_Frame7
 };
 
-const u16 gTilesetAnims_Rustboro_Fountain_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/0.png", ".4bpp");
-const u16 gTilesetAnims_Rustboro_Fountain_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/1.png", ".4bpp");
-const u16 tileset_anims_space_2[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_Rustboro_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/0.png", ".4bpp");
+const u16 gTilesetAnims_Rustboro_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/rustboro/anim/fountain/1.png", ".4bpp");
+const u16 tileset_anims_space_2[16] = {};
 
-const u16 *const gTilesetAnims_Rustboro_Fountain[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Rustboro_Fountain[] = {
     gTilesetAnims_Rustboro_Fountain_Frame0,
     gTilesetAnims_Rustboro_Fountain_Frame1
 };
 
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/0.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/1.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/2.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/3.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/4.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/5.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/6.png", ".4bpp");
-const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame7[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/7.png", ".4bpp");
-const u16 tileset_anims_space_3[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame0[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/0.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame1[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/1.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame2[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/2.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame3[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/3.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame4[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/4.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame5[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/5.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame6[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/6.png", ".4bpp");
+const u16 gTilesetAnims_Lavaridge_Cave_Lava_Frame7[] = INCGFX_U16("data/tilesets/secondary/cave/anim/lava/7.png", ".4bpp");
+const u16 tileset_anims_space_3[16] = {};
 
-const u16 *const gTilesetAnims_Lavaridge_Cave_Lava[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Lavaridge_Cave_Lava[] = {
     gTilesetAnims_Lavaridge_Cave_Lava_Frame0,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame1,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame2,
     gTilesetAnims_Lavaridge_Cave_Lava_Frame3
 };
 
-const u16 gTilesetAnims_EverGrande_Flowers_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/0.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/1.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/2.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/3.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame4[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/4.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame5[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/5.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame6[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/6.png", ".4bpp");
-const u16 gTilesetAnims_EverGrande_Flowers_Frame7[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/7.png", ".4bpp");
-const u16 tileset_anims_space_4[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_EverGrande_Flowers_Frame0[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/0.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame1[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/1.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame2[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/2.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame3[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/3.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame4[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/4.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame5[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/5.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame6[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/6.png", ".4bpp");
+const u16 gTilesetAnims_EverGrande_Flowers_Frame7[] = INCGFX_U16("data/tilesets/secondary/ever_grande/anim/flowers/7.png", ".4bpp");
+const u16 tileset_anims_space_4[16] = {};
 
-u16 *const gTilesetAnims_EverGrande_VDests[] TILESET_ANIMS_DATA = {
+u16 *const gTilesetAnims_EverGrande_VDests[] = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 228)),
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 232)),
@@ -366,7 +365,7 @@ u16 *const gTilesetAnims_EverGrande_VDests[] TILESET_ANIMS_DATA = {
     (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 252))
 };
 
-const u16 *const gTilesetAnims_EverGrande_Flowers[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_EverGrande_Flowers[] = {
     gTilesetAnims_EverGrande_Flowers_Frame0,
     gTilesetAnims_EverGrande_Flowers_Frame1,
     gTilesetAnims_EverGrande_Flowers_Frame2,
@@ -377,135 +376,135 @@ const u16 *const gTilesetAnims_EverGrande_Flowers[] TILESET_ANIMS_DATA = {
     gTilesetAnims_EverGrande_Flowers_Frame7
 };
 
-const u16 gTilesetAnims_Dewford_Flag_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/0.png", ".4bpp");
-const u16 gTilesetAnims_Dewford_Flag_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/1.png", ".4bpp");
-const u16 gTilesetAnims_Dewford_Flag_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/2.png", ".4bpp");
-const u16 gTilesetAnims_Dewford_Flag_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/3.png", ".4bpp");
+const u16 gTilesetAnims_Dewford_Flag_Frame0[] = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/0.png", ".4bpp");
+const u16 gTilesetAnims_Dewford_Flag_Frame1[] = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/1.png", ".4bpp");
+const u16 gTilesetAnims_Dewford_Flag_Frame2[] = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/2.png", ".4bpp");
+const u16 gTilesetAnims_Dewford_Flag_Frame3[] = INCGFX_U16("data/tilesets/secondary/dewford/anim/flag/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Dewford_Flag[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Dewford_Flag[] = {
     gTilesetAnims_Dewford_Flag_Frame0,
     gTilesetAnims_Dewford_Flag_Frame1,
     gTilesetAnims_Dewford_Flag_Frame2,
     gTilesetAnims_Dewford_Flag_Frame3
 };
 
-const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/0.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/1.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/2.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/3.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame0[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/0.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame1[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/1.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame2[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/2.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame3[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_BattleFrontierOutsideWest_Flag[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_BattleFrontierOutsideWest_Flag[] = {
     gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame0,
     gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame1,
     gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame2,
     gTilesetAnims_BattleFrontierOutsideWest_Flag_Frame3
 };
 
-const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/0.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/1.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/2.png", ".4bpp");
-const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/3.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame0[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/0.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame1[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/1.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame2[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/2.png", ".4bpp");
+const u16 gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame3[] = INCGFX_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_BattleFrontierOutsideEast_Flag[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_BattleFrontierOutsideEast_Flag[] = {
     gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame0,
     gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame1,
     gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame2,
     gTilesetAnims_BattleFrontierOutsideEast_Flag_Frame3
 };
 
-const u16 gTilesetAnims_Slateport_Balloons_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/0.png", ".4bpp");
-const u16 gTilesetAnims_Slateport_Balloons_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/1.png", ".4bpp");
-const u16 gTilesetAnims_Slateport_Balloons_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/2.png", ".4bpp");
-const u16 gTilesetAnims_Slateport_Balloons_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/3.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_Balloons_Frame0[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/0.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_Balloons_Frame1[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/1.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_Balloons_Frame2[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/2.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_Balloons_Frame3[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/balloons/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Slateport_Balloons[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Slateport_Balloons[] = {
     gTilesetAnims_Slateport_Balloons_Frame0,
     gTilesetAnims_Slateport_Balloons_Frame1,
     gTilesetAnims_Slateport_Balloons_Frame2,
     gTilesetAnims_Slateport_Balloons_Frame3
 };
 
-const u16 gTilesetAnims_Building_TvTurnedOn_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/0.png", ".4bpp");
-const u16 gTilesetAnims_Building_TvTurnedOn_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/1.png", ".4bpp");
+const u16 gTilesetAnims_Building_TvTurnedOn_Frame0[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/0.png", ".4bpp");
+const u16 gTilesetAnims_Building_TvTurnedOn_Frame1[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/1.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Building_TvTurnedOn[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Building_TvTurnedOn[] = {
     gTilesetAnims_Building_TvTurnedOn_Frame0,
     gTilesetAnims_Building_TvTurnedOn_Frame1
 };
 
-const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/0.png", ".4bpp");
-const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/1.png", ".4bpp");
-const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/2.png", ".4bpp");
-const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/0.png", ".4bpp");
-const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/1.png", ".4bpp");
-const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/2.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame0[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/0.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame1[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/1.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_SideWaterfall_Frame2[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/side_waterfall/2.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/0.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/1.png", ".4bpp");
+const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/2.png", ".4bpp");
 
-const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] = {
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame0,
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame1,
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame2
 };
 
-const u16 *const gTilesetAnims_SootopolisGym_FrontWaterfall[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_SootopolisGym_FrontWaterfall[] = {
     gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0,
     gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1,
     gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2
 };
 
-const u16 gTilesetAnims_EliteFour_FloorLight_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/floor_light/0.png", ".4bpp");
-const u16 gTilesetAnims_EliteFour_FloorLight_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/floor_light/1.png", ".4bpp");
-const u16 gTilesetAnims_EliteFour_WallLights_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/0.png", ".4bpp");
-const u16 gTilesetAnims_EliteFour_WallLights_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/1.png", ".4bpp");
-const u16 gTilesetAnims_EliteFour_WallLights_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/2.png", ".4bpp");
-const u16 gTilesetAnims_EliteFour_WallLights_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/3.png", ".4bpp");
-const u16 tileset_anims_space_5[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_EliteFour_FloorLight_Frame0[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/floor_light/0.png", ".4bpp");
+const u16 gTilesetAnims_EliteFour_FloorLight_Frame1[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/floor_light/1.png", ".4bpp");
+const u16 gTilesetAnims_EliteFour_WallLights_Frame0[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/0.png", ".4bpp");
+const u16 gTilesetAnims_EliteFour_WallLights_Frame1[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/1.png", ".4bpp");
+const u16 gTilesetAnims_EliteFour_WallLights_Frame2[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/2.png", ".4bpp");
+const u16 gTilesetAnims_EliteFour_WallLights_Frame3[] = INCGFX_U16("data/tilesets/secondary/elite_four/anim/wall_lights/3.png", ".4bpp");
+const u16 tileset_anims_space_5[16] = {};
 
-const u16 *const gTilesetAnims_EliteFour_WallLights[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_EliteFour_WallLights[] = {
     gTilesetAnims_EliteFour_WallLights_Frame0,
     gTilesetAnims_EliteFour_WallLights_Frame1,
     gTilesetAnims_EliteFour_WallLights_Frame2,
     gTilesetAnims_EliteFour_WallLights_Frame3
 };
 
-const u16 *const gTilesetAnims_EliteFour_FloorLight[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_EliteFour_FloorLight[] = {
     gTilesetAnims_EliteFour_FloorLight_Frame0,
     gTilesetAnims_EliteFour_FloorLight_Frame1
 };
 
-const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/0.png", ".4bpp");
-const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/1.png", ".4bpp");
-const u16 tileset_anims_space_6[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/0.png", ".4bpp");
+const u16 gTilesetAnims_MauvilleGym_ElectricGates_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville_gym/anim/electric_gates/1.png", ".4bpp");
+const u16 tileset_anims_space_6[16] = {};
 
-const u16 *const gTilesetAnims_MauvilleGym_ElectricGates[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_MauvilleGym_ElectricGates[] = {
     gTilesetAnims_MauvilleGym_ElectricGates_Frame0,
     gTilesetAnims_MauvilleGym_ElectricGates_Frame1
 };
 
-const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/0.png", ".4bpp");
-const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/1.png", ".4bpp");
-const u16 tileset_anims_space_7[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame0[] = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/0.png", ".4bpp");
+const u16 gTilesetAnims_BikeShop_BlinkingLights_Frame1[] = INCGFX_U16("data/tilesets/secondary/bike_shop/anim/blinking_lights/1.png", ".4bpp");
+const u16 tileset_anims_space_7[16] = {};
 
-const u16 *const gTilesetAnims_BikeShop_BlinkingLights[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_BikeShop_BlinkingLights[] = {
     gTilesetAnims_BikeShop_BlinkingLights_Frame0,
     gTilesetAnims_BikeShop_BlinkingLights_Frame1
 };
 
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame0[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/0_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/0_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame1[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/1_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/1_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame2[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/2_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/2_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame3[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/3_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/3_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame4[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/4_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/4_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame5[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/5_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/5_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame6[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/6_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/6_groudon.4bpp");
-const u16 gTilesetAnims_Sootopolis_StormyWater_Frame7[] TILESET_ANIMS_DATA = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/7_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/7_groudon.4bpp");
-const u16 tileset_anims_space_8[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame0[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/0_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/0_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame1[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/1_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/1_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame2[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/2_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/2_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame3[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/3_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/3_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame4[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/4_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/4_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame5[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/5_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/5_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame6[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/6_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/6_groudon.4bpp");
+const u16 gTilesetAnims_Sootopolis_StormyWater_Frame7[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/7_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/7_groudon.4bpp");
+const u16 tileset_anims_space_8[16] = {};
 
-const u16 gTilesetAnims_Unused1_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_1/0.png", ".4bpp");
-const u16 gTilesetAnims_Unused1_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_1/1.png", ".4bpp");
-const u16 gTilesetAnims_Unused1_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_1/2.png", ".4bpp");
-const u16 gTilesetAnims_Unused1_Frame3[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_1/3.png", ".4bpp");
+const u16 gTilesetAnims_Unused1_Frame0[] = INCGFX_U16("data/tilesets/secondary/unused_1/0.png", ".4bpp");
+const u16 gTilesetAnims_Unused1_Frame1[] = INCGFX_U16("data/tilesets/secondary/unused_1/1.png", ".4bpp");
+const u16 gTilesetAnims_Unused1_Frame2[] = INCGFX_U16("data/tilesets/secondary/unused_1/2.png", ".4bpp");
+const u16 gTilesetAnims_Unused1_Frame3[] = INCGFX_U16("data/tilesets/secondary/unused_1/3.png", ".4bpp");
 
-const u16 *const gTilesetAnims_Sootopolis_StormyWater[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_Sootopolis_StormyWater[] = {
     gTilesetAnims_Sootopolis_StormyWater_Frame0,
     gTilesetAnims_Sootopolis_StormyWater_Frame1,
     gTilesetAnims_Sootopolis_StormyWater_Frame2,
@@ -516,56 +515,55 @@ const u16 *const gTilesetAnims_Sootopolis_StormyWater[] TILESET_ANIMS_DATA = {
     gTilesetAnims_Sootopolis_StormyWater_Frame7
 };
 
-const u16 gTilesetAnims_BattlePyramid_Torch_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/0.png", ".4bpp");
-const u16 gTilesetAnims_BattlePyramid_Torch_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/1.png", ".4bpp");
-const u16 gTilesetAnims_BattlePyramid_Torch_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/2.png", ".4bpp");
-const u16 tileset_anims_space_9[16] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_BattlePyramid_Torch_Frame0[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/0.png", ".4bpp");
+const u16 gTilesetAnims_BattlePyramid_Torch_Frame1[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/1.png", ".4bpp");
+const u16 gTilesetAnims_BattlePyramid_Torch_Frame2[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/torch/2.png", ".4bpp");
+const u16 tileset_anims_space_9[16] = {};
 
-const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/0.png", ".4bpp");
-const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/1.png", ".4bpp");
-const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame2[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/2.png", ".4bpp");
-const u16 tileset_anims_space_10[7808] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame0[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/0.png", ".4bpp");
+const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame1[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/1.png", ".4bpp");
+const u16 gTilesetAnims_BattlePyramid_StatueShadow_Frame2[] = INCGFX_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/2.png", ".4bpp");
+const u16 tileset_anims_space_10[7808] = {};
 
-const u16 gTilesetAnims_Unused2_Frame0[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_2/0.png", ".4bpp");
-const u16 tileset_anims_space_11[224] TILESET_ANIMS_DATA = {};
+const u16 gTilesetAnims_Unused2_Frame0[] = INCGFX_U16("data/tilesets/secondary/unused_2/0.png", ".4bpp");
+const u16 tileset_anims_space_11[224] = {};
 
-const u16 gTilesetAnims_Unused2_Frame1[] TILESET_ANIMS_DATA = INCGFX_U16("data/tilesets/secondary/unused_2/1.png", ".4bpp");
+const u16 gTilesetAnims_Unused2_Frame1[] = INCGFX_U16("data/tilesets/secondary/unused_2/1.png", ".4bpp");
 
-const u16 *const gTilesetAnims_BattlePyramid_Torch[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_BattlePyramid_Torch[] = {
     gTilesetAnims_BattlePyramid_Torch_Frame0,
     gTilesetAnims_BattlePyramid_Torch_Frame1,
     gTilesetAnims_BattlePyramid_Torch_Frame2
 };
 
-const u16 *const gTilesetAnims_BattlePyramid_StatueShadow[] TILESET_ANIMS_DATA = {
+const u16 *const gTilesetAnims_BattlePyramid_StatueShadow[] = {
     gTilesetAnims_BattlePyramid_StatueShadow_Frame0,
     gTilesetAnims_BattlePyramid_StatueShadow_Frame1,
     gTilesetAnims_BattlePyramid_StatueShadow_Frame2
 };
 
-static const u16 *const sTilesetAnims_BattleDomeFloorLightPals[] TILESET_ANIMS_DATA = {
+static const u16 *const sTilesetAnims_BattleDomeFloorLightPals[] = {
     gTilesetAnims_BattleDomePals0_0,
     gTilesetAnims_BattleDomePals0_1,
     gTilesetAnims_BattleDomePals0_2,
     gTilesetAnims_BattleDomePals0_3,
 };
 
-#undef TILESET_ANIMS_DATA
 
 void ResetTilesetAnimBuffer(void)
 {
-    gUnknown_3000F34 = 0;
+    sTilesetDMA3TransferBufferSize = 0;
     CpuFill32(0, gUnknown_20372C4, sizeof gUnknown_20372C4);
 }
 
 void AppendTilesetAnimToBuffer(const u16 *src, u16 *dest, u16 size)
 {
-    if (gUnknown_3000F34 < 20)
+    if (sTilesetDMA3TransferBufferSize < 20)
     {
-        gUnknown_20372C4[gUnknown_3000F34].src = src;
-        gUnknown_20372C4[gUnknown_3000F34].dest = dest;
-        gUnknown_20372C4[gUnknown_3000F34].size = size;
-        gUnknown_3000F34 ++;
+        gUnknown_20372C4[sTilesetDMA3TransferBufferSize].src = src;
+        gUnknown_20372C4[sTilesetDMA3TransferBufferSize].dest = dest;
+        gUnknown_20372C4[sTilesetDMA3TransferBufferSize].size = size;
+        sTilesetDMA3TransferBufferSize ++;
     }
 }
 
@@ -573,10 +571,10 @@ void TransferTilesetAnimsBuffer(void)
 {
     int i;
 
-    for (i = 0; i < gUnknown_3000F34; i ++)
+    for (i = 0; i < sTilesetDMA3TransferBufferSize; i ++)
         DmaCopy16(3, gUnknown_20372C4[i].src, gUnknown_20372C4[i].dest, gUnknown_20372C4[i].size);
 
-    gUnknown_3000F34 = 0;
+    sTilesetDMA3TransferBufferSize = 0;
 }
 
 

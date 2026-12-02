@@ -487,7 +487,7 @@ void SwitchPartyMonSlots(u8 slot, u8 slot2);
 u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
 static void UpdatePartyToBattleOrder(void);
 static void UNUSED SwitchAliveMonIntoLeadSlot(void);
-void nullsub_35(void); // ReshowBattleScreenDummy
+void ReshowBattleScreenDummy(void); // ReshowBattleScreenDummy
 void ShowPartyMenuToShowcaseMultiBattleParty(void);
 static void Task_InitMultiPartnerPartySlideIn(u8 taskId);
 static void Task_MultiPartnerPartySlideIn(u8 taskId);
@@ -5910,14 +5910,14 @@ static u8 GetPartyLayoutFromBattleType(void)
 void OpenPartyMenuInBattle(u8 partyAction)
 {
     InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), partyAction, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, SetCB2ToReshowScreenAfterMenu2);
-    nullsub_35(); // ReshowBattleScreenDummy
+    ReshowBattleScreenDummy(); // ReshowBattleScreenDummy
     UpdatePartyToBattleOrder();
 }
 
 void ChooseMonForInBattleItem(void)
 {
     InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), PARTY_ACTION_USE_ITEM, FALSE, PARTY_MSG_USE_ON_WHICH_MON, Task_HandleChooseMonInput, CB2_ReturnToBagMenu);
-    nullsub_35(); // ReshowBattleScreenDummy
+    ReshowBattleScreenDummy(); // ReshowBattleScreenDummy
     UpdatePartyToBattleOrder();
 }
 

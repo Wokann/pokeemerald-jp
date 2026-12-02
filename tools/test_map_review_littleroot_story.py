@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Contiguous Ever Grande/Littleroot review includes the full intro scene."""
 import json
 from pathlib import Path
@@ -57,8 +58,9 @@ class LittlerootStoryTests(unittest.TestCase):
                                      rom[start - 0x08000000:stop - 0x08000000], label)
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_full_recorded_script_closures_keep_actual_native_macro_sizes(self):
-        batches = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())['batches']
+        batches = json.loads((ROOT / MANIFEST_PATH).read_text())['batches']
         for name, count in [('EverGrandeCity', 17), ('LittlerootTown', 238)]:
             selected = [b for b in batches if name in b['maps'] and b['review_type'] == 'direct_map_v4']
             self.assertEqual(len(selected), 1)

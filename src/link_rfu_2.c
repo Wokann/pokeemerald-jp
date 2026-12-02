@@ -78,9 +78,9 @@ EWRAM_DATA static struct RfuDebug sRfuDebug = {};
 // JP: RFU debugging helpers are the empty nullsub stubs (bound via ld_script).
 extern void Debug_PrintNum(u32 num, u8 x, u8 y, u8 color);
 extern void RfuSetStatus(u8 status, u16 errorInfo);
-extern void sub_0800A9F4(u32 status, u8 playerCount, u8 sendCount, bool8 connectionError);
+extern void SetLinkErrorBuffer(u32 status, u8 playerCount, u8 sendCount, bool8 connectionError);
 extern void Task_Idle(u8 taskId);
-// JP: Debug_PrintString is the empty nullsub_13 stub (bound via ld_script).
+// JP: Debug_PrintString is the empty Debug_PrintString stub (bound via ld_script).
 extern void Debug_PrintString(const void *str, u8 x, u8 y);
 
 // JP: assert strings bound via ld_script_jp.txt.
@@ -304,11 +304,11 @@ const TaskFunc sShutdownTasks[3] =
     Task_PlayerExchangeChat,
 };
 
-void nullsub_13(void)
+void Debug_PrintString(const void *str, u8 x, u8 y)
 {
 }
 
-void nullsub_5(void)
+void Debug_PrintNum(u32 num, u8 x, u8 y, u8 color)
 {
 }
 
@@ -2041,7 +2041,7 @@ static void RfuCheckErrorStatus(void)
             gWirelessCommType = 2;
         SetMainCallback2(CB2_LinkError);
         gMain.savedCallback = CB2_LinkError;
-        sub_0800A9F4((gRfu.errorInfo << 16) | (gRfu.errorParam0 << 8) | gRfu.errorParam1, gRfu.recvQueue.count, gRfu.sendQueue.count, RfuGetStatus() == RFU_STATUS_CONNECTION_ERROR);
+        SetLinkErrorBuffer((gRfu.errorInfo << 16) | (gRfu.errorParam0 << 8) | gRfu.errorParam1, gRfu.recvQueue.count, gRfu.sendQueue.count, RfuGetStatus() == RFU_STATUS_CONNECTION_ERROR);
         gRfu.errorState = RFU_ERROR_STATE_PROCESSED;
         CloseLink();
     }

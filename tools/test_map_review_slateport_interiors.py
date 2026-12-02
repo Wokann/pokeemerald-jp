@@ -195,15 +195,15 @@ class SlateportNativeTests(unittest.TestCase):
         review._context_warp_native(batch, self.native, errors)
         self.assertEqual(errors, [])
         renamed = dict(self.native, symbols=dict(self.native['symbols']))
-        renamed['symbols'].pop('ScriptContext1_Init', None)
+        renamed['symbols'].pop('ScriptContext_Init', None)
         errors = []
         review._context_warp_native(batch, renamed, errors)
-        self.assertEqual(errors, [])
+        self.assertEqual(errors, ['native_context_warp_symbol_mismatch:ScriptContext_Init'])
         bad = dict(self.native, symbols=dict(self.native['symbols']))
-        bad['symbols']['ScriptContext1_Init'] = {0x08000000}
+        bad['symbols']['ScriptContext_Init'] = {0x08000000}
         errors = []
         review._context_warp_native(batch, bad, errors)
-        self.assertIn('native_context_warp_init_alias_mismatch', errors)
+        self.assertIn('native_context_warp_owner_mismatch:ScriptContext_Init', errors)
         base = next(iter(self.native['symbols']['CB2_LoadMap'])) & ~1
         rom = bytearray(self.native['rom'])
         rom[base - 0x08000000:base - 0x08000000 + 16] = bytes(16)

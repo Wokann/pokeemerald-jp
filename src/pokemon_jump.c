@@ -521,7 +521,7 @@ extern const u8 gText_WantToPlayAgain2[];
 extern const u8 gText_SavingDontTurnOffPower[];
 extern const u8 gText_SomeoneDroppedOut2[];
 extern const u8 gText_CommunicationStandby4[];
-extern void sub_08198D88(void); // EraseYesNoWindow
+extern void EraseYesNoWindow(void); // EraseYesNoWindow
 static void ResetPlayersMonState(void); // ResetPlayersMonState
 static void SendPacket_MonInfo(struct PokemonJump_MonInfo *monInfo);
 static bool32 RecvPacket_MonInfo(int multiplayerId, struct PokemonJump_MonInfo *monInfo);
@@ -3639,7 +3639,7 @@ static void EraseMessage(void)
     {
     case 0:
         ClearMessageWindow(); // ClearMessageWindow
-        sub_08198D88(); // EraseYesNoWindow
+        EraseYesNoWindow(); // EraseYesNoWindow
         CopyBgTilemapBufferToVram(BG_INTERFACE);
         sPokemonJumpGfx->mainState++;
         break;

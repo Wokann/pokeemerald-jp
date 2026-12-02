@@ -34,11 +34,11 @@ void sub_081595D4(void);
 
 extern void SetCB2ToReshowScreenAfterMenu(u8 cursorPosition, u8 baseTileNum);
 extern void sub_08135944(void);
-extern void sub_0805D3C8(struct Sprite *sprite);
-extern void sub_08076320(u8 battler);
+extern void SpriteCB_TrainerSlideIn(struct Sprite *sprite);
+extern void StartHealthboxSlideIn(u8 battler);
 extern void sub_0814FA04(const u8 *text, u8 windowId);
 extern void TryGetStatusString(const u8 *text);
-extern void PlayCry1(u16 species, s8 pan);
+extern void PlayCry_Normal(u16 species, s8 pan);
 extern const SafariBufferCommandFunc sSafariBufferCommands[CONTROLLER_TERMINATOR_NOP + 1];
 
 void SpriteCB_Null4(void) {}
@@ -258,7 +258,7 @@ void SafariHandleDrawTrainerPic(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = DISPLAY_WIDTH;
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = -2;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].callback = sub_0805D3C8;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnHealthboxSpriteCallbackDummy;
 }
 
@@ -532,7 +532,7 @@ void SafariHandleFaintingCry(void)
 {
     u16 species = GetMonData3(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_SPECIES);
 
-    PlayCry1(species, 25);
+    PlayCry_Normal(species, 25);
     SafariBufferExecCompleted();
 }
 
@@ -546,7 +546,7 @@ void SafariHandleIntroSlide(void)
 void SafariHandleIntroTrainerBallThrow(void)
 {
     UpdateHealthboxAttribute(gHealthboxSpriteIds[gActiveBattler], &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], HEALTHBOX_SAFARI_ALL_TEXT);
-    sub_08076320(gActiveBattler);
+    StartHealthboxSlideIn(gActiveBattler);
     SetHealthboxSpriteVisible(gHealthboxSpriteIds[gActiveBattler]);
     gBattlerControllerFuncs[gActiveBattler] = CompleteWhenChosePokeblock;
 }

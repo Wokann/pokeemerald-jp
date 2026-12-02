@@ -137,7 +137,7 @@ PLAYER_CONTROLLER_COMMANDS_DATA static const u8 sUnused[] =
     0x48, 0x48, 0x20, 0x5A, 0x50, 0x50, 0x50, 0x58,
 };
 
-void nullsub_21(void) {}
+void BattleControllerDummy(void) {}
 __attribute__((naked)) void SetControllerToPlayer(void)
 {
     __asm__(".syntax unified\n\t"
@@ -2549,7 +2549,7 @@ __attribute__((naked)) void sub_08058308(void)
     );
 }
 
-__attribute__((naked)) void sub_080583C0(void)
+__attribute__((naked)) void SetBattleEndCallbacks(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2712,7 +2712,7 @@ __attribute__((naked)) void sub_080584C4(void)
         "	ldr r0, _08058530\n\t"
         "	ldr r0, [r0]\n\t"
         "	ldrb r0, [r0, #8]\n\t"
-        "	bl sub_0805DBFC\n\t"
+        "	bl BattleGfxSfxDummy3\n\t"
         "	ldrb r0, [r4]\n\t"
         "	adds r0, r0, r5\n\t"
         "	ldrb r1, [r0]\n\t"
@@ -3046,7 +3046,7 @@ __attribute__((naked)) void sub_08058750(void)
         "	ldr r0, _08058908\n\t"
         "	adds r1, r1, r0\n\t"
         "	adds r0, r2, #0\n\t"
-        "	bl sub_08172CD4\n\t"
+        "	bl TryShinyAnimation\n\t"
         "_08058790:\n\t"
         "	ldr r1, [r4]\n\t"
         "	ldrb r0, [r7]\n\t"
@@ -3071,7 +3071,7 @@ __attribute__((naked)) void sub_08058750(void)
         "	ldr r0, _08058908\n\t"
         "	adds r1, r1, r0\n\t"
         "	adds r0, r2, #0\n\t"
-        "	bl sub_08172CD4\n\t"
+        "	bl TryShinyAnimation\n\t"
         "_080587C2:\n\t"
         "	ldr r0, [r4]\n\t"
         "	ldrb r2, [r7]\n\t"
@@ -3130,7 +3130,7 @@ __attribute__((naked)) void sub_08058750(void)
         "	bl UpdateHealthboxAttribute\n\t"
         "	ldrb r0, [r7]\n\t"
         "	eors r0, r6\n\t"
-        "	bl sub_08076320\n\t"
+        "	bl StartHealthboxSlideIn\n\t"
         "	ldrb r0, [r7]\n\t"
         "	eors r0, r6\n\t"
         "	adds r0, r0, r4\n\t"
@@ -3153,7 +3153,7 @@ __attribute__((naked)) void sub_08058750(void)
         "	movs r2, #0\n\t"
         "	bl UpdateHealthboxAttribute\n\t"
         "	ldrb r0, [r4]\n\t"
-        "	bl sub_08076320\n\t"
+        "	bl StartHealthboxSlideIn\n\t"
         "	ldrb r0, [r4]\n\t"
         "	adds r0, r0, r5\n\t"
         "	ldrb r0, [r0]\n\t"
@@ -3646,7 +3646,7 @@ __attribute__((naked)) void sub_08058C3C(void)
         "	ldr r0, _08058CF4\n\t"
         "	adds r1, r1, r0\n\t"
         "	adds r0, r2, #0\n\t"
-        "	bl sub_08172CD4\n\t"
+        "	bl TryShinyAnimation\n\t"
         "_08058C6E:\n\t"
         "	ldr r4, _08058CF8\n\t"
         "	ldr r0, _08058CFC\n\t"
@@ -3691,7 +3691,7 @@ __attribute__((naked)) void sub_08058C3C(void)
         "	movs r2, #0\n\t"
         "	bl UpdateHealthboxAttribute\n\t"
         "	ldrb r0, [r5]\n\t"
-        "	bl sub_08076320\n\t"
+        "	bl StartHealthboxSlideIn\n\t"
         "	ldrb r0, [r5]\n\t"
         "	adds r0, r0, r4\n\t"
         "	ldrb r0, [r0]\n\t"
@@ -3721,7 +3721,7 @@ __attribute__((naked)) void sub_08058C3C(void)
     );
 }
 
-__attribute__((naked)) void c3_0802FDF4(void)
+__attribute__((naked)) void Task_PlayerController_RestoreBgmAfterCry(u8 taskId)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -3780,7 +3780,7 @@ __attribute__((naked)) void MoveSelectionDisplayMoveType(void)
         "	adds r0, r0, r6\n\t"
         "	ldrb r0, [r0]\n\t"
         "	movs r2, #0\n\t"
-        "	bl sub_080726F4\n\t"
+        "	bl UpdateHpTextInHealthbox\n\t"
         "	b _08058DA2\n\t"
         "	.align 2, 0\n\t"
         "_08058D80: .4byte gActiveBattler\n\t"
@@ -4488,7 +4488,7 @@ __attribute__((naked)) void sub_080592B8(void)
         "	bl GetMonData3\n\t"
         "	lsls r0, r0, #0x10\n\t"
         "	lsrs r0, r0, #0x10\n\t"
-        "	bl sub_0805DB50\n\t"
+        "	bl BattleGfxSfxDummy2\n\t"
         "	ldrb r0, [r4]\n\t"
         "	adds r0, r0, r5\n\t"
         "	ldrb r1, [r0]\n\t"
@@ -4732,7 +4732,7 @@ __attribute__((naked)) void OpenBagAndChooseItem(void)
         "	adds r0, r0, r1\n\t"
         "	ldr r1, _080594EC\n\t"
         "	str r1, [r0]\n\t"
-        "	bl nullsub_35\n\t"
+        "	bl ReshowBattleScreenDummy\n\t"
         "	bl FreeAllWindowBuffers\n\t"
         "	bl sub_081AA928\n\t"
         "_080594DC:\n\t"
@@ -5857,7 +5857,7 @@ __attribute__((naked)) void CopyPlayerMonData(void)
         "	bl GetMonData3\n\t"
         "	ldr r0, [sp, #0x84]\n\t"
         "	ldr r1, [sp, #0x8c]\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	adds r0, r4, #0\n\t"
         "	movs r1, #7\n\t"
         "	ldr r2, [sp, #0x88]\n\t"
@@ -8085,7 +8085,7 @@ __attribute__((naked)) void sub_0805AE74(void)
         "_0805AFC8: .4byte gBattlerPartyIndexes\n\t"
         "_0805AFCC: .4byte gBattleBufferA\n\t"
         "_0805AFD0: .4byte gPlayerParty\n\t"
-        "_0805AFD4: .4byte sub_0805D330 + 1\n\t"
+        "_0805AFD4: .4byte SpriteCB_WaitForBattlerBallReleaseAnim + 1\n\t"
         "_0805AFD8: .4byte gBattleControllerData\n\t"
         "_0805AFDC: .4byte gMultiuseSpriteTemplate\n\t"
         "_0805AFE0: .4byte gBattlerSpriteIds\n\t"
@@ -8564,7 +8564,7 @@ __attribute__((naked)) void PlayerHandleDrawTrainerPic(void)
         "_0805B3A0: .4byte gTrainerFrontPicPaletteTable\n\t"
         "_0805B3A4: .4byte gSprites\n\t"
         "_0805B3A8: .4byte 0x0000FFFE\n\t"
-        "_0805B3AC: .4byte sub_0805D3C8 + 1\n\t"
+        "_0805B3AC: .4byte SpriteCB_TrainerSlideIn + 1\n\t"
         "_0805B3B0:\n\t"
         "	ldr r5, _0805B460\n\t"
         "	ldrb r1, [r5]\n\t"
@@ -8656,7 +8656,7 @@ __attribute__((naked)) void PlayerHandleDrawTrainerPic(void)
         "_0805B468: .4byte gBattlerSpriteIds\n\t"
         "_0805B46C: .4byte gSprites\n\t"
         "_0805B470: .4byte 0x0000FFFE\n\t"
-        "_0805B474: .4byte sub_0805D3C8 + 1\n\t"
+        "_0805B474: .4byte SpriteCB_TrainerSlideIn + 1\n\t"
         "_0805B478: .4byte gBattlerControllerFuncs\n\t"
         "_0805B47C: .4byte PlayerHandleIntroSlide + 1\n\t"
         ".syntax divided\n\t"
@@ -8851,7 +8851,7 @@ __attribute__((naked)) void PlayerHandleTrainerSlide(void)
         "_0805B5FC: .4byte gBattlerSpriteIds\n\t"
         "_0805B600: .4byte gSprites\n\t"
         "_0805B604: .4byte 0x0000FFA0\n\t"
-        "_0805B608: .4byte sub_0805D3C8 + 1\n\t"
+        "_0805B608: .4byte SpriteCB_TrainerSlideIn + 1\n\t"
         "_0805B60C: .4byte gBattlerControllerFuncs\n\t"
         "_0805B610: .4byte PlayerHandleChosenMonReturnValue + 1\n\t"
         ".syntax divided\n\t"
@@ -9224,7 +9224,7 @@ __attribute__((naked)) void PlayerHandleMoveAnimation(void)
         "	push {r7}\n\t"
         "	ldr r5, _0805B9B4\n\t"
         "	ldrb r0, [r5]\n\t"
-        "	bl mplay_80342A4\n\t"
+        "	bl IsBattleSEPlaying\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0805B8DA\n\t"
@@ -9467,7 +9467,7 @@ __attribute__((naked)) void PlayerDoMoveAnimation(void)
         "	cmp r0, #0\n\t"
         "	bne _0805BB8C\n\t"
         "	movs r0, #0\n\t"
-        "	bl sub_0805E7B8\n\t"
+        "	bl SetBattlerSpriteAffineMode\n\t"
         "	adds r0, r4, #0\n\t"
         "	bl DoMoveAnim\n\t"
         "	ldr r0, [r7]\n\t"
@@ -9489,7 +9489,7 @@ __attribute__((naked)) void PlayerDoMoveAnimation(void)
         "	cmp r0, #0\n\t"
         "	bne _0805BB8C\n\t"
         "	movs r0, #1\n\t"
-        "	bl sub_0805E7B8\n\t"
+        "	bl SetBattlerSpriteAffineMode\n\t"
         "	ldr r0, [r7]\n\t"
         "	ldrb r2, [r6]\n\t"
         "	ldr r1, [r0]\n\t"
@@ -9606,7 +9606,7 @@ __attribute__((naked)) void PlayerHandlePrintString(void)
         "	bl BattleTv_SetDataBasedOnString\n\t"
         "	ldrb r0, [r5]\n\t"
         "	ldrh r1, [r4]\n\t"
-        "	bl BattleArena_DeductMindPoints\n\t"
+        "	bl BattleArena_DeductSkillPoints\n\t"
         "	pop {r4, r5}\n\t"
         "	pop {r0}\n\t"
         "	bx r0\n\t"
@@ -10280,7 +10280,7 @@ __attribute__((naked)) void PlayerHandleHealthBarUpdate(void)
         "	ldrb r0, [r0]\n\t"
         "	movs r1, #0\n\t"
         "	movs r2, #0\n\t"
-        "	bl sub_080726F4\n\t"
+        "	bl UpdateHpTextInHealthbox\n\t"
         "_0805C10E:\n\t"
         "	ldr r1, _0805C138\n\t"
         "	ldr r0, _0805C13C\n\t"
@@ -10391,7 +10391,7 @@ __attribute__((naked)) void PlayerHandleStatusIconUpdate(void)
         "	push {r4, lr}\n\t"
         "	ldr r4, _0805C23C\n\t"
         "	ldrb r0, [r4]\n\t"
-        "	bl mplay_80342A4\n\t"
+        "	bl IsBattleSEPlaying\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	bne _0805C234\n\t"
@@ -10451,7 +10451,7 @@ __attribute__((naked)) void PlayerHandleStatusAnimation(void)
         "	push {r4, r5, lr}\n\t"
         "	ldr r5, _0805C2B0\n\t"
         "	ldrb r0, [r5]\n\t"
-        "	bl mplay_80342A4\n\t"
+        "	bl IsBattleSEPlaying\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	bne _0805C2A8\n\t"
@@ -11045,7 +11045,7 @@ __attribute__((naked)) void PlayerHandleFaintingCry(void)
         "	movs r1, #0x19\n\t"
         "	rsbs r1, r1, #0\n\t"
         "	movs r2, #5\n\t"
-        "	bl PlayCry3\n\t"
+        "	bl PlayCry_ByMode\n\t"
         "	bl PlayerBufferExecCompleted\n\t"
         "	pop {r0}\n\t"
         "	bx r0\n\t"
@@ -11251,7 +11251,7 @@ __attribute__((naked)) void PlayerHandleIntroTrainerBallThrow(void)
         "_0805C7E4: .4byte gSprites\n\t"
         "_0805C7E8: .4byte 0x0000FFD8\n\t"
         "_0805C7EC: .4byte InitAndRunAnimFastLinearTranslation + 1\n\t"
-        "_0805C7F0: .4byte sub_0805C81C + 1\n\t"
+        "_0805C7F0: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite + 1\n\t"
         "_0805C7F4: .4byte 0x0000D6F8\n\t"
         "_0805C7F8: .4byte gTrainerBackPicPaletteTable\n\t"
         "_0805C7FC: .4byte gSaveBlock2Ptr\n\t"
@@ -11266,7 +11266,7 @@ __attribute__((naked)) void PlayerHandleIntroTrainerBallThrow(void)
     );
 }
 
-__attribute__((naked)) void sub_0805C81C(void)
+__attribute__((naked)) void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -11712,7 +11712,7 @@ __attribute__((naked)) void PlayerHandleBattleAnimation(void)
         "	sub sp, #4\n\t"
         "	ldr r5, _0805CBB8\n\t"
         "	ldrb r0, [r5]\n\t"
-        "	bl mplay_80342A4\n\t"
+        "	bl IsBattleSEPlaying\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	bne _0805CBD2\n\t"
@@ -11937,7 +11937,7 @@ __attribute__((naked)) void PlayerHandleCmd55(void)
         "_0805CD20: .4byte gSaveBlock2Ptr\n\t"
         "_0805CD24: .4byte 0x00000CA9\n\t"
         "_0805CD28: .4byte gBattlerControllerFuncs\n\t"
-        "_0805CD2C: .4byte sub_080583C0 + 1\n\t"
+        "_0805CD2C: .4byte SetBattleEndCallbacks + 1\n\t"
         ".syntax divided\n\t"
     );
 }

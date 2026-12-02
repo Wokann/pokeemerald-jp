@@ -743,7 +743,7 @@ static void (*const sMatchCall_GetNameAndDescFunctions[])(match_call_t, const u8
     MatchCall_GetNameAndDesc_Wally, MatchCall_GetNameAndDesc_Rival,
     MatchCall_GetNameAndDesc_NPC,
 };
-extern void sub_08196C74(u8 *dest);
+extern void BufferPokedexRatingForMatchCall(u8 *dest);
 
 
 // JP builds this as a jump table with a trailing 2-byte .align that the
@@ -995,7 +995,7 @@ static void MatchCall_GetMessage_Rival(match_call_t matchCall, u8 *dest)
 }
 static void MatchCall_GetMessage_Birch(match_call_t matchCall, u8 *dest)
 {
-    sub_08196C74(dest);
+    BufferPokedexRatingForMatchCall(dest);
 }
 static void sub_081D103C(const match_call_text_data_t *textData, u8 *dest)
 {

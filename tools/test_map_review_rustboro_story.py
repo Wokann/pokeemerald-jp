@@ -1,3 +1,4 @@
+from map_semantic_review import MANIFEST_PATH
 """Complete Rustboro scenes retain typed gender, flag-call and movement forms."""
 import json
 from pathlib import Path
@@ -66,8 +67,9 @@ class RustboroStoryProfileTests(unittest.TestCase):
                              ('May' if '_MAY_' in battle['trainer'] else 'Brendan') + 'Defeat')
 
     @unittest.skipUnless((ROOT / 'tools/preproc/preproc').is_file(), 'requires native build tools')
+    @unittest.skipUnless((ROOT / MANIFEST_PATH).is_file(), 'requires optional local map review records')
     def test_complete_recorded_macro_closure_uses_native_expansion(self):
-        manifest = json.loads((ROOT / 'tools/map_semantic_reviews.json').read_text())
+        manifest = json.loads((ROOT / MANIFEST_PATH).read_text())
         batches = [b for b in manifest['batches'] if 'RustboroCity' in b['maps']
                    and b['review_type'] == 'direct_map_v4']
         self.assertEqual(len(batches), 1, 'complete map must be explicitly reviewed')

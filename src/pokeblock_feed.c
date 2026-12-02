@@ -55,10 +55,10 @@ extern struct CompressedSpritePalette gUnknown_203B9E8;
 extern u8 gUnknown_203B968;
 extern s16 gUnknown_203B96A;
 extern s16 sub_0813700C(const struct Pokeblock *pokeblock, u8 field);
-extern s16 sub_08137054(u8 nature, const struct Pokeblock *pokeblock);
+extern s16 PokeblockGetGain(u8 nature, const struct Pokeblock *pokeblock);
 extern void sub_081370B4(const struct Pokeblock *pokeblock, u8 *dest);
 extern u8 sub_08136484(s16 x, s16 y, u8 subpriority);
-extern void PlayCry1(u16 species, s8 pan);
+extern void PlayCry_Normal(u16 species, s8 pan);
 
 #define sPokeblockFeed ((struct PokeblockFeed *)gUnknown_203B9E4)
 #define sPokeblockSpritePal gUnknown_203B9E8
@@ -878,7 +878,7 @@ void Task_HandleMonAtePokeblock(u8 taskId)
     struct Pokemon *mon = &gPlayerParty[gUnknown_203B968];
     struct Pokeblock *pokeblock = &gSaveBlock1Ptr->pokeblocks[gSpecialVar_ItemId];
 
-    gUnknown_203B96A = sub_08137054(GetNature(mon), pokeblock);
+    gUnknown_203B96A = PokeblockGetGain(GetNature(mon), pokeblock);
     GetMonNickname(mon, gStringVar1);
     sub_081370B4(pokeblock, gStringVar2);
 
@@ -949,7 +949,7 @@ void sub_0817A320(struct Sprite *sprite)
     sprite->y += sprite->sSpeed;
     sprite->sSpeed += sprite->sAccel;
     if (sprite->sSpeed == 0)
-        PlayCry1(sprite->sSpecies, 0);
+        PlayCry_Normal(sprite->sSpecies, 0);
 
     if (sprite->sSpeed == 9)
         sprite->callback = SpriteCallbackDummy;

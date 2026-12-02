@@ -655,7 +655,7 @@ gBikeCyclingChallenge = .;
 . += 0x1;
 gBikeCollisions = .;
 . += 0x3;
-gUnknown_203A824 = .;
+sBikeCyclingTimer = .;
 . += 0x4;
 gUnknown_203A828 = .;
 . += 0x1;
@@ -757,7 +757,7 @@ gUnknown_203B97C = .;
 . += 0x4;
 gUnknown_203B980 = .;
 . += 0x4;
-gUnknown_203B984 = .;
+gPlayerPCItemPageInfo = .;
 . += 0x2;
 gUnknown_203B986 = .;
 . += 0x2;
@@ -1000,12 +1000,3 @@ src/libc/stdlib/mallocr.o(.ewram.libc_malloc_runtime);
 . += 0x2c88;
 
 /* link module (asm/link.s, converted part) */
-gPlttBufferUnfaded = gPlttBufferUnfaded;
-gPlttBufferFaded = gPlttBufferFaded;
-gPaletteFade = gPaletteFade;
-gPaletteDecompressionBuffer = gPaletteDecompressionBuffer;
-gDecompressionBuffer = gDecompressionBuffer;
-sFieldMessageBoxMode = sFieldMessageBoxMode;
-
-sUnused1 = sClockInfo + 0x4;
-sUnused2 = sWindowIds + 0x2;

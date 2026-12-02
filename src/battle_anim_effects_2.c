@@ -23,7 +23,7 @@ void TranslateSpriteInEllipse(struct Sprite *sprite);
 void SetSpriteNextToMonHead(u8 battler, struct Sprite *sprite);
 void InitAnimLinearTranslationWithSpeedAndPos(struct Sprite *sprite);
 void SetGreyscaleOrOriginalPalette(u16 paletteNum, bool8 restoreOriginalColor);
-u32 sub_080A6E74(bool8, bool8, bool8, bool8, bool8, bool8, bool8);
+u32 GetBattlePalettesMask(bool8, bool8, bool8, bool8, bool8, bool8, bool8);
 
 static void AnimTask_Withdraw_Step(u8 taskId);
 static void AnimKinesisZapEnergy(struct Sprite *sprite);
@@ -3036,7 +3036,7 @@ static void AnimTask_FakeOut_Step2(u8 taskId)
     {
         gTasks[taskId].data[11] = 0x88;
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_LIGHTEN);
-        BlendPalettes(sub_080A6E74(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE), 16, RGB_WHITE);
+        BlendPalettes(GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE), 16, RGB_WHITE);
     }
     else if (gTasks[taskId].data[10] > 4)
     {

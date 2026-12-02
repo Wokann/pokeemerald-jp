@@ -3039,7 +3039,7 @@ __attribute__((naked)) void TV_PutSecretBaseVisitOnTheAir(void)
     );
 }
 
-__attribute__((naked)) void sub_080EECA4(void)
+__attribute__((naked)) void TryPutBreakingNewsOnAir(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -3278,7 +3278,7 @@ __attribute__((naked)) void TryPutLotteryWinnerReportOnAir(void)
     );
 }
 
-__attribute__((naked)) void sub_080EEE7C(void)
+__attribute__((naked)) void TryPutBattleSeminarOnAir(u16 foeSpecies, u16 species, u8 moveIndex, const u16 *movePtr, u16 betterMove)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -4483,7 +4483,7 @@ __attribute__((naked)) void sub_080EF7A8(void)
     );
 }
 
-__attribute__((naked)) void sub_080EF7CC(void)
+__attribute__((naked)) void IncrementDailyWildBattles(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -11961,7 +11961,7 @@ __attribute__((naked)) void DoTVShowBravoTrainerPokemonProfile(void)
         "	ldr r0, _080F1FD0\n\t"
         "	adds r1, r4, #0\n\t"
         "	adds r1, #8\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldrb r1, [r4, #0x13]\n\t"
         "	lsls r1, r1, #0x1d\n\t"
         "	lsrs r1, r1, #0x1d\n\t"
@@ -12763,7 +12763,7 @@ __attribute__((naked)) void DoTVShowTheNameRaterShow(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F26F8\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldr r4, _080F26FC\n\t"
         "	adds r0, r5, #0\n\t"
         "	bl TV_GetNicknameSumMod8\n\t"
@@ -12835,7 +12835,7 @@ __attribute__((naked)) void DoTVShowTheNameRaterShow(void)
         "_080F2768:\n\t"
         "	ldr r0, _080F279C\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	movs r4, #0\n\t"
         "	str r4, [sp]\n\t"
         "	str r5, [sp, #4]\n\t"
@@ -13003,7 +13003,7 @@ __attribute__((naked)) void DoTVShowTheNameRaterShow(void)
         "_080F28D4:\n\t"
         "	ldr r0, _080F28F4\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	bl TVShowDone\n\t"
         "_080F28E0:\n\t"
         "	ldr r0, _080F28F8\n\t"
@@ -13087,7 +13087,7 @@ __attribute__((naked)) void DoTVShowPokemonTodaySuccessfulCapture(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F29B8\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldrb r0, [r5, #0xf]\n\t"
         "	cmp r0, #1\n\t"
         "	bne _080F29C0\n\t"
@@ -13154,7 +13154,7 @@ __attribute__((naked)) void DoTVShowPokemonTodaySuccessfulCapture(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F2A40\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	b _080F2A66\n\t"
         "	.align 2, 0\n\t"
         "_080F2A34: .4byte gStringVar1\n\t"
@@ -13203,7 +13203,7 @@ __attribute__((naked)) void DoTVShowPokemonTodaySuccessfulCapture(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F2AC8\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldr r4, _080F2ACC\n\t"
         "	bl Random\n\t"
         "	ldrb r2, [r4]\n\t"
@@ -13232,7 +13232,7 @@ __attribute__((naked)) void DoTVShowPokemonTodaySuccessfulCapture(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F2AFC\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldrh r1, [r5, #0x10]\n\t"
         "	movs r0, #2\n\t"
         "	bl TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName\n\t"
@@ -13252,7 +13252,7 @@ __attribute__((naked)) void DoTVShowPokemonTodaySuccessfulCapture(void)
         "	bl StringCopy\n\t"
         "	ldr r0, _080F2B2C\n\t"
         "	adds r1, r5, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "_080F2B1A:\n\t"
         "	ldr r1, _080F2B30\n\t"
         "	movs r0, #0xb\n\t"
@@ -13867,7 +13867,7 @@ __attribute__((naked)) void DoTVShowPokemonFanClubOpinions(void)
         "	ldr r0, _080F3104\n\t"
         "	adds r1, r4, #0\n\t"
         "	adds r1, #0x10\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldrb r0, [r4, #4]\n\t"
         "	lsrs r0, r0, #4\n\t"
         "	adds r0, #1\n\t"
@@ -19291,7 +19291,7 @@ __attribute__((naked)) void DoTVShowPokemonContestLiveUpdates2(void)
         "	ldr r0, _080F5F6C\n\t"
         "	adds r1, r4, #0\n\t"
         "	adds r1, #0xb\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	bl TVShowDone\n\t"
         "_080F5F56:\n\t"
         "	ldr r0, _080F5F70\n\t"

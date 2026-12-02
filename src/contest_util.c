@@ -4248,7 +4248,7 @@ __attribute__((naked)) void sub_080F7E38(void)
         "	bne _080F7EA0\n\t"
         "	ldrh r0, [r4, #0x30]\n\t"
         "	movs r1, #0\n\t"
-        "	bl PlayCry1\n\t"
+        "	bl PlayCry_Normal\n\t"
         "	movs r0, #0\n\t"
         "	strh r0, [r4, #0x30]\n\t"
         "	b _080F7EA0\n\t"
@@ -5538,7 +5538,7 @@ __attribute__((naked)) void TryEnterContestMon(void)
         "	ldrb r1, [r1]\n\t"
         "	bl sub_080DA330\n\t"
         "	ldrb r0, [r4]\n\t"
-        "	bl sub_080DA800\n\t"
+        "	bl CalculateRound1Points\n\t"
         "_080F87EE:\n\t"
         "	ldr r0, _080F8808\n\t"
         "	strh r5, [r0]\n\t"
@@ -6174,7 +6174,7 @@ __attribute__((naked)) void sub_080F8C64(void)
     );
 }
 
-__attribute__((naked)) void sub_080F8C90(void)
+__attribute__((naked)) void StartContest(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -6248,7 +6248,7 @@ __attribute__((naked)) void sub_080F8CDC(void)
     );
 }
 
-__attribute__((naked)) void sub_080F8D08(void)
+__attribute__((naked)) void ShowContestResults(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -6290,7 +6290,7 @@ __attribute__((naked)) void GetContestPlayerId(void)
     );
 }
 
-__attribute__((naked)) void sub_080F8D48(u8 category)
+__attribute__((naked)) void ContestLinkTransfer(u8 category)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -6537,12 +6537,12 @@ __attribute__((naked)) void sub_080F8E40(void)
         "	blo _080F8EE2\n\t"
         "_080F8EFC:\n\t"
         "	mov r0, r8\n\t"
-        "	bl sub_080F8F64\n\t"
+        "	bl LinkContest_GetLeaderIndex\n\t"
         "	ldr r1, _080F8F2C\n\t"
         "	strb r0, [r1]\n\t"
         "	ldr r0, _080F8F30\n\t"
         "	ldrb r0, [r0]\n\t"
-        "	bl sub_080DA800\n\t"
+        "	bl CalculateRound1Points\n\t"
         "	ldr r1, _080F8F34\n\t"
         "	ldr r2, _080F8F38\n\t"
         "	adds r0, r6, #0\n\t"
@@ -6588,7 +6588,7 @@ __attribute__((naked)) void sub_080F8F3C(void)
     );
 }
 
-__attribute__((naked)) void sub_080F8F64(void)
+__attribute__((naked)) u8 LinkContest_GetLeaderIndex(u8 *ids)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -6625,7 +6625,7 @@ __attribute__((naked)) void sub_080F8F64(void)
     );
 }
 
-__attribute__((naked)) void sub_080F8F98(void)
+__attribute__((naked)) void Task_LinkContest_FinalizeConnection(u8 taskId)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

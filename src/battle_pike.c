@@ -581,7 +581,7 @@ __attribute__((naked)) void sub_081A7198(void)
         "	movs r2, #4\n\t"
         "	orrs r0, r2\n\t"
         "	strb r0, [r1]\n\t"
-        "	bl save_serialize_map\n\t"
+        "	bl SaveMapView\n\t"
         "	movs r0, #1\n\t"
         "	bl TrySavingData\n\t"
         "	pop {r4}\n\t"

@@ -40,7 +40,7 @@ struct EvoInfo
 
 extern struct EvoInfo *gUnknown_203A84C;
 extern struct Evolution gEvolutionTable[][EVOS_PER_MON];
-extern u8 *StringCopy10(u8 *dest, const u8 *src);
+extern u8 *StringCopy_Nickname(u8 *dest, const u8 *src);
 extern void sub_0813DAB4(void);
 extern void sub_0813DAC4(u8 taskId);
 extern void Task_EvolutionScene(u8 taskId);
@@ -194,7 +194,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     AllocateMonSpritesGfx();
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
-    StringCopy10(gStringVar1, name);
+    StringCopy_Nickname(gStringVar1, name);
     StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
 
     currSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -416,7 +416,7 @@ void TradeEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, u8 preEvoSprit
     u8 id;
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
-    StringCopy10(gStringVar1, name);
+    StringCopy_Nickname(gStringVar1, name);
     StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
 
     gAffineAnimsDisabled = TRUE;
@@ -1088,7 +1088,7 @@ __attribute__((naked)) void Task_EvolutionScene(u8 taskId)
         "	bl GetMonData3\n\t"
         "	ldr r0, _0813EB54\n\t"
         "	add r1, sp, #4\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldr r0, _0813EB58\n\t"
         "	cmp r6, r0\n\t"
         "	bne _0813EB5C\n\t"
@@ -1688,7 +1688,7 @@ __attribute__((naked)) void Task_EvolutionScene(u8 taskId)
         "	beq _0813F068\n\t"
         "	b _0813F26C\n\t"
         "_0813F068:\n\t"
-        "	bl sub_081C14C8\n\t"
+        "	bl GetMoveSlotToReplace\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r6, r0, #0x18\n\t"
         "	cmp r6, #4\n\t"
@@ -2028,7 +2028,7 @@ __attribute__((naked)) void Task_TradeEvolutionScene(u8 taskId)
         "	adds r4, r4, r0\n\t"
         "	ldrh r0, [r4, #0xa]\n\t"
         "	movs r1, #0\n\t"
-        "	bl PlayCry1\n\t"
+        "	bl PlayCry_Normal\n\t"
         "	b _0813F7AE\n\t"
         "	.align 2, 0\n\t"
         "_0813F370: .4byte gTasks\n\t"
@@ -2383,7 +2383,7 @@ __attribute__((naked)) void Task_TradeEvolutionScene(u8 taskId)
         "	bl GetMonData3\n\t"
         "	ldr r0, _0813F69C\n\t"
         "	add r1, sp, #0xc\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	ldr r0, _0813F6A0\n\t"
         "	cmp r6, r0\n\t"
         "	bne _0813F6A4\n\t"
@@ -2961,7 +2961,7 @@ __attribute__((naked)) void Task_TradeEvolutionScene(u8 taskId)
         "	beq _0813FB8A\n\t"
         "	b _0813FD8C\n\t"
         "_0813FB8A:\n\t"
-        "	bl sub_081C14C8\n\t"
+        "	bl GetMoveSlotToReplace\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r6, r0, #0x18\n\t"
         "	cmp r6, #4\n\t"

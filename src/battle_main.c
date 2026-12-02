@@ -3536,7 +3536,7 @@ __attribute__((naked)) void BattleTurnPassed(void)
         "beq _0803B622\n\t"
         "b _0803B7BC\n\t"
         "_0803B622:\n\t"
-        "bl BattleScriptPop\n\t"
+        "bl DoBattlerEndTurnEffects\n\t"
         "lsls r0, r0, #0x18\n\t"
         "cmp r0, #0\n\t"
         "beq _0803B62E\n\t"
@@ -4177,7 +4177,7 @@ __attribute__((naked)) void HandleEndTurn_FinishBattle(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0\n\t"
         "	beq _0803DA12\n\t"
-        "	bl sub_080EECA4\n\t"
+        "	bl TryPutBreakingNewsOnAir\n\t"
         "_0803DA12:\n\t"
         "	bl RecordedBattle_SetPlaybackFinished\n\t"
         "	movs r0, #3\n\t"
@@ -4633,7 +4633,7 @@ __attribute__((naked)) void SetPlayerBerryDataInBattleStruct(void)
 }
 
 
-__attribute__((naked)) void sub_08037770(u8 a)
+__attribute__((naked)) void SetMultiPartnerMenuParty(u8 a)
 {
     __asm__(".syntax unified\n\t"
         "	push {r4, r5, r6, r7, lr}\n\t"
@@ -8464,7 +8464,7 @@ __attribute__((naked)) void CB2_PreInitMultiBattle(void)
         "	bl Alloc\n\t"
         "	str r0, [r4]\n\t"
         "	movs r0, #0\n\t"
-        "	bl sub_08037770\n\t"
+        "	bl SetMultiPartnerMenuParty\n\t"
         "	bl BitmaskAllOtherLinkPlayers\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"

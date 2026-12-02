@@ -7,12 +7,12 @@
 
 ## 当前快照
 
-- 严格 C：10864/16037 (67.74%，保守可证下界)；naked 汇编地址：4962；strict/naked 交集：0。
+- 严格 C：10864/15994 (67.93%，保守可证下界)；naked 汇编地址：4962；strict/naked 交集：0。
 - 源码函数体库存：非 naked 10869、naked 4962；地址已绑定 15826、未解析 5；指标证据状态：conservative_verified_lower_bound。
 - inline 源码定义：5；对象证实无独立入口 5；其他未解析 0。这些是源码库存单位，不是 ROM 分母。
 - 旧名称 fan-out 指标已失效；修正绑定导致计数下降属于测量纠错，不是反编译退步。排除 naked 前自然交集：旧 63、新 0。
-- 模块归位：10192/10864 (93.81%)；路径对齐：10017/10864 (92.20%)；US 标准名仍为 funcmap 候选，并非语义复核结论。
-- JP 路径独有 C 清单：41；无 US 标准函数 owner 的语义缺口模块：124（两种口径，不沿用旧固定数）；同一源同名多地址未解析定义：0。
+- 模块归位：10224/10864 (94.11%)；路径对齐：10049/10864 (92.50%)；US 标准名仍为 funcmap 候选，并非语义复核结论。
+- JP 路径独有 C 清单：43；无 US 标准函数 owner 的语义缺口模块：115（两种口径，不沿用旧固定数）；同一源同名多地址未解析定义：0。
 - 过渡文件：tail=1、rest=0、mid=0、stub=0、address=0。
 - incbin：1140 引用、1138 条唯一路径、原始二进制 78、非原始 1062、缺失资源 0；可见 baserom 范围 1 条/0x3F7C8 字节，未限定范围 0 条。
 - 资源采集口径：物理源码引用（含全部源码分支），非默认构建发射量；未解决/条件诊断 0 条。INCGFX 单列 7631 次、6971 个源资产，生成上下文诊断 7631 条，不计入 incbin 分母。
@@ -25,10 +25,10 @@
 
 ## 自然段与文件归属
 
-- 链接脚本具名选择器（包含本地 include）：.text=6428、.rodata=1930、.bss=523；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
+- 链接脚本具名选择器（包含本地 include）：.text=3239、.rodata=1925、.bss=523；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
 - 实际 JP ELF/map 输入证据：map_ELF_extents_consistent。
-- 正长度链接输入段：9854；实际具名输入：.text=6424、.rodata=2081、.bss=523。
-- 当前对象内没有具名输入段的对象数：575/853（只观察发射形式，不代表语义归属或高级化完成）。
+- 正长度链接输入段：6716；实际具名输入：.text=3237、.rodata=2076、.bss=523。
+- 当前对象内没有具名输入段的对象数：588/855（只观察发射形式，不代表语义归属或高级化完成）。
 - 同一当前对象分散在 rodata 中的连续区间示例：`src/graphics.o`=67、`src/strings.o`=48、`src/pokemon_storage_system.o`=8、`src/easy_chat.o`=7、`src/frontier_pass.o`=6。这些是待审查布局，不据此自动指定目标文件。
 - 真实主题归属与细粒度资源边界完成率：unavailable；本统计不作语义验收。普通段、ROM 字节匹配、C 还原率及归属复核须分别验证。
 
@@ -45,7 +45,7 @@
 | 资产命名 | 被引用的 `graphics/`、`sound/` 路径与 US 同名文件比较；仅生成候选，不自动改名。 |
 | 地图脚本 owner | `scripts.inc` 与 map-table 实际首 owner 名的交集 / 去重首 owner；共享表只属于首次出现地图。 |
 | 地图结构完整 | 同一地图具 `map.json`，且其 scripts/events 为本地图的物理文件与上层 include，或为 map.json 明示、header 精确指向且在 JP `data/` 有真实标签定义的共享 owner；只说明结构已拆分。 |
-| 地图静态语义复核 | 只接受 tools/map_semantic_reviews.json 中显式复核决定；校验地图源码、生成规则、宏/常量、布局资源、共享调用和 JP ELF/map/ROM 区间。缺证或失效不计当前有效数；无登记仍为 not_recorded。只覆盖条目声明的静态字段/控制流范围，不代表运行时玩法或共享系统全生命周期已验证。 |
+| 地图静态语义复核 | 只接受 .tmp/agent-work/audit/map_semantic_reviews.json 中显式复核决定；校验地图源码、生成规则、宏/常量、布局资源、共享调用和 JP ELF/map/ROM 区间。缺证或失效不计当前有效数；无登记仍为 not_recorded。只覆盖条目声明的静态字段/控制流范围，不代表运行时玩法或共享系统全生命周期已验证。 |
 | 三流地图会合 | 以 `data/event_scripts.s`、`data/map_events.s`（旧树回退 `data/data_b2d_mid26.s`）和 `data/maps.s` 的同图记录连接 scripts、events、地图头/布局/tileset。别名和 baserom 范围均为待办，不构成完成。 |
 | script_data 顶层分区 | US linker 提供 8 个对象的目标 owner 顺序；JP linker map 提供实际范围和锚点。只在 JP 起止标签、末尾位置与 ROM 比对均成立时，才允许拆出一个 owner。 |
 | JP 路径独有 C 清单 | JP src/**/*.c 路径与 US 的差集；包含零函数的文本/数据包装文件。独立于无 US 标准函数 owner 的语义缺口模块清单。 |
@@ -77,3 +77,18 @@ flock /tmp/pokeemerald-jp-build.lock bash -lc 'make clean && make -j16 && make c
 ```
 
 只有末行 `pokeemerald_jp.gba: OK` 才可提交。
+
+## 本阶段的链接清理与临时数据片段
+
+本阶段清除了 ld_script_jp.txt 的 692 条具名赋值，以及其两个 sym include 中的 11 条自赋值／兼容别名；三个文件均无“名字 = 另一个名字”赋值。恢复了 50 个代码单元的普通 .text 输出，删除逐函数结束对齐过滤。具名源码选择器仍有 .text 3239、.rodata 1925、.bss 523；这些计数含待核验的平台特殊段，不能直接等同于已确认的临时段数量。
+
+以下两个文件是 event_object_movement 的临时 C 数据片段，使用普通 .rodata，保留已经还原的 C 数组、指针表和字符串。它们不是新确认的 JP 原始编译单元边界；所属主题剩余 rodata 的源码顺序恢复后，应归并回主文件或其正常私有数据头文件。旧过渡文件正则没有计入 _data_N.c，因此另列这 2 项，不以旧统计中的 tail=1 掩盖它们。
+
+| 临时文件 | JP ROM 半开范围 | 归并目标 |
+| --- | --- | --- |
+| src/event_object_movement_data_1.c | 0x084E5F20–0x084E5FF4 | src/event_object_movement.c / 对应私有数据头文件 |
+| src/event_object_movement_data_2.c | 0x084E6BBC–0x084E6CB6 | src/event_object_movement.c / 对应私有数据头文件 |
+
+两个片段的实际对象范围共 462 字节；其后 0x084E6CB6–0x084E6CB8 的 2 字节为链接器对齐空隙，不归入第二个源码对象。两个片段包含此前相邻的真实动作／步时常量，使数组、指针表和 JP 字符串自然对齐；未新增填充字段或汇编数据文件。本批新增 C 函数实现为 0，不能计为新增高级化。旧 source-name 工具当前库存为 10827/10894 = 99.38%；该旧库存会随命名去重变化，不据此认定新增实现。
+
+地图语义复核记录属于可选的本地审计证据，已移至被忽略的 .tmp/agent-work/audit/map_semantic_reviews.json，不再作为受跟踪工程文件或游戏构建输入。缺少本地记录时报告 not_recorded；本快照的 518/518 当前复核数依赖本地已有证据，不声称仅凭 Git checkout 就拥有这些人工决定。

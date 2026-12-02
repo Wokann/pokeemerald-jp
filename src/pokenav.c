@@ -50,8 +50,8 @@ static void Task_Pokenav(u8);
 static void CB2_InitPokenavForTutorial(void);
 
 // JP names for cross-module functions not yet converted to C.
-extern bool32 IsUpdateLinkStateCBActive(void);
-extern bool32 sub_08086EFC(void);
+extern bool32 IsOverworldLinkActive(void);
+extern bool32 Overworld_IsRecvQueueAtMax(void);
 
 const struct PokenavCallbacks PokenavMenuCallbacks[15] =
 {
@@ -215,7 +215,7 @@ u32 CreateLoopedTask(LoopedTask loopedTask, u32 priority)
 {
     u16 taskId;
 
-    if (!IsUpdateLinkStateCBActive())
+    if (!IsOverworldLinkActive())
         taskId = CreateTask(Task_RunLoopedTask, priority);
     else
         taskId = CreateTask(Task_RunLoopedTask_LinkMode, priority);
@@ -291,7 +291,7 @@ static void Task_RunLoopedTask_LinkMode(u8 taskId)
     s16 *state;
     u32 action;
 
-    if (sub_08086EFC())
+    if (Overworld_IsRecvQueueAtMax())
         return;
 
     task = (LoopedTask)GetWordTaskArg(taskId, 1);

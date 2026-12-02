@@ -1186,7 +1186,7 @@ void InteractWithShieldOrTVDecoration(void)
 }
 
 
-bool8 sub_080FB654(u16 x, u8 y)
+bool8 IsLargeBreakableDecoration(u16 x, u8 y)
 {
     if (!CurMapIsSecretBase())
         return FALSE;

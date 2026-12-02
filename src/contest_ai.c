@@ -3692,7 +3692,7 @@ __attribute__((naked)) void ContestAICmd_get_used_combo_starter(void)
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r4, r0, #0x18\n\t"
         "	adds r0, r4, #0\n\t"
-        "	bl sub_080DD94C\n\t"
+        "	bl IsContestantAllowedToCombo\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	cmp r0, #0\n\t"
         "	beq _08157A54\n\t"

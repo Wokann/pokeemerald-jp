@@ -136,7 +136,7 @@ __attribute__((naked)) void FreeAllOverworldWindowBuffers()
     );
 }
 
-__attribute__((naked)) void sub_08196DF4(void)
+__attribute__((naked)) void InitTextBoxGfxAndPrinters(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1266,7 +1266,7 @@ __attribute__((naked)) void sub_08197650(void)
     );
 }
 
-__attribute__((naked)) void sub_08197680(void)
+__attribute__((naked)) void Menu_LoadStdPal(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -1710,7 +1710,7 @@ __attribute__((naked)) void AddTextPrinterWithCallbackForMessage(bool8 canSpeedU
     );
 }
 
-__attribute__((naked)) void sub_081978F0(void)
+__attribute__((naked)) void EraseFieldMessageBox(bool8 copyToVram)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -4514,7 +4514,7 @@ s8 Menu_ProcessInputNoWrapClearOnChoose(void)
 }
 
 
-__attribute__((naked)) void sub_08198D88(void)
+__attribute__((naked)) void EraseYesNoWindow(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -5414,7 +5414,7 @@ __attribute__((naked)) void sub_081993A0(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08199414\n\t"
-        "	bl GetLRKeysState\n\t"
+        "	bl GetLRKeysPressed\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #1\n\t"
@@ -5431,7 +5431,7 @@ __attribute__((naked)) void sub_081993A0(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0\n\t"
         "	bne _08199436\n\t"
-        "	bl GetLRKeysState\n\t"
+        "	bl GetLRKeysPressed\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #2\n\t"
@@ -5507,7 +5507,7 @@ __attribute__((naked)) void Menu_ProcessInputGridLayout(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0\n\t"
         "	bne _081994B8\n\t"
-        "	bl GetLRKeysState\n\t"
+        "	bl GetLRKeysPressed\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #1\n\t"
@@ -5522,7 +5522,7 @@ __attribute__((naked)) void Menu_ProcessInputGridLayout(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0\n\t"
         "	bne _081994D4\n\t"
-        "	bl GetLRKeysState\n\t"
+        "	bl GetLRKeysPressed\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #2\n\t"
@@ -5603,7 +5603,7 @@ __attribute__((naked)) void sub_081994F4(void)
         "_08199554:\n\t"
         "	cmp r1, #0x20\n\t"
         "	beq _08199564\n\t"
-        "	bl sub_08122118\n\t"
+        "	bl GetLRKeysPressedAndHeld\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #1\n\t"
@@ -5620,7 +5620,7 @@ __attribute__((naked)) void sub_081994F4(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0x10\n\t"
         "	beq _08199586\n\t"
-        "	bl sub_08122118\n\t"
+        "	bl GetLRKeysPressedAndHeld\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #2\n\t"
@@ -5694,7 +5694,7 @@ __attribute__((naked)) void sub_081995A0(void)
         "_081995F4:\n\t"
         "	cmp r1, #0x20\n\t"
         "	beq _08199604\n\t"
-        "	bl sub_08122118\n\t"
+        "	bl GetLRKeysPressedAndHeld\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #1\n\t"
@@ -5709,7 +5709,7 @@ __attribute__((naked)) void sub_081995A0(void)
         "	ands r0, r1\n\t"
         "	cmp r0, #0x10\n\t"
         "	beq _08199620\n\t"
-        "	bl sub_08122118\n\t"
+        "	bl GetLRKeysPressedAndHeld\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
         "	cmp r0, #2\n\t"
@@ -6290,7 +6290,7 @@ __attribute__((naked)) void sub_08199954(void)
     );
 }
 
-__attribute__((naked)) void sub_081999D4(void)
+__attribute__((naked)) void AddValToTilemapBuffer(void *ptr, int delta, int width, int height, bool32 isAffine)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

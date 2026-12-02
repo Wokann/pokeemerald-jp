@@ -2086,7 +2086,7 @@ __attribute__((naked)) void sub_081D58B0(void)
     );
 }
 
-__attribute__((naked)) void sub_081D590C(void)
+__attribute__((naked)) void GenerateTrainerHillFloorLayout(u16 *mapArg)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2327,7 +2327,7 @@ __attribute__((naked)) void sub_081D5A9C(void)
     );
 }
 
-__attribute__((naked)) void sub_081D5ABC(void)
+__attribute__((naked)) const struct WarpEvent* SetWarpDestinationTrainerHill4F(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2344,7 +2344,7 @@ __attribute__((naked)) void sub_081D5ABC(void)
     );
 }
 
-__attribute__((naked)) void sub_081D5AD0(void)
+__attribute__((naked)) const struct WarpEvent* SetWarpDestinationTrainerHillFinalFloor(u8 warpEventId)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -2361,7 +2361,7 @@ __attribute__((naked)) void sub_081D5AD0(void)
         "	.align 2, 0\n\t"
         "_081D5AE4: .4byte gMapHeader\n\t"
         "_081D5AE8:\n\t"
-        "	bl sub_081D5E30\n\t"
+        "	bl GetNumFloorsInTrainerHillChallenge\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r2, r0, #0x18\n\t"
         "	movs r1, #0xff\n\t"
@@ -2845,7 +2845,7 @@ __attribute__((naked)) void sub_081D5DCC(void)
     );
 }
 
-__attribute__((naked)) void sub_081D5E30(void)
+__attribute__((naked)) u8 GetNumFloorsInTrainerHillChallenge(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

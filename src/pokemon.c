@@ -3901,7 +3901,7 @@ __attribute__((naked)) void CreateObedientMon(void)
     );
 }
 
-__attribute__((naked)) void sub_08068438(void)
+__attribute__((naked)) bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battler)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -4256,7 +4256,7 @@ __attribute__((naked)) void sub_08068688(void)
     );
 }
 
-__attribute__((naked)) void sub_080686F0(void)
+__attribute__((naked)) u16 GetUnionRoomTrainerClass(void)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -9610,7 +9610,7 @@ __attribute__((naked)) void SendMonToPC(void)
         "	strh r5, [r0]\n\t"
         "	ldr r0, _0806AFD4\n\t"
         "	strh r6, [r0]\n\t"
-        "	bl get_unknown_box_id\n\t"
+        "	bl GetPCBoxToSendMon\n\t"
         "	lsls r0, r0, #0x10\n\t"
         "	lsrs r0, r0, #0x10\n\t"
         "	cmp r0, r5\n\t"
@@ -10663,7 +10663,7 @@ __attribute__((naked)) void CopyPlayerPartyMonToBattleData(u8 battler, u8 partyI
         "	adds r0, #0x24\n\t"
         "	adds r0, r5, r0\n\t"
         "	mov r1, sp\n\t"
-        "	bl StringCopy10\n\t"
+        "	bl StringCopy_Nickname\n\t"
         "	mov r2, sl\n\t"
         "	adds r2, #0x30\n\t"
         "	adds r2, r5, r2\n\t"
@@ -16588,7 +16588,7 @@ __attribute__((naked)) void sub_0806E2E4(void)
     );
 }
 
-__attribute__((naked)) void sub_0806E30C(void)
+__attribute__((naked)) s8 GetFlavorRelationByPersonality(u32 personality, u8 flavor)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -17268,7 +17268,7 @@ __attribute__((naked)) void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16
         "	lsls r1, r1, #0x18\n\t"
         "	asrs r1, r1, #0x18\n\t"
         "	adds r0, r4, #0\n\t"
-        "	bl PlayCry1\n\t"
+        "	bl PlayCry_Normal\n\t"
         "_0806E808:\n\t"
         "	ldr r0, _0806E80C\n\t"
         "	b _0806E886\n\t"
@@ -17280,7 +17280,7 @@ __attribute__((naked)) void DoMonFrontSpriteAnimation(struct Sprite *sprite, u16
         "	lsls r1, r1, #0x18\n\t"
         "	asrs r1, r1, #0x18\n\t"
         "	adds r0, r4, #0\n\t"
-        "	bl PlayCry1\n\t"
+        "	bl PlayCry_Normal\n\t"
         "	adds r0, r4, #0\n\t"
         "	bl HasTwoFramesAnimation\n\t"
         "	lsls r0, r0, #0x18\n\t"
@@ -17552,7 +17552,7 @@ __attribute__((naked)) void sub_0806E994(void)
     );
 }
 
-__attribute__((naked)) void sub_0806EA10(void)
+__attribute__((naked)) u8 GetOpposingLinkMultiBattlerId(bool8 rightSide, u8 multiplayerId)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"

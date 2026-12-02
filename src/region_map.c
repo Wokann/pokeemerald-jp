@@ -5100,7 +5100,7 @@ __attribute__((naked)) static void CB_ExitFlyMap(void)
         "	rsbs r2, r2, #0\n\t"
         "	bl SetWarpDestinationToMapWarp\n\t"
         "_08124EE2:\n\t"
-        "	bl sub_080B6134\n\t"
+        "	bl ReturnToFieldFromFlyMapSelect\n\t"
         "	b _08124EEE\n\t"
         "_08124EE8:\n\t"
         "	ldr r0, _08124F0C\n\t"
