@@ -18,8 +18,7 @@ src/egg_hatch.o(.bss);
 /* Unidentified JP BSS bytes 0x03000DE4-0x03000DE8; not assumed alignment. */
 . += 0x4;
 src/berry_blender.o(.bss);
-sPlayTimeCounterState = .;
-. += 0x4;
+src/play_time.o(.bss);
 src/overworld.o(.bss.sUnusedOverworldCallback);
 src/overworld.o(.bss.sPlayerLinkStates);
 src/overworld.o(.bss.sPlayerKeyInterceptCallback);

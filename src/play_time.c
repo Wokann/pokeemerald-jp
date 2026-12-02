@@ -8,7 +8,7 @@ enum
     MAXED_OUT
 };
 
-extern u8 sPlayTimeCounterState;
+static u8 sPlayTimeCounterState;
 
 void PlayTimeCounter_Reset(void)
 {

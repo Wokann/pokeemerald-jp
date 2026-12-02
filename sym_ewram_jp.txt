@@ -43,10 +43,9 @@ src/daycare.o(ewram_data);
 src/load_save.o(ewram_data);
 src/trade.o(ewram_data);
 src/berry_blender.o(ewram_data);
-gDifferentSaveFile = .;
-. += 0x1;
-gUnknown_2031F75 = .;
-. += 0x3;
+src/new_game.o(ewram_data);
+/* The following split overworld unit has native pointer alignment. */
+. = ALIGN(4);
 src/overworld.o(.bss.sObjectEventLoadFlag);
 . += 0x3;
 src/overworld.o(.bss.gLastUsedWarp);
