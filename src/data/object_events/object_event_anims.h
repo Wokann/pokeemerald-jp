@@ -1,6 +1,6 @@
 // The full animation order is verified against the contiguous JP ROM range.
 // sStepAnimTables retains its real JP address for existing movement code.
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StayStill[] =
+static const union AnimCmd sAnim_StayStill[] =
 {
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_FRAME(0, 8),
@@ -9,31 +9,31 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StaySt
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpFaceSouth[] =
+static const union AnimCmd sAnim_QuintyPlumpFaceSouth[] =
 {
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpFaceNorth[] =
+static const union AnimCmd sAnim_QuintyPlumpFaceNorth[] =
 {
     ANIMCMD_FRAME(1, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpFaceWest[] =
+static const union AnimCmd sAnim_QuintyPlumpFaceWest[] =
 {
     ANIMCMD_FRAME(2, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpFaceEast[] =
+static const union AnimCmd sAnim_QuintyPlumpFaceEast[] =
 {
     ANIMCMD_FRAME(2, 16, .hFlip = TRUE),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoSouth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoSouth[] =
 {
     ANIMCMD_FRAME(3, 8),
     ANIMCMD_FRAME(0, 8),
@@ -42,7 +42,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoNorth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoNorth[] =
 {
     ANIMCMD_FRAME(4, 8),
     ANIMCMD_FRAME(1, 8),
@@ -51,7 +51,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoWest[] =
+static const union AnimCmd sAnim_QuintyPlumpGoWest[] =
 {
     ANIMCMD_FRAME(5, 8),
     ANIMCMD_FRAME(2, 8),
@@ -60,7 +60,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoEast[] =
+static const union AnimCmd sAnim_QuintyPlumpGoEast[] =
 {
     ANIMCMD_FRAME(5, 8, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
@@ -69,7 +69,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastSouth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastSouth[] =
 {
     ANIMCMD_FRAME(3, 4),
     ANIMCMD_FRAME(0, 4),
@@ -78,7 +78,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastNorth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastNorth[] =
 {
     ANIMCMD_FRAME(4, 4),
     ANIMCMD_FRAME(1, 4),
@@ -87,7 +87,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastWest[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastWest[] =
 {
     ANIMCMD_FRAME(5, 4),
     ANIMCMD_FRAME(2, 4),
@@ -96,7 +96,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastEast[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastEast[] =
 {
     ANIMCMD_FRAME(5, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
@@ -105,7 +105,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFasterSouth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFasterSouth[] =
 {
     ANIMCMD_FRAME(3, 2),
     ANIMCMD_FRAME(0, 2),
@@ -114,7 +114,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFasterNorth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFasterNorth[] =
 {
     ANIMCMD_FRAME(4, 2),
     ANIMCMD_FRAME(1, 2),
@@ -123,7 +123,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFasterWest[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFasterWest[] =
 {
     ANIMCMD_FRAME(5, 2),
     ANIMCMD_FRAME(2, 2),
@@ -132,7 +132,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFasterEast[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFasterEast[] =
 {
     ANIMCMD_FRAME(5, 2, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 2, .hFlip = TRUE),
@@ -141,7 +141,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastestSouth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastestSouth[] =
 {
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_FRAME(0, 1),
@@ -150,7 +150,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastestNorth[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastestNorth[] =
 {
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_FRAME(1, 1),
@@ -159,7 +159,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastestWest[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastestWest[] =
 {
     ANIMCMD_FRAME(5, 1),
     ANIMCMD_FRAME(2, 1),
@@ -168,7 +168,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_QuintyPlumpGoFastestEast[] =
+static const union AnimCmd sAnim_QuintyPlumpGoFastestEast[] =
 {
     ANIMCMD_FRAME(5, 1, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 1, .hFlip = TRUE),
@@ -177,31 +177,31 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Quinty
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FaceSouth[] =
+static const union AnimCmd sAnim_FaceSouth[] =
 {
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FaceNorth[] =
+static const union AnimCmd sAnim_FaceNorth[] =
 {
     ANIMCMD_FRAME(1, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FaceWest[] =
+static const union AnimCmd sAnim_FaceWest[] =
 {
     ANIMCMD_FRAME(2, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FaceEast[] =
+static const union AnimCmd sAnim_FaceEast[] =
 {
     ANIMCMD_FRAME(2, 16, .hFlip = TRUE),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoSouth[] =
+static const union AnimCmd sAnim_GoSouth[] =
 {
     ANIMCMD_FRAME(3, 8),
     ANIMCMD_FRAME(0, 8),
@@ -210,7 +210,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoSout
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoNorth[] =
+static const union AnimCmd sAnim_GoNorth[] =
 {
     ANIMCMD_FRAME(5, 8),
     ANIMCMD_FRAME(1, 8),
@@ -219,7 +219,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoNort
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoWest[] =
+static const union AnimCmd sAnim_GoWest[] =
 {
     ANIMCMD_FRAME(7, 8),
     ANIMCMD_FRAME(2, 8),
@@ -228,7 +228,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoWest
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoEast[] =
+static const union AnimCmd sAnim_GoEast[] =
 {
     ANIMCMD_FRAME(7, 8, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
@@ -237,7 +237,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoEast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastSouth[] =
+static const union AnimCmd sAnim_GoFastSouth[] =
 {
     ANIMCMD_FRAME(3, 4),
     ANIMCMD_FRAME(0, 4),
@@ -246,7 +246,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastNorth[] =
+static const union AnimCmd sAnim_GoFastNorth[] =
 {
     ANIMCMD_FRAME(5, 4),
     ANIMCMD_FRAME(1, 4),
@@ -255,7 +255,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastWest[] =
+static const union AnimCmd sAnim_GoFastWest[] =
 {
     ANIMCMD_FRAME(7, 4),
     ANIMCMD_FRAME(2, 4),
@@ -264,7 +264,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastEast[] =
+static const union AnimCmd sAnim_GoFastEast[] =
 {
     ANIMCMD_FRAME(7, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
@@ -273,7 +273,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFasterSouth[] =
+static const union AnimCmd sAnim_GoFasterSouth[] =
 {
     ANIMCMD_FRAME(3, 2),
     ANIMCMD_FRAME(0, 2),
@@ -282,7 +282,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFasterNorth[] =
+static const union AnimCmd sAnim_GoFasterNorth[] =
 {
     ANIMCMD_FRAME(5, 2),
     ANIMCMD_FRAME(1, 2),
@@ -291,7 +291,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFasterWest[] =
+static const union AnimCmd sAnim_GoFasterWest[] =
 {
     ANIMCMD_FRAME(7, 2),
     ANIMCMD_FRAME(2, 2),
@@ -300,7 +300,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFasterEast[] =
+static const union AnimCmd sAnim_GoFasterEast[] =
 {
     ANIMCMD_FRAME(7, 2, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 2, .hFlip = TRUE),
@@ -309,7 +309,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastestSouth[] =
+static const union AnimCmd sAnim_GoFastestSouth[] =
 {
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_FRAME(0, 1),
@@ -318,7 +318,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastestNorth[] =
+static const union AnimCmd sAnim_GoFastestNorth[] =
 {
     ANIMCMD_FRAME(5, 1),
     ANIMCMD_FRAME(1, 1),
@@ -327,7 +327,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastestWest[] =
+static const union AnimCmd sAnim_GoFastestWest[] =
 {
     ANIMCMD_FRAME(7, 1),
     ANIMCMD_FRAME(2, 1),
@@ -336,7 +336,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFastestEast[] =
+static const union AnimCmd sAnim_GoFastestEast[] =
 {
     ANIMCMD_FRAME(7, 1, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 1, .hFlip = TRUE),
@@ -345,7 +345,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GoFast
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunSouth[] =
+static const union AnimCmd sAnim_RunSouth[] =
 {
     ANIMCMD_FRAME(12, 5),
     ANIMCMD_FRAME(9, 3),
@@ -354,7 +354,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunSou
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunNorth[] =
+static const union AnimCmd sAnim_RunNorth[] =
 {
     ANIMCMD_FRAME(14, 5),
     ANIMCMD_FRAME(10, 3),
@@ -363,7 +363,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunNor
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunWest[] =
+static const union AnimCmd sAnim_RunWest[] =
 {
     ANIMCMD_FRAME(16, 5),
     ANIMCMD_FRAME(11, 3),
@@ -372,7 +372,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunWes
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunEast[] =
+static const union AnimCmd sAnim_RunEast[] =
 {
     ANIMCMD_FRAME(16, 5, .hFlip = TRUE),
     ANIMCMD_FRAME(11, 3, .hFlip = TRUE),
@@ -381,7 +381,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RunEas
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FieldMove[] =
+static const union AnimCmd sAnim_FieldMove[] =
 {
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(1, 4),
@@ -391,143 +391,143 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_FieldM
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GetOnOffSurfBlobSouth[] =
+static const union AnimCmd sAnim_GetOnOffSurfBlobSouth[] =
 {
     ANIMCMD_FRAME(9, 32),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GetOnOffSurfBlobNorth[] =
+static const union AnimCmd sAnim_GetOnOffSurfBlobNorth[] =
 {
     ANIMCMD_FRAME(10, 32),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GetOnOffSurfBlobWest[] =
+static const union AnimCmd sAnim_GetOnOffSurfBlobWest[] =
 {
     ANIMCMD_FRAME(11, 32),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_GetOnOffSurfBlobEast[] =
+static const union AnimCmd sAnim_GetOnOffSurfBlobEast[] =
 {
     ANIMCMD_FRAME(11, 32, .hFlip = TRUE),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopBackWheelSouth[] =
+static const union AnimCmd sAnim_BunnyHopBackWheelSouth[] =
 {
     ANIMCMD_FRAME(9, 4),
     ANIMCMD_FRAME(10, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopBackWheelNorth[] =
+static const union AnimCmd sAnim_BunnyHopBackWheelNorth[] =
 {
     ANIMCMD_FRAME(13, 4),
     ANIMCMD_FRAME(14, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopBackWheelWest[] =
+static const union AnimCmd sAnim_BunnyHopBackWheelWest[] =
 {
     ANIMCMD_FRAME(17, 4),
     ANIMCMD_FRAME(18, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopBackWheelEast[] =
+static const union AnimCmd sAnim_BunnyHopBackWheelEast[] =
 {
     ANIMCMD_FRAME(17, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(18, 4, .hFlip = TRUE),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopFrontWheelSouth[] =
+static const union AnimCmd sAnim_BunnyHopFrontWheelSouth[] =
 {
     ANIMCMD_FRAME(11, 4),
     ANIMCMD_FRAME(12, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopFrontWheelNorth[] =
+static const union AnimCmd sAnim_BunnyHopFrontWheelNorth[] =
 {
     ANIMCMD_FRAME(15, 4),
     ANIMCMD_FRAME(16, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopFrontWheelWest[] =
+static const union AnimCmd sAnim_BunnyHopFrontWheelWest[] =
 {
     ANIMCMD_FRAME(19, 4),
     ANIMCMD_FRAME(20, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BunnyHopFrontWheelEast[] =
+static const union AnimCmd sAnim_BunnyHopFrontWheelEast[] =
 {
     ANIMCMD_FRAME(19, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(20, 4, .hFlip = TRUE),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieBackWheelSouth[] =
+static const union AnimCmd sAnim_StandingWheelieBackWheelSouth[] =
 {
     ANIMCMD_FRAME(9, 4),
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieBackWheelNorth[] =
+static const union AnimCmd sAnim_StandingWheelieBackWheelNorth[] =
 {
     ANIMCMD_FRAME(13, 4),
     ANIMCMD_FRAME(1, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieBackWheelWest[] =
+static const union AnimCmd sAnim_StandingWheelieBackWheelWest[] =
 {
     ANIMCMD_FRAME(17, 4),
     ANIMCMD_FRAME(2, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieBackWheelEast[] =
+static const union AnimCmd sAnim_StandingWheelieBackWheelEast[] =
 {
     ANIMCMD_FRAME(17, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieFrontWheelSouth[] =
+static const union AnimCmd sAnim_StandingWheelieFrontWheelSouth[] =
 {
     ANIMCMD_FRAME(11, 4),
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieFrontWheelNorth[] =
+static const union AnimCmd sAnim_StandingWheelieFrontWheelNorth[] =
 {
     ANIMCMD_FRAME(15, 4),
     ANIMCMD_FRAME(1, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieFrontWheelWest[] =
+static const union AnimCmd sAnim_StandingWheelieFrontWheelWest[] =
 {
     ANIMCMD_FRAME(19, 4),
     ANIMCMD_FRAME(2, 4),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_StandingWheelieFrontWheelEast[] =
+static const union AnimCmd sAnim_StandingWheelieFrontWheelEast[] =
 {
     ANIMCMD_FRAME(19, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_MovingWheelieSouth[] =
+static const union AnimCmd sAnim_MovingWheelieSouth[] =
 {
     ANIMCMD_FRAME(21, 4),
     ANIMCMD_FRAME(10, 4),
@@ -536,7 +536,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Moving
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_MovingWheelieNorth[] =
+static const union AnimCmd sAnim_MovingWheelieNorth[] =
 {
     ANIMCMD_FRAME(23, 4),
     ANIMCMD_FRAME(14, 4),
@@ -545,7 +545,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Moving
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_MovingWheelieWest[] =
+static const union AnimCmd sAnim_MovingWheelieWest[] =
 {
     ANIMCMD_FRAME(25, 4),
     ANIMCMD_FRAME(18, 4),
@@ -554,7 +554,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Moving
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_MovingWheelieEast[] =
+static const union AnimCmd sAnim_MovingWheelieEast[] =
 {
     ANIMCMD_FRAME(25, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(18, 4, .hFlip = TRUE),
@@ -563,27 +563,27 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Moving
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryTreeStage0[] =
+static const union AnimCmd sAnim_BerryTreeStage0[] =
 {
     ANIMCMD_FRAME(0, 32),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryTreeStage1[] =
+static const union AnimCmd sAnim_BerryTreeStage1[] =
 {
     ANIMCMD_FRAME(1, 32),
     ANIMCMD_FRAME(2, 32),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryTreeStage2[] =
+static const union AnimCmd sAnim_BerryTreeStage2[] =
 {
     ANIMCMD_FRAME(3, 48),
     ANIMCMD_FRAME(4, 48),
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryTreeStage3[] =
+static const union AnimCmd sAnim_BerryTreeStage3[] =
 {
     ANIMCMD_FRAME(5, 32),
     ANIMCMD_FRAME(5, 32),
@@ -592,7 +592,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryT
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryTreeStage4[] =
+static const union AnimCmd sAnim_BerryTreeStage4[] =
 {
     ANIMCMD_FRAME(7, 48),
     ANIMCMD_FRAME(7, 48),
@@ -601,7 +601,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_BerryT
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_NurseBow[] =
+static const union AnimCmd sAnim_NurseBow[] =
 {
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_FRAME(9, 32),
@@ -609,7 +609,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_NurseB
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RockBreak[] =
+static const union AnimCmd sAnim_RockBreak[] =
 {
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_FRAME(1, 8),
@@ -618,7 +618,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RockBr
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TreeCut[] =
+static const union AnimCmd sAnim_TreeCut[] =
 {
     ANIMCMD_FRAME(0, 6),
     ANIMCMD_FRAME(1, 6),
@@ -627,7 +627,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TreeCu
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOutRodSouth[] =
+static const union AnimCmd sAnim_TakeOutRodSouth[] =
 {
     ANIMCMD_FRAME(8, 4),
     ANIMCMD_FRAME(9, 4),
@@ -636,7 +636,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOu
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOutRodNorth[] =
+static const union AnimCmd sAnim_TakeOutRodNorth[] =
 {
     ANIMCMD_FRAME(4, 4),
     ANIMCMD_FRAME(5, 4),
@@ -645,7 +645,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOu
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOutRodWest[] =
+static const union AnimCmd sAnim_TakeOutRodWest[] =
 {
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(1, 4),
@@ -654,7 +654,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOu
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOutRodEast[] =
+static const union AnimCmd sAnim_TakeOutRodEast[] =
 {
     ANIMCMD_FRAME(0, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(1, 4, .hFlip = TRUE),
@@ -663,7 +663,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_TakeOu
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwayRodSouth[] =
+static const union AnimCmd sAnim_PutAwayRodSouth[] =
 {
     ANIMCMD_FRAME(11, 4),
     ANIMCMD_FRAME(10, 6),
@@ -672,7 +672,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwa
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwayRodNorth[] =
+static const union AnimCmd sAnim_PutAwayRodNorth[] =
 {
     ANIMCMD_FRAME(7, 4),
     ANIMCMD_FRAME(6, 6),
@@ -681,7 +681,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwa
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwayRodWest[] =
+static const union AnimCmd sAnim_PutAwayRodWest[] =
 {
     ANIMCMD_FRAME(3, 4),
     ANIMCMD_FRAME(2, 4),
@@ -690,7 +690,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwa
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwayRodEast[] =
+static const union AnimCmd sAnim_PutAwayRodEast[] =
 {
     ANIMCMD_FRAME(3, 4, .hFlip = TRUE),
     ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
@@ -699,7 +699,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_PutAwa
     ANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HookedPokemonSouth[] =
+static const union AnimCmd sAnim_HookedPokemonSouth[] =
 {
     ANIMCMD_FRAME(10, 6),
     ANIMCMD_FRAME(11, 6),
@@ -708,7 +708,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Hooked
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HookedPokemonNorth[] =
+static const union AnimCmd sAnim_HookedPokemonNorth[] =
 {
     ANIMCMD_FRAME(6, 6),
     ANIMCMD_FRAME(7, 6),
@@ -717,7 +717,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Hooked
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HookedPokemonWest[] =
+static const union AnimCmd sAnim_HookedPokemonWest[] =
 {
     ANIMCMD_FRAME(2, 6),
     ANIMCMD_FRAME(3, 6),
@@ -726,7 +726,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Hooked
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HookedPokemonEast[] =
+static const union AnimCmd sAnim_HookedPokemonEast[] =
 {
     ANIMCMD_FRAME(2, 6, .hFlip = TRUE),
     ANIMCMD_FRAME(3, 6, .hFlip = TRUE),
@@ -735,7 +735,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Hooked
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_GoSouthStart[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_GoSouthStart[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, 1, 1),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 0, 1),
@@ -745,7 +745,7 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffin
     AFFINEANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_GoSouth[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_GoSouth[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, -1, 1),
     AFFINEANIMCMD_FRAME(0x0, 0x0, 0, 1),
@@ -756,33 +756,33 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffin
     AFFINEANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_AttackEast[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_AttackEast[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 10, 0),
     AFFINEANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_AttackWest[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_AttackWest[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 10, 0),
     AFFINEANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_DipEast[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_DipEast[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, -1, 1),
     AFFINEANIMCMD_LOOP(8),
     AFFINEANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd sAffineAnim_KyogreGroudon_DipWest[] =
+static const union AffineAnimCmd sAffineAnim_KyogreGroudon_DipWest[] =
 {
     AFFINEANIMCMD_FRAME(0x0, 0x0, 1, 1),
     AFFINEANIMCMD_LOOP(8),
     AFFINEANIMCMD_END,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HoOhFlapWings[] =
+static const union AnimCmd sAnim_HoOhFlapWings[] =
 {
     ANIMCMD_FRAME(3, 8),
     ANIMCMD_FRAME(4, 8),
@@ -791,17 +791,19 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HoOhFl
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_HoOhStayStill[] =
+static const union AnimCmd sAnim_HoOhStayStill[] =
 {
     ANIMCMD_FRAME(3, 16),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Inanimate[] = {
+static const union AnimCmd *const sAnimTable_Inanimate[] =
+{
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_QuintyPlump[] = {
+static const union AnimCmd *const sAnimTable_QuintyPlump[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_QuintyPlumpFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_QuintyPlumpFaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_QuintyPlumpFaceWest,
@@ -824,7 +826,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_QuintyPlumpGoFastestEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Standard[] = {
+static const union AnimCmd *const sAnimTable_Standard[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -847,7 +850,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_GoFastestEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_HoOh[] = {
+static const union AnimCmd *const sAnimTable_HoOh[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -871,7 +875,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
 };
 
 // The movements for going up use the animations for going right instead.
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_GroudonSide[] = {
+static const union AnimCmd *const sAnimTable_GroudonSide[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -894,59 +899,59 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_GoFastestEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaCoiledAwake[] =
+static const union AnimCmd sAnim_RayquazaCoiledAwake[] =
 {
     ANIMCMD_FRAME(1, 1),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaFlyUp[] =
+static const union AnimCmd sAnim_RayquazaFlyUp[] =
 {
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaCoiledAsleep[] =
+static const union AnimCmd sAnim_RayquazaCoiledAsleep[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaCoiledMouthOpen[] =
+static const union AnimCmd sAnim_RayquazaCoiledMouthOpen[] =
 {
     ANIMCMD_FRAME(2, 1),
     ANIMCMD_JUMP(0),
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaNormal[] =
+static const union AnimCmd sAnim_RayquazaNormal[] =
 {
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_JUMP(0),
 };
 
 // Identical to sAnim_RayquazaCoiledAsleep
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaFaceSouth[] =
+static const union AnimCmd sAnim_RayquazaFaceSouth[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0),
 };
 
 // Identical to sAnim_RayquazaCoiledAsleep
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaFaceNorth[] =
+static const union AnimCmd sAnim_RayquazaFaceNorth[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0),
 };
 
 // Identical to sAnim_RayquazaCoiledAsleep
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaFaceWest[] =
+static const union AnimCmd sAnim_RayquazaFaceWest[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0),
 };
 
 // Identical to sAnim_RayquazaNormal
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_RayquazaFaceEast[] =
+static const union AnimCmd sAnim_RayquazaFaceEast[] =
 {
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_JUMP(0),
@@ -955,7 +960,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd sAnim_Rayqua
 // Though they correspond to facing/walking movements, Rayquaza doesn't have
 // equivalent images aside from flying up. Its other frames aside from the 'normal'
 // frame are for the sequence where it awakens on Sky Pillar.
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Rayquaza[] = {
+static const union AnimCmd *const sAnimTable_Rayquaza[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_RayquazaFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_RayquazaFaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_RayquazaFaceWest,
@@ -978,7 +984,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_RayquazaNormal,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_BrendanMayNormal[] = {
+static const union AnimCmd *const sAnimTable_BrendanMayNormal[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -1005,7 +1012,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_RUN_EAST] = sAnim_RunEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_AcroBike[] = {
+static const union AnimCmd *const sAnimTable_AcroBike[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -1048,7 +1056,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_MOVING_WHEELIE_EAST] = sAnim_MovingWheelieEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Surfing[] = {
+static const union AnimCmd *const sAnimTable_Surfing[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -1075,7 +1084,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_GET_ON_OFF_POKEMON_EAST] = sAnim_GetOnOffSurfBlobEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Nurse[] = {
+static const union AnimCmd *const sAnimTable_Nurse[] =
+{
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
     [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
@@ -1099,11 +1109,13 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_NURSE_BOW] = sAnim_NurseBow,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_FieldMove[] = {
+static const union AnimCmd *const sAnimTable_FieldMove[] =
+{
     [ANIM_FIELD_MOVE] = sAnim_FieldMove,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_BerryTree[] = {
+static const union AnimCmd *const sAnimTable_BerryTree[] =
+{
     [BERRY_STAGE_PLANTED - 1] = sAnim_BerryTreeStage0,
     [BERRY_STAGE_SPROUTED - 1] = sAnim_BerryTreeStage1,
     [BERRY_STAGE_TALLER - 1] = sAnim_BerryTreeStage2,
@@ -1111,17 +1123,20 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [BERRY_STAGE_BERRIES - 1] = sAnim_BerryTreeStage4,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_BreakableRock[] = {
+static const union AnimCmd *const sAnimTable_BreakableRock[] =
+{
     [ANIM_STAY_STILL] = sAnim_StayStill,
     [ANIM_REMOVE_OBSTACLE] = sAnim_RockBreak,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_CuttableTree[] = {
+static const union AnimCmd *const sAnimTable_CuttableTree[] =
+{
     [ANIM_STAY_STILL] = sAnim_StayStill,
     [ANIM_REMOVE_OBSTACLE] = sAnim_TreeCut,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnimTable_Fishing[] = {
+static const union AnimCmd *const sAnimTable_Fishing[] =
+{
     [ANIM_TAKE_OUT_ROD_SOUTH] = sAnim_TakeOutRodSouth,
     [ANIM_TAKE_OUT_ROD_NORTH] = sAnim_TakeOutRodNorth,
     [ANIM_TAKE_OUT_ROD_WEST] = sAnim_TakeOutRodWest,
@@ -1136,7 +1151,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AnimCmd *const sAnim
     [ANIM_HOOKED_POKEMON_EAST] = sAnim_HookedPokemonEast,
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd *const sAffineAnimTable_KyogreGroudon[] = {
+static const union AffineAnimCmd *const sAffineAnimTable_KyogreGroudon[] =
+{
     sAffineAnim_KyogreGroudon_GoSouthStart, // Used by Kyogre/Groudon when awakened
     sAffineAnim_KyogreGroudon_GoSouth,      // Used by Kyogre/Groudon when awakened
     sAffineAnim_KyogreGroudon_AttackWest,   // Used by Kyogre during Sootopolis fight
@@ -1146,7 +1162,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const union AffineAnimCmd *const
 };
 
 // For animations with alternating steps
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS static const struct StepAnimTable sStepAnimTables[] = {
+static const struct StepAnimTable sStepAnimTables[] =
+{
     {
         .anims = sAnimTable_QuintyPlump,
         .animPos = {1, 3, 0, 2},

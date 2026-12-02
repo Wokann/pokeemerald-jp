@@ -1,48 +1,5 @@
 #include "global.h"
 
-#define OBJECT_EVENT_GRAPHICS_CUT_GRASS __attribute__((section(".rodata.object_event_graphics_cut_grass"), aligned(1)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_OBJECT_DATA __attribute__((section(".rodata.object_event_graphics_field_effect_object_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_PALETTES __attribute__((section(".rodata.object_event_graphics_field_effect_palettes")))
-#define OBJECT_EVENT_GRAPHICS_PLAYER_DATA __attribute__((section(".rodata.object_event_graphics_player_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_PLAYER_EXTENDED_DATA __attribute__((section(".rodata.object_event_graphics_player_extended_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_MAY_BASE_DATA __attribute__((section(".rodata.object_event_graphics_may_base_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_MAY_ACTION_DATA __attribute__((section(".rodata.object_event_graphics_may_action_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_NPC_PEOPLE_DATA __attribute__((section(".rodata.object_event_graphics_npc_people_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_NPC_PEOPLE_EXTENDED_DATA __attribute__((section(".rodata.object_event_graphics_npc_people_extended_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_SPECIAL_OBJECT_DATA __attribute__((section(".rodata.object_event_graphics_special_object_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_DOLLS_DATA __attribute__((section(".rodata.object_event_graphics_dolls_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_MISC_DATA __attribute__((section(".rodata.object_event_graphics_misc_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_OPENING_DATA __attribute__((section(".rodata.object_event_graphics_opening_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_TRANSPORT_DATA __attribute__((section(".rodata.object_event_graphics_transport_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SPARKLE_DATA __attribute__((section(".rodata.object_event_graphics_field_effect_sparkle_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_BERRY_TREE_GFX_DATA __attribute__((section(".rodata.object_event_graphics_berry_tree_gfx_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SURF_BLOB_DATA __attribute__((section(".rodata.object_event_graphics_field_effect_surf_blob_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_QUINTY_PLUMP_DATA __attribute__((section(".rodata.object_event_graphics_quinty_plump_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SHADOW_DATA __attribute__((section(".rodata.object_event_graphics_field_effect_shadow_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_EXTENDED_DATA __attribute__((section(".rodata.object_event_graphics_field_effect_extended_data"), aligned(4)))
-#define OBJECT_EVENT_GRAPHICS_SPECIAL_OBJECT_EXTENDED_DATA __attribute__((section(".rodata.object_event_graphics_special_object_extended_data"), aligned(4)))
-#include "data/object_events/object_event_graphics.h"
-#undef OBJECT_EVENT_GRAPHICS_SPECIAL_OBJECT_EXTENDED_DATA
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_EXTENDED_DATA
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SHADOW_DATA
-#undef OBJECT_EVENT_GRAPHICS_QUINTY_PLUMP_DATA
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SURF_BLOB_DATA
-#undef OBJECT_EVENT_GRAPHICS_BERRY_TREE_GFX_DATA
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_SPARKLE_DATA
-#undef OBJECT_EVENT_GRAPHICS_TRANSPORT_DATA
-#undef OBJECT_EVENT_GRAPHICS_OPENING_DATA
-#undef OBJECT_EVENT_GRAPHICS_MISC_DATA
-#undef OBJECT_EVENT_GRAPHICS_DOLLS_DATA
-#undef OBJECT_EVENT_GRAPHICS_SPECIAL_OBJECT_DATA
-#undef OBJECT_EVENT_GRAPHICS_NPC_PEOPLE_EXTENDED_DATA
-#undef OBJECT_EVENT_GRAPHICS_NPC_PEOPLE_DATA
-#undef OBJECT_EVENT_GRAPHICS_MAY_ACTION_DATA
-#undef OBJECT_EVENT_GRAPHICS_MAY_BASE_DATA
-#undef OBJECT_EVENT_GRAPHICS_PLAYER_EXTENDED_DATA
-#undef OBJECT_EVENT_GRAPHICS_PLAYER_DATA
-#undef OBJECT_EVENT_GRAPHICS_CUT_GRASS
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_OBJECT_DATA
-#undef OBJECT_EVENT_GRAPHICS_FIELD_EFFECT_PALETTES
 #include "event_object_movement.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
@@ -70,313 +27,30 @@
 #include "constants/trainer_types.h"
 #include "constants/decorations.h"
 
+extern const struct SpriteFrameImage sPicTable_PechaBerryTree[];
+
 extern void MovementType_Hidden(struct Sprite *sprite);
 void ObjectCB_CameraObject(struct Sprite *sprite);
 void CameraObject_0(struct Sprite *sprite);
 void CameraObject_1(struct Sprite *sprite);
 void CameraObject_2(struct Sprite *sprite);
 
-#define EVENT_OBJECT_MOVEMENT_REFLECTION_PALETTE_DATA __attribute__((section(".rodata.event_object_movement_reflection_palette_data"), aligned(1)))
-#define EVENT_OBJECT_MOVEMENT_CAMERA_DATA __attribute__((section(".rodata.event_object_movement_camera_data"), aligned(4)))
 
-EVENT_OBJECT_MOVEMENT_REFLECTION_PALETTE_DATA const u8 gReflectionEffectPaletteMap[16] =
-{
-    [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_REFLECTION,
-    [PALSLOT_PLAYER_REFLECTION]      = PALSLOT_PLAYER_REFLECTION,
-    [PALSLOT_NPC_1]                  = PALSLOT_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2]                  = PALSLOT_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3]                  = PALSLOT_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4]                  = PALSLOT_NPC_4_REFLECTION,
-    [PALSLOT_NPC_1_REFLECTION]       = PALSLOT_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2_REFLECTION]       = PALSLOT_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3_REFLECTION]       = PALSLOT_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4_REFLECTION]       = PALSLOT_NPC_4_REFLECTION,
-    [PALSLOT_NPC_SPECIAL]            = PALSLOT_NPC_SPECIAL_REFLECTION,
-    [PALSLOT_NPC_SPECIAL_REFLECTION] = PALSLOT_NPC_SPECIAL_REFLECTION,
-};
 
-EVENT_OBJECT_MOVEMENT_CAMERA_DATA static const struct SpriteTemplate sCameraSpriteTemplate =
-{
-    .tileTag = 0,
-    .paletteTag = TAG_NONE,
-    .oam = &gDummyOamData,
-    .anims = gDummySpriteAnimTable,
-    .images = NULL,
-    .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = ObjectCB_CameraObject,
-};
 
-#undef EVENT_OBJECT_MOVEMENT_CAMERA_DATA
-#undef EVENT_OBJECT_MOVEMENT_REFLECTION_PALETTE_DATA
 
-extern const u32 gFieldEffectObjectPic_Arrow[];
-extern const u32 gFieldEffectObjectPic_Ash[];
-extern const u8 gFieldEffectObjectPic_AshLaunch[];
-extern const u8 gFieldEffectObjectPic_AshPuff[];
-extern const u8 gFieldEffectObjectPic_BikeTireTracks[];
-extern const u8 gFieldEffectObjectPic_Bird[0x200];
-extern const u8 gFieldEffectObjectPic_Bubbles[];
-extern const u8 gFieldEffectObjectPic_DeepSandFootprints[];
-extern const u8 gFieldEffectObjectPic_GroundImpactDust[];
-extern const u8 gFieldEffectObjectPic_HotSpringsWater[0x80];
-extern const u8 gFieldEffectObjectPic_JumpBigSplash[];
-extern const u8 gFieldEffectObjectPic_JumpLongGrass[];
-extern const u8 gFieldEffectObjectPic_JumpSmallSplash[];
-extern const u8 gFieldEffectObjectPic_JumpTallGrass[];
-extern const u8 gFieldEffectObjectPic_LongGrass[];
-extern const u8 gFieldEffectObjectPic_MountainDisguise[];
-extern const u32 gFieldEffectObjectPic_Ripple[];
-extern const u8 gFieldEffectObjectPic_SandDisguisePlaceholder[];
-extern const u8 gFieldEffectObjectPic_SandFootprints[];
-extern const u8 gFieldEffectObjectPic_SandPile[];
-extern const u8 gFieldEffectObjectPic_ShadowExtraLarge[0x400];
-extern const u8 gFieldEffectObjectPic_ShadowLarge[0x80];
-extern const u8 gFieldEffectObjectPic_ShadowMedium[0x40];
-extern const u8 gFieldEffectObjectPic_ShadowSmall[0x20];
-extern const u8 gFieldEffectObjectPic_ShortGrass[];
-extern const u8 gFieldEffectObjectPic_SmallSparkle[];
-extern const u8 gFieldEffectObjectPic_Sparkle[];
-extern const u8 gFieldEffectObjectPic_Splash[];
-extern const u8 gFieldEffectObjectPic_SurfBlob[];
-extern const u8 gFieldEffectObjectPic_TallGrass[];
-extern const u8 gFieldEffectObjectPic_TreeDisguise[];
-extern const u8 gFieldEffectObjectPic_Unknown17[];
-extern const u8 gFieldEffectObjectPic_UnusedGrass2[];
-extern const u8 gFieldEffectObjectPic_UnusedSand[];
-extern const u8 gFieldEffectObjectPic_WaterSurfacing[];
-extern const u16 gFieldEffectPal_Ash[];
-extern const u16 gFieldEffectPal_SmallSparkle[];
-extern const struct OamData gObjectEventBaseOam_8x8;
-extern const struct OamData gObjectEventBaseOam_16x8;
-extern const struct OamData gObjectEventBaseOam_16x16;
-extern const struct OamData gObjectEventBaseOam_32x8;
-extern const struct OamData gObjectEventBaseOam_64x32;
-extern const struct OamData gObjectEventBaseOam_16x32;
-extern const struct OamData gObjectEventBaseOam_32x32;
-extern const u32 gObjectEventPic_Rayquaza[];
 
-#define EVENT_OBJECT_MOVEMENT_CORE_DATA __attribute__((section(".rodata.event_object_movement_core_data"), aligned(1)))
 
-// This table is emitted at 0x084DD88C.  The JP build keeps its original
 // MovementType_Hidden entry rather than substituting the US Buried symbol.
-EVENT_OBJECT_MOVEMENT_CORE_DATA static void (*const sMovementTypeCallbacks[NUM_MOVEMENT_TYPES])(struct Sprite *) =
-{
-    [MOVEMENT_TYPE_NONE] = MovementType_None,
-    [MOVEMENT_TYPE_LOOK_AROUND] = MovementType_LookAround,
-    [MOVEMENT_TYPE_WANDER_AROUND] = MovementType_WanderAround,
-    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = MovementType_WanderUpAndDown,
-    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = MovementType_WanderUpAndDown,
-    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = MovementType_WanderLeftAndRight,
-    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = MovementType_WanderLeftAndRight,
-    [MOVEMENT_TYPE_FACE_UP] = MovementType_FaceDirection,
-    [MOVEMENT_TYPE_FACE_DOWN] = MovementType_FaceDirection,
-    [MOVEMENT_TYPE_FACE_LEFT] = MovementType_FaceDirection,
-    [MOVEMENT_TYPE_FACE_RIGHT] = MovementType_FaceDirection,
-    [MOVEMENT_TYPE_PLAYER] = MovementType_Player,
-    [MOVEMENT_TYPE_BERRY_TREE_GROWTH] = MovementType_BerryTreeGrowth,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_UP] = MovementType_FaceDownAndUp,
-    [MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT] = MovementType_FaceLeftAndRight,
-    [MOVEMENT_TYPE_FACE_UP_AND_LEFT] = MovementType_FaceUpAndLeft,
-    [MOVEMENT_TYPE_FACE_UP_AND_RIGHT] = MovementType_FaceUpAndRight,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_LEFT] = MovementType_FaceDownAndLeft,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT] = MovementType_FaceDownAndRight,
-    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT] = MovementType_FaceDownUpAndLeft,
-    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT] = MovementType_FaceDownUpAndRight,
-    [MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT] = MovementType_FaceUpRightAndLeft,
-    [MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT] = MovementType_FaceDownRightAndLeft,
-    [MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE] = MovementType_RotateCounterclockwise,
-    [MOVEMENT_TYPE_ROTATE_CLOCKWISE] = MovementType_RotateClockwise,
-    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = MovementType_WalkBackAndForth,
-    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = MovementType_WalkBackAndForth,
-    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = MovementType_WalkBackAndForth,
-    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = MovementType_WalkBackAndForth,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = MovementType_WalkSequenceUpRightLeftDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = MovementType_WalkSequenceRightLeftDownUp,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = MovementType_WalkSequenceDownUpRightLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = MovementType_WalkSequenceLeftDownUpRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = MovementType_WalkSequenceUpLeftRightDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = MovementType_WalkSequenceLeftRightDownUp,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = MovementType_WalkSequenceDownUpLeftRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = MovementType_WalkSequenceRightDownUpLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = MovementType_WalkSequenceLeftUpDownRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = MovementType_WalkSequenceUpDownRightLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = MovementType_WalkSequenceRightLeftUpDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = MovementType_WalkSequenceDownRightLeftUp,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = MovementType_WalkSequenceRightUpDownLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = MovementType_WalkSequenceUpDownLeftRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = MovementType_WalkSequenceLeftRightUpDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = MovementType_WalkSequenceDownLeftRightUp,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = MovementType_WalkSequenceUpLeftDownRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = MovementType_WalkSequenceDownRightUpLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = MovementType_WalkSequenceLeftDownRightUp,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = MovementType_WalkSequenceRightUpLeftDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = MovementType_WalkSequenceUpRightDownLeft,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = MovementType_WalkSequenceDownLeftUpRight,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = MovementType_WalkSequenceLeftUpRightDown,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = MovementType_WalkSequenceRightDownLeftUp,
-    [MOVEMENT_TYPE_COPY_PLAYER] = MovementType_CopyPlayer,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = MovementType_CopyPlayer,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = MovementType_CopyPlayer,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = MovementType_CopyPlayer,
-    [MOVEMENT_TYPE_TREE_DISGUISE] = MovementType_TreeDisguise,
-    [MOVEMENT_TYPE_MOUNTAIN_DISGUISE] = MovementType_MountainDisguise,
-    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = MovementType_CopyPlayerInGrass,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = MovementType_CopyPlayerInGrass,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = MovementType_CopyPlayerInGrass,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = MovementType_CopyPlayerInGrass,
-    [MOVEMENT_TYPE_BURIED] = MovementType_Hidden,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_DOWN] = MovementType_WalkInPlace,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_UP] = MovementType_WalkInPlace,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_LEFT] = MovementType_WalkInPlace,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT] = MovementType_WalkInPlace,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_DOWN] = MovementType_JogInPlace,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_UP] = MovementType_JogInPlace,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_LEFT] = MovementType_JogInPlace,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT] = MovementType_JogInPlace,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_DOWN] = MovementType_RunInPlace,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_UP] = MovementType_RunInPlace,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_LEFT] = MovementType_RunInPlace,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_RIGHT] = MovementType_RunInPlace,
-    [MOVEMENT_TYPE_INVISIBLE] = MovementType_Invisible,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN] = MovementType_WalkSlowlyInPlace,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_UP] = MovementType_WalkSlowlyInPlace,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = MovementType_WalkSlowlyInPlace,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = MovementType_WalkSlowlyInPlace,
-};
 
-EVENT_OBJECT_MOVEMENT_CORE_DATA static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
-    [MOVEMENT_TYPE_WANDER_AROUND] = TRUE,
-    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = TRUE,
-    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = TRUE,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = TRUE,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = TRUE,
-};
 
-EVENT_OBJECT_MOVEMENT_CORE_DATA const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
-    [MOVEMENT_TYPE_NONE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_LOOK_AROUND] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WANDER_AROUND] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = DIR_NORTH,
-    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = DIR_WEST,
-    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = DIR_EAST,
-    [MOVEMENT_TYPE_FACE_UP] = DIR_NORTH,
-    [MOVEMENT_TYPE_FACE_DOWN] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_LEFT] = DIR_WEST,
-    [MOVEMENT_TYPE_FACE_RIGHT] = DIR_EAST,
-    [MOVEMENT_TYPE_PLAYER] = DIR_SOUTH,
-    [MOVEMENT_TYPE_BERRY_TREE_GROWTH] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_UP] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT] = DIR_WEST,
-    [MOVEMENT_TYPE_FACE_UP_AND_LEFT] = DIR_NORTH,
-    [MOVEMENT_TYPE_FACE_UP_AND_RIGHT] = DIR_NORTH,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_LEFT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT] = DIR_NORTH,
-    [MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_ROTATE_CLOCKWISE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = DIR_EAST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = DIR_EAST,
-    [MOVEMENT_TYPE_COPY_PLAYER] = DIR_NORTH,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = DIR_WEST,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = DIR_EAST,
-    [MOVEMENT_TYPE_TREE_DISGUISE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_MOUNTAIN_DISGUISE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = DIR_NORTH,
-    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = DIR_SOUTH,
-    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = DIR_WEST,
-    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = DIR_EAST,
-    [MOVEMENT_TYPE_BURIED] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_DOWN] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_UP] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_LEFT] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT] = DIR_EAST,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_DOWN] = DIR_SOUTH,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_UP] = DIR_NORTH,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_LEFT] = DIR_WEST,
-    [MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT] = DIR_EAST,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_DOWN] = DIR_SOUTH,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_UP] = DIR_NORTH,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_LEFT] = DIR_WEST,
-    [MOVEMENT_TYPE_RUN_IN_PLACE_RIGHT] = DIR_EAST,
-    [MOVEMENT_TYPE_INVISIBLE] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN] = DIR_SOUTH,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_UP] = DIR_NORTH,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = DIR_WEST,
-    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = DIR_EAST,
-};
 
-EVENT_OBJECT_MOVEMENT_CORE_DATA static const u8 sMovementTypeCoreDataPadding[] = {0, 0};
 
-#undef EVENT_OBJECT_MOVEMENT_CORE_DATA
 
-#define EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES __attribute__((section(".rodata.event_object_movement_function_tables"), aligned(1)))
+
+
+
+
 
 // JP names retained by the function-pointer tables below.  The US header uses
 // later semantic names for several of these handlers.
@@ -391,8 +65,6 @@ extern bool8 CopyablePlayerMovement_GoSpeed2(struct ObjectEvent *objectEvent, st
 extern bool8 cph_IM_DIFFERENT(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8));
 extern bool8 CopyablePlayerMovement_GoSpeed4(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8));
 
-#include "data/object_events/movement_type_func_tables.h"
-#undef EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES
 
 #include "constants/field_effects.h"
 #include "constants/union_room.h"
@@ -400,25 +72,6 @@ extern bool8 CopyablePlayerMovement_GoSpeed4(struct ObjectEvent *objectEvent, st
 // These JP lookup tables contain one sprite animation index for every direction,
 // including the four diagonal directions. Their exported names are retained for
 // the existing movement-action callers.
-extern const u8 gJumpInPlaceMovementActions[9];
-extern const u8 gJumpInPlaceTurnAroundMovementActions[9];
-extern const u8 gJumpMovementActions[9];
-extern const u8 gJumpSpecialMovementActions[9];
-extern const u8 gPlayerRunMovementActions[9];
-extern const u8 gRideWaterCurrentMovementActions[9];
-extern const u8 gSlideMovementActions[9];
-extern const u8 gWalkFastMovementActions[9];
-extern const u8 gWalkFasterMovementActions[9];
-extern const u8 gWalkInPlaceFastMovementActions[9];
-extern const u8 gWalkInPlaceFasterMovementActions[9];
-extern const u8 gWalkInPlaceNormalMovementActions[9];
-extern const u8 gWalkInPlaceSlowMovementActions[9];
-extern const u8 gWalkNormalMovementActions[9];
-extern const u8 gWalkSlowMovementActions[9];
-
-
-
-// Keep this packed: the JP ROM places a 9-byte lookup directly before two
 // unaligned function-pointer tables. The one source label below is used with
 // field offsets by the retained naked functions, rather than linker aliases.
 
@@ -427,103 +80,55 @@ extern const u8 gWalkSlowMovementActions[9];
 // These five-direction movement-action tables are distinct from the preceding
 // JP nine-direction sprite-animation lookup tables. Keep their names local
 // until the legacy animation accessors can be renamed without ambiguity.
-#define EVENT_OBJECT_MOVEMENT_MOVEMENT_ACTION_DATA __attribute__((section(".rodata.event_object_movement_movement_action_data"), aligned(1)))
 
-#define MOVEMENT_ACTION_DIRECTION_TABLE(name, south, north, west, east) \
-    EVENT_OBJECT_MOVEMENT_MOVEMENT_ACTION_DATA static const u8 name[] = \
-    { \
-        [DIR_NONE] = south, \
-        [DIR_SOUTH] = south, \
-        [DIR_NORTH] = north, \
-        [DIR_WEST] = west, \
-        [DIR_EAST] = east, \
-    }
 
-MOVEMENT_ACTION_DIRECTION_TABLE(sFaceDirectionMovementActions, MOVEMENT_ACTION_FACE_DOWN, MOVEMENT_ACTION_FACE_UP, MOVEMENT_ACTION_FACE_LEFT, MOVEMENT_ACTION_FACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkSlowMovementActions, MOVEMENT_ACTION_WALK_SLOW_DOWN, MOVEMENT_ACTION_WALK_SLOW_UP, MOVEMENT_ACTION_WALK_SLOW_LEFT, MOVEMENT_ACTION_WALK_SLOW_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkNormalMovementActions, MOVEMENT_ACTION_WALK_NORMAL_DOWN, MOVEMENT_ACTION_WALK_NORMAL_UP, MOVEMENT_ACTION_WALK_NORMAL_LEFT, MOVEMENT_ACTION_WALK_NORMAL_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkFastMovementActions, MOVEMENT_ACTION_WALK_FAST_DOWN, MOVEMENT_ACTION_WALK_FAST_UP, MOVEMENT_ACTION_WALK_FAST_LEFT, MOVEMENT_ACTION_WALK_FAST_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sRideWaterCurrentMovementActions, MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN, MOVEMENT_ACTION_RIDE_WATER_CURRENT_UP, MOVEMENT_ACTION_RIDE_WATER_CURRENT_LEFT, MOVEMENT_ACTION_RIDE_WATER_CURRENT_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkFasterMovementActions, MOVEMENT_ACTION_WALK_FASTER_DOWN, MOVEMENT_ACTION_WALK_FASTER_UP, MOVEMENT_ACTION_WALK_FASTER_LEFT, MOVEMENT_ACTION_WALK_FASTER_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sSlideMovementActions, MOVEMENT_ACTION_SLIDE_DOWN, MOVEMENT_ACTION_SLIDE_UP, MOVEMENT_ACTION_SLIDE_LEFT, MOVEMENT_ACTION_SLIDE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sPlayerRunMovementActions, MOVEMENT_ACTION_PLAYER_RUN_DOWN, MOVEMENT_ACTION_PLAYER_RUN_UP, MOVEMENT_ACTION_PLAYER_RUN_LEFT, MOVEMENT_ACTION_PLAYER_RUN_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sJump2MovementActions, MOVEMENT_ACTION_JUMP_2_DOWN, MOVEMENT_ACTION_JUMP_2_UP, MOVEMENT_ACTION_JUMP_2_LEFT, MOVEMENT_ACTION_JUMP_2_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sJumpInPlaceMovementActions, MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN, MOVEMENT_ACTION_JUMP_IN_PLACE_UP, MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT, MOVEMENT_ACTION_JUMP_IN_PLACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sJumpInPlaceTurnAroundMovementActions, MOVEMENT_ACTION_JUMP_IN_PLACE_UP_DOWN, MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN_UP, MOVEMENT_ACTION_JUMP_IN_PLACE_RIGHT_LEFT, MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sJumpMovementActions, MOVEMENT_ACTION_JUMP_DOWN, MOVEMENT_ACTION_JUMP_UP, MOVEMENT_ACTION_JUMP_LEFT, MOVEMENT_ACTION_JUMP_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sJumpSpecialMovementActions, MOVEMENT_ACTION_JUMP_SPECIAL_DOWN, MOVEMENT_ACTION_JUMP_SPECIAL_UP, MOVEMENT_ACTION_JUMP_SPECIAL_LEFT, MOVEMENT_ACTION_JUMP_SPECIAL_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkInPlaceSlowMovementActions, MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_DOWN, MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_UP, MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_LEFT, MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkInPlaceNormalMovementActions, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_UP, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_LEFT, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkInPlaceFastMovementActions, MOVEMENT_ACTION_WALK_IN_PLACE_FAST_DOWN, MOVEMENT_ACTION_WALK_IN_PLACE_FAST_UP, MOVEMENT_ACTION_WALK_IN_PLACE_FAST_LEFT, MOVEMENT_ACTION_WALK_IN_PLACE_FAST_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sWalkInPlaceFasterMovementActions, MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN, MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_UP, MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_LEFT, MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieFaceDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_FACE_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_FACE_UP, MOVEMENT_ACTION_ACRO_WHEELIE_FACE_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_FACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroPopWheelieFaceDirectionMovementActions, MOVEMENT_ACTION_ACRO_POP_WHEELIE_DOWN, MOVEMENT_ACTION_ACRO_POP_WHEELIE_UP, MOVEMENT_ACTION_ACRO_POP_WHEELIE_LEFT, MOVEMENT_ACTION_ACRO_POP_WHEELIE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroEndWheelieFaceDirectionMovementActions, MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_DOWN, MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_UP, MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_LEFT, MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieHopFaceDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_UP, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieHopDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_UP, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_HOP_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieJumpDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_UP, MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieInPlaceDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_UP, MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroPopWheelieMoveDirectionMovementActions, MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN, MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_UP, MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_LEFT, MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroWheelieMoveDirectionMovementActions, MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_DOWN, MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_UP, MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_LEFT, MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_RIGHT);
-MOVEMENT_ACTION_DIRECTION_TABLE(sAcroEndWheelieMoveDirectionMovementActions, MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_DOWN, MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_UP, MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_LEFT, MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_RIGHT);
 
-#undef MOVEMENT_ACTION_DIRECTION_TABLE
 
-EVENT_OBJECT_MOVEMENT_MOVEMENT_ACTION_DATA const u8 sOppositeDirections[] =
-{
-    DIR_NORTH,
-    DIR_SOUTH,
-    DIR_EAST,
-    DIR_WEST,
-    DIR_NORTHEAST,
-    DIR_NORTHWEST,
-    DIR_SOUTHEAST,
-    DIR_SOUTHWEST,
-};
 
-#undef EVENT_OBJECT_MOVEMENT_MOVEMENT_ACTION_DATA
 
-#define EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA __attribute__((section(".rodata.event_object_movement_direction_composition_data"), aligned(1)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // These two 4x4 tables compose the initial movement direction with the
 // direction sequence used by state_to_direction. The final byte is ROM padding.
-EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA static const u8 sDirectionCompositionOffsets[4][4] =
-{
-    { DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST },
-    { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST },
-    { DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH },
-    { DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH },
-};
 
-EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA static const u8 sDirectionCompositionResults[4][4] =
-{
-    { DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST },
-    { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST },
-    { DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH },
-    { DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH },
-};
 
-EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA static const u8 sDirectionCompositionPadding[] = {0};
 
-#undef EVENT_OBJECT_MOVEMENT_DIRECTION_COMPOSITION_DATA
 
-#define EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES __attribute__((section(".rodata.event_object_movement_action_function_tables"), aligned(1)))
-#define EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES_TAIL __attribute__((section(".rodata.event_object_movement_action_function_tables_tail"), aligned(1)))
 
-#include "data/object_events/movement_action_func_tables.h"
 
-#undef EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES_TAIL
-#undef EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES
 
-extern u8 gUnknown_2037254; // sCurrentReflectionType
-extern u16 gUnknown_2037256; // sCurrentSpecialObjectPaletteTag
-extern const u8 sTrainerFacingDirectionMovementTypes[9];
-extern bool8 (*const sDirectionBlockedMetatileFuncs[4])(u8);
-extern bool8 (*const sOppositeDirectionBlockedMetatileFuncs[4])(u8);
-extern const s16 sStepTimes[5];
-extern const s8 sFigure8XOffsets[FIGURE_8_LENGTH];
-extern const s8 sFigure8YOffsets[FIGURE_8_LENGTH];
-extern const struct Coords16 sDirectionToVectors[];
+
+
+
+static EWRAM_DATA u8 sCurrentReflectionType = 0;
+static EWRAM_DATA u16 sCurrentSpecialObjectPaletteTag = 0;
 static u8 GetCollisionInDirection(struct ObjectEvent *, u8);
 extern u32 state_to_direction(u8, u8, u8);
 struct ObjectEvent;
@@ -549,7 +154,6 @@ struct Sprite;
 #define BERRY_FLAG_JUST_PICKED (1 << 2)
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF
 
-#define EVENT_OBJECT_MOVEMENT_PALETTE_DATA __attribute__((section(".rodata.event_object_movement_palette_data"), aligned(1)))
 enum
 {
     OBJ_EVENT_PAL_TAG_BRENDAN                  = 0x1100,
@@ -589,337 +193,15 @@ enum
     OBJ_EVENT_PAL_TAG_RS_MAY                   = 0x1123,
 };
 
-extern const u16 gObjectEventPal_Npc1[];
-extern const u16 gObjectEventPal_Npc2[];
-extern const u16 gObjectEventPal_Npc3[];
-extern const u16 gObjectEventPal_Npc4[];
-extern const u16 gObjectEventPal_Npc1Reflection[];
-extern const u16 gObjectEventPal_Npc2Reflection[];
-extern const u16 gObjectEventPal_Npc3Reflection[];
-extern const u16 gObjectEventPal_Npc4Reflection[];
-extern const u16 gObjectEventPal_Brendan[];
-extern const u16 gObjectEventPal_BrendanReflection[];
-extern const u16 gObjectEventPal_BridgeReflection[];
-extern const u16 gObjectEventPal_PlayerUnderwater[];
-extern const u16 gObjectEventPal_QuintyPlump[];
-extern const u16 gObjectEventPal_QuintyPlumpReflection[];
-extern const u16 gObjectEventPal_Truck[];
-extern const u16 gObjectEventPal_Vigoroth[];
-extern const u16 gObjectEventPal_EnemyZigzagoon[];
-extern const u16 gObjectEventPal_May[];
-extern const u16 gObjectEventPal_MayReflection[];
-extern const u16 gObjectEventPal_MovingBox[];
-extern const u16 gObjectEventPal_CableCar[];
-extern const u16 gObjectEventPal_SSTidal[];
-extern const u16 gObjectEventPal_Kyogre[];
-extern const u16 gObjectEventPal_KyogreReflection[];
-extern const u16 gObjectEventPal_Groudon[];
-extern const u16 gObjectEventPal_GroudonReflection[];
-extern const u16 gObjectEventPal_SubmarineShadow[];
-extern const u16 gObjectEventPal_Poochyena[];
-extern const u16 gObjectEventPal_RedLeaf[];
-extern const u16 gObjectEventPal_Deoxys[];
-extern const u16 gObjectEventPal_BirthIslandStone[];
-extern const u16 gObjectEventPal_HoOh[];
-extern const u16 gObjectEventPal_Lugia[];
-extern const u16 gObjectEventPal_RubySapphireBrendan[];
-extern const u16 gObjectEventPal_RubySapphireMay[];
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct SpritePalette sObjectEventSpritePalettes[] =
-{
-    {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
-    {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
-    {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
-    {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
-    {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},
-    {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
-    {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
-    {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
-    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
-    {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
-    {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
-    {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
-    {gObjectEventPal_QuintyPlump,           OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
-    {gObjectEventPal_QuintyPlumpReflection, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION},
-    {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
-    {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
-    {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
-    {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
-    {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
-    {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
-    {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
-    {gObjectEventPal_SSTidal,               OBJ_EVENT_PAL_TAG_SSTIDAL},
-    {gObjectEventPal_Kyogre,                OBJ_EVENT_PAL_TAG_KYOGRE},
-    {gObjectEventPal_KyogreReflection,      OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION},
-    {gObjectEventPal_Groudon,               OBJ_EVENT_PAL_TAG_GROUDON},
-    {gObjectEventPal_GroudonReflection,     OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION},
-    {gObjectEventPal_SubmarineShadow,       OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW},
-    {gObjectEventPal_Poochyena,             OBJ_EVENT_PAL_TAG_POOCHYENA},
-    {gObjectEventPal_RedLeaf,               OBJ_EVENT_PAL_TAG_RED_LEAF},
-    {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
-    {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
-    {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
-    {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
-    {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
-    {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
-    {}, // Preserve the original zero sentinel (not OBJ_EVENT_PAL_TAG_NONE).
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Brendan[4] =
-{
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_May[4] =
-{
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_PlayerUnderwater[4] =
-{
-    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
-    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
-    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
-    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct PairedPalettes sPlayerReflectionPaletteSets[] =
-{
-    {OBJ_EVENT_PAL_TAG_BRENDAN,           sReflectionPaletteTags_Brendan},
-    {OBJ_EVENT_PAL_TAG_MAY,               sReflectionPaletteTags_May},
-    {OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, sReflectionPaletteTags_PlayerUnderwater},
-    {OBJ_EVENT_PAL_TAG_NONE,              NULL},
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_QuintyPlump[4] =
-{
-    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
-    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
-    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
-    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Truck[4] =
-{
-    OBJ_EVENT_PAL_TAG_TRUCK,
-    OBJ_EVENT_PAL_TAG_TRUCK,
-    OBJ_EVENT_PAL_TAG_TRUCK,
-    OBJ_EVENT_PAL_TAG_TRUCK,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_VigorothMover[4] =
-{
-    OBJ_EVENT_PAL_TAG_VIGOROTH,
-    OBJ_EVENT_PAL_TAG_VIGOROTH,
-    OBJ_EVENT_PAL_TAG_VIGOROTH,
-    OBJ_EVENT_PAL_TAG_VIGOROTH,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_MovingBox[4] =
-{
-    OBJ_EVENT_PAL_TAG_MOVING_BOX,
-    OBJ_EVENT_PAL_TAG_MOVING_BOX,
-    OBJ_EVENT_PAL_TAG_MOVING_BOX,
-    OBJ_EVENT_PAL_TAG_MOVING_BOX,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_CableCar[4] =
-{
-    OBJ_EVENT_PAL_TAG_CABLE_CAR,
-    OBJ_EVENT_PAL_TAG_CABLE_CAR,
-    OBJ_EVENT_PAL_TAG_CABLE_CAR,
-    OBJ_EVENT_PAL_TAG_CABLE_CAR,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_SSTidal[4] =
-{
-    OBJ_EVENT_PAL_TAG_SSTIDAL,
-    OBJ_EVENT_PAL_TAG_SSTIDAL,
-    OBJ_EVENT_PAL_TAG_SSTIDAL,
-    OBJ_EVENT_PAL_TAG_SSTIDAL,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_SubmarineShadow[4] =
-{
-    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
-    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
-    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
-    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Kyogre[4] =
-{
-    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
-    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
-    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
-    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Groudon[4] =
-{
-    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
-    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
-    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
-    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_Npc3[4] =
-{
-    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sReflectionPaletteTags_RedLeaf[4] =
-{
-    OBJ_EVENT_PAL_TAG_RED_LEAF,
-    OBJ_EVENT_PAL_TAG_RED_LEAF,
-    OBJ_EVENT_PAL_TAG_RED_LEAF,
-    OBJ_EVENT_PAL_TAG_RED_LEAF,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] =
-{
-    {OBJ_EVENT_PAL_TAG_BRENDAN,          sReflectionPaletteTags_Brendan},
-    {OBJ_EVENT_PAL_TAG_MAY,              sReflectionPaletteTags_May},
-    {OBJ_EVENT_PAL_TAG_QUINTY_PLUMP,     sReflectionPaletteTags_QuintyPlump},
-    {OBJ_EVENT_PAL_TAG_TRUCK,            sReflectionPaletteTags_Truck},
-    {OBJ_EVENT_PAL_TAG_VIGOROTH,         sReflectionPaletteTags_VigorothMover},
-    {OBJ_EVENT_PAL_TAG_MOVING_BOX,       sReflectionPaletteTags_MovingBox},
-    {OBJ_EVENT_PAL_TAG_CABLE_CAR,        sReflectionPaletteTags_CableCar},
-    {OBJ_EVENT_PAL_TAG_SSTIDAL,          sReflectionPaletteTags_SSTidal},
-    {OBJ_EVENT_PAL_TAG_KYOGRE,           sReflectionPaletteTags_Kyogre},
-    {OBJ_EVENT_PAL_TAG_GROUDON,          sReflectionPaletteTags_Groudon},
-    {OBJ_EVENT_PAL_TAG_NPC_3,            sReflectionPaletteTags_Npc3},
-    {OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW, sReflectionPaletteTags_SubmarineShadow},
-    {OBJ_EVENT_PAL_TAG_RED_LEAF,         sReflectionPaletteTags_RedLeaf},
-    {OBJ_EVENT_PAL_TAG_NONE,             NULL},
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags0[] =
-{
-    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
-    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
-    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
-    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
-    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags1[] =
-{
-    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
-    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
-    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
-    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
-    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags2[] =
-{
-    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
-    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
-    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
-    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
-    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 sObjectPaletteTags3[] =
-{
-    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
-    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
-    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
-    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
-    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
-    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
-    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
-    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
-    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
-    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
-};
-
-EVENT_OBJECT_MOVEMENT_PALETTE_DATA static const u16 *const sObjectPaletteTagSets[] =
-{
-    sObjectPaletteTags0,
-    sObjectPaletteTags1,
-    sObjectPaletteTags2,
-    sObjectPaletteTags3,
-};
-#undef EVENT_OBJECT_MOVEMENT_PALETTE_DATA
-
-#define EVENT_OBJECT_MOVEMENT_BERRY_TREE_DATA __attribute__((section(".rodata.event_object_movement_berry_tree_graphics_data")))
-#include "data/object_events/berry_tree_graphics_tables.h"
-#undef EVENT_OBJECT_MOVEMENT_BERRY_TREE_DATA
-
-#define EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_TEMPLATE_POINTERS __attribute__((section(".rodata.event_object_movement_field_effect_object_template_pointers"), aligned(4)))
-#include "data/field_effects/field_effect_object_template_pointers.h"
-#undef EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_TEMPLATE_POINTERS
-
-#define EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_PIC_TABLES __attribute__((section(".rodata.event_object_movement_object_event_pic_tables"), aligned(4), used))
-#include "data/object_events/object_event_pic_tables.h"
-#undef EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_PIC_TABLES
-
-#define EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS __attribute__((section(".rodata.event_object_movement_object_event_anims"), used))
-#include "data/object_events/object_event_anims.h"
-#undef EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_ANIMS
-
-#define EVENT_OBJECT_MOVEMENT_BASE_OAM_DATA __attribute__((section(".rodata.event_object_movement_base_oam_data"), aligned(4), used))
-#include "data/object_events/base_oam.h"
-#undef EVENT_OBJECT_MOVEMENT_BASE_OAM_DATA
-
-#define EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES __attribute__((section(".rodata.event_object_movement_object_event_subsprites"), used))
-#include "data/object_events/object_event_subsprites.h"
-#undef EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES
-
-#define EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_GRAPHICS_INFO __attribute__((section(".rodata.event_object_movement_object_event_graphics_info"), aligned(4), used))
-#include "data/object_events/object_event_graphics_info.h"
-#undef EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_GRAPHICS_INFO
-
-#define EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_GRAPHICS_INFO_POINTERS __attribute__((section(".rodata.event_object_movement_object_event_graphics_info_pointers"), aligned(4), used))
-#include "data/object_events/object_event_graphics_info_pointers.h"
-#undef EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_GRAPHICS_INFO_POINTERS
-
-#define EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_DATA __attribute__((section(".rodata.event_object_movement_field_effect_objects_data")))
-#include "data/field_effects/field_effect_objects.h"
-#undef EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_DATA
-
 enum {
     CAMERA_STATE_INIT,
     CAMERA_STATE_MOVE,
     CAMERA_STATE_FROZEN,
 };
 
-#define EVENT_OBJECT_MOVEMENT_CAMERA_FUNCTION_DATA __attribute__((section(".rodata.event_object_movement_camera_function_data"), aligned(4)))
 
-EVENT_OBJECT_MOVEMENT_CAMERA_FUNCTION_DATA static void (*const sCameraObjectFuncs[])(struct Sprite *) =
-{
-    [CAMERA_STATE_INIT] = CameraObject_0,
-    [CAMERA_STATE_MOVE] = CameraObject_1,
-    [CAMERA_STATE_FROZEN] = CameraObject_2,
-};
 
-#undef EVENT_OBJECT_MOVEMENT_CAMERA_FUNCTION_DATA
+
 
 enum {
     BERRYTREEFUNC_NORMAL,
@@ -972,7 +254,7 @@ struct EventObjectLockedAnimState
     u8 count;
     u8 reserved[3];
 };
-extern struct EventObjectLockedAnimState *gUnknown_2037258;
+static EWRAM_DATA struct EventObjectLockedAnimState *sLockedAnimObjectEvents = NULL;
 void ObjectEventClearHeldMovement(struct ObjectEvent *objectEvent);
 void UpdateEventObjectSpriteAnimPause(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 void TryEnableEventObjectAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -996,13 +278,6 @@ void maybe_shadow_1(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 d
 void InitAcroPopWheelieMove(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 speed);
 s16 sub_08097190(s16 i, u8 type);
 void sub_080976D8(struct Sprite *sprite);
-extern const s8 *const sJumpYTable[3];
-extern const s16 sJumpDistanceToTime[3];
-extern const u8 sJumpDistanceToShift[3];
-extern const s16 sJumpSpecialDistanceToTime[3];
-extern const u8 sJumpSpecialDistanceToShift[3];
-extern const char sEventObjectMovementSourceFile[];
-extern const char sVirtualObjectAnimAssertExpression[];
 void DoShadowFieldEffect(struct ObjectEvent *objectEvent);
 void DoRippleFieldEffect(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 void sub_08096A54(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -1155,7 +430,6 @@ enum
     JUMP_DISTANCE_FAR,
 };
 
-#define EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA __attribute__((section(".rodata.event_object_movement_ground_effect_data"), aligned(1)))
 typedef bool8 (*GroundEffectMetatileFunc)(u8);
 typedef void (*GroundEffectFunc)(struct ObjectEvent *, struct Sprite *);
 typedef void (*GroundEffectTrackFunc)(struct ObjectEvent *, struct Sprite *, u8);
@@ -1195,137 +469,39 @@ static void Step8(struct Sprite *, u8);
 // 0x084E6A30: reflection flags, jump-landing lookup tables, elevations, and
 // ground-effect dispatch.  Local names follow the pret owner where possible;
 // handlers retain their existing JP linkage symbols.
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u32 sReflectionFlags[] =
-{
-    1 << 5, // REFL_TYPE_ICE
-    1 << 4, // REFL_TYPE_WATER
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectMetatileFunc sJumpLandingMetatileFuncs[] =
-{
-    MetatileBehavior_IsTallGrass,
-    MetatileBehavior_IsLongGrass,
-    MetatileBehavior_IsPuddle,
-    MetatileBehavior_IsSurfableWaterOrUnderwater,
-    MetatileBehavior_IsShallowFlowingWater,
-    MetatileBehavior_IsATile,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u32 sJumpLandingFlags[] =
-{
-    1 << 12, // GROUND_EFFECT_FLAG_LAND_IN_TALL_GRASS
-    1 << 13, // GROUND_EFFECT_FLAG_LAND_IN_LONG_GRASS
-    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
-    1 << 15, // GROUND_EFFECT_FLAG_LAND_IN_DEEP_WATER
-    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
-    1 << 16, // GROUND_EFFECT_FLAG_LAND_ON_NORMAL_GROUND
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectMetatileFunc sLedgeBehaviorFuncs[] =
-{
-    MetatileBehavior_IsJumpSouth,
-    MetatileBehavior_IsJumpNorth,
-    MetatileBehavior_IsJumpWest,
-    MetatileBehavior_IsJumpEast,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToSubpriority[] =
-{
-    115, 115, 83, 115, 83, 115, 83, 115,
-    83, 115, 83, 115, 83, 0, 0, 115,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToPriority[] =
-{
-    2, 2, 2, 2, 1, 2, 1, 2,
-    1, 2, 1, 2, 1, 0, 0, 2,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sElevationToSubspriteTableNum[] =
-{
-    1, 1, 1, 1, 2, 1, 2, 1,
-    2, 1, 2, 1, 2, 0, 0, 1,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectTrackFunc sGroundEffectTracksFuncs[] =
-{
-    DoTracksGroundEffect_None,
-    DoTracksGroundEffect_Footprints,
-    DoTracksGroundEffect_BikeTireTracks,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u16 sSandFootprintsFieldEffectIds[] =
-{
-    FLDEFF_SAND_FOOTPRINTS,
-    FLDEFF_DEEP_SAND_FOOTPRINTS,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const u8 sBikeTireTracksTransitions[4][4] =
-{
-    {1, 2, 7, 8},
-    {1, 2, 6, 5},
-    {5, 8, 3, 4},
-    {6, 7, 3, 4},
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const GroundEffectFunc sGroundEffectFuncs[] =
-{
-    GroundEffect_SpawnOnTallGrass,
-    GroundEffect_StepOnTallGrass,
-    GroundEffect_SpawnOnLongGrass,
-    GroundEffect_StepOnLongGrass,
-    GroundEffect_WaterReflection,
-    GroundEffect_IceReflection,
-    GroundEffect_FlowingWater,
-    GroundEffect_SandTracks,
-    sub_08096984, // JP GroundEffect_DeepSandTracks
-    (GroundEffectFunc)sub_08096A54, // JP GroundEffect_Ripple; arguments are unused
-    GroundEffect_StepOnPuddle,
-    GroundEffect_SandHeap,
-    GroundEffect_JumpOnTallGrass,
-    GroundEffect_JumpOnLongGrass,
-    GroundEffect_JumpOnShallowWater,
-    GroundEffect_JumpOnWater,
-    GroundEffect_JumpLandingDust,
-    GroundEffect_ShortGrass,
-    GroundEffect_HotSprings,
-    GroundEffect_Seaweed,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep1Funcs[] =
-{
-    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
-    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep2Funcs[] =
-{
-    Step2, Step2, Step2, Step2, Step2, Step2, Step2, Step2,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep3Funcs[] =
-{
-    Step2, Step3, Step3, Step2, Step3, Step3,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep4Funcs[] =
-{
-    Step4, Step4, Step4, Step4,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc sStep8Funcs[] =
-{
-    Step8, Step8,
-};
 
-EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc *const sNpcStepFuncTables[] =
-{
-    sStep1Funcs,
-    sStep2Funcs,
-    sStep3Funcs,
-    sStep4Funcs,
-    sStep8Funcs,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1333,7 +509,6 @@ EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA static const NpcStepFunc *const sNpcSte
 // retains the pointer table at +0x32 without adding padding before the curves.
 // Keep the original physical split around the Figure-8 data.
 
-#undef EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DATA
 
 
 
@@ -1476,6 +651,1248 @@ extern bool8 MovementAction_AcroPopWheelieMoveLeft_Step1(struct ObjectEvent *obj
 extern bool8 sub_080954D4(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 extern bool8 sub_08093554(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 extern struct ObjectEventTemplate *GetEventObjectTemplateByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
+
+
+
+const u8 gReflectionEffectPaletteMap[16] =
+{
+    [PALSLOT_PLAYER]                 = PALSLOT_PLAYER_REFLECTION,
+    [PALSLOT_PLAYER_REFLECTION]      = PALSLOT_PLAYER_REFLECTION,
+    [PALSLOT_NPC_1]                  = PALSLOT_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2]                  = PALSLOT_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3]                  = PALSLOT_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4]                  = PALSLOT_NPC_4_REFLECTION,
+    [PALSLOT_NPC_1_REFLECTION]       = PALSLOT_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]       = PALSLOT_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]       = PALSLOT_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]       = PALSLOT_NPC_4_REFLECTION,
+    [PALSLOT_NPC_SPECIAL]            = PALSLOT_NPC_SPECIAL_REFLECTION,
+    [PALSLOT_NPC_SPECIAL_REFLECTION] = PALSLOT_NPC_SPECIAL_REFLECTION,
+};
+
+static const struct SpriteTemplate sCameraSpriteTemplate =
+{
+    .tileTag = 0,
+    .paletteTag = TAG_NONE,
+    .oam = &gDummyOamData,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = ObjectCB_CameraObject,
+};
+
+static void (*const sCameraObjectFuncs[])(struct Sprite *) =
+{
+    [CAMERA_STATE_INIT] = CameraObject_0,
+    [CAMERA_STATE_MOVE] = CameraObject_1,
+    [CAMERA_STATE_FROZEN] = CameraObject_2,
+};
+
+#include "data/object_events/object_event_graphics.h"
+
+static void (*const sMovementTypeCallbacks[NUM_MOVEMENT_TYPES])(struct Sprite *) =
+{
+    [MOVEMENT_TYPE_NONE] = MovementType_None,
+    [MOVEMENT_TYPE_LOOK_AROUND] = MovementType_LookAround,
+    [MOVEMENT_TYPE_WANDER_AROUND] = MovementType_WanderAround,
+    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = MovementType_WanderUpAndDown,
+    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = MovementType_WanderUpAndDown,
+    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = MovementType_WanderLeftAndRight,
+    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = MovementType_WanderLeftAndRight,
+    [MOVEMENT_TYPE_FACE_UP] = MovementType_FaceDirection,
+    [MOVEMENT_TYPE_FACE_DOWN] = MovementType_FaceDirection,
+    [MOVEMENT_TYPE_FACE_LEFT] = MovementType_FaceDirection,
+    [MOVEMENT_TYPE_FACE_RIGHT] = MovementType_FaceDirection,
+    [MOVEMENT_TYPE_PLAYER] = MovementType_Player,
+    [MOVEMENT_TYPE_BERRY_TREE_GROWTH] = MovementType_BerryTreeGrowth,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_UP] = MovementType_FaceDownAndUp,
+    [MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT] = MovementType_FaceLeftAndRight,
+    [MOVEMENT_TYPE_FACE_UP_AND_LEFT] = MovementType_FaceUpAndLeft,
+    [MOVEMENT_TYPE_FACE_UP_AND_RIGHT] = MovementType_FaceUpAndRight,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_LEFT] = MovementType_FaceDownAndLeft,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT] = MovementType_FaceDownAndRight,
+    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT] = MovementType_FaceDownUpAndLeft,
+    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT] = MovementType_FaceDownUpAndRight,
+    [MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT] = MovementType_FaceUpRightAndLeft,
+    [MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT] = MovementType_FaceDownRightAndLeft,
+    [MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE] = MovementType_RotateCounterclockwise,
+    [MOVEMENT_TYPE_ROTATE_CLOCKWISE] = MovementType_RotateClockwise,
+    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = MovementType_WalkBackAndForth,
+    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = MovementType_WalkBackAndForth,
+    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = MovementType_WalkBackAndForth,
+    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = MovementType_WalkBackAndForth,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = MovementType_WalkSequenceUpRightLeftDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = MovementType_WalkSequenceRightLeftDownUp,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = MovementType_WalkSequenceDownUpRightLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = MovementType_WalkSequenceLeftDownUpRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = MovementType_WalkSequenceUpLeftRightDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = MovementType_WalkSequenceLeftRightDownUp,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = MovementType_WalkSequenceDownUpLeftRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = MovementType_WalkSequenceRightDownUpLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = MovementType_WalkSequenceLeftUpDownRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = MovementType_WalkSequenceUpDownRightLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = MovementType_WalkSequenceRightLeftUpDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = MovementType_WalkSequenceDownRightLeftUp,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = MovementType_WalkSequenceRightUpDownLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = MovementType_WalkSequenceUpDownLeftRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = MovementType_WalkSequenceLeftRightUpDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = MovementType_WalkSequenceDownLeftRightUp,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = MovementType_WalkSequenceUpLeftDownRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = MovementType_WalkSequenceDownRightUpLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = MovementType_WalkSequenceLeftDownRightUp,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = MovementType_WalkSequenceRightUpLeftDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = MovementType_WalkSequenceUpRightDownLeft,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = MovementType_WalkSequenceDownLeftUpRight,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = MovementType_WalkSequenceLeftUpRightDown,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = MovementType_WalkSequenceRightDownLeftUp,
+    [MOVEMENT_TYPE_COPY_PLAYER] = MovementType_CopyPlayer,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = MovementType_CopyPlayer,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = MovementType_CopyPlayer,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = MovementType_CopyPlayer,
+    [MOVEMENT_TYPE_TREE_DISGUISE] = MovementType_TreeDisguise,
+    [MOVEMENT_TYPE_MOUNTAIN_DISGUISE] = MovementType_MountainDisguise,
+    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = MovementType_CopyPlayerInGrass,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = MovementType_CopyPlayerInGrass,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = MovementType_CopyPlayerInGrass,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = MovementType_CopyPlayerInGrass,
+    [MOVEMENT_TYPE_BURIED] = MovementType_Hidden,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_DOWN] = MovementType_WalkInPlace,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_UP] = MovementType_WalkInPlace,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_LEFT] = MovementType_WalkInPlace,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT] = MovementType_WalkInPlace,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_DOWN] = MovementType_JogInPlace,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_UP] = MovementType_JogInPlace,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_LEFT] = MovementType_JogInPlace,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT] = MovementType_JogInPlace,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_DOWN] = MovementType_RunInPlace,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_UP] = MovementType_RunInPlace,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_LEFT] = MovementType_RunInPlace,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_RIGHT] = MovementType_RunInPlace,
+    [MOVEMENT_TYPE_INVISIBLE] = MovementType_Invisible,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN] = MovementType_WalkSlowlyInPlace,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_UP] = MovementType_WalkSlowlyInPlace,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = MovementType_WalkSlowlyInPlace,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = MovementType_WalkSlowlyInPlace,
+};
+
+static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] =
+{
+    [MOVEMENT_TYPE_WANDER_AROUND] = TRUE,
+    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = TRUE,
+    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = TRUE,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = TRUE,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = TRUE,
+};
+
+const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] =
+{
+    [MOVEMENT_TYPE_NONE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_LOOK_AROUND] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WANDER_AROUND] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WANDER_UP_AND_DOWN] = DIR_NORTH,
+    [MOVEMENT_TYPE_WANDER_DOWN_AND_UP] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT] = DIR_WEST,
+    [MOVEMENT_TYPE_WANDER_RIGHT_AND_LEFT] = DIR_EAST,
+    [MOVEMENT_TYPE_FACE_UP] = DIR_NORTH,
+    [MOVEMENT_TYPE_FACE_DOWN] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_LEFT] = DIR_WEST,
+    [MOVEMENT_TYPE_FACE_RIGHT] = DIR_EAST,
+    [MOVEMENT_TYPE_PLAYER] = DIR_SOUTH,
+    [MOVEMENT_TYPE_BERRY_TREE_GROWTH] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_UP] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT] = DIR_WEST,
+    [MOVEMENT_TYPE_FACE_UP_AND_LEFT] = DIR_NORTH,
+    [MOVEMENT_TYPE_FACE_UP_AND_RIGHT] = DIR_NORTH,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_LEFT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FACE_UP_LEFT_AND_RIGHT] = DIR_NORTH,
+    [MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_ROTATE_CLOCKWISE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_UP_AND_DOWN] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_DOWN_AND_UP] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_DOWN_UP] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_RIGHT_LEFT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_UP_RIGHT] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_RIGHT_DOWN] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_DOWN_UP] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_UP_LEFT_RIGHT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_DOWN_RIGHT] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_RIGHT_LEFT] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_LEFT_UP_DOWN] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_LEFT_UP] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_DOWN_LEFT_RIGHT] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_RIGHT_UP_DOWN] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_RIGHT_UP] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_LEFT_DOWN] = DIR_EAST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_DOWN_LEFT] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP] = DIR_EAST,
+    [MOVEMENT_TYPE_COPY_PLAYER] = DIR_NORTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE] = DIR_WEST,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE] = DIR_EAST,
+    [MOVEMENT_TYPE_TREE_DISGUISE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_MOUNTAIN_DISGUISE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_IN_GRASS] = DIR_NORTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE_IN_GRASS] = DIR_SOUTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_COUNTERCLOCKWISE_IN_GRASS] = DIR_WEST,
+    [MOVEMENT_TYPE_COPY_PLAYER_CLOCKWISE_IN_GRASS] = DIR_EAST,
+    [MOVEMENT_TYPE_BURIED] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_DOWN] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_UP] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_LEFT] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT] = DIR_EAST,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_DOWN] = DIR_SOUTH,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_UP] = DIR_NORTH,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_LEFT] = DIR_WEST,
+    [MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT] = DIR_EAST,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_DOWN] = DIR_SOUTH,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_UP] = DIR_NORTH,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_LEFT] = DIR_WEST,
+    [MOVEMENT_TYPE_RUN_IN_PLACE_RIGHT] = DIR_EAST,
+    [MOVEMENT_TYPE_INVISIBLE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN] = DIR_SOUTH,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_UP] = DIR_NORTH,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = DIR_WEST,
+    [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = DIR_EAST,
+};
+
+#include "data/object_events/object_event_graphics_info_pointers.h"
+
+#include "data/field_effects/field_effect_object_template_pointers.h"
+
+#include "data/object_events/object_event_pic_tables.h"
+
+#include "data/object_events/object_event_anims.h"
+
+#include "data/object_events/base_oam.h"
+
+#include "data/object_events/object_event_subsprites.h"
+
+#include "data/object_events/object_event_graphics_info.h"
+
+static const struct SpritePalette sObjectEventSpritePalettes[] =
+{
+    {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
+    {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
+    {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
+    {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
+    {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},
+    {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
+    {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
+    {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
+    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
+    {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
+    {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
+    {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
+    {gObjectEventPal_QuintyPlump,           OBJ_EVENT_PAL_TAG_QUINTY_PLUMP},
+    {gObjectEventPal_QuintyPlumpReflection, OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION},
+    {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
+    {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
+    {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
+    {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
+    {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
+    {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
+    {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
+    {gObjectEventPal_SSTidal,               OBJ_EVENT_PAL_TAG_SSTIDAL},
+    {gObjectEventPal_Kyogre,                OBJ_EVENT_PAL_TAG_KYOGRE},
+    {gObjectEventPal_KyogreReflection,      OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION},
+    {gObjectEventPal_Groudon,               OBJ_EVENT_PAL_TAG_GROUDON},
+    {gObjectEventPal_GroudonReflection,     OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION},
+    {gObjectEventPal_SubmarineShadow,       OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW},
+    {gObjectEventPal_Poochyena,             OBJ_EVENT_PAL_TAG_POOCHYENA},
+    {gObjectEventPal_RedLeaf,               OBJ_EVENT_PAL_TAG_RED_LEAF},
+    {gObjectEventPal_Deoxys,                OBJ_EVENT_PAL_TAG_DEOXYS},
+    {gObjectEventPal_BirthIslandStone,      OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE},
+    {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
+    {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
+    {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
+    {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
+    {}, // Preserve the original zero sentinel (not OBJ_EVENT_PAL_TAG_NONE).
+};
+
+static const u16 sReflectionPaletteTags_Brendan[4] =
+{
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_May[4] =
+{
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+    OBJ_EVENT_PAL_TAG_MAY_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_PlayerUnderwater[4] =
+{
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+};
+
+static const struct PairedPalettes sPlayerReflectionPaletteSets[] =
+{
+    {OBJ_EVENT_PAL_TAG_BRENDAN,           sReflectionPaletteTags_Brendan},
+    {OBJ_EVENT_PAL_TAG_MAY,               sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, sReflectionPaletteTags_PlayerUnderwater},
+    {OBJ_EVENT_PAL_TAG_NONE,              NULL},
+};
+
+static const u16 sReflectionPaletteTags_QuintyPlump[4] =
+{
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+    OBJ_EVENT_PAL_TAG_QUINTY_PLUMP_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_Truck[4] =
+{
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+    OBJ_EVENT_PAL_TAG_TRUCK,
+};
+
+static const u16 sReflectionPaletteTags_VigorothMover[4] =
+{
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+    OBJ_EVENT_PAL_TAG_VIGOROTH,
+};
+
+static const u16 sReflectionPaletteTags_MovingBox[4] =
+{
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+    OBJ_EVENT_PAL_TAG_MOVING_BOX,
+};
+
+static const u16 sReflectionPaletteTags_CableCar[4] =
+{
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+    OBJ_EVENT_PAL_TAG_CABLE_CAR,
+};
+
+static const u16 sReflectionPaletteTags_SSTidal[4] =
+{
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+    OBJ_EVENT_PAL_TAG_SSTIDAL,
+};
+
+static const u16 sReflectionPaletteTags_SubmarineShadow[4] =
+{
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+    OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW,
+};
+
+static const u16 sReflectionPaletteTags_Kyogre[4] =
+{
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+    OBJ_EVENT_PAL_TAG_KYOGRE_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_Groudon[4] =
+{
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+    OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_Npc3[4] =
+{
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+};
+
+static const u16 sReflectionPaletteTags_RedLeaf[4] =
+{
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+    OBJ_EVENT_PAL_TAG_RED_LEAF,
+};
+
+static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] =
+{
+    {OBJ_EVENT_PAL_TAG_BRENDAN,          sReflectionPaletteTags_Brendan},
+    {OBJ_EVENT_PAL_TAG_MAY,              sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_QUINTY_PLUMP,     sReflectionPaletteTags_QuintyPlump},
+    {OBJ_EVENT_PAL_TAG_TRUCK,            sReflectionPaletteTags_Truck},
+    {OBJ_EVENT_PAL_TAG_VIGOROTH,         sReflectionPaletteTags_VigorothMover},
+    {OBJ_EVENT_PAL_TAG_MOVING_BOX,       sReflectionPaletteTags_MovingBox},
+    {OBJ_EVENT_PAL_TAG_CABLE_CAR,        sReflectionPaletteTags_CableCar},
+    {OBJ_EVENT_PAL_TAG_SSTIDAL,          sReflectionPaletteTags_SSTidal},
+    {OBJ_EVENT_PAL_TAG_KYOGRE,           sReflectionPaletteTags_Kyogre},
+    {OBJ_EVENT_PAL_TAG_GROUDON,          sReflectionPaletteTags_Groudon},
+    {OBJ_EVENT_PAL_TAG_NPC_3,            sReflectionPaletteTags_Npc3},
+    {OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW, sReflectionPaletteTags_SubmarineShadow},
+    {OBJ_EVENT_PAL_TAG_RED_LEAF,         sReflectionPaletteTags_RedLeaf},
+    {OBJ_EVENT_PAL_TAG_NONE,             NULL},
+};
+
+static const u16 sObjectPaletteTags0[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+static const u16 sObjectPaletteTags1[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+static const u16 sObjectPaletteTags2[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+static const u16 sObjectPaletteTags3[] =
+{
+    [PALSLOT_PLAYER]            = OBJ_EVENT_PAL_TAG_BRENDAN,
+    [PALSLOT_PLAYER_REFLECTION] = OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
+    [PALSLOT_NPC_1]             = OBJ_EVENT_PAL_TAG_NPC_1,
+    [PALSLOT_NPC_2]             = OBJ_EVENT_PAL_TAG_NPC_2,
+    [PALSLOT_NPC_3]             = OBJ_EVENT_PAL_TAG_NPC_3,
+    [PALSLOT_NPC_4]             = OBJ_EVENT_PAL_TAG_NPC_4,
+    [PALSLOT_NPC_1_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION,
+    [PALSLOT_NPC_2_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION,
+    [PALSLOT_NPC_3_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION,
+    [PALSLOT_NPC_4_REFLECTION]  = OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION,
+};
+
+static const u16 *const sObjectPaletteTagSets[] =
+{
+    sObjectPaletteTags0,
+    sObjectPaletteTags1,
+    sObjectPaletteTags2,
+    sObjectPaletteTags3,
+};
+
+#include "data/object_events/berry_tree_graphics_tables.h"
+
+#include "data/field_effects/field_effect_objects.h"
+
+#include "data/object_events/movement_type_func_tables.h"
+
+const u8 gJumpInPlaceMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_FACE_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_FACE_SOUTH,
+    [DIR_NORTH] = ANIM_STD_FACE_NORTH,
+    [DIR_WEST] = ANIM_STD_FACE_WEST,
+    [DIR_EAST] = ANIM_STD_FACE_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_FACE_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_FACE_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_FACE_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_FACE_NORTH,
+};
+
+const u8 gJumpInPlaceTurnAroundMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_WEST,
+    [DIR_EAST] = ANIM_STD_GO_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_NORTH,
+};
+
+const u8 gJumpMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_FAST_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_FAST_WEST,
+    [DIR_EAST] = ANIM_STD_GO_FAST_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_FAST_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_FAST_NORTH,
+};
+
+const u8 gJumpSpecialMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_FASTER_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_FASTER_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_FASTER_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_FASTER_WEST,
+    [DIR_EAST] = ANIM_STD_GO_FASTER_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_FASTER_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_FASTER_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_FASTER_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_FASTER_NORTH,
+};
+
+const u8 gPlayerRunMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_FASTEST_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_FASTEST_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_FASTEST_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_FASTEST_WEST,
+    [DIR_EAST] = ANIM_STD_GO_FASTEST_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_FASTEST_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_FASTEST_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_FASTEST_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_FASTEST_NORTH,
+};
+
+const u8 gRideWaterCurrentMovementActions[] =
+{
+    [DIR_NONE] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
+    [DIR_SOUTH] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
+    [DIR_NORTH] = ANIM_GET_ON_OFF_POKEMON_NORTH,
+    [DIR_WEST] = ANIM_GET_ON_OFF_POKEMON_WEST,
+    [DIR_EAST] = ANIM_GET_ON_OFF_POKEMON_EAST,
+    [DIR_SOUTHWEST] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_GET_ON_OFF_POKEMON_SOUTH,
+    [DIR_NORTHWEST] = ANIM_GET_ON_OFF_POKEMON_NORTH,
+    [DIR_NORTHEAST] = ANIM_GET_ON_OFF_POKEMON_NORTH,
+};
+
+const u8 gSlideMovementActions[] =
+{
+    [DIR_NONE] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
+    [DIR_SOUTH] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
+    [DIR_NORTH] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
+    [DIR_WEST] = ANIM_BUNNY_HOP_BACK_WHEEL_WEST,
+    [DIR_EAST] = ANIM_BUNNY_HOP_BACK_WHEEL_EAST,
+    [DIR_SOUTHWEST] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_BUNNY_HOP_BACK_WHEEL_SOUTH,
+    [DIR_NORTHWEST] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
+    [DIR_NORTHEAST] = ANIM_BUNNY_HOP_BACK_WHEEL_NORTH,
+};
+
+const u8 gWalkFastMovementActions[] =
+{
+    [DIR_NONE] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
+    [DIR_SOUTH] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
+    [DIR_NORTH] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
+    [DIR_WEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_WEST,
+    [DIR_EAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_EAST,
+    [DIR_SOUTHWEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_SOUTH,
+    [DIR_NORTHWEST] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
+    [DIR_NORTHEAST] = ANIM_BUNNY_HOP_FRONT_WHEEL_NORTH,
+};
+
+const u8 gWalkFasterMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
+    [DIR_SOUTH] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
+    [DIR_NORTH] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
+    [DIR_WEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_WEST,
+    [DIR_EAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_EAST,
+    [DIR_SOUTHWEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
+    [DIR_NORTHEAST] = ANIM_STANDING_WHEELIE_BACK_WHEEL_NORTH,
+};
+
+const u8 gWalkInPlaceFastMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
+    [DIR_SOUTH] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
+    [DIR_NORTH] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
+    [DIR_WEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_WEST,
+    [DIR_EAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_EAST,
+    [DIR_SOUTHWEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
+    [DIR_NORTHEAST] = ANIM_STANDING_WHEELIE_FRONT_WHEEL_NORTH,
+};
+
+const u8 gWalkInPlaceFasterMovementActions[] =
+{
+    [DIR_NONE] = ANIM_MOVING_WHEELIE_SOUTH,
+    [DIR_SOUTH] = ANIM_MOVING_WHEELIE_SOUTH,
+    [DIR_NORTH] = ANIM_MOVING_WHEELIE_NORTH,
+    [DIR_WEST] = ANIM_MOVING_WHEELIE_WEST,
+    [DIR_EAST] = ANIM_MOVING_WHEELIE_EAST,
+    [DIR_SOUTHWEST] = ANIM_MOVING_WHEELIE_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_MOVING_WHEELIE_SOUTH,
+    [DIR_NORTHWEST] = ANIM_MOVING_WHEELIE_NORTH,
+    [DIR_NORTHEAST] = ANIM_MOVING_WHEELIE_NORTH,
+};
+
+const u8 gWalkInPlaceNormalMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_FACE_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_FACE_SOUTH,
+    [DIR_NORTH] = ANIM_STD_FACE_NORTH,
+    [DIR_WEST] = ANIM_STD_FACE_WEST,
+    [DIR_EAST] = ANIM_STD_FACE_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_FACE_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_FACE_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_FACE_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_FACE_NORTH,
+};
+
+const u8 gWalkInPlaceSlowMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_WEST,
+    [DIR_EAST] = ANIM_STD_GO_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_NORTH,
+};
+
+const u8 gWalkNormalMovementActions[] =
+{
+    [DIR_NONE] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_SOUTH] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_NORTH] = ANIM_STD_GO_FAST_NORTH,
+    [DIR_WEST] = ANIM_STD_GO_FAST_WEST,
+    [DIR_EAST] = ANIM_STD_GO_FAST_EAST,
+    [DIR_SOUTHWEST] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_STD_GO_FAST_SOUTH,
+    [DIR_NORTHWEST] = ANIM_STD_GO_FAST_NORTH,
+    [DIR_NORTHEAST] = ANIM_STD_GO_FAST_NORTH,
+};
+
+const u8 gWalkSlowMovementActions[] =
+{
+    [DIR_NONE] = ANIM_RUN_SOUTH,
+    [DIR_SOUTH] = ANIM_RUN_SOUTH,
+    [DIR_NORTH] = ANIM_RUN_NORTH,
+    [DIR_WEST] = ANIM_RUN_WEST,
+    [DIR_EAST] = ANIM_RUN_EAST,
+    [DIR_SOUTHWEST] = ANIM_RUN_SOUTH,
+    [DIR_SOUTHEAST] = ANIM_RUN_SOUTH,
+    [DIR_NORTHWEST] = ANIM_RUN_NORTH,
+    [DIR_NORTHEAST] = ANIM_RUN_NORTH,
+};
+
+const u8 sTrainerFacingDirectionMovementTypes[] =
+{
+    MOVEMENT_TYPE_FACE_DOWN, MOVEMENT_TYPE_FACE_DOWN, MOVEMENT_TYPE_FACE_UP,
+    MOVEMENT_TYPE_FACE_LEFT, MOVEMENT_TYPE_FACE_RIGHT, MOVEMENT_TYPE_FACE_DOWN,
+    MOVEMENT_TYPE_FACE_DOWN, MOVEMENT_TYPE_FACE_UP, MOVEMENT_TYPE_FACE_UP,
+};
+
+bool8 (*const sDirectionBlockedMetatileFuncs[])(u8) =
+{
+    MetatileBehavior_IsSouthBlocked,
+    MetatileBehavior_IsNorthBlocked,
+    MetatileBehavior_IsWestBlocked,
+    MetatileBehavior_IsEastBlocked,
+};
+
+bool8 (*const sOppositeDirectionBlockedMetatileFuncs[])(u8) =
+{
+    MetatileBehavior_IsNorthBlocked,
+    MetatileBehavior_IsSouthBlocked,
+    MetatileBehavior_IsEastBlocked,
+    MetatileBehavior_IsWestBlocked,
+};
+
+const struct Coords16 sDirectionToVectors[] =
+{
+    {0, 0},
+    {0, 1},
+    {0, -1},
+    {-1, 0},
+    {1, 0},
+    {-1, 1},
+    {1, 1},
+    {-1, -1},
+    {1, -1},
+};
+
+static const u8 sFaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_FACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_FACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_FACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_FACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_FACE_RIGHT,
+};
+
+static const u8 sWalkSlowMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_SLOW_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_SLOW_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_SLOW_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_SLOW_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_SLOW_RIGHT,
+};
+
+static const u8 sWalkNormalMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_NORMAL_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_NORMAL_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_NORMAL_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_NORMAL_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_NORMAL_RIGHT,
+};
+
+static const u8 sWalkFastMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_FAST_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_FAST_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_FAST_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_FAST_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_FAST_RIGHT,
+};
+
+static const u8 sRideWaterCurrentMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_RIDE_WATER_CURRENT_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_RIDE_WATER_CURRENT_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_RIDE_WATER_CURRENT_RIGHT,
+};
+
+static const u8 sWalkFasterMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_FASTER_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_FASTER_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_FASTER_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_FASTER_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_FASTER_RIGHT,
+};
+
+static const u8 sSlideMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_SLIDE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_SLIDE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_SLIDE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_SLIDE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_SLIDE_RIGHT,
+};
+
+static const u8 sPlayerRunMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_PLAYER_RUN_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_PLAYER_RUN_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_PLAYER_RUN_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_PLAYER_RUN_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_PLAYER_RUN_RIGHT,
+};
+
+static const u8 sJump2MovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_JUMP_2_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_JUMP_2_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_JUMP_2_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_JUMP_2_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_JUMP_2_RIGHT,
+};
+
+static const u8 sJumpInPlaceMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_JUMP_IN_PLACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_JUMP_IN_PLACE_RIGHT,
+};
+
+static const u8 sJumpInPlaceTurnAroundMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_JUMP_IN_PLACE_UP_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_JUMP_IN_PLACE_UP_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_JUMP_IN_PLACE_DOWN_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_JUMP_IN_PLACE_RIGHT_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT_RIGHT,
+};
+
+static const u8 sJumpMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_JUMP_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_JUMP_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_JUMP_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_JUMP_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_JUMP_RIGHT,
+};
+
+static const u8 sJumpSpecialMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_JUMP_SPECIAL_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_JUMP_SPECIAL_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_JUMP_SPECIAL_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_JUMP_SPECIAL_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_JUMP_SPECIAL_RIGHT,
+};
+
+static const u8 sWalkInPlaceSlowMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_RIGHT,
+};
+
+static const u8 sWalkInPlaceNormalMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_RIGHT,
+};
+
+static const u8 sWalkInPlaceFastMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_IN_PLACE_FAST_RIGHT,
+};
+
+static const u8 sWalkInPlaceFasterMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_RIGHT,
+};
+
+static const u8 sAcroWheelieFaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_FACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_FACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_FACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_FACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_FACE_RIGHT,
+};
+
+static const u8 sAcroPopWheelieFaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_RIGHT,
+};
+
+static const u8 sAcroEndWheelieFaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_END_WHEELIE_FACE_RIGHT,
+};
+
+static const u8 sAcroWheelieHopFaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_FACE_RIGHT,
+};
+
+static const u8 sAcroWheelieHopDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_HOP_RIGHT,
+};
+
+static const u8 sAcroWheelieJumpDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_RIGHT,
+};
+
+static const u8 sAcroWheelieInPlaceDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_IN_PLACE_RIGHT,
+};
+
+static const u8 sAcroPopWheelieMoveDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_RIGHT,
+};
+
+static const u8 sAcroWheelieMoveDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_WHEELIE_MOVE_RIGHT,
+};
+
+static const u8 sAcroEndWheelieMoveDirectionMovementActions[] =
+{
+    [DIR_NONE] = MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_DOWN,
+    [DIR_SOUTH] = MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_DOWN,
+    [DIR_NORTH] = MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_UP,
+    [DIR_WEST] = MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_LEFT,
+    [DIR_EAST] = MOVEMENT_ACTION_ACRO_END_WHEELIE_MOVE_RIGHT,
+};
+
+const u8 sOppositeDirections[] =
+{
+    DIR_NORTH,
+    DIR_SOUTH,
+    DIR_EAST,
+    DIR_WEST,
+    DIR_NORTHEAST,
+    DIR_NORTHWEST,
+    DIR_SOUTHEAST,
+    DIR_SOUTHWEST,
+};
+
+static const u8 sDirectionCompositionOffsets[4][4] =
+{
+    { DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST },
+    { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST },
+    { DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH },
+    { DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH },
+};
+
+static const u8 sDirectionCompositionResults[4][4] =
+{
+    { DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST },
+    { DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST },
+    { DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH },
+    { DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH },
+};
+
+#include "data/object_events/movement_action_func_tables.h"
+
+static const u32 sReflectionFlags[] =
+{
+    1 << 5, // REFL_TYPE_ICE
+    1 << 4, // REFL_TYPE_WATER
+};
+
+static const GroundEffectMetatileFunc sJumpLandingMetatileFuncs[] =
+{
+    MetatileBehavior_IsTallGrass,
+    MetatileBehavior_IsLongGrass,
+    MetatileBehavior_IsPuddle,
+    MetatileBehavior_IsSurfableWaterOrUnderwater,
+    MetatileBehavior_IsShallowFlowingWater,
+    MetatileBehavior_IsATile,
+};
+
+static const u32 sJumpLandingFlags[] =
+{
+    1 << 12, // GROUND_EFFECT_FLAG_LAND_IN_TALL_GRASS
+    1 << 13, // GROUND_EFFECT_FLAG_LAND_IN_LONG_GRASS
+    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
+    1 << 15, // GROUND_EFFECT_FLAG_LAND_IN_DEEP_WATER
+    1 << 14, // GROUND_EFFECT_FLAG_LAND_IN_SHALLOW_WATER
+    1 << 16, // GROUND_EFFECT_FLAG_LAND_ON_NORMAL_GROUND
+};
+
+static const GroundEffectMetatileFunc sLedgeBehaviorFuncs[] =
+{
+    MetatileBehavior_IsJumpSouth,
+    MetatileBehavior_IsJumpNorth,
+    MetatileBehavior_IsJumpWest,
+    MetatileBehavior_IsJumpEast,
+};
+
+static const u8 sElevationToSubpriority[] =
+{
+    115, 115, 83, 115, 83, 115, 83, 115,
+    83, 115, 83, 115, 83, 0, 0, 115,
+};
+
+static const u8 sElevationToPriority[] =
+{
+    2, 2, 2, 2, 1, 2, 1, 2,
+    1, 2, 1, 2, 1, 0, 0, 2,
+};
+
+static const u8 sElevationToSubspriteTableNum[] =
+{
+    1, 1, 1, 1, 2, 1, 2, 1,
+    2, 1, 2, 1, 2, 0, 0, 1,
+};
+
+static const GroundEffectTrackFunc sGroundEffectTracksFuncs[] =
+{
+    DoTracksGroundEffect_None,
+    DoTracksGroundEffect_Footprints,
+    DoTracksGroundEffect_BikeTireTracks,
+};
+
+static const u16 sSandFootprintsFieldEffectIds[] =
+{
+    FLDEFF_SAND_FOOTPRINTS,
+    FLDEFF_DEEP_SAND_FOOTPRINTS,
+};
+
+static const u8 sBikeTireTracksTransitions[4][4] =
+{
+    {1, 2, 7, 8},
+    {1, 2, 6, 5},
+    {5, 8, 3, 4},
+    {6, 7, 3, 4},
+};
+
+static const GroundEffectFunc sGroundEffectFuncs[] =
+{
+    GroundEffect_SpawnOnTallGrass,
+    GroundEffect_StepOnTallGrass,
+    GroundEffect_SpawnOnLongGrass,
+    GroundEffect_StepOnLongGrass,
+    GroundEffect_WaterReflection,
+    GroundEffect_IceReflection,
+    GroundEffect_FlowingWater,
+    GroundEffect_SandTracks,
+    sub_08096984, // JP GroundEffect_DeepSandTracks
+    (GroundEffectFunc)sub_08096A54, // JP GroundEffect_Ripple; arguments are unused
+    GroundEffect_StepOnPuddle,
+    GroundEffect_SandHeap,
+    GroundEffect_JumpOnTallGrass,
+    GroundEffect_JumpOnLongGrass,
+    GroundEffect_JumpOnShallowWater,
+    GroundEffect_JumpOnWater,
+    GroundEffect_JumpLandingDust,
+    GroundEffect_ShortGrass,
+    GroundEffect_HotSprings,
+    GroundEffect_Seaweed,
+};
+
+static const NpcStepFunc sStep1Funcs[] =
+{
+    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
+    Step1, Step1, Step1, Step1, Step1, Step1, Step1, Step1,
+};
+
+static const NpcStepFunc sStep2Funcs[] =
+{
+    Step2, Step2, Step2, Step2, Step2, Step2, Step2, Step2,
+};
+
+static const NpcStepFunc sStep3Funcs[] =
+{
+    Step2, Step3, Step3, Step2, Step3, Step3,
+};
+
+static const NpcStepFunc sStep4Funcs[] =
+{
+    Step4, Step4, Step4, Step4,
+};
+
+static const NpcStepFunc sStep8Funcs[] =
+{
+    Step8, Step8,
+};
+
+static const NpcStepFunc *const sNpcStepFuncTables[] =
+{
+    sStep1Funcs,
+    sStep2Funcs,
+    sStep3Funcs,
+    sStep4Funcs,
+    sStep8Funcs,
+};
+
+const s16 sStepTimes[] =
+{
+    16, 8, 6, 4, 2,
+};
+
+const s8 sFigure8XOffsets[FIGURE_8_LENGTH] =
+{
+    1, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 1, 2, 2, 1, 2,
+    2, 1, 2, 2, 1, 2, 1, 1,
+    2, 1, 1, 2, 1, 1, 2, 1,
+    1, 2, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
+    0, 1, 1, 1, 0, 1, 1, 0,
+    1, 0, 1, 0, 1, 0, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 0,
+};
+
+const s8 sFigure8YOffsets[FIGURE_8_LENGTH] =
+{
+     0,  0,  1,  0,  0,  1,  0,  0,
+     1,  0,  1,  1,  0,  1,  1,  0,
+     1,  1,  0,  1,  1,  0,  1,  1,
+     0,  0,  1,  0,  0,  1,  0,  0,
+     1,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0, -1,  0,  0, -1,  0,  0,
+    -1,  0, -1, -1,  0, -1, -1,  0,
+    -1, -1, -1, -1, -1, -1, -1, -2,
+};
+
+const s8 sJumpY_High[] =
+{
+    -4, -6, -8, -10, -11, -12, -12, -12, -11, -10, -9, -8, -6, -4, 0, 0
+};
+
+const s8 sJumpY_Low[] =
+{
+    0, -2, -3, -4, -5, -6, -6, -6, -5, -5, -4, -3, -2, 0, 0, 0
+};
+
+const s8 sJumpY_Normal[] =
+{
+    -2, -4, -6, -8, -9, -10, -10, -10, -9, -8, -6, -5, -3, -2, 0, 0
+};
+
+const s8 *const sJumpYTable[] =
+{
+    sJumpY_High,
+    sJumpY_Low,
+    sJumpY_Normal,
+};
+
+const s16 sJumpDistanceToTime[] = {16, 16, 32};
+
+const u8 sJumpDistanceToShift[] = {0, 0, 1};
+
+const s16 sJumpSpecialDistanceToTime[] = {32, 32, 64};
+
+const u8 sJumpSpecialDistanceToShift[] = {1, 1, 2};
+
+const char sEventObjectMovementSourceFile[] ALIGNED(4) = "evobjmv.c";
+
+const char sVirtualObjectAnimAssertExpression[] ALIGNED(4) = "0";
+
+const MovementActionFunc gMovementActionFuncs_LockAnim[] =
+{
+    MovementAction_StoreAndLockAnim_Step0,
+    sub_08095E28,
+};
+
+const MovementActionFunc gMovementActionFuncs_UnlockAnim[] =
+{
+    MovementAction_FreeAndUnlockAnim_Step0,
+    sub_08095E28,
+};
+
+const MovementActionFunc gMovementActionFuncs_FlyUp[] =
+{
+    MovementAction_FlyUp_Step0,
+    MovementAction_FlyUp_Step1,
+    MovementAction_Finish,
+};
+
+const MovementActionFunc gMovementActionFuncs_FlyDown[] =
+{
+    MovementAction_FlyDown_Step0,
+    MovementAction_FlyDown_Step1,
+    MovementAction_Finish,
+};
 
 void ClearEventObject(struct ObjectEvent *objectEvent)
 {
@@ -2366,7 +2783,7 @@ void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
     {
         if (sPlayerReflectionPaletteSets[i].tag == tag)
         {
-            PatchObjectPalette(sPlayerReflectionPaletteSets[i].data[gUnknown_2037254], gReflectionEffectPaletteMap[slot]);
+            PatchObjectPalette(sPlayerReflectionPaletteSets[i].data[sCurrentReflectionType], gReflectionEffectPaletteMap[slot]);
             return;
         }
     }
@@ -2376,13 +2793,13 @@ void LoadSpecialObjectReflectionPalette(u16 tag, u8 slot)
 {
     u8 i;
 
-    gUnknown_2037256 = tag;
+    sCurrentSpecialObjectPaletteTag = tag;
     PatchObjectPalette(tag, slot);
     for (i = 0; sSpecialObjectReflectionPaletteSets[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {
         if (sSpecialObjectReflectionPaletteSets[i].tag == tag)
         {
-            PatchObjectPalette(sSpecialObjectReflectionPaletteSets[i].data[gUnknown_2037254], gReflectionEffectPaletteMap[slot]);
+            PatchObjectPalette(sSpecialObjectReflectionPaletteSets[i].data[sCurrentReflectionType], gReflectionEffectPaletteMap[slot]);
             return;
         }
     }
@@ -2809,16 +3226,16 @@ void OverrideSecretBaseDecorationSpriteScript(u8 localId, u8 mapNum, u8 mapGroup
 void InitEventObjectPalettes(u8 reflectionType)
 {
     FreeAndReserveObjectSpritePalettes();
-    gUnknown_2037256 = OBJ_EVENT_PAL_TAG_NONE;
-    gUnknown_2037254 = reflectionType;
+    sCurrentSpecialObjectPaletteTag = OBJ_EVENT_PAL_TAG_NONE;
+    sCurrentReflectionType = reflectionType;
     if (reflectionType == 1)
     {
-        PatchObjectPaletteRange(sObjectPaletteTagSets[gUnknown_2037254], PALSLOT_PLAYER, PALSLOT_NPC_4 + 1);
+        PatchObjectPaletteRange(sObjectPaletteTagSets[sCurrentReflectionType], PALSLOT_PLAYER, PALSLOT_NPC_4 + 1);
         gReservedSpritePaletteCount = 8;
     }
     else
     {
-        PatchObjectPaletteRange(sObjectPaletteTagSets[gUnknown_2037254], PALSLOT_PLAYER, PALSLOT_NPC_4_REFLECTION + 1);
+        PatchObjectPaletteRange(sObjectPaletteTagSets[sCurrentReflectionType], PALSLOT_PLAYER, PALSLOT_NPC_4_REFLECTION + 1);
     }
 }
 
@@ -2827,12 +3244,12 @@ u16 GetObjectPaletteTag(u8 palSlot)
     u8 i;
 
     if (palSlot < PALSLOT_NPC_SPECIAL)
-        return sObjectPaletteTagSets[gUnknown_2037254][palSlot];
+        return sObjectPaletteTagSets[sCurrentReflectionType][palSlot];
 
     for (i = 0; sSpecialObjectReflectionPaletteSets[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {
-        if (sSpecialObjectReflectionPaletteSets[i].tag == gUnknown_2037256)
-            return sSpecialObjectReflectionPaletteSets[i].data[gUnknown_2037254];
+        if (sSpecialObjectReflectionPaletteSets[i].tag == sCurrentSpecialObjectPaletteTag)
+            return sSpecialObjectReflectionPaletteSets[i].data[sCurrentReflectionType];
     }
     return OBJ_EVENT_PAL_TAG_NONE;
 }
@@ -6609,7 +7026,7 @@ void npc_apply_direction(struct ObjectEvent *objectEvent, struct Sprite *sprite,
     oamt_npc_ministep_reset(sprite, direction, speed);
     sprite->animPaused = FALSE;
 
-    if (gUnknown_2037258 != NULL && FindLockedEventObjectIndex(objectEvent) != OBJECT_EVENTS_COUNT)
+    if (sLockedAnimObjectEvents != NULL && FindLockedEventObjectIndex(objectEvent) != OBJECT_EVENTS_COUNT)
         sprite->animPaused = TRUE;
 
     objectEvent->triggerGroundEffectsOnMove = TRUE;
@@ -10125,11 +10542,11 @@ void DoRippleFieldEffect(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 u8 MovementAction_StoreAndLockAnim_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     bool32 ableToStore = FALSE;
-    if (gUnknown_2037258 == NULL)
+    if (sLockedAnimObjectEvents == NULL)
     {
-        gUnknown_2037258 = AllocZeroed(sizeof(struct EventObjectLockedAnimState));
-        gUnknown_2037258->localIds[0] = objectEvent->localId;
-        gUnknown_2037258->count = 1;
+        sLockedAnimObjectEvents = AllocZeroed(sizeof(struct EventObjectLockedAnimState));
+        sLockedAnimObjectEvents->localIds[0] = objectEvent->localId;
+        sLockedAnimObjectEvents->count = 1;
         ableToStore = TRUE;
     }
     else
@@ -10139,10 +10556,10 @@ u8 MovementAction_StoreAndLockAnim_Step0(struct ObjectEvent *objectEvent, struct
         bool32 found = FALSE;
         for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         {
-            if (firstFreeSlot == OBJECT_EVENTS_COUNT && gUnknown_2037258->localIds[i] == LOCALID_NONE)
+            if (firstFreeSlot == OBJECT_EVENTS_COUNT && sLockedAnimObjectEvents->localIds[i] == LOCALID_NONE)
                 firstFreeSlot = i;
 
-            if (gUnknown_2037258->localIds[i] == objectEvent->localId)
+            if (sLockedAnimObjectEvents->localIds[i] == objectEvent->localId)
             {
                 found = TRUE;
                 break;
@@ -10151,8 +10568,8 @@ u8 MovementAction_StoreAndLockAnim_Step0(struct ObjectEvent *objectEvent, struct
 
         if (!found && firstFreeSlot != OBJECT_EVENTS_COUNT)
         {
-            gUnknown_2037258->localIds[firstFreeSlot] = objectEvent->localId;
-            gUnknown_2037258->count++;
+            sLockedAnimObjectEvents->localIds[firstFreeSlot] = objectEvent->localId;
+            sLockedAnimObjectEvents->count++;
             ableToStore = TRUE;
         }
     }
@@ -10173,20 +10590,20 @@ u8 MovementAction_FreeAndUnlockAnim_Step0(struct ObjectEvent *objectEvent, struc
     u8 index;
 
     sprite->sActionFuncId = 1;
-    if (gUnknown_2037258 != NULL)
+    if (sLockedAnimObjectEvents != NULL)
     {
         ableToStore = FALSE;
         index = FindLockedEventObjectIndex(objectEvent);
         if (index != OBJECT_EVENTS_COUNT)
         {
-            gUnknown_2037258->localIds[index] = LOCALID_NONE;
-            gUnknown_2037258->count--;
+            sLockedAnimObjectEvents->localIds[index] = LOCALID_NONE;
+            sLockedAnimObjectEvents->count--;
             ableToStore = TRUE;
         }
-        if (gUnknown_2037258->count == 0)
+        if (sLockedAnimObjectEvents->count == 0)
         {
-            Free(gUnknown_2037258);
-            gUnknown_2037258 = NULL;
+            Free(sLockedAnimObjectEvents);
+            sLockedAnimObjectEvents = NULL;
         }
         if (ableToStore == TRUE)
         {
@@ -10205,7 +10622,7 @@ u8 FindLockedEventObjectIndex(struct ObjectEvent *objectEvent)
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gUnknown_2037258->localIds[i] == objectEvent->localId)
+        if (sLockedAnimObjectEvents->localIds[i] == objectEvent->localId)
             return i;
     }
     return OBJECT_EVENTS_COUNT;

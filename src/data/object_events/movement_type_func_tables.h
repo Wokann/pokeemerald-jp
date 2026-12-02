@@ -1,44 +1,23 @@
-// Event Object movement-function tables.
-//
-// This follows pret's table ownership and order, while preserving the JP ROM
-// targets where they differ from the US release.  The includer supplies
-// EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES so all definitions remain one exact
-// linker-placed data block.
+// Object event movement-type function tables.
 
-#define MOVEMENT_TYPE_FUNC_TABLE(name, ...) \
-    u8 (*const name[])(struct ObjectEvent *, struct Sprite *) EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
+const s16 sMovementDelaysMedium[] = {  32, 64, 96, 128 };
+const s16 sMovementDelaysLong[] = {  32, 64, 128, 192 };
+const s16 sMovementDelaysShort[] = {  32, 48, 64, 80 };
 
-#define VECTOR_DIRECTION_FUNC_TABLE(name, ...) \
-    u8 (*const name[])(s16, s16, s16, s16) EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
-
-#define COPY_PLAYER_MOVEMENT_FUNC_TABLE(name, ...) \
-    bool8 (*const name[])(struct ObjectEvent *, struct Sprite *, u8, bool8(u8)) EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
-
-#define MOVEMENT_DELAY_TABLE(name, ...) \
-    const s16 name[] EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
-
-#define MOVEMENT_DIRECTION_TABLE(name, ...) \
-    const u8 name[] EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
-
-#define MOVEMENT_TABLE_PADDING(name, ...) \
-    static const u8 name[] EVENT_OBJECT_MOVEMENT_FUNCTION_TABLES = { __VA_ARGS__ }
-
-MOVEMENT_DELAY_TABLE(sMovementDelaysMedium, 32, 64, 96, 128);
-MOVEMENT_DELAY_TABLE(sMovementDelaysLong, 32, 64, 128, 192);
-MOVEMENT_DELAY_TABLE(sMovementDelaysShort, 32, 48, 64, 80);
-
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WanderAround,
+u8 (*const gMovementTypeFuncs_WanderAround[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WanderAround_Step0,
     MovementType_WanderAround_Step1,
     MovementType_WanderAround_Step2,
     MovementType_WanderAround_Step3,
     MovementType_WanderAround_Step4,
     MovementType_WanderAround_Step5,
-    MovementType_WanderAround_Step6);
+    MovementType_WanderAround_Step6 };
 
-MOVEMENT_DIRECTION_TABLE(gStandardDirections, DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST);
+const u8 gStandardDirections[] = {  DIR_SOUTH, DIR_NORTH, DIR_WEST, DIR_EAST };
 
-VECTOR_DIRECTION_FUNC_TABLE(gGetVectorDirectionFuncs,
+u8 (*const gGetVectorDirectionFuncs[])(s16, s16, s16, s16) =
+{
     GetVectorDirection,
     GetLimitedVectorDirection_SouthNorth,
     GetLimitedVectorDirection_WestEast,
@@ -49,317 +28,361 @@ VECTOR_DIRECTION_FUNC_TABLE(gGetVectorDirectionFuncs,
     GetLimitedVectorDirection_SouthNorthWest,
     GetLimitedVectorDirection_SouthNorthEast,
     GetLimitedVectorDirection_NorthWestEast,
-    GetLimitedVectorDirection_SouthWestEast);
+    GetLimitedVectorDirection_SouthWestEast };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_LookAround,
+u8 (*const gMovementTypeFuncs_LookAround[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_LookAround_Step0,
     MovementType_LookAround_Step1,
     MovementType_LookAround_Step2,
     MovementType_LookAround_Step3,
-    MovementType_LookAround_Step4);
+    MovementType_LookAround_Step4 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WanderUpAndDown,
+u8 (*const gMovementTypeFuncs_WanderUpAndDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WanderUpAndDown_Step0,
     MovementType_WanderUpAndDown_Step1,
     MovementType_WanderUpAndDown_Step2,
     MovementType_WanderUpAndDown_Step3,
     MovementType_WanderUpAndDown_Step4,
     MovementType_WanderUpAndDown_Step5,
-    MovementType_WanderUpAndDown_Step6);
+    MovementType_WanderUpAndDown_Step6 };
 
-MOVEMENT_DIRECTION_TABLE(gUpAndDownDirections, DIR_SOUTH, DIR_NORTH);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5BC6, 0, 0);
+const u8 gUpAndDownDirections[] = {  DIR_SOUTH, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WanderLeftAndRight,
+
+u8 (*const gMovementTypeFuncs_WanderLeftAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WanderLeftAndRight_Step0,
     MovementType_WanderLeftAndRight_Step1,
     MovementType_WanderLeftAndRight_Step2,
     MovementType_WanderLeftAndRight_Step3,
     MovementType_WanderLeftAndRight_Step4,
     MovementType_WanderLeftAndRight_Step5,
-    MovementType_WanderLeftAndRight_Step6);
+    MovementType_WanderLeftAndRight_Step6 };
 
-MOVEMENT_DIRECTION_TABLE(gLeftAndRightDirections, DIR_WEST, DIR_EAST);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5BE6, 0, 0);
+const u8 gLeftAndRightDirections[] = {  DIR_WEST, DIR_EAST };
+
 
 // JP points this third step at the Invisible handler; the US release does not.
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDirection,
+u8 (*const gMovementTypeFuncs_FaceDirection[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDirection_Step0,
     MovementType_FaceDirection_Step1,
-    MovementType_Invisible_Step2);
+    MovementType_Invisible_Step2 };
 
 // JP retains the original Step names for this five-entry dispatch table.
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_BerryTreeGrowth,
+u8 (*const gMovementTypeFuncs_BerryTreeGrowth[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_BerryTreeGrowth_Step0,
     MovementType_BerryTreeGrowth_Step1,
     MovementType_BerryTreeGrowth_Step2,
     MovementType_BerryTreeGrowth_Sparkle,
-    MovementType_BerryTreeGrowth_Step4);
+    MovementType_BerryTreeGrowth_Step4 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownAndUp,
+u8 (*const gMovementTypeFuncs_FaceDownAndUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownAndUp_Step0,
     MovementType_FaceDownAndUp_Step1,
     MovementType_FaceDownAndUp_Step2,
     MovementType_FaceDownAndUp_Step3,
-    MovementType_FaceDownAndUp_Step4);
+    MovementType_FaceDownAndUp_Step4 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceLeftAndRight,
+u8 (*const gMovementTypeFuncs_FaceLeftAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceLeftAndRight_Step0,
     MovementType_FaceLeftAndRight_Step1,
     MovementType_FaceLeftAndRight_Step2,
     MovementType_FaceLeftAndRight_Step3,
-    MovementType_FaceLeftAndRight_Step4);
+    MovementType_FaceLeftAndRight_Step4 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceUpAndLeft,
+u8 (*const gMovementTypeFuncs_FaceUpAndLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceUpAndLeft_Step0,
     MovementType_FaceUpAndLeft_Step1,
     MovementType_FaceUpAndLeft_Step2,
     MovementType_FaceUpAndLeft_Step3,
-    MovementType_FaceUpAndLeft_Step4);
+    MovementType_FaceUpAndLeft_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gUpAndLeftDirections, DIR_NORTH, DIR_WEST);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5C46, 0, 0);
+const u8 gUpAndLeftDirections[] = {  DIR_NORTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceUpAndRight,
+
+u8 (*const gMovementTypeFuncs_FaceUpAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceUpAndRight_Step0,
     MovementType_FaceUpAndRight_Step1,
     MovementType_FaceUpAndRight_Step2,
     MovementType_FaceUpAndRight_Step3,
-    MovementType_FaceUpAndRight_Step4);
+    MovementType_FaceUpAndRight_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gUpAndRightDirections, DIR_NORTH, DIR_EAST);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5C5E, 0, 0);
+const u8 gUpAndRightDirections[] = {  DIR_NORTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownAndLeft,
+
+u8 (*const gMovementTypeFuncs_FaceDownAndLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownAndLeft_Step0,
     MovementType_FaceDownAndLeft_Step1,
     MovementType_FaceDownAndLeft_Step2,
     MovementType_FaceDownAndLeft_Step3,
-    MovementType_FaceDownAndLeft_Step4);
+    MovementType_FaceDownAndLeft_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gDownAndLeftDirections, DIR_SOUTH, DIR_WEST);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5C76, 0, 0);
+const u8 gDownAndLeftDirections[] = {  DIR_SOUTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownAndRight,
+
+u8 (*const gMovementTypeFuncs_FaceDownAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownAndRight_Step0,
     MovementType_FaceDownAndRight_Step1,
     MovementType_FaceDownAndRight_Step2,
     MovementType_FaceDownAndRight_Step3,
-    MovementType_FaceDownAndRight_Step4);
+    MovementType_FaceDownAndRight_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gDownAndRightDirections, DIR_SOUTH, DIR_EAST);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5C8E, 0, 0);
+const u8 gDownAndRightDirections[] = {  DIR_SOUTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownUpAndLeft,
+
+u8 (*const gMovementTypeFuncs_FaceDownUpAndLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownUpAndLeft_Step0,
     MovementType_FaceDownUpAndLeft_Step1,
     MovementType_FaceDownUpAndLeft_Step2,
     MovementType_FaceDownUpAndLeft_Step3,
-    MovementType_FaceDownUpAndLeft_Step4);
+    MovementType_FaceDownUpAndLeft_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gDownUpAndLeftDirections, DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_SOUTH);
+const u8 gDownUpAndLeftDirections[] = {  DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownUpAndRight,
+u8 (*const gMovementTypeFuncs_FaceDownUpAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownUpAndRight_Step0,
     MovementType_FaceDownUpAndRight_Step1,
     MovementType_FaceDownUpAndRight_Step2,
     MovementType_FaceDownUpAndRight_Step3,
-    MovementType_FaceDownUpAndRight_Step4);
+    MovementType_FaceDownUpAndRight_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gDownUpAndRightDirections, DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_SOUTH);
+const u8 gDownUpAndRightDirections[] = {  DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceUpLeftAndRight,
+u8 (*const gMovementTypeFuncs_FaceUpLeftAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceUpLeftAndRight_Step0,
     MovementType_FaceUpLeftAndRight_Step1,
     MovementType_FaceUpLeftAndRight_Step2,
     MovementType_FaceUpLeftAndRight_Step3,
-    MovementType_FaceUpLeftAndRight_Step4);
+    MovementType_FaceUpLeftAndRight_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gUpLeftAndRightDirections, DIR_NORTH, DIR_WEST, DIR_EAST, DIR_NORTH);
+const u8 gUpLeftAndRightDirections[] = {  DIR_NORTH, DIR_WEST, DIR_EAST, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_FaceDownLeftAndRight,
+u8 (*const gMovementTypeFuncs_FaceDownLeftAndRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_FaceDownLeftAndRight_Step0,
     MovementType_FaceDownLeftAndRight_Step1,
     MovementType_FaceDownLeftAndRight_Step2,
     MovementType_FaceDownLeftAndRight_Step3,
-    MovementType_FaceDownLeftAndRight_Step4);
+    MovementType_FaceDownLeftAndRight_Step4 };
 
-MOVEMENT_DIRECTION_TABLE(gDownLeftAndRightDirections, DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_SOUTH);
+const u8 gDownLeftAndRightDirections[] = {  DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_RotateCounterclockwise,
+u8 (*const gMovementTypeFuncs_RotateCounterclockwise[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_RotateCounterclockwise_Step0,
     MovementType_RotateCounterclockwise_Step1,
     MovementType_RotateCounterclockwise_Step2,
-    MovementType_RotateCounterclockwise_Step3);
+    MovementType_RotateCounterclockwise_Step3 };
 
-MOVEMENT_DIRECTION_TABLE(gCounterclockwiseDirections, DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5D05, 0, 0, 0);
+const u8 gCounterclockwiseDirections[] = {  DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_RotateClockwise,
+
+u8 (*const gMovementTypeFuncs_RotateClockwise[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_RotateClockwise_Step0,
     MovementType_RotateClockwise_Step1,
     MovementType_RotateClockwise_Step2,
-    MovementType_RotateClockwise_Step3);
+    MovementType_RotateClockwise_Step3 };
 
-MOVEMENT_DIRECTION_TABLE(gClockwiseDirections, DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH);
-MOVEMENT_TABLE_PADDING(sMovementTypeFuncTablesPadding_5D1D, 0, 0, 0);
+const u8 gClockwiseDirections[] = {  DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkBackAndForth,
+
+u8 (*const gMovementTypeFuncs_WalkBackAndForth[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkBackAndForth_Step0,
     MovementType_WalkBackAndForth_Step1,
     MovementType_WalkBackAndForth_Step2,
-    MovementType_WalkBackAndForth_Step3);
+    MovementType_WalkBackAndForth_Step3 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpRightLeftDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpRightLeftDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpRightLeftDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpRightLeftDownDirections, DIR_NORTH, DIR_EAST, DIR_WEST, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpRightLeftDownDirections[] = {  DIR_NORTH, DIR_EAST, DIR_WEST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightLeftDownUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightLeftDownUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightLeftDownUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightLeftDownUpDirections, DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightLeftDownUpDirections[] = {  DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownUpRightLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownUpRightLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownUpRightLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gDownUpRightLeftDirections, DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gDownUpRightLeftDirections[] = {  DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftDownUpRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftDownUpRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftDownUpRight_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftDownUpRightDirections, DIR_WEST, DIR_SOUTH, DIR_NORTH, DIR_EAST);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftDownUpRightDirections[] = {  DIR_WEST, DIR_SOUTH, DIR_NORTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpLeftRightDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpLeftRightDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpLeftRightDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpLeftRightDownDirections, DIR_NORTH, DIR_WEST, DIR_EAST, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpLeftRightDownDirections[] = {  DIR_NORTH, DIR_WEST, DIR_EAST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftRightDownUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftRightDownUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftRightDownUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftRightDownUpDirections, DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftRightDownUpDirections[] = {  DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownUpLeftRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownUpLeftRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownUpLeftRight_Step1,
-    MovementType_WalkSequence_Step2);
+    MovementType_WalkSequence_Step2 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightDownUpLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightDownUpLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightDownUpLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightDownUpLeftDirections, DIR_EAST, DIR_SOUTH, DIR_NORTH, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightDownUpLeftDirections[] = {  DIR_EAST, DIR_SOUTH, DIR_NORTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftUpDownRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftUpDownRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftUpDownRight_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftUpDownRightDirections, DIR_WEST, DIR_NORTH, DIR_SOUTH, DIR_EAST);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftUpDownRightDirections[] = {  DIR_WEST, DIR_NORTH, DIR_SOUTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpDownRightLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpDownRightLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpDownRightLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpDownRightLeftDirections, DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpDownRightLeftDirections[] = {  DIR_NORTH, DIR_SOUTH, DIR_EAST, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightLeftUpDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightLeftUpDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightLeftUpDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightLeftUpDownDirections, DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightLeftUpDownDirections[] = {  DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownRightLeftUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownRightLeftUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownRightLeftUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gDownRightLeftUpDirections, DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gDownRightLeftUpDirections[] = {  DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightUpDownLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightUpDownLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightUpDownLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightUpDownLeftDirections, DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightUpDownLeftDirections[] = {  DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpDownLeftRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpDownLeftRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpDownLeftRight_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpDownLeftRightDirections, DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpDownLeftRightDirections[] = {  DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftRightUpDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftRightUpDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftRightUpDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftRightUpDownDirections, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftRightUpDownDirections[] = {  DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownLeftRightUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownLeftRightUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownLeftRightUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gDownLeftRightUpDirections, DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gDownLeftRightUpDirections[] = {  DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpLeftDownRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpLeftDownRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpLeftDownRight_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpLeftDownRightDirections, DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpLeftDownRightDirections[] = {  DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownRightUpLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownRightUpLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownRightUpLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gDownRightUpLeftDirections, DIR_SOUTH, DIR_EAST, DIR_NORTH, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gDownRightUpLeftDirections[] = {  DIR_SOUTH, DIR_EAST, DIR_NORTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftDownRightUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftDownRightUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftDownRightUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftDownRightUpDirections, DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftDownRightUpDirections[] = {  DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightUpLeftDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightUpLeftDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightUpLeftDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightUpLeftDownDirections, DIR_EAST, DIR_NORTH, DIR_WEST, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightUpLeftDownDirections[] = {  DIR_EAST, DIR_NORTH, DIR_WEST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceUpRightDownLeft,
+u8 (*const gMovementTypeFuncs_WalkSequenceUpRightDownLeft[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceUpRightDownLeft_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gUpRightDownLeftDirections, DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST);
+    MovementType_WalkSequence_Step2 };
+const u8 gUpRightDownLeftDirections[] = {  DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceDownLeftUpRight,
+u8 (*const gMovementTypeFuncs_WalkSequenceDownLeftUpRight[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceDownLeftUpRight_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gDownLeftUpRightDirections, DIR_SOUTH, DIR_WEST, DIR_NORTH, DIR_EAST);
+    MovementType_WalkSequence_Step2 };
+const u8 gDownLeftUpRightDirections[] = {  DIR_SOUTH, DIR_WEST, DIR_NORTH, DIR_EAST };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceLeftUpRightDown,
+u8 (*const gMovementTypeFuncs_WalkSequenceLeftUpRightDown[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceLeftUpRightDown_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gLeftUpRightDownDirections, DIR_WEST, DIR_NORTH, DIR_EAST, DIR_SOUTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gLeftUpRightDownDirections[] = {  DIR_WEST, DIR_NORTH, DIR_EAST, DIR_SOUTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSequenceRightDownLeftUp,
+u8 (*const gMovementTypeFuncs_WalkSequenceRightDownLeftUp[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSequence_Step0,
     MovementType_WalkSequenceRightDownLeftUp_Step1,
-    MovementType_WalkSequence_Step2);
-MOVEMENT_DIRECTION_TABLE(gRightDownLeftUpDirections, DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NORTH);
+    MovementType_WalkSequence_Step2 };
+const u8 gRightDownLeftUpDirections[] = {  DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NORTH };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_CopyPlayer,
+u8 (*const gMovementTypeFuncs_CopyPlayer[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_CopyPlayer_Step0,
     MovementType_CopyPlayer_Step1,
-    MovementType_CopyPlayer_Step2);
+    MovementType_CopyPlayer_Step2 };
 
 // JP dispatches to its GoSpeed/cph symbols; do not substitute US aliases.
-COPY_PLAYER_MOVEMENT_FUNC_TABLE(gCopyPlayerMovementFuncs,
+bool8 (*const gCopyPlayerMovementFuncs[])(struct ObjectEvent *, struct Sprite *, u8, bool8(u8)) =
+{
     CopyablePlayerMovement_None,
     CopyablePlayerMovement_FaceDirection,
     CopyablePlayerMovement_GoSpeed0,
@@ -370,37 +393,36 @@ COPY_PLAYER_MOVEMENT_FUNC_TABLE(gCopyPlayerMovementFuncs,
     CopyablePlayerMovement_GoSpeed4,
     CopyablePlayerMovement_Jump,
     CopyablePlayerMovement_None,
-    CopyablePlayerMovement_None);
+    CopyablePlayerMovement_None };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_CopyPlayerInGrass,
+u8 (*const gMovementTypeFuncs_CopyPlayerInGrass[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_CopyPlayer_Step0,
     MovementType_CopyPlayerInGrass_Step1,
-    MovementType_CopyPlayer_Step2);
+    MovementType_CopyPlayer_Step2 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_Buried, MovementType_Hidden_Step0);
+u8 (*const gMovementTypeFuncs_Buried[])(struct ObjectEvent *, struct Sprite *) = {  MovementType_Hidden_Step0 };
 
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkInPlace,
+u8 (*const gMovementTypeFuncs_WalkInPlace[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkInPlace_Step0,
-    MovementType_MoveInPlace_Step1);
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_WalkSlowlyInPlace,
+    MovementType_MoveInPlace_Step1 };
+u8 (*const gMovementTypeFuncs_WalkSlowlyInPlace[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_WalkSlowlyInPlace_Step0,
-    MovementType_MoveInPlace_Step1);
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_JogInPlace,
+    MovementType_MoveInPlace_Step1 };
+u8 (*const gMovementTypeFuncs_JogInPlace[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_JogInPlace_Step0,
-    MovementType_MoveInPlace_Step1);
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_RunInPlace,
+    MovementType_MoveInPlace_Step1 };
+u8 (*const gMovementTypeFuncs_RunInPlace[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_RunInPlace_Step0,
-    MovementType_MoveInPlace_Step1);
+    MovementType_MoveInPlace_Step1 };
 
 // JP uses the FaceDirection third step here, paired with the earlier swap.
-MOVEMENT_TYPE_FUNC_TABLE(gMovementTypeFuncs_Invisible,
+u8 (*const gMovementTypeFuncs_Invisible[])(struct ObjectEvent *, struct Sprite *) =
+{
     MovementType_Invisible_Step0,
     MovementType_Invisible_Step1,
-    MovementType_FaceDirection_Step2);
-
-#undef MOVEMENT_TYPE_FUNC_TABLE
-#undef VECTOR_DIRECTION_FUNC_TABLE
-#undef COPY_PLAYER_MOVEMENT_FUNC_TABLE
-#undef MOVEMENT_DELAY_TABLE
-#undef MOVEMENT_DIRECTION_TABLE
-#undef MOVEMENT_TABLE_PADDING
+    MovementType_FaceDirection_Step2 };

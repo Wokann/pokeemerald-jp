@@ -36,7 +36,8 @@ extern const struct SpriteTemplate gFieldEffectObjectTemplate_Bubbles;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_SmallSparkle;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_Rayquaza;
 
-EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_TEMPLATE_POINTERS const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[] = {
+const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[] =
+{
     [FLDEFFOBJ_SHADOW_S]              = &gFieldEffectObjectTemplate_ShadowSmall,
     [FLDEFFOBJ_SHADOW_M]              = &gFieldEffectObjectTemplate_ShadowMedium,
     [FLDEFFOBJ_SHADOW_L]              = &gFieldEffectObjectTemplate_ShadowLarge,

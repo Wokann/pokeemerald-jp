@@ -1,17 +1,9 @@
-// Auto-derived from pret's movement-action table order; see the external
-// candidate audit for the JP function-name and address evidence.
-// Do not run the generator as a build step: this checked-in header is the source of truth.
+// Object event movement-action function tables.
 
 typedef bool8 (*MovementActionFunc)(struct ObjectEvent *, struct Sprite *);
 
-#define MOVEMENT_ACTION_FUNC_TABLE(name, ...) \
-    const MovementActionFunc name[] EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES = { __VA_ARGS__ }
 
-#define MOVEMENT_ACTION_STATIC_U8_FUNC_TABLE(name, ...) \
-    static u8 (*const name[])(u8) EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES = { __VA_ARGS__ }
 
-#define MOVEMENT_ACTION_STATIC_S16_TABLE(name, ...) \
-    static const s16 name[] EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES = { __VA_ARGS__ }
 
 extern bool8 MovementAction_FaceDown_Step0(struct ObjectEvent *, struct Sprite *);
 extern bool8 MovementAction_PauseSpriteAnim(struct ObjectEvent *, struct Sprite *);
@@ -441,7 +433,8 @@ extern u8 GetJumpMovementAction(u32 direction);
 extern u8 GetJumpSpecialMovementAction(u32 direction);
 extern u8 GetPlayerRunMovementAction(u32 direction);
 
-const MovementActionFunc *const gMovementActionFuncs[] EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES = {
+const MovementActionFunc *const gMovementActionFuncs[] =
+{
     [MOVEMENT_ACTION_FACE_DOWN] = gMovementActionFuncs_FaceDown,
     [MOVEMENT_ACTION_FACE_UP] = gMovementActionFuncs_FaceUp,
     [MOVEMENT_ACTION_FACE_LEFT] = gMovementActionFuncs_FaceLeft,
@@ -602,967 +595,1097 @@ const MovementActionFunc *const gMovementActionFuncs[] EVENT_OBJECT_MOVEMENT_ACT
     [MOVEMENT_ACTION_FLY_DOWN] = gMovementActionFuncs_FlyDown,
 };
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceDown,
+const MovementActionFunc gMovementActionFuncs_FaceDown[] =
+{
     MovementAction_FaceDown_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceUp,
+const MovementActionFunc gMovementActionFuncs_FaceUp[] =
+{
     MovementAction_FaceUp_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceLeft,
+const MovementActionFunc gMovementActionFuncs_FaceLeft[] =
+{
     MovementAction_FaceLeft_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceRight,
+const MovementActionFunc gMovementActionFuncs_FaceRight[] =
+{
     MovementAction_FaceRight_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_STATIC_U8_FUNC_TABLE(sDirectionAnimFuncsBySpeed,
+static u8 (*const sDirectionAnimFuncsBySpeed[])(u8) =
+{
     GetJumpInPlaceTurnAroundMovementAction,
     GetJumpMovementAction,
     GetJumpMovementAction,
     GetJumpSpecialMovementAction,
     GetPlayerRunMovementAction,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowDiagonalUpLeft,
+const MovementActionFunc gMovementActionFuncs_WalkSlowDiagonalUpLeft[] =
+{
     MovementAction_WalkSlowDiagonalUpLeft_Step0,
     sub_08093554,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowDiagonalUpRight,
+const MovementActionFunc gMovementActionFuncs_WalkSlowDiagonalUpRight[] =
+{
     MovementAction_WalkSlowDiagonalUpRight_Step0,
     MovementAction_WalkSlowDiagonalUpRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowDiagonalDownLeft,
+const MovementActionFunc gMovementActionFuncs_WalkSlowDiagonalDownLeft[] =
+{
     MovementAction_WalkSlowDiagonalDownLeft_Step0,
     MovementAction_WalkSlowDiagonalDownLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowDiagonalDownRight,
+const MovementActionFunc gMovementActionFuncs_WalkSlowDiagonalDownRight[] =
+{
     MovementAction_WalkSlowDiagonalDownRight_Step0,
     MovementAction_WalkSlowDiagonalDownRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowDown,
+const MovementActionFunc gMovementActionFuncs_WalkSlowDown[] =
+{
     MovementAction_WalkSlowDown_Step0,
     MovementAction_WalkSlowDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowUp,
+const MovementActionFunc gMovementActionFuncs_WalkSlowUp[] =
+{
     MovementAction_WalkSlowUp_Step0,
     MovementAction_WalkSlowUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowLeft,
+const MovementActionFunc gMovementActionFuncs_WalkSlowLeft[] =
+{
     MovementAction_WalkSlowLeft_Step0,
     MovementAction_WalkSlowLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkSlowRight,
+const MovementActionFunc gMovementActionFuncs_WalkSlowRight[] =
+{
     MovementAction_WalkSlowRight_Step0,
     MovementAction_WalkSlowRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalDiagonalUpLeft,
+const MovementActionFunc gMovementActionFuncs_WalkNormalDiagonalUpLeft[] =
+{
     MovementAction_WalkNormalDiagonalUpLeft_Step0,
     MovementAction_WalkNormalDiagonalUpLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalDiagonalUpRight,
+const MovementActionFunc gMovementActionFuncs_WalkNormalDiagonalUpRight[] =
+{
     MovementAction_WalkNormalDiagonalUpRight_Step0,
     MovementAction_WalkNormalDiagonalUpRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalDiagonalDownLeft,
+const MovementActionFunc gMovementActionFuncs_WalkNormalDiagonalDownLeft[] =
+{
     MovementAction_WalkNormalDiagonalDownLeft_Step0,
     MovementAction_WalkNormalDiagonalDownLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalDiagonalDownRight,
+const MovementActionFunc gMovementActionFuncs_WalkNormalDiagonalDownRight[] =
+{
     MovementAction_WalkNormalDiagonalDownRight_Step0,
     MovementAction_WalkNormalDiagonalDownRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalDown,
+const MovementActionFunc gMovementActionFuncs_WalkNormalDown[] =
+{
     MovementAction_WalkNormalDown_Step0,
     MovementAction_WalkNormalDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalUp,
+const MovementActionFunc gMovementActionFuncs_WalkNormalUp[] =
+{
     MovementAction_WalkNormalUp_Step0,
     MovementAction_WalkNormalUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalLeft,
+const MovementActionFunc gMovementActionFuncs_WalkNormalLeft[] =
+{
     MovementAction_WalkNormalLeft_Step0,
     MovementAction_WalkNormalLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkNormalRight,
+const MovementActionFunc gMovementActionFuncs_WalkNormalRight[] =
+{
     MovementAction_WalkNormalRight_Step0,
     MovementAction_WalkNormalRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_STATIC_S16_TABLE(sJumpInitDisplacements,
+static const s16 sJumpInitDisplacements[] =
+{
     0, 1, 1,
-);
-MOVEMENT_ACTION_STATIC_S16_TABLE(sJumpDisplacements,
+};
+static const s16 sJumpDisplacements[] =
+{
     0, 0, 1,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Jump2Down,
+const MovementActionFunc gMovementActionFuncs_Jump2Down[] =
+{
     MovementAction_Jump2Down_Step0,
     MovementAction_Jump2Down_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Jump2Up,
+const MovementActionFunc gMovementActionFuncs_Jump2Up[] =
+{
     MovementAction_Jump2Up_Step0,
     MovementAction_Jump2Up_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Jump2Left,
+const MovementActionFunc gMovementActionFuncs_Jump2Left[] =
+{
     MovementAction_Jump2Left_Step0,
     MovementAction_Jump2Left_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Jump2Right,
+const MovementActionFunc gMovementActionFuncs_Jump2Right[] =
+{
     MovementAction_Jump2Right_Step0,
     MovementAction_Jump2Right_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Delay1,
+const MovementActionFunc gMovementActionFuncs_Delay1[] =
+{
     MovementAction_Delay1_Step0,
     MovementAction_Delay_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Delay2,
+const MovementActionFunc gMovementActionFuncs_Delay2[] =
+{
     MovementAction_Delay2_Step0,
     MovementAction_Delay_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Delay4,
+const MovementActionFunc gMovementActionFuncs_Delay4[] =
+{
     MovementAction_Delay4_Step0,
     MovementAction_Delay_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Delay8,
+const MovementActionFunc gMovementActionFuncs_Delay8[] =
+{
     MovementAction_Delay8_Step0,
     MovementAction_Delay_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Delay16,
+const MovementActionFunc gMovementActionFuncs_Delay16[] =
+{
     MovementAction_Delay16_Step0,
     MovementAction_Delay_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFastDown,
+const MovementActionFunc gMovementActionFuncs_WalkFastDown[] =
+{
     MovementAction_WalkFastDown_Step0,
     MovementAction_WalkFastDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFastUp,
+const MovementActionFunc gMovementActionFuncs_WalkFastUp[] =
+{
     MovementAction_WalkFastUp_Step0,
     MovementAction_WalkFastUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFastLeft,
+const MovementActionFunc gMovementActionFuncs_WalkFastLeft[] =
+{
     MovementAction_WalkFastLeft_Step0,
     MovementAction_WalkFastLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFastRight,
+const MovementActionFunc gMovementActionFuncs_WalkFastRight[] =
+{
     MovementAction_WalkFastRight_Step0,
     MovementAction_WalkFastRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceSlowDown,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceSlowDown[] =
+{
     MovementAction_WalkInPlaceSlowDown_Step0,
     MovementAction_WalkInPlaceSlow_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceSlowUp,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceSlowUp[] =
+{
     MovementAction_WalkInPlaceSlowUp_Step0,
     MovementAction_WalkInPlaceSlow_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceSlowLeft,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceSlowLeft[] =
+{
     MovementAction_WalkInPlaceSlowLeft_Step0,
     MovementAction_WalkInPlaceSlow_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceSlowRight,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceSlowRight[] =
+{
     MovementAction_WalkInPlaceSlowRight_Step0,
     MovementAction_WalkInPlaceSlow_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceNormalDown,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceNormalDown[] =
+{
     MovementAction_WalkInPlaceNormalDown_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceNormalUp,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceNormalUp[] =
+{
     MovementAction_WalkInPlaceNormalUp_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceNormalLeft,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceNormalLeft[] =
+{
     MovementAction_WalkInPlaceNormalLeft_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceNormalRight,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceNormalRight[] =
+{
     MovementAction_WalkInPlaceNormalRight_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFastDown,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFastDown[] =
+{
     MovementAction_WalkInPlaceFastDown_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFastUp,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFastUp[] =
+{
     MovementAction_WalkInPlaceFastUp_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFastLeft,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFastLeft[] =
+{
     MovementAction_WalkInPlaceFastLeft_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFastRight,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFastRight[] =
+{
     MovementAction_WalkInPlaceFastRight_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFasterDown,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFasterDown[] =
+{
     MovementAction_WalkInPlaceFasterDown_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFasterUp,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFasterUp[] =
+{
     MovementAction_WalkInPlaceFasterUp_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFasterLeft,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFasterLeft[] =
+{
     MovementAction_WalkInPlaceFasterLeft_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkInPlaceFasterRight,
+const MovementActionFunc gMovementActionFuncs_WalkInPlaceFasterRight[] =
+{
     MovementAction_WalkInPlaceFasterRight_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RideWaterCurrentDown,
+const MovementActionFunc gMovementActionFuncs_RideWaterCurrentDown[] =
+{
     MovementAction_RideWaterCurrentDown_Step0,
     MovementAction_RideWaterCurrentDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RideWaterCurrentUp,
+const MovementActionFunc gMovementActionFuncs_RideWaterCurrentUp[] =
+{
     MovementAction_RideWaterCurrentUp_Step0,
     MovementAction_RideWaterCurrentUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RideWaterCurrentLeft,
+const MovementActionFunc gMovementActionFuncs_RideWaterCurrentLeft[] =
+{
     MovementAction_RideWaterCurrentLeft_Step0,
     MovementAction_RideWaterCurrentLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RideWaterCurrentRight,
+const MovementActionFunc gMovementActionFuncs_RideWaterCurrentRight[] =
+{
     MovementAction_RideWaterCurrentRight_Step0,
     MovementAction_RideWaterCurrentRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFasterDown,
+const MovementActionFunc gMovementActionFuncs_WalkFasterDown[] =
+{
     MovementAction_WalkFasterDown_Step0,
     MovementAction_WalkFasterDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFasterUp,
+const MovementActionFunc gMovementActionFuncs_WalkFasterUp[] =
+{
     MovementAction_WalkFasterUp_Step0,
     MovementAction_WalkFasterUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFasterLeft,
+const MovementActionFunc gMovementActionFuncs_WalkFasterLeft[] =
+{
     MovementAction_WalkFasterLeft_Step0,
     MovementAction_WalkFasterLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkFasterRight,
+const MovementActionFunc gMovementActionFuncs_WalkFasterRight[] =
+{
     MovementAction_WalkFasterRight_Step0,
     MovementAction_WalkFasterRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SlideDown,
+const MovementActionFunc gMovementActionFuncs_SlideDown[] =
+{
     MovementAction_SlideDown_Step0,
     MovementAction_SlideDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SlideUp,
+const MovementActionFunc gMovementActionFuncs_SlideUp[] =
+{
     MovementAction_SlideUp_Step0,
     MovementAction_SlideUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SlideLeft,
+const MovementActionFunc gMovementActionFuncs_SlideLeft[] =
+{
     MovementAction_SlideLeft_Step0,
     MovementAction_SlideLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SlideRight,
+const MovementActionFunc gMovementActionFuncs_SlideRight[] =
+{
     MovementAction_SlideRight_Step0,
     MovementAction_SlideRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_PlayerRunDown,
+const MovementActionFunc gMovementActionFuncs_PlayerRunDown[] =
+{
     MovementAction_PlayerRunDown_Step0,
     MovementAction_PlayerRunDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_PlayerRunUp,
+const MovementActionFunc gMovementActionFuncs_PlayerRunUp[] =
+{
     MovementAction_PlayerRunUp_Step0,
     MovementAction_PlayerRunUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_PlayerRunLeft,
+const MovementActionFunc gMovementActionFuncs_PlayerRunLeft[] =
+{
     MovementAction_PlayerRunLeft_Step0,
     MovementAction_PlayerRunLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_PlayerRunRight,
+const MovementActionFunc gMovementActionFuncs_PlayerRunRight[] =
+{
     MovementAction_PlayerRunRight_Step0,
     MovementAction_PlayerRunRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_StartAnimInDirection,
+const MovementActionFunc gMovementActionFuncs_StartAnimInDirection[] =
+{
     MovementAction_StartAnimInDirection_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpSpecialDown,
+const MovementActionFunc gMovementActionFuncs_JumpSpecialDown[] =
+{
     MovementAction_JumpSpecialDown_Step0,
     MovementAction_JumpSpecialDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpSpecialUp,
+const MovementActionFunc gMovementActionFuncs_JumpSpecialUp[] =
+{
     MovementAction_JumpSpecialUp_Step0,
     MovementAction_JumpSpecialUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpSpecialLeft,
+const MovementActionFunc gMovementActionFuncs_JumpSpecialLeft[] =
+{
     MovementAction_JumpSpecialLeft_Step0,
     MovementAction_JumpSpecialLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpSpecialRight,
+const MovementActionFunc gMovementActionFuncs_JumpSpecialRight[] =
+{
     MovementAction_JumpSpecialRight_Step0,
     MovementAction_JumpSpecialRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FacePlayer,
+const MovementActionFunc gMovementActionFuncs_FacePlayer[] =
+{
     MovementAction_FacePlayer_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceAwayPlayer,
+const MovementActionFunc gMovementActionFuncs_FaceAwayPlayer[] =
+{
     MovementAction_FaceAwayPlayer_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_LockFacingDirection,
+const MovementActionFunc gMovementActionFuncs_LockFacingDirection[] =
+{
     MovementAction_LockFacingDirection_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_UnlockFacingDirection,
+const MovementActionFunc gMovementActionFuncs_UnlockFacingDirection[] =
+{
     MovementAction_UnlockFacingDirection_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpDown,
+const MovementActionFunc gMovementActionFuncs_JumpDown[] =
+{
     MovementAction_JumpDown_Step0,
     MovementAction_JumpDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpUp,
+const MovementActionFunc gMovementActionFuncs_JumpUp[] =
+{
     MovementAction_JumpUp_Step0,
     MovementAction_JumpUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpLeft,
+const MovementActionFunc gMovementActionFuncs_JumpLeft[] =
+{
     MovementAction_JumpLeft_Step0,
     MovementAction_JumpLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpRight,
+const MovementActionFunc gMovementActionFuncs_JumpRight[] =
+{
     MovementAction_JumpRight_Step0,
     MovementAction_JumpRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceDown,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceDown[] =
+{
     MovementAction_JumpInPlaceDown_Step0,
     MovementAction_JumpInPlaceDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceUp,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceUp[] =
+{
     MovementAction_JumpInPlaceUp_Step0,
     MovementAction_JumpInPlaceUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceLeft,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceLeft[] =
+{
     MovementAction_JumpInPlaceLeft_Step0,
     MovementAction_JumpInPlaceLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceRight,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceRight[] =
+{
     MovementAction_JumpInPlaceRight_Step0,
     MovementAction_JumpInPlaceRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceDownUp,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceDownUp[] =
+{
     MovementAction_JumpInPlaceDownUp_Step0,
     MovementAction_JumpInPlaceDownUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceUpDown,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceUpDown[] =
+{
     MovementAction_JumpInPlaceUpDown_Step0,
     MovementAction_JumpInPlaceUpDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceLeftRight,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceLeftRight[] =
+{
     MovementAction_JumpInPlaceLeftRight_Step0,
     MovementAction_JumpInPlaceLeftRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_JumpInPlaceRightLeft,
+const MovementActionFunc gMovementActionFuncs_JumpInPlaceRightLeft[] =
+{
     MovementAction_JumpInPlaceRightLeft_Step0,
     MovementAction_JumpInPlaceRightLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_FaceOriginalDirection,
+const MovementActionFunc gMovementActionFuncs_FaceOriginalDirection[] =
+{
     MovementAction_FaceOriginalDirection_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_NurseJoyBowDown,
+const MovementActionFunc gMovementActionFuncs_NurseJoyBowDown[] =
+{
     MovementAction_NurseJoyBowDown_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_EnableJumpLandingGroundEffect,
+const MovementActionFunc gMovementActionFuncs_EnableJumpLandingGroundEffect[] =
+{
     MovementAction_EnableJumpLandingGroundEffect_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_DisableJumpLandingGroundEffect,
+const MovementActionFunc gMovementActionFuncs_DisableJumpLandingGroundEffect[] =
+{
     MovementAction_DisableJumpLandingGroundEffect_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_DisableAnimation,
+const MovementActionFunc gMovementActionFuncs_DisableAnimation[] =
+{
     MovementAction_DisableAnimation_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RestoreAnimation,
+const MovementActionFunc gMovementActionFuncs_RestoreAnimation[] =
+{
     MovementAction_RestoreAnimation_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SetInvisible,
+const MovementActionFunc gMovementActionFuncs_SetInvisible[] =
+{
     MovementAction_SetInvisible_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SetVisible,
+const MovementActionFunc gMovementActionFuncs_SetVisible[] =
+{
     MovementAction_SetVisible_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_EmoteExclamationMark,
+const MovementActionFunc gMovementActionFuncs_EmoteExclamationMark[] =
+{
     MovementAction_EmoteExclamationMark_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_EmoteQuestionMark,
+const MovementActionFunc gMovementActionFuncs_EmoteQuestionMark[] =
+{
     MovementAction_EmoteQuestionMark_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_EmoteHeart,
+const MovementActionFunc gMovementActionFuncs_EmoteHeart[] =
+{
     MovementAction_EmoteHeart_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RevealTrainer,
+const MovementActionFunc gMovementActionFuncs_RevealTrainer[] =
+{
     MovementAction_RevealTrainer_Step0,
     MovementAction_RevealTrainer_Step1,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_RockSmashBreak,
+const MovementActionFunc gMovementActionFuncs_RockSmashBreak[] =
+{
     MovementAction_RockSmashBreak_Step0,
     MovementAction_RockSmashBreak_Step1,
     MovementAction_RockSmashBreak_Step2,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_CutTree,
+const MovementActionFunc gMovementActionFuncs_CutTree[] =
+{
     MovementAction_CutTree_Step0,
     MovementAction_CutTree_Step1,
     MovementAction_CutTree_Step2,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_SetFixedPriority,
+const MovementActionFunc gMovementActionFuncs_SetFixedPriority[] =
+{
     MovementAction_SetFixedPriority_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_ClearFixedPriority,
+const MovementActionFunc gMovementActionFuncs_ClearFixedPriority[] =
+{
     MovementAction_ClearFixedPriority_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_InitAffineAnim,
+const MovementActionFunc gMovementActionFuncs_InitAffineAnim[] =
+{
     MovementAction_InitAffineAnim_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_ClearAffineAnim,
+const MovementActionFunc gMovementActionFuncs_ClearAffineAnim[] =
+{
     MovementAction_ClearAffineAnim_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_HideReflection,
+const MovementActionFunc gMovementActionFuncs_HideReflection[] =
+{
     MovementAction_HideReflection_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_ShowReflection,
+const MovementActionFunc gMovementActionFuncs_ShowReflection[] =
+{
     MovementAction_Unknown2_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkDownStartAffine,
+const MovementActionFunc gMovementActionFuncs_WalkDownStartAffine[] =
+{
     MovementAction_WalkDownStartAffine_Step0,
     MovementAction_WalkDownStartAffine_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkDownAffine,
+const MovementActionFunc gMovementActionFuncs_WalkDownAffine[] =
+{
     MovementAction_WalkDownAffine_Step0,
     MovementAction_WalkDownAffine_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkLeftAffine,
+const MovementActionFunc gMovementActionFuncs_WalkLeftAffine[] =
+{
     MovementAction_WalkLeftAffine_Step0,
     MovementAction_WalkLeftAffine_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_WalkRightAffine,
+const MovementActionFunc gMovementActionFuncs_WalkRightAffine[] =
+{
     MovementAction_WalkRightAffine_Step0,
     MovementAction_WalkRightAffine_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieFaceDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieFaceDown[] =
+{
     MovementAction_AcroWheelieFaceDown_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieFaceUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieFaceUp[] =
+{
     MovementAction_AcroWheelieFaceUp_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieFaceLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieFaceLeft[] =
+{
     MovementAction_AcroWheelieFaceLeft_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieFaceRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieFaceRight[] =
+{
     MovementAction_AcroWheelieFaceRight_Step0,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieDown,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieDown[] =
+{
     MovementAction_AcroPopWheelieDown_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieUp,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieUp[] =
+{
     MovementAction_AcroPopWheelieUp_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieLeft,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieLeft[] =
+{
     MovementAction_AcroPopWheelieLeft_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieRight,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieRight[] =
+{
     MovementAction_AcroPopWheelieRight_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieFaceDown,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieFaceDown[] =
+{
     MovementAction_AcroEndWheelieFaceDown_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieFaceUp,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieFaceUp[] =
+{
     MovementAction_AcroEndWheelieFaceUp_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieFaceLeft,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieFaceLeft[] =
+{
     sub_08095388,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieFaceRight,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieFaceRight[] =
+{
     MovementAction_AcroEndWheelieFaceRight_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroUnusedAcroActionDown,
+const MovementActionFunc gMovementActionFuncs_AcroUnusedAcroActionDown[] =
+{
     MovementAction_UnusedAcroActionDown_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroUnusedAcroActionUp,
+const MovementActionFunc gMovementActionFuncs_AcroUnusedAcroActionUp[] =
+{
     MovementAction_UnusedAcroActionUp_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroUnusedAcroActionLeft,
+const MovementActionFunc gMovementActionFuncs_AcroUnusedAcroActionLeft[] =
+{
     MovementAction_UnusedAcroActionLeft_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroUnusedAcroActionRight,
+const MovementActionFunc gMovementActionFuncs_AcroUnusedAcroActionRight[] =
+{
     MovementAction_UnusedAcroActionRight_Step0,
     MovementAction_WaitSpriteAnim,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Figure8,
+const MovementActionFunc gMovementActionFuncs_Figure8[] =
+{
     MovementAction_Figure8_Step0,
     sub_080954D4,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopFaceDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopFaceDown[] =
+{
     MovementAction_AcroWheelieHopFaceDown_Step0,
     MovementAction_AcroWheelieHopFaceDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopFaceUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopFaceUp[] =
+{
     MovementAction_AcroWheelieHopFaceUp_Step0,
     MovementAction_AcroWheelieHopFaceUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopFaceLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopFaceLeft[] =
+{
     MovementAction_AcroWheelieHopFaceLeft_Step0,
     MovementAction_AcroWheelieHopFaceLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopFaceRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopFaceRight[] =
+{
     MovementAction_AcroWheelieHopFaceRight_Step0,
     MovementAction_AcroWheelieHopFaceRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopDown[] =
+{
     MovementAction_AcroWheelieHopDown_Step0,
     MovementAction_AcroWheelieHopDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopUp[] =
+{
     MovementAction_AcroWheelieHopUp_Step0,
     MovementAction_AcroWheelieHopUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopLeft[] =
+{
     MovementAction_AcroWheelieHopLeft_Step0,
     MovementAction_AcroWheelieHopLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieHopRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieHopRight[] =
+{
     MovementAction_AcroWheelieHopRight_Step0,
     MovementAction_AcroWheelieHopRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieJumpDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieJumpDown[] =
+{
     MovementAction_AcroWheelieJumpDown_Step0,
     MovementAction_AcroWheelieJumpDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieJumpUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieJumpUp[] =
+{
     MovementAction_AcroWheelieJumpUp_Step0,
     MovementAction_AcroWheelieJumpUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieJumpLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieJumpLeft[] =
+{
     MovementAction_AcroWheelieJumpLeft_Step0,
     MovementAction_AcroWheelieJumpLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieJumpRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieJumpRight[] =
+{
     MovementAction_AcroWheelieJumpRight_Step0,
     MovementAction_AcroWheelieJumpRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieInPlaceDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieInPlaceDown[] =
+{
     MovementAction_AcroWheelieInPlaceDown_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieInPlaceUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieInPlaceUp[] =
+{
     MovementAction_AcroWheelieInPlaceUp_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieInPlaceLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieInPlaceLeft[] =
+{
     MovementAction_AcroWheelieInPlaceLeft_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieInPlaceRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieInPlaceRight[] =
+{
     MovementAction_AcroWheelieInPlaceRight_Step0,
     MovementAction_WalkInPlace_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveDown,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieMoveDown[] =
+{
     MovementAction_AcroPopWheelieMoveDown_Step0,
     MovementAction_AcroPopWheelieMoveDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveUp,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieMoveUp[] =
+{
     MovementAction_AcroPopWheelieMoveUp_Step0,
     MovementAction_AcroPopWheelieMoveUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveLeft,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieMoveLeft[] =
+{
     MovementAction_AcroPopWheelieMoveLeft_Step0,
     MovementAction_AcroPopWheelieMoveLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroPopWheelieMoveRight,
+const MovementActionFunc gMovementActionFuncs_AcroPopWheelieMoveRight[] =
+{
     sub_08095B30,
     MovementAction_AcroPopWheelieMoveRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieMoveDown,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieMoveDown[] =
+{
     MovementAction_AcroWheelieMoveDown_Step0,
     MovementAction_AcroWheelieMoveDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieMoveUp,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieMoveUp[] =
+{
     MovementAction_AcroWheelieMoveUp_Step0,
     MovementAction_AcroWheelieMoveUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieMoveLeft,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieMoveLeft[] =
+{
     MovementAction_AcroWheelieMoveLeft_Step0,
     MovementAction_AcroWheelieMoveLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroWheelieMoveRight,
+const MovementActionFunc gMovementActionFuncs_AcroWheelieMoveRight[] =
+{
     MovementAction_AcroWheelieMoveRight_Step0,
     MovementAction_AcroWheelieMoveRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieMoveDown,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieMoveDown[] =
+{
     MovementAction_AcroEndWheelieMoveDown_Step0,
     MovementAction_AcroEndWheelieMoveDown_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieMoveUp,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieMoveUp[] =
+{
     MovementAction_AcroEndWheelieMoveUp_Step0,
     MovementAction_AcroEndWheelieMoveUp_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieMoveLeft,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieMoveLeft[] =
+{
     MovementAction_AcroEndWheelieMoveLeft_Step0,
     MovementAction_AcroEndWheelieMoveLeft_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_AcroEndWheelieMoveRight,
+const MovementActionFunc gMovementActionFuncs_AcroEndWheelieMoveRight[] =
+{
     MovementAction_AcroEndWheelieMoveRight_Step0,
     MovementAction_AcroEndWheelieMoveRight_Step1,
     MovementAction_PauseSpriteAnim,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_Levitate,
+const MovementActionFunc gMovementActionFuncs_Levitate[] =
+{
     MovementAction_Levitate_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_StopLevitate,
+const MovementActionFunc gMovementActionFuncs_StopLevitate[] =
+{
     MovementAction_StopLevitate_Step0,
     sub_08095E28,
-);
+};
 
-MOVEMENT_ACTION_FUNC_TABLE(gMovementActionFuncs_StopLevitateAtTop,
+const MovementActionFunc gMovementActionFuncs_StopLevitateAtTop[] =
+{
     MovementAction_DestroyExtraTaskIfAtTop_Step0,
     sub_08095E28,
-);
-
-#undef MOVEMENT_ACTION_STATIC_S16_TABLE
-#undef MOVEMENT_ACTION_STATIC_U8_FUNC_TABLE
-#undef MOVEMENT_ACTION_FUNC_TABLE
-
-#define MOVEMENT_ACTION_TAIL_FUNC_TABLE(name, ...) \
-    const MovementActionFunc name[] EVENT_OBJECT_MOVEMENT_ACTION_FUNCTION_TABLES_TAIL = { __VA_ARGS__ }
-
-MOVEMENT_ACTION_TAIL_FUNC_TABLE(gMovementActionFuncs_LockAnim,
-    MovementAction_StoreAndLockAnim_Step0,
-    sub_08095E28,
-);
-
-MOVEMENT_ACTION_TAIL_FUNC_TABLE(gMovementActionFuncs_UnlockAnim,
-    MovementAction_FreeAndUnlockAnim_Step0,
-    sub_08095E28,
-);
-
-MOVEMENT_ACTION_TAIL_FUNC_TABLE(gMovementActionFuncs_FlyUp,
-    MovementAction_FlyUp_Step0,
-    MovementAction_FlyUp_Step1,
-    MovementAction_Finish,
-);
-
-MOVEMENT_ACTION_TAIL_FUNC_TABLE(gMovementActionFuncs_FlyDown,
-    MovementAction_FlyDown_Step0,
-    MovementAction_FlyDown_Step1,
-    MovementAction_Finish,
-);
-
-#undef MOVEMENT_ACTION_TAIL_FUNC_TABLE
+};

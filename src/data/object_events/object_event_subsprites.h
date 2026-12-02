@@ -1,5 +1,6 @@
 // This subsprite-table sequence is verified against the JP ROM owner.
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x16_0[] = {
+static const struct Subsprite sOamTable_16x16_0[] =
+{
     {
         .x = -8,
         .y = -8,
@@ -10,7 +11,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x16_1[] = {
+static const struct Subsprite sOamTable_16x16_1[] =
+{
     {
         .x = -8,
         .y = -8,
@@ -21,7 +23,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x16_2[] = {
+static const struct Subsprite sOamTable_16x16_2[] =
+{
     {
         .x = -8,
         .y = -8,
@@ -40,7 +43,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x16_3[] = {
+static const struct Subsprite sOamTable_16x16_3[] =
+{
     {
         .x = -8,
         .y = -8,
@@ -59,7 +63,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x16_4[] = {
+static const struct Subsprite sOamTable_16x16_4[] =
+{
     {
         .x = -8,
         .y = -8,
@@ -78,7 +83,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_16x16[] = {
+static const struct SubspriteTable sOamTables_16x16[] =
+{
     {},
     {ARRAY_COUNT(sOamTable_16x16_0), sOamTable_16x16_0},
     {ARRAY_COUNT(sOamTable_16x16_1), sOamTable_16x16_1},
@@ -87,7 +93,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_16x16_4), sOamTable_16x16_4}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x32_0[] = {
+static const struct Subsprite sOamTable_16x32_0[] =
+{
     {
         .x = -8,
         .y = -16,
@@ -98,7 +105,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x32_1[] = {
+static const struct Subsprite sOamTable_16x32_1[] =
+{
     {
         .x = -8,
         .y = -16,
@@ -109,7 +117,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x32_2[] = {
+static const struct Subsprite sOamTable_16x32_2[] =
+{
     {
         .x = -8,
         .y = -16,
@@ -136,7 +145,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x32_3[] = {
+static const struct Subsprite sOamTable_16x32_3[] =
+{
     {
         .x = -8,
         .y = -16,
@@ -155,7 +165,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_16x32_4[] = {
+static const struct Subsprite sOamTable_16x32_4[] =
+{
     {
         .x = -8,
         .y = -16,
@@ -174,7 +185,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_16x32[] = {
+static const struct SubspriteTable sOamTables_16x32[] =
+{
     {},
     {ARRAY_COUNT(sOamTable_16x32_0), sOamTable_16x32_0},
     {ARRAY_COUNT(sOamTable_16x32_1), sOamTable_16x32_1},
@@ -183,7 +195,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_16x32_4), sOamTable_16x32_4}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_32x32_0[] = {
+static const struct Subsprite sOamTable_32x32_0[] =
+{
     {
         .x = -16,
         .y = -16,
@@ -194,7 +207,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_32x32_1[] = {
+static const struct Subsprite sOamTable_32x32_1[] =
+{
     {
         .x = -16,
         .y = -16,
@@ -205,7 +219,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_32x32_2[] = {
+static const struct Subsprite sOamTable_32x32_2[] =
+{
     {
         .x = -16,
         .y = -16,
@@ -232,7 +247,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_32x32_3[] = {
+static const struct Subsprite sOamTable_32x32_3[] =
+{
     {
         .x = -16,
         .y = -16,
@@ -251,7 +267,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_32x32_4[] = {
+static const struct Subsprite sOamTable_32x32_4[] =
+{
     {
         .x = -16,
         .y = -16,
@@ -270,7 +287,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_32x32[] = {
+static const struct SubspriteTable sOamTables_32x32[] =
+{
     {},
     {ARRAY_COUNT(sOamTable_32x32_0), sOamTable_32x32_0},
     {ARRAY_COUNT(sOamTable_32x32_1), sOamTable_32x32_1},
@@ -279,7 +297,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_32x32_4), sOamTable_32x32_4}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_48x48[] = {
+static const struct Subsprite sOamTable_48x48[] =
+{
     {
         .x = -24,
         .y = -24,
@@ -378,7 +397,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_48x48[] = {
+static const struct SubspriteTable sOamTables_48x48[] =
+{
     {ARRAY_COUNT(sOamTable_48x48), sOamTable_48x48},
     {ARRAY_COUNT(sOamTable_48x48), sOamTable_48x48},
     {ARRAY_COUNT(sOamTable_48x48), sOamTable_48x48},
@@ -387,7 +407,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_48x48), sOamTable_48x48}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x32_0[] = {
+static const struct Subsprite sOamTable_64x32_0[] =
+{
     {
         .x = -32,
         .y = -16,
@@ -398,7 +419,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x32_1[] = {
+static const struct Subsprite sOamTable_64x32_1[] =
+{
     {
         .x = -32,
         .y = -16,
@@ -409,7 +431,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x32_2[] = {
+static const struct Subsprite sOamTable_64x32_2[] =
+{
     {
         .x = -32,
         .y = -16,
@@ -420,7 +443,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x32_3[] = {
+static const struct Subsprite sOamTable_64x32_3[] =
+{
     {
         .x = -32,
         .y = -16,
@@ -432,7 +456,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
 };
 
 // Unused
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_64x32[] = {
+static const struct SubspriteTable sOamTables_64x32[] =
+{
     {},
     {ARRAY_COUNT(sOamTable_64x32_0), sOamTable_64x32_0},
     {ARRAY_COUNT(sOamTable_64x32_1), sOamTable_64x32_1},
@@ -441,7 +466,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_64x32_3), sOamTable_64x32_3}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x64_0[] = {
+static const struct Subsprite sOamTable_64x64_0[] =
+{
     {
         .x = -32,
         .y = -32,
@@ -452,7 +478,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x64_1[] = {
+static const struct Subsprite sOamTable_64x64_1[] =
+{
     {
         .x = -32,
         .y = -32,
@@ -463,7 +490,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x64_2[] = {
+static const struct Subsprite sOamTable_64x64_2[] =
+{
     {
         .x = -32,
         .y = -32,
@@ -474,7 +502,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_64x64_3[] = {
+static const struct Subsprite sOamTable_64x64_3[] =
+{
     {
         .x = -32,
         .y = -32,
@@ -485,7 +514,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_64x64[] = {
+static const struct SubspriteTable sOamTables_64x64[] =
+{
     {},
     {ARRAY_COUNT(sOamTable_64x64_0), sOamTable_64x64_0},
     {ARRAY_COUNT(sOamTable_64x64_1), sOamTable_64x64_1},
@@ -494,7 +524,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_64x64_3), sOamTable_64x64_3}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_96x40_0[] = {
+static const struct Subsprite sOamTable_96x40_0[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -617,7 +648,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_96x40_1[] = {
+static const struct Subsprite sOamTable_96x40_1[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -740,7 +772,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_96x40_2[] = {
+static const struct Subsprite sOamTable_96x40_2[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -863,7 +896,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_96x40_3[] = {
+static const struct Subsprite sOamTable_96x40_3[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -987,7 +1021,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
 };
 
 // Used by SS Tidal
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_96x40[] = {
+static const struct SubspriteTable sOamTables_96x40[] =
+{
     {ARRAY_COUNT(sOamTable_96x40_0), sOamTable_96x40_0},
     {ARRAY_COUNT(sOamTable_96x40_0), sOamTable_96x40_0},
     {ARRAY_COUNT(sOamTable_96x40_1), sOamTable_96x40_1},
@@ -996,7 +1031,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable
     {ARRAY_COUNT(sOamTable_96x40_3), sOamTable_96x40_3}
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_88x32_0[] = {
+static const struct Subsprite sOamTable_88x32_0[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -1127,7 +1163,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_88x32_1[] = {
+static const struct Subsprite sOamTable_88x32_1[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -1258,7 +1295,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_88x32_2[] = {
+static const struct Subsprite sOamTable_88x32_2[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -1389,7 +1427,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
     }
 };
 
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOamTable_88x32_3[] = {
+static const struct Subsprite sOamTable_88x32_3[] =
+{
     {
         .x = -48,
         .y = -20,
@@ -1521,7 +1560,8 @@ EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct Subsprite sOam
 };
 
 // Used by Submarine Shadow
-EVENT_OBJECT_MOVEMENT_OBJECT_EVENT_SUBSPRITES static const struct SubspriteTable sOamTables_88x32[] = {
+static const struct SubspriteTable sOamTables_88x32[] =
+{
     {ARRAY_COUNT(sOamTable_88x32_0), sOamTable_88x32_0},
     {ARRAY_COUNT(sOamTable_88x32_0), sOamTable_88x32_0},
     {ARRAY_COUNT(sOamTable_88x32_1), sOamTable_88x32_1},
