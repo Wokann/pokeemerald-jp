@@ -25,10 +25,10 @@
 
 ## 自然段与文件归属
 
-- 链接脚本具名选择器（包含本地 include）：.text=2934、.rodata=1912、.bss=399；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
+- 链接脚本具名选择器（包含本地 include）：.text=2649、.rodata=1888、.bss=399；源码采集状态：available。具名形式包含可能合法的平台／编译器特殊段，不能全部计作临时段。
 - 实际 JP ELF/map 输入证据：map_ELF_extents_consistent。
-- 正长度链接输入段：6291；实际具名输入：.text=2932、.rodata=2063、.bss=399。
-- 当前对象内没有具名输入段的对象数：595/855（只观察发射形式，不代表语义归属或高级化完成）。
+- 正长度链接输入段：5984；实际具名输入：.text=2647、.rodata=2039、.bss=399。
+- 当前对象内没有具名输入段的对象数：596/855（只观察发射形式，不代表语义归属或高级化完成）。
 - 同一当前对象分散在 rodata 中的连续区间示例：`src/graphics.o`=67、`src/strings.o`=48、`src/pokemon_storage_system.o`=8、`src/easy_chat.o`=7、`src/frontier_pass.o`=6。这些是待审查布局，不据此自动指定目标文件。
 - 真实主题归属与细粒度资源边界完成率：unavailable；本统计不作语义验收。普通段、ROM 字节匹配、C 还原率及归属复核须分别验证。
 
@@ -80,7 +80,7 @@ flock /tmp/pokeemerald-jp-build.lock bash -lc 'make clean && make -j16 && make c
 
 ## 本阶段的链接清理与临时数据片段
 
-本阶段清除了 ld_script_jp.txt 的 692 条具名赋值，以及其两个 sym include 中的 11 条自赋值／兼容别名；三个文件均无“名字 = 另一个名字”赋值。累计核验并恢复了 57 个代码单元的正常编译链和普通 .text 输出（含此前 3 个原本已有普通 .text 的单元），删除逐函数结束对齐过滤。具名源码选择器仍有 .text 2934、.rodata 1912、.bss 399；这些计数含待核验的平台特殊段，不能直接等同于已确认的临时段数量。
+本阶段清除了 ld_script_jp.txt 的 692 条具名赋值，以及其两个 sym include 中的 11 条自赋值／兼容别名；三个文件均无“名字 = 另一个名字”赋值。累计核验并恢复了 58 个代码单元的正常编译链和普通 .text 输出（含此前 3 个原本已有普通 .text 的单元），删除逐函数结束对齐过滤。具名源码选择器仍有 .text 2649、.rodata 1888、.bss 399；这些计数含待核验的平台特殊段，不能直接等同于已确认的临时段数量。
 main_menu 已按 JP ROM 顺序移动两处既有函数定义，将 82 个逐函数代码段及一个专用只读段恢复为普通 .text/.rodata，同时去掉 -ffunction-sections 与逐函数结束对齐过滤。代码范围 0x0802F314–0x080324EC，只读数据范围 0x082D2588–0x082D2A58；图形/调色板可编辑来源及依赖生成链保留。三个私有状态归回本文件的 ewram_data/.bss，替代 sym 中的人工预留；真实类型和后继 int 对齐解释空隙，未添加填充字段。所有兼容赋值仍为零。此前已存在的 Task_MainMenuCheckSaveFile 固定寄存器/内联汇编保持原样，其语义还原与匹配依据仍待后续专门处理，不能因布局通过就宣称已清理该问题。SRC 和审计子工作树继续暂停。
 
 battle_controllers 已按 JP ROM 顺序恢复三个此前追加的消息封装函数，68 个宏展开函数体未改变；代码范围为 0x080324EC–0x08034370，普通 .text 长度 7812 字节。五个状态使用与 US 一致的 ewram_data 声明，自然覆盖 0x020229BC–0x02022AC4，类型所需的对齐取代人工 .+=1 补位；删除全部 5 个状态子 section 和 68 个函数子 section，构建使用普通编译配方和头文件依赖扫描。本单元没有独立 .rodata；函数内字面量池与跳表保留在其真实代码跨度内。兼容赋值仍为零，本批新增 C 实现为零。
@@ -90,6 +90,10 @@ decompress / digit_obj_util / battle_bg 已按连续 JP 代码顺序一并核验
 battle_main / battle_util 已恢复完整的自然输出顺序：代码分别为 0x080365B4–0x0803DCF8、0x0803DCF8–0x08045C3C，只读数据分别为 0x082EBAC8–0x082EC664、0x082EC664–0x082EC694。删除 155 个逐函数、9 个只读数据、118 个 RAM 具名选择器及逐函数结束对齐过滤。109 个 EWRAM 状态和 9 个共享状态的原地址、大小均经 JP ELF/ROM 复核；后者保留编译器真实 COMMON ABI 的 4/16 字节对齐，普通 common_data 对象自然形成 128 字节，解释了 RTC 后原先未识别的 8 字节对齐空隙，未添加填充字段。
 
 本批同时纠正了真实函数边界：0x0803BAB8 的前缀与 0x0803BAE0 的续段合并为完整 3908 字节 HandleTurnActionSelectionState；续段不再计独立函数。恢复 RunTurnActionsFunctions、RunBattleScriptCommands、HandleAction_TryFinish、BattleScriptPop 与 HandleAction_RunBattleScript 的实际标签、归属和调用链，并核对固定 SHA-1 US ROM 与源代码。153 个独立函数体在绑定改名后完全一致，另一个函数仅连接原始裸汇编片段，C 实现总数未增加。funcmap 分母从 15994 改为 15993、裸汇编地址数从 4962 改为 4961，属于边界纠错。US funcmap 的 0x0803FB24 也经唯一原生掩码匹配纠正为 BattleScriptPop；未借此宣称完成全部 US 二进制符号审计。
+
+battle_script_commands 已恢复完整的 JP 源码及自然输出顺序：285 个函数连续覆盖 0x08045C3C–0x08056B38，24 个只读对象连续归入普通 .rodata，范围 0x082EC694–0x082ECE99。删除 285 个逐函数、24 个只读数据具名选择器，取消 -ffunction-sections 和逐函数结束对齐过滤；保留完整的宏作用域、BUGFIX 两种源码分支、命令表、可编辑升级图形资源、Palace 表及 JP 未使用的“ターン”文本。该单元没有自身 RAM 状态；所有外部状态、函数和数据引用不变。285 个函数的真实预处理体完全一致，19 个 ELF 函数尺寸仅剔除原来被误计入的 2 字节自然对齐，实际 ROM 字节和所有分配段头完全不变。没有新增 C 实现。
+
+与固定 US 源码的同文件命名对照中，283/285 个当前 JP 函数名有同名项；atk7C_trymirrormove 和 Cmd_jumpifattackandspecialattackcannotfall 保留既有定义，尚未在本批独立确认其最终语义名。该数字仅表示同文件名字存在性，不作为函数语义完成率。最终约 99% 的 US 链接结构/风格相似度仍是目标，不是当前已经测得的全工程完成率。
 
 以下两个文件是 event_object_movement 的临时 C 数据片段，使用普通 .rodata，保留已经还原的 C 数组、指针表和字符串。它们不是新确认的 JP 原始编译单元边界；所属主题剩余 rodata 的源码顺序恢复后，应归并回主文件或其正常私有数据头文件。旧过渡文件正则没有计入 _data_N.c，因此另列这 2 项，不以旧统计中的 tail=1 掩盖它们。
 

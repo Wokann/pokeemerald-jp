@@ -59,16 +59,8 @@
 
 #define DEFENDER_IS_PROTECTED ((gProtectStructs[gBattlerTarget].protected) && (gBattleMoves[gCurrentMove].flags & FLAG_PROTECT_AFFECTED))
 
-#define BATTLE_SCRIPT_COMMANDS_PALACE_DATA __attribute__((section(".rodata.battle_script_commands_palace_data")))
-#define BATTLE_SCRIPT_COMMANDS_PALACE_FLAVOR_DATA __attribute__((section(".rodata.battle_script_commands_palace_flavor_data")))
-#define BATTLE_SCRIPT_COMMANDS_DATA(name) __attribute__((section(".rodata.battle_script_commands_data." #name)))
 #define TAG_LVLUP_BANNER_MON_ICON 55130
 
-static void JumpIfMoveFailed(u8 adder, u16 move);
-bool8 JumpIfMoveAffectedByProtect(u16 move);
-static bool8 AccuracyCalcHelper(u16 move);
-static void CheckWonderGuardAndLevitate(void);
-u8 AttacksThisTurn(u8 battler, u16 move);
 
 struct StatFractions
 {
@@ -77,9 +69,548 @@ struct StatFractions
     u16 filler;
 };
 
-static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite);
 
-static const struct StatFractions sAccuracyStageRatios[] BATTLE_SCRIPT_COMMANDS_DATA(sAccuracyStageRatios) =
+void AI_CalcDmg(u8 attacker, u8 defender);
+u8 AI_TypeCalc(u16 move, u16 targetSpecies, u8 targetAbility);
+static bool8 AccuracyCalcHelper(u16 move);
+u8 AttacksThisTurn(u8 battler, u16 move);
+void BattleCreateYesNoCursorAt(u8 cursorPosition);
+void BattleDestroyYesNoCursorAt(u8 cursorPosition);
+void BufferMoveToLearnIntoBattleTextBuff2(void);
+u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr);
+static void CheckWonderGuardAndLevitate(void);
+static void ChooseMonToSendOut(u8 slotId);
+void Cmd_accuracycheck(void);
+void Cmd_addbyte(void);
+void Cmd_adjustnormaldamage(void);
+void Cmd_adjustnormaldamage2(void);
+void Cmd_adjustsetdamage(void);
+void Cmd_assistattackselect(void);
+void Cmd_atknameinbuff1(void);
+void Cmd_attackanimation(void);
+void Cmd_attackcanceler(void);
+void Cmd_attackstring(void);
+void Cmd_bicbyte(void);
+void Cmd_bichalfword(void);
+void Cmd_bicword(void);
+void Cmd_buffermovetolearn(void);
+void Cmd_call(void);
+void Cmd_callenvironmentattack(void);
+void Cmd_cancelallactions(void);
+void Cmd_checkteamslost(void);
+void Cmd_chosenstatusanimation(void);
+void Cmd_cleareffectsonfaint(void);
+void Cmd_clearsemiinvulnerablebit(void);
+void Cmd_clearstatusfromeffect(void);
+void Cmd_confuseifrepeatingattackends(void);
+void Cmd_copyarray(void);
+void Cmd_copyarraywithindex(void);
+void Cmd_copyfoestats(void);
+void Cmd_copymovepermanently(void);
+void Cmd_counterdamagecalculator(void);
+void Cmd_critcalc(void);
+void Cmd_critmessage(void);
+void Cmd_cureifburnedparalyzedorpoisoned(void);
+void Cmd_cursetarget(void);
+void Cmd_damagecalc(void);
+void Cmd_damagetohalftargethp(void);
+void Cmd_datahpupdate(void);
+void Cmd_decrementmultihit(void);
+void Cmd_disablelastusedattack(void);
+void Cmd_displaydexinfo(void);
+void Cmd_dmgtolevel(void);
+void Cmd_docastformchangeanimation(void);
+void Cmd_dofaintanimation(void);
+void Cmd_doubledamagedealtifdamaged(void);
+void Cmd_drawlvlupbox(void);
+void Cmd_drawpartystatussummary(void);
+void Cmd_effectivenesssound(void);
+void Cmd_end(void);
+void Cmd_end2(void);
+void Cmd_end3(void);
+void Cmd_endlinkbattle(void);
+void Cmd_endselectionscript(void);
+void Cmd_fanfare(void);
+void Cmd_finishaction(void);
+void Cmd_finishturn(void);
+void Cmd_forcerandomswitch(void);
+void Cmd_friendshiptodamagecalculation(void);
+void Cmd_furycuttercalc(void);
+void Cmd_getexp(void);
+void Cmd_getmoneyreward(void);
+void Cmd_getsecretpowereffect(void);
+void Cmd_getswitchedmondata(void);
+void Cmd_givecaughtmon(void);
+void Cmd_givepaydaymoney(void);
+void Cmd_goto(void);
+void Cmd_handleballthrow(void);
+void Cmd_handlelearnnewmove(void);
+void Cmd_healpartystatus(void);
+void Cmd_healthbar_update(void);
+void Cmd_healthbarupdate(void);
+void Cmd_hiddenpowercalc(void);
+void Cmd_hidepartystatussummary(void);
+void Cmd_hitanimation(void);
+void Cmd_hpthresholds(void);
+void Cmd_hpthresholds2(void);
+void Cmd_incrementgamestat(void);
+void Cmd_initmultihitstring(void);
+void Cmd_jumpifability(void);
+void Cmd_jumpifabilitypresent(void);
+void Cmd_jumpifaffectedbyprotect(void);
+void Cmd_jumpifarrayequal(void);
+void Cmd_jumpifarraynotequal(void);
+void Cmd_jumpifattackandspecialattackcannotfall(void);
+void Cmd_jumpifbyte(void);
+void Cmd_jumpifcantmakeasleep(void);
+void Cmd_jumpifcantswitch(void);
+void Cmd_jumpifconfusedandstatmaxed(void);
+void Cmd_jumpifhalfword(void);
+void Cmd_jumpifhasnohp(void);
+void Cmd_jumpifnexttargetvalid(void);
+void Cmd_jumpifnodamage(void);
+void Cmd_jumpifnopursuitswitchdmg(void);
+void Cmd_jumpifnotfirstturn(void);
+void Cmd_jumpifplayerran(void);
+void Cmd_jumpifsideaffecting(void);
+void Cmd_jumpifstat(void);
+void Cmd_jumpifstatus(void);
+void Cmd_jumpifstatus2(void);
+void Cmd_jumpifstatus3condition(void);
+void Cmd_jumpiftype(void);
+void Cmd_jumpiftype2(void);
+void Cmd_jumpifword(void);
+void Cmd_jumptocalledmove(void);
+void Cmd_magnitudedamagecalculation(void);
+void Cmd_makevisible(void);
+void Cmd_manipulatedamage(void);
+void Cmd_maxattackhalvehp(void);
+void Cmd_metronome(void);
+void Cmd_mimicattackcopy(void);
+void Cmd_mirrorcoatdamagecalculator(void);
+void Cmd_moveend(void);
+void Cmd_movevaluescleanup(void);
+void Cmd_negativedamage(void);
+void Cmd_nop(void);
+void Cmd_normalisebuffs(void);
+void Cmd_openpartyscreen(void);
+void Cmd_orbyte(void);
+void Cmd_orhalfword(void);
+void Cmd_orword(void);
+void Cmd_painsplitdmgcalc(void);
+void Cmd_pause(void);
+void Cmd_pickup(void);
+void Cmd_playanimation(void);
+void Cmd_playanimation_var(void);
+void Cmd_playfaintcry(void);
+void Cmd_playse(void);
+void Cmd_playstatchangeanimation(void);
+void Cmd_ppreduce(void);
+void Cmd_presentdamagecalculation(void);
+void Cmd_printfromtable(void);
+void Cmd_printselectionstring(void);
+void Cmd_printselectionstringfromtable(void);
+void Cmd_printstring(void);
+void Cmd_psywavedamageeffect(void);
+void Cmd_pursuitdoubles(void);
+void Cmd_rapidspinfree(void);
+void Cmd_recordlastability(void);
+void Cmd_recoverbasedonsunlight(void);
+void Cmd_remaininghptopower(void);
+void Cmd_removeattackerstatus1(void);
+void Cmd_removeitem(void);
+void Cmd_removelightscreenreflect(void);
+void Cmd_resetsentmonsvalue(void);
+void Cmd_resultmessage(void);
+void Cmd_return(void);
+void Cmd_returnatktoball(void);
+void Cmd_returntoball(void);
+void Cmd_rolloutdamagecalculation(void);
+void Cmd_scaledamagebyhealthratio(void);
+void Cmd_selectfirstvalidtarget(void);
+void Cmd_setalwayshitflag(void);
+void Cmd_setatkhptozero(void);
+void Cmd_setatktoplayer0(void);
+void Cmd_setbide(void);
+void Cmd_setbyte(void);
+void Cmd_setcharge(void);
+void Cmd_setdamagetohealthdifference(void);
+void Cmd_setdefensecurlbit(void);
+void Cmd_setdestinybond(void);
+void Cmd_seteffectprimary(void);
+void Cmd_seteffectsecondary(void);
+void Cmd_seteffectwithchance(void);
+void Cmd_setfocusenergy(void);
+void Cmd_setforcedtarget(void);
+void Cmd_setforesight(void);
+void Cmd_setgraphicalstatchangevalues(void);
+void Cmd_sethail(void);
+void Cmd_setlightscreen(void);
+void Cmd_setminimize(void);
+void Cmd_setmist(void);
+void Cmd_setmultihit(void);
+void Cmd_setmultihitcounter(void);
+void Cmd_setprotectlike(void);
+void Cmd_setrain(void);
+void Cmd_setreflect(void);
+void Cmd_setsafeguard(void);
+void Cmd_setsandstorm(void);
+void Cmd_setseeded(void);
+void Cmd_setsemiinvulnerablebit(void);
+void Cmd_setsubstitute(void);
+void Cmd_setsunny(void);
+void Cmd_settaunt(void);
+void Cmd_settorment(void);
+void Cmd_settypebasedhalvers(void);
+void Cmd_settypetoenvironment(void);
+void Cmd_settypetorandomresistance(void);
+void Cmd_setweatherballtype(void);
+void Cmd_setyawn(void);
+void Cmd_snatchsetbattlers(void);
+void Cmd_statbuffchange(void);
+void Cmd_status2animation(void);
+void Cmd_statusanimation(void);
+void Cmd_stockpile(void);
+void Cmd_stockpiletobasedamage(void);
+void Cmd_stockpiletohpheal(void);
+void Cmd_subattackerhpbydmg(void);
+void Cmd_subbyte(void);
+void Cmd_swapattackerwithtarget(void);
+void Cmd_switchhandleorder(void);
+void Cmd_switchinanim(void);
+void Cmd_switchindataupdate(void);
+void Cmd_switchineffects(void);
+void Cmd_switchoutabilities(void);
+void Cmd_trainerslidein(void);
+void Cmd_trainerslideout(void);
+void Cmd_transformdataexecution(void);
+void Cmd_tryKO(void);
+void Cmd_trycastformdatachange(void);
+void Cmd_trychoosesleeptalkmove(void);
+void Cmd_tryconversiontypechange(void);
+void Cmd_trycopyability(void);
+void Cmd_trydobeatup(void);
+void Cmd_tryexplosion(void);
+void Cmd_tryfaintmon(void);
+void Cmd_trygetintimidatetarget(void);
+void Cmd_trygivecaughtmonnick(void);
+void Cmd_tryhealhalfhealth(void);
+void Cmd_tryimprison(void);
+void Cmd_tryinfatuating(void);
+void Cmd_tryrecycleitem(void);
+void Cmd_trysetcaughtmondexflags(void);
+void Cmd_trysetdestinybondtohappen(void);
+void Cmd_trysetencore(void);
+void Cmd_trysetfutureattack(void);
+void Cmd_trysetgrudge(void);
+void Cmd_trysethelpinghand(void);
+void Cmd_trysetmagiccoat(void);
+void Cmd_trysetperishsong(void);
+void Cmd_trysetrest(void);
+void Cmd_trysetroots(void);
+void Cmd_trysetsnatch(void);
+void Cmd_trysetspikes(void);
+void Cmd_tryspiteppreduce(void);
+void Cmd_tryswapabilities(void);
+void Cmd_tryswapitems(void);
+void Cmd_trywish(void);
+void Cmd_typecalc(void);
+void Cmd_typecalc2(void);
+void Cmd_updatebattlermoves(void);
+void Cmd_updatestatusicon(void);
+void Cmd_useitemonopponent(void);
+void Cmd_various(void);
+void Cmd_waitanimation(void);
+void Cmd_waitmessage(void);
+void Cmd_waitstate(void);
+void Cmd_weatherdamage(void);
+void Cmd_weightdamagecalculation(void);
+void Cmd_yesnobox(void);
+void Cmd_yesnoboxlearnmove(void);
+void Cmd_yesnoboxstoplearningmove(void);
+static void DrawLevelUpBannerText(void);
+static void DrawLevelUpWindow1(void);
+static void DrawLevelUpWindow2(void);
+u8 GetBattlerTurnOrderNum(u8 battler);
+static u32 GetTrainerMoneyToGive(u16 trainerId);
+void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags);
+static void InitLevelUpBanner(void);
+static bool8 IsInvalidForSleepTalkOrAssist(u16 move);
+static bool32 IsMonGettingExpSentOut(void);
+static bool8 IsMoveUncopyableByMimic(u16 move);
+static bool8 IsTwoTurnsMove(u16 move);
+bool8 JumpIfMoveAffectedByProtect(u16 move);
+static void JumpIfMoveFailed(u8 adder, u16 move);
+static void ModulateDmgByType(u8 multiplier);
+static void ModulateDmgByType2(u8 multiplier, u16 move, u8 *flags);
+void MoveValuesCleanUp(void);
+static void PutMonIconOnLvlUpBanner(void);
+void SetMoveEffect(bool8 primary, u8 certain);
+static bool8 SlideInLevelUpBanner(void);
+static bool8 SlideOutLevelUpBanner(void);
+static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite);
+bool8 TryDoForceSwitchOut(void);
+void TrySetDestinyBondToHappen(void);
+u8 TypeCalc(u16 move, u8 attacker, u8 defender);
+static void UNUSED Unused_ApplyRandomDmgMultiplier(void);
+bool8 UproarWakeUpCheck(u8 battler);
+void atk7C_trymirrormove(void);
+
+void (*const gBattleScriptingCommandsTable[])(void)
+    =
+{
+    [B_SCR_OP_ATTACKCANCELER] = Cmd_attackcanceler,
+    [B_SCR_OP_ACCURACYCHECK] = Cmd_accuracycheck,
+    [B_SCR_OP_ATTACKSTRING] = Cmd_attackstring,
+    [B_SCR_OP_PPREDUCE] = Cmd_ppreduce,
+    [B_SCR_OP_CRITCALC] = Cmd_critcalc,
+    [B_SCR_OP_DAMAGECALC] = Cmd_damagecalc,
+    [B_SCR_OP_TYPECALC] = Cmd_typecalc,
+    [B_SCR_OP_ADJUSTNORMALDAMAGE] = Cmd_adjustnormaldamage,
+    [B_SCR_OP_ADJUSTNORMALDAMAGE2] = Cmd_adjustnormaldamage2,
+    [B_SCR_OP_ATTACKANIMATION] = Cmd_attackanimation,
+    [B_SCR_OP_WAITANIMATION] = Cmd_waitanimation,
+    [B_SCR_OP_HEALTHBARUPDATE] = Cmd_healthbarupdate,
+    [B_SCR_OP_DATAHPUPDATE] = Cmd_datahpupdate,
+    [B_SCR_OP_CRITMESSAGE] = Cmd_critmessage,
+    [B_SCR_OP_EFFECTIVENESSSOUND] = Cmd_effectivenesssound,
+    [B_SCR_OP_RESULTMESSAGE] = Cmd_resultmessage,
+    [B_SCR_OP_PRINTSTRING] = Cmd_printstring,
+    [B_SCR_OP_PRINTSELECTIONSTRING] = Cmd_printselectionstring,
+    [B_SCR_OP_WAITMESSAGE] = Cmd_waitmessage,
+    [B_SCR_OP_PRINTFROMTABLE] = Cmd_printfromtable,
+    [B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE] = Cmd_printselectionstringfromtable,
+    [B_SCR_OP_SETEFFECTWITHCHANCE] = Cmd_seteffectwithchance,
+    [B_SCR_OP_SETEFFECTPRIMARY] = Cmd_seteffectprimary,
+    [B_SCR_OP_SETEFFECTSECONDARY] = Cmd_seteffectsecondary,
+    [B_SCR_OP_CLEARSTATUSFROMEFFECT] = Cmd_clearstatusfromeffect,
+    [B_SCR_OP_TRYFAINTMON] = Cmd_tryfaintmon,
+    [B_SCR_OP_DOFAINTANIMATION] = Cmd_dofaintanimation,
+    [B_SCR_OP_CLEAREFFECTSONFAINT] = Cmd_cleareffectsonfaint,
+    [B_SCR_OP_JUMPIFSTATUS] = Cmd_jumpifstatus,
+    [B_SCR_OP_JUMPIFSTATUS2] = Cmd_jumpifstatus2,
+    [B_SCR_OP_JUMPIFABILITY] = Cmd_jumpifability,
+    [B_SCR_OP_JUMPIFSIDEAFFECTING] = Cmd_jumpifsideaffecting,
+    [B_SCR_OP_JUMPIFSTAT] = Cmd_jumpifstat,
+    [B_SCR_OP_JUMPIFSTATUS3CONDITION] = Cmd_jumpifstatus3condition,
+    [B_SCR_OP_JUMPIFTYPE] = Cmd_jumpiftype,
+    [B_SCR_OP_GETEXP] = Cmd_getexp,
+    [B_SCR_OP_CHECKTEAMSLOST] = Cmd_checkteamslost,
+    [B_SCR_OP_MOVEVALUESCLEANUP] = Cmd_movevaluescleanup,
+    [B_SCR_OP_SETMULTIHIT] = Cmd_setmultihit,
+    [B_SCR_OP_DECREMENTMULTIHIT] = Cmd_decrementmultihit,
+    [B_SCR_OP_GOTO] = Cmd_goto,
+    [B_SCR_OP_JUMPIFBYTE] = Cmd_jumpifbyte,
+    [B_SCR_OP_JUMPIFHALFWORD] = Cmd_jumpifhalfword,
+    [B_SCR_OP_JUMPIFWORD] = Cmd_jumpifword,
+    [B_SCR_OP_JUMPIFARRAYEQUAL] = Cmd_jumpifarrayequal,
+    [B_SCR_OP_JUMPIFARRAYNOTEQUAL] = Cmd_jumpifarraynotequal,
+    [B_SCR_OP_SETBYTE] = Cmd_setbyte,
+    [B_SCR_OP_ADDBYTE] = Cmd_addbyte,
+    [B_SCR_OP_SUBBYTE] = Cmd_subbyte,
+    [B_SCR_OP_COPYARRAY] = Cmd_copyarray,
+    [B_SCR_OP_COPYARRAYWITHINDEX] = Cmd_copyarraywithindex,
+    [B_SCR_OP_ORBYTE] = Cmd_orbyte,
+    [B_SCR_OP_ORHALFWORD] = Cmd_orhalfword,
+    [B_SCR_OP_ORWORD] = Cmd_orword,
+    [B_SCR_OP_BICBYTE] = Cmd_bicbyte,
+    [B_SCR_OP_BICHALFWORD] = Cmd_bichalfword,
+    [B_SCR_OP_BICWORD] = Cmd_bicword,
+    [B_SCR_OP_PAUSE] = Cmd_pause,
+    [B_SCR_OP_WAITSTATE] = Cmd_waitstate,
+    [B_SCR_OP_HEALTHBAR_UPDATE] = Cmd_healthbar_update,
+    [B_SCR_OP_RETURN] = Cmd_return,
+    [B_SCR_OP_END] = Cmd_end,
+    [B_SCR_OP_END2] = Cmd_end2,
+    [B_SCR_OP_END3] = Cmd_end3,
+    [B_SCR_OP_JUMPIFAFFECTEDBYPROTECT] = Cmd_jumpifaffectedbyprotect,
+    [B_SCR_OP_CALL] = Cmd_call,
+    [B_SCR_OP_JUMPIFTYPE2] = Cmd_jumpiftype2,
+    [B_SCR_OP_JUMPIFABILITYPRESENT] = Cmd_jumpifabilitypresent,
+    [B_SCR_OP_ENDSELECTIONSCRIPT] = Cmd_endselectionscript,
+    [B_SCR_OP_PLAYANIMATION] = Cmd_playanimation,
+    [B_SCR_OP_PLAYANIMATION_VAR] = Cmd_playanimation_var,
+    [B_SCR_OP_SETGRAPHICALSTATCHANGEVALUES] = Cmd_setgraphicalstatchangevalues,
+    [B_SCR_OP_PLAYSTATCHANGEANIMATION] = Cmd_playstatchangeanimation,
+    [B_SCR_OP_MOVEEND] = Cmd_moveend,
+    [B_SCR_OP_TYPECALC2] = Cmd_typecalc2,
+    [B_SCR_OP_RETURNATKTOBALL] = Cmd_returnatktoball,
+    [B_SCR_OP_GETSWITCHEDMONDATA] = Cmd_getswitchedmondata,
+    [B_SCR_OP_SWITCHINDATAUPDATE] = Cmd_switchindataupdate,
+    [B_SCR_OP_SWITCHINANIM] = Cmd_switchinanim,
+    [B_SCR_OP_JUMPIFCANTSWITCH] = Cmd_jumpifcantswitch,
+    [B_SCR_OP_OPENPARTYSCREEN] = Cmd_openpartyscreen,
+    [B_SCR_OP_SWITCHHANDLEORDER] = Cmd_switchhandleorder,
+    [B_SCR_OP_SWITCHINEFFECTS] = Cmd_switchineffects,
+    [B_SCR_OP_TRAINERSLIDEIN] = Cmd_trainerslidein,
+    [B_SCR_OP_PLAYSE] = Cmd_playse,
+    [B_SCR_OP_FANFARE] = Cmd_fanfare,
+    [B_SCR_OP_PLAYFAINTCRY] = Cmd_playfaintcry,
+    [B_SCR_OP_ENDLINKBATTLE] = Cmd_endlinkbattle,
+    [B_SCR_OP_RETURNTOBALL] = Cmd_returntoball,
+    [B_SCR_OP_HANDLELEARNNEWMOVE] = Cmd_handlelearnnewmove,
+    [B_SCR_OP_YESNOBOXLEARNMOVE] = Cmd_yesnoboxlearnmove,
+    [B_SCR_OP_YESNOBOXSTOPLEARNINGMOVE] = Cmd_yesnoboxstoplearningmove,
+    [B_SCR_OP_HITANIMATION] = Cmd_hitanimation,
+    [B_SCR_OP_GETMONEYREWARD] = Cmd_getmoneyreward,
+    [B_SCR_OP_UPDATEBATTLERMOVES] = Cmd_updatebattlermoves,
+    [B_SCR_OP_SWAPATTACKERWITHTARGET] = Cmd_swapattackerwithtarget,
+    [B_SCR_OP_INCREMENTGAMESTAT] = Cmd_incrementgamestat,
+    [B_SCR_OP_DRAWPARTYSTATUSSUMMARY] = Cmd_drawpartystatussummary,
+    [B_SCR_OP_HIDEPARTYSTATUSSUMMARY] = Cmd_hidepartystatussummary,
+    [B_SCR_OP_JUMPTOCALLEDMOVE] = Cmd_jumptocalledmove,
+    [B_SCR_OP_STATUSANIMATION] = Cmd_statusanimation,
+    [B_SCR_OP_STATUS2ANIMATION] = Cmd_status2animation,
+    [B_SCR_OP_CHOSENSTATUSANIMATION] = Cmd_chosenstatusanimation,
+    [B_SCR_OP_YESNOBOX] = Cmd_yesnobox,
+    [B_SCR_OP_CANCELALLACTIONS] = Cmd_cancelallactions,
+    [B_SCR_OP_ADJUSTSETDAMAGE] = Cmd_adjustsetdamage,
+    [B_SCR_OP_REMOVEITEM] = Cmd_removeitem,
+    [B_SCR_OP_ATKNAMEINBUFF1] = Cmd_atknameinbuff1,
+    [B_SCR_OP_DRAWLVLUPBOX] = Cmd_drawlvlupbox,
+    [B_SCR_OP_RESETSENTMONSVALUE] = Cmd_resetsentmonsvalue,
+    [B_SCR_OP_SETATKTOPLAYER0] = Cmd_setatktoplayer0,
+    [B_SCR_OP_MAKEVISIBLE] = Cmd_makevisible,
+    [B_SCR_OP_RECORDLASTABILITY] = Cmd_recordlastability,
+    [B_SCR_OP_BUFFERMOVETOLEARN] = Cmd_buffermovetolearn,
+    [B_SCR_OP_JUMPIFPLAYERRAN] = Cmd_jumpifplayerran,
+    [B_SCR_OP_HPTHRESHOLDS] = Cmd_hpthresholds,
+    [B_SCR_OP_HPTHRESHOLDS2] = Cmd_hpthresholds2,
+    [B_SCR_OP_USEITEMONOPPONENT] = Cmd_useitemonopponent,
+    [B_SCR_OP_VARIOUS] = Cmd_various,
+    [B_SCR_OP_SETPROTECTLIKE] = Cmd_setprotectlike,
+    [B_SCR_OP_TRYEXPLOSION] = Cmd_tryexplosion,
+    [B_SCR_OP_SETATKHPTOZERO] = Cmd_setatkhptozero,
+    [B_SCR_OP_JUMPIFNEXTTARGETVALID] = Cmd_jumpifnexttargetvalid,
+    [B_SCR_OP_TRYHEALHALFHEALTH] = Cmd_tryhealhalfhealth,
+    [B_SCR_OP_TRYMIRRORMOVE] = atk7C_trymirrormove, // JP symbol
+    [B_SCR_OP_SETRAIN] = Cmd_setrain,
+    [B_SCR_OP_SETREFLECT] = Cmd_setreflect,
+    [B_SCR_OP_SETSEEDED] = Cmd_setseeded,
+    [B_SCR_OP_MANIPULATEDAMAGE] = Cmd_manipulatedamage,
+    [B_SCR_OP_TRYSETREST] = Cmd_trysetrest,
+    [B_SCR_OP_JUMPIFNOTFIRSTTURN] = Cmd_jumpifnotfirstturn,
+    [B_SCR_OP_NOP] = Cmd_nop,
+    [B_SCR_OP_JUMPIFCANTMAKEASLEEP] = Cmd_jumpifcantmakeasleep,
+    [B_SCR_OP_STOCKPILE] = Cmd_stockpile,
+    [B_SCR_OP_STOCKPILETOBASEDAMAGE] = Cmd_stockpiletobasedamage,
+    [B_SCR_OP_STOCKPILETOHPHEAL] = Cmd_stockpiletohpheal,
+    [B_SCR_OP_NEGATIVEDAMAGE] = Cmd_negativedamage,
+    [B_SCR_OP_STATBUFFCHANGE] = Cmd_statbuffchange,
+    [B_SCR_OP_NORMALISEBUFFS] = Cmd_normalisebuffs,
+    [B_SCR_OP_SETBIDE] = Cmd_setbide,
+    [B_SCR_OP_CONFUSEIFREPEATINGATTACKENDS] = Cmd_confuseifrepeatingattackends,
+    [B_SCR_OP_SETMULTIHITCOUNTER] = Cmd_setmultihitcounter,
+    [B_SCR_OP_INITMULTIHITSTRING] = Cmd_initmultihitstring,
+    [B_SCR_OP_FORCERANDOMSWITCH] = Cmd_forcerandomswitch,
+    [B_SCR_OP_TRYCONVERSIONTYPECHANGE] = Cmd_tryconversiontypechange,
+    [B_SCR_OP_GIVEPAYDAYMONEY] = Cmd_givepaydaymoney,
+    [B_SCR_OP_SETLIGHTSCREEN] = Cmd_setlightscreen,
+    [B_SCR_OP_TRYKO] = Cmd_tryKO,
+    [B_SCR_OP_DAMAGETOHALFTARGETHP] = Cmd_damagetohalftargethp,
+    [B_SCR_OP_SETSANDSTORM] = Cmd_setsandstorm,
+    [B_SCR_OP_WEATHERDAMAGE] = Cmd_weatherdamage,
+    [B_SCR_OP_TRYINFATUATING] = Cmd_tryinfatuating,
+    [B_SCR_OP_UPDATESTATUSICON] = Cmd_updatestatusicon,
+    [B_SCR_OP_SETMIST] = Cmd_setmist,
+    [B_SCR_OP_SETFOCUSENERGY] = Cmd_setfocusenergy,
+    [B_SCR_OP_TRANSFORMDATAEXECUTION] = Cmd_transformdataexecution,
+    [B_SCR_OP_SETSUBSTITUTE] = Cmd_setsubstitute,
+    [B_SCR_OP_MIMICATTACKCOPY] = Cmd_mimicattackcopy,
+    [B_SCR_OP_METRONOME] = Cmd_metronome,
+    [B_SCR_OP_DMGTOLEVEL] = Cmd_dmgtolevel,
+    [B_SCR_OP_PSYWAVEDAMAGEEFFECT] = Cmd_psywavedamageeffect,
+    [B_SCR_OP_COUNTERDAMAGECALCULATOR] = Cmd_counterdamagecalculator,
+    [B_SCR_OP_MIRRORCOATDAMAGECALCULATOR] = Cmd_mirrorcoatdamagecalculator,
+    [B_SCR_OP_DISABLELASTUSEDATTACK] = Cmd_disablelastusedattack,
+    [B_SCR_OP_TRYSETENCORE] = Cmd_trysetencore,
+    [B_SCR_OP_PAINSPLITDMGCALC] = Cmd_painsplitdmgcalc,
+    [B_SCR_OP_SETTYPETORANDOMRESISTANCE] = Cmd_settypetorandomresistance,
+    [B_SCR_OP_SETALWAYSHITFLAG] = Cmd_setalwayshitflag,
+    [B_SCR_OP_COPYMOVEPERMANENTLY] = Cmd_copymovepermanently,
+    [B_SCR_OP_TRYCHOOSESLEEPTALKMOVE] = Cmd_trychoosesleeptalkmove,
+    [B_SCR_OP_SETDESTINYBOND] = Cmd_setdestinybond,
+    [B_SCR_OP_TRYSETDESTINYBONDTOHAPPEN] = Cmd_trysetdestinybondtohappen,
+    [B_SCR_OP_REMAININGHPTOPOWER] = Cmd_remaininghptopower,
+    [B_SCR_OP_TRYSPITEPPREDUCE] = Cmd_tryspiteppreduce,
+    [B_SCR_OP_HEALPARTYSTATUS] = Cmd_healpartystatus,
+    [B_SCR_OP_CURSETARGET] = Cmd_cursetarget,
+    [B_SCR_OP_TRYSETSPIKES] = Cmd_trysetspikes,
+    [B_SCR_OP_SETFORESIGHT] = Cmd_setforesight,
+    [B_SCR_OP_TRYSETPERISHSONG] = Cmd_trysetperishsong,
+    [B_SCR_OP_ROLLOUTDAMAGECALCULATION] = Cmd_rolloutdamagecalculation,
+    [B_SCR_OP_JUMPIFCONFUSEDANDSTATMAXED] = Cmd_jumpifconfusedandstatmaxed,
+    [B_SCR_OP_FURYCUTTERCALC] = Cmd_furycuttercalc,
+    [B_SCR_OP_FRIENDSHIPTODAMAGECALCULATION] = Cmd_friendshiptodamagecalculation,
+    [B_SCR_OP_PRESENTDAMAGECALCULATION] = Cmd_presentdamagecalculation,
+    [B_SCR_OP_SETSAFEGUARD] = Cmd_setsafeguard,
+    [B_SCR_OP_MAGNITUDEDAMAGECALCULATION] = Cmd_magnitudedamagecalculation,
+    [B_SCR_OP_JUMPIFNOPURSUITSWITCHDMG] = Cmd_jumpifnopursuitswitchdmg,
+    [B_SCR_OP_SETSUNNY] = Cmd_setsunny,
+    [B_SCR_OP_MAXATTACKHALVEHP] = Cmd_maxattackhalvehp,
+    [B_SCR_OP_COPYFOESTATS] = Cmd_copyfoestats,
+    [B_SCR_OP_RAPIDSPINFREE] = Cmd_rapidspinfree,
+    [B_SCR_OP_SETDEFENSECURLBIT] = Cmd_setdefensecurlbit,
+    [B_SCR_OP_RECOVERBASEDONSUNLIGHT] = Cmd_recoverbasedonsunlight,
+    [B_SCR_OP_HIDDENPOWERCALC] = Cmd_hiddenpowercalc,
+    [B_SCR_OP_SELECTFIRSTVALIDTARGET] = Cmd_selectfirstvalidtarget,
+    [B_SCR_OP_TRYSETFUTUREATTACK] = Cmd_trysetfutureattack,
+    [B_SCR_OP_TRYDOBEATUP] = Cmd_trydobeatup,
+    [B_SCR_OP_SETSEMIINVULNERABLEBIT] = Cmd_setsemiinvulnerablebit,
+    [B_SCR_OP_CLEARSEMIINVULNERABLEBIT] = Cmd_clearsemiinvulnerablebit,
+    [B_SCR_OP_SETMINIMIZE] = Cmd_setminimize,
+    [B_SCR_OP_SETHAIL] = Cmd_sethail,
+    [B_SCR_OP_TRYMEMENTO] = Cmd_jumpifattackandspecialattackcannotfall, // JP symbol
+    [B_SCR_OP_SETFORCEDTARGET] = Cmd_setforcedtarget,
+    [B_SCR_OP_SETCHARGE] = Cmd_setcharge,
+    [B_SCR_OP_CALLENVIRONMENTATTACK] = Cmd_callenvironmentattack,
+    [B_SCR_OP_CUREIFBURNEDPARALYZEDORPOISONED] = Cmd_cureifburnedparalyzedorpoisoned,
+    [B_SCR_OP_SETTORMENT] = Cmd_settorment,
+    [B_SCR_OP_JUMPIFNODAMAGE] = Cmd_jumpifnodamage,
+    [B_SCR_OP_SETTAUNT] = Cmd_settaunt,
+    [B_SCR_OP_TRYSETHELPINGHAND] = Cmd_trysethelpinghand,
+    [B_SCR_OP_TRYSWAPITEMS] = Cmd_tryswapitems,
+    [B_SCR_OP_TRYCOPYABILITY] = Cmd_trycopyability,
+    [B_SCR_OP_TRYWISH] = Cmd_trywish,
+    [B_SCR_OP_TRYSETROOTS] = Cmd_trysetroots,
+    [B_SCR_OP_DOUBLEDAMAGEDEALTIFDAMAGED] = Cmd_doubledamagedealtifdamaged,
+    [B_SCR_OP_SETYAWN] = Cmd_setyawn,
+    [B_SCR_OP_SETDAMAGETOHEALTHDIFFERENCE] = Cmd_setdamagetohealthdifference,
+    [B_SCR_OP_SCALEDAMAGEBYHEALTHRATIO] = Cmd_scaledamagebyhealthratio,
+    [B_SCR_OP_TRYSWAPABILITIES] = Cmd_tryswapabilities,
+    [B_SCR_OP_TRYIMPRISON] = Cmd_tryimprison,
+    [B_SCR_OP_TRYSETGRUDGE] = Cmd_trysetgrudge,
+    [B_SCR_OP_WEIGHTDAMAGECALCULATION] = Cmd_weightdamagecalculation,
+    [B_SCR_OP_ASSISTATTACKSELECT] = Cmd_assistattackselect,
+    [B_SCR_OP_TRYSETMAGICCOAT] = Cmd_trysetmagiccoat,
+    [B_SCR_OP_TRYSETSNATCH] = Cmd_trysetsnatch,
+    [B_SCR_OP_TRYGETINTIMIDATETARGET] = Cmd_trygetintimidatetarget,
+    [B_SCR_OP_SWITCHOUTABILITIES] = Cmd_switchoutabilities,
+    [B_SCR_OP_JUMPIFHASNOHP] = Cmd_jumpifhasnohp,
+    [B_SCR_OP_GETSECRETPOWEREFFECT] = Cmd_getsecretpowereffect,
+    [B_SCR_OP_PICKUP] = Cmd_pickup,
+    [B_SCR_OP_DOCASTFORMCHANGEANIMATION] = Cmd_docastformchangeanimation,
+    [B_SCR_OP_TRYCASTFORMDATACHANGE] = Cmd_trycastformdatachange,
+    [B_SCR_OP_SETTYPEBASEDHALVERS] = Cmd_settypebasedhalvers,
+    [B_SCR_OP_SETWEATHERBALLTYPE] = Cmd_setweatherballtype,
+    [B_SCR_OP_TRYRECYCLEITEM] = Cmd_tryrecycleitem,
+    [B_SCR_OP_SETTYPETOENVIRONMENT] = Cmd_settypetoenvironment,
+    [B_SCR_OP_PURSUITDOUBLES] = Cmd_pursuitdoubles,
+    [B_SCR_OP_SNATCHSETBATTLERS] = Cmd_snatchsetbattlers,
+    [B_SCR_OP_REMOVELIGHTSCREENREFLECT] = Cmd_removelightscreenreflect,
+    [B_SCR_OP_HANDLEBALLTHROW] = Cmd_handleballthrow,
+    [B_SCR_OP_GIVECAUGHTMON] = Cmd_givecaughtmon,
+    [B_SCR_OP_TRYSETCAUGHTMONDEXFLAGS] = Cmd_trysetcaughtmondexflags,
+    [B_SCR_OP_DISPLAYDEXINFO] = Cmd_displaydexinfo,
+    [B_SCR_OP_TRYGIVECAUGHTMONNICK] = Cmd_trygivecaughtmonnick,
+    [B_SCR_OP_SUBATTACKERHPBYDMG] = Cmd_subattackerhpbydmg,
+    [B_SCR_OP_REMOVEATTACKERSTATUS1] = Cmd_removeattackerstatus1,
+    [B_SCR_OP_FINISHACTION] = Cmd_finishaction,
+    [B_SCR_OP_FINISHTURN] = Cmd_finishturn,
+    [B_SCR_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout,
+};
+
+static const struct StatFractions sAccuracyStageRatios[] =
 {
     { 33, 100 }, // -6
     { 36, 100 }, // -5
@@ -97,9 +628,9 @@ static const struct StatFractions sAccuracyStageRatios[] BATTLE_SCRIPT_COMMANDS_
 };
 
 // The chance is 1/N for each stage.
-static const u16 sCriticalHitChance[] BATTLE_SCRIPT_COMMANDS_DATA(sCriticalHitChance) = {16, 8, 4, 3, 2};
+static const u16 sCriticalHitChance[] = {16, 8, 4, 3, 2};
 
-static const u32 sStatusFlagsForMoveEffects[NUM_MOVE_EFFECTS] BATTLE_SCRIPT_COMMANDS_DATA(sStatusFlagsForMoveEffects) =
+static const u32 sStatusFlagsForMoveEffects[NUM_MOVE_EFFECTS] =
 {
     [MOVE_EFFECT_SLEEP]          = STATUS1_SLEEP,
     [MOVE_EFFECT_POISON]         = STATUS1_POISON,
@@ -118,7 +649,7 @@ static const u32 sStatusFlagsForMoveEffects[NUM_MOVE_EFFECTS] BATTLE_SCRIPT_COMM
     [MOVE_EFFECT_THRASH]         = STATUS2_LOCK_CONFUSE,
 };
 
-static const u8 *const sMoveEffectBS_Ptrs[] BATTLE_SCRIPT_COMMANDS_DATA(sMoveEffectBS_Ptrs) =
+static const u8 *const sMoveEffectBS_Ptrs[] =
 {
     [0]                            = BattleScript_MoveEffectSleep,
     [MOVE_EFFECT_SLEEP]            = BattleScript_MoveEffectSleep,
@@ -161,7 +692,7 @@ static const u8 *const sMoveEffectBS_Ptrs[] BATTLE_SCRIPT_COMMANDS_DATA(sMoveEff
     [MOVE_EFFECT_RECOIL_33]        = BattleScript_MoveEffectRecoil,
 };
 
-static const struct WindowTemplate sUnusedWinTemplate BATTLE_SCRIPT_COMMANDS_DATA(sUnusedWinTemplate) =
+static const struct WindowTemplate sUnusedWinTemplate =
 {
     .bg = 0,
     .tilemapLeft = 1,
@@ -172,13 +703,13 @@ static const struct WindowTemplate sUnusedWinTemplate BATTLE_SCRIPT_COMMANDS_DAT
     .baseBlock = 0x3F,
 };
 
-static const u16 sLevelUpBanner_Pal[] BATTLE_SCRIPT_COMMANDS_DATA(sLevelUpBanner_Pal) =
+static const u16 sLevelUpBanner_Pal[] =
     INCGFX_U16("graphics/battle_interface/level_up_banner.png", ".gbapal");
-static const u32 sLevelUpBanner_Gfx[] BATTLE_SCRIPT_COMMANDS_DATA(sLevelUpBanner_Gfx) =
+static const u32 sLevelUpBanner_Gfx[] =
     INCGFX_U32("graphics/battle_interface/level_up_banner.png", ".4bpp.lz");
 
 // Unused.
-static const u8 sRubyLevelUpStatBoxStats[] BATTLE_SCRIPT_COMMANDS_DATA(sRubyLevelUpStatBoxStats) =
+static const u8 sRubyLevelUpStatBoxStats[] =
 {
     MON_DATA_MAX_HP,
     MON_DATA_SPATK,
@@ -188,7 +719,7 @@ static const u8 sRubyLevelUpStatBoxStats[] BATTLE_SCRIPT_COMMANDS_DATA(sRubyLeve
     MON_DATA_SPEED,
 };
 
-static const struct OamData sOamData_MonIconOnLvlUpBanner BATTLE_SCRIPT_COMMANDS_DATA(sOamData_MonIconOnLvlUpBanner) =
+static const struct OamData sOamData_MonIconOnLvlUpBanner =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -205,7 +736,7 @@ static const struct OamData sOamData_MonIconOnLvlUpBanner BATTLE_SCRIPT_COMMANDS
     .affineParam = 0,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner BATTLE_SCRIPT_COMMANDS_DATA(sSpriteTemplate_MonIconOnLvlUpBanner) =
+static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner =
 {
     .tileTag = TAG_LVLUP_BANNER_MON_ICON,
     .paletteTag = TAG_LVLUP_BANNER_MON_ICON,
@@ -220,7 +751,7 @@ static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner BATTLE_S
 #define ASSIST_FORBIDDEN_END    0xFFFF
 #define MIMIC_FORBIDDEN_END     0xFFFE
 
-static const u16 sProtectSuccessRates[] BATTLE_SCRIPT_COMMANDS_DATA(sProtectSuccessRates) =
+static const u16 sProtectSuccessRates[] =
 {
     0xFFFF,
     0x7FFF,
@@ -228,7 +759,7 @@ static const u16 sProtectSuccessRates[] BATTLE_SCRIPT_COMMANDS_DATA(sProtectSucc
     0x1FFF,
 };
 
-static const u16 sMovesForbiddenToCopy[] BATTLE_SCRIPT_COMMANDS_DATA(sMovesForbiddenToCopy) =
+static const u16 sMovesForbiddenToCopy[] =
 {
     MOVE_METRONOME,
     MOVE_STRUGGLE,
@@ -252,7 +783,7 @@ static const u16 sMovesForbiddenToCopy[] BATTLE_SCRIPT_COMMANDS_DATA(sMovesForbi
     METRONOME_FORBIDDEN_END,
 };
 
-static const u8 sFlailHpScaleToPowerTable[] BATTLE_SCRIPT_COMMANDS_DATA(sFlailHpScaleToPowerTable) =
+static const u8 sFlailHpScaleToPowerTable[] =
 {
     1, 200,
     4, 150,
@@ -262,7 +793,7 @@ static const u8 sFlailHpScaleToPowerTable[] BATTLE_SCRIPT_COMMANDS_DATA(sFlailHp
     48, 20,
 };
 
-static const u16 sNaturePowerMoves[] BATTLE_SCRIPT_COMMANDS_DATA(sNaturePowerMoves) =
+static const u16 sNaturePowerMoves[] =
 {
     [BATTLE_ENVIRONMENT_GRASS]      = MOVE_STUN_SPORE,
     [BATTLE_ENVIRONMENT_LONG_GRASS] = MOVE_RAZOR_LEAF,
@@ -277,7 +808,7 @@ static const u16 sNaturePowerMoves[] BATTLE_SCRIPT_COMMANDS_DATA(sNaturePowerMov
 };
 
 // Format: minimum weight (hectograms), base power.
-static const u16 sWeightToDamageTable[] BATTLE_SCRIPT_COMMANDS_DATA(sWeightToDamageTable) =
+static const u16 sWeightToDamageTable[] =
 {
     100, 20,
     250, 40,
@@ -287,7 +818,7 @@ static const u16 sWeightToDamageTable[] BATTLE_SCRIPT_COMMANDS_DATA(sWeightToDam
     0xFFFF, 0xFFFF,
 };
 
-const u16 sPickupItems[] BATTLE_SCRIPT_COMMANDS_DATA(sPickupItems) =
+const u16 sPickupItems[] =
 {
     ITEM_POTION,
     ITEM_ANTIDOTE,
@@ -309,7 +840,7 @@ const u16 sPickupItems[] BATTLE_SCRIPT_COMMANDS_DATA(sPickupItems) =
     ITEM_MAX_ELIXIR,
 };
 
-const u16 sRarePickupItems[] BATTLE_SCRIPT_COMMANDS_DATA(sRarePickupItems) =
+const u16 sRarePickupItems[] =
 {
     ITEM_HYPER_POTION,
     ITEM_NUGGET,
@@ -324,12 +855,12 @@ const u16 sRarePickupItems[] BATTLE_SCRIPT_COMMANDS_DATA(sRarePickupItems) =
     ITEM_TM_EARTHQUAKE,
 };
 
-static const u8 sPickupProbabilities[] BATTLE_SCRIPT_COMMANDS_DATA(sPickupProbabilities) =
+static const u8 sPickupProbabilities[] =
 {
     30, 40, 50, 60, 70, 80, 90, 94, 98,
 };
 
-static const u8 sEnvironmentToType[] BATTLE_SCRIPT_COMMANDS_DATA(sEnvironmentToType) =
+static const u8 sEnvironmentToType[] =
 {
     [BATTLE_ENVIRONMENT_GRASS]      = TYPE_GRASS,
     [BATTLE_ENVIRONMENT_LONG_GRASS] = TYPE_GRASS,
@@ -344,7 +875,7 @@ static const u8 sEnvironmentToType[] BATTLE_SCRIPT_COMMANDS_DATA(sEnvironmentToT
 };
 
 // ITEM_ULTRA_BALL skips Master Ball and ITEM_NONE.
-static const u8 sBallCatchBonuses[] BATTLE_SCRIPT_COMMANDS_DATA(sBallCatchBonuses) =
+static const u8 sBallCatchBonuses[] =
 {
     [ITEM_ULTRA_BALL - ITEM_ULTRA_BALL]  = 20,
     [ITEM_GREAT_BALL - ITEM_ULTRA_BALL]  = 15,
@@ -355,7 +886,7 @@ static const u8 sBallCatchBonuses[] BATTLE_SCRIPT_COMMANDS_DATA(sBallCatchBonuse
 // Battle Palace move-group thresholds, in nature order.
 #define PALACE_STYLE(atk, def, atkLow, defLow) {atk, atk + def, atkLow, atkLow + defLow}
 
-const ALIGNED(4) u8 gBattlePalaceNatureToMoveGroupLikelihood[NUM_NATURES][4] BATTLE_SCRIPT_COMMANDS_PALACE_DATA =
+const ALIGNED(4) u8 gBattlePalaceNatureToMoveGroupLikelihood[NUM_NATURES][4] =
 {
     [NATURE_HARDY]   = PALACE_STYLE(61,  7, 61,  7),
     [NATURE_LONELY]  = PALACE_STYLE(20, 25, 84,  8),
@@ -384,7 +915,7 @@ const ALIGNED(4) u8 gBattlePalaceNatureToMoveGroupLikelihood[NUM_NATURES][4] BAT
     [NATURE_QUIRKY]  = PALACE_STYLE(56, 22, 56, 22),
 };
 
-static const u8 sBattlePalaceNatureToFlavorTextId[NUM_NATURES] BATTLE_SCRIPT_COMMANDS_PALACE_FLAVOR_DATA =
+static const u8 sBattlePalaceNatureToFlavorTextId[NUM_NATURES] =
 {
     [NATURE_HARDY]   = B_MSG_EAGER_FOR_MORE,
     [NATURE_LONELY]  = B_MSG_GLINT_IN_EYE,
@@ -414,31 +945,10 @@ static const u8 sBattlePalaceNatureToFlavorTextId[NUM_NATURES] BATTLE_SCRIPT_COM
 };
 
 // The Japanese ROM retains this unreferenced turn label after the Palace tables.
-static const u8 sUnusedTurnText[] __attribute__((section(".rodata.battle_script_commands_unused_turn_text"), aligned(1))) = _("ターン");
+static const u8 sUnusedTurnText[]  = _("ターン");
 
 #undef PALACE_STYLE
-#undef BATTLE_SCRIPT_COMMANDS_PALACE_FLAVOR_DATA
-#undef BATTLE_SCRIPT_COMMANDS_PALACE_DATA
-#undef BATTLE_SCRIPT_COMMANDS_DATA
 
-void Cmd_drawlvlupbox(void);
-static void DrawLevelUpWindow1(void);
-static void DrawLevelUpWindow2(void);
-static void InitLevelUpBanner(void);
-static bool8 SlideInLevelUpBanner(void);
-static void DrawLevelUpBannerText(void);
-static bool8 SlideOutLevelUpBanner(void);
-static void PutMonIconOnLvlUpBanner(void);
-static bool32 IsMonGettingExpSentOut(void);
-void Cmd_resetsentmonsvalue(void);
-void Cmd_setatktoplayer0(void);
-void Cmd_makevisible(void);
-void Cmd_recordlastability(void);
-void Cmd_buffermovetolearn(void);
-void Cmd_jumpifplayerran(void);
-void Cmd_hpthresholds(void);
-void Cmd_hpthresholds2(void);
-void Cmd_useitemonopponent(void);
 
 // JP ROM keeps the real PokemonUseItemEffects as an unnamed symbol; the
 // "PokemonUseItemEffects" label in asm/pokemon.s is a fallthrough artifact
@@ -449,24 +959,94 @@ extern const u32 gBitTable[];
 extern void TryGetStatusString(const u8 *text); // JP text-expand helper (US: BattleStringExpandPlaceholdersToDisplayedString)
 extern void sub_0814FA04(const u8 *text, u8 windowId); // JP BattlePutTextOnWindow equivalent
 extern void BtlController_EmitUnknownYesNoBox(u8 bufferId);
-void Cmd_various(void);
-void Cmd_setprotectlike(void);
-void Cmd_tryexplosion(void);
-void Cmd_setatkhptozero(void);
-void Cmd_jumpifnexttargetvalid(void);
-void Cmd_tryhealhalfhealth(void);
-void Cmd_setrain(void);
-void Cmd_setreflect(void);
-void Cmd_setseeded(void);
-void Cmd_manipulatedamage(void);
-void Cmd_trysetrest(void);
-void Cmd_jumpifnotfirstturn(void);
-void Cmd_nop(void);
-void Cmd_jumpifcantmakeasleep(void);
-void Cmd_stockpile(void);
-void Cmd_stockpiletobasedamage(void);
-void Cmd_stockpiletohpheal(void);
-void Cmd_negativedamage(void);
+
+
+// Multiplies the damage by a random factor between 85% to 100% inclusive
+static inline void ApplyRandomDmgMultiplier(void)
+{
+    u16 rand = Random();
+    u16 randPercent = 100 - (rand % 16);
+
+    if (gBattleMoveDamage != 0)
+    {
+        gBattleMoveDamage *= randPercent;
+        gBattleMoveDamage /= 100;
+        if (gBattleMoveDamage == 0)
+            gBattleMoveDamage = 1;
+    }
+}
+
+
+// The same as adjustnormaldamage except it doesn't check for false swipe move effect.
+
+
+// Update the active battler's HP and various HP trackers (Substitute, Bide, etc.)
+
+
+#define INCREMENT_RESET_RETURN                  \
+{                                               \
+    gBattlescriptCurrInstr++;                   \
+    gBattleCommunication[MOVE_EFFECT_BYTE] = 0; \
+    return;                                     \
+}
+
+#define RESET_RETURN                            \
+{                                               \
+    gBattleCommunication[MOVE_EFFECT_BYTE] = 0; \
+    return;                                     \
+}
+
+extern const u16 gTrappingMoves[];
+extern const u8 *const gBattleScriptsForMoveEffects[];
+u8 ItemId_GetHoldEffect(u16 item); // JP ItemId_GetHoldEffect
+u8 ItemId_GetHoldEffectParam(u16 item); // JP ItemId_GetHoldEffectParam
+void BtlController_EmitCmd42(u8 bufferId);
+void BtlController_EmitCmd55(u8 bufferId, u8 battleOutcome);
+void sub_0814FA04(const u8 *text, u8 windowId);
+
+
+extern void AdjustFriendshipOnBattleFaint(u8 battler);
+
+
+// Pops the main function stack
+
+
+// Same as playanimation, except it takes a pointer to some animation id, instead of taking the value directly
+
+
+// Opens the party screen to choose a new Pokemon to send out.
+// slotId is the Pokemon to replace.
+// Note that this is not used by the Switch action, only replacing fainted Pokemon or Baton Pass
+
+
+// The same as adjustnormaldamage, except there's no random damage multiplier.
+
+
+#define LEVEL_UP_BANNER_START 416
+#define LEVEL_UP_BANNER_END   512
+
+
+#define sDestroy data[0]
+#define sXOffset data[1]
+
+
+#undef sDestroy
+#undef sXOffset
+
+
+#define STAT_CHANGE_WORKED      0
+#define STAT_CHANGE_DIDNT_WORK  1
+
+#undef TAG_LVLUP_BANNER_MON_ICON
+#undef METRONOME_FORBIDDEN_END
+#undef ASSIST_FORBIDDEN_END
+#undef MIMIC_FORBIDDEN_END
+#undef INCREMENT_RESET_RETURN
+#undef RESET_RETURN
+#undef LEVEL_UP_BANNER_START
+#undef LEVEL_UP_BANNER_END
+#undef STAT_CHANGE_WORKED
+#undef STAT_CHANGE_DIDNT_WORK
 
 void Cmd_attackcanceler(void)
 {
@@ -569,6 +1149,8 @@ void Cmd_attackcanceler(void)
     }
 }
 
+#undef DEFENDER_IS_PROTECTED
+
 static void JumpIfMoveFailed(u8 adder, u16 move)
 {
     const u8 *BS_ptr = gBattlescriptCurrInstr + adder;
@@ -587,6 +1169,8 @@ static void JumpIfMoveFailed(u8 adder, u16 move)
     gBattlescriptCurrInstr = BS_ptr;
 }
 
+#define DEFENDER_IS_PROTECTED ((gProtectStructs[gBattlerTarget].protected) && (gBattleMoves[gCurrentMove].flags & FLAG_PROTECT_AFFECTED))
+
 void Cmd_jumpifaffectedbyprotect(void)
 {
     if (DEFENDER_IS_PROTECTED)
@@ -601,6 +1185,7 @@ void Cmd_jumpifaffectedbyprotect(void)
     }
 }
 
+
 bool8 JumpIfMoveAffectedByProtect(u16 move)
 {
     bool8 affected = FALSE;
@@ -613,6 +1198,8 @@ bool8 JumpIfMoveAffectedByProtect(u16 move)
     }
     return affected;
 }
+
+#undef DEFENDER_IS_PROTECTED
 
 static bool8 AccuracyCalcHelper(u16 move)
 {
@@ -658,6 +1245,7 @@ static bool8 AccuracyCalcHelper(u16 move)
 
     return FALSE;
 }
+
 
 void Cmd_accuracycheck(void)
 {
@@ -751,6 +1339,7 @@ void Cmd_accuracycheck(void)
     }
 }
 
+
 void Cmd_attackstring(void)
 {
     if (gBattleControllerExecFlags)
@@ -764,6 +1353,7 @@ void Cmd_attackstring(void)
     gBattlescriptCurrInstr++;
     gBattleCommunication[MSG_DISPLAY] = 0;
 }
+
 
 void Cmd_ppreduce(void)
 {
@@ -813,6 +1403,7 @@ void Cmd_ppreduce(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_critcalc(void)
 {
     u8 holdEffect;
@@ -850,6 +1441,7 @@ void Cmd_critcalc(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_damagecalc(void)
 {
     u16 sideStatus = gSideStatuses[GET_BATTLER_SIDE(gBattlerTarget)];
@@ -866,6 +1458,7 @@ void Cmd_damagecalc(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void AI_CalcDmg(u8 attacker, u8 defender)
 {
     u16 sideStatus = gSideStatuses[GET_BATTLER_SIDE(defender)];
@@ -880,6 +1473,7 @@ void AI_CalcDmg(u8 attacker, u8 defender)
     if (gProtectStructs[attacker].helpingHand)
         gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
 }
+
 
 static void ModulateDmgByType(u8 multiplier)
 {
@@ -914,6 +1508,7 @@ static void ModulateDmgByType(u8 multiplier)
         break;
     }
 }
+
 
 void Cmd_typecalc(void)
 {
@@ -985,6 +1580,7 @@ void Cmd_typecalc(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 static void CheckWonderGuardAndLevitate(void)
 {
@@ -1061,6 +1657,7 @@ static void CheckWonderGuardAndLevitate(void)
     }
 }
 
+
 static void ModulateDmgByType2(u8 multiplier, u16 move, u8 *flags)
 {
     gBattleMoveDamage = gBattleMoveDamage * multiplier / 10;
@@ -1094,6 +1691,7 @@ static void ModulateDmgByType2(u8 multiplier, u16 move, u8 *flags)
         break;
     }
 }
+
 
 u8 TypeCalc(u16 move, u8 attacker, u8 defender)
 {
@@ -1153,6 +1751,7 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
     return flags;
 }
 
+
 u8 AI_TypeCalc(u16 move, u16 targetSpecies, u8 targetAbility)
 {
     s32 i = 0;
@@ -1197,25 +1796,12 @@ u8 AI_TypeCalc(u16 move, u16 targetSpecies, u8 targetAbility)
     return flags;
 }
 
-// Multiplies the damage by a random factor between 85% to 100% inclusive
-static inline void ApplyRandomDmgMultiplier(void)
-{
-    u16 rand = Random();
-    u16 randPercent = 100 - (rand % 16);
-
-    if (gBattleMoveDamage != 0)
-    {
-        gBattleMoveDamage *= randPercent;
-        gBattleMoveDamage /= 100;
-        if (gBattleMoveDamage == 0)
-            gBattleMoveDamage = 1;
-    }
-}
 
 static void UNUSED Unused_ApplyRandomDmgMultiplier(void)
 {
     ApplyRandomDmgMultiplier();
 }
+
 
 void Cmd_adjustnormaldamage(void)
 {
@@ -1259,7 +1845,7 @@ void Cmd_adjustnormaldamage(void)
     gBattlescriptCurrInstr++;
 }
 
-// The same as adjustnormaldamage except it doesn't check for false swipe move effect.
+
 void Cmd_adjustnormaldamage2(void)
 {
     u8 holdEffect, param;
@@ -1301,6 +1887,7 @@ void Cmd_adjustnormaldamage2(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_attackanimation(void)
 {
@@ -1360,11 +1947,13 @@ void Cmd_attackanimation(void)
     }
 }
 
+
 void Cmd_waitanimation(void)
 {
     if (gBattleControllerExecFlags == 0)
         gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_healthbarupdate(void)
 {
@@ -1402,7 +1991,7 @@ void Cmd_healthbarupdate(void)
     gBattlescriptCurrInstr += 2;
 }
 
-// Update the active battler's HP and various HP trackers (Substitute, Bide, etc.)
+
 void Cmd_datahpupdate(void)
 {
     u32 moveType;
@@ -1547,6 +2136,7 @@ void Cmd_datahpupdate(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_critmessage(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -1559,6 +2149,7 @@ void Cmd_critmessage(void)
         gBattlescriptCurrInstr++;
     }
 }
+
 
 void Cmd_effectivenesssound(void)
 {
@@ -1606,6 +2197,7 @@ void Cmd_effectivenesssound(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_resultmessage(void)
 {
@@ -1696,6 +2288,7 @@ void Cmd_resultmessage(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_printstring(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -1707,6 +2300,7 @@ void Cmd_printstring(void)
     }
 }
 
+
 void Cmd_printselectionstring(void)
 {
     gActiveBattler = gBattlerAttacker;
@@ -1717,6 +2311,7 @@ void Cmd_printselectionstring(void)
     gBattlescriptCurrInstr += 3;
     gBattleCommunication[MSG_DISPLAY] = 1;
 }
+
 
 void Cmd_waitmessage(void)
 {
@@ -1739,6 +2334,7 @@ void Cmd_waitmessage(void)
     }
 }
 
+
 void Cmd_printfromtable(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -1752,6 +2348,7 @@ void Cmd_printfromtable(void)
         gBattleCommunication[MSG_DISPLAY] = 1;
     }
 }
+
 
 void Cmd_printselectionstringfromtable(void)
 {
@@ -1768,6 +2365,7 @@ void Cmd_printselectionstringfromtable(void)
         gBattleCommunication[MSG_DISPLAY] = 1;
     }
 }
+
 
 u8 GetBattlerTurnOrderNum(u8 battler)
 {
@@ -1786,142 +2384,11 @@ u8 GetBattlerTurnOrderNum(u8 battler)
     gBattleCommunication[MOVE_EFFECT_BYTE] = 0; \
     return;                                     \
 }
-
 #define RESET_RETURN                            \
 {                                               \
     gBattleCommunication[MOVE_EFFECT_BYTE] = 0; \
     return;                                     \
 }
-
-extern const u16 gTrappingMoves[];
-extern const u8 *const gBattleScriptsForMoveEffects[];
-u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr);
-void Cmd_statbuffchange(void);
-void Cmd_normalisebuffs(void);
-void Cmd_setbide(void);
-void Cmd_confuseifrepeatingattackends(void);
-void Cmd_setmultihitcounter(void);
-void Cmd_initmultihitstring(void);
-bool8 TryDoForceSwitchOut(void);
-void Cmd_forcerandomswitch(void);
-void Cmd_tryconversiontypechange(void);
-void Cmd_givepaydaymoney(void);
-void Cmd_setlightscreen(void);
-void Cmd_tryKO(void);
-void Cmd_damagetohalftargethp(void);
-void Cmd_setsandstorm(void);
-void Cmd_weatherdamage(void);
-void Cmd_tryinfatuating(void);
-void Cmd_updatestatusicon(void);
-void Cmd_setmist(void);
-void Cmd_setfocusenergy(void);
-void Cmd_transformdataexecution(void);
-void Cmd_setsubstitute(void);
-static bool8 IsMoveUncopyableByMimic(u16 move);
-static bool8 IsTwoTurnsMove(u16 move);
-static bool8 IsInvalidForSleepTalkOrAssist(u16 move);
-void Cmd_mimicattackcopy(void);
-void Cmd_metronome(void);
-void Cmd_dmgtolevel(void);
-void Cmd_psywavedamageeffect(void);
-void Cmd_counterdamagecalculator(void);
-void Cmd_mirrorcoatdamagecalculator(void);
-void Cmd_disablelastusedattack(void);
-void Cmd_trysetencore(void);
-void Cmd_painsplitdmgcalc(void);
-void Cmd_settypetorandomresistance(void);
-void Cmd_setalwayshitflag(void);
-void Cmd_copymovepermanently(void);
-void Cmd_trychoosesleeptalkmove(void);
-void Cmd_setdestinybond(void);
-void TrySetDestinyBondToHappen(void);
-void TrySetDestinyBondToHappen(void);
-void Cmd_trysetdestinybondtohappen(void);
-void Cmd_remaininghptopower(void);
-void Cmd_tryspiteppreduce(void);
-void Cmd_healpartystatus(void);
-void Cmd_cursetarget(void);
-void Cmd_trysetspikes(void);
-void Cmd_setforesight(void);
-void Cmd_trysetperishsong(void);
-void Cmd_rolloutdamagecalculation(void);
-void Cmd_jumpifconfusedandstatmaxed(void);
-void Cmd_furycuttercalc(void);
-void Cmd_friendshiptodamagecalculation(void);
-void Cmd_presentdamagecalculation(void);
-void Cmd_setsafeguard(void);
-void Cmd_magnitudedamagecalculation(void);
-void Cmd_jumpifnopursuitswitchdmg(void);
-void Cmd_setsunny(void);
-void Cmd_maxattackhalvehp(void);
-void Cmd_copyfoestats(void);
-void Cmd_rapidspinfree(void);
-void Cmd_setdefensecurlbit(void);
-void Cmd_recoverbasedonsunlight(void);
-void Cmd_hiddenpowercalc(void);
-void Cmd_selectfirstvalidtarget(void);
-void Cmd_trysetfutureattack(void);
-void Cmd_trydobeatup(void);
-void Cmd_setsemiinvulnerablebit(void);
-void Cmd_clearsemiinvulnerablebit(void);
-void Cmd_setminimize(void);
-void Cmd_sethail(void);
-void Cmd_jumpifattackandspecialattackcannotfall(void);
-void Cmd_setforcedtarget(void);
-void Cmd_setcharge(void);
-void Cmd_callenvironmentattack(void);
-void Cmd_cureifburnedparalyzedorpoisoned(void);
-void Cmd_settorment(void);
-void Cmd_jumpifnodamage(void);
-void Cmd_settaunt(void);
-void Cmd_trysethelpinghand(void);
-void Cmd_tryswapitems(void);
-void Cmd_trycopyability(void);
-void Cmd_trywish(void);
-void Cmd_trysetroots(void);
-void Cmd_doubledamagedealtifdamaged(void);
-void Cmd_setyawn(void);
-void Cmd_setdamagetohealthdifference(void);
-void Cmd_scaledamagebyhealthratio(void);
-void Cmd_tryswapabilities(void);
-void Cmd_tryimprison(void);
-void Cmd_trysetgrudge(void);
-void Cmd_weightdamagecalculation(void);
-void Cmd_assistattackselect(void);
-void Cmd_trysetmagiccoat(void);
-void Cmd_trysetsnatch(void);
-void Cmd_trygetintimidatetarget(void);
-void Cmd_switchoutabilities(void);
-void Cmd_jumpifhasnohp(void);
-void Cmd_getsecretpowereffect(void);
-void Cmd_pickup(void);
-void Cmd_docastformchangeanimation(void);
-void Cmd_trycastformdatachange(void);
-void Cmd_settypebasedhalvers(void);
-void Cmd_setweatherballtype(void);
-void Cmd_tryrecycleitem(void);
-void Cmd_settypetoenvironment(void);
-void Cmd_pursuitdoubles(void);
-void Cmd_snatchsetbattlers(void);
-void Cmd_removelightscreenreflect(void);
-void Cmd_handleballthrow(void);
-void Cmd_givecaughtmon(void);
-void Cmd_trysetcaughtmondexflags(void);
-void Cmd_displaydexinfo(void);
-void Cmd_trygivecaughtmonnick(void);
-void Cmd_subattackerhpbydmg(void);
-void Cmd_removeattackerstatus1(void);
-void Cmd_finishaction(void);
-void Cmd_finishturn(void);
-void Cmd_trainerslideout(void);
-void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags);
-void BattleCreateYesNoCursorAt(u8 cursorPosition);
-void BattleDestroyYesNoCursorAt(u8 cursorPosition);
-u8 ItemId_GetHoldEffect(u16 item); // JP ItemId_GetHoldEffect
-u8 ItemId_GetHoldEffectParam(u16 item); // JP ItemId_GetHoldEffectParam
-void BtlController_EmitCmd42(u8 bufferId);
-void BtlController_EmitCmd55(u8 bufferId, u8 battleOutcome);
-void sub_0814FA04(const u8 *text, u8 windowId);
 
 void SetMoveEffect(bool8 primary, u8 certain)
 {
@@ -2597,6 +3064,9 @@ void SetMoveEffect(bool8 primary, u8 certain)
     gBattleCommunication[MOVE_EFFECT_BYTE] = 0;
 }
 
+#undef INCREMENT_RESET_RETURN
+#undef RESET_RETURN
+
 void Cmd_seteffectwithchance(void)
 {
     u32 percentChance;
@@ -2630,15 +3100,18 @@ void Cmd_seteffectwithchance(void)
     gBattleScripting.multihitMoveEffect = 0;
 }
 
+
 void Cmd_seteffectprimary(void)
 {
     SetMoveEffect(TRUE, 0);
 }
 
+
 void Cmd_seteffectsecondary(void)
 {
     SetMoveEffect(FALSE, 0);
 }
+
 
 void Cmd_clearstatusfromeffect(void)
 {
@@ -2654,7 +3127,6 @@ void Cmd_clearstatusfromeffect(void)
     gBattleScripting.multihitMoveEffect = 0;
 }
 
-extern void AdjustFriendshipOnBattleFaint(u8 battler);
 
 void Cmd_tryfaintmon(void)
 {
@@ -2743,6 +3215,7 @@ void Cmd_tryfaintmon(void)
     }
 }
 
+
 void Cmd_dofaintanimation(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -2753,6 +3226,7 @@ void Cmd_dofaintanimation(void)
         gBattlescriptCurrInstr += 2;
     }
 }
+
 
 void Cmd_cleareffectsonfaint(void)
 {
@@ -2772,6 +3246,7 @@ void Cmd_cleareffectsonfaint(void)
     }
 }
 
+
 void Cmd_jumpifstatus(void)
 {
     u8 battler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -2784,6 +3259,7 @@ void Cmd_jumpifstatus(void)
         gBattlescriptCurrInstr += 10;
 }
 
+
 void Cmd_jumpifstatus2(void)
 {
     u8 battler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -2795,6 +3271,7 @@ void Cmd_jumpifstatus2(void)
     else
         gBattlescriptCurrInstr += 10;
 }
+
 
 void Cmd_jumpifability(void)
 {
@@ -2849,6 +3326,7 @@ void Cmd_jumpifability(void)
     }
 }
 
+
 void Cmd_jumpifsideaffecting(void)
 {
     u8 side;
@@ -2868,6 +3346,7 @@ void Cmd_jumpifsideaffecting(void)
     else
         gBattlescriptCurrInstr += 8;
 }
+
 
 void Cmd_jumpifstat(void)
 {
@@ -2909,6 +3388,7 @@ void Cmd_jumpifstat(void)
         gBattlescriptCurrInstr += 9;
 }
 
+
 void Cmd_jumpifstatus3condition(void)
 {
     u32 status;
@@ -2934,6 +3414,7 @@ void Cmd_jumpifstatus3condition(void)
     }
 }
 
+
 void Cmd_jumpiftype(void)
 {
     u8 battler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -2945,6 +3426,7 @@ void Cmd_jumpiftype(void)
     else
         gBattlescriptCurrInstr += 7;
 }
+
 
 void Cmd_getexp(void)
 {
@@ -3225,6 +3707,7 @@ void Cmd_getexp(void)
     }
 }
 
+
 void Cmd_checkteamslost(void)
 {
     u16 HP_count = 0;
@@ -3312,6 +3795,7 @@ void Cmd_checkteamslost(void)
     }
 }
 
+
 void MoveValuesCleanUp(void)
 {
     gMoveResultFlags = 0;
@@ -3323,17 +3807,20 @@ void MoveValuesCleanUp(void)
     gHitMarker &= ~HITMARKER_SYNCHRONIZE_EFFECT;
 }
 
+
 void Cmd_movevaluescleanup(void)
 {
     MoveValuesCleanUp();
     gBattlescriptCurrInstr += 1;
 }
 
+
 void Cmd_setmultihit(void)
 {
     gMultiHitCounter = gBattlescriptCurrInstr[1];
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_decrementmultihit(void)
 {
@@ -3343,10 +3830,12 @@ void Cmd_decrementmultihit(void)
         gBattlescriptCurrInstr = T2_READ_PTR(gBattlescriptCurrInstr + 1);
 }
 
+
 void Cmd_goto(void)
 {
     gBattlescriptCurrInstr = T2_READ_PTR(gBattlescriptCurrInstr + 1);
 }
+
 
 void Cmd_jumpifbyte(void)
 {
@@ -3386,6 +3875,7 @@ void Cmd_jumpifbyte(void)
     }
 }
 
+
 void Cmd_jumpifhalfword(void)
 {
     u8 caseID = gBattlescriptCurrInstr[1];
@@ -3423,6 +3913,7 @@ void Cmd_jumpifhalfword(void)
         break;
     }
 }
+
 
 void Cmd_jumpifword(void)
 {
@@ -3462,6 +3953,7 @@ void Cmd_jumpifword(void)
     }
 }
 
+
 void Cmd_jumpifarrayequal(void)
 {
     const u8 *mem1 = T2_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -3483,6 +3975,7 @@ void Cmd_jumpifarrayequal(void)
     if (i == size)
         gBattlescriptCurrInstr = jumpPtr;
 }
+
 
 void Cmd_jumpifarraynotequal(void)
 {
@@ -3506,6 +3999,7 @@ void Cmd_jumpifarraynotequal(void)
         gBattlescriptCurrInstr += 14;
 }
 
+
 void Cmd_setbyte(void)
 {
     u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -3514,6 +4008,7 @@ void Cmd_setbyte(void)
     gBattlescriptCurrInstr += 6;
 }
 
+
 void Cmd_addbyte(void)
 {
     u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -3521,12 +4016,14 @@ void Cmd_addbyte(void)
     gBattlescriptCurrInstr += 6;
 }
 
+
 void Cmd_subbyte(void)
 {
     u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 1);
     *memByte -= gBattlescriptCurrInstr[5];
     gBattlescriptCurrInstr += 6;
 }
+
 
 void Cmd_copyarray(void)
 {
@@ -3540,6 +4037,7 @@ void Cmd_copyarray(void)
 
     gBattlescriptCurrInstr += 10;
 }
+
 
 void Cmd_copyarraywithindex(void)
 {
@@ -3555,12 +4053,14 @@ void Cmd_copyarraywithindex(void)
     gBattlescriptCurrInstr += 14;
 }
 
+
 void Cmd_orbyte(void)
 {
     u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 1);
     *memByte |= gBattlescriptCurrInstr[5];
     gBattlescriptCurrInstr += 6;
 }
+
 
 void Cmd_orhalfword(void)
 {
@@ -3571,6 +4071,7 @@ void Cmd_orhalfword(void)
     gBattlescriptCurrInstr += 7;
 }
 
+
 void Cmd_orword(void)
 {
     u32 *memWord = T2_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -3580,12 +4081,14 @@ void Cmd_orword(void)
     gBattlescriptCurrInstr += 9;
 }
 
+
 void Cmd_bicbyte(void)
 {
     u8 *memByte = T2_READ_PTR(gBattlescriptCurrInstr + 1);
     *memByte &= ~(gBattlescriptCurrInstr[5]);
     gBattlescriptCurrInstr += 6;
 }
+
 
 void Cmd_bichalfword(void)
 {
@@ -3596,6 +4099,7 @@ void Cmd_bichalfword(void)
     gBattlescriptCurrInstr += 7;
 }
 
+
 void Cmd_bicword(void)
 {
     u32 *memWord = T2_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -3604,6 +4108,7 @@ void Cmd_bicword(void)
     *memWord &= ~val;
     gBattlescriptCurrInstr += 9;
 }
+
 
 void Cmd_pause(void)
 {
@@ -3618,11 +4123,13 @@ void Cmd_pause(void)
     }
 }
 
+
 void Cmd_waitstate(void)
 {
     if (gBattleControllerExecFlags == 0)
         gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_healthbar_update(void)
 {
@@ -3636,10 +4143,12 @@ void Cmd_healthbar_update(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_return(void)
 {
     BattleScriptPop();
 }
+
 
 void Cmd_end(void)
 {
@@ -3651,13 +4160,14 @@ void Cmd_end(void)
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
 }
 
+
 void Cmd_end2(void)
 {
     gActiveBattler = 0;
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
 }
 
-// Pops the main function stack
+
 void Cmd_end3(void)
 {
     BattleScriptPop();
@@ -3666,11 +4176,13 @@ void Cmd_end3(void)
     gBattleMainFunc = gBattleResources->battleCallbackStack->function[gBattleResources->battleCallbackStack->size];
 }
 
+
 void Cmd_call(void)
 {
     BattleScriptPush(gBattlescriptCurrInstr + 5);
     gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 }
+
 
 void Cmd_jumpiftype2(void)
 {
@@ -3682,6 +4194,7 @@ void Cmd_jumpiftype2(void)
         gBattlescriptCurrInstr += 7;
 }
 
+
 void Cmd_jumpifabilitypresent(void)
 {
     if (AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, gBattlescriptCurrInstr[1], 0, 0))
@@ -3690,10 +4203,12 @@ void Cmd_jumpifabilitypresent(void)
         gBattlescriptCurrInstr += 6;
 }
 
+
 void Cmd_endselectionscript(void)
 {
     *(gBattlerAttacker + gBattleStruct->selectionScriptFinished) = TRUE;
 }
+
 
 void Cmd_playanimation(void)
 {
@@ -3736,7 +4251,7 @@ void Cmd_playanimation(void)
     }
 }
 
-// Same as playanimation, except it takes a pointer to some animation id, instead of taking the value directly
+
 void Cmd_playanimation_var(void)
 {
     const u16 *argumentPtr;
@@ -3779,6 +4294,7 @@ void Cmd_playanimation_var(void)
     }
 }
 
+
 void Cmd_setgraphicalstatchangevalues(void)
 {
     u8 value = 0;
@@ -3801,6 +4317,7 @@ void Cmd_setgraphicalstatchangevalues(void)
     gBattleScripting.animArg2 = 0;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_playstatchangeanimation(void)
 {
@@ -3900,6 +4417,7 @@ void Cmd_playstatchangeanimation(void)
         gBattlescriptCurrInstr += 4;
     }
 }
+
 
 void Cmd_moveend(void)
 {
@@ -4191,6 +4709,7 @@ void Cmd_moveend(void)
         gBattlescriptCurrInstr += 3;
 }
 
+
 void Cmd_typecalc2(void)
 {
     u8 flags = 0;
@@ -4286,6 +4805,7 @@ void Cmd_typecalc2(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_returnatktoball(void)
 {
     gActiveBattler = gBattlerAttacker;
@@ -4296,6 +4816,7 @@ void Cmd_returnatktoball(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_getswitchedmondata(void)
 {
@@ -4311,6 +4832,7 @@ void Cmd_getswitchedmondata(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_switchindataupdate(void)
 {
@@ -4365,6 +4887,7 @@ void Cmd_switchindataupdate(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_switchinanim(void)
 {
     if (gBattleControllerExecFlags)
@@ -4390,6 +4913,7 @@ void Cmd_switchinanim(void)
     if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
         BattleArena_InitPoints();
 }
+
 
 void Cmd_jumpifcantswitch(void)
 {
@@ -4543,9 +5067,7 @@ void Cmd_jumpifcantswitch(void)
     }
 }
 
-// Opens the party screen to choose a new Pokemon to send out.
-// slotId is the Pokemon to replace.
-// Note that this is not used by the Switch action, only replacing fainted Pokemon or Baton Pass
+
 static void ChooseMonToSendOut(u8 slotId)
 {
     *(gActiveBattler + gBattleStruct->battlerPartyIndexes) = gBattlerPartyIndexes[gActiveBattler];
@@ -4555,6 +5077,7 @@ static void ChooseMonToSendOut(u8 slotId)
     BtlController_EmitChoosePokemon(B_COMM_TO_CONTROLLER, PARTY_ACTION_SEND_OUT, slotId, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);
     MarkBattlerForControllerExec(gActiveBattler);
 }
+
 
 void Cmd_openpartyscreen(void)
 {
@@ -4843,6 +5366,7 @@ void Cmd_openpartyscreen(void)
     }
 }
 
+
 void Cmd_switchhandleorder(void)
 {
     s32 i;
@@ -4909,6 +5433,7 @@ void Cmd_switchhandleorder(void)
 
     gBattlescriptCurrInstr += 3;
 }
+
 
 void Cmd_switchineffects(void)
 {
@@ -4992,6 +5517,7 @@ void Cmd_switchineffects(void)
     }
 }
 
+
 void Cmd_trainerslidein(void)
 {
     gActiveBattler = GetBattlerAtPosition(gBattlescriptCurrInstr[1]);
@@ -5000,6 +5526,7 @@ void Cmd_trainerslidein(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_playse(void)
 {
@@ -5010,6 +5537,7 @@ void Cmd_playse(void)
     gBattlescriptCurrInstr += 3;
 }
 
+
 void Cmd_fanfare(void)
 {
     gActiveBattler = gBattlerAttacker;
@@ -5018,6 +5546,7 @@ void Cmd_fanfare(void)
 
     gBattlescriptCurrInstr += 3;
 }
+
 
 void Cmd_playfaintcry(void)
 {
@@ -5028,6 +5557,7 @@ void Cmd_playfaintcry(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_endlinkbattle(void)
 {
     gActiveBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
@@ -5037,6 +5567,7 @@ void Cmd_endlinkbattle(void)
     gBattlescriptCurrInstr += 1;
 }
 
+
 void Cmd_returntoball(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -5045,6 +5576,7 @@ void Cmd_returntoball(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_handlelearnnewmove(void)
 {
@@ -5085,6 +5617,7 @@ void Cmd_handlelearnnewmove(void)
         gBattlescriptCurrInstr = learnedMovePtr;
     }
 }
+
 
 void Cmd_yesnoboxlearnmove(void)
 {
@@ -5202,6 +5735,7 @@ void Cmd_yesnoboxlearnmove(void)
     }
 }
 
+
 void Cmd_yesnoboxstoplearningmove(void)
 {
     switch (gBattleScripting.learnMoveState)
@@ -5249,6 +5783,7 @@ void Cmd_yesnoboxstoplearningmove(void)
     }
 }
 
+
 void Cmd_hitanimation(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -5268,6 +5803,7 @@ void Cmd_hitanimation(void)
         gBattlescriptCurrInstr += 2;
     }
 }
+
 
 static u32 GetTrainerMoneyToGive(u16 trainerId)
 {
@@ -5326,6 +5862,7 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     return moneyReward;
 }
 
+
 void Cmd_getmoneyreward(void)
 {
     u32 moneyReward = GetTrainerMoneyToGive(gTrainerBattleOpponent_A);
@@ -5337,6 +5874,7 @@ void Cmd_getmoneyreward(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_updatebattlermoves(void)
 {
@@ -5365,6 +5903,7 @@ void Cmd_updatebattlermoves(void)
     }
 }
 
+
 void Cmd_swapattackerwithtarget(void)
 {
     gActiveBattler = gBattlerAttacker;
@@ -5379,6 +5918,7 @@ void Cmd_swapattackerwithtarget(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_incrementgamestat(void)
 {
     if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
@@ -5386,6 +5926,7 @@ void Cmd_incrementgamestat(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_drawpartystatussummary(void)
 {
@@ -5424,6 +5965,7 @@ void Cmd_drawpartystatussummary(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_hidepartystatussummary(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -5432,6 +5974,7 @@ void Cmd_hidepartystatussummary(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_jumptocalledmove(void)
 {
@@ -5442,6 +5985,7 @@ void Cmd_jumptocalledmove(void)
 
     gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
 }
+
 
 void Cmd_statusanimation(void)
 {
@@ -5458,6 +6002,7 @@ void Cmd_statusanimation(void)
         gBattlescriptCurrInstr += 2;
     }
 }
+
 
 void Cmd_status2animation(void)
 {
@@ -5478,6 +6023,7 @@ void Cmd_status2animation(void)
     }
 }
 
+
 void Cmd_chosenstatusanimation(void)
 {
     u32 wantedStatus;
@@ -5496,6 +6042,7 @@ void Cmd_chosenstatusanimation(void)
         gBattlescriptCurrInstr += 7;
     }
 }
+
 
 void Cmd_yesnobox(void)
 {
@@ -5540,6 +6087,7 @@ void Cmd_yesnobox(void)
     }
 }
 
+
 void Cmd_cancelallactions(void)
 {
     s32 i;
@@ -5550,7 +6098,7 @@ void Cmd_cancelallactions(void)
     gBattlescriptCurrInstr++;
 }
 
-// The same as adjustnormaldamage, except there's no random damage multiplier.
+
 void Cmd_adjustsetdamage(void)
 {
     u8 holdEffect, param;
@@ -5591,6 +6139,7 @@ void Cmd_adjustsetdamage(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_removeitem(void)
 {
     u16 *usedHeldItem;
@@ -5607,6 +6156,7 @@ void Cmd_removeitem(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_atknameinbuff1(void)
 {
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gBattlerAttacker, gBattlerPartyIndexes[gBattlerAttacker])
@@ -5614,8 +6164,7 @@ void Cmd_atknameinbuff1(void)
     gBattlescriptCurrInstr++;
 }
 
-#define LEVEL_UP_BANNER_START 416
-#define LEVEL_UP_BANNER_END   512
+
 void Cmd_drawlvlupbox(void)
 {
     if (gBattleScripting.drawlvlupboxState == 0)
@@ -5717,6 +6266,7 @@ void Cmd_drawlvlupbox(void)
     }
 }
 
+
 static void DrawLevelUpWindow1(void)
 {
     u16 currStats[NUM_STATS];
@@ -5725,6 +6275,7 @@ static void DrawLevelUpWindow1(void)
     DrawLevelUpWindowPg1(B_WIN_LEVEL_UP_BOX, gBattleResources->beforeLvlUp->stats, currStats, TEXT_DYNAMIC_COLOR_5, TEXT_DYNAMIC_COLOR_4, TEXT_DYNAMIC_COLOR_6);
 }
 
+
 static void DrawLevelUpWindow2(void)
 {
     u16 currStats[NUM_STATS];
@@ -5732,6 +6283,8 @@ static void DrawLevelUpWindow2(void)
     GetMonLevelUpWindowStats(&gPlayerParty[gBattleStruct->expGetterMonId], currStats);
     DrawLevelUpWindowPg2(B_WIN_LEVEL_UP_BOX, currStats, TEXT_DYNAMIC_COLOR_5, TEXT_DYNAMIC_COLOR_4, TEXT_DYNAMIC_COLOR_6);
 }
+
+#define LEVEL_UP_BANNER_START 416
 
 static void InitLevelUpBanner(void)
 {
@@ -5745,6 +6298,8 @@ static void InitLevelUpBanner(void)
 
     PutMonIconOnLvlUpBanner();
 }
+
+#define LEVEL_UP_BANNER_END   512
 
 static bool8 SlideInLevelUpBanner(void)
 {
@@ -5763,6 +6318,9 @@ static bool8 SlideInLevelUpBanner(void)
 
     return (gBattle_BG2_X != LEVEL_UP_BANNER_END);
 }
+
+#undef LEVEL_UP_BANNER_START
+#undef LEVEL_UP_BANNER_END
 
 static void DrawLevelUpBannerText(void)
 {
@@ -5822,6 +6380,8 @@ static void DrawLevelUpBannerText(void)
     CopyWindowToVram(B_WIN_LEVEL_UP_BANNER, COPYWIN_GFX);
 }
 
+#define LEVEL_UP_BANNER_START 416
+
 static bool8 SlideOutLevelUpBanner(void)
 {
     if (gBattle_BG2_X == LEVEL_UP_BANNER_START)
@@ -5835,6 +6395,8 @@ static bool8 SlideOutLevelUpBanner(void)
     return (gBattle_BG2_X != LEVEL_UP_BANNER_START);
 }
 
+#undef LEVEL_UP_BANNER_START
+#define TAG_LVLUP_BANNER_MON_ICON 55130
 #define sDestroy data[0]
 #define sXOffset data[1]
 
@@ -5865,6 +6427,7 @@ static void PutMonIconOnLvlUpBanner(void)
     gSprites[spriteId].sXOffset = gBattle_BG2_X;
 }
 
+
 static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite)
 {
     sprite->x2 = sprite->sXOffset - gBattle_BG2_X;
@@ -5881,6 +6444,7 @@ static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite)
     }
 }
 
+#undef TAG_LVLUP_BANNER_MON_ICON
 #undef sDestroy
 #undef sXOffset
 
@@ -5894,17 +6458,20 @@ static bool32 IsMonGettingExpSentOut(void)
     return FALSE;
 }
 
+
 void Cmd_resetsentmonsvalue(void)
 {
     ResetSentPokesToOpponentValue();
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_setatktoplayer0(void)
 {
     gBattlerAttacker = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_makevisible(void)
 {
@@ -5915,6 +6482,7 @@ void Cmd_makevisible(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_recordlastability(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -5923,16 +6491,19 @@ void Cmd_recordlastability(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void BufferMoveToLearnIntoBattleTextBuff2(void)
 {
     PREPARE_MOVE_BUFFER(gBattleTextBuff2, gMoveToLearn);
 }
+
 
 void Cmd_buffermovetolearn(void)
 {
     BufferMoveToLearnIntoBattleTextBuff2();
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_jumpifplayerran(void)
 {
@@ -5941,6 +6512,7 @@ void Cmd_jumpifplayerran(void)
     else
         gBattlescriptCurrInstr += 5;
 }
+
 
 void Cmd_hpthresholds(void)
 {
@@ -5969,6 +6541,7 @@ void Cmd_hpthresholds(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_hpthresholds2(void)
 {
     u8 opposingBattler;
@@ -5995,12 +6568,14 @@ void Cmd_hpthresholds2(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_useitemonopponent(void)
 {
     gBattlerInMenuId = gBattlerAttacker;
     sub_0806B7EC(&gEnemyParty[gBattlerPartyIndexes[gBattlerAttacker]], gLastUsedItem, gBattlerPartyIndexes[gBattlerAttacker], 0, TRUE);
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_various(void)
 {
@@ -6183,6 +6758,7 @@ void Cmd_various(void)
     gBattlescriptCurrInstr += 3;
 }
 
+
 void Cmd_setprotectlike(void)
 {
     bool8 notLastTurn = TRUE;
@@ -6217,6 +6793,7 @@ void Cmd_setprotectlike(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_tryexplosion(void)
 {
@@ -6253,6 +6830,7 @@ void Cmd_tryexplosion(void)
     }
 }
 
+
 void Cmd_setatkhptozero(void)
 {
     if (gBattleControllerExecFlags)
@@ -6265,6 +6843,7 @@ void Cmd_setatkhptozero(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_jumpifnexttargetvalid(void)
 {
@@ -6291,6 +6870,7 @@ void Cmd_jumpifnexttargetvalid(void)
     }
 }
 
+
 void Cmd_tryhealhalfhealth(void)
 {
     const u8 *failPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -6309,6 +6889,184 @@ void Cmd_tryhealhalfhealth(void)
         gBattlescriptCurrInstr += 6;
 }
 
+
+__attribute__((naked)) void atk7C_trymirrormove(void)
+{
+    __asm__(".syntax unified\n\t"
+        "	push {r4, r5, r6, r7, lr}\n\t"
+        "	mov r7, sl\n\t"
+        "	mov r6, sb\n\t"
+        "	mov r5, r8\n\t"
+        "	push {r5, r6, r7}\n\t"
+        "	sub sp, #8\n\t"
+        "	ldr r2, _0804FE10\n\t"
+        "	ldr r0, _0804FE14\n\t"
+        "	mov sl, r0\n\t"
+        "	movs r1, #0\n\t"
+        "	add r0, sp, #4\n\t"
+        "_0804FD86:\n\t"
+        "	strh r1, [r0]\n\t"
+        "	subs r0, #2\n\t"
+        "	cmp r0, sp\n\t"
+        "	bge _0804FD86\n\t"
+        "	movs r1, #0\n\t"
+        "	mov r8, r1\n\t"
+        "	movs r5, #0\n\t"
+        "	ldrb r1, [r2]\n\t"
+        "	cmp r5, r1\n\t"
+        "	bge _0804FDDC\n\t"
+        "	ldr r0, _0804FE18\n\t"
+        "	ldrb r6, [r0]\n\t"
+        "	ldr r2, _0804FE1C\n\t"
+        "	mov sb, r2\n\t"
+        "	lsls r4, r6, #3\n\t"
+        "	mov r2, sp\n\t"
+        "	ldr r0, _0804FE14\n\t"
+        "	mov ip, r0\n\t"
+        "	adds r7, r1, #0\n\t"
+        "_0804FDAC:\n\t"
+        "	cmp r5, r6\n\t"
+        "	beq _0804FDD4\n\t"
+        "	mov r1, ip\n\t"
+        "	ldr r0, [r1]\n\t"
+        "	adds r0, r4, r0\n\t"
+        "	adds r1, r0, #0\n\t"
+        "	adds r1, #0xe0\n\t"
+        "	ldrb r3, [r1]\n\t"
+        "	adds r0, #0xe1\n\t"
+        "	ldrb r0, [r0]\n\t"
+        "	lsls r0, r0, #8\n\t"
+        "	orrs r3, r0\n\t"
+        "	cmp r3, #0\n\t"
+        "	beq _0804FDD4\n\t"
+        "	cmp r3, sb\n\t"
+        "	beq _0804FDD4\n\t"
+        "	strh r3, [r2]\n\t"
+        "	adds r2, #2\n\t"
+        "	movs r0, #1\n\t"
+        "	add r8, r0\n\t"
+        "_0804FDD4:\n\t"
+        "	adds r4, #2\n\t"
+        "	adds r5, #1\n\t"
+        "	cmp r5, r7\n\t"
+        "	blt _0804FDAC\n\t"
+        "_0804FDDC:\n\t"
+        "	ldr r1, _0804FE18\n\t"
+        "	ldrb r0, [r1]\n\t"
+        "	mov r2, sl\n\t"
+        "	ldr r1, [r2]\n\t"
+        "	lsls r0, r0, #1\n\t"
+        "	adds r0, r0, r1\n\t"
+        "	adds r1, r0, #0\n\t"
+        "	adds r1, #0x98\n\t"
+        "	ldrb r3, [r1]\n\t"
+        "	adds r0, #0x99\n\t"
+        "	ldrb r0, [r0]\n\t"
+        "	lsls r0, r0, #8\n\t"
+        "	orrs r3, r0\n\t"
+        "	cmp r3, #0\n\t"
+        "	beq _0804FE2C\n\t"
+        "	ldr r0, _0804FE1C\n\t"
+        "	cmp r3, r0\n\t"
+        "	beq _0804FE2C\n\t"
+        "	ldr r2, _0804FE20\n\t"
+        "	ldr r0, [r2]\n\t"
+        "	ldr r1, _0804FE24\n\t"
+        "	ands r0, r1\n\t"
+        "	str r0, [r2]\n\t"
+        "	ldr r4, _0804FE28\n\t"
+        "	strh r3, [r4]\n\t"
+        "	b _0804FE56\n\t"
+        "	.align 2, 0\n\t"
+        "_0804FE10: .4byte gBattlersCount\n\t"
+        "_0804FE14: .4byte gBattleStruct\n\t"
+        "_0804FE18: .4byte gBattlerAttacker\n\t"
+        "_0804FE1C: .4byte 0x0000FFFF\n\t"
+        "_0804FE20: .4byte gHitMarker\n\t"
+        "_0804FE24: .4byte 0xFFFFFBFF\n\t"
+        "_0804FE28: .4byte gCurrentMove\n\t"
+        "_0804FE2C:\n\t"
+        "	mov r0, r8\n\t"
+        "	cmp r0, #0\n\t"
+        "	beq _0804FE9C\n\t"
+        "	ldr r2, _0804FE80\n\t"
+        "	ldr r0, [r2]\n\t"
+        "	ldr r1, _0804FE84\n\t"
+        "	ands r0, r1\n\t"
+        "	str r0, [r2]\n\t"
+        "	bl Random\n\t"
+        "	lsls r0, r0, #0x10\n\t"
+        "	lsrs r0, r0, #0x10\n\t"
+        "	mov r1, r8\n\t"
+        "	bl __modsi3\n\t"
+        "	adds r5, r0, #0\n\t"
+        "	ldr r4, _0804FE88\n\t"
+        "	lsls r0, r5, #1\n\t"
+        "	add r0, sp\n\t"
+        "	ldrh r0, [r0]\n\t"
+        "	strh r0, [r4]\n\t"
+        "_0804FE56:\n\t"
+        "	ldrh r0, [r4]\n\t"
+        "	movs r1, #0\n\t"
+        "	bl GetMoveTarget\n\t"
+        "	ldr r1, _0804FE8C\n\t"
+        "	strb r0, [r1]\n\t"
+        "	ldr r5, _0804FE90\n\t"
+        "	ldr r3, _0804FE94\n\t"
+        "	ldr r2, _0804FE98\n\t"
+        "	ldrh r1, [r4]\n\t"
+        "	lsls r0, r1, #1\n\t"
+        "	adds r0, r0, r1\n\t"
+        "	lsls r0, r0, #2\n\t"
+        "	adds r0, r0, r2\n\t"
+        "	ldrb r0, [r0]\n\t"
+        "	lsls r0, r0, #2\n\t"
+        "	adds r0, r0, r3\n\t"
+        "	ldr r0, [r0]\n\t"
+        "	str r0, [r5]\n\t"
+        "	b _0804FEBA\n\t"
+        "	.align 2, 0\n\t"
+        "_0804FE80: .4byte gHitMarker\n\t"
+        "_0804FE84: .4byte 0xFFFFFBFF\n\t"
+        "_0804FE88: .4byte gCurrentMove\n\t"
+        "_0804FE8C: .4byte gBattlerTarget\n\t"
+        "_0804FE90: .4byte gBattlescriptCurrInstr\n\t"
+        "_0804FE94: .4byte gBattleScriptsForMoveEffects\n\t"
+        "_0804FE98: .4byte gBattleMoves\n\t"
+        "_0804FE9C:\n\t"
+        "	ldr r2, _0804FECC\n\t"
+        "	ldr r0, _0804FED0\n\t"
+        "	ldrb r1, [r0]\n\t"
+        "	lsls r0, r1, #2\n\t"
+        "	adds r0, r0, r1\n\t"
+        "	lsls r0, r0, #2\n\t"
+        "	adds r0, r0, r2\n\t"
+        "	ldrb r1, [r0]\n\t"
+        "	movs r2, #0x20\n\t"
+        "	orrs r1, r2\n\t"
+        "	strb r1, [r0]\n\t"
+        "	ldr r1, _0804FED4\n\t"
+        "	ldr r0, [r1]\n\t"
+        "	adds r0, #1\n\t"
+        "	str r0, [r1]\n\t"
+        "_0804FEBA:\n\t"
+        "	add sp, #8\n\t"
+        "	pop {r3, r4, r5}\n\t"
+        "	mov r8, r3\n\t"
+        "	mov sb, r4\n\t"
+        "	mov sl, r5\n\t"
+        "	pop {r4, r5, r6, r7}\n\t"
+        "	pop {r0}\n\t"
+        "	bx r0\n\t"
+        "	.align 2, 0\n\t"
+        "_0804FECC: .4byte gSpecialStatuses\n\t"
+        "_0804FED0: .4byte gBattlerAttacker\n\t"
+        "_0804FED4: .4byte gBattlescriptCurrInstr\n\t"
+        ".syntax divided\n\t"
+    );
+}
+
+
 void Cmd_setrain(void)
 {
     if (gBattleWeather & B_WEATHER_RAIN)
@@ -6324,6 +7082,7 @@ void Cmd_setrain(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setreflect(void)
 {
@@ -6345,6 +7104,7 @@ void Cmd_setreflect(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setseeded(void)
 {
@@ -6368,6 +7128,7 @@ void Cmd_setseeded(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_manipulatedamage(void)
 {
     switch (gBattlescriptCurrInstr[1])
@@ -6389,6 +7150,7 @@ void Cmd_manipulatedamage(void)
 
     gBattlescriptCurrInstr += 2;
 }
+
 
 void Cmd_trysetrest(void)
 {
@@ -6414,6 +7176,7 @@ void Cmd_trysetrest(void)
     }
 }
 
+
 void Cmd_jumpifnotfirstturn(void)
 {
     const u8 *failJump = T1_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -6424,10 +7187,12 @@ void Cmd_jumpifnotfirstturn(void)
         gBattlescriptCurrInstr = failJump;
 }
 
+
 void Cmd_nop(void)
 {
     gBattlescriptCurrInstr++;
 }
+
 
 bool8 UproarWakeUpCheck(u8 battler)
 {
@@ -6456,6 +7221,7 @@ bool8 UproarWakeUpCheck(u8 battler)
         return TRUE;
 }
 
+
 void Cmd_jumpifcantmakeasleep(void)
 {
     const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
@@ -6478,6 +7244,7 @@ void Cmd_jumpifcantmakeasleep(void)
     }
 }
 
+
 void Cmd_stockpile(void)
 {
     if (gDisableStructs[gBattlerAttacker].stockpileCounter == 3)
@@ -6495,6 +7262,7 @@ void Cmd_stockpile(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_stockpiletobasedamage(void)
 {
@@ -6521,6 +7289,7 @@ void Cmd_stockpiletobasedamage(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_stockpiletohpheal(void)
 {
@@ -6551,6 +7320,7 @@ void Cmd_stockpiletohpheal(void)
         gBattlerTarget = gBattlerAttacker;
     }
 }
+
 
 void Cmd_negativedamage(void)
 {
@@ -6727,12 +7497,16 @@ u8 ChangeStatBuffs(s8 statValue, u8 statId, u8 flags, const u8 *BS_ptr)
     return STAT_CHANGE_WORKED;
 }
 
+#undef STAT_CHANGE_DIDNT_WORK
+
 void Cmd_statbuffchange(void)
 {
     const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
     if (ChangeStatBuffs(gBattleScripting.statChanger & 0xF0, GET_STAT_BUFF_ID(gBattleScripting.statChanger), gBattlescriptCurrInstr[1], jumpPtr) == STAT_CHANGE_WORKED)
         gBattlescriptCurrInstr += 6;
 }
+
+#undef STAT_CHANGE_WORKED
 
 void Cmd_normalisebuffs(void)
 {
@@ -6747,6 +7521,7 @@ void Cmd_normalisebuffs(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_setbide(void)
 {
     gBattleMons[gBattlerAttacker].status2 |= STATUS2_MULTIPLETURNS;
@@ -6757,6 +7532,7 @@ void Cmd_setbide(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_confuseifrepeatingattackends(void)
 {
     if (!(gBattleMons[gBattlerAttacker].status2 & STATUS2_LOCK_CONFUSE))
@@ -6764,6 +7540,7 @@ void Cmd_confuseifrepeatingattackends(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setmultihitcounter(void)
 {
@@ -6783,12 +7560,14 @@ void Cmd_setmultihitcounter(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_initmultihitstring(void)
 {
     PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
 
     gBattlescriptCurrInstr++;
 }
+
 
 bool8 TryDoForceSwitchOut(void)
 {
@@ -6810,6 +7589,7 @@ bool8 TryDoForceSwitchOut(void)
     gBattlescriptCurrInstr = BattleScript_SuccessForceOut;
     return TRUE;
 }
+
 
 void Cmd_forcerandomswitch(void)
 {
@@ -7015,6 +7795,7 @@ void Cmd_forcerandomswitch(void)
     }
 }
 
+
 void Cmd_tryconversiontypechange(void)
 {
     u8 validMoves = 0;
@@ -7076,6 +7857,7 @@ void Cmd_tryconversiontypechange(void)
     }
 }
 
+
 void Cmd_givepaydaymoney(void)
 {
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)) && gPaydayMoney != 0)
@@ -7093,6 +7875,7 @@ void Cmd_givepaydaymoney(void)
         gBattlescriptCurrInstr++;
     }
 }
+
 
 void Cmd_setlightscreen(void)
 {
@@ -7115,6 +7898,7 @@ void Cmd_setlightscreen(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_tryKO(void)
 {
@@ -7202,6 +7986,7 @@ void Cmd_tryKO(void)
     }
 }
 
+
 void Cmd_damagetohalftargethp(void)
 {
     gBattleMoveDamage = gBattleMons[gBattlerTarget].hp / 2;
@@ -7210,6 +7995,7 @@ void Cmd_damagetohalftargethp(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setsandstorm(void)
 {
@@ -7226,6 +8012,7 @@ void Cmd_setsandstorm(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_weatherdamage(void)
 {
@@ -7279,6 +8066,7 @@ void Cmd_weatherdamage(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_tryinfatuating(void)
 {
     struct Pokemon *monAttacker, *monTarget;
@@ -7324,6 +8112,7 @@ void Cmd_tryinfatuating(void)
     }
 }
 
+
 void Cmd_updatestatusicon(void)
 {
     if (gBattleControllerExecFlags)
@@ -7357,6 +8146,7 @@ void Cmd_updatestatusicon(void)
     }
 }
 
+
 void Cmd_setmist(void)
 {
     if (gSideTimers[GET_BATTLER_SIDE(gBattlerAttacker)].mistTimer)
@@ -7374,6 +8164,7 @@ void Cmd_setmist(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_setfocusenergy(void)
 {
     if (gBattleMons[gBattlerAttacker].status2 & STATUS2_FOCUS_ENERGY)
@@ -7388,6 +8179,7 @@ void Cmd_setfocusenergy(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_transformdataexecution(void)
 {
@@ -7433,6 +8225,7 @@ void Cmd_transformdataexecution(void)
     }
 }
 
+
 void Cmd_setsubstitute(void)
 {
     u32 hp = gBattleMons[gBattlerAttacker].maxHP / 4;
@@ -7460,6 +8253,8 @@ void Cmd_setsubstitute(void)
     gBattlescriptCurrInstr++;
 }
 
+#define MIMIC_FORBIDDEN_END     0xFFFE
+
 static bool8 IsMoveUncopyableByMimic(u16 move)
 {
     s32 i;
@@ -7469,50 +8264,7 @@ static bool8 IsMoveUncopyableByMimic(u16 move)
     return (sMovesForbiddenToCopy[i] != MIMIC_FORBIDDEN_END);
 }
 
-static bool8 IsTwoTurnsMove(u16 move)
-{
-    if (gBattleMoves[move].effect == EFFECT_SKULL_BASH
-     || gBattleMoves[move].effect == EFFECT_RAZOR_WIND
-     || gBattleMoves[move].effect == EFFECT_SKY_ATTACK
-     || gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
-     || gBattleMoves[move].effect == EFFECT_SEMI_INVULNERABLE
-     || gBattleMoves[move].effect == EFFECT_BIDE)
-        return TRUE;
-    else
-        return FALSE;
-}
-
-static bool8 IsInvalidForSleepTalkOrAssist(u16 move)
-{
-    if (move == MOVE_NONE
-     || move == MOVE_SLEEP_TALK
-     || move == MOVE_ASSIST
-     || move == MOVE_MIRROR_MOVE
-     || move == MOVE_METRONOME)
-        return TRUE;
-    else
-        return FALSE;
-}
-
-u8 AttacksThisTurn(u8 battler, u16 move)
-{
-    // first argument is unused
-    if (gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
-        && (gBattleWeather & B_WEATHER_SUN))
-        return 2;
-
-    if (gBattleMoves[move].effect == EFFECT_SKULL_BASH
-     || gBattleMoves[move].effect == EFFECT_RAZOR_WIND
-     || gBattleMoves[move].effect == EFFECT_SKY_ATTACK
-     || gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
-     || gBattleMoves[move].effect == EFFECT_SEMI_INVULNERABLE
-     || gBattleMoves[move].effect == EFFECT_BIDE)
-    {
-        if ((gHitMarker & HITMARKER_CHARGING))
-            return 1;
-    }
-    return 2;
-}
+#undef MIMIC_FORBIDDEN_END
 
 void Cmd_mimicattackcopy(void)
 {
@@ -7555,6 +8307,8 @@ void Cmd_mimicattackcopy(void)
     }
 }
 
+#define METRONOME_FORBIDDEN_END 0xFFFF
+
 void Cmd_metronome(void)
 {
     while (TRUE)
@@ -7596,11 +8350,14 @@ void Cmd_metronome(void)
     }
 }
 
+#undef METRONOME_FORBIDDEN_END
+
 void Cmd_dmgtolevel(void)
 {
     gBattleMoveDamage = gBattleMons[gBattlerAttacker].level;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_psywavedamageeffect(void)
 {
@@ -7612,6 +8369,7 @@ void Cmd_psywavedamageeffect(void)
     gBattleMoveDamage = gBattleMons[gBattlerAttacker].level * (randDamage + 50) / 100;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_counterdamagecalculator(void)
 {
@@ -7638,6 +8396,7 @@ void Cmd_counterdamagecalculator(void)
     }
 }
 
+
 void Cmd_mirrorcoatdamagecalculator(void)
 {
     u8 sideAttacker = GetBattlerSide(gBattlerAttacker);
@@ -7660,6 +8419,7 @@ void Cmd_mirrorcoatdamagecalculator(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_disablelastusedattack(void)
 {
@@ -7685,6 +8445,7 @@ void Cmd_disablelastusedattack(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_trysetencore(void)
 {
@@ -7718,6 +8479,7 @@ void Cmd_trysetencore(void)
     }
 }
 
+
 void Cmd_painsplitdmgcalc(void)
 {
     if (!(gBattleMons[gBattlerTarget].status2 & STATUS2_SUBSTITUTE))
@@ -7741,6 +8503,7 @@ void Cmd_painsplitdmgcalc(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_settypetorandomresistance(void)
 {
@@ -7802,6 +8565,7 @@ void Cmd_settypetorandomresistance(void)
     }
 }
 
+
 void Cmd_setalwayshitflag(void)
 {
     gStatuses3[gBattlerTarget] &= ~STATUS3_ALWAYS_HITS;
@@ -7809,6 +8573,7 @@ void Cmd_setalwayshitflag(void)
     gDisableStructs[gBattlerTarget].battlerWithSureHit = gBattlerAttacker;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_copymovepermanently(void)
 {
@@ -7863,6 +8628,55 @@ void Cmd_copymovepermanently(void)
     }
 }
 
+
+static bool8 IsTwoTurnsMove(u16 move)
+{
+    if (gBattleMoves[move].effect == EFFECT_SKULL_BASH
+     || gBattleMoves[move].effect == EFFECT_RAZOR_WIND
+     || gBattleMoves[move].effect == EFFECT_SKY_ATTACK
+     || gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
+     || gBattleMoves[move].effect == EFFECT_SEMI_INVULNERABLE
+     || gBattleMoves[move].effect == EFFECT_BIDE)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+
+static bool8 IsInvalidForSleepTalkOrAssist(u16 move)
+{
+    if (move == MOVE_NONE
+     || move == MOVE_SLEEP_TALK
+     || move == MOVE_ASSIST
+     || move == MOVE_MIRROR_MOVE
+     || move == MOVE_METRONOME)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+
+u8 AttacksThisTurn(u8 battler, u16 move)
+{
+    // first argument is unused
+    if (gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
+        && (gBattleWeather & B_WEATHER_SUN))
+        return 2;
+
+    if (gBattleMoves[move].effect == EFFECT_SKULL_BASH
+     || gBattleMoves[move].effect == EFFECT_RAZOR_WIND
+     || gBattleMoves[move].effect == EFFECT_SKY_ATTACK
+     || gBattleMoves[move].effect == EFFECT_SOLAR_BEAM
+     || gBattleMoves[move].effect == EFFECT_SEMI_INVULNERABLE
+     || gBattleMoves[move].effect == EFFECT_BIDE)
+    {
+        if ((gHitMarker & HITMARKER_CHARGING))
+            return 1;
+    }
+    return 2;
+}
+
+
 void Cmd_trychoosesleeptalkmove(void)
 {
     s32 i;
@@ -7901,11 +8715,13 @@ void Cmd_trychoosesleeptalkmove(void)
     }
 }
 
+
 void Cmd_setdestinybond(void)
 {
     gBattleMons[gBattlerAttacker].status2 |= STATUS2_DESTINY_BOND;
     gBattlescriptCurrInstr++;
 }
+
 
 void TrySetDestinyBondToHappen(void)
 {
@@ -7919,11 +8735,13 @@ void TrySetDestinyBondToHappen(void)
     }
 }
 
+
 void Cmd_trysetdestinybondtohappen(void)
 {
     TrySetDestinyBondToHappen();
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_remaininghptopower(void)
 {
@@ -7939,6 +8757,7 @@ void Cmd_remaininghptopower(void)
     gDynamicBasePower = sFlailHpScaleToPowerTable[i + 1];
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_tryspiteppreduce(void)
 {
@@ -7991,6 +8810,7 @@ void Cmd_tryspiteppreduce(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_healpartystatus(void)
 {
@@ -8090,6 +8910,7 @@ void Cmd_healpartystatus(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_cursetarget(void)
 {
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_CURSED)
@@ -8106,6 +8927,7 @@ void Cmd_cursetarget(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_trysetspikes(void)
 {
@@ -8124,11 +8946,13 @@ void Cmd_trysetspikes(void)
     }
 }
 
+
 void Cmd_setforesight(void)
 {
     gBattleMons[gBattlerTarget].status2 |= STATUS2_FORESIGHT;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_trysetperishsong(void)
 {
@@ -8157,6 +8981,7 @@ void Cmd_trysetperishsong(void)
     else
         gBattlescriptCurrInstr += 5;
 }
+
 
 void Cmd_rolloutdamagecalculation(void)
 {
@@ -8193,6 +9018,7 @@ void Cmd_rolloutdamagecalculation(void)
     }
 }
 
+
 void Cmd_jumpifconfusedandstatmaxed(void)
 {
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_CONFUSION
@@ -8201,6 +9027,7 @@ void Cmd_jumpifconfusedandstatmaxed(void)
     else
         gBattlescriptCurrInstr += 6;
 }
+
 
 void Cmd_furycuttercalc(void)
 {
@@ -8225,6 +9052,7 @@ void Cmd_furycuttercalc(void)
     }
 }
 
+
 void Cmd_friendshiptodamagecalculation(void)
 {
     if (gBattleMoves[gCurrentMove].effect == EFFECT_RETURN)
@@ -8234,6 +9062,7 @@ void Cmd_friendshiptodamagecalculation(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_presentdamagecalculation(void)
 {
@@ -8274,6 +9103,7 @@ void Cmd_presentdamagecalculation(void)
     }
 }
 
+
 void Cmd_setsafeguard(void)
 {
     if (gSideStatuses[GET_BATTLER_SIDE(gBattlerAttacker)] & SIDE_STATUS_SAFEGUARD)
@@ -8291,6 +9121,7 @@ void Cmd_setsafeguard(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_magnitudedamagecalculation(void)
 {
@@ -8345,6 +9176,7 @@ void Cmd_magnitudedamagecalculation(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_jumpifnopursuitswitchdmg(void)
 {
     if (gMultiHitCounter == 1)
@@ -8389,6 +9221,7 @@ void Cmd_jumpifnopursuitswitchdmg(void)
     }
 }
 
+
 void Cmd_setsunny(void)
 {
     if (gBattleWeather & B_WEATHER_SUN)
@@ -8405,6 +9238,7 @@ void Cmd_setsunny(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_maxattackhalvehp(void)
 {
@@ -8429,6 +9263,7 @@ void Cmd_maxattackhalvehp(void)
     }
 }
 
+
 void Cmd_copyfoestats(void)
 {
     s32 i;
@@ -8440,6 +9275,7 @@ void Cmd_copyfoestats(void)
 
     gBattlescriptCurrInstr += 5; // Has an unused jump ptr(possibly for a failed attempt) parameter.
 }
+
 
 void Cmd_rapidspinfree(void)
 {
@@ -8478,11 +9314,13 @@ void Cmd_rapidspinfree(void)
     }
 }
 
+
 void Cmd_setdefensecurlbit(void)
 {
     gBattleMons[gBattlerAttacker].status2 |= STATUS2_DEFENSE_CURL;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_recoverbasedonsunlight(void)
 {
@@ -8508,6 +9346,7 @@ void Cmd_recoverbasedonsunlight(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_hiddenpowercalc(void)
 {
@@ -8537,6 +9376,7 @@ void Cmd_hiddenpowercalc(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_selectfirstvalidtarget(void)
 {
     for (gBattlerTarget = 0; gBattlerTarget < gBattlersCount; gBattlerTarget++)
@@ -8548,6 +9388,7 @@ void Cmd_selectfirstvalidtarget(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_trysetfutureattack(void)
 {
@@ -8576,6 +9417,7 @@ void Cmd_trysetfutureattack(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_trydobeatup(void)
 {
@@ -8629,6 +9471,7 @@ void Cmd_trydobeatup(void)
     }
 }
 
+
 void Cmd_setsemiinvulnerablebit(void)
 {
     switch (gCurrentMove)
@@ -8647,6 +9490,7 @@ void Cmd_setsemiinvulnerablebit(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_clearsemiinvulnerablebit(void)
 {
@@ -8667,6 +9511,7 @@ void Cmd_clearsemiinvulnerablebit(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_setminimize(void)
 {
     if (gHitMarker & HITMARKER_OBEYS)
@@ -8674,6 +9519,7 @@ void Cmd_setminimize(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_sethail(void)
 {
@@ -8691,6 +9537,7 @@ void Cmd_sethail(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_jumpifattackandspecialattackcannotfall(void)
 {
@@ -8710,12 +9557,14 @@ void Cmd_jumpifattackandspecialattackcannotfall(void)
     }
 }
 
+
 void Cmd_setforcedtarget(void)
 {
     gSideTimers[GetBattlerSide(gBattlerAttacker)].followmeTimer = 1;
     gSideTimers[GetBattlerSide(gBattlerAttacker)].followmeTarget = gBattlerAttacker;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setcharge(void)
 {
@@ -8725,6 +9574,7 @@ void Cmd_setcharge(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_callenvironmentattack(void)
 {
     gHitMarker &= ~HITMARKER_ATTACKSTRING_PRINTED;
@@ -8733,6 +9583,7 @@ void Cmd_callenvironmentattack(void)
     BattleScriptPush(gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect]);
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_cureifburnedparalyzedorpoisoned(void)
 {
@@ -8750,6 +9601,7 @@ void Cmd_cureifburnedparalyzedorpoisoned(void)
     }
 }
 
+
 void Cmd_settorment(void)
 {
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_TORMENT)
@@ -8763,6 +9615,7 @@ void Cmd_settorment(void)
     }
 }
 
+
 void Cmd_jumpifnodamage(void)
 {
     if (gProtectStructs[gBattlerAttacker].physicalDmg || gProtectStructs[gBattlerAttacker].specialDmg)
@@ -8770,6 +9623,7 @@ void Cmd_jumpifnodamage(void)
     else
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 }
+
 
 void Cmd_settaunt(void)
 {
@@ -8784,6 +9638,7 @@ void Cmd_settaunt(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_trysethelpinghand(void)
 {
@@ -8802,6 +9657,7 @@ void Cmd_trysethelpinghand(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_tryswapitems(void)
 {
@@ -8890,6 +9746,7 @@ void Cmd_tryswapitems(void)
     }
 }
 
+
 void Cmd_trycopyability(void)
 {
     if (gBattleMons[gBattlerTarget].ability != ABILITY_NONE
@@ -8904,6 +9761,7 @@ void Cmd_trycopyability(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_trywish(void)
 {
@@ -8938,6 +9796,7 @@ void Cmd_trywish(void)
     }
 }
 
+
 void Cmd_trysetroots(void)
 {
     if (gStatuses3[gBattlerAttacker] & STATUS3_ROOTED)
@@ -8951,6 +9810,7 @@ void Cmd_trysetroots(void)
     }
 }
 
+
 void Cmd_doubledamagedealtifdamaged(void)
 {
     if ((gProtectStructs[gBattlerAttacker].physicalDmg != 0
@@ -8963,6 +9823,7 @@ void Cmd_doubledamagedealtifdamaged(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_setyawn(void)
 {
@@ -8978,6 +9839,7 @@ void Cmd_setyawn(void)
     }
 }
 
+
 void Cmd_setdamagetohealthdifference(void)
 {
     if (gBattleMons[gBattlerTarget].hp <= gBattleMons[gBattlerAttacker].hp)
@@ -8991,6 +9853,7 @@ void Cmd_setdamagetohealthdifference(void)
     }
 }
 
+
 void Cmd_scaledamagebyhealthratio(void)
 {
     if (gDynamicBasePower == 0)
@@ -9002,6 +9865,7 @@ void Cmd_scaledamagebyhealthratio(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_tryswapabilities(void)
 {
@@ -9022,6 +9886,7 @@ void Cmd_tryswapabilities(void)
             gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_tryimprison(void)
 {
@@ -9065,6 +9930,7 @@ void Cmd_tryimprison(void)
     }
 }
 
+
 void Cmd_trysetgrudge(void)
 {
     if (gStatuses3[gBattlerAttacker] & STATUS3_GRUDGE)
@@ -9077,6 +9943,7 @@ void Cmd_trysetgrudge(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_weightdamagecalculation(void)
 {
@@ -9094,6 +9961,8 @@ void Cmd_weightdamagecalculation(void)
 
     gBattlescriptCurrInstr++;
 }
+
+#define ASSIST_FORBIDDEN_END    0xFFFF
 
 void Cmd_assistattackselect(void)
 {
@@ -9148,6 +10017,8 @@ void Cmd_assistattackselect(void)
     }
 }
 
+#undef ASSIST_FORBIDDEN_END
+
 void Cmd_trysetmagiccoat(void)
 {
     gBattlerTarget = gBattlerAttacker;
@@ -9163,6 +10034,7 @@ void Cmd_trysetmagiccoat(void)
     }
 }
 
+
 void Cmd_trysetsnatch(void)
 {
     gSpecialStatuses[gBattlerAttacker].ppNotAffectedByPressure = 1;
@@ -9176,6 +10048,7 @@ void Cmd_trysetsnatch(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_trygetintimidatetarget(void)
 {
@@ -9200,6 +10073,7 @@ void Cmd_trygetintimidatetarget(void)
         gBattlescriptCurrInstr += 5;
 }
 
+
 void Cmd_switchoutabilities(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -9219,6 +10093,7 @@ void Cmd_switchoutabilities(void)
     gBattlescriptCurrInstr += 2;
 }
 
+
 void Cmd_jumpifhasnohp(void)
 {
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
@@ -9228,6 +10103,7 @@ void Cmd_jumpifhasnohp(void)
     else
         gBattlescriptCurrInstr += 6;
 }
+
 
 void Cmd_getsecretpowereffect(void)
 {
@@ -9263,6 +10139,7 @@ void Cmd_getsecretpowereffect(void)
     }
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_pickup(void)
 {
@@ -9341,6 +10218,7 @@ void Cmd_pickup(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_docastformchangeanimation(void)
 {
     gActiveBattler = gBattleScripting.battler;
@@ -9354,6 +10232,7 @@ void Cmd_docastformchangeanimation(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_trycastformdatachange(void)
 {
     u8 form;
@@ -9366,6 +10245,7 @@ void Cmd_trycastformdatachange(void)
         *(&gBattleStruct->formToChangeInto) = form - 1;
     }
 }
+
 
 void Cmd_settypebasedhalvers(void)
 {
@@ -9396,6 +10276,7 @@ void Cmd_settypebasedhalvers(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 }
 
+
 void Cmd_setweatherballtype(void)
 {
     if (WEATHER_HAS_EFFECT)
@@ -9416,6 +10297,7 @@ void Cmd_setweatherballtype(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_tryrecycleitem(void)
 {
@@ -9440,6 +10322,7 @@ void Cmd_tryrecycleitem(void)
     }
 }
 
+
 void Cmd_settypetoenvironment(void)
 {
     if (!IS_BATTLER_OF_TYPE(gBattlerAttacker, sEnvironmentToType[gBattleEnvironment]))
@@ -9454,6 +10337,7 @@ void Cmd_settypetoenvironment(void)
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
 }
+
 
 void Cmd_pursuitdoubles(void)
 {
@@ -9477,6 +10361,7 @@ void Cmd_pursuitdoubles(void)
     }
 }
 
+
 void Cmd_snatchsetbattlers(void)
 {
     gEffectBattler = gBattlerAttacker;
@@ -9489,6 +10374,7 @@ void Cmd_snatchsetbattlers(void)
     gBattleScripting.battler = gEffectBattler;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_removelightscreenreflect(void)
 {
@@ -9511,6 +10397,7 @@ void Cmd_removelightscreenreflect(void)
 
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_handleballthrow(void)
 {
@@ -9662,6 +10549,7 @@ void Cmd_handleballthrow(void)
     }
 }
 
+
 void Cmd_givecaughtmon(void)
 {
     if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]]) != MON_GIVEN_TO_PARTY)
@@ -9692,6 +10580,7 @@ void Cmd_givecaughtmon(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_trysetcaughtmondexflags(void)
 {
     u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
@@ -9707,6 +10596,7 @@ void Cmd_trysetcaughtmondexflags(void)
         gBattlescriptCurrInstr += 5;
     }
 }
+
 
 void Cmd_displaydexinfo(void)
 {
@@ -9758,6 +10648,78 @@ void Cmd_displaydexinfo(void)
         break;
     }
 }
+
+
+void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags)
+{
+    s32 destY, destX;
+    u16 var = 0;
+
+    for (destY = yStart; destY <= yEnd; destY++)
+    {
+        for (destX = xStart; destX <= xEnd; destX++)
+        {
+            if (destY == yStart)
+            {
+                if (destX == xStart)
+                    var = 0x1022;
+                else if (destX == xEnd)
+                    var = 0x1024;
+                else
+                    var = 0x1023;
+            }
+            else if (destY == yEnd)
+            {
+                if (destX == xStart)
+                    var = 0x1028;
+                else if (destX == xEnd)
+                    var = 0x102A;
+                else
+                    var = 0x1029;
+            }
+            else
+            {
+                if (destX == xStart)
+                    var = 0x1025;
+                else if (destX == xEnd)
+                    var = 0x1027;
+                else
+                    var = 0x1026;
+            }
+
+            if (flags & WINDOW_CLEAR)
+                var = 0;
+
+            if (flags & WINDOW_BG1)
+                CopyToBgTilemapBufferRect_ChangePalette(1, &var, destX, destY, 1, 1, 0x11);
+            else
+                CopyToBgTilemapBufferRect_ChangePalette(0, &var, destX, destY, 1, 1, 0x11);
+        }
+    }
+}
+
+
+void BattleCreateYesNoCursorAt(u8 cursorPosition)
+{
+    u16 src[2];
+    src[0] = 1;
+    src[1] = 2;
+
+    CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x19, 9 + (2 * cursorPosition), 1, 2, 0x11);
+    CopyBgTilemapBufferToVram(0);
+}
+
+
+void BattleDestroyYesNoCursorAt(u8 cursorPosition)
+{
+    u16 src[2];
+    src[0] = 0x1016;
+    src[1] = 0x1016;
+
+    CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x19, 9 + (2 * cursorPosition), 1, 2, 0x11);
+    CopyBgTilemapBufferToVram(0);
+}
+
 
 void Cmd_trygivecaughtmonnick(void)
 {
@@ -9835,11 +10797,13 @@ void Cmd_trygivecaughtmonnick(void)
     }
 }
 
+
 void Cmd_subattackerhpbydmg(void)
 {
     gBattleMons[gBattlerAttacker].hp -= gBattleMoveDamage;
     gBattlescriptCurrInstr++;
 }
+
 
 void Cmd_removeattackerstatus1(void)
 {
@@ -9847,16 +10811,19 @@ void Cmd_removeattackerstatus1(void)
     gBattlescriptCurrInstr++;
 }
 
+
 void Cmd_finishaction(void)
 {
     gCurrentActionFuncId = B_ACTION_FINISHED;
 }
+
 
 void Cmd_finishturn(void)
 {
     gCurrentActionFuncId = B_ACTION_FINISHED;
     gCurrentTurnActionNumber = gBattlersCount;
 }
+
 
 void Cmd_trainerslideout(void)
 {
@@ -9866,501 +10833,3 @@ void Cmd_trainerslideout(void)
 
     gBattlescriptCurrInstr += 2;
 }
-
-void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags)
-{
-    s32 destY, destX;
-    u16 var = 0;
-
-    for (destY = yStart; destY <= yEnd; destY++)
-    {
-        for (destX = xStart; destX <= xEnd; destX++)
-        {
-            if (destY == yStart)
-            {
-                if (destX == xStart)
-                    var = 0x1022;
-                else if (destX == xEnd)
-                    var = 0x1024;
-                else
-                    var = 0x1023;
-            }
-            else if (destY == yEnd)
-            {
-                if (destX == xStart)
-                    var = 0x1028;
-                else if (destX == xEnd)
-                    var = 0x102A;
-                else
-                    var = 0x1029;
-            }
-            else
-            {
-                if (destX == xStart)
-                    var = 0x1025;
-                else if (destX == xEnd)
-                    var = 0x1027;
-                else
-                    var = 0x1026;
-            }
-
-            if (flags & WINDOW_CLEAR)
-                var = 0;
-
-            if (flags & WINDOW_BG1)
-                CopyToBgTilemapBufferRect_ChangePalette(1, &var, destX, destY, 1, 1, 0x11);
-            else
-                CopyToBgTilemapBufferRect_ChangePalette(0, &var, destX, destY, 1, 1, 0x11);
-        }
-    }
-}
-
-void BattleCreateYesNoCursorAt(u8 cursorPosition)
-{
-    u16 src[2];
-    src[0] = 1;
-    src[1] = 2;
-
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x19, 9 + (2 * cursorPosition), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
-}
-
-void BattleDestroyYesNoCursorAt(u8 cursorPosition)
-{
-    u16 src[2];
-    src[0] = 0x1016;
-    src[1] = 0x1016;
-
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x19, 9 + (2 * cursorPosition), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
-}
-
-__attribute__((naked)) void atk7C_trymirrormove(void)
-{
-    __asm__(".syntax unified\n\t"
-        "	push {r4, r5, r6, r7, lr}\n\t"
-        "	mov r7, sl\n\t"
-        "	mov r6, sb\n\t"
-        "	mov r5, r8\n\t"
-        "	push {r5, r6, r7}\n\t"
-        "	sub sp, #8\n\t"
-        "	ldr r2, _0804FE10\n\t"
-        "	ldr r0, _0804FE14\n\t"
-        "	mov sl, r0\n\t"
-        "	movs r1, #0\n\t"
-        "	add r0, sp, #4\n\t"
-        "_0804FD86:\n\t"
-        "	strh r1, [r0]\n\t"
-        "	subs r0, #2\n\t"
-        "	cmp r0, sp\n\t"
-        "	bge _0804FD86\n\t"
-        "	movs r1, #0\n\t"
-        "	mov r8, r1\n\t"
-        "	movs r5, #0\n\t"
-        "	ldrb r1, [r2]\n\t"
-        "	cmp r5, r1\n\t"
-        "	bge _0804FDDC\n\t"
-        "	ldr r0, _0804FE18\n\t"
-        "	ldrb r6, [r0]\n\t"
-        "	ldr r2, _0804FE1C\n\t"
-        "	mov sb, r2\n\t"
-        "	lsls r4, r6, #3\n\t"
-        "	mov r2, sp\n\t"
-        "	ldr r0, _0804FE14\n\t"
-        "	mov ip, r0\n\t"
-        "	adds r7, r1, #0\n\t"
-        "_0804FDAC:\n\t"
-        "	cmp r5, r6\n\t"
-        "	beq _0804FDD4\n\t"
-        "	mov r1, ip\n\t"
-        "	ldr r0, [r1]\n\t"
-        "	adds r0, r4, r0\n\t"
-        "	adds r1, r0, #0\n\t"
-        "	adds r1, #0xe0\n\t"
-        "	ldrb r3, [r1]\n\t"
-        "	adds r0, #0xe1\n\t"
-        "	ldrb r0, [r0]\n\t"
-        "	lsls r0, r0, #8\n\t"
-        "	orrs r3, r0\n\t"
-        "	cmp r3, #0\n\t"
-        "	beq _0804FDD4\n\t"
-        "	cmp r3, sb\n\t"
-        "	beq _0804FDD4\n\t"
-        "	strh r3, [r2]\n\t"
-        "	adds r2, #2\n\t"
-        "	movs r0, #1\n\t"
-        "	add r8, r0\n\t"
-        "_0804FDD4:\n\t"
-        "	adds r4, #2\n\t"
-        "	adds r5, #1\n\t"
-        "	cmp r5, r7\n\t"
-        "	blt _0804FDAC\n\t"
-        "_0804FDDC:\n\t"
-        "	ldr r1, _0804FE18\n\t"
-        "	ldrb r0, [r1]\n\t"
-        "	mov r2, sl\n\t"
-        "	ldr r1, [r2]\n\t"
-        "	lsls r0, r0, #1\n\t"
-        "	adds r0, r0, r1\n\t"
-        "	adds r1, r0, #0\n\t"
-        "	adds r1, #0x98\n\t"
-        "	ldrb r3, [r1]\n\t"
-        "	adds r0, #0x99\n\t"
-        "	ldrb r0, [r0]\n\t"
-        "	lsls r0, r0, #8\n\t"
-        "	orrs r3, r0\n\t"
-        "	cmp r3, #0\n\t"
-        "	beq _0804FE2C\n\t"
-        "	ldr r0, _0804FE1C\n\t"
-        "	cmp r3, r0\n\t"
-        "	beq _0804FE2C\n\t"
-        "	ldr r2, _0804FE20\n\t"
-        "	ldr r0, [r2]\n\t"
-        "	ldr r1, _0804FE24\n\t"
-        "	ands r0, r1\n\t"
-        "	str r0, [r2]\n\t"
-        "	ldr r4, _0804FE28\n\t"
-        "	strh r3, [r4]\n\t"
-        "	b _0804FE56\n\t"
-        "	.align 2, 0\n\t"
-        "_0804FE10: .4byte gBattlersCount\n\t"
-        "_0804FE14: .4byte gBattleStruct\n\t"
-        "_0804FE18: .4byte gBattlerAttacker\n\t"
-        "_0804FE1C: .4byte 0x0000FFFF\n\t"
-        "_0804FE20: .4byte gHitMarker\n\t"
-        "_0804FE24: .4byte 0xFFFFFBFF\n\t"
-        "_0804FE28: .4byte gCurrentMove\n\t"
-        "_0804FE2C:\n\t"
-        "	mov r0, r8\n\t"
-        "	cmp r0, #0\n\t"
-        "	beq _0804FE9C\n\t"
-        "	ldr r2, _0804FE80\n\t"
-        "	ldr r0, [r2]\n\t"
-        "	ldr r1, _0804FE84\n\t"
-        "	ands r0, r1\n\t"
-        "	str r0, [r2]\n\t"
-        "	bl Random\n\t"
-        "	lsls r0, r0, #0x10\n\t"
-        "	lsrs r0, r0, #0x10\n\t"
-        "	mov r1, r8\n\t"
-        "	bl __modsi3\n\t"
-        "	adds r5, r0, #0\n\t"
-        "	ldr r4, _0804FE88\n\t"
-        "	lsls r0, r5, #1\n\t"
-        "	add r0, sp\n\t"
-        "	ldrh r0, [r0]\n\t"
-        "	strh r0, [r4]\n\t"
-        "_0804FE56:\n\t"
-        "	ldrh r0, [r4]\n\t"
-        "	movs r1, #0\n\t"
-        "	bl GetMoveTarget\n\t"
-        "	ldr r1, _0804FE8C\n\t"
-        "	strb r0, [r1]\n\t"
-        "	ldr r5, _0804FE90\n\t"
-        "	ldr r3, _0804FE94\n\t"
-        "	ldr r2, _0804FE98\n\t"
-        "	ldrh r1, [r4]\n\t"
-        "	lsls r0, r1, #1\n\t"
-        "	adds r0, r0, r1\n\t"
-        "	lsls r0, r0, #2\n\t"
-        "	adds r0, r0, r2\n\t"
-        "	ldrb r0, [r0]\n\t"
-        "	lsls r0, r0, #2\n\t"
-        "	adds r0, r0, r3\n\t"
-        "	ldr r0, [r0]\n\t"
-        "	str r0, [r5]\n\t"
-        "	b _0804FEBA\n\t"
-        "	.align 2, 0\n\t"
-        "_0804FE80: .4byte gHitMarker\n\t"
-        "_0804FE84: .4byte 0xFFFFFBFF\n\t"
-        "_0804FE88: .4byte gCurrentMove\n\t"
-        "_0804FE8C: .4byte gBattlerTarget\n\t"
-        "_0804FE90: .4byte gBattlescriptCurrInstr\n\t"
-        "_0804FE94: .4byte gBattleScriptsForMoveEffects\n\t"
-        "_0804FE98: .4byte gBattleMoves\n\t"
-        "_0804FE9C:\n\t"
-        "	ldr r2, _0804FECC\n\t"
-        "	ldr r0, _0804FED0\n\t"
-        "	ldrb r1, [r0]\n\t"
-        "	lsls r0, r1, #2\n\t"
-        "	adds r0, r0, r1\n\t"
-        "	lsls r0, r0, #2\n\t"
-        "	adds r0, r0, r2\n\t"
-        "	ldrb r1, [r0]\n\t"
-        "	movs r2, #0x20\n\t"
-        "	orrs r1, r2\n\t"
-        "	strb r1, [r0]\n\t"
-        "	ldr r1, _0804FED4\n\t"
-        "	ldr r0, [r1]\n\t"
-        "	adds r0, #1\n\t"
-        "	str r0, [r1]\n\t"
-        "_0804FEBA:\n\t"
-        "	add sp, #8\n\t"
-        "	pop {r3, r4, r5}\n\t"
-        "	mov r8, r3\n\t"
-        "	mov sb, r4\n\t"
-        "	mov sl, r5\n\t"
-        "	pop {r4, r5, r6, r7}\n\t"
-        "	pop {r0}\n\t"
-        "	bx r0\n\t"
-        "	.align 2, 0\n\t"
-        "_0804FECC: .4byte gSpecialStatuses\n\t"
-        "_0804FED0: .4byte gBattlerAttacker\n\t"
-        "_0804FED4: .4byte gBattlescriptCurrInstr\n\t"
-        ".syntax divided\n\t"
-    );
-}
-
-void (*const gBattleScriptingCommandsTable[])(void)
-    __attribute__((section(".rodata.battle_script_commands_data.gBattleScriptingCommandsTable"))) =
-{
-    [B_SCR_OP_ATTACKCANCELER] = Cmd_attackcanceler,
-    [B_SCR_OP_ACCURACYCHECK] = Cmd_accuracycheck,
-    [B_SCR_OP_ATTACKSTRING] = Cmd_attackstring,
-    [B_SCR_OP_PPREDUCE] = Cmd_ppreduce,
-    [B_SCR_OP_CRITCALC] = Cmd_critcalc,
-    [B_SCR_OP_DAMAGECALC] = Cmd_damagecalc,
-    [B_SCR_OP_TYPECALC] = Cmd_typecalc,
-    [B_SCR_OP_ADJUSTNORMALDAMAGE] = Cmd_adjustnormaldamage,
-    [B_SCR_OP_ADJUSTNORMALDAMAGE2] = Cmd_adjustnormaldamage2,
-    [B_SCR_OP_ATTACKANIMATION] = Cmd_attackanimation,
-    [B_SCR_OP_WAITANIMATION] = Cmd_waitanimation,
-    [B_SCR_OP_HEALTHBARUPDATE] = Cmd_healthbarupdate,
-    [B_SCR_OP_DATAHPUPDATE] = Cmd_datahpupdate,
-    [B_SCR_OP_CRITMESSAGE] = Cmd_critmessage,
-    [B_SCR_OP_EFFECTIVENESSSOUND] = Cmd_effectivenesssound,
-    [B_SCR_OP_RESULTMESSAGE] = Cmd_resultmessage,
-    [B_SCR_OP_PRINTSTRING] = Cmd_printstring,
-    [B_SCR_OP_PRINTSELECTIONSTRING] = Cmd_printselectionstring,
-    [B_SCR_OP_WAITMESSAGE] = Cmd_waitmessage,
-    [B_SCR_OP_PRINTFROMTABLE] = Cmd_printfromtable,
-    [B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE] = Cmd_printselectionstringfromtable,
-    [B_SCR_OP_SETEFFECTWITHCHANCE] = Cmd_seteffectwithchance,
-    [B_SCR_OP_SETEFFECTPRIMARY] = Cmd_seteffectprimary,
-    [B_SCR_OP_SETEFFECTSECONDARY] = Cmd_seteffectsecondary,
-    [B_SCR_OP_CLEARSTATUSFROMEFFECT] = Cmd_clearstatusfromeffect,
-    [B_SCR_OP_TRYFAINTMON] = Cmd_tryfaintmon,
-    [B_SCR_OP_DOFAINTANIMATION] = Cmd_dofaintanimation,
-    [B_SCR_OP_CLEAREFFECTSONFAINT] = Cmd_cleareffectsonfaint,
-    [B_SCR_OP_JUMPIFSTATUS] = Cmd_jumpifstatus,
-    [B_SCR_OP_JUMPIFSTATUS2] = Cmd_jumpifstatus2,
-    [B_SCR_OP_JUMPIFABILITY] = Cmd_jumpifability,
-    [B_SCR_OP_JUMPIFSIDEAFFECTING] = Cmd_jumpifsideaffecting,
-    [B_SCR_OP_JUMPIFSTAT] = Cmd_jumpifstat,
-    [B_SCR_OP_JUMPIFSTATUS3CONDITION] = Cmd_jumpifstatus3condition,
-    [B_SCR_OP_JUMPIFTYPE] = Cmd_jumpiftype,
-    [B_SCR_OP_GETEXP] = Cmd_getexp,
-    [B_SCR_OP_CHECKTEAMSLOST] = Cmd_checkteamslost,
-    [B_SCR_OP_MOVEVALUESCLEANUP] = Cmd_movevaluescleanup,
-    [B_SCR_OP_SETMULTIHIT] = Cmd_setmultihit,
-    [B_SCR_OP_DECREMENTMULTIHIT] = Cmd_decrementmultihit,
-    [B_SCR_OP_GOTO] = Cmd_goto,
-    [B_SCR_OP_JUMPIFBYTE] = Cmd_jumpifbyte,
-    [B_SCR_OP_JUMPIFHALFWORD] = Cmd_jumpifhalfword,
-    [B_SCR_OP_JUMPIFWORD] = Cmd_jumpifword,
-    [B_SCR_OP_JUMPIFARRAYEQUAL] = Cmd_jumpifarrayequal,
-    [B_SCR_OP_JUMPIFARRAYNOTEQUAL] = Cmd_jumpifarraynotequal,
-    [B_SCR_OP_SETBYTE] = Cmd_setbyte,
-    [B_SCR_OP_ADDBYTE] = Cmd_addbyte,
-    [B_SCR_OP_SUBBYTE] = Cmd_subbyte,
-    [B_SCR_OP_COPYARRAY] = Cmd_copyarray,
-    [B_SCR_OP_COPYARRAYWITHINDEX] = Cmd_copyarraywithindex,
-    [B_SCR_OP_ORBYTE] = Cmd_orbyte,
-    [B_SCR_OP_ORHALFWORD] = Cmd_orhalfword,
-    [B_SCR_OP_ORWORD] = Cmd_orword,
-    [B_SCR_OP_BICBYTE] = Cmd_bicbyte,
-    [B_SCR_OP_BICHALFWORD] = Cmd_bichalfword,
-    [B_SCR_OP_BICWORD] = Cmd_bicword,
-    [B_SCR_OP_PAUSE] = Cmd_pause,
-    [B_SCR_OP_WAITSTATE] = Cmd_waitstate,
-    [B_SCR_OP_HEALTHBAR_UPDATE] = Cmd_healthbar_update,
-    [B_SCR_OP_RETURN] = Cmd_return,
-    [B_SCR_OP_END] = Cmd_end,
-    [B_SCR_OP_END2] = Cmd_end2,
-    [B_SCR_OP_END3] = Cmd_end3,
-    [B_SCR_OP_JUMPIFAFFECTEDBYPROTECT] = Cmd_jumpifaffectedbyprotect,
-    [B_SCR_OP_CALL] = Cmd_call,
-    [B_SCR_OP_JUMPIFTYPE2] = Cmd_jumpiftype2,
-    [B_SCR_OP_JUMPIFABILITYPRESENT] = Cmd_jumpifabilitypresent,
-    [B_SCR_OP_ENDSELECTIONSCRIPT] = Cmd_endselectionscript,
-    [B_SCR_OP_PLAYANIMATION] = Cmd_playanimation,
-    [B_SCR_OP_PLAYANIMATION_VAR] = Cmd_playanimation_var,
-    [B_SCR_OP_SETGRAPHICALSTATCHANGEVALUES] = Cmd_setgraphicalstatchangevalues,
-    [B_SCR_OP_PLAYSTATCHANGEANIMATION] = Cmd_playstatchangeanimation,
-    [B_SCR_OP_MOVEEND] = Cmd_moveend,
-    [B_SCR_OP_TYPECALC2] = Cmd_typecalc2,
-    [B_SCR_OP_RETURNATKTOBALL] = Cmd_returnatktoball,
-    [B_SCR_OP_GETSWITCHEDMONDATA] = Cmd_getswitchedmondata,
-    [B_SCR_OP_SWITCHINDATAUPDATE] = Cmd_switchindataupdate,
-    [B_SCR_OP_SWITCHINANIM] = Cmd_switchinanim,
-    [B_SCR_OP_JUMPIFCANTSWITCH] = Cmd_jumpifcantswitch,
-    [B_SCR_OP_OPENPARTYSCREEN] = Cmd_openpartyscreen,
-    [B_SCR_OP_SWITCHHANDLEORDER] = Cmd_switchhandleorder,
-    [B_SCR_OP_SWITCHINEFFECTS] = Cmd_switchineffects,
-    [B_SCR_OP_TRAINERSLIDEIN] = Cmd_trainerslidein,
-    [B_SCR_OP_PLAYSE] = Cmd_playse,
-    [B_SCR_OP_FANFARE] = Cmd_fanfare,
-    [B_SCR_OP_PLAYFAINTCRY] = Cmd_playfaintcry,
-    [B_SCR_OP_ENDLINKBATTLE] = Cmd_endlinkbattle,
-    [B_SCR_OP_RETURNTOBALL] = Cmd_returntoball,
-    [B_SCR_OP_HANDLELEARNNEWMOVE] = Cmd_handlelearnnewmove,
-    [B_SCR_OP_YESNOBOXLEARNMOVE] = Cmd_yesnoboxlearnmove,
-    [B_SCR_OP_YESNOBOXSTOPLEARNINGMOVE] = Cmd_yesnoboxstoplearningmove,
-    [B_SCR_OP_HITANIMATION] = Cmd_hitanimation,
-    [B_SCR_OP_GETMONEYREWARD] = Cmd_getmoneyreward,
-    [B_SCR_OP_UPDATEBATTLERMOVES] = Cmd_updatebattlermoves,
-    [B_SCR_OP_SWAPATTACKERWITHTARGET] = Cmd_swapattackerwithtarget,
-    [B_SCR_OP_INCREMENTGAMESTAT] = Cmd_incrementgamestat,
-    [B_SCR_OP_DRAWPARTYSTATUSSUMMARY] = Cmd_drawpartystatussummary,
-    [B_SCR_OP_HIDEPARTYSTATUSSUMMARY] = Cmd_hidepartystatussummary,
-    [B_SCR_OP_JUMPTOCALLEDMOVE] = Cmd_jumptocalledmove,
-    [B_SCR_OP_STATUSANIMATION] = Cmd_statusanimation,
-    [B_SCR_OP_STATUS2ANIMATION] = Cmd_status2animation,
-    [B_SCR_OP_CHOSENSTATUSANIMATION] = Cmd_chosenstatusanimation,
-    [B_SCR_OP_YESNOBOX] = Cmd_yesnobox,
-    [B_SCR_OP_CANCELALLACTIONS] = Cmd_cancelallactions,
-    [B_SCR_OP_ADJUSTSETDAMAGE] = Cmd_adjustsetdamage,
-    [B_SCR_OP_REMOVEITEM] = Cmd_removeitem,
-    [B_SCR_OP_ATKNAMEINBUFF1] = Cmd_atknameinbuff1,
-    [B_SCR_OP_DRAWLVLUPBOX] = Cmd_drawlvlupbox,
-    [B_SCR_OP_RESETSENTMONSVALUE] = Cmd_resetsentmonsvalue,
-    [B_SCR_OP_SETATKTOPLAYER0] = Cmd_setatktoplayer0,
-    [B_SCR_OP_MAKEVISIBLE] = Cmd_makevisible,
-    [B_SCR_OP_RECORDLASTABILITY] = Cmd_recordlastability,
-    [B_SCR_OP_BUFFERMOVETOLEARN] = Cmd_buffermovetolearn,
-    [B_SCR_OP_JUMPIFPLAYERRAN] = Cmd_jumpifplayerran,
-    [B_SCR_OP_HPTHRESHOLDS] = Cmd_hpthresholds,
-    [B_SCR_OP_HPTHRESHOLDS2] = Cmd_hpthresholds2,
-    [B_SCR_OP_USEITEMONOPPONENT] = Cmd_useitemonopponent,
-    [B_SCR_OP_VARIOUS] = Cmd_various,
-    [B_SCR_OP_SETPROTECTLIKE] = Cmd_setprotectlike,
-    [B_SCR_OP_TRYEXPLOSION] = Cmd_tryexplosion,
-    [B_SCR_OP_SETATKHPTOZERO] = Cmd_setatkhptozero,
-    [B_SCR_OP_JUMPIFNEXTTARGETVALID] = Cmd_jumpifnexttargetvalid,
-    [B_SCR_OP_TRYHEALHALFHEALTH] = Cmd_tryhealhalfhealth,
-    [B_SCR_OP_TRYMIRRORMOVE] = atk7C_trymirrormove, // JP symbol
-    [B_SCR_OP_SETRAIN] = Cmd_setrain,
-    [B_SCR_OP_SETREFLECT] = Cmd_setreflect,
-    [B_SCR_OP_SETSEEDED] = Cmd_setseeded,
-    [B_SCR_OP_MANIPULATEDAMAGE] = Cmd_manipulatedamage,
-    [B_SCR_OP_TRYSETREST] = Cmd_trysetrest,
-    [B_SCR_OP_JUMPIFNOTFIRSTTURN] = Cmd_jumpifnotfirstturn,
-    [B_SCR_OP_NOP] = Cmd_nop,
-    [B_SCR_OP_JUMPIFCANTMAKEASLEEP] = Cmd_jumpifcantmakeasleep,
-    [B_SCR_OP_STOCKPILE] = Cmd_stockpile,
-    [B_SCR_OP_STOCKPILETOBASEDAMAGE] = Cmd_stockpiletobasedamage,
-    [B_SCR_OP_STOCKPILETOHPHEAL] = Cmd_stockpiletohpheal,
-    [B_SCR_OP_NEGATIVEDAMAGE] = Cmd_negativedamage,
-    [B_SCR_OP_STATBUFFCHANGE] = Cmd_statbuffchange,
-    [B_SCR_OP_NORMALISEBUFFS] = Cmd_normalisebuffs,
-    [B_SCR_OP_SETBIDE] = Cmd_setbide,
-    [B_SCR_OP_CONFUSEIFREPEATINGATTACKENDS] = Cmd_confuseifrepeatingattackends,
-    [B_SCR_OP_SETMULTIHITCOUNTER] = Cmd_setmultihitcounter,
-    [B_SCR_OP_INITMULTIHITSTRING] = Cmd_initmultihitstring,
-    [B_SCR_OP_FORCERANDOMSWITCH] = Cmd_forcerandomswitch,
-    [B_SCR_OP_TRYCONVERSIONTYPECHANGE] = Cmd_tryconversiontypechange,
-    [B_SCR_OP_GIVEPAYDAYMONEY] = Cmd_givepaydaymoney,
-    [B_SCR_OP_SETLIGHTSCREEN] = Cmd_setlightscreen,
-    [B_SCR_OP_TRYKO] = Cmd_tryKO,
-    [B_SCR_OP_DAMAGETOHALFTARGETHP] = Cmd_damagetohalftargethp,
-    [B_SCR_OP_SETSANDSTORM] = Cmd_setsandstorm,
-    [B_SCR_OP_WEATHERDAMAGE] = Cmd_weatherdamage,
-    [B_SCR_OP_TRYINFATUATING] = Cmd_tryinfatuating,
-    [B_SCR_OP_UPDATESTATUSICON] = Cmd_updatestatusicon,
-    [B_SCR_OP_SETMIST] = Cmd_setmist,
-    [B_SCR_OP_SETFOCUSENERGY] = Cmd_setfocusenergy,
-    [B_SCR_OP_TRANSFORMDATAEXECUTION] = Cmd_transformdataexecution,
-    [B_SCR_OP_SETSUBSTITUTE] = Cmd_setsubstitute,
-    [B_SCR_OP_MIMICATTACKCOPY] = Cmd_mimicattackcopy,
-    [B_SCR_OP_METRONOME] = Cmd_metronome,
-    [B_SCR_OP_DMGTOLEVEL] = Cmd_dmgtolevel,
-    [B_SCR_OP_PSYWAVEDAMAGEEFFECT] = Cmd_psywavedamageeffect,
-    [B_SCR_OP_COUNTERDAMAGECALCULATOR] = Cmd_counterdamagecalculator,
-    [B_SCR_OP_MIRRORCOATDAMAGECALCULATOR] = Cmd_mirrorcoatdamagecalculator,
-    [B_SCR_OP_DISABLELASTUSEDATTACK] = Cmd_disablelastusedattack,
-    [B_SCR_OP_TRYSETENCORE] = Cmd_trysetencore,
-    [B_SCR_OP_PAINSPLITDMGCALC] = Cmd_painsplitdmgcalc,
-    [B_SCR_OP_SETTYPETORANDOMRESISTANCE] = Cmd_settypetorandomresistance,
-    [B_SCR_OP_SETALWAYSHITFLAG] = Cmd_setalwayshitflag,
-    [B_SCR_OP_COPYMOVEPERMANENTLY] = Cmd_copymovepermanently,
-    [B_SCR_OP_TRYCHOOSESLEEPTALKMOVE] = Cmd_trychoosesleeptalkmove,
-    [B_SCR_OP_SETDESTINYBOND] = Cmd_setdestinybond,
-    [B_SCR_OP_TRYSETDESTINYBONDTOHAPPEN] = Cmd_trysetdestinybondtohappen,
-    [B_SCR_OP_REMAININGHPTOPOWER] = Cmd_remaininghptopower,
-    [B_SCR_OP_TRYSPITEPPREDUCE] = Cmd_tryspiteppreduce,
-    [B_SCR_OP_HEALPARTYSTATUS] = Cmd_healpartystatus,
-    [B_SCR_OP_CURSETARGET] = Cmd_cursetarget,
-    [B_SCR_OP_TRYSETSPIKES] = Cmd_trysetspikes,
-    [B_SCR_OP_SETFORESIGHT] = Cmd_setforesight,
-    [B_SCR_OP_TRYSETPERISHSONG] = Cmd_trysetperishsong,
-    [B_SCR_OP_ROLLOUTDAMAGECALCULATION] = Cmd_rolloutdamagecalculation,
-    [B_SCR_OP_JUMPIFCONFUSEDANDSTATMAXED] = Cmd_jumpifconfusedandstatmaxed,
-    [B_SCR_OP_FURYCUTTERCALC] = Cmd_furycuttercalc,
-    [B_SCR_OP_FRIENDSHIPTODAMAGECALCULATION] = Cmd_friendshiptodamagecalculation,
-    [B_SCR_OP_PRESENTDAMAGECALCULATION] = Cmd_presentdamagecalculation,
-    [B_SCR_OP_SETSAFEGUARD] = Cmd_setsafeguard,
-    [B_SCR_OP_MAGNITUDEDAMAGECALCULATION] = Cmd_magnitudedamagecalculation,
-    [B_SCR_OP_JUMPIFNOPURSUITSWITCHDMG] = Cmd_jumpifnopursuitswitchdmg,
-    [B_SCR_OP_SETSUNNY] = Cmd_setsunny,
-    [B_SCR_OP_MAXATTACKHALVEHP] = Cmd_maxattackhalvehp,
-    [B_SCR_OP_COPYFOESTATS] = Cmd_copyfoestats,
-    [B_SCR_OP_RAPIDSPINFREE] = Cmd_rapidspinfree,
-    [B_SCR_OP_SETDEFENSECURLBIT] = Cmd_setdefensecurlbit,
-    [B_SCR_OP_RECOVERBASEDONSUNLIGHT] = Cmd_recoverbasedonsunlight,
-    [B_SCR_OP_HIDDENPOWERCALC] = Cmd_hiddenpowercalc,
-    [B_SCR_OP_SELECTFIRSTVALIDTARGET] = Cmd_selectfirstvalidtarget,
-    [B_SCR_OP_TRYSETFUTUREATTACK] = Cmd_trysetfutureattack,
-    [B_SCR_OP_TRYDOBEATUP] = Cmd_trydobeatup,
-    [B_SCR_OP_SETSEMIINVULNERABLEBIT] = Cmd_setsemiinvulnerablebit,
-    [B_SCR_OP_CLEARSEMIINVULNERABLEBIT] = Cmd_clearsemiinvulnerablebit,
-    [B_SCR_OP_SETMINIMIZE] = Cmd_setminimize,
-    [B_SCR_OP_SETHAIL] = Cmd_sethail,
-    [B_SCR_OP_TRYMEMENTO] = Cmd_jumpifattackandspecialattackcannotfall, // JP symbol
-    [B_SCR_OP_SETFORCEDTARGET] = Cmd_setforcedtarget,
-    [B_SCR_OP_SETCHARGE] = Cmd_setcharge,
-    [B_SCR_OP_CALLENVIRONMENTATTACK] = Cmd_callenvironmentattack,
-    [B_SCR_OP_CUREIFBURNEDPARALYZEDORPOISONED] = Cmd_cureifburnedparalyzedorpoisoned,
-    [B_SCR_OP_SETTORMENT] = Cmd_settorment,
-    [B_SCR_OP_JUMPIFNODAMAGE] = Cmd_jumpifnodamage,
-    [B_SCR_OP_SETTAUNT] = Cmd_settaunt,
-    [B_SCR_OP_TRYSETHELPINGHAND] = Cmd_trysethelpinghand,
-    [B_SCR_OP_TRYSWAPITEMS] = Cmd_tryswapitems,
-    [B_SCR_OP_TRYCOPYABILITY] = Cmd_trycopyability,
-    [B_SCR_OP_TRYWISH] = Cmd_trywish,
-    [B_SCR_OP_TRYSETROOTS] = Cmd_trysetroots,
-    [B_SCR_OP_DOUBLEDAMAGEDEALTIFDAMAGED] = Cmd_doubledamagedealtifdamaged,
-    [B_SCR_OP_SETYAWN] = Cmd_setyawn,
-    [B_SCR_OP_SETDAMAGETOHEALTHDIFFERENCE] = Cmd_setdamagetohealthdifference,
-    [B_SCR_OP_SCALEDAMAGEBYHEALTHRATIO] = Cmd_scaledamagebyhealthratio,
-    [B_SCR_OP_TRYSWAPABILITIES] = Cmd_tryswapabilities,
-    [B_SCR_OP_TRYIMPRISON] = Cmd_tryimprison,
-    [B_SCR_OP_TRYSETGRUDGE] = Cmd_trysetgrudge,
-    [B_SCR_OP_WEIGHTDAMAGECALCULATION] = Cmd_weightdamagecalculation,
-    [B_SCR_OP_ASSISTATTACKSELECT] = Cmd_assistattackselect,
-    [B_SCR_OP_TRYSETMAGICCOAT] = Cmd_trysetmagiccoat,
-    [B_SCR_OP_TRYSETSNATCH] = Cmd_trysetsnatch,
-    [B_SCR_OP_TRYGETINTIMIDATETARGET] = Cmd_trygetintimidatetarget,
-    [B_SCR_OP_SWITCHOUTABILITIES] = Cmd_switchoutabilities,
-    [B_SCR_OP_JUMPIFHASNOHP] = Cmd_jumpifhasnohp,
-    [B_SCR_OP_GETSECRETPOWEREFFECT] = Cmd_getsecretpowereffect,
-    [B_SCR_OP_PICKUP] = Cmd_pickup,
-    [B_SCR_OP_DOCASTFORMCHANGEANIMATION] = Cmd_docastformchangeanimation,
-    [B_SCR_OP_TRYCASTFORMDATACHANGE] = Cmd_trycastformdatachange,
-    [B_SCR_OP_SETTYPEBASEDHALVERS] = Cmd_settypebasedhalvers,
-    [B_SCR_OP_SETWEATHERBALLTYPE] = Cmd_setweatherballtype,
-    [B_SCR_OP_TRYRECYCLEITEM] = Cmd_tryrecycleitem,
-    [B_SCR_OP_SETTYPETOENVIRONMENT] = Cmd_settypetoenvironment,
-    [B_SCR_OP_PURSUITDOUBLES] = Cmd_pursuitdoubles,
-    [B_SCR_OP_SNATCHSETBATTLERS] = Cmd_snatchsetbattlers,
-    [B_SCR_OP_REMOVELIGHTSCREENREFLECT] = Cmd_removelightscreenreflect,
-    [B_SCR_OP_HANDLEBALLTHROW] = Cmd_handleballthrow,
-    [B_SCR_OP_GIVECAUGHTMON] = Cmd_givecaughtmon,
-    [B_SCR_OP_TRYSETCAUGHTMONDEXFLAGS] = Cmd_trysetcaughtmondexflags,
-    [B_SCR_OP_DISPLAYDEXINFO] = Cmd_displaydexinfo,
-    [B_SCR_OP_TRYGIVECAUGHTMONNICK] = Cmd_trygivecaughtmonnick,
-    [B_SCR_OP_SUBATTACKERHPBYDMG] = Cmd_subattackerhpbydmg,
-    [B_SCR_OP_REMOVEATTACKERSTATUS1] = Cmd_removeattackerstatus1,
-    [B_SCR_OP_FINISHACTION] = Cmd_finishaction,
-    [B_SCR_OP_FINISHTURN] = Cmd_finishturn,
-    [B_SCR_OP_TRAINERSLIDEOUT] = Cmd_trainerslideout,
-};
