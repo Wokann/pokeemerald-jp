@@ -14,8 +14,9 @@ src/dodrio_berry_picking.o(.bss);
 src/rtc.o(.bss);
 src/main_menu.o(.bss);
 src/digit_obj_util.o(.bss);
-gUnknown_3000DE0 = .;
-. += 0x8;
+src/egg_hatch.o(.bss);
+/* Unidentified JP BSS bytes 0x03000DE4-0x03000DE8; not assumed alignment. */
+. += 0x4;
 gUnknown_3000DE8 = .;
 . += 0x10;
 gUnknown_3000DF8 = .;

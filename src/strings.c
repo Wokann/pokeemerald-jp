@@ -12,7 +12,6 @@
 #define STRINGS_CONTEST_RESULTS __attribute__((section(".rodata.strings_contest_results"), aligned(1)))
 
 #define STRINGS_TRADE_MESSAGES __attribute__((section(".rodata.strings_trade_messages"), aligned(1)))
-#define STRINGS_DAYCARE_MENU __attribute__((section(".rodata.strings_daycare_menu"), aligned(1)))
 
 #define STRINGS_EREADER_TEXT __attribute__((section(".rodata.strings_ereader_text"), aligned(1)))
 #define STRINGS_MINIGAME_TEXT __attribute__((section(".rodata.strings_minigame_text"), aligned(1)))
@@ -52,7 +51,6 @@
 #define STRINGS_MENU_PRICE_TEXT __attribute__((section(".rodata.strings_menu_price_text"), aligned(1)))
 #define STRINGS_POKENAV_STORAGE __attribute__((section(".rodata.strings_pokenav_storage"), aligned(1)))
 #define STRINGS_CLEAR_SAVE __attribute__((section(".rodata.strings_clear_save")))
-#define STRINGS_DAYCARE __attribute__((section(".rodata.strings_daycare")))
 #define STRINGS_BAG_RETURN_TEXT __attribute__((section(".rodata.strings_bag_return_text"), aligned(1)))
 #define STRINGS_BAG_RETURN_TABLES __attribute__((section(".rodata.strings_bag_return_tables")))
 #define STRINGS_ITEM_MENU_TEXT __attribute__((section(".rodata.strings_item_menu_text"), aligned(1)))
@@ -112,8 +110,6 @@ STRINGS_EVOLUTION_COMMUNICATION const u8 gText_UnusedArrowPatterns[3][10] =
 
 #undef STRINGS_EVOLUTION_COMMUNICATION
 
-STRINGS_DAYCARE_MENU const u8 gText_NewLine2[] = _("\n");
-STRINGS_DAYCARE_MENU const u8 gText_Exit4[] = _("やめる");
 
 const u8 gText_ExpandedPlaceholder_Empty[] STRINGS_EXPANDED_PLACEHOLDER_TEXT = _("");
 const u8 gText_ExpandedPlaceholder_Kun[] STRINGS_EXPANDED_PLACEHOLDER_TEXT = _("くん");
@@ -1135,10 +1131,6 @@ STRINGS_BATTLE_FACTORY_SWAP_TEXT const u8 gText_Accept[] = _("うけとる");
 STRINGS_BATTLE_FACTORY_SWAP_TEXT const u8 gText_AcceptThisPkmn[] = _("このポケモンを　うけとりますか？");
 STRINGS_BATTLE_FACTORY_SWAP_TEXT const u8 gText_4Spaces[] = _("　　　　");
 
-STRINGS_DAYCARE const u8 gDaycareText_GetAlongVeryWell[] = _("2ひきの　なかは\nとっても　よい　ようじゃ");
-STRINGS_DAYCARE const u8 gDaycareText_GetAlong[] = _("2ひきの　なかは\nまずまずの　ようじゃ");
-STRINGS_DAYCARE const u8 gDaycareText_DontLikeOther[] = _("2ひきの　なかは\nそれほど　よくないがなぁ");
-STRINGS_DAYCARE const u8 gDaycareText_PlayOther[] = _("2ひきは　おたがいに\nちがう　ポケモンたちと\lあそんでおるがなあ");
 
 STRINGS_BAG_RETURN_TEXT const u8 gText_TheField[] = _("フィールド");
 STRINGS_BAG_RETURN_TEXT const u8 gText_TheBattle[] = _("せんとう");

@@ -2,6 +2,7 @@
 #include "strings.h"
 #include "battle.h"
 #include "egg_hatch.h"
+#include "egg_hatch_graphics.h"
 #include "bg.h"
 #include "data.h"
 #include "daycare.h"
@@ -64,12 +65,8 @@ struct EggHatchData
     u8 textColor[3];
 };
 
-extern struct EggHatchData *gUnknown_3000DE0;
+static struct EggHatchData *sEggHatchData;
 
-#define sEggHatchData gUnknown_3000DE0
-
-#define EGG_HATCH_STATIC_DATA __attribute__((section(".rodata.egg_hatch_static_data"), aligned(1)))
-#define EGG_HATCH_GRAPHICS_DATA __attribute__((section(".rodata.egg_hatch_graphics"), aligned(1)))
 
 static void SpriteCB_EggShard(struct Sprite *sprite);
 static void CreatedHatchedMon(struct Pokemon *egg, struct Pokemon *temp);
@@ -92,18 +89,13 @@ static void CreateRandomEggShardSprite(void);
 static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 acceleration, u8 spriteAnimIndex);
 static void EggHatchPrintMessage(u8 windowId, u8 *string, u8 x, u8 y, u8 speed);
 
-extern void GetBoxMonNick(struct Pokemon *mon, u8 *dest);
-extern void GetMonNick(struct BoxPokemon *mon, u8 *dest);
 extern void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 left, u8 top, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos);
 extern const u16 gTradeGba2_Pal[];
 extern const u8 gTradeGba_Gfx[];
 extern const u16 gTradePlatform_Tilemap[];
 
-static const u16 sEggPalette[] EGG_HATCH_GRAPHICS_DATA = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
-static const u8 sEggHatchTiles[] EGG_HATCH_GRAPHICS_DATA = INCGFX_U8("graphics/pokemon/egg/hatch.png", ".4bpp");
-static const u8 sEggShardTiles[] EGG_HATCH_GRAPHICS_DATA = INCGFX_U8("graphics/pokemon/egg/shard.png", ".4bpp");
 
-static const struct OamData sOamData_Egg EGG_HATCH_STATIC_DATA =
+static const struct OamData sOamData_Egg =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -120,31 +112,31 @@ static const struct OamData sOamData_Egg EGG_HATCH_STATIC_DATA =
     .affineParam = 0,
 };
 
-static const union AnimCmd sSpriteAnim_Egg_Normal[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_Egg_Normal[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_Egg_Cracked1[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_Egg_Cracked1[] =
 {
     ANIMCMD_FRAME(16, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_Egg_Cracked2[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_Egg_Cracked2[] =
 {
     ANIMCMD_FRAME(32, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_Egg_Cracked3[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_Egg_Cracked3[] =
 {
     ANIMCMD_FRAME(48, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sSpriteAnimTable_Egg[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd *const sSpriteAnimTable_Egg[] =
 {
     sSpriteAnim_Egg_Normal,
     sSpriteAnim_Egg_Cracked1,
@@ -160,27 +152,27 @@ enum
     EGG_ANIM_CRACKED_3,
 };
 
-const struct SpriteSheet sEggHatch_Sheet EGG_HATCH_STATIC_DATA =
+const struct SpriteSheet sEggHatch_Sheet =
 {
-    .data = sEggHatchTiles,
+    .data = gEggHatchTiles,
     .size = 0x800,
     .tag = GFXTAG_EGG,
 };
 
-const struct SpriteSheet sEggShards_Sheet EGG_HATCH_STATIC_DATA =
+const struct SpriteSheet sEggShards_Sheet =
 {
-    .data = sEggShardTiles,
+    .data = gEggShardTiles,
     .size = 0x80,
     .tag = GFXTAG_EGG_SHARD,
 };
 
-const struct SpritePalette sEgg_SpritePalette EGG_HATCH_STATIC_DATA =
+const struct SpritePalette sEgg_SpritePalette =
 {
-    .data = sEggPalette,
+    .data = gEggHatchPalette,
     .tag = PALTAG_EGG,
 };
 
-const struct SpriteTemplate sSpriteTemplate_Egg EGG_HATCH_STATIC_DATA =
+const struct SpriteTemplate sSpriteTemplate_Egg =
 {
     .tileTag = GFXTAG_EGG,
     .paletteTag = PALTAG_EGG,
@@ -191,7 +183,7 @@ const struct SpriteTemplate sSpriteTemplate_Egg EGG_HATCH_STATIC_DATA =
     .callback = SpriteCallbackDummy,
 };
 
-static const struct OamData sOamData_EggShard EGG_HATCH_STATIC_DATA =
+static const struct OamData sOamData_EggShard =
 {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -208,31 +200,31 @@ static const struct OamData sOamData_EggShard EGG_HATCH_STATIC_DATA =
     .affineParam = 0,
 };
 
-static const union AnimCmd sSpriteAnim_EggShard0[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_EggShard0[] =
 {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_EggShard1[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_EggShard1[] =
 {
     ANIMCMD_FRAME(1, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_EggShard2[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_EggShard2[] =
 {
     ANIMCMD_FRAME(2, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSpriteAnim_EggShard3[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd sSpriteAnim_EggShard3[] =
 {
     ANIMCMD_FRAME(3, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sSpriteAnimTable_EggShard[] EGG_HATCH_STATIC_DATA =
+static const union AnimCmd *const sSpriteAnimTable_EggShard[] =
 {
     sSpriteAnim_EggShard0,
     sSpriteAnim_EggShard1,
@@ -240,7 +232,7 @@ static const union AnimCmd *const sSpriteAnimTable_EggShard[] EGG_HATCH_STATIC_D
     sSpriteAnim_EggShard3,
 };
 
-const struct SpriteTemplate sSpriteTemplate_EggShard EGG_HATCH_STATIC_DATA =
+const struct SpriteTemplate sSpriteTemplate_EggShard =
 {
     .tileTag = GFXTAG_EGG_SHARD,
     .paletteTag = PALTAG_EGG,
@@ -251,7 +243,7 @@ const struct SpriteTemplate sSpriteTemplate_EggShard EGG_HATCH_STATIC_DATA =
     .callback = SpriteCB_EggShard,
 };
 
-const struct BgTemplate sBgTemplates_EggHatch[] EGG_HATCH_STATIC_DATA =
+const struct BgTemplate sBgTemplates_EggHatch[] =
 {
     {
         .bg = 0,
@@ -273,7 +265,7 @@ const struct BgTemplate sBgTemplates_EggHatch[] EGG_HATCH_STATIC_DATA =
     },
 };
 
-const struct WindowTemplate sWinTemplates_EggHatch[] EGG_HATCH_STATIC_DATA =
+const struct WindowTemplate sWinTemplates_EggHatch[] =
 {
     {
         .bg = 0,
@@ -287,7 +279,7 @@ const struct WindowTemplate sWinTemplates_EggHatch[] EGG_HATCH_STATIC_DATA =
     DUMMY_WIN_TEMPLATE,
 };
 
-const struct WindowTemplate sYesNoWinTemplate EGG_HATCH_STATIC_DATA =
+const struct WindowTemplate sYesNoWinTemplate =
 {
     .bg = 0,
     .tilemapLeft = 21,
@@ -298,7 +290,7 @@ const struct WindowTemplate sYesNoWinTemplate EGG_HATCH_STATIC_DATA =
     .baseBlock = 424,
 };
 
-const s16 sEggShardVelocities[][2] EGG_HATCH_STATIC_DATA =
+const s16 sEggShardVelocities[][2] =
 {
     {Q_8_8(-1.5),       Q_8_8(-3.75)},
     {Q_8_8(-5),         Q_8_8(-3)},
@@ -388,7 +380,7 @@ static void AddHatchedMonToParty(u8 id)
     GetSetPokedexFlag(species, FLAG_SET_SEEN);
     GetSetPokedexFlag(species, FLAG_SET_CAUGHT);
 
-    GetBoxMonNick(mon, gStringVar1);
+    GetMonNickname2(mon, gStringVar1);
 
     ball = ITEM_POKE_BALL;
     SetMonData(mon, MON_DATA_POKEBALL, &ball);
@@ -413,7 +405,7 @@ static bool8 sub_08070FA4(struct DayCare *daycare, u8 daycareId)
     u8 nickname[max(32, POKEMON_NAME_BUFFER_SIZE)];
     struct DaycareMon *daycareMon = &daycare->mons[daycareId];
 
-    GetMonNick(&daycareMon->mon, nickname);
+    GetBoxMonNickname(&daycareMon->mon, nickname);
     if (daycareMon->mail.message.itemId != ITEM_NONE
         && (StringCompare(nickname, daycareMon->mail.monName) != 0
          || StringCompare(gSaveBlock2Ptr->playerName, daycareMon->mail.otName) != 0))
@@ -657,7 +649,7 @@ static void CB2_EggHatch_1(void)
             sEggHatchData->state++;
         break;
     case 5:
-        GetBoxMonNick(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar1);
+        GetMonNickname2(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_HatchedFromEgg);
         EggHatchPrintMessage(sEggHatchData->windowId, gStringVar4, 0, 3, TEXT_SKIP_DRAW);
         PlayFanfare(MUS_EVOLVED);
@@ -674,7 +666,7 @@ static void CB2_EggHatch_1(void)
             sEggHatchData->state++;
         break;
     case 8:
-        GetBoxMonNick(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar1);
+        GetMonNickname2(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_NicknameHatchPrompt);
         EggHatchPrintMessage(sEggHatchData->windowId, gStringVar4, 0, 2, 1);
         sEggHatchData->state++;
@@ -691,7 +683,7 @@ static void CB2_EggHatch_1(void)
         switch (Menu_ProcessInputNoWrapClearOnChoose())
         {
         case 0:
-            GetBoxMonNick(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar3);
+            GetMonNickname2(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar3);
             species = GetMonData3(&gPlayerParty[sEggHatchData->eggPartyId], MON_DATA_SPECIES);
             gender = GetMonGender(&gPlayerParty[sEggHatchData->eggPartyId]);
             personality = GetMonData3(&gPlayerParty[sEggHatchData->eggPartyId], MON_DATA_PERSONALITY, NULL);

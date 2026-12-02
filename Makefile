@@ -1043,7 +1043,7 @@ $(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
 # Text/font/sprite units retain native emission and normal asset preprocessing.
-$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o util.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
+$(addprefix $(C_BUILDDIR)/,text.o text_glyphs.o fonts.o sprite.o string_util.o link.o link_graphics.o strings_link.o link_rfu_3.o link_rfu_2.o union_room.o mystery_gift_menu.o wireless_communication_status_screen.o union_room_battle.o mystery_gift.o mystery_gift_view.o mystery_gift_server.o mystery_gift_client.o mystery_gift_link.o mystery_gift_scripts.o wonder_news.o union_room_chat.o berry_crush.o berry_powder.o dodrio_berry_picking.o pokemon_jump.o minigame_countdown.o rtc.o event_object_movement_data_1.o event_object_movement_data_2.o battle_script_commands.o pokemon.o util.o daycare.o egg_hatch.o egg_hatch_graphics.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1504,10 +1504,6 @@ $(C_BUILDDIR)/egg_hatch.d: src/egg_hatch.c | tools
 -include $(C_BUILDDIR)/egg_hatch.d
 
 $(C_BUILDDIR)/egg_hatch.o: src/egg_hatch.c
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/egg_hatch.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/egg_hatch.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/egg_hatch.gen.s
 
 # Keep Evolution Sparkle graphics reproducible from the tracked PNG input.
 $(C_BUILDDIR)/evolution_graphics.d: src/evolution_graphics.c Makefile | tools
@@ -7145,10 +7141,6 @@ $(C_BUILDDIR)/battle_main.d: src/battle_main.c Makefile charmap.txt | tools
 -include $(C_BUILDDIR)/battle_main.d
 
 $(C_BUILDDIR)/daycare.o: src/daycare.c include/constants/moves.h include/constants/pokemon.h include/constants/species.h include/global.h include/pokemon.h src/data/pokemon/egg_moves.h Makefile charmap.txt
-	@mkdir -p $(dir $@)
-	@set -o pipefail; { $(CPP) $(CPPFLAGS) -P -x c $< | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) $< charmap.txt | $(or $(CC1),$(CC)) $(CFLAGS) -o - -; } > $(C_BUILDDIR)/daycare.gen.s
-	@awk '/^\.Lfe[0-9]+:/{print "\t.align\t2, 0"} {print}' $(C_BUILDDIR)/daycare.gen.s | $(AS) $(ASFLAGS) -o $@ -
-	@rm -f $(C_BUILDDIR)/daycare.gen.s
 
 $(C_BUILDDIR)/daycare.d: src/daycare.c Makefile charmap.txt | tools
 	@mkdir -p $(dir $@)
@@ -8040,3 +8032,9 @@ $(C_BUILDDIR)/union_room_battle.d: src/union_room_battle.c Makefile | tools
 $(addprefix $(C_BUILDDIR)/,battle_anim_smokescreen.o trade.o overworld.o fieldmap.o event_object_movement.o event_object_lock.o field_control_avatar.o reset_rtc_screen.o sound.o battle_anim_status_effects.o cable_club.o wild_encounter.o field_effect.o battle_anim_mon_movement.o contest.o field_special_scene.o contest_link.o battle_anim_effects_1.o battle_anim_water.o battle_anim_fire.o battle_anim_electric.o battle_anim_ice.o battle_anim_fight.o battle_anim_poison.o battle_anim_flying.o battle_anim_psychic.o battle_anim_bug.o battle_anim_rock.o battle_anim_dragon.o battle_anim_dark.o battle_anim_ground.o battle_anim_normal.o battle_anim_utility_funcs.o easy_chat.o mon_markings.o mail.o battle_anim_sound_tasks.o move_relearner.o braille_puzzles.o bard_music.o pokemon_animation.o trainer_pokemon_sprites.o rotating_tile_puzzle.o braille.o berry_fix_graphics.o berry_fix_program.o pokedex_area_region_map.o contest_link_util.o siirtc.o librfu_sio32id.o): $(C_BUILDDIR)/%.o: src/%.c Makefile charmap.txt
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c src/$*.c | $(PREPROC) -i -g $(JP_GRAPHICS_GFX_ROOT) src/$*.c charmap.txt | $(CC) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
+
+$(C_BUILDDIR)/egg_hatch_graphics.d: src/egg_hatch_graphics.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -g $(JP_GRAPHICS_GFX_ROOT) -I include -I "" $<
+
+-include $(C_BUILDDIR)/egg_hatch_graphics.d

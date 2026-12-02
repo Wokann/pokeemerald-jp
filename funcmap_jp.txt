@@ -2814,8 +2814,8 @@ util.s
 0806f3f0 CalcByteArraySum CalcByteArraySum
 0806f410 BlendPalette BlendPalette
 daycare.s
-0806f4b0 GetBoxMonNick GetMonNickname2
-0806f4d0 daycare.s GetMonNick
+0806f4b0 daycare.c GetMonNickname2
+0806f4d0 daycare.c GetBoxMonNickname
 0806f4f0 CountPokemonInDaycare CountPokemonInDaycare
 0806f520 InitDaycareMailRecordMixing InitDaycareMailRecordMixing
 0806f58c Daycare_FindEmptySpot Daycare_FindEmptySpot

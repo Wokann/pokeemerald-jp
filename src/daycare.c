@@ -1,20 +1,35 @@
 #include "global.h"
 #include "daycare.h"
+#include "pokemon.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
 #include "list_menu.h"
 #include "strings.h"
 #include "text.h"
 #include "window.h"
 
-#define DAYCARE_LEVEL_MENU_DATA __attribute__((section(".rodata.daycare_level_menu_data")))
-#define DAYCARE_COMPATIBILITY_MESSAGES_DATA __attribute__((section(".rodata.daycare_compatibility_messages_data")))
-#define DAYCARE_LEVEL_SYMBOL_DATA __attribute__((section(".rodata.daycare_level_symbol_data"), aligned(1)))
 
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
 
 // This local {LV} string has one physical padding byte after EOS in the JP ROM.
-const u8 gDaycareText_LevelSymbol[] DAYCARE_LEVEL_SYMBOL_DATA = {0xF9, 0x05, EOS, 0};
 
-DAYCARE_LEVEL_MENU_DATA static const struct WindowTemplate sDaycareLevelMenuWindowTemplate =
+
+// Indices are assigned to VAR_RESULT by Task_HandleDaycareLevelMenuInput.
+
+
+EWRAM_DATA static u16 sHatchedEggLevelUpMoves[EGG_LVL_UP_MOVES_ARRAY_COUNT] = {0};
+EWRAM_DATA static u16 sHatchedEggFatherMoves[MAX_MON_MOVES] = {0};
+EWRAM_DATA static u16 sHatchedEggFinalMoves[MAX_MON_MOVES] = {0};
+EWRAM_DATA static u16 sHatchedEggEggMoves[EGG_MOVES_ARRAY_COUNT] = {0};
+EWRAM_DATA static u16 sHatchedEggMotherMoves[MAX_MON_MOVES] = {0};
+STATIC_ASSERT(sizeof(sHatchedEggLevelUpMoves) == 100, DaycareLevelUpMovesJpSize);
+STATIC_ASSERT(sizeof(sHatchedEggEggMoves) == 20, DaycareEggMovesJpSize);
+
+
+#include "data/pokemon/egg_moves.h"
+
+static const struct WindowTemplate sDaycareLevelMenuWindowTemplate =
 {
     .bg = 0,
     .tilemapLeft = 12,
@@ -25,15 +40,14 @@ DAYCARE_LEVEL_MENU_DATA static const struct WindowTemplate sDaycareLevelMenuWind
     .baseBlock = 8,
 };
 
-// Indices are assigned to VAR_RESULT by Task_HandleDaycareLevelMenuInput.
-DAYCARE_LEVEL_MENU_DATA static const struct ListMenuItem sLevelMenuItems[] =
+static const struct ListMenuItem sLevelMenuItems[] =
 {
     {gText_ExpandedPlaceholder_Empty, 0},
     {gText_ExpandedPlaceholder_Empty, 1},
     {gText_Cancel2, DAYCARE_LEVEL_MENU_EXIT},
 };
 
-DAYCARE_LEVEL_MENU_DATA static const struct ListMenuTemplate sDaycareListMenuLevelTemplate =
+static const struct ListMenuTemplate sDaycareListMenuLevelTemplate =
 {
     .items = sLevelMenuItems,
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
@@ -55,7 +69,15 @@ DAYCARE_LEVEL_MENU_DATA static const struct ListMenuTemplate sDaycareListMenuLev
     .cursorKind = CURSOR_BLACK_ARROW,
 };
 
-DAYCARE_COMPATIBILITY_MESSAGES_DATA static const u8 *const sCompatibilityMessages[] =
+const u8 gDaycareText_GetAlongVeryWell[] = _("2ひきの　なかは\nとっても　よい　ようじゃ");
+
+const u8 gDaycareText_GetAlong[] = _("2ひきの　なかは\nまずまずの　ようじゃ");
+
+const u8 gDaycareText_DontLikeOther[] = _("2ひきの　なかは\nそれほど　よくないがなぁ");
+
+const u8 gDaycareText_PlayOther[] = _("2ひきは　おたがいに\nちがう　ポケモンたちと\lあそんでおるがなあ");
+
+static const u8 *const sCompatibilityMessages[] =
 {
     gDaycareText_GetAlongVeryWell,
     gDaycareText_GetAlong,
@@ -63,7 +85,13 @@ DAYCARE_COMPATIBILITY_MESSAGES_DATA static const u8 *const sCompatibilityMessage
     gDaycareText_PlayOther,
 };
 
-__attribute__((naked)) void GetBoxMonNick(void)
+const u8 gText_NewLine2[] = _("\n");
+
+const u8 gText_Exit4[] = _("やめる");
+
+const u8 gDaycareText_LevelSymbol[4] = _("{LV_2}");
+
+__attribute__((naked)) u8 *GetMonNickname2(struct Pokemon *mon, u8 *dest)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -85,7 +113,7 @@ __attribute__((naked)) void GetBoxMonNick(void)
     );
 }
 
-__attribute__((naked)) void GetMonNick(void)
+__attribute__((naked)) u8 *GetBoxMonNickname(struct BoxPokemon *mon, u8 *dest)
 {
     __asm__(".syntax unified\n\t"
         ".code 16\n\t"
@@ -256,7 +284,7 @@ __attribute__((naked)) void StorePokemonInDaycare(void)
         "	adds r1, r4, #0\n\t"
         "	adds r1, #0x7c\n\t"
         "	adds r0, r5, #0\n\t"
-        "	bl GetBoxMonNick\n\t"
+        "	bl GetMonNickname2\n\t"
         "	adds r0, r5, #0\n\t"
         "	movs r1, #0x40\n\t"
         "	bl GetMonData3\n\t"
@@ -463,7 +491,7 @@ __attribute__((naked)) void TakeSelectedPokemonFromDaycare(void)
         "	sub sp, #0x68\n\t"
         "	adds r5, r0, #0\n\t"
         "	ldr r1, _0806F7EC\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	adds r0, r5, #0\n\t"
         "	movs r1, #0xb\n\t"
         "	bl GetBoxMonData\n\t"
@@ -662,7 +690,7 @@ __attribute__((naked)) void GetNumLevelsGainedForDaycareMon(void)
         "	bl ConvertIntToDecimalStringN\n\t"
         "	ldr r1, _0806F8DC\n\t"
         "	adds r0, r5, #0\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	adds r0, r4, #0\n\t"
         "	pop {r4, r5}\n\t"
         "	pop {r1}\n\t"
@@ -686,7 +714,7 @@ __attribute__((naked)) void GetDaycareCostForSelectedMon(void)
         "	lsrs r4, r4, #0x18\n\t"
         "	ldr r1, _0806F910\n\t"
         "	adds r0, r5, #0\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	movs r0, #0x64\n\t"
         "	muls r4, r0, r4\n\t"
         "	adds r4, #0x64\n\t"
@@ -723,7 +751,6 @@ __attribute__((naked)) void PrepareDaycareCostStringForMon(void)
         ".syntax divided\n\t"
     );
 }
-
 
 
 __attribute__((naked)) void GetDaycareCostAndPrepareString(void)
@@ -1672,11 +1699,11 @@ __attribute__((naked)) void BuildEggMoveset(void)
         "	bl DeleteFirstMoveAndGiveMoveToMon\n\t"
         "	b _0806FFEE\n\t"
         "	.align 2, 0\n\t"
-        "_0806FFCC: .4byte gUnknown_20246F0\n\t"
-        "_0806FFD0: .4byte gUnknown_20246CC\n\t"
-        "_0806FFD4: .4byte gUnknown_20246D4\n\t"
-        "_0806FFD8: .4byte gUnknown_20246DC\n\t"
-        "_0806FFDC: .4byte gUnknown_2024668\n\t"
+        "_0806FFCC: .4byte sHatchedEggMotherMoves\n\t"
+        "_0806FFD0: .4byte sHatchedEggFatherMoves\n\t"
+        "_0806FFD4: .4byte sHatchedEggFinalMoves\n\t"
+        "_0806FFD8: .4byte sHatchedEggEggMoves\n\t"
+        "_0806FFDC: .4byte sHatchedEggLevelUpMoves\n\t"
         "_0806FFE0: .4byte 0x0000FFFF\n\t"
         "_0806FFE4:\n\t"
         "	adds r0, r5, #1\n\t"
@@ -1840,12 +1867,12 @@ __attribute__((naked)) void BuildEggMoveset(void)
         "	bl DeleteFirstMoveAndGiveMoveToMon\n\t"
         "	b _0807013C\n\t"
         "	.align 2, 0\n\t"
-        "_08070118: .4byte gUnknown_20246CC\n\t"
+        "_08070118: .4byte sHatchedEggFatherMoves\n\t"
         "_0807011C: .4byte 0x0000FFFF\n\t"
         "_08070120: .4byte SPECIAL_FoundAbandonedShipRoom4Key\n\t"
-        "_08070124: .4byte gUnknown_20246D4\n\t"
-        "_08070128: .4byte gUnknown_20246F0\n\t"
-        "_0807012C: .4byte gUnknown_2024668\n\t"
+        "_08070124: .4byte sHatchedEggFinalMoves\n\t"
+        "_08070128: .4byte sHatchedEggMotherMoves\n\t"
+        "_0807012C: .4byte sHatchedEggLevelUpMoves\n\t"
         "_08070130:\n\t"
         "	adds r0, r5, #1\n\t"
         "	lsls r0, r0, #0x10\n\t"
@@ -1876,7 +1903,7 @@ __attribute__((naked)) void BuildEggMoveset(void)
         "	pop {r0}\n\t"
         "	bx r0\n\t"
         "	.align 2, 0\n\t"
-        "_08070164: .4byte gUnknown_20246D4\n\t"
+        "_08070164: .4byte sHatchedEggFinalMoves\n\t"
         ".syntax divided\n\t"
     );
 }
@@ -2537,7 +2564,7 @@ __attribute__((naked)) void _GetDaycareMonNicknames(void)
         "	beq _08070656\n\t"
         "	ldr r1, _08070674\n\t"
         "	adds r0, r4, #0\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	adds r0, r4, #0\n\t"
         "	movs r1, #7\n\t"
         "	mov r2, sp\n\t"
@@ -2554,7 +2581,7 @@ __attribute__((naked)) void _GetDaycareMonNicknames(void)
         "	beq _0807066C\n\t"
         "	ldr r1, _0807067C\n\t"
         "	adds r0, r4, #0\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "_0807066C:\n\t"
         "	add sp, #0xc\n\t"
         "	pop {r4}\n\t"
@@ -2581,7 +2608,7 @@ __attribute__((naked)) u16 GetSelectedMonNicknameAndSpecies(void)
         "	ldr r4, _080706B4\n\t"
         "	adds r0, r0, r4\n\t"
         "	ldr r1, _080706B8\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	bl GetCursorSelectionMonId\n\t"
         "	lsls r0, r0, #0x18\n\t"
         "	lsrs r0, r0, #0x18\n\t"
@@ -3114,7 +3141,7 @@ __attribute__((naked)) void GetDaycareLevelMenuText(void)
         "	adds r5, r1, r0\n\t"
         "	adds r0, r4, #0\n\t"
         "	adds r1, r5, #0\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	adds r0, r5, #0\n\t"
         "	adds r1, r4, #0\n\t"
         "	bl AppendMonGenderSymbol\n\t"
@@ -3287,7 +3314,7 @@ __attribute__((naked)) void DaycarePrintMonNick(void)
         "	adds r5, r5, r0\n\t"
         "	adds r0, r5, #0\n\t"
         "	mov r1, sp\n\t"
-        "	bl GetMonNick\n\t"
+        "	bl GetBoxMonNickname\n\t"
         "	mov r0, sp\n\t"
         "	adds r1, r5, #0\n\t"
         "	bl AppendMonGenderSymbol\n\t"
@@ -3567,13 +3594,3 @@ __attribute__((naked)) void ChooseSendDaycareMon()
         ".syntax divided\n\t"
     );
 }
-
-// Keep the native JP data order while retaining the existing code layout.
-#include "constants/moves.h"
-#include "constants/pokemon.h"
-#include "constants/species.h"
-#include "pokemon.h"
-
-#define EGG_MOVE_DATA __attribute__((section(".rodata.pokemon_egg_moves")))
-#include "data/pokemon/egg_moves.h"
-#undef EGG_MOVE_DATA
