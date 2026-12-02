@@ -1038,7 +1038,7 @@ $(C_BUILDDIR)/m4a.d: src/m4a.c Makefile | tools
 -include $(C_BUILDDIR)/m4a.d
 
 # Preserve native section output and US translation-unit end alignment.
-$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
+$(addprefix $(C_BUILDDIR)/,main.o malloc.o dma3_manager.o gpu_regs.o bg.o blit.o window.o io_reg.o AgbRfu_LinkManager.o union_room_player_avatar.o battle_controllers.o): $(C_BUILDDIR)/%.o: src/%.c Makefile
 	@mkdir -p $(dir $@)
 	@set -o pipefail; $(CPP) $(CPPFLAGS) -P -x c $< | $(or $(CC1),$(CC)) $(CFLAGS) -o - - | cat - <(printf '.text\n\t.align\t2, 0\n') | $(AS) $(ASFLAGS) -o $@ -
 
@@ -1149,7 +1149,13 @@ $(C_BUILDDIR)/battle_transition.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ff
 $(C_BUILDDIR)/mystery_event_script.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/berry_fix_graphics.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
 $(C_BUILDDIR)/main_menu.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
-$(C_BUILDDIR)/battle_controllers.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
+$(C_BUILDDIR)/battle_controllers.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm
+
+$(C_BUILDDIR)/battle_controllers.d: src/battle_controllers.c Makefile | tools
+	@mkdir -p $(dir $@)
+	$(SCANINC) -M $@ -I include -I "" $<
+
+-include $(C_BUILDDIR)/battle_controllers.d
 $(C_BUILDDIR)/battle_main.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_util.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections
 $(C_BUILDDIR)/battle_script_commands.o: CFLAGS := -mthumb-interwork -O2 -fhex-asm -ffunction-sections

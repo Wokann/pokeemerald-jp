@@ -10,11 +10,11 @@
 #include "recorded_battle.h"
 #include "task.h"
 
-static u8 sLinkSendTaskId __attribute__((section(".bss.sLinkSendTaskId"), aligned(1), used)) = 0;
-static u8 sLinkReceiveTaskId __attribute__((section(".bss.sLinkReceiveTaskId"), aligned(1), used)) = 0;
-static u8 sUnused __attribute__((section(".bss.sUnused"), aligned(1), used)) = 0;
-struct UnusedControllerStruct gUnusedControllerStruct __attribute__((section(".bss.gUnusedControllerStruct"), aligned(4), used)) = {};
-static u8 sBattleBuffersTransferData[0x100] __attribute__((section(".bss.sBattleBuffersTransferData"), aligned(1), used)) = {};
+static EWRAM_DATA u8 sLinkSendTaskId = 0;
+static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
+static EWRAM_DATA u8 sUnused = 0;
+EWRAM_DATA struct UnusedControllerStruct gUnusedControllerStruct = {};
+static EWRAM_DATA u8 sBattleBuffersTransferData[0x100] = {};
 
 extern void RecordedBattle_RestoreSavedParties(void);
 static void InitLinkBtlControllers(void);
@@ -1096,12 +1096,80 @@ void BtlController_EmitMoveAnimation(u8 bufferId, u16 move, u8 turnOfMove, u16 m
     PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 16 + sizeof(struct DisableStruct));
 }
 
+void BtlController_EmitPrintString(u8 bufferId, u16 stringId)
+{
+    s32 i;
+    struct BattleMsgData *stringInfo;
+
+    sBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRING;
+    sBattleBuffersTransferData[1] = gBattleOutcome;
+    sBattleBuffersTransferData[2] = stringId;
+    sBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
+
+    stringInfo = (struct BattleMsgData *)(&sBattleBuffersTransferData[4]);
+    stringInfo->currentMove = gCurrentMove;
+    stringInfo->originallyUsedMove = gChosenMove;
+    stringInfo->lastItem = gLastUsedItem;
+    stringInfo->lastAbility = gLastUsedAbility;
+    stringInfo->scrActive = gBattleScripting.battler;
+    stringInfo->bakScriptPartyIdx = gBattleStruct->scriptPartyIdx;
+    stringInfo->hpScale = gBattleStruct->hpScale;
+    stringInfo->itemEffectBattler = gPotentialItemEffectBattler;
+    stringInfo->moveType = gBattleMoves[gCurrentMove].type;
+
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        stringInfo->abilities[i] = gBattleMons[i].ability;
+    for (i = 0; i < TEXT_BUFF_ARRAY_COUNT; i++)
+    {
+        stringInfo->textBuffs[0][i] = gBattleTextBuff1[i];
+        stringInfo->textBuffs[1][i] = gBattleTextBuff2[i];
+    }
+    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sizeof(struct BattleMsgData) + 4);
+}
+
+void BtlController_EmitPrintSelectionString(u8 bufferId, u16 stringId)
+{
+    s32 i;
+    struct BattleMsgData *stringInfo;
+
+    sBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRINGPLAYERONLY;
+    sBattleBuffersTransferData[1] = CONTROLLER_PRINTSTRINGPLAYERONLY;
+    sBattleBuffersTransferData[2] = stringId;
+    sBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
+
+    stringInfo = (struct BattleMsgData *)(&sBattleBuffersTransferData[4]);
+    stringInfo->currentMove = gCurrentMove;
+    stringInfo->originallyUsedMove = gChosenMove;
+    stringInfo->lastItem = gLastUsedItem;
+    stringInfo->lastAbility = gLastUsedAbility;
+    stringInfo->scrActive = gBattleScripting.battler;
+    stringInfo->bakScriptPartyIdx = gBattleStruct->scriptPartyIdx;
+
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        stringInfo->abilities[i] = gBattleMons[i].ability;
+    for (i = 0; i < TEXT_BUFF_ARRAY_COUNT; i++)
+    {
+        stringInfo->textBuffs[0][i] = gBattleTextBuff1[i];
+        stringInfo->textBuffs[1][i] = gBattleTextBuff2[i];
+    }
+    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sizeof(struct BattleMsgData) + 4);
+}
+
 void BtlController_EmitChooseAction(u8 bufferId, u8 action, u16 itemId)
 {
     sBattleBuffersTransferData[0] = CONTROLLER_CHOOSEACTION;
     sBattleBuffersTransferData[1] = action;
     sBattleBuffersTransferData[2] = itemId;
     sBattleBuffersTransferData[3] = (itemId & 0xFF00) >> 8;
+    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 4);
+}
+
+void BtlController_EmitUnknownYesNoBox(u8 bufferId)
+{
+    sBattleBuffersTransferData[0] = CONTROLLER_YESNOBOX;
+    sBattleBuffersTransferData[1] = CONTROLLER_YESNOBOX;
+    sBattleBuffersTransferData[2] = CONTROLLER_YESNOBOX;
+    sBattleBuffersTransferData[3] = CONTROLLER_YESNOBOX;
     PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 4);
 }
 
@@ -1466,14 +1534,6 @@ void BtlController_EmitCmd55(u8 bufferId, u8 battleOutcome)
     PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sBattleBuffersTransferData[4] + 6);
 }
 
-void BtlController_EmitUnknownYesNoBox(u8 bufferId)
-{
-    sBattleBuffersTransferData[0] = CONTROLLER_YESNOBOX;
-    sBattleBuffersTransferData[1] = CONTROLLER_YESNOBOX;
-    sBattleBuffersTransferData[2] = CONTROLLER_YESNOBOX;
-    sBattleBuffersTransferData[3] = CONTROLLER_YESNOBOX;
-    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 4);
-}
 
 #undef tInitialDelayTimer
 #undef tState
@@ -1481,62 +1541,3 @@ void BtlController_EmitUnknownYesNoBox(u8 bufferId)
 #undef tBlockSendDelayTimer
 #undef tCurrentBlock_End
 #undef tCurrentBlock_Start
-
-void BtlController_EmitPrintString(u8 bufferId, u16 stringId)
-{
-    s32 i;
-    struct BattleMsgData *stringInfo;
-
-    sBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRING;
-    sBattleBuffersTransferData[1] = gBattleOutcome;
-    sBattleBuffersTransferData[2] = stringId;
-    sBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
-
-    stringInfo = (struct BattleMsgData *)(&sBattleBuffersTransferData[4]);
-    stringInfo->currentMove = gCurrentMove;
-    stringInfo->originallyUsedMove = gChosenMove;
-    stringInfo->lastItem = gLastUsedItem;
-    stringInfo->lastAbility = gLastUsedAbility;
-    stringInfo->scrActive = gBattleScripting.battler;
-    stringInfo->bakScriptPartyIdx = gBattleStruct->scriptPartyIdx;
-    stringInfo->hpScale = gBattleStruct->hpScale;
-    stringInfo->itemEffectBattler = gPotentialItemEffectBattler;
-    stringInfo->moveType = gBattleMoves[gCurrentMove].type;
-
-    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
-        stringInfo->abilities[i] = gBattleMons[i].ability;
-    for (i = 0; i < TEXT_BUFF_ARRAY_COUNT; i++)
-    {
-        stringInfo->textBuffs[0][i] = gBattleTextBuff1[i];
-        stringInfo->textBuffs[1][i] = gBattleTextBuff2[i];
-    }
-    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sizeof(struct BattleMsgData) + 4);
-}
-
-void BtlController_EmitPrintSelectionString(u8 bufferId, u16 stringId)
-{
-    s32 i;
-    struct BattleMsgData *stringInfo;
-
-    sBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRINGPLAYERONLY;
-    sBattleBuffersTransferData[1] = CONTROLLER_PRINTSTRINGPLAYERONLY;
-    sBattleBuffersTransferData[2] = stringId;
-    sBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
-
-    stringInfo = (struct BattleMsgData *)(&sBattleBuffersTransferData[4]);
-    stringInfo->currentMove = gCurrentMove;
-    stringInfo->originallyUsedMove = gChosenMove;
-    stringInfo->lastItem = gLastUsedItem;
-    stringInfo->lastAbility = gLastUsedAbility;
-    stringInfo->scrActive = gBattleScripting.battler;
-    stringInfo->bakScriptPartyIdx = gBattleStruct->scriptPartyIdx;
-
-    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
-        stringInfo->abilities[i] = gBattleMons[i].ability;
-    for (i = 0; i < TEXT_BUFF_ARRAY_COUNT; i++)
-    {
-        stringInfo->textBuffs[0][i] = gBattleTextBuff1[i];
-        stringInfo->textBuffs[1][i] = gBattleTextBuff2[i];
-    }
-    PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, sizeof(struct BattleMsgData) + 4);
-}
